@@ -12,3 +12,4 @@ func TestPluginsPackMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plug
 
 func TestPluginsCatalogRepinMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_catalog_repin.json") }
 func TestPluginsCatalogLiveMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_catalog_live.json") }
+
