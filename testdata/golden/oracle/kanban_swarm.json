@@ -1,0 +1,354 @@
+[
+ {
+  "name": "swarm_create_and_errors",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "t_[0-9a-f]{8}"
+  ],
+  "setup": [
+   "python3 - <<'PY'\nimport pathlib, os\nroot = pathlib.Path(os.environ['HERMES_HOME'])\nroot.mkdir(parents=True, exist_ok=True)\n(root/'config.yaml').write_text('model:\\n  default: TESTONLY\\n')\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status",
+   "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status",
+   "sql:kanban.db|SELECT COUNT(*) FROM task_links",
+   "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "swarm",
+     "Ship the feature",
+     "--verifier",
+     "rev",
+     "--synthesizer",
+     "synth"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status": [],
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status": [],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'": [
+      [
+       0
+      ]
+     ]
+    },
+    "stderr": "kanban swarm: at least one --worker is required\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "swarm",
+     "Ship it",
+     "--worker",
+     "bad",
+     "--verifier",
+     "rev",
+     "--synthesizer",
+     "synth"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status": [],
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status": [],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'": [
+      [
+       0
+      ]
+     ]
+    },
+    "stderr": "kanban swarm: worker must be profile:title or profile:title:skill,skill\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "swarm",
+     "Build X",
+     "--worker",
+     "alice:Implement X",
+     "--worker",
+     "bob:Test X:pytest",
+     "--verifier",
+     "rev",
+     "--synthesizer",
+     "synth",
+     "--created-by",
+     "orch",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"root_id\": \"<SCRUB>\",\n  \"worker_ids\": [\n    \"<SCRUB>\",\n    \"<SCRUB>\"\n  ],\n  \"verifier_id\": \"<SCRUB>\",\n  \"synthesizer_id\": \"<SCRUB>\"\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status": [
+      [
+       "Implement X",
+       "ready",
+       "alice"
+      ],
+      [
+       "Swarm: Build X",
+       "done",
+       "orch"
+      ],
+      [
+       "Synthesize swarm outputs",
+       "todo",
+       "synth"
+      ],
+      [
+       "Test X",
+       "ready",
+       "bob"
+      ],
+      [
+       "Verify swarm outputs",
+       "todo",
+       "rev"
+      ]
+     ],
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "ready",
+       2
+      ],
+      [
+       "todo",
+       2
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       5
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'": [
+      [
+       1
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "swarm",
+     "Build X",
+     "--worker",
+     "alice:Implement X",
+     "--verifier",
+     "rev",
+     "--synthesizer",
+     "synth",
+     "--created-by",
+     "orch",
+     "--idempotency-key",
+     "TESTONLY-swarm-1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Swarm root: <SCRUB>\nWorkers: <SCRUB>\nVerifier: <SCRUB>\nSynthesizer: <SCRUB>\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status": [
+      [
+       "Implement X",
+       "ready",
+       "alice"
+      ],
+      [
+       "Implement X",
+       "ready",
+       "alice"
+      ],
+      [
+       "Swarm: Build X",
+       "done",
+       "orch"
+      ],
+      [
+       "Swarm: Build X",
+       "done",
+       "orch"
+      ],
+      [
+       "Synthesize swarm outputs",
+       "todo",
+       "synth"
+      ],
+      [
+       "Synthesize swarm outputs",
+       "todo",
+       "synth"
+      ],
+      [
+       "Test X",
+       "ready",
+       "bob"
+      ],
+      [
+       "Verify swarm outputs",
+       "todo",
+       "rev"
+      ],
+      [
+       "Verify swarm outputs",
+       "todo",
+       "rev"
+      ]
+     ],
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status": [
+      [
+       "done",
+       2
+      ],
+      [
+       "ready",
+       3
+      ],
+      [
+       "todo",
+       4
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       8
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'": [
+      [
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "swarm",
+     "Build X again",
+     "--worker",
+     "alice:Implement X",
+     "--verifier",
+     "rev",
+     "--synthesizer",
+     "synth",
+     "--created-by",
+     "orch",
+     "--idempotency-key",
+     "TESTONLY-swarm-1",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"root_id\": \"<SCRUB>\",\n  \"worker_ids\": [\n    \"<SCRUB>\"\n  ],\n  \"verifier_id\": \"<SCRUB>\",\n  \"synthesizer_id\": \"<SCRUB>\"\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status": [
+      [
+       "Implement X",
+       "ready",
+       "alice"
+      ],
+      [
+       "Implement X",
+       "ready",
+       "alice"
+      ],
+      [
+       "Swarm: Build X",
+       "done",
+       "orch"
+      ],
+      [
+       "Swarm: Build X",
+       "done",
+       "orch"
+      ],
+      [
+       "Synthesize swarm outputs",
+       "todo",
+       "synth"
+      ],
+      [
+       "Synthesize swarm outputs",
+       "todo",
+       "synth"
+      ],
+      [
+       "Test X",
+       "ready",
+       "bob"
+      ],
+      [
+       "Verify swarm outputs",
+       "todo",
+       "rev"
+      ],
+      [
+       "Verify swarm outputs",
+       "todo",
+       "rev"
+      ]
+     ],
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status": [
+      [
+       "done",
+       2
+      ],
+      [
+       "ready",
+       3
+      ],
+      [
+       "todo",
+       4
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       8
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'": [
+      [
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

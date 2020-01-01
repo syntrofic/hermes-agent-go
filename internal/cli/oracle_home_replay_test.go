@@ -1,6 +1,9 @@
 package cli
 
 import (
+	"time"
+	"sync"
+	"bytes"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
@@ -17,7 +20,6 @@ import (
 	"strings"
 	"testing"
 	"unicode/utf8"
-
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"gopkg.in/yaml.v3"
 )
@@ -33,13 +35,16 @@ type oracleHomeCase struct {
 	Err   bool                `json:"stderr"`
 	Watch []string            `json:"watch"`
 	Steps []struct {
-		Argv   []string          `json:"argv"`
-		Stdin  string            `json:"stdin"`
-		Env    map[string]string `json:"env"`
-		Exit   int               `json:"exit"`
-		Stdout string            `json:"stdout"`
-		Stderr string            `json:"stderr"`
-		Files  map[string]any    `json:"files"`
+		Argv              []string          `json:"argv"`
+		Stdin             string            `json:"stdin"`
+		Env               map[string]string `json:"env"`
+		InterruptAfter    *float64          `json:"interrupt_after"`
+		InterruptWaitFor  string            `json:"interrupt_wait_for"`
+		InterruptSQL      []string          `json:"interrupt_sql"`
+		Exit              int               `json:"exit"`
+		Stdout            string            `json:"stdout"`
+		Stderr            string            `json:"stderr"`
+		Files             map[string]any    `json:"files"`
 	} `json:"steps"`
 }
 
@@ -274,7 +279,13 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				// cwd-sensitive commands (project-root discovery, relative output paths) need the same.
 				prevWD, _ := os.Getwd()
 				os.Chdir(tmp)
-				code, so, se := run(argv...)
+				var code int
+				var so, se string
+				if len(st.InterruptSQL) > 0 || st.InterruptWaitFor != "" {
+					code, so, se = runWithInterruptSQL(t, hh, argv, st.InterruptWaitFor, st.InterruptSQL)
+				} else {
+					code, so, se = run(argv...)
+				}
 				os.Chdir(prevWD)
 				runStdin = prev
 				so = strings.ReplaceAll(strings.ReplaceAll(so, h, "<HOME>"), tmp, "<TMP>")
@@ -401,3 +412,66 @@ func TestProfileExportRedactMatchOfficial(t *testing.T) {
 func TestSkillsCheckMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_check.json") }
 func TestSkillsHubOfflineMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_offline.json") }
 func TestSkillsHubNetMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_net.json") }
+
+// concurrentBuf is a mutex-protected buffer for watching stdout while Run executes.
+type concurrentBuf struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (c *concurrentBuf) Write(p []byte) (int, error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.b.Write(p)
+}
+
+func (c *concurrentBuf) String() string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.b.String()
+}
+
+// runWithInterruptSQL mirrors scripts/oracle_home_cases.py interrupt_wait_for + interrupt_sql:
+// run the CLI concurrently, wait until stdout contains waitFor (or start immediately),
+// apply SQL inserts against HERMES_HOME/kanban.db, then let HERMES_KANBAN_MAX_POLL_TICKS finish.
+func runWithInterruptSQL(t *testing.T, hermesHome string, argv []string, waitFor string, sqls []string) (int, string, string) {
+	t.Helper()
+	var outB, errB concurrentBuf
+	done := make(chan int, 1)
+	go func() {
+		done <- Run(argv, &outB, &errB)
+	}()
+	deadline := time.After(30 * time.Second)
+	ready := waitFor == ""
+	for !ready {
+		select {
+		case code := <-done:
+			return code, outB.String(), errB.String()
+		case <-deadline:
+			t.Fatalf("timeout waiting for %q in stdout; got %q", waitFor, outB.String())
+		case <-time.After(20 * time.Millisecond):
+			if strings.Contains(outB.String(), waitFor) {
+				ready = true
+			}
+		}
+	}
+	dbPath := filepath.Join(hermesHome, "kanban.db")
+	for _, q := range sqls {
+		db, err := sql.Open("sqlite", dbPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := db.Exec(q); err != nil {
+			db.Close()
+			t.Fatalf("interrupt_sql %q: %v", q, err)
+		}
+		db.Close()
+	}
+	select {
+	case code := <-done:
+		return code, outB.String(), errB.String()
+	case <-time.After(30 * time.Second):
+		t.Fatal("timeout waiting for poll command to finish after interrupt_sql")
+		return -1, outB.String(), errB.String()
+	}
+}

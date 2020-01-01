@@ -31,7 +31,7 @@ type InstallOptions struct {
 	NoDeps       bool
 	YesDeps      bool
 	Brief        bool
-	// Catalog, when set, records curated provenance on the install metadata.
+	// Catalog, when set, records curated provenance on the install metadata + sidecar.
 	Catalog *CatalogInstallBlock
 }
 
@@ -49,16 +49,25 @@ type InstallResult struct {
 	Enabled       bool
 }
 
-// InstallFromGit is the non-catalog half of official cmd_install + _install_plugin_core:
-// resolve the URL, shallow-clone, place under home/plugins/<name>, write the sidecar.
-// Threat-scan / PM dependency admission are not ported here (D10; clean trees from the
-// recorded suite publish without a visible scan). Bare catalog names need a live catalog.
+// InstallFromGit is official cmd_install + _install_plugin_core for Git URL / owner/repo
+// and bare catalog names (resolved through LoadCatalogLive). Threat-scan / PM dependency
+// admission are not ported here (D10).
 func InstallFromGit(ctx context.Context, home, identifier string, opts InstallOptions) (InstallResult, error) {
 	var out InstallResult
 	out.Identifier = identifier
 	if LooksLikeCatalogName(identifier) {
-		return out, fmt.Errorf("%s", CatalogNameNotFoundMessage(identifier))
+		entry := FindCatalogEntryForUser(home, identifier)
+		if entry == nil {
+			return out, fmt.Errorf("%s", CatalogNameNotFoundMessage(identifier))
+		}
+		return InstallCatalogEntry(ctx, home, *entry, opts)
 	}
+	return installFromGitResolved(ctx, home, identifier, opts)
+}
+
+func installFromGitResolved(ctx context.Context, home, identifier string, opts InstallOptions) (InstallResult, error) {
+	var out InstallResult
+	out.Identifier = identifier
 	gitURL, subdir, err := ResolveGitURL(identifier)
 	if err != nil {
 		return out, err
@@ -154,6 +163,9 @@ func InstallFromGit(ctx context.Context, home, identifier string, opts InstallOp
 	meta[pluginName] = record
 	if err := WriteInstallMetadata(home, meta); err != nil {
 		return out, err
+	}
+	if opts.Catalog != nil {
+		writeCatalogSidecar(target, *opts.Catalog, rev)
 	}
 	if opts.Enable != nil && *opts.Enable && !opts.NoDeps {
 		if _, err := Activate(home, pluginName, true); err == nil {

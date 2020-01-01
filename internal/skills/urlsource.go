@@ -124,31 +124,3 @@ func httpGetSkill(raw string) (string, error) {
 	}
 	return string(b), nil
 }
-
-// GitHubSource is a minimal adapter so owner/repo/... identifiers attempt a fetch
-// and surface official "Could not download" when offline / unresolved.
-type GitHubSource struct{}
-
-func (GitHubSource) SourceID() string               { return "github" }
-func (GitHubSource) CurrentRevision(string) string  { return "" }
-func (GitHubSource) Search(string, int) []SkillMeta { return nil }
-func (GitHubSource) Inspect(string) *SkillMeta      { return nil }
-
-func (g GitHubSource) Fetch(identifier string) *SkillBundle {
-	// Network Contents API deferred; return nil so install prints download failure
-	// for slash-containing hub identifiers that are not official/url.
-	_ = identifier
-	return nil
-}
-
-func (g GitHubSource) Claims(identifier string) bool {
-	id := strings.TrimSpace(identifier)
-	if id == "" || strings.HasPrefix(id, "http://") || strings.HasPrefix(id, "https://") {
-		return false
-	}
-	if strings.HasPrefix(id, "official/") || strings.HasPrefix(id, "well-known:") {
-		return false
-	}
-	parts := strings.Split(id, "/")
-	return len(parts) >= 3 // owner/repo/path...
-}

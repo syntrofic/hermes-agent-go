@@ -424,8 +424,13 @@ func cmdSkillsPublish(c *Ctx) int {
 			return 0
 		}
 		hubPrint(w, fmt.Sprintf("[bold]Publishing '%s' to %s...[/]", name, repo))
-		hubPrintError(w, "skills publish GitHub PR flow is not fully wired in hermes-agent-go yet")
-		return 70
+		ok, msg := skills.GitHubPublish(path, name, repo)
+		if ok {
+			hubPrint(w, "[bold green]"+msg+"[/]\n")
+			return 0
+		}
+		hubPrintError(w, msg)
+		return 0
 	case "clawhub":
 		hubPrint(w, "[yellow]ClawHub publishing is not yet supported. Submit manually at https://clawhub.ai/submit[/]\n")
 		return 0
