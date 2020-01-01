@@ -74,7 +74,11 @@ func cmdPluginsPackInstall(c *Ctx) int {
 		return pluginsFail(c, "[dim]"+plugins.PackInstallAbortedMessage()+"[/dim]")
 	}
 	force := boolArg(c, "force")
-	results := plugins.InstallPackPlugins(context.Background(), home.Dir(), pack, resolved, force, c.Stdout)
+	results := plugins.InstallPackPlugins(context.Background(), home.Dir(), pack, resolved, plugins.PackInstallOptions{
+		Force:       force,
+		Interactive: true, // pack install already gated on TTY above
+		AskYes:      func(prompt string) bool { return askYes(c, prompt) },
+	}, c.Stdout)
 	ok, failed := 0, 0
 	for _, r := range results {
 		if r.OK {

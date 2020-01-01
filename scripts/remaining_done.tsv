@@ -179,3 +179,4 @@ skills search	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkil
 skills snapshot import	D-04-109: skills_hub_offline.json + skills_hub_net.json (taps-only / empty / import with skills)
 skills update	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 kanban swarm	D-02-011: testdata/golden/oracle/kanban_swarm.json (TestKanbanSwarmMatchOfficial)
+plugins pack consent/seed	D-04: InstallPackPlugins capability consent + SeedPluginConfig (unit: TestInstallPackPluginsSeedsAndConsentFailClosed)
