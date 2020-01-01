@@ -201,7 +201,7 @@ func TestUpdatePluginRoutesCatalog(t *testing.T) {
 		"name: repinplug\nrepo: https://github.com/TESTONLY/repinplug.git\n"+
 			"sha: "+sha+"\ntier: community\ncategory: tools\ndescription: T\nmaintainer: T\n"), 0o644)
 	t.Setenv("HERMES_PLUGIN_CATALOG", cat)
-	out, moved, err := UpdatePlugin(context.Background(), home, "repinplug", dir, false)
+	out, moved, err := UpdatePlugin(context.Background(), home, "repinplug", dir, UpdatePluginOptions{})
 	if err != nil || moved {
 		t.Fatalf("moved=%v err=%v out=%q", moved, err, out)
 	}
