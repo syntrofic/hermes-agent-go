@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"html"
 	"strings"
+
+	"github.com/syntrofic/hermes-agent-go/internal/rich"
 )
 
 // UpdateKindLabel is official _UPDATE_KIND display for movable rows.
@@ -105,6 +107,38 @@ func PlanUpdateAll(results []CheckResult, installs map[string]map[string]any, ru
 
 func boolPtrTrue(b *bool) bool {
 	return b != nil && *b
+}
+
+// FormatUpdateAllPlanTable is official _print_plan movable table (Rich HEAVY_HEAD).
+func FormatUpdateAllPlanTable(movable []CheckResult) string {
+	t := &rich.Table{
+		Title: UpdateAllPlanTableTitle,
+		Columns: []rich.Column{
+			{Header: "#", Style: "dim"},
+			{Header: "Plugin", Style: "bold"},
+			{Header: "Current"},
+			{Header: "Latest"},
+			{Header: "Update"},
+		},
+	}
+	for i, row := range movable {
+		cur := row.Current
+		if cur == "" {
+			cur = "-"
+		} else if len(cur) > 12 {
+			cur = cur[:12]
+		}
+		latest := row.Latest
+		if latest == "" {
+			latest = "-"
+		} else if len(latest) > 12 {
+			latest = latest[:12]
+		}
+		t.Rows = append(t.Rows, []string{
+			fmt.Sprintf("%d", i+1), row.Name, cur, latest, UpdateKindLabel(row.Klass),
+		})
+	}
+	return t.Render(rich.Width())
 }
 
 // FormatUpdateAllSkipLine is _print_plan / empty-movable skip typography (non-TTY).

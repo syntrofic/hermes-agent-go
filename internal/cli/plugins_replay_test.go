@@ -11,3 +11,4 @@ func TestPluginsInstallMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "p
 func TestPluginsPackMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_pack.json") }
 
 func TestPluginsCatalogRepinMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_catalog_repin.json") }
+func TestPluginsUpdateAllMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_update_all.json") }
