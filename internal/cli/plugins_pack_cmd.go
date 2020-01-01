@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/syntrofic/hermes-agent-go/internal/home"
@@ -66,15 +67,33 @@ func cmdPluginsPackInstall(c *Ctx) int {
 	resolved := plugins.ResolvePackPlugins(pack, nil)
 	plugins.WritePackReview(c.Stdout, pack, resolved)
 
-	// Non-TTY refuse (v1 has no --yes).
 	if !stdoutIsTTY(c.Stdout) {
 		return pluginsFail(c, "[red]Error:[/red] Pack install requires an interactive terminal to review and confirm the pack contents (no --yes in v1).")
 	}
-	// TTY path: still exit 70 until full fan-out lands (capability consent + pinned installs).
-	_ = boolArg(c, "force")
-	_ = pack
-	_ = resolved
-	return notImplemented(c, "plugins pack install")
+	if !askYes(c, plugins.PackInstallConfirmPrompt(len(resolved), pack.Name)) {
+		return pluginsFail(c, "[dim]"+plugins.PackInstallAbortedMessage()+"[/dim]")
+	}
+	force := boolArg(c, "force")
+	results := plugins.InstallPackPlugins(context.Background(), home.Dir(), pack, resolved, force, c.Stdout)
+	ok, failed := 0, 0
+	for _, r := range results {
+		if r.OK {
+			ok++
+		} else {
+			failed++
+		}
+	}
+	fmt.Fprintln(c.Stdout)
+	richOut(c.Stdout, "[bold]"+plugins.PackInstallSummaryLine(pack.Name, ok, failed)+"[/bold]")
+	if ok > 0 {
+		for _, line := range plugins.PackInstallRestartHintLines() {
+			richOut(c.Stdout, "[dim]"+line+"[/dim]")
+		}
+	}
+	if failed > 0 {
+		return 1
+	}
+	return 0
 }
 
 

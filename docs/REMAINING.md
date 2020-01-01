@@ -512,14 +512,14 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins auto-update` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 - [x] `hermes plugins config` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
 - [x] `hermes plugins trust-update-url` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
-- [x] `hermes plugins install` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git URL / owner-repo; catalog bare names deferred)
+- [x] `hermes plugins install` — D-04-005: testdata/golden/oracle/plugins_install.json + plugins_catalog_live.json (TestPluginsInstallMatchOfficial / TestPluginsCatalogLiveMatchOfficial; live catalog + bare-name install)
 - [x] `hermes plugins update` — D-04-005: testdata/golden/oracle/plugins_install.json + plugins_catalog_repin.json + plugins_update_all.json (git pull + catalog re-pin + update-all write path)
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins pack` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; usage refuse)
-- [x] `hermes plugins pack show` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file; HTTPS deferred)
+- [x] `hermes plugins pack show` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file + HTTPS LoadPack via httpx)
 - [x] `hermes plugins pack export` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial)
-- [x] `hermes plugins pack install` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
+- [x] `hermes plugins pack install` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out via InstallPackPlugins)
 
 ### `hermes skills` (0 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
