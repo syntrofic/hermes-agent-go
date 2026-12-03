@@ -102,6 +102,19 @@ func fastapiBoolParse(field, input string) map[string]any {
 	}
 }
 
+func fastapiMissing(field string) map[string]any {
+	return map[string]any{
+		"detail": []any{
+			map[string]any{
+				"type":  "missing",
+				"loc":   []any{"query", field},
+				"msg":   "Field required",
+				"input": nil,
+			},
+		},
+	}
+}
+
 // refuseOtherProfile keeps this slice on the process HERMES_HOME.
 // Official None/""/"current" are the current profile; serving another
 // profile's home is leftover (must not read a real ~/.hermes).

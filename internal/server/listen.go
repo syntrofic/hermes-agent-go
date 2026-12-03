@@ -135,6 +135,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/sessions", s.handleSessions)
 	mux.HandleFunc("/api/sessions/search", s.handleSessionSearch)
 	mux.HandleFunc("/api/sessions/stats", s.handleSessionStats)
+	mux.HandleFunc("/api/sessions/{session_id}/messages/around", s.handleSessionMessagesAround)
 	mux.HandleFunc("/api/sessions/{session_id}/messages", s.handleSessionMessages)
 	mux.HandleFunc("/api/sessions/{session_id}/timeline", s.handleSessionTimeline)
 	mux.HandleFunc("/api/sessions/{session_id}", s.handleSessionDetail)
