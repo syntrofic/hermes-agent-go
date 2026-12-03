@@ -1,0 +1,174 @@
+package cli
+
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/syntrofic/hermes-agent-go/internal/prompt"
+	"github.com/syntrofic/hermes-agent-go/internal/store"
+	"github.com/syntrofic/hermes-agent-go/internal/tools"
+)
+
+func oneshotHome(t *testing.T) string {
+	t.Helper()
+	home := t.TempDir()
+	t.Setenv("HERMES_HOME", home)
+	t.Setenv("HOME", filepath.Join(home, "uh"))
+	if err := os.MkdirAll(filepath.Join(home, "uh"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("TERM", "dumb")
+	t.Setenv("NO_COLOR", "1")
+	t.Setenv("TZ", "UTC")
+	t.Setenv("OPENAI_API_KEY", "sk-test-not-for-logging")
+	if err := os.WriteFile(filepath.Join(home, "config.yaml"), []byte("model: mock-model\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return home
+}
+
+func TestOneshotCLIAgainstMock(t *testing.T) {
+	home := oneshotHome(t)
+	var captured []byte
+	var seenAuth bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/chat/completions" || r.Method != http.MethodPost {
+			t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
+		}
+		if r.Header.Get("Authorization") == "Bearer sk-test-not-for-logging" {
+			seenAuth = true
+		}
+		captured, _ = io.ReadAll(r.Body)
+		w.Header().Set("Content-Type", "text/event-stream")
+		_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"content\":\"MOCK_REPLY\"}}]}\n\n")
+		_, _ = io.WriteString(w, "data: [DONE]\n\n")
+	}))
+	t.Cleanup(srv.Close)
+	t.Setenv("OPENAI_BASE_URL", srv.URL)
+
+	code, so, se := run("-z", "say hi")
+	if code != 0 {
+		t.Fatalf("exit %d stderr=%q stdout=%q", code, se, so)
+	}
+	if so != "MOCK_REPLY\n" {
+		t.Fatalf("stdout %q", so)
+	}
+	if strings.Contains(so, "sk-test") || strings.Contains(se, "sk-test") {
+		t.Fatal("API key leaked to output")
+	}
+	if !seenAuth {
+		t.Error("Authorization header missing")
+	}
+
+	var req struct {
+		Model           string `json:"model"`
+		ReasoningEffort string `json:"reasoning_effort"`
+		Stream          bool   `json:"stream"`
+		StreamOptions   struct {
+			IncludeUsage bool `json:"include_usage"`
+		} `json:"stream_options"`
+		Messages []struct {
+			Role, Content string
+		} `json:"messages"`
+		Tools []tools.OpenAITool `json:"tools"`
+	}
+	if err := json.Unmarshal(captured, &req); err != nil {
+		t.Fatal(err)
+	}
+	if req.Model != "mock-model" || !req.Stream || !req.StreamOptions.IncludeUsage || req.ReasoningEffort != "medium" {
+		t.Errorf("wire scalars %+v %+v", req.Model, req)
+	}
+	if len(req.Messages) != 2 || req.Messages[1].Role != "user" || req.Messages[1].Content != "say hi" {
+		t.Fatalf("messages %+v", req.Messages)
+	}
+	sys := req.Messages[0].Content
+	if req.Messages[0].Role != "system" || !strings.HasPrefix(sys, "You are Hermes Agent, built by Nous Research.") {
+		t.Errorf("system prefix %q", sys[:min(80, len(sys))])
+	}
+	if strings.Contains(sys, prompt.C.SteerChannelNote) && prompt.C.SteerChannelNote != "" {
+		t.Error("oneshot system prompt should omit STEER_CHANNEL_NOTE")
+	}
+	if !strings.Contains(sys, "## Skills") {
+		t.Error("skills index missing from system prompt")
+	}
+	if len(req.Tools) != 18 {
+		t.Errorf("tools %d", len(req.Tools))
+	}
+	wantTools, err := tools.OpenAITools(tools.DefaultOneshotNames)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range wantTools {
+		gb, _ := json.Marshal(req.Tools[i])
+		wb, _ := json.Marshal(wantTools[i])
+		if string(gb) != string(wb) {
+			t.Errorf("live tool %d != official schema %v", i, wantTools[i].Function["name"])
+		}
+	}
+
+	db, err := store.Open(store.DefaultPath(home))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	sessions, err := db.ListSessions()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(sessions) != 1 {
+		t.Fatalf("sessions %d", len(sessions))
+	}
+	s := sessions[0]
+	if s.Model != "mock-model" || s.CreatedSource != "oneshot" || s.Source != "local" {
+		t.Errorf("session meta %+v", s)
+	}
+	if len(s.ID) < len("20060102_150405_abcdef") {
+		t.Errorf("session id %q", s.ID)
+	}
+	msgs, err := db.ListMessages(s.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(msgs) != 2 || msgs[0].Role != "user" || msgs[0].Content != "say hi" || msgs[1].Role != "assistant" || msgs[1].Content != "MOCK_REPLY" {
+		t.Fatalf("messages %+v", msgs)
+	}
+}
+
+func TestChatQueryOneshotNonTTY(t *testing.T) {
+	oneshotHome(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"content\":\"FROM_CHAT\"}}]}\n\n")
+		_, _ = io.WriteString(w, "data: [DONE]\n\n")
+	}))
+	t.Cleanup(srv.Close)
+	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	// run() writes to bytes.Buffer (not a TTY), so -q without --oneshot exits after the answer.
+	code, so, se := run("chat", "-q", "say hi")
+	if code != 0 {
+		t.Fatalf("exit %d stderr=%q", code, se)
+	}
+	if so != "FROM_CHAT\n" {
+		t.Fatalf("stdout %q", so)
+	}
+}
+
+func TestOneshotRequiresBaseURL(t *testing.T) {
+	oneshotHome(t)
+	t.Setenv("OPENAI_BASE_URL", "")
+	code, so, se := run("-z", "say hi")
+	if code != 1 {
+		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
+	}
+	if !strings.Contains(se, "base URL") {
+		t.Errorf("stderr %q", se)
+	}
+	if so != "" {
+		t.Errorf("stdout should be empty, got %q", so)
+	}
+}

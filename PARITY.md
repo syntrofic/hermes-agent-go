@@ -941,7 +941,7 @@
 - [ ] provider `xai` — plugins/model-providers/xai
 - [ ] provider `xiaomi` — plugins/model-providers/xiaomi
 - [ ] provider `zai` — plugins/model-providers/zai
-- [ ] API mode: chat_completions（OpenAI 兼容，流式 SSE，stream_options.include_usage）
+- [x] API mode: chat_completions（P4a oneshot 最小路径：流式 SSE，`stream_options.include_usage`，默认 `reasoning_effort=medium`；无工具循环、无其它 API mode）— `TestCompleteSSE`, `TestOneshotRequestShapeVsGolden`, `TestOneshotCLIAgainstMock`
 - [ ] API mode: anthropic_messages（agent/anthropic_adapter.py）
 - [ ] API mode: codex_responses（agent/codex_responses_adapter.py）
 - [ ] API mode: bedrock（agent/bedrock_adapter.py）
@@ -956,7 +956,8 @@
 ## I. 其余子系统
 
 - [ ] Agent 回合循环 — `run_agent.py::AIAgent`、`agent/turn_*.py`、`agent/conversation_loop.py`
-- [ ] 系统提示词构建（stable/volatile/context）与 golden/prompt_surface/prompts/*.txt 逐字一致 — `agent/`、`tests/ci/test_prompt_surface.py`
+- [x] 系统提示词构建（stable/volatile/context）与 golden/prompt_surface/prompts/*.txt 逐字一致 — **9/9** `TestPromptSurfaceGoldens`（pinned clock/paths + checked-in skills index；live scanner / environment_probe 为长尾）
+- [x] 非交互 oneshot：`hermes -z` 与非 TTY / `--oneshot` / `-Q` 的 `hermes chat -q` 打印最终回复并落盘会话 — 请求形状对照 `chat_request_oneshot.json`（18 tools、stream、reasoning_effort、user `say hi`；system 不要求与 live 捕获或 sectioned snapshot 逐字一致）— `TestOneshotCLIAgainstMock`, `TestChatQueryOneshotNonTTY`, `TestDefaultOneshotToolsMatchGolden`
 - [ ] 技能系统：SKILL.md frontmatter、skills_list/skill_view/skill_manage、skills hub、guard/lint — `tools/skill_*`、`agent/skill_commands.py`、`skills/`(14 个内置分类)
 - [ ] Curator 后台技能维护 — `agent/curator*.py`、`hermes_cli/curator.py`
 - [ ] 记忆：内置 MEMORY.md/USER.md + 外部 memory provider 插件 — `tools/memory_tool*.py`、`plugins/memory`、`agent/memory_manager.py`
