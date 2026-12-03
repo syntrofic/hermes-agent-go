@@ -10,6 +10,12 @@ def enc(v):
     except Exception: return repr(v)
 def dump(p,name):
     d={"prog":p.prog,"description":p.description,"epilog":p.epilog,"usage":p.usage,"add_help":p.add_help,"aliases":[],"actions":[],"groups":[],"subparsers":None,"formatter_class":type(p).__name__ and p.formatter_class.__name__,"prefix_chars":p.prefix_chars,"allow_abbrev":p.allow_abbrev,"parser_class":type(p).__name__,"mutex":[{"required":g.required,"actions":[p._actions.index(a) for a in g._group_actions]} for g in p._mutually_exclusive_groups]}
+    dflt={}; opaque=[]
+    for k,v in p._defaults.items():
+        try: json.dumps(v); dflt[k]=v
+        except Exception: opaque.append(k)
+    d["json_verb"]=getattr(p,"json_verb",None)
+    d["defaults"]=dflt; d["defaults_opaque"]=opaque
     gid={}
     for gi,g in enumerate(p._action_groups):
         d["groups"].append({"title":g.title,"description":g.description,"actions":[id(a) for a in g._group_actions] and [p._actions.index(a) for a in g._group_actions]})

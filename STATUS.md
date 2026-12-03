@@ -6,7 +6,7 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 | Phase | State |
 |---|---|
 | P0 inventory, goldens, PARITY/PLAN, skeleton | done |
-| P1 CLI shell (argparse + command tree) | in progress |
+| P1 CLI shell (argparse + command tree) | **done** (see results below); remaining P1 residue listed in PARITY.md §A |
 | P2–P11 | not started |
 
 ## Inventory summary (upstream v0.23.6)
@@ -21,3 +21,9 @@ See PLAN.md.
 
 ## Parity results
 (see PARITY.md; each check box is only ticked with an automated test)
+
+P1 results (oracle = upstream v0.23.6 run locally, Python 3.14):
+- `--help` of all 444 parser pages: **444/444 byte-identical** at COLUMNS=100, 80 and 60 (`go test ./internal/cli -run TestHelpGolden`).
+- Argument parsing (8,714 generated argv cases: unknown flags, abbreviations, `--opt=val`, choices/type errors, required, mutex, exit codes, stderr/stdout text, parsed namespace): **8,714/8,714 identical** (`TestParseGolden`; differential script `scripts/argparse_diff.py`).
+- `hermes completion bash|zsh|fish`: byte-identical.
+- Not ported yet: command behaviour (every command other than `completion`/`--version`/`--help` exits 70 with a not-implemented message).

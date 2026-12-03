@@ -24,7 +24,7 @@ func helpGolden(t *testing.T, cols, dir string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	files, _ := filepath.Glob("../../testdata/golden/"+dir+"/*.txt")
+	files, _ := filepath.Glob("../../testdata/golden/" + dir + "/*.txt")
 	if len(files) < 400 {
 		t.Fatalf("expected golden help files, got %d", len(files))
 	}

@@ -1,11 +1,11 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/syntrofic/hermes-agent-go/internal/cli"
 )
 
 func main() {
-	fmt.Fprintln(os.Stderr, "hermes (go): not implemented yet")
-	os.Exit(1)
+	os.Exit(cli.Run(os.Args[1:], os.Stdout, os.Stderr))
 }

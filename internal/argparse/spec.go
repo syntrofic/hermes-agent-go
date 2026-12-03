@@ -118,20 +118,22 @@ type MutexGroup struct {
 
 // Parser is an argparse.ArgumentParser.
 type Parser struct {
-	Name           string       `json:"name"`
-	Aliases        []string     `json:"aliases"`
-	Prog           string       `json:"prog"`
-	Description    *string      `json:"description"`
-	Epilog         *string      `json:"epilog"`
-	Usage          *string      `json:"usage"`
-	AddHelp        bool         `json:"add_help"`
-	FormatterClass string       `json:"formatter_class"`
-	PrefixChars    string       `json:"prefix_chars"`
-	AllowAbbrev    bool         `json:"allow_abbrev"`
-	ParserClass    string       `json:"parser_class"`
-	Actions        []*Action    `json:"actions"`
-	Groups         []Group      `json:"groups"`
-	Mutex          []MutexGroup `json:"mutex"`
+	Name           string         `json:"name"`
+	Aliases        []string       `json:"aliases"`
+	Prog           string         `json:"prog"`
+	Description    *string        `json:"description"`
+	Epilog         *string        `json:"epilog"`
+	Usage          *string        `json:"usage"`
+	AddHelp        bool           `json:"add_help"`
+	FormatterClass string         `json:"formatter_class"`
+	PrefixChars    string         `json:"prefix_chars"`
+	AllowAbbrev    bool           `json:"allow_abbrev"`
+	ParserClass    string         `json:"parser_class"`
+	Actions        []*Action      `json:"actions"`
+	Groups         []Group        `json:"groups"`
+	Mutex          []MutexGroup   `json:"mutex"`
+	Defaults       map[string]any `json:"defaults"`
+	JSONVerb       *string        `json:"json_verb"`
 
 	optionActions map[string]*Action
 	optionOrder   []string

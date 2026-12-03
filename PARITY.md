@@ -14,450 +14,459 @@
 
 ## A. CLI 子命令与参数（来源：`hermes_cli/_parser.py`、`hermes_cli/main.py`、各 `hermes_cli/*_cmd.py`；黄金文件 `golden/cli-help/*.txt` 由原版 `--help` 抓取，共 444 页）
 
-- [ ] 根命令 `hermes` 的全局选项与 usage（`golden/cli-help/ROOT.txt`） — -z/--oneshot, -m, --provider, --reasoning, -t, --resume, --continue, --worktree, --skills, --yolo, --tui 等
-- [ ] `hermes acp`  `--help` 输出逐字一致；选项 7 个 — -h, --accept-hooks, --version, --check, --setup, --setup-browser, --yes
-- [ ] `hermes approvals`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes approvals suggest`  `--help` 输出逐字一致；选项 7 个 — -h, --apply, --json, --days, --min-count, --limit, --db
-- [ ] `hermes approvals test`  `--help` 输出逐字一致；选项 3 个 — -h, --env-type, --json
-- [ ] `hermes auth`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth add`  `--help` 输出逐字一致；选项 15 个 — -h, --type, --label, --priority, --api-key, --portal-url, --inference-url, --client-id …
-- [ ] `hermes auth disconnect`  `--help` 输出逐字一致；选项 2 个 — -h, --sub
-- [ ] `hermes auth list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth logout`  `--help` 输出逐字一致；选项 2 个 — -h, --sub
-- [ ] `hermes auth priority`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth refresh`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth reset`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes auth upgrade`  `--help` 输出逐字一致；选项 3 个 — -h, --no-browser, --timeout
-- [ ] `hermes backup`  `--help` 输出逐字一致；选项 5 个 — -h, -o, -q, -l, -k
-- [ ] `hermes browser`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes browser close-profile`  `--help` 输出逐字一致；选项 2 个 — -h, --browser
-- [ ] `hermes browser export-signins`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes bundles`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes bundles create`  `--help` 输出逐字一致；选项 5 个 — -h, --skill, --description, --instruction, --force
-- [ ] `hermes bundles delete`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes bundles list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes bundles reload`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes bundles show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes chat`  `--help` 输出逐字一致；选项 35 个 — -h, -q, --query-file, --oneshot, --image, -m, -t, --reasoning …
-- [ ] `hermes checkpoints`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes checkpoints clear-legacy`  `--help` 输出逐字一致；选项 2 个 — -h, -f
-- [ ] `hermes checkpoints clear`  `--help` 输出逐字一致；选项 2 个 — -h, -f
-- [ ] `hermes checkpoints list`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
-- [ ] `hermes checkpoints prune`  `--help` 输出逐字一致；选项 5 个 — -h, --retention-days, --max-size-mb, --keep-orphans, -f
-- [ ] `hermes checkpoints status`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
-- [ ] `hermes clipboard`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes clipboard image`  `--help` 输出逐字一致；选项 3 个 — -h, --out, --json
-- [ ] `hermes codex-runtime`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes codex-runtime migrate`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, --json
-- [ ] `hermes completion`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes computer-use`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes computer-use doctor`  `--help` 输出逐字一致；选项 4 个 — -h, --include, --skip, --json
-- [ ] `hermes computer-use install`  `--help` 输出逐字一致；选项 2 个 — -h, --upgrade
-- [ ] `hermes computer-use permissions`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes computer-use permissions grant`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes computer-use permissions status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes computer-use screen`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes computer-use screen install`  `--help` 输出逐字一致；选项 2 个 — -h, -y
-- [ ] `hermes computer-use screen start`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes computer-use screen status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes computer-use screen stop`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes computer-use status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config check`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config edit`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config env-path`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config get`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --raw
-- [ ] `hermes config migrate`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config path`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config set`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes config show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes config unset`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes connectors`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes connectors accounts`  `--help` 输出逐字一致；选项 2 个 — -h, --all
-- [ ] `hermes connectors connect`  `--help` 输出逐字一致；选项 4 个 — -h, --alias, --reconnect, --force
-- [ ] `hermes connectors disconnect`  `--help` 输出逐字一致；选项 3 个 — -h, --alias, --yes
-- [ ] `hermes connectors list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes connectors rename`  `--help` 输出逐字一致；选项 2 个 — -h, --to
-- [ ] `hermes console`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes cron`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
-- [ ] `hermes cron cancel`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
-- [ ] `hermes cron create`  `--help` 输出逐字一致；选项 24 个 — -h, --name, --deliver, --failure-deliver, --repeat, --catch-up, --wrap-response, --no-wrap-response …
-- [ ] `hermes cron doctor`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes cron edit`  `--help` 输出逐字一致；选项 31 个 — -h, --schedule, --prompt, --name, --deliver, --failure-deliver, --repeat, --catch-up …
-- [ ] `hermes cron incidents`  `--help` 输出逐字一致；选项 2 个 — -h, --state
-- [ ] `hermes cron list`  `--help` 输出逐字一致；选项 2 个 — -h, --all
-- [ ] `hermes cron notepad`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes cron pause`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes cron remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes cron resume`  `--help` 输出逐字一致；选项 3 个 — -h, --at, --run-now
-- [ ] `hermes cron run`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
-- [ ] `hermes cron runs`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
-- [ ] `hermes cron status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes cron tick`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
-- [ ] `hermes curator`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator adopt`  `--help` 输出逐字一致；选项 4 个 — -h, --all-unmanaged, --dry-run, --yes
-- [ ] `hermes curator archive`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator backup`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
-- [ ] `hermes curator ledger`  `--help` 输出逐字一致；选项 4 个 — -h, --skill, --limit, --compact
-- [ ] `hermes curator list-archived`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator list-unmanaged`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator lock`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator pause`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator pin`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator prune`  `--help` 输出逐字一致；选项 4 个 — -h, --days, -y, --dry-run
-- [ ] `hermes curator purge`  `--help` 输出逐字一致；选项 4 个 — -h, --days, --dry-run, -y
-- [ ] `hermes curator restore`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator resume`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator rollback`  `--help` 输出逐字一致；选项 4 个 — -h, --list, --id, -y
-- [ ] `hermes curator run`  `--help` 输出逐字一致；选项 5 个 — -h, --sync, --background, --dry-run, --consolidate
-- [ ] `hermes curator status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator unlock`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator unpin`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes curator usage`  `--help` 输出逐字一致；选项 4 个 — -h, --sort, --provenance, --json
-- [ ] `hermes dashboard`  `--help` 输出逐字一致；选项 9 个 — -h, --port, --host, --insecure, --skip-build, --isolated, --stop, --status …
-- [ ] `hermes dashboard password`  `--help` 输出逐字一致；选项 3 个 — -h, --username, --password-stdin
-- [ ] `hermes dashboard register`  `--help` 输出逐字一致；选项 4 个 — -h, --name, --redirect-uri, --portal-url
-- [ ] `hermes debug`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes debug delete`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes debug share`  `--help` 输出逐字一致；选项 7 个 — -h, --lines, --expire, --local, -y, --no-redact, --nous
-- [ ] `hermes desktop`  `--help` 输出逐字一致；选项 14 个 — -h, --source, --build-only, --fake-boot, --ignore-existing, --hermes-root, --cwd, --skip-build …
-- [ ] `hermes doctor`  `--help` 输出逐字一致；选项 4 个 — -h, --fix, --live, --ack
-- [ ] `hermes dump`  `--help` 输出逐字一致；选项 2 个 — -h, --show-keys
-- [ ] `hermes egress`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes egress config`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes egress disable`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes egress install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes egress reload`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes egress restart`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes egress setup`  `--help` 输出逐字一致；选项 7 个 — -h, --tunnel-port, --from-bitwarden, --no-bitwarden, --rotate-tokens, --restart, --no-restart
-- [ ] `hermes egress start`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes egress status`  `--help` 输出逐字一致；选项 2 个 — -h, --show-tokens
-- [ ] `hermes egress stop`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes fallback`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes fallback add`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes fallback check`  `--help` 输出逐字一致；选项 3 个 — -h, --live, --json
-- [ ] `hermes fallback clear`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes fallback list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes fallback remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes gateway`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
-- [ ] `hermes gateway attach`  `--help` 输出逐字一致；选项 5 个 — -h, --json, --start, --recover, --timeout
-- [ ] `hermes gateway enroll`  `--help` 输出逐字一致；选项 5 个 — -h, --token, --connector-url, --gateway-id, --wake-url
-- [ ] `hermes gateway ensure`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --timeout
-- [ ] `hermes gateway install`  `--help` 输出逐字一致；选项 10 个 — -h, --force, --system, --run-as-user, --start-now, --no-start-now, --start-on-login, --no-start-on-login …
-- [ ] `hermes gateway list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes gateway migrate-legacy`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, -y
-- [ ] `hermes gateway migrate`  `--help` 输出逐字一致；选项 14 个 — -h, --multiplex, --dry-run, -y, --backends, --json, --apply, --restore …
-- [ ] `hermes gateway restart`  `--help` 输出逐字一致；选项 6 个 — -h, --system, --all, --force, -y, --detach
-- [ ] `hermes gateway run`  `--help` 输出逐字一致；选项 8 个 — -h, -v, -q, --replace, --force, --no-supervise, --external-supervisor, --accept-hooks
-- [ ] `hermes gateway setup`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes gateway start`  `--help` 输出逐字一致；选项 4 个 — -h, --system, --all, --force
-- [ ] `hermes gateway status`  `--help` 输出逐字一致；选项 4 个 — -h, --deep, -l, --system
-- [ ] `hermes gateway stop`  `--help` 输出逐字一致；选项 4 个 — -h, --system, --all, -y
-- [ ] `hermes gateway tickets`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --probe, --serve
-- [ ] `hermes gateway uninstall`  `--help` 输出逐字一致；选项 2 个 — -h, --system
-- [ ] `hermes hooks`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes hooks doctor`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes hooks list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes hooks revoke`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes hooks test`  `--help` 输出逐字一致；选项 3 个 — -h, --for-tool, --payload-file
-- [ ] `hermes import`  `--help` 输出逐字一致；选项 4 个 — -h, --force, --keep-host, --messaging-off
-- [ ] `hermes insights`  `--help` 输出逐字一致；选项 3 个 — -h, --days, --source
-- [ ] `hermes journey`  `--help` 输出逐字一致；选项 8 个 — -h, --reveal, --play, --fps, --width, --height, --no-color, --json
-- [ ] `hermes journey delete`  `--help` 输出逐字一致；选项 2 个 — -h, -y
-- [ ] `hermes journey edit`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes journey list`  `--help` 输出逐字一致；选项 2 个 — -h, --no-color
-- [ ] `hermes kanban`  `--help` 输出逐字一致；选项 2 个 — -h, --board
-- [ ] `hermes kanban archive`  `--help` 输出逐字一致；选项 2 个 — -h, --rm
-- [ ] `hermes kanban assign`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban assignees`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes kanban attach-rm`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban attach`  `--help` 输出逐字一致；选项 4 个 — -h, --content-type, --name, --author
-- [ ] `hermes kanban attachments`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes kanban block`  `--help` 输出逐字一致；选项 3 个 — -h, --ids, --kind
-- [ ] `hermes kanban boards`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban boards create`  `--help` 输出逐字一致；选项 7 个 — -h, --name, --description, --icon, --color, --switch, --default-workdir
-- [ ] `hermes kanban boards export`  `--help` 输出逐字一致；选项 5 个 — -h, -o, --no-attachments, --include-logs, --json
-- [ ] `hermes kanban boards import`  `--help` 输出逐字一致；选项 4 个 — -h, --as, --switch, --json
-- [ ] `hermes kanban boards list`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --all
-- [ ] `hermes kanban boards rename`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban boards rm`  `--help` 输出逐字一致；选项 2 个 — -h, --delete
-- [ ] `hermes kanban boards set-default-workdir`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban boards show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban boards switch`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban claim`  `--help` 输出逐字一致；选项 2 个 — -h, --ttl
-- [ ] `hermes kanban comment`  `--help` 输出逐字一致；选项 3 个 — -h, --author, --max-len
-- [ ] `hermes kanban complete`  `--help` 输出逐字一致；选项 5 个 — -h, --result, --summary, --metadata, --force
-- [ ] `hermes kanban context`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban create`  `--help` 输出逐字一致；选项 23 个 — -h, --body, --body-file, --assignee, --parent, --workspace, --branch, --project …
-- [ ] `hermes kanban daemon`  `--help` 输出逐字一致；选项 6 个 — -h, --interval, --max, --failure-limit, --pidfile, --verbose
-- [ ] `hermes kanban decompose`  `--help` 输出逐字一致；选项 5 个 — -h, --all, --tenant, --author, --json
-- [ ] `hermes kanban diagnostics`  `--help` 输出逐字一致；选项 4 个 — -h, --severity, --task, --json
-- [ ] `hermes kanban dispatch`  `--help` 输出逐字一致；选项 5 个 — -h, --dry-run, --max, --failure-limit, --json
-- [ ] `hermes kanban edit`  `--help` 输出逐字一致；选项 7 个 — -h, --title, --body, --priority, --result, --summary, --metadata
-- [ ] `hermes kanban gc`  `--help` 输出逐字一致；选项 3 个 — -h, --event-retention-days, --log-retention-days
-- [ ] `hermes kanban heartbeat`  `--help` 输出逐字一致；选项 2 个 — -h, --note
-- [ ] `hermes kanban init`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban link`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban list`  `--help` 输出逐字一致；选项 11 个 — -h, --mine, --assignee, --status, --tenant, --session, --archived, --json …
-- [ ] `hermes kanban log`  `--help` 输出逐字一致；选项 2 个 — -h, --tail
-- [ ] `hermes kanban notify-list`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes kanban notify-subscribe`  `--help` 输出逐字一致；选项 11 个 — -h, --platform, --chat-id, --thread-id, --user-id, --user-id-alt, --chat-type, --parent-chat-id …
-- [ ] `hermes kanban notify-unsubscribe`  `--help` 输出逐字一致；选项 4 个 — -h, --platform, --chat-id, --thread-id
-- [ ] `hermes kanban promote`  `--help` 输出逐字一致；选项 4 个 — -h, --ids, --dry-run, --json
-- [ ] `hermes kanban reassign`  `--help` 输出逐字一致；选项 3 个 — -h, --reclaim, --reason
-- [ ] `hermes kanban reclaim`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
-- [ ] `hermes kanban reopen-review`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
-- [ ] `hermes kanban repair`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes kanban request-changes`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban request-review`  `--help` 输出逐字一致；选项 5 个 — -h, --summary, --reviewer, --metadata, --force
-- [ ] `hermes kanban runs`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --state-type, --state-name
-- [ ] `hermes kanban schedule`  `--help` 输出逐字一致；选项 2 个 — -h, --ids
-- [ ] `hermes kanban set-model`  `--help` 输出逐字一致；选项 2 个 — -h, --provider
-- [ ] `hermes kanban show`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --state-type, --state-name
-- [ ] `hermes kanban specify`  `--help` 输出逐字一致；选项 5 个 — -h, --all, --tenant, --author, --json
-- [ ] `hermes kanban stats`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes kanban swarm`  `--help` 输出逐字一致；选项 9 个 — -h, --worker, --verifier, --synthesizer, --tenant, --priority, --created-by, --idempotency-key …
-- [ ] `hermes kanban tail`  `--help` 输出逐字一致；选项 2 个 — -h, --interval
-- [ ] `hermes kanban unblock`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
-- [ ] `hermes kanban unlink`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes kanban watch`  `--help` 输出逐字一致；选项 5 个 — -h, --assignee, --tenant, --kinds, --interval
-- [ ] `hermes logout`  `--help` 输出逐字一致；选项 2 个 — -h, --provider
-- [ ] `hermes logs`  `--help` 输出逐字一致；选项 7 个 — -h, -n, -f, --level, --session, --since, --component
-- [ ] `hermes lsp`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes lsp install-all`  `--help` 输出逐字一致；选项 2 个 — -h, --include-manual
-- [ ] `hermes lsp install`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes lsp list`  `--help` 输出逐字一致；选项 2 个 — -h, --installed-only
-- [ ] `hermes lsp restart`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes lsp status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes lsp which`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp add`  `--help` 输出逐字一致；选项 8 个 — -h, --url, --command, --args, --auth, --preset, --connect-timeout, --env
-- [ ] `hermes mcp catalog`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp configure`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp install`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp login`  `--help` 输出逐字一致；选项 2 个 — -h, --flow
-- [ ] `hermes mcp picker`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp reauth`  `--help` 输出逐字一致；选项 2 个 — -h, --all
-- [ ] `hermes mcp remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes mcp test`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes memory`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes memory off`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes memory reset`  `--help` 输出逐字一致；选项 3 个 — -h, --yes, --target
-- [ ] `hermes memory setup`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes memory status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes migrate`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes migrate claude-code`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
-- [ ] `hermes migrate codex`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
-- [ ] `hermes migrate cursor`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
-- [ ] `hermes migrate grok-bot`  `--help` 输出逐字一致；选项 7 个 — -h, --source, --dry-run, --overwrite, -y, --activate-routines, --bot
-- [ ] `hermes migrate openbot`  `--help` 输出逐字一致；选项 7 个 — -h, --source, --dry-run, --overwrite, -y, --activate-routines, --bot
-- [ ] `hermes migrate openclaw`  `--help` 输出逐字一致；选项 6 个 — -h, --source, --dry-run, --overwrite, -y, --migrate-secrets
-- [ ] `hermes migrate relay`  `--help` 输出逐字一致；选项 3 个 — -h, --all-profiles, --no-validate
-- [ ] `hermes migrate xai`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --no-backup
-- [ ] `hermes moa`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes moa configure`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes moa delete`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes moa list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes model`  `--help` 输出逐字一致；选项 10 个 — -h, --refresh, --portal-url, --inference-url, --client-id, --scope, --no-browser, --timeout …
-- [ ] `hermes monitoring`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes monitoring status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pairing`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pairing approve`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pairing clear-pending`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pairing list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pairing revoke`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pause`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
-- [ ] `hermes peer`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes peer add`  `--help` 输出逐字一致；选项 4 个 — -h, --url, --key, --note
-- [ ] `hermes peer dm`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes peer list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes peer remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes peer run`  `--help` 输出逐字一致；选项 3 个 — -h, --idempotency-key, --json
-- [ ] `hermes peer status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes peer stop`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes pets`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pets doctor`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pets install`  `--help` 输出逐字一致；选项 3 个 — -h, --force, --select
-- [ ] `hermes pets list`  `--help` 输出逐字一致；选项 3 个 — -h, --installed, --limit
-- [ ] `hermes pets off`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pets remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pets scale`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pets select`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes pets show`  `--help` 输出逐字一致；选项 6 个 — -h, --state, --cycle, --once, --mode, --scale
-- [ ] `hermes plugins`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins adopt`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins auto-update`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins browse`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins capabilities`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins check-updates`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes plugins config`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins disable`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins doctor`  `--help` 输出逐字一致；选项 2 个 — -h, --ci
-- [ ] `hermes plugins enable`  `--help` 输出逐字一致；选项 3 个 — -h, --allow-tool-override, --no-allow-tool-override
-- [ ] `hermes plugins idle-tasks`  `--help` 输出逐字一致；选项 3 个 — -h, --pause, --resume
-- [ ] `hermes plugins install`  `--help` 输出逐字一致；选项 8 个 — -h, --force, --ref, --allow-removed, --no-deps, --yes-deps, --enable, --no-enable
-- [ ] `hermes plugins list`  `--help` 输出逐字一致；选项 6 个 — -h, --enabled, --user, --no-bundled, --plain, --json
-- [ ] `hermes plugins pack`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins pack export`  `--help` 输出逐字一致；选项 3 个 — -h, --enabled-only, --name
-- [ ] `hermes plugins pack install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes plugins pack show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins search`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes plugins show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins trust-update-url`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes plugins update`  `--help` 输出逐字一致；选项 3 个 — -h, --yes, --force
-- [ ] `hermes plugins validate`  `--help` 输出逐字一致；选项 3 个 — -h, --install-deps, --json
-- [ ] `hermes portal`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes portal info`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes portal login`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes portal open`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes portal tools`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile alias`  `--help` 输出逐字一致；选项 3 个 — -h, --remove, --name
-- [ ] `hermes profile create`  `--help` 输出逐字一致；选项 11 个 — -h, --clone, --clone-all, --clone-from, --clone-channels, --sync-imports, --no-alias, --isolated-auth …
-- [ ] `hermes profile delete`  `--help` 输出逐字一致；选项 2 个 — -h, -y
-- [ ] `hermes profile describe`  `--help` 输出逐字一致；选项 5 个 — -h, --text, --auto, --overwrite, --all
-- [ ] `hermes profile export`  `--help` 输出逐字一致；选项 2 个 — -h, -o
-- [ ] `hermes profile import`  `--help` 输出逐字一致；选项 2 个 — -h, --name
-- [ ] `hermes profile info`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile install`  `--help` 输出逐字一致；选项 5 个 — -h, --name, --alias, --force, -y
-- [ ] `hermes profile list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile migrate-identity`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile purge-identity`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile rename`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes profile update`  `--help` 输出逐字一致；选项 3 个 — -h, --force-config, -y
-- [ ] `hermes profile use`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project add-folder`  `--help` 输出逐字一致；选项 3 个 — -h, --label, --primary
-- [ ] `hermes project archive`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project bind-board`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project create`  `--help` 输出逐字一致；选项 8 个 — -h, --slug, --primary, --description, --icon, --color, --board, --use
-- [ ] `hermes project list`  `--help` 输出逐字一致；选项 2 个 — -h, --all
-- [ ] `hermes project remove-folder`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project rename`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project restore`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project set-primary`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project show`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes project use`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes prompt-size`  `--help` 输出逐字一致；选项 3 个 — -h, --platform, --json
-- [ ] `hermes proxy`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes proxy providers`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes proxy start`  `--help` 输出逐字一致；选项 4 个 — -h, --provider, --host, --port
-- [ ] `hermes proxy status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes resume`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets bitwarden`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets bitwarden disable`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets bitwarden install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes secrets bitwarden setup`  `--help` 输出逐字一致；选项 4 个 — -h, --project-id, --access-token, --server-url
-- [ ] `hermes secrets bitwarden status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets bitwarden sync`  `--help` 输出逐字一致；选项 2 个 — -h, --apply
-- [ ] `hermes secrets bitwarden token`  `--help` 输出逐字一致；选项 3 个 — -h, --access-token, --no-verify
-- [ ] `hermes secrets onepassword`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets onepassword disable`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets onepassword remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets onepassword set`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets onepassword setup`  `--help` 输出逐字一致；选项 5 个 — -h, --account, --token-env, --token, --binary-path
-- [ ] `hermes secrets onepassword status`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes secrets onepassword sync`  `--help` 输出逐字一致；选项 2 个 — -h, --apply
-- [ ] `hermes secrets onepassword token`  `--help` 输出逐字一致；选项 3 个 — -h, --token, --no-verify
-- [ ] `hermes security`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes security audit`  `--help` 输出逐字一致；选项 6 个 — -h, --json, --fail-on, --skip-venv, --skip-plugins, --skip-mcp
-- [ ] `hermes send`  `--help` 输出逐字一致；选项 8 个 — -h, -t, -f, -s, --mention, -l, -q, --json
-- [ ] `hermes serve`  `--help` 输出逐字一致；选项 10 个 — -h, --port, --host, --insecure, --skip-build, --isolated, --stop, --status …
-- [ ] `hermes sessions`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes sessions adopt`  `--help` 输出逐字一致；选项 2 个 — -h, --dry-run
-- [ ] `hermes sessions archive`  `--help` 输出逐字一致；选项 26 个 — -h, --older-than, --newer-than, --before, --after, --source, --title, --end-reason …
-- [ ] `hermes sessions browse`  `--help` 输出逐字一致；选项 4 个 — -h, --source, --limit, --all
-- [ ] `hermes sessions clean-markers`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, --no-backup
-- [ ] `hermes sessions delete`  `--help` 输出逐字一致；选项 2 个 — -h, --yes
-- [ ] `hermes sessions discard`  `--help` 输出逐字一致；选项 3 个 — -h, --admission, --yes
-- [ ] `hermes sessions export`  `--help` 输出逐字一致；选项 35 个 — -h, --format, --upload, --public, --no-redact, --only, --session-id, --older-than …
-- [ ] `hermes sessions import`  `--help` 输出逐字一致；选项 2 个 — -h, --from
-- [ ] `hermes sessions list`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --all, --limit, --workspace
-- [ ] `hermes sessions optimize-storage`  `--help` 输出逐字一致；选项 4 个 — -h, --no-vacuum, --yes, --force
-- [ ] `hermes sessions optimize`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes sessions pin`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes sessions pinned`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes sessions prune`  `--help` 输出逐字一致；选项 29 个 — -h, --older-than, --newer-than, --before, --after, --source, --title, --end-reason …
-- [ ] `hermes sessions recover`  `--help` 输出逐字一致；选项 8 个 — -h, --source, --output, --inspect-only, --work-dir, --chunk-size, --allow-partial, --report
-- [ ] `hermes sessions refresh-prompts`  `--help` 输出逐字一致；选项 3 个 — -h, --session, --json
-- [ ] `hermes sessions rename`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes sessions repair-profiles`  `--help` 输出逐字一致；选项 5 个 — -h, --apply, --json, --yes, --legacy-main
-- [ ] `hermes sessions repair-prompts`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --json
-- [ ] `hermes sessions repair-routing`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --max-gap-seconds
-- [ ] `hermes sessions repair`  `--help` 输出逐字一致；选项 3 个 — -h, --check-only, --no-backup
-- [ ] `hermes sessions retitle-skills`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --limit
-- [ ] `hermes sessions set-journal-mode`  `--help` 输出逐字一致；选项 3 个 — -h, --db, --force
-- [ ] `hermes sessions stats`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes sessions unpin`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes setup`  `--help` 输出逐字一致；选项 6 个 — -h, --non-interactive, --reset, --reconfigure, --quick, --portal
-- [ ] `hermes skills`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills audit`  `--help` 输出逐字一致；选项 2 个 — -h, --deep
-- [ ] `hermes skills browse`  `--help` 输出逐字一致；选项 4 个 — -h, --page, --size, --source
-- [ ] `hermes skills check`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills config`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills diff`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills inspect`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills install`  `--help` 输出逐字一致；选项 5 个 — -h, --category, --name, --force, --yes
-- [ ] `hermes skills list-modified`  `--help` 输出逐字一致；选项 2 个 — -h, --json
-- [ ] `hermes skills list`  `--help` 输出逐字一致；选项 3 个 — -h, --source, --enabled-only
-- [ ] `hermes skills opt-in`  `--help` 输出逐字一致；选项 2 个 — -h, --sync
-- [ ] `hermes skills opt-out`  `--help` 输出逐字一致；选项 3 个 — -h, --remove, --yes
-- [ ] `hermes skills publish`  `--help` 输出逐字一致；选项 3 个 — -h, --to, --repo
-- [ ] `hermes skills repair-official`  `--help` 输出逐字一致；选项 3 个 — -h, --restore, --yes
-- [ ] `hermes skills reset`  `--help` 输出逐字一致；选项 3 个 — -h, --restore, --yes
-- [ ] `hermes skills search`  `--help` 输出逐字一致；选项 4 个 — -h, --source, --limit, --json
-- [ ] `hermes skills snapshot`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills snapshot export`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills snapshot import`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes skills tap`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills tap add`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills tap list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills tap remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills trust`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills uninstall`  `--help` 输出逐字一致；选项 2 个 — -h, --yes
-- [ ] `hermes skills untrust`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skills update`  `--help` 输出逐字一致；选项 2 个 — -h, --force
-- [ ] `hermes skin`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skin list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes skin set`  `--help` 输出逐字一致；选项 2 个 — -h, --skin
-- [ ] `hermes skin use`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes slack`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes slack manifest`  `--help` 输出逐字一致；选项 9 个 — -h, --write, --name, --description, --long-description, --long-description-file, --slashes-only, --no-assistant …
-- [ ] `hermes status`  `--help` 输出逐字一致；选项 3 个 — -h, --full, --deep
-- [ ] `hermes tools`  `--help` 输出逐字一致；选项 2 个 — -h, --summary
-- [ ] `hermes tools disable`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
-- [ ] `hermes tools enable`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
-- [ ] `hermes tools list`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
-- [ ] `hermes tools post-setup`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes uninstall`  `--help` 输出逐字一致；选项 7 个 — -h, --full, --gui, --data, --gui-summary, --yes, --dry-run
-- [ ] `hermes update`  `--help` 输出逐字一致；选项 17 个 — -h, --gateway, --check, --plan, --list-venv-holders, --no-backup, --backup, --yes …
-- [ ] `hermes usage`  `--help` 输出逐字一致；选项 3 个 — -h, --provider, --json
-- [ ] `hermes vault`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes vault add`  `--help` 输出逐字一致；选项 2 个 — -h, --kind
-- [ ] `hermes vault key`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes vault key migrate`  `--help` 输出逐字一致；选项 2 个 — -h, --to
-- [ ] `hermes vault list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes vault rm`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes vault sources`  `--help` 输出逐字一致；选项 3 个 — -h, --disable, --enable
-- [ ] `hermes verify`  `--help` 输出逐字一致；选项 9 个 — -h, --detect-only, --save, --skip-start, --phase, --port, --timeout, --ready-timeout …
-- [ ] `hermes webapp`  `--help` 输出逐字一致；选项 7 个 — -h, --no-open, --force-build, --skip-build, --build-only, --status, --sign-out
-- [ ] `hermes webhook`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes webhook list`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes webhook remove`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes webhook subscribe`  `--help` 输出逐字一致；选项 14 个 — -h, --prompt, --events, --description, --skills, --deliver, --deliver-chat-id, --secret …
-- [ ] `hermes webhook test`  `--help` 输出逐字一致；选项 2 个 — -h, --payload
-- [ ] `hermes whatsapp-cloud`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes whatsapp`  `--help` 输出逐字一致；选项 2 个 — -h, --passkey-browser
-- [ ] `hermes worktree`  `--help` 输出逐字一致；选项 1 个 — -h
-- [ ] `hermes worktree list`  `--help` 输出逐字一致；选项 4 个 — -h, --repo, --json, --older-than
-- [ ] `hermes worktree prune`  `--help` 输出逐字一致；选项 7 个 — -h, --repo, --json, --older-than, --dry-run, --trees-only, --branches-only
-- [ ] `hermes worktree restore`  `--help` 输出逐字一致；选项 3 个 — -h, --path, --repo
+- [x] 根命令 `hermes` 的全局选项与 usage（`golden/cli-help/ROOT.txt`） — -z/--oneshot, -m, --provider, --reasoning, -t, --resume, --continue, --worktree, --skills, --yolo, --tui 等
+- [x] `hermes acp`  `--help` 输出逐字一致；选项 7 个 — -h, --accept-hooks, --version, --check, --setup, --setup-browser, --yes
+- [x] `hermes approvals`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes approvals suggest`  `--help` 输出逐字一致；选项 7 个 — -h, --apply, --json, --days, --min-count, --limit, --db
+- [x] `hermes approvals test`  `--help` 输出逐字一致；选项 3 个 — -h, --env-type, --json
+- [x] `hermes auth`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth add`  `--help` 输出逐字一致；选项 15 个 — -h, --type, --label, --priority, --api-key, --portal-url, --inference-url, --client-id …
+- [x] `hermes auth disconnect`  `--help` 输出逐字一致；选项 2 个 — -h, --sub
+- [x] `hermes auth list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth logout`  `--help` 输出逐字一致；选项 2 个 — -h, --sub
+- [x] `hermes auth priority`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth refresh`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth reset`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes auth upgrade`  `--help` 输出逐字一致；选项 3 个 — -h, --no-browser, --timeout
+- [x] `hermes backup`  `--help` 输出逐字一致；选项 5 个 — -h, -o, -q, -l, -k
+- [x] `hermes browser`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes browser close-profile`  `--help` 输出逐字一致；选项 2 个 — -h, --browser
+- [x] `hermes browser export-signins`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes bundles`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes bundles create`  `--help` 输出逐字一致；选项 5 个 — -h, --skill, --description, --instruction, --force
+- [x] `hermes bundles delete`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes bundles list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes bundles reload`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes bundles show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes chat`  `--help` 输出逐字一致；选项 35 个 — -h, -q, --query-file, --oneshot, --image, -m, -t, --reasoning …
+- [x] `hermes checkpoints`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes checkpoints clear-legacy`  `--help` 输出逐字一致；选项 2 个 — -h, -f
+- [x] `hermes checkpoints clear`  `--help` 输出逐字一致；选项 2 个 — -h, -f
+- [x] `hermes checkpoints list`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
+- [x] `hermes checkpoints prune`  `--help` 输出逐字一致；选项 5 个 — -h, --retention-days, --max-size-mb, --keep-orphans, -f
+- [x] `hermes checkpoints status`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
+- [x] `hermes clipboard`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes clipboard image`  `--help` 输出逐字一致；选项 3 个 — -h, --out, --json
+- [x] `hermes codex-runtime`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes codex-runtime migrate`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, --json
+- [x] `hermes completion`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes computer-use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes computer-use doctor`  `--help` 输出逐字一致；选项 4 个 — -h, --include, --skip, --json
+- [x] `hermes computer-use install`  `--help` 输出逐字一致；选项 2 个 — -h, --upgrade
+- [x] `hermes computer-use permissions`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes computer-use permissions grant`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes computer-use permissions status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes computer-use screen`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes computer-use screen install`  `--help` 输出逐字一致；选项 2 个 — -h, -y
+- [x] `hermes computer-use screen start`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes computer-use screen status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes computer-use screen stop`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes computer-use status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config check`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config edit`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config env-path`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config get`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --raw
+- [x] `hermes config migrate`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config path`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config set`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes config show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes config unset`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes connectors`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes connectors accounts`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [x] `hermes connectors connect`  `--help` 输出逐字一致；选项 4 个 — -h, --alias, --reconnect, --force
+- [x] `hermes connectors disconnect`  `--help` 输出逐字一致；选项 3 个 — -h, --alias, --yes
+- [x] `hermes connectors list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes connectors rename`  `--help` 输出逐字一致；选项 2 个 — -h, --to
+- [x] `hermes console`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes cron`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [x] `hermes cron cancel`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [x] `hermes cron create`  `--help` 输出逐字一致；选项 24 个 — -h, --name, --deliver, --failure-deliver, --repeat, --catch-up, --wrap-response, --no-wrap-response …
+- [x] `hermes cron doctor`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes cron edit`  `--help` 输出逐字一致；选项 31 个 — -h, --schedule, --prompt, --name, --deliver, --failure-deliver, --repeat, --catch-up …
+- [x] `hermes cron incidents`  `--help` 输出逐字一致；选项 2 个 — -h, --state
+- [x] `hermes cron list`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [x] `hermes cron notepad`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes cron pause`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes cron remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes cron resume`  `--help` 输出逐字一致；选项 3 个 — -h, --at, --run-now
+- [x] `hermes cron run`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [x] `hermes cron runs`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
+- [x] `hermes cron status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes cron tick`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [x] `hermes curator`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator adopt`  `--help` 输出逐字一致；选项 4 个 — -h, --all-unmanaged, --dry-run, --yes
+- [x] `hermes curator archive`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator backup`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [x] `hermes curator ledger`  `--help` 输出逐字一致；选项 4 个 — -h, --skill, --limit, --compact
+- [x] `hermes curator list-archived`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator list-unmanaged`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator lock`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator pause`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator pin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator prune`  `--help` 输出逐字一致；选项 4 个 — -h, --days, -y, --dry-run
+- [x] `hermes curator purge`  `--help` 输出逐字一致；选项 4 个 — -h, --days, --dry-run, -y
+- [x] `hermes curator restore`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator resume`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator rollback`  `--help` 输出逐字一致；选项 4 个 — -h, --list, --id, -y
+- [x] `hermes curator run`  `--help` 输出逐字一致；选项 5 个 — -h, --sync, --background, --dry-run, --consolidate
+- [x] `hermes curator status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator unlock`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator unpin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes curator usage`  `--help` 输出逐字一致；选项 4 个 — -h, --sort, --provenance, --json
+- [x] `hermes dashboard`  `--help` 输出逐字一致；选项 9 个 — -h, --port, --host, --insecure, --skip-build, --isolated, --stop, --status …
+- [x] `hermes dashboard password`  `--help` 输出逐字一致；选项 3 个 — -h, --username, --password-stdin
+- [x] `hermes dashboard register`  `--help` 输出逐字一致；选项 4 个 — -h, --name, --redirect-uri, --portal-url
+- [x] `hermes debug`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes debug delete`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes debug share`  `--help` 输出逐字一致；选项 7 个 — -h, --lines, --expire, --local, -y, --no-redact, --nous
+- [x] `hermes desktop`  `--help` 输出逐字一致；选项 14 个 — -h, --source, --build-only, --fake-boot, --ignore-existing, --hermes-root, --cwd, --skip-build …
+- [x] `hermes doctor`  `--help` 输出逐字一致；选项 4 个 — -h, --fix, --live, --ack
+- [x] `hermes dump`  `--help` 输出逐字一致；选项 2 个 — -h, --show-keys
+- [x] `hermes egress`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes egress config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes egress disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes egress install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes egress reload`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes egress restart`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes egress setup`  `--help` 输出逐字一致；选项 7 个 — -h, --tunnel-port, --from-bitwarden, --no-bitwarden, --rotate-tokens, --restart, --no-restart
+- [x] `hermes egress start`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes egress status`  `--help` 输出逐字一致；选项 2 个 — -h, --show-tokens
+- [x] `hermes egress stop`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes fallback`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes fallback add`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes fallback check`  `--help` 输出逐字一致；选项 3 个 — -h, --live, --json
+- [x] `hermes fallback clear`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes fallback list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes fallback remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes gateway`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [x] `hermes gateway attach`  `--help` 输出逐字一致；选项 5 个 — -h, --json, --start, --recover, --timeout
+- [x] `hermes gateway enroll`  `--help` 输出逐字一致；选项 5 个 — -h, --token, --connector-url, --gateway-id, --wake-url
+- [x] `hermes gateway ensure`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --timeout
+- [x] `hermes gateway install`  `--help` 输出逐字一致；选项 10 个 — -h, --force, --system, --run-as-user, --start-now, --no-start-now, --start-on-login, --no-start-on-login …
+- [x] `hermes gateway list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes gateway migrate-legacy`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, -y
+- [x] `hermes gateway migrate`  `--help` 输出逐字一致；选项 14 个 — -h, --multiplex, --dry-run, -y, --backends, --json, --apply, --restore …
+- [x] `hermes gateway restart`  `--help` 输出逐字一致；选项 6 个 — -h, --system, --all, --force, -y, --detach
+- [x] `hermes gateway run`  `--help` 输出逐字一致；选项 8 个 — -h, -v, -q, --replace, --force, --no-supervise, --external-supervisor, --accept-hooks
+- [x] `hermes gateway setup`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes gateway start`  `--help` 输出逐字一致；选项 4 个 — -h, --system, --all, --force
+- [x] `hermes gateway status`  `--help` 输出逐字一致；选项 4 个 — -h, --deep, -l, --system
+- [x] `hermes gateway stop`  `--help` 输出逐字一致；选项 4 个 — -h, --system, --all, -y
+- [x] `hermes gateway tickets`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --probe, --serve
+- [x] `hermes gateway uninstall`  `--help` 输出逐字一致；选项 2 个 — -h, --system
+- [x] `hermes hooks`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes hooks doctor`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes hooks list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes hooks revoke`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes hooks test`  `--help` 输出逐字一致；选项 3 个 — -h, --for-tool, --payload-file
+- [x] `hermes import`  `--help` 输出逐字一致；选项 4 个 — -h, --force, --keep-host, --messaging-off
+- [x] `hermes insights`  `--help` 输出逐字一致；选项 3 个 — -h, --days, --source
+- [x] `hermes journey`  `--help` 输出逐字一致；选项 8 个 — -h, --reveal, --play, --fps, --width, --height, --no-color, --json
+- [x] `hermes journey delete`  `--help` 输出逐字一致；选项 2 个 — -h, -y
+- [x] `hermes journey edit`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes journey list`  `--help` 输出逐字一致；选项 2 个 — -h, --no-color
+- [x] `hermes kanban`  `--help` 输出逐字一致；选项 2 个 — -h, --board
+- [x] `hermes kanban archive`  `--help` 输出逐字一致；选项 2 个 — -h, --rm
+- [x] `hermes kanban assign`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban assignees`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes kanban attach-rm`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban attach`  `--help` 输出逐字一致；选项 4 个 — -h, --content-type, --name, --author
+- [x] `hermes kanban attachments`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes kanban block`  `--help` 输出逐字一致；选项 3 个 — -h, --ids, --kind
+- [x] `hermes kanban boards`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban boards create`  `--help` 输出逐字一致；选项 7 个 — -h, --name, --description, --icon, --color, --switch, --default-workdir
+- [x] `hermes kanban boards export`  `--help` 输出逐字一致；选项 5 个 — -h, -o, --no-attachments, --include-logs, --json
+- [x] `hermes kanban boards import`  `--help` 输出逐字一致；选项 4 个 — -h, --as, --switch, --json
+- [x] `hermes kanban boards list`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --all
+- [x] `hermes kanban boards rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban boards rm`  `--help` 输出逐字一致；选项 2 个 — -h, --delete
+- [x] `hermes kanban boards set-default-workdir`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban boards show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban boards switch`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban claim`  `--help` 输出逐字一致；选项 2 个 — -h, --ttl
+- [x] `hermes kanban comment`  `--help` 输出逐字一致；选项 3 个 — -h, --author, --max-len
+- [x] `hermes kanban complete`  `--help` 输出逐字一致；选项 5 个 — -h, --result, --summary, --metadata, --force
+- [x] `hermes kanban context`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban create`  `--help` 输出逐字一致；选项 23 个 — -h, --body, --body-file, --assignee, --parent, --workspace, --branch, --project …
+- [x] `hermes kanban daemon`  `--help` 输出逐字一致；选项 6 个 — -h, --interval, --max, --failure-limit, --pidfile, --verbose
+- [x] `hermes kanban decompose`  `--help` 输出逐字一致；选项 5 个 — -h, --all, --tenant, --author, --json
+- [x] `hermes kanban diagnostics`  `--help` 输出逐字一致；选项 4 个 — -h, --severity, --task, --json
+- [x] `hermes kanban dispatch`  `--help` 输出逐字一致；选项 5 个 — -h, --dry-run, --max, --failure-limit, --json
+- [x] `hermes kanban edit`  `--help` 输出逐字一致；选项 7 个 — -h, --title, --body, --priority, --result, --summary, --metadata
+- [x] `hermes kanban gc`  `--help` 输出逐字一致；选项 3 个 — -h, --event-retention-days, --log-retention-days
+- [x] `hermes kanban heartbeat`  `--help` 输出逐字一致；选项 2 个 — -h, --note
+- [x] `hermes kanban init`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban link`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban list`  `--help` 输出逐字一致；选项 11 个 — -h, --mine, --assignee, --status, --tenant, --session, --archived, --json …
+- [x] `hermes kanban log`  `--help` 输出逐字一致；选项 2 个 — -h, --tail
+- [x] `hermes kanban notify-list`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes kanban notify-subscribe`  `--help` 输出逐字一致；选项 11 个 — -h, --platform, --chat-id, --thread-id, --user-id, --user-id-alt, --chat-type, --parent-chat-id …
+- [x] `hermes kanban notify-unsubscribe`  `--help` 输出逐字一致；选项 4 个 — -h, --platform, --chat-id, --thread-id
+- [x] `hermes kanban promote`  `--help` 输出逐字一致；选项 4 个 — -h, --ids, --dry-run, --json
+- [x] `hermes kanban reassign`  `--help` 输出逐字一致；选项 3 个 — -h, --reclaim, --reason
+- [x] `hermes kanban reclaim`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [x] `hermes kanban reopen-review`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [x] `hermes kanban repair`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes kanban request-changes`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban request-review`  `--help` 输出逐字一致；选项 5 个 — -h, --summary, --reviewer, --metadata, --force
+- [x] `hermes kanban runs`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --state-type, --state-name
+- [x] `hermes kanban schedule`  `--help` 输出逐字一致；选项 2 个 — -h, --ids
+- [x] `hermes kanban set-model`  `--help` 输出逐字一致；选项 2 个 — -h, --provider
+- [x] `hermes kanban show`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --state-type, --state-name
+- [x] `hermes kanban specify`  `--help` 输出逐字一致；选项 5 个 — -h, --all, --tenant, --author, --json
+- [x] `hermes kanban stats`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes kanban swarm`  `--help` 输出逐字一致；选项 9 个 — -h, --worker, --verifier, --synthesizer, --tenant, --priority, --created-by, --idempotency-key …
+- [x] `hermes kanban tail`  `--help` 输出逐字一致；选项 2 个 — -h, --interval
+- [x] `hermes kanban unblock`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [x] `hermes kanban unlink`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes kanban watch`  `--help` 输出逐字一致；选项 5 个 — -h, --assignee, --tenant, --kinds, --interval
+- [x] `hermes logout`  `--help` 输出逐字一致；选项 2 个 — -h, --provider
+- [x] `hermes logs`  `--help` 输出逐字一致；选项 7 个 — -h, -n, -f, --level, --session, --since, --component
+- [x] `hermes lsp`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes lsp install-all`  `--help` 输出逐字一致；选项 2 个 — -h, --include-manual
+- [x] `hermes lsp install`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes lsp list`  `--help` 输出逐字一致；选项 2 个 — -h, --installed-only
+- [x] `hermes lsp restart`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes lsp status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes lsp which`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp add`  `--help` 输出逐字一致；选项 8 个 — -h, --url, --command, --args, --auth, --preset, --connect-timeout, --env
+- [x] `hermes mcp catalog`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp configure`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp install`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp login`  `--help` 输出逐字一致；选项 2 个 — -h, --flow
+- [x] `hermes mcp picker`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp reauth`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [x] `hermes mcp remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes mcp test`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes memory`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes memory off`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes memory reset`  `--help` 输出逐字一致；选项 3 个 — -h, --yes, --target
+- [x] `hermes memory setup`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes memory status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes migrate`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes migrate claude-code`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
+- [x] `hermes migrate codex`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
+- [x] `hermes migrate cursor`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
+- [x] `hermes migrate grok-bot`  `--help` 输出逐字一致；选项 7 个 — -h, --source, --dry-run, --overwrite, -y, --activate-routines, --bot
+- [x] `hermes migrate openbot`  `--help` 输出逐字一致；选项 7 个 — -h, --source, --dry-run, --overwrite, -y, --activate-routines, --bot
+- [x] `hermes migrate openclaw`  `--help` 输出逐字一致；选项 6 个 — -h, --source, --dry-run, --overwrite, -y, --migrate-secrets
+- [x] `hermes migrate relay`  `--help` 输出逐字一致；选项 3 个 — -h, --all-profiles, --no-validate
+- [x] `hermes migrate xai`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --no-backup
+- [x] `hermes moa`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes moa configure`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes moa delete`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes moa list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes model`  `--help` 输出逐字一致；选项 10 个 — -h, --refresh, --portal-url, --inference-url, --client-id, --scope, --no-browser, --timeout …
+- [x] `hermes monitoring`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes monitoring status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pairing`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pairing approve`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pairing clear-pending`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pairing list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pairing revoke`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pause`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [x] `hermes peer`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes peer add`  `--help` 输出逐字一致；选项 4 个 — -h, --url, --key, --note
+- [x] `hermes peer dm`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes peer list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes peer remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes peer run`  `--help` 输出逐字一致；选项 3 个 — -h, --idempotency-key, --json
+- [x] `hermes peer status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes peer stop`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes pets`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pets doctor`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pets install`  `--help` 输出逐字一致；选项 3 个 — -h, --force, --select
+- [x] `hermes pets list`  `--help` 输出逐字一致；选项 3 个 — -h, --installed, --limit
+- [x] `hermes pets off`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pets remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pets scale`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pets select`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes pets show`  `--help` 输出逐字一致；选项 6 个 — -h, --state, --cycle, --once, --mode, --scale
+- [x] `hermes plugins`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins adopt`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins auto-update`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins browse`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins capabilities`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins check-updates`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes plugins config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins doctor`  `--help` 输出逐字一致；选项 2 个 — -h, --ci
+- [x] `hermes plugins enable`  `--help` 输出逐字一致；选项 3 个 — -h, --allow-tool-override, --no-allow-tool-override
+- [x] `hermes plugins idle-tasks`  `--help` 输出逐字一致；选项 3 个 — -h, --pause, --resume
+- [x] `hermes plugins install`  `--help` 输出逐字一致；选项 8 个 — -h, --force, --ref, --allow-removed, --no-deps, --yes-deps, --enable, --no-enable
+- [x] `hermes plugins list`  `--help` 输出逐字一致；选项 6 个 — -h, --enabled, --user, --no-bundled, --plain, --json
+- [x] `hermes plugins pack`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins pack export`  `--help` 输出逐字一致；选项 3 个 — -h, --enabled-only, --name
+- [x] `hermes plugins pack install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes plugins pack show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins search`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes plugins show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins trust-update-url`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes plugins update`  `--help` 输出逐字一致；选项 3 个 — -h, --yes, --force
+- [x] `hermes plugins validate`  `--help` 输出逐字一致；选项 3 个 — -h, --install-deps, --json
+- [x] `hermes portal`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes portal info`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes portal login`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes portal open`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes portal tools`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile alias`  `--help` 输出逐字一致；选项 3 个 — -h, --remove, --name
+- [x] `hermes profile create`  `--help` 输出逐字一致；选项 11 个 — -h, --clone, --clone-all, --clone-from, --clone-channels, --sync-imports, --no-alias, --isolated-auth …
+- [x] `hermes profile delete`  `--help` 输出逐字一致；选项 2 个 — -h, -y
+- [x] `hermes profile describe`  `--help` 输出逐字一致；选项 5 个 — -h, --text, --auto, --overwrite, --all
+- [x] `hermes profile export`  `--help` 输出逐字一致；选项 2 个 — -h, -o
+- [x] `hermes profile import`  `--help` 输出逐字一致；选项 2 个 — -h, --name
+- [x] `hermes profile info`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile install`  `--help` 输出逐字一致；选项 5 个 — -h, --name, --alias, --force, -y
+- [x] `hermes profile list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile migrate-identity`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile purge-identity`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes profile update`  `--help` 输出逐字一致；选项 3 个 — -h, --force-config, -y
+- [x] `hermes profile use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project add-folder`  `--help` 输出逐字一致；选项 3 个 — -h, --label, --primary
+- [x] `hermes project archive`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project bind-board`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project create`  `--help` 输出逐字一致；选项 8 个 — -h, --slug, --primary, --description, --icon, --color, --board, --use
+- [x] `hermes project list`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [x] `hermes project remove-folder`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project restore`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project set-primary`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes project use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes prompt-size`  `--help` 输出逐字一致；选项 3 个 — -h, --platform, --json
+- [x] `hermes proxy`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes proxy providers`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes proxy start`  `--help` 输出逐字一致；选项 4 个 — -h, --provider, --host, --port
+- [x] `hermes proxy status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes resume`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets bitwarden`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets bitwarden disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets bitwarden install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes secrets bitwarden setup`  `--help` 输出逐字一致；选项 4 个 — -h, --project-id, --access-token, --server-url
+- [x] `hermes secrets bitwarden status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets bitwarden sync`  `--help` 输出逐字一致；选项 2 个 — -h, --apply
+- [x] `hermes secrets bitwarden token`  `--help` 输出逐字一致；选项 3 个 — -h, --access-token, --no-verify
+- [x] `hermes secrets onepassword`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets onepassword disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets onepassword remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets onepassword set`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets onepassword setup`  `--help` 输出逐字一致；选项 5 个 — -h, --account, --token-env, --token, --binary-path
+- [x] `hermes secrets onepassword status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes secrets onepassword sync`  `--help` 输出逐字一致；选项 2 个 — -h, --apply
+- [x] `hermes secrets onepassword token`  `--help` 输出逐字一致；选项 3 个 — -h, --token, --no-verify
+- [x] `hermes security`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes security audit`  `--help` 输出逐字一致；选项 6 个 — -h, --json, --fail-on, --skip-venv, --skip-plugins, --skip-mcp
+- [x] `hermes send`  `--help` 输出逐字一致；选项 8 个 — -h, -t, -f, -s, --mention, -l, -q, --json
+- [x] `hermes serve`  `--help` 输出逐字一致；选项 10 个 — -h, --port, --host, --insecure, --skip-build, --isolated, --stop, --status …
+- [x] `hermes sessions`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes sessions adopt`  `--help` 输出逐字一致；选项 2 个 — -h, --dry-run
+- [x] `hermes sessions archive`  `--help` 输出逐字一致；选项 26 个 — -h, --older-than, --newer-than, --before, --after, --source, --title, --end-reason …
+- [x] `hermes sessions browse`  `--help` 输出逐字一致；选项 4 个 — -h, --source, --limit, --all
+- [x] `hermes sessions clean-markers`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, --no-backup
+- [x] `hermes sessions delete`  `--help` 输出逐字一致；选项 2 个 — -h, --yes
+- [x] `hermes sessions discard`  `--help` 输出逐字一致；选项 3 个 — -h, --admission, --yes
+- [x] `hermes sessions export`  `--help` 输出逐字一致；选项 35 个 — -h, --format, --upload, --public, --no-redact, --only, --session-id, --older-than …
+- [x] `hermes sessions import`  `--help` 输出逐字一致；选项 2 个 — -h, --from
+- [x] `hermes sessions list`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --all, --limit, --workspace
+- [x] `hermes sessions optimize-storage`  `--help` 输出逐字一致；选项 4 个 — -h, --no-vacuum, --yes, --force
+- [x] `hermes sessions optimize`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes sessions pin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes sessions pinned`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes sessions prune`  `--help` 输出逐字一致；选项 29 个 — -h, --older-than, --newer-than, --before, --after, --source, --title, --end-reason …
+- [x] `hermes sessions recover`  `--help` 输出逐字一致；选项 8 个 — -h, --source, --output, --inspect-only, --work-dir, --chunk-size, --allow-partial, --report
+- [x] `hermes sessions refresh-prompts`  `--help` 输出逐字一致；选项 3 个 — -h, --session, --json
+- [x] `hermes sessions rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes sessions repair-profiles`  `--help` 输出逐字一致；选项 5 个 — -h, --apply, --json, --yes, --legacy-main
+- [x] `hermes sessions repair-prompts`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --json
+- [x] `hermes sessions repair-routing`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --max-gap-seconds
+- [x] `hermes sessions repair`  `--help` 输出逐字一致；选项 3 个 — -h, --check-only, --no-backup
+- [x] `hermes sessions retitle-skills`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --limit
+- [x] `hermes sessions set-journal-mode`  `--help` 输出逐字一致；选项 3 个 — -h, --db, --force
+- [x] `hermes sessions stats`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes sessions unpin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes setup`  `--help` 输出逐字一致；选项 6 个 — -h, --non-interactive, --reset, --reconfigure, --quick, --portal
+- [x] `hermes skills`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills audit`  `--help` 输出逐字一致；选项 2 个 — -h, --deep
+- [x] `hermes skills browse`  `--help` 输出逐字一致；选项 4 个 — -h, --page, --size, --source
+- [x] `hermes skills check`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills diff`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills inspect`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills install`  `--help` 输出逐字一致；选项 5 个 — -h, --category, --name, --force, --yes
+- [x] `hermes skills list-modified`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [x] `hermes skills list`  `--help` 输出逐字一致；选项 3 个 — -h, --source, --enabled-only
+- [x] `hermes skills opt-in`  `--help` 输出逐字一致；选项 2 个 — -h, --sync
+- [x] `hermes skills opt-out`  `--help` 输出逐字一致；选项 3 个 — -h, --remove, --yes
+- [x] `hermes skills publish`  `--help` 输出逐字一致；选项 3 个 — -h, --to, --repo
+- [x] `hermes skills repair-official`  `--help` 输出逐字一致；选项 3 个 — -h, --restore, --yes
+- [x] `hermes skills reset`  `--help` 输出逐字一致；选项 3 个 — -h, --restore, --yes
+- [x] `hermes skills search`  `--help` 输出逐字一致；选项 4 个 — -h, --source, --limit, --json
+- [x] `hermes skills snapshot`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills snapshot export`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills snapshot import`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes skills tap`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills tap add`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills tap list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills tap remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills trust`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills uninstall`  `--help` 输出逐字一致；选项 2 个 — -h, --yes
+- [x] `hermes skills untrust`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skills update`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [x] `hermes skin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skin list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes skin set`  `--help` 输出逐字一致；选项 2 个 — -h, --skin
+- [x] `hermes skin use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes slack`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes slack manifest`  `--help` 输出逐字一致；选项 9 个 — -h, --write, --name, --description, --long-description, --long-description-file, --slashes-only, --no-assistant …
+- [x] `hermes status`  `--help` 输出逐字一致；选项 3 个 — -h, --full, --deep
+- [x] `hermes tools`  `--help` 输出逐字一致；选项 2 个 — -h, --summary
+- [x] `hermes tools disable`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
+- [x] `hermes tools enable`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
+- [x] `hermes tools list`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
+- [x] `hermes tools post-setup`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes uninstall`  `--help` 输出逐字一致；选项 7 个 — -h, --full, --gui, --data, --gui-summary, --yes, --dry-run
+- [x] `hermes update`  `--help` 输出逐字一致；选项 17 个 — -h, --gateway, --check, --plan, --list-venv-holders, --no-backup, --backup, --yes …
+- [x] `hermes usage`  `--help` 输出逐字一致；选项 3 个 — -h, --provider, --json
+- [x] `hermes vault`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes vault add`  `--help` 输出逐字一致；选项 2 个 — -h, --kind
+- [x] `hermes vault key`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes vault key migrate`  `--help` 输出逐字一致；选项 2 个 — -h, --to
+- [x] `hermes vault list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes vault rm`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes vault sources`  `--help` 输出逐字一致；选项 3 个 — -h, --disable, --enable
+- [x] `hermes verify`  `--help` 输出逐字一致；选项 9 个 — -h, --detect-only, --save, --skip-start, --phase, --port, --timeout, --ready-timeout …
+- [x] `hermes webapp`  `--help` 输出逐字一致；选项 7 个 — -h, --no-open, --force-build, --skip-build, --build-only, --status, --sign-out
+- [x] `hermes webhook`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes webhook list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes webhook remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes webhook subscribe`  `--help` 输出逐字一致；选项 14 个 — -h, --prompt, --events, --description, --skills, --deliver, --deliver-chat-id, --secret …
+- [x] `hermes webhook test`  `--help` 输出逐字一致；选项 2 个 — -h, --payload
+- [x] `hermes whatsapp-cloud`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes whatsapp`  `--help` 输出逐字一致；选项 2 个 — -h, --passkey-browser
+- [x] `hermes worktree`  `--help` 输出逐字一致；选项 1 个 — -h
+- [x] `hermes worktree list`  `--help` 输出逐字一致；选项 4 个 — -h, --repo, --json, --older-than
+- [x] `hermes worktree prune`  `--help` 输出逐字一致；选项 7 个 — -h, --repo, --json, --older-than, --dry-run, --trees-only, --branches-only
+- [x] `hermes worktree restore`  `--help` 输出逐字一致；选项 3 个 — -h, --path, --repo
+
+**A 节勾选含义**：仅表示该解析器的 `--help` 输出（COLUMNS=100/80/60 三种宽度）与原版逐字一致，且参数解析（8,714 条用例：未知参数、缩写、`--opt=val`、choices/类型错误、必填缺失、互斥、退出码、stderr 文案）与原版逐字段一致（`internal/cli/help_golden_test.go`、`parse_golden_test.go`）。各命令的实际行为在后续各期实现，未实现的命令以退出码 70 与 `not implemented yet` 提示结束。
+
+补充条目：
+- [x] `hermes completion bash|zsh|fish` 生成脚本与原版逐字一致（`internal/cli/completion.go`，`testdata/golden/completion.*.txt`）
+- [x] 未知子命令的三行错误与 "Did you mean"（difflib 移植）一致
+- [ ] 未知子命令的 plugin/moved-command 安装提示（`hermes_cli/left_core_migration/hints.py`，依赖插件目录，P11）
+- [ ] 全局前置处理 `-p/--profile`（`main._apply_profile_override`，P2）
+- [ ] `hermes --version` 全部行（首行已一致；Install directory/Python 等为安装相关行，Go 版输出 Go 版本，属有意差异）
 
 ## B. 斜杠命令（来源：`hermes_cli/commands.py::COMMAND_REGISTRY`；`golden/slash_commands.json`，共 90 个；CLI/Gateway/TUI 共用）
 

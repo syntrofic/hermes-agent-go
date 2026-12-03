@@ -1518,6 +1518,11 @@
        ]
       }
      ],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "chat"
     },
     {
@@ -1711,6 +1716,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "model"
     },
     {
@@ -1827,6 +1837,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -1893,6 +1906,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "configure"
         },
         {
@@ -1959,6 +1975,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "delete"
         }
        ]
@@ -1986,6 +2005,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "moa"
     },
     {
@@ -2113,6 +2137,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -2162,6 +2189,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "add"
         },
         {
@@ -2213,6 +2243,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -2262,6 +2295,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "clear"
         },
         {
@@ -2343,6 +2379,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "check"
         }
        ]
@@ -2370,6 +2409,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "fallback"
     },
     {
@@ -2534,6 +2578,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -2679,6 +2726,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "prune"
         },
         {
@@ -2775,6 +2825,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "restore"
         }
        ]
@@ -2802,6 +2855,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "worktree"
     },
     {
@@ -2925,6 +2983,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "close-profile"
         },
         {
@@ -2990,6 +3051,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "export-signins"
         }
        ]
@@ -3017,6 +3081,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "browser"
     },
     {
@@ -3255,6 +3324,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "setup"
             },
             {
@@ -3304,6 +3378,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "status"
             },
             {
@@ -3385,6 +3464,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "token"
             },
             {
@@ -3450,6 +3534,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "sync"
             },
             {
@@ -3499,6 +3588,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "disable"
             },
             {
@@ -3564,6 +3658,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "install"
             }
            ]
@@ -3591,6 +3690,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "bitwarden"
         },
         {
@@ -3793,6 +3895,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "setup"
             },
             {
@@ -3842,6 +3949,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "status"
             },
             {
@@ -3923,6 +4035,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "token"
             },
             {
@@ -4001,6 +4118,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "set"
             },
             {
@@ -4065,6 +4187,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "remove"
             },
             {
@@ -4130,6 +4257,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "sync"
             },
             {
@@ -4179,6 +4311,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "func"
+             ],
              "name": "disable"
             }
            ]
@@ -4206,6 +4343,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "onepassword"
         }
        ]
@@ -4233,6 +4373,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "secrets"
     },
     {
@@ -4396,6 +4541,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "install"
         },
         {
@@ -4541,6 +4691,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "setup"
         },
         {
@@ -4590,6 +4745,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "start"
         },
         {
@@ -4639,6 +4799,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "stop"
         },
         {
@@ -4688,6 +4853,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "restart"
         },
         {
@@ -4737,6 +4907,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "reload"
         },
         {
@@ -4802,6 +4977,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "status"
         },
         {
@@ -4851,6 +5031,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "disable"
         },
         {
@@ -4900,6 +5085,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "config"
         }
        ]
@@ -4927,6 +5117,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "egress"
     },
     {
@@ -5100,6 +5295,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "xai"
         },
         {
@@ -5181,6 +5381,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "relay"
         },
         {
@@ -5311,6 +5516,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "migrate_agent": "openclaw"
+         },
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "openclaw"
         },
         {
@@ -5425,6 +5637,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "migrate_agent": "claude-code"
+         },
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "claude-code"
         },
         {
@@ -5539,6 +5758,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "migrate_agent": "codex"
+         },
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "codex"
         },
         {
@@ -5653,6 +5879,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "migrate_agent": "cursor"
+         },
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "cursor"
         },
         {
@@ -5799,6 +6032,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "migrate_agent": "grok-bot"
+         },
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "grok-bot"
         },
         {
@@ -5945,6 +6185,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "migrate_agent": "openbot"
+         },
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "openbot"
         }
        ]
@@ -5972,6 +6219,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "migrate"
     },
     {
@@ -6103,6 +6355,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "migrate"
         }
        ]
@@ -6130,6 +6387,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "codex-runtime"
     },
     {
@@ -6447,6 +6709,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "run"
         },
         {
@@ -6528,6 +6793,11 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": "ensure",
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "ensure"
         },
         {
@@ -6649,6 +6919,11 @@
            ]
           }
          ],
+         "json_verb": "attach",
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "attach"
         },
         {
@@ -6753,6 +7028,11 @@
             3
            ]
           }
+         ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
          ],
          "name": "tickets"
         },
@@ -6869,6 +7149,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "start"
         },
         {
@@ -6968,6 +7251,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "stop"
         },
         {
@@ -7117,6 +7403,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "restart"
         },
         {
@@ -7233,6 +7522,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -7444,6 +7736,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         },
         {
@@ -7509,6 +7804,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "uninstall"
         },
         {
@@ -7558,6 +7856,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -7607,6 +7908,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "setup"
         },
         {
@@ -7689,6 +7993,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "migrate-legacy"
         },
         {
@@ -7983,6 +8290,9 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "migrate"
         },
         {
@@ -8096,6 +8406,11 @@
          "allow_abbrev": true,
          "parser_class": "_GatewayCommandParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "enroll"
         }
        ]
@@ -8141,6 +8456,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "gateway"
     },
     {
@@ -8300,6 +8620,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "start"
         },
         {
@@ -8349,6 +8672,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -8398,6 +8724,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "providers"
         }
        ]
@@ -8425,6 +8754,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "proxy"
     },
     {
@@ -8570,6 +8904,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -8635,6 +8972,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -8699,6 +9039,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         },
         {
@@ -8764,6 +9107,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install-all"
         },
         {
@@ -8813,6 +9159,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "restart"
         },
         {
@@ -8877,6 +9226,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "which"
         }
        ]
@@ -8904,6 +9256,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "lsp"
     },
     {
@@ -9056,6 +9413,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "setup"
     },
     {
@@ -9121,6 +9483,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "whatsapp"
     },
     {
@@ -9170,6 +9537,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "whatsapp-cloud"
     },
     {
@@ -9412,6 +9784,9 @@
            ]
           }
          ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "manifest"
         }
        ]
@@ -9439,6 +9814,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "slack"
     },
     {
@@ -9620,6 +10000,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "send"
     },
     {
@@ -9813,6 +10198,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "login"
     },
     {
@@ -9882,6 +10272,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "logout"
     },
     {
@@ -10278,6 +10673,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "add"
         },
         {
@@ -10342,6 +10740,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -10420,6 +10821,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -10498,6 +10902,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reset"
         },
         {
@@ -10590,6 +10997,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "priority"
         },
         {
@@ -10668,6 +11078,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "refresh"
         },
         {
@@ -10732,6 +11145,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -10812,6 +11228,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "logout"
         },
         {
@@ -10892,6 +11311,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "disconnect"
         },
         {
@@ -10973,6 +11395,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "upgrade"
         }
        ]
@@ -11000,6 +11425,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "auth"
     },
     {
@@ -11082,6 +11512,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "status"
     },
     {
@@ -11147,6 +11582,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "pause"
     },
     {
@@ -11196,6 +11636,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "resume"
     },
     {
@@ -11393,6 +11838,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -11841,6 +12289,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "create"
         },
         {
@@ -12393,6 +12844,9 @@
            ]
           }
          ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "edit"
         },
         {
@@ -12457,6 +12911,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "pause"
         },
         {
@@ -12553,6 +13010,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "resume"
         },
         {
@@ -12635,6 +13095,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "run"
         },
         {
@@ -12715,6 +13178,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "cancel"
         },
         {
@@ -12782,6 +13248,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -12831,6 +13300,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -12913,6 +13385,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "runs"
         },
         {
@@ -13015,6 +13490,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "incidents"
         },
         {
@@ -13126,6 +13604,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "notepad"
         },
         {
@@ -13175,6 +13656,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "doctor"
         },
         {
@@ -13242,6 +13726,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "tick"
         }
        ]
@@ -13287,6 +13774,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "cron"
     },
     {
@@ -13637,6 +14129,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "subscribe"
         },
         {
@@ -13688,6 +14183,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -13754,6 +14252,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -13834,6 +14335,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "test"
         }
        ]
@@ -13861,6 +14365,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "webhook"
     },
     {
@@ -14064,6 +14573,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "add"
         },
         {
@@ -14115,6 +14627,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -14181,6 +14696,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -14275,6 +14793,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "dm"
         },
         {
@@ -14385,6 +14906,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "run"
         },
         {
@@ -14479,6 +15003,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -14573,6 +15100,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "stop"
         }
        ]
@@ -14600,6 +15130,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "peer"
     },
     {
@@ -14718,6 +15253,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "login"
         },
         {
@@ -14767,6 +15305,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "info"
         },
         {
@@ -14816,6 +15357,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -14865,6 +15409,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "open"
         },
         {
@@ -14914,6 +15461,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "tools"
         }
        ]
@@ -14941,6 +15491,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "portal"
     },
     {
@@ -15321,6 +15876,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "init"
         },
         {
@@ -15508,6 +16066,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "list"
             },
             {
@@ -15670,6 +16231,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "create"
             },
             {
@@ -15753,6 +16317,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "rm"
             },
             {
@@ -15819,6 +16386,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "switch"
             },
             {
@@ -15870,6 +16440,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "show"
             },
             {
@@ -15948,6 +16521,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "rename"
             },
             {
@@ -16026,6 +16602,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "set-default-workdir"
             },
             {
@@ -16155,6 +16734,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "export"
             },
             {
@@ -16267,6 +16849,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "import"
             }
            ]
@@ -16294,6 +16879,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "boards"
         },
         {
@@ -16713,6 +17301,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "create"
         },
         {
@@ -16905,6 +17496,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "swarm"
         },
         {
@@ -17136,6 +17730,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -17251,6 +17848,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "show"
         },
         {
@@ -17329,6 +17929,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "assign"
         },
         {
@@ -17423,6 +18026,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "set-model"
         },
         {
@@ -17503,6 +18109,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reclaim"
         },
         {
@@ -17613,6 +18222,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reassign"
         },
         {
@@ -17716,6 +18328,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "diagnostics"
         },
         {
@@ -17794,6 +18409,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "link"
         },
         {
@@ -17872,6 +18490,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "unlink"
         },
         {
@@ -17952,6 +18573,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "claim"
         },
         {
@@ -18062,6 +18686,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "comment"
         },
         {
@@ -18188,6 +18815,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "attach"
         },
         {
@@ -18268,6 +18898,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "attachments"
         },
         {
@@ -18332,6 +18965,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "attach-rm"
         },
         {
@@ -18460,6 +19096,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "complete"
         },
         {
@@ -18620,6 +19259,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "edit"
         },
         {
@@ -18735,6 +19377,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "block"
         },
         {
@@ -18829,6 +19474,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "schedule"
         },
         {
@@ -18909,6 +19557,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "unblock"
         },
         {
@@ -19037,6 +19688,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "request-review"
         },
         {
@@ -19115,6 +19769,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "request-changes"
         },
         {
@@ -19195,6 +19852,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reopen-review"
         },
         {
@@ -19321,6 +19981,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "promote"
         },
         {
@@ -19401,6 +20064,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "archive"
         },
         {
@@ -19481,6 +20147,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "tail"
         },
         {
@@ -19594,6 +20263,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "dispatch"
         },
         {
@@ -19742,6 +20414,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "daemon"
         },
         {
@@ -19855,6 +20530,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "watch"
         },
         {
@@ -19920,6 +20598,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "stats"
         },
         {
@@ -20153,6 +20834,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "notify-subscribe"
         },
         {
@@ -20233,6 +20917,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "notify-list"
         },
         {
@@ -20345,6 +21032,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "notify-unsubscribe"
         },
         {
@@ -20425,6 +21115,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "log"
         },
         {
@@ -20540,6 +21233,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "runs"
         },
         {
@@ -20620,6 +21316,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "heartbeat"
         },
         {
@@ -20685,6 +21384,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "assignees"
         },
         {
@@ -20749,6 +21451,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "context"
         },
         {
@@ -20877,6 +21582,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "specify"
         },
         {
@@ -21005,6 +21713,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "decompose"
         },
         {
@@ -21086,6 +21797,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "gc"
         },
         {
@@ -21151,6 +21865,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "repair"
         }
        ]
@@ -21179,6 +21896,12 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "_kanban_parser",
+      "func"
+     ],
      "name": "kanban"
     },
     {
@@ -21480,6 +22203,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "create"
         },
         {
@@ -21547,6 +22273,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -21611,6 +22340,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "show"
         },
         {
@@ -21721,6 +22453,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "add-folder"
         },
         {
@@ -21799,6 +22534,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove-folder"
         },
         {
@@ -21877,6 +22615,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "rename"
         },
         {
@@ -21955,6 +22696,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "set-primary"
         },
         {
@@ -22019,6 +22763,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "use"
         },
         {
@@ -22083,6 +22830,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "archive"
         },
         {
@@ -22147,6 +22897,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "restore"
         },
         {
@@ -22225,6 +22978,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "bind-board"
         }
        ]
@@ -22252,6 +23008,12 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "_project_parser",
+      "func"
+     ],
      "name": "project"
     },
     {
@@ -22374,6 +23136,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -22470,6 +23235,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "test"
         },
         {
@@ -22537,6 +23305,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "revoke"
         },
         {
@@ -22586,6 +23357,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "doctor"
         }
        ]
@@ -22613,6 +23387,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "hooks"
     },
     {
@@ -22710,6 +23489,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "doctor"
     },
     {
@@ -22907,6 +23691,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "verify"
     },
     {
@@ -23091,6 +23880,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "audit"
         }
        ]
@@ -23118,6 +23912,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "security"
     },
     {
@@ -23319,6 +24118,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "suggest"
         },
         {
@@ -23415,6 +24219,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "test"
         }
        ]
@@ -23442,6 +24251,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "approvals"
     },
     {
@@ -23507,6 +24321,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "dump"
     },
     {
@@ -23709,6 +24528,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "share"
         },
         {
@@ -23773,6 +24595,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "delete"
         }
        ]
@@ -23800,6 +24625,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "debug"
     },
     {
@@ -23917,6 +24747,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "backup"
     },
     {
@@ -24056,6 +24891,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "status"
         },
         {
@@ -24121,6 +24961,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "list"
         },
         {
@@ -24235,6 +25080,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "prune"
         },
         {
@@ -24301,6 +25151,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "clear"
         },
         {
@@ -24367,6 +25222,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "clear-legacy"
         }
        ]
@@ -24394,6 +25254,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "checkpoints"
     },
     {
@@ -24507,6 +25372,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "import"
     },
     {
@@ -24654,6 +25524,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "show"
         },
         {
@@ -24703,6 +25576,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "edit"
         },
         {
@@ -24799,6 +25675,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "get"
         },
         {
@@ -24893,6 +25772,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "set"
         },
         {
@@ -24957,6 +25839,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "unset"
         },
         {
@@ -25006,6 +25891,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "path"
         },
         {
@@ -25055,6 +25943,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "env-path"
         },
         {
@@ -25104,6 +25995,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "check"
         },
         {
@@ -25153,6 +26047,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "migrate"
         }
        ]
@@ -25180,6 +26077,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "config"
     },
     {
@@ -25291,6 +26193,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -25355,6 +26260,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "use"
         },
         {
@@ -25449,6 +26357,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "set"
         }
        ]
@@ -25476,6 +26387,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "skin"
     },
     {
@@ -25525,6 +26441,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "console"
     },
     {
@@ -25642,6 +26563,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -25720,6 +26644,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "approve"
         },
         {
@@ -25798,6 +26725,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "revoke"
         },
         {
@@ -25847,6 +26777,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "clear-pending"
         }
        ]
@@ -25874,6 +26807,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "pairing"
     },
     {
@@ -26108,6 +27046,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "trust"
         },
         {
@@ -26172,6 +27113,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "untrust"
         },
         {
@@ -26285,6 +27229,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "browse"
         },
         {
@@ -26413,6 +27360,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "search"
         },
         {
@@ -26542,6 +27492,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         },
         {
@@ -26606,6 +27559,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "inspect"
         },
         {
@@ -26692,6 +27648,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -26756,6 +27715,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "check"
         },
         {
@@ -26836,6 +27798,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "update"
         },
         {
@@ -26916,6 +27881,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "audit"
         },
         {
@@ -26997,6 +27965,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "uninstall"
         },
         {
@@ -27094,6 +28065,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reset"
         },
         {
@@ -27159,6 +28133,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list-modified"
         },
         {
@@ -27223,6 +28200,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "diff"
         },
         {
@@ -27305,6 +28285,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "opt-out"
         },
         {
@@ -27370,6 +28353,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "opt-in"
         },
         {
@@ -27467,6 +28453,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "repair-official"
         },
         {
@@ -27566,6 +28555,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "publish"
         },
         {
@@ -27686,6 +28678,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "export"
             },
             {
@@ -27766,6 +28761,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "import"
             }
            ]
@@ -27793,6 +28791,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "snapshot"
         },
         {
@@ -27904,6 +28905,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "list"
             },
             {
@@ -27968,6 +28972,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "add"
             },
             {
@@ -28032,6 +29039,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "remove"
             }
            ]
@@ -28059,6 +29069,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "tap"
         },
         {
@@ -28108,6 +29121,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "config"
         }
        ]
@@ -28135,6 +29151,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "skills"
     },
     {
@@ -28258,6 +29279,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_bundles_handler"
+         ],
          "name": "list"
         },
         {
@@ -28322,6 +29348,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_bundles_handler"
+         ],
          "name": "show"
         },
         {
@@ -28454,6 +29485,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_bundles_handler"
+         ],
          "name": "create"
         },
         {
@@ -28518,6 +29554,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_bundles_handler"
+         ],
          "name": "delete"
         },
         {
@@ -28567,6 +29608,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_bundles_handler"
+         ],
          "name": "reload"
         }
        ]
@@ -28594,6 +29640,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "bundles"
     },
     {
@@ -28952,6 +30003,9 @@
            ]
           }
          ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         },
         {
@@ -29032,6 +30086,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "search"
         },
         {
@@ -29081,6 +30138,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "browse"
         },
         {
@@ -29177,6 +30237,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "validate"
         },
         {
@@ -29275,6 +30338,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "update"
         },
         {
@@ -29344,6 +30410,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "auto-update"
         },
         {
@@ -29408,6 +30477,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "adopt"
         },
         {
@@ -29472,6 +30544,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "trust-update-url"
         },
         {
@@ -29539,6 +30614,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "check-updates"
         },
         {
@@ -29606,6 +30684,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -29737,6 +30818,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -29841,6 +30925,9 @@
            ]
           }
          ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "enable"
         },
         {
@@ -29905,6 +30992,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "disable"
         },
         {
@@ -29969,6 +31059,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "capabilities"
         },
         {
@@ -30073,6 +31166,9 @@
            ]
           }
          ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "idle-tasks"
         },
         {
@@ -30153,6 +31249,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "doctor"
         },
         {
@@ -30296,6 +31395,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "install"
             },
             {
@@ -30377,6 +31479,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "export"
             },
             {
@@ -30441,6 +31546,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "show"
             }
            ]
@@ -30468,6 +31576,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "pack"
         },
         {
@@ -30534,6 +31645,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "show"
         },
         {
@@ -30601,6 +31715,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "config"
         }
        ]
@@ -30628,6 +31745,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "plugins"
     },
     {
@@ -30835,6 +31957,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "status"
         },
         {
@@ -30942,6 +32069,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "usage"
         },
         {
@@ -31056,6 +32188,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "run"
         },
         {
@@ -31105,6 +32242,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "pause"
         },
         {
@@ -31154,6 +32296,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "resume"
         },
         {
@@ -31218,6 +32365,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "pin"
         },
         {
@@ -31282,6 +32434,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "unpin"
         },
         {
@@ -31346,6 +32503,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "lock"
         },
         {
@@ -31410,6 +32572,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "unlock"
         },
         {
@@ -31459,6 +32626,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "list-unmanaged"
         },
         {
@@ -31571,6 +32743,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "adopt"
         },
         {
@@ -31635,6 +32812,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "restore"
         },
         {
@@ -31684,6 +32866,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "list-archived"
         },
         {
@@ -31748,6 +32935,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "archive"
         },
         {
@@ -31846,6 +33038,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "prune"
         },
         {
@@ -31911,6 +33108,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "backup"
         },
         {
@@ -32024,6 +33226,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "rollback"
         },
         {
@@ -32121,6 +33328,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "ledger"
         },
         {
@@ -32219,6 +33431,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "purge"
         }
        ]
@@ -32246,6 +33463,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "curator"
     },
     {
@@ -32434,6 +33656,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "list"
         },
         {
@@ -32530,6 +33757,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "install"
         },
         {
@@ -32594,6 +33826,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "select"
         },
         {
@@ -32738,6 +33975,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "show"
         },
         {
@@ -32787,6 +34029,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "off"
         },
         {
@@ -32851,6 +34098,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "scale"
         },
         {
@@ -32915,6 +34167,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "remove"
         },
         {
@@ -32964,6 +34221,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "doctor"
         }
        ]
@@ -32991,6 +34253,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "pets"
     },
     {
@@ -33122,6 +34389,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "image"
         }
        ]
@@ -33149,6 +34421,9 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [],
      "name": "clipboard"
     },
     {
@@ -33419,6 +34694,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "list"
         },
         {
@@ -33500,6 +34780,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "delete"
         },
         {
@@ -33564,6 +34849,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "edit"
         }
        ]
@@ -33599,6 +34889,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "journey"
     },
     {
@@ -33731,6 +35026,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "setup"
         },
         {
@@ -33780,6 +35078,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -33829,6 +35130,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "off"
         },
         {
@@ -33915,6 +35219,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reset"
         }
        ]
@@ -33942,6 +35249,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "memory"
     },
     {
@@ -34090,6 +35402,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -34170,6 +35485,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "disable"
         },
         {
@@ -34250,6 +35568,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "enable"
         },
         {
@@ -34314,6 +35635,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "post-setup"
         }
        ]
@@ -34342,6 +35666,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "tools"
     },
     {
@@ -34481,6 +35810,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         },
         {
@@ -34530,6 +35862,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         },
         {
@@ -34627,6 +35962,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "doctor"
         },
         {
@@ -34748,6 +36086,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "status"
             },
             {
@@ -34797,6 +36138,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "grant"
             }
            ]
@@ -34824,6 +36168,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "permissions"
         },
         {
@@ -34957,6 +36304,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "status"
             },
             {
@@ -35006,6 +36356,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "start"
             },
             {
@@ -35071,6 +36424,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "stop"
             },
             {
@@ -35137,6 +36493,9 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [],
              "name": "install"
             }
            ]
@@ -35164,6 +36523,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "screen_func"
+         ],
          "name": "screen"
         }
        ]
@@ -35191,6 +36555,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "computer-use"
     },
     {
@@ -35477,6 +36846,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "add"
         },
         {
@@ -35543,6 +36915,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "remove"
         },
         {
@@ -35594,6 +36969,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -35658,6 +37036,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "test"
         },
         {
@@ -35724,6 +37105,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "configure"
         },
         {
@@ -35807,6 +37191,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "login"
         },
         {
@@ -35887,6 +37274,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "reauth"
         },
         {
@@ -35936,6 +37326,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "picker"
         },
         {
@@ -35985,6 +37378,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "catalog"
         },
         {
@@ -36049,6 +37445,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         }
        ]
@@ -36076,6 +37475,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "mcp"
     },
     {
@@ -36202,6 +37606,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -36282,6 +37689,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "accounts"
         },
         {
@@ -36394,6 +37804,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "connect"
         },
         {
@@ -36488,6 +37901,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "rename"
         },
         {
@@ -36585,6 +38001,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "disconnect"
         }
        ]
@@ -36612,6 +38031,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "connectors"
     },
     {
@@ -36919,6 +38343,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -37539,6 +38966,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "export"
         },
         {
@@ -37620,6 +39050,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "delete"
         },
         {
@@ -38118,6 +39551,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "prune"
         },
         {
@@ -38568,6 +40004,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "archive"
         },
         {
@@ -38633,6 +40072,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "optimize"
         },
         {
@@ -38714,6 +40156,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "clean-markers"
         },
         {
@@ -38812,6 +40257,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "optimize-storage"
         },
         {
@@ -38893,6 +40341,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "repair"
         },
         {
@@ -38992,6 +40443,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "set-journal-mode"
         },
         {
@@ -39073,6 +40527,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "repair-routing"
         },
         {
@@ -39191,6 +40648,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "repair-profiles"
         },
         {
@@ -39287,6 +40747,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "repair-prompts"
         },
         {
@@ -39368,6 +40831,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "refresh-prompts"
         },
         {
@@ -39529,6 +40995,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "recover"
         },
         {
@@ -39578,6 +41047,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "stats"
         },
         {
@@ -39656,6 +41128,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "rename"
         },
         {
@@ -39753,6 +41228,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "discard"
         },
         {
@@ -39818,6 +41296,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "adopt"
         },
         {
@@ -39882,6 +41363,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "pin"
         },
         {
@@ -39946,6 +41430,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "unpin"
         },
         {
@@ -40011,6 +41498,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "pinned"
         },
         {
@@ -40092,6 +41582,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "retitle-skills"
         },
         {
@@ -40189,6 +41682,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "browse"
         },
         {
@@ -40272,6 +41768,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "import"
         }
        ]
@@ -40299,6 +41798,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "sessions"
     },
     {
@@ -40380,6 +41884,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "insights"
     },
     {
@@ -40461,6 +41970,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "usage"
     },
     {
@@ -40560,6 +42074,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "status"
         }
        ]
@@ -40587,6 +42104,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "monitoring"
     },
     {
@@ -40730,6 +42252,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_vault_handler"
+         ],
          "name": "add"
         },
         {
@@ -40779,6 +42306,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_vault_handler"
+         ],
          "name": "list"
         },
         {
@@ -40843,6 +42375,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_vault_handler"
+         ],
          "name": "rm"
         },
         {
@@ -40931,6 +42468,11 @@
             2
            ]
           }
+         ],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "_vault_handler"
          ],
          "name": "sources"
         },
@@ -41050,6 +42592,11 @@
              "allow_abbrev": true,
              "parser_class": "HermesArgumentParser",
              "mutex": [],
+             "json_verb": null,
+             "defaults": {},
+             "defaults_opaque": [
+              "_vault_handler"
+             ],
              "name": "migrate"
             }
            ]
@@ -41077,6 +42624,13 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {
+          "to": null
+         },
+         "defaults_opaque": [
+          "_vault_handler"
+         ],
          "name": "key"
         }
        ]
@@ -41104,6 +42658,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "vault"
     },
     {
@@ -41410,6 +42969,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "update"
     },
     {
@@ -41583,6 +43147,11 @@
        ]
       }
      ],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "uninstall"
     },
     {
@@ -41731,6 +43300,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "acp"
     },
     {
@@ -41914,6 +43488,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "list"
         },
         {
@@ -41978,6 +43555,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "use"
         },
         {
@@ -42202,6 +43782,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "create"
         },
         {
@@ -42283,6 +43866,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "delete"
         },
         {
@@ -42411,6 +43997,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "describe"
         },
         {
@@ -42475,6 +44064,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "show"
         },
         {
@@ -42571,6 +44163,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "alias"
         },
         {
@@ -42649,6 +44244,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "rename"
         },
         {
@@ -42713,6 +44311,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "purge-identity"
         },
         {
@@ -42791,6 +44392,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "migrate-identity"
         },
         {
@@ -42872,6 +44476,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "export"
         },
         {
@@ -42952,6 +44559,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "import"
         },
         {
@@ -43081,6 +44691,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "install"
         },
         {
@@ -43178,6 +44791,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "update"
         },
         {
@@ -43242,6 +44858,9 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [],
          "name": "info"
         }
        ]
@@ -43269,6 +44888,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "profile"
     },
     {
@@ -43337,6 +44961,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "completion"
     },
     {
@@ -43644,6 +45273,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "register"
         },
         {
@@ -43725,6 +45359,11 @@
          "allow_abbrev": true,
          "parser_class": "HermesArgumentParser",
          "mutex": [],
+         "json_verb": null,
+         "defaults": {},
+         "defaults_opaque": [
+          "func"
+         ],
          "name": "password"
         }
        ]
@@ -43762,6 +45401,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "dashboard"
     },
     {
@@ -43991,6 +45635,15 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {
+      "no_open": true,
+      "headless_backend": true,
+      "command": "serve"
+     },
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "serve"
     },
     {
@@ -44144,6 +45797,11 @@
         6
        ]
       }
+     ],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
      ],
      "name": "webapp"
     },
@@ -44404,6 +46062,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "desktop"
     },
     {
@@ -44566,6 +46229,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "logs"
     },
     {
@@ -44647,6 +46315,11 @@
      "allow_abbrev": true,
      "parser_class": "HermesArgumentParser",
      "mutex": [],
+     "json_verb": null,
+     "defaults": {},
+     "defaults_opaque": [
+      "func"
+     ],
      "name": "prompt-size"
     }
    ]
@@ -44699,5 +46372,8 @@
  "allow_abbrev": true,
  "parser_class": "HermesArgumentParser",
  "mutex": [],
+ "json_verb": null,
+ "defaults": {},
+ "defaults_opaque": [],
  "name": "hermes"
 }
