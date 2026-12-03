@@ -2,11 +2,11 @@ package store
 
 import (
 	"path/filepath"
-	"regexp"
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
+	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
 
 // DisplayProjectOpts is official _project_for_display typography.
@@ -33,14 +33,11 @@ const (
 	commentaryWithheldKey       = "commentary_withheld"
 )
 
-var thinkBlockPattern = regexp.MustCompile(`(?is)<(?:think|thinking|reasoning|thought|REASONING_SCRATCHPAD|思考|反思|推理|推敲|mm:think)\b[^>]*>.*?</(?:think|thinking|reasoning|thought|REASONING_SCRATCHPAD|思考|反思|推理|推敲|mm:think)>`)
-var thinkOrphanPattern = regexp.MustCompile(`(?i)</?(?:think|thinking|reasoning|thought|REASONING_SCRATCHPAD|思考|反思|推理|推敲|mm:think)>`)
-
 // ProjectForDisplay is official _project_for_display: compaction carriers,
 // untyped [System:] scaffold notices, failed-turn kinds, steer/withheld
-// display_content, optional inline_images=false coerce, and Codex history
-// commentary. tool_call_labels, full think-strip of tool-call XML, memory
-// fencing, and secret redaction of commentary stay leftover.
+// display_content, optional inline_images=false coerce, BRIDGE_TOOL_NAMES
+// tool_call_labels, and Codex history commentary (full think-strip, memory
+// fence, and enable-gated redact_sensitive_text). Skin emoji overrides stay leftover.
 func ProjectForDisplay(messages []*pyval.Map, opts DisplayProjectOpts) []*pyval.Map {
 	out := make([]*pyval.Map, 0, len(messages))
 	for _, raw := range messages {
@@ -49,6 +46,10 @@ func ProjectForDisplay(messages []*pyval.Map, opts DisplayProjectOpts) []*pyval.
 			continue
 		}
 		msg := raw
+		if labels := storedToolCallLabels(msg); labels != nil {
+			msg = copyWireMap(msg)
+			msg.Set("tool_call_labels", labels)
+		}
 		if !opts.InlineImages {
 			if content, ok := msg.Get("content"); ok && content != nil {
 				msg = copyWireMap(msg)
@@ -344,9 +345,10 @@ func projectHistoryCommentary(messages []*pyval.Map, home string) []*pyval.Map {
 		return messages
 	}
 	enabled := commentaryEnabled(home)
+	redact := commentaryRedactEnabled(home)
 	out := make([]*pyval.Map, len(messages))
 	for i, msg := range messages {
-		out[i] = projectCommentaryOne(msg, enabled)
+		out[i] = projectCommentaryOne(msg, enabled, redact)
 	}
 	return out
 }
@@ -366,6 +368,20 @@ func commentaryEnabled(home string) bool {
 		return true
 	}
 	return officialTruthy(mapGet(m, "show_commentary"), true) && officialTruthy(mapGet(m, "interim_assistant_messages"), true)
+}
+
+func commentaryRedactEnabled(home string) bool {
+	// Official redact_sensitive_text (force=False) is on by default; an
+	// unreadable policy still redacts. Never reads a real user home when
+	// the serving path is unknown (defaults stay enabled).
+	if home == "" {
+		return true
+	}
+	cfg, err := config.Load(filepath.Join(home, "config.yaml"))
+	if err != nil {
+		return true
+	}
+	return officialTruthy(mapGet(cfg, "redact_secrets"), true)
 }
 
 func officialTruthy(v any, fallback bool) bool {
@@ -392,7 +408,7 @@ func officialTruthy(v any, fallback bool) bool {
 	return fallback
 }
 
-func projectCommentaryOne(message *pyval.Map, enabled bool) *pyval.Map {
+func projectCommentaryOne(message *pyval.Map, enabled, redact bool) *pyval.Map {
 	if message == nil {
 		return message
 	}
@@ -411,7 +427,7 @@ func projectCommentaryOne(message *pyval.Map, enabled bool) *pyval.Map {
 	if enabled && !commentaryWithheld(message) {
 		var parts []any
 		for _, text := range raw {
-			if vis := visibleCommentary(text); vis != "" {
+			if vis := visibleCommentary(text, redact); vis != "" {
 				parts = append(parts, vis)
 			}
 		}
@@ -426,7 +442,7 @@ func projectCommentaryOne(message *pyval.Map, enabled bool) *pyval.Map {
 		finals := finalItems(message)
 		joined := strings.Join(finals, "\n")
 		if !(len(finals) > 0 && strings.TrimSpace(content) == joined) {
-			projected.Set("display_content", visibleCommentary(content))
+			projected.Set("display_content", visibleCommentary(content, redact))
 			if startsWithAny(content, raw) {
 				projected.Set("display_commentary", []any{})
 			}
@@ -616,9 +632,10 @@ func uniqueLongestFirst(in []string) []string {
 	return out
 }
 
-func visibleCommentary(text string) string {
-	visible := strings.TrimSpace(thinkBlockPattern.ReplaceAllString(text, ""))
-	visible = thinkOrphanPattern.ReplaceAllString(visible, "")
-	visible = strings.TrimSpace(visible)
+func visibleCommentary(text string, redact bool) string {
+	visible := fenceRecalledContext(strings.TrimSpace(stripThinkBlocks(text)))
+	if visible != "" && redact {
+		visible = tools.RedactSensitiveTextForce(visible)
+	}
 	return visible
 }
