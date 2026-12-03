@@ -1,6 +1,4 @@
 // Package server holds the P10 dashboard/serve HTTP surface.
-// P10a only implements the official unauthenticated /api/health typography;
-// the CLI does not start a listener (see DECISIONS.md).
 package server
 
 import (
@@ -24,7 +22,7 @@ type Health struct {
 // (0.23.6). commit is this binary's build commit (ldflags), not the
 // official hermes-agent SHA, so a desktop client will not treat this
 // backend as the official checkout.
-func NewHealth() Health {
+func NewHealth(authRequired bool) Health {
 	commit := version.Commit
 	if commit == "" {
 		commit = "dev"
@@ -34,23 +32,20 @@ func NewHealth() Health {
 		Version:        version.Version,
 		DisplayVersion: version.Version,
 		Commit:         commit,
-		AuthRequired:   false,
+		AuthRequired:   authRequired,
 	}
 }
 
-// HealthHandler serves official GET /api/health. It does not require a token.
-func HealthHandler(w http.ResponseWriter, r *http.Request) {
+func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(NewHealth())
+	writeJSON(w, http.StatusOK, NewHealth(s.authRequired))
 }
 
-// Handler is the P10a HTTP surface (health only).
-func Handler() http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/api/health", HealthHandler)
-	return mux
+func writeJSON(w http.ResponseWriter, code int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(code)
+	_ = json.NewEncoder(w).Encode(v)
 }

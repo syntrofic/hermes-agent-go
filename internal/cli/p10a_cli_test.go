@@ -46,11 +46,9 @@ func TestServeStatusWinsOverStop(t *testing.T) {
 	}
 }
 
-func TestServeStartStaysUnimplemented(t *testing.T) {
+func TestDashboardStartAndNonLoopbackServeStayUnimplemented(t *testing.T) {
 	p9aHome(t)
 	for _, args := range [][]string{
-		{"serve"},
-		{"serve", "--host", "127.0.0.1", "--port", "9119"},
 		{"serve", "--host", "0.0.0.0"},
 		{"dashboard"},
 		{"dashboard", "--no-open"},

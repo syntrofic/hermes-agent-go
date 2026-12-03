@@ -1,0 +1,231 @@
+package server
+
+import (
+	"context"
+	"fmt"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+)
+
+// LoopbackHosts is official _LOOPBACK_HOST_VALUES.
+var LoopbackHosts = map[string]struct{}{
+	"localhost": {},
+	"127.0.0.1": {},
+	"::1":       {},
+}
+
+// ErrNonLoopback is returned when a start would bind a non-loopback address.
+var ErrNonLoopback = fmt.Errorf("non-loopback bind is not implemented")
+
+// Options configure a P10b loopback serve listener.
+type Options struct {
+	Host      string
+	Port      int
+	Token     string
+	Role      string
+	ServesSpa bool
+	Interrupt <-chan struct{}
+}
+
+// Server is a loopback-only hermes serve listener.
+type Server struct {
+	authRequired bool
+	token        string
+	role         string
+	servesSpa    bool
+	host         string
+	ln           net.Listener
+	http         *http.Server
+	interrupt    <-chan struct{}
+	errc         chan error
+}
+
+// IsLoopbackHost reports official loopback bind names (localhost, 127.0.0.1, ::1).
+func IsLoopbackHost(host string) bool {
+	h := strings.TrimSpace(host)
+	h = strings.TrimPrefix(h, "[")
+	h = strings.TrimSuffix(h, "]")
+	_, ok := LoopbackHosts[h]
+	return ok
+}
+
+// Listen binds host:port on loopback only. Port 0 asks the OS for a free port.
+// The caller must Close the server (tests and CLI shutdown).
+func Listen(opts Options) (*Server, error) {
+	host := strings.TrimSpace(opts.Host)
+	if host == "" {
+		host = "127.0.0.1"
+	}
+	if !IsLoopbackHost(host) {
+		return nil, fmt.Errorf("%w: %s", ErrNonLoopback, host)
+	}
+	token := opts.Token
+	if token == "" {
+		var err error
+		token, err = ResolveSessionToken()
+		if err != nil {
+			return nil, err
+		}
+		if token == "" {
+			return nil, fmt.Errorf("failed to mint a dashboard session token")
+		}
+	}
+	ln, err := net.Listen("tcp", net.JoinHostPort(host, fmt.Sprintf("%d", opts.Port)))
+	if err != nil {
+		return nil, err
+	}
+	s := &Server{
+		authRequired: false, // official should_require_auth is false on loopback
+		token:        token,
+		role:         opts.Role,
+		servesSpa:    opts.ServesSpa,
+		host:         host,
+		ln:           ln,
+		interrupt:    opts.Interrupt,
+		errc:         make(chan error, 1),
+	}
+	if s.role == "" {
+		s.role = "serve"
+	}
+	s.http = &http.Server{
+		Handler:           s.Handler(),
+		ReadHeaderTimeout: 10 * time.Second,
+		BaseContext: func(_ net.Listener) context.Context {
+			return context.Background()
+		},
+	}
+	go func() {
+		err := s.http.Serve(ln)
+		if err == http.ErrServerClosed {
+			err = nil
+		}
+		s.errc <- err
+	}()
+	return s, nil
+}
+
+// Handler is the P10b HTTP surface: public /api/health and /api/status,
+// token-gated /api/host/identity and /api/health/idle.
+func (s *Server) Handler() http.Handler {
+	if s == nil {
+		s = &Server{authRequired: false}
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/health", s.handleHealth)
+	mux.HandleFunc("/api/status", s.handleStatus)
+	mux.HandleFunc("/api/host/identity", s.handleIdentity)
+	mux.HandleFunc("/api/health/idle", s.handleIdle)
+	return mux
+}
+
+// Handler is a standalone mux for package tests that only need the routes
+// (P10a health typography still uses this). Identity/idle 401 without a token.
+func Handler() http.Handler {
+	return (&Server{authRequired: false}).Handler()
+}
+
+// Addr is the bound host:port.
+func (s *Server) Addr() string {
+	if s == nil || s.ln == nil {
+		return ""
+	}
+	return s.ln.Addr().String()
+}
+
+// Host is the requested bind host (official typography uses this, not the resolved address).
+func (s *Server) Host() string { return s.host }
+
+// Port is the actual bound TCP port.
+func (s *Server) Port() int {
+	if s == nil || s.ln == nil {
+		return 0
+	}
+	tcp, ok := s.ln.Addr().(*net.TCPAddr)
+	if !ok {
+		return 0
+	}
+	return tcp.Port
+}
+
+// Wait blocks until the server exits, Interrupt fires, or SIGINT/SIGTERM arrives.
+func (s *Server) Wait() error {
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+	defer signal.Stop(sigCh)
+
+	select {
+	case err := <-s.errc:
+		return err
+	case <-sigCh:
+		return s.Close()
+	case <-s.interrupt:
+		return s.Close()
+	}
+}
+
+// Close shuts the listener down. Safe to call more than once.
+func (s *Server) Close() error {
+	if s == nil || s.http == nil {
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	err := s.http.Shutdown(ctx)
+	if err != nil {
+		_ = s.http.Close()
+	}
+	// Drain Serve's result if Wait was not used.
+	select {
+	case e := <-s.errc:
+		if err == nil {
+			err = e
+		}
+	default:
+	}
+	return err
+}
+
+// WriteReadySentinels writes official machine-parsed stdout lines for a
+// headless serve, then the human listening typography.
+func WriteReadySentinels(w interface{ Write([]byte) (int, error) }, host string, port int, headless bool) error {
+	if headless {
+		if _, err := fmt.Fprintf(w, "HERMES_BACKEND_READY port=%d\n", port); err != nil {
+			return err
+		}
+	}
+	if _, err := fmt.Fprintf(w, "HERMES_DASHBOARD_READY port=%d\n", port); err != nil {
+		return err
+	}
+	if headless {
+		_, err := fmt.Fprintf(w, "  Hermes backend listening on %s:%d\n", host, port)
+		return err
+	}
+	_, err := fmt.Fprintf(w, "  Hermes Web UI → http://%s:%d\n", formatURLHost(host), port)
+	return err
+}
+
+func formatURLHost(host string) string {
+	if strings.Contains(host, ":") && !strings.HasPrefix(host, "[") {
+		return "[" + host + "]"
+	}
+	return host
+}
+
+// WriteDesktopReadyFile writes official HERMES_DESKTOP_READY_FILE JSON when set.
+func WriteDesktopReadyFile(port int) error {
+	target := os.Getenv("HERMES_DESKTOP_READY_FILE")
+	if target == "" {
+		return nil
+	}
+	tmp := target + ".tmp"
+	data := []byte(fmt.Sprintf(`{"port":%d}`, port))
+	if err := os.WriteFile(tmp, data, 0o600); err != nil {
+		return err
+	}
+	return os.Rename(tmp, target)
+}
