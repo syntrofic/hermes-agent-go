@@ -222,7 +222,7 @@ func pyRepr(v any) string {
 }
 
 func maskDisplay(key string, value any) string {
-	if t := maskableText(value); t != "" && IsSecretConfigKey(key) {
+	if t := maskableText(value); t != "" && IsSecretConfigKey(key) && !IsEnvReference(t) {
 		return MaskSecret(t)
 	}
 	// Python bool displays as True/False in the set confirmation.
@@ -318,6 +318,31 @@ func Set(key, rawValue string, force bool) (*SetResult, error) {
 	if err != nil {
 		return nil, err
 	}
+	if IsKeyManaged(key) {
+		return nil, invalid(fmt.Sprintf("✗ %s is pinned by the managed configuration and cannot be changed with `hermes config set`.", key))
+	}
+	value, secretNote, err := ConfigSetSecretValue(key, value, user)
+	if err != nil {
+		return nil, err
+	}
+	routeNotice := StaleRouteNotice(user, key, value)
+	if routeNotice != "" {
+		// Reflect in-place pops from the route guard in the YAML source.
+		for _, rk := range []string{"base_url", "api_mode"} {
+			prefix := ""
+			parts := SplitKeyPath(key)
+			if len(parts) >= 2 && strings.EqualFold(parts[len(parts)-1], "provider") {
+				prefix = strings.Join(parts[:len(parts)-1], ".") + "." + rk
+				if _, ok := GetNested(user, SplitKeyPath(prefix)); !ok {
+					var e error
+					src, _, e = YAMLUnset(src, prefix)
+					if e != nil {
+						return nil, e
+					}
+				}
+			}
+		}
+	}
 	known, suggestion := ValidateKey(key)
 	if !known && !force && IsWrongPrefixSuggestion(key, suggestion) {
 		return nil, invalid(unknownSubkeyRefusal(key, suggestion))
@@ -336,11 +361,21 @@ func Set(key, rawValue string, force bool) (*SetResult, error) {
 		_ = SaveEnvValue(ev, terminalEnvValue(value))
 	}
 	var b strings.Builder
+	if secretNote != "" {
+		b.WriteString(secretNote)
+		b.WriteByte('\n')
+	}
 	for _, n := range notes {
 		b.WriteString(n)
 		b.WriteByte('\n')
 	}
 	fmt.Fprintf(&b, "✓ Set %s = %s in %s\n", key, maskDisplay(key, value), path)
+	if routeNotice != "" {
+		b.WriteString(routeNotice)
+		if !strings.HasSuffix(routeNotice, "\n") {
+			b.WriteByte('\n')
+		}
+	}
 	if !known && !force {
 		b.WriteString(unknownKeyNotice(key, suggestion))
 	}

@@ -102,8 +102,10 @@ func Load(path string) (*pyval.Map, error) {
 	}
 	migrateRootMaxTurns(user)
 	merged := DeepMerge(deepCopy(Defaults()).(*pyval.Map), user)
+	ApplyUserMoaPresets(merged, user)
 	merged = Canonicalize(merged)
-	return ExpandEnvVars(merged).(*pyval.Map), nil
+	expanded := ExpandEnvVars(merged).(*pyval.Map)
+	return ApplyManagedOverlay(expanded), nil
 }
 
 // migrateRootMaxTurns is the pre-merge half of _normalize_max_turns_config.

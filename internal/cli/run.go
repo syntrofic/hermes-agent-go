@@ -15,6 +15,7 @@ import (
 type Ctx struct {
 	Args   argparse.Namespace
 	Argv   []string
+	Stdin  io.Reader
 	Stdout io.Writer
 	Stderr io.Writer
 }
@@ -23,6 +24,9 @@ type Ctx struct {
 type Handler func(*Ctx) int
 
 var handlers = map[string]Handler{}
+
+// runStdin, when set, overrides os.Stdin for Run (tests).
+var runStdin io.Reader
 
 // Register binds a handler to a command path such as "config show" ("" = no subcommand).
 func Register(path string, h Handler) { handlers[path] = h }
@@ -88,7 +92,11 @@ func Run(argv []string, stdout, stderr io.Writer) int {
 		return runVersion(&Ctx{Args: ns, Argv: argv, Stdout: stdout, Stderr: stderr})
 	}
 	path := commandPath(root, argv, ns)
-	ctx := &Ctx{Args: ns, Argv: argv, Stdout: stdout, Stderr: stderr}
+	stdin := runStdin
+	if stdin == nil {
+		stdin = os.Stdin
+	}
+	ctx := &Ctx{Args: ns, Argv: argv, Stdin: stdin, Stdout: stdout, Stderr: stderr}
 	if h, ok := handlers[path]; ok {
 		return h(ctx)
 	}

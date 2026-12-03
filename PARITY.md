@@ -688,9 +688,14 @@
 - [x] `-p/--profile` 预解析（非法名退出码 2、缺失 profile 退出码 1、sticky `active_profile`、`config path` 指向 profile home；`TestProfileFlag`）
 - [x] 未知命令的 moved-command 提示（`hermes claw`、`hermes mcp serve`）与目录内 memory 插件安装提示（`hermes honcho` 等 152 个 catalog 名；`TestP2CLIGolden`）
 - [x] `hermes --version` 完整行：首行与原版一致；随后为 Go 版有意差异（`Install method: binary`、`Go:` 代替 `Python:` / `OpenAI SDK:`，不做网络更新检查；`TestVersionLines`）
-- [ ] `config get` 的 managed overlay、moa presets、runtime-read 键全集、未知键提示的着色（TTY 下）
-- [ ] `config set` 的 route guard、secret refs、platform display 键重定向、`api_base` 别名、managed/remote lock、注释保留的穷尽用例
-- [ ] `config edit`（已实现打开 `$VISUAL`/`$EDITOR`，未做 golden）、`config check` / `config migrate`（仍退出 70）
+- [x] `config get` 的 managed overlay（`HERMES_MANAGED_DIR` 覆盖用户值；`TestManagedOverlay`）与 moa presets 权威用户表（`TestMoaPresetsAuthoritative`）
+- [ ] `config get` 的 runtime-read 键全集、未知键提示的着色（TTY 下）
+- [x] `config set` 的 route guard（未验证主机保留 `base_url` 并打印警告；`TestConfigSetRouteGuardGolden`）与 secret refs（`model.api_key` / `delegation.api_key` / `auxiliary.<task>.api_key` 写入 `.env` 并在 yaml 存 `${VAR}`；`TestConfigSetSecretRefGolden`）
+- [x] managed lock：managed 层钉住的键拒绝 `config set`（`TestManagedOverlay`；拒绝文案未与原版逐字对照）
+- [ ] `config set` 的 platform display 键重定向、`api_base` 别名、remote lock、注释保留的穷尽用例；route guard 的“官方主机则清除 base_url”分支（缺 models.dev 目录，见 D20）；`custom_providers[N].api_key` 的散列变量名
+- [x] `config edit` 可测部分：缺失文件时复制嵌入的 `cli-config.yaml.example`，打印 `Created` / `Opening`，`EDITOR` 优先于 `VISUAL`（`TestConfigEditCreatesExample`）
+- [x] `config check`：版本行、空 Required、331 项 Optional（定义序、缺失 `○` + 至多两个 tools 后缀、已设置 `✓`）、无 TTY 无色。4/4 golden（`TestConfigCheckGolden`）
+- [x] `config migrate` 非 TTY：未版本文件只盖 `_config_version: 56` 并按字母序列出 12 个新 optional（EOF = N，提示 `Set later`）；已是 56 仍列出 223 个非 advanced 未设置 optional，不走 “up to date” 短路径。2/2 golden + 盖戳后 yaml 对照（`TestConfigMigrateGolden`）。未移植完整 56 步 `run_migrations` 梯子（见 D19）
 
 - [ ] `model` = `""`
 - [ ] `providers` = `{}`

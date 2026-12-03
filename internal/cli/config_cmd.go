@@ -45,6 +45,8 @@ func init() {
 	Register("config set", cmdConfigSet)
 	Register("config unset", cmdConfigUnset)
 	Register("config edit", cmdConfigEdit)
+	Register("config check", cmdConfigCheck)
+	Register("config migrate", cmdConfigMigrate)
 }
 
 func formatGetValue(v any, asJSON bool) string {
@@ -194,25 +196,54 @@ func cmdConfigShow(c *Ctx) int {
 func cmdConfigEdit(c *Ctx) int {
 	path := home.ConfigPath()
 	if _, err := os.Stat(path); os.IsNotExist(err) {
-		if err := os.MkdirAll(home.Dir(), 0o755); err != nil {
+		if err := config.SeedConfigFile(path); err != nil {
 			fmt.Fprintf(c.Stderr, "Error: %v\n", err)
 			return 1
 		}
-		_ = os.WriteFile(path, []byte("{}\n"), 0o644)
-		fmt.Fprintf(c.Stdout, "Created %s\n", path)
+		fmt.Fprint(c.Stdout, config.EditCreatedLine(path))
 	}
-	editor := os.Getenv("VISUAL")
+	editor := config.ResolveEditor()
 	if editor == "" {
-		editor = os.Getenv("EDITOR")
+		fmt.Fprint(c.Stdout, config.EditNoEditorLines(path))
+		return 0
 	}
-	if editor == "" {
-		editor = "vi"
-	}
+	fmt.Fprint(c.Stdout, config.EditOpeningLine(path, editor))
 	cmd := exec.Command(editor, path)
-	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+	stdin := c.Stdin
+	if stdin == nil {
+		stdin = os.Stdin
+	}
+	cmd.Stdin, cmd.Stdout, cmd.Stderr = stdin, os.Stdout, os.Stderr
+	if c.Stdout != nil {
+		cmd.Stdout = os.Stdout
+	}
 	if err := cmd.Run(); err != nil {
 		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
 		return 1
 	}
+	return 0
+}
+
+func cmdConfigCheck(c *Ctx) int {
+	out, err := config.Check()
+	if err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	fmt.Fprint(c.Stdout, out)
+	return 0
+}
+
+func cmdConfigMigrate(c *Ctx) int {
+	stdin := c.Stdin
+	if stdin == nil {
+		stdin = os.Stdin
+	}
+	out, err := config.Migrate(stdin, true)
+	if err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	fmt.Fprint(c.Stdout, out)
 	return 0
 }

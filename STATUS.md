@@ -7,7 +7,7 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 |---|---|
 | P0 inventory, goldens, PARITY/PLAN, skeleton | done |
 | P1 CLI shell (argparse + command tree) | **done** (see results below); remaining P1 residue listed in PARITY.md §A |
-| P2 home/config | **P2b done** (read/write/show/env/profile/hints/version); remaining: check/migrate, edit golden, managed/moa/route-guard/secret-refs |
+| P2 home/config | **P2c done** (check/migrate, edit seed, route-guard, secret refs, managed overlay, moa presets). Remaining P2 residue in PARITY.md |
 | P3–P11 | not started |
 
 ## Inventory summary (upstream v0.23.6)
@@ -29,5 +29,6 @@ P1 results (oracle = upstream v0.23.6 run locally, Python 3.14):
 - `hermes completion bash|zsh|fish`: byte-identical.
 - P2a: `hermes config get` replays 3,666 recorded rows (every DEFAULT_CONFIG key path + seed config × plain/json/raw) byte-identical.
 - P2b: 16 CLI goldens (`testdata/golden/p2_cli.jsonl`) for set/unset/get-env/usage/expand/section-guard/moved-command/memory-plugin hints, plus `config show` (Install line normalized) and `-p/--profile` (path/invalid/missing/sticky). `.env` parser/writer unit tests. `--version` extra lines covered with documented Go differences.
-- Still exit 70: `config check` / `config migrate` (and all non-config commands except completion/help/version).
+- P2c: `config check` 4/4 goldens (seed / missing file / stamped-current / `.env` key; 340-line listings). `config migrate` 2/2 non-TTY goldens (unversioned seed stamps `_config_version: 56` and offers 12 new optional keys, EOF declines; already-current still lists 223 optionals). Route-guard unverified-host notice + kept `base_url`. `model.api_key` secret-ref (`.env` 0600 + `${HERMES_MODEL_API_KEY}` in yaml). `config edit` creates the embedded `cli-config.yaml.example`, prefers `EDITOR` over `VISUAL`. MoA user `presets` map is authoritative. Managed overlay (`HERMES_MANAGED_DIR`) wins at get-time and refuses set of pinned keys. Tests: `TestConfigCheckGolden`, `TestConfigMigrateGolden`, `TestConfigSetRouteGuardGolden`, `TestConfigSetSecretRefGolden`, `TestConfigEditCreatesExample`, `TestMoaPresetsAuthoritative`, `TestManagedOverlay`.
+- Still exit 70: all non-config commands except completion/help/version (and the P2 config commands now implemented).
 - Not ported yet: command behaviour of everything past P2 except the items above.

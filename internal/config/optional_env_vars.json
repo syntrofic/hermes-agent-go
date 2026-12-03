@@ -1,0 +1,2063 @@
+[
+  {
+    "name": "NOUS_BASE_URL",
+    "description": "Nous Portal base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "HERMES_ANON_API_SECRET",
+    "description": "Shared secret for the Nous free-tier sign-up endpoints while they are in their gated integration phase (not needed once the gate is removed)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OPENROUTER_API_KEY",
+    "description": "OpenRouter API key (for vision, web scraping helpers, and MoA)",
+    "advanced": true,
+    "is_required": false,
+    "tools": [
+      "vision_analyze"
+    ]
+  },
+  {
+    "name": "GOOGLE_API_KEY",
+    "description": "Google AI Studio API key (also recognized as GEMINI_API_KEY)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GEMINI_API_KEY",
+    "description": "Google AI Studio API key (alias for GOOGLE_API_KEY)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GEMINI_BASE_URL",
+    "description": "Google AI Studio base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "VERTEX_CREDENTIALS_PATH",
+    "description": "Path to a Google Cloud service account JSON for Vertex AI (Gemini). Vertex uses OAuth2, not a static API key — this points at the credentials Hermes mints short-lived tokens from. Falls back to GOOGLE_APPLICATION_CREDENTIALS, then to ADC (gcloud auth application-default login). Set project/region under vertex: in config.yaml.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "XAI_API_KEY",
+    "description": "xAI API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "XAI_BASE_URL",
+    "description": "xAI base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NVIDIA_API_KEY",
+    "description": "NVIDIA NIM API key (build.nvidia.com or local NIM endpoint)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NVIDIA_BASE_URL",
+    "description": "NVIDIA NIM base URL override (e.g. http://localhost:8000/v1 for local NIM)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "LM_API_KEY",
+    "description": "LM Studio bearer token for auth-enabled local servers",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "LM_BASE_URL",
+    "description": "LM Studio base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GLM_API_KEY",
+    "description": "Z.AI / GLM API key (also recognized as ZAI_API_KEY / Z_AI_API_KEY)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ZAI_API_KEY",
+    "description": "Z.AI API key (alias for GLM_API_KEY)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "Z_AI_API_KEY",
+    "description": "Z.AI API key (alias for GLM_API_KEY)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GLM_BASE_URL",
+    "description": "Z.AI / GLM base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "KIMI_API_KEY",
+    "description": "Kimi / Moonshot API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "KIMI_BASE_URL",
+    "description": "Kimi / Moonshot base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "KIMI_CN_API_KEY",
+    "description": "Kimi / Moonshot China API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "STEPFUN_API_KEY",
+    "description": "StepFun Step Plan API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "STEPFUN_BASE_URL",
+    "description": "StepFun Step Plan base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ARCEEAI_API_KEY",
+    "description": "Arcee AI API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ARCEE_BASE_URL",
+    "description": "Arcee AI base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GMI_API_KEY",
+    "description": "GMI Cloud API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GMI_BASE_URL",
+    "description": "GMI Cloud base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ACTUAL_API_KEY",
+    "description": "Actual Computer inference key (ac_...)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "FIREWORKS_API_KEY",
+    "description": "Fireworks AI API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MINIMAX_API_KEY",
+    "description": "MiniMax API key (international)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MINIMAX_BASE_URL",
+    "description": "MiniMax base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MINIMAX_CN_API_KEY",
+    "description": "MiniMax API key (China endpoint)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MINIMAX_CN_BASE_URL",
+    "description": "MiniMax (China) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "DEEPSEEK_API_KEY",
+    "description": "DeepSeek API key for direct DeepSeek access",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DEEPSEEK_BASE_URL",
+    "description": "Custom DeepSeek API base URL (advanced)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DASHSCOPE_API_KEY",
+    "description": "Alibaba Cloud DashScope API key (Qwen + multi-provider models)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DASHSCOPE_BASE_URL",
+    "description": "Custom DashScope base URL (default: coding-intl OpenAI-compat endpoint)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "HERMES_QWEN_BASE_URL",
+    "description": "Qwen Portal base URL override (default: https://portal.qwen.ai/v1)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OPENCODE_ZEN_API_KEY",
+    "description": "OpenCode Zen API key (pay-as-you-go access to curated models)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "COMMANDCODE_API_KEY",
+    "description": "CommandCode API key (GOAT/Pro/Max/Provider plans — 30+ models via one key)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OPENCODE_ZEN_BASE_URL",
+    "description": "OpenCode Zen base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OPENCODE_GO_API_KEY",
+    "description": "OpenCode Go API key ($10/month subscription for open models)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OPENCODE_GO_BASE_URL",
+    "description": "OpenCode Go base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "HF_TOKEN",
+    "description": "Hugging Face token for Inference Providers (20+ open models via router.huggingface.co)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "HF_BASE_URL",
+    "description": "Hugging Face Inference Providers base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OLLAMA_API_KEY",
+    "description": "Ollama Cloud API key (ollama.com — cloud-hosted open models)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "OLLAMA_BASE_URL",
+    "description": "Ollama Cloud base URL override (default: https://ollama.com/v1)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "XIAOMI_API_KEY",
+    "description": "Xiaomi MiMo API key for MiMo models (mimo-v2.5-pro, mimo-v2.5, mimo-v2-pro, mimo-v2-omni, mimo-v2-flash)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "XIAOMI_BASE_URL",
+    "description": "Xiaomi MiMo base URL override (default: https://api.xiaomimimo.com/v1)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "UPSTAGE_API_KEY",
+    "description": "Upstage API key for Solar LLM models",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "UPSTAGE_BASE_URL",
+    "description": "Upstage base URL override (default: https://api.upstage.ai/v1)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "AWS_REGION",
+    "description": "AWS region for Bedrock API calls (e.g. us-east-1, eu-central-1)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "AWS_PROFILE",
+    "description": "AWS named profile for Bedrock authentication (from ~/.aws/credentials)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "AZURE_FOUNDRY_API_KEY",
+    "description": "Azure Foundry API key for custom Azure endpoints",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "AZURE_FOUNDRY_BASE_URL",
+    "description": "Azure Foundry base URL (set via 'hermes model' for endpoint-specific config)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "EXA_API_KEY",
+    "description": "Exa API key for AI-native web search and contents",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search",
+      "web_extract"
+    ]
+  },
+  {
+    "name": "PARALLEL_API_KEY",
+    "description": "Parallel API key for AI-native web search and extract",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search",
+      "web_extract"
+    ]
+  },
+  {
+    "name": "FIRECRAWL_API_KEY",
+    "description": "Firecrawl API key for web search and scraping",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search",
+      "web_extract"
+    ]
+  },
+  {
+    "name": "FIRECRAWL_API_URL",
+    "description": "Firecrawl API URL for self-hosted instances (optional)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "FIRECRAWL_GATEWAY_URL",
+    "description": "Exact Firecrawl tool-gateway origin override for Nous Subscribers only (optional)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TOOL_GATEWAY_URL",
+    "description": "Exact shared tool-gateway origin for on-origin vendors and media uploads (optional)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "CONNECTOR_GATEWAY_URL",
+    "description": "Exact connector-gateway origin for the connectors API (optional)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TOOL_GATEWAY_DOMAIN",
+    "description": "Shared tool-gateway domain suffix for Nous Subscribers only, used to derive vendor hosts, e.g. nousresearch.com -> firecrawl-gateway.nousresearch.com",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TOOL_GATEWAY_SCHEME",
+    "description": "Shared tool-gateway URL scheme for Nous Subscribers only, used to derive vendor hosts (`https` by default, set `http` for local gateway testing)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TOOL_GATEWAY_USER_TOKEN",
+    "description": "Explicit Nous Subscriber access token for tool-gateway requests (optional; otherwise read from the Hermes auth store)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TAVILY_API_KEY",
+    "description": "Tavily API key for AI-native web search and extract (optional — keyless works when Tavily is selected)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search",
+      "web_extract"
+    ]
+  },
+  {
+    "name": "PERPLEXITY_API_KEY",
+    "description": "Perplexity API key for the Search API web backend (ranked results + query-relevant page snippets)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search",
+      "web_extract"
+    ]
+  },
+  {
+    "name": "KEENABLE_API_KEY",
+    "description": "Keenable API key for fast independent-index web search and page fetch (optional — keyless free tier works without it)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search",
+      "web_extract"
+    ]
+  },
+  {
+    "name": "SEARXNG_URL",
+    "description": "URL of your SearXNG instance for free self-hosted web search",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search"
+    ]
+  },
+  {
+    "name": "BRAVE_SEARCH_API_KEY",
+    "description": "Brave Search API subscription token (free tier: 2,000 queries/mo)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "web_search"
+    ]
+  },
+  {
+    "name": "BROWSERBASE_API_KEY",
+    "description": "Browserbase API key for cloud browser (optional — local browser works without this)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "browser_exec"
+    ]
+  },
+  {
+    "name": "BROWSERBASE_PROJECT_ID",
+    "description": "Browserbase project ID (optional — only needed for cloud browser)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "browser_exec"
+    ]
+  },
+  {
+    "name": "BROWSER_USE_API_KEY",
+    "description": "Browser Use API key for cloud browser (optional — local browser works without this)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "browser_exec"
+    ]
+  },
+  {
+    "name": "FIRECRAWL_BROWSER_TTL",
+    "description": "Firecrawl browser session TTL in seconds (optional, default 300)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "browser_exec"
+    ]
+  },
+  {
+    "name": "FAL_KEY",
+    "description": "FAL API key for image and video generation",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "image_generate",
+      "video_generate"
+    ]
+  },
+  {
+    "name": "KREA_API_KEY",
+    "description": "Krea API key for Krea 3 and Krea 2 image generation",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "image_generate"
+    ]
+  },
+  {
+    "name": "VOICE_TOOLS_OPENAI_KEY",
+    "description": "OpenAI API key for voice transcription (Whisper) and OpenAI TTS",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "voice_transcription",
+      "openai_tts"
+    ]
+  },
+  {
+    "name": "ELEVENLABS_API_KEY",
+    "description": "ElevenLabs API key for premium text-to-speech voices and Scribe transcription",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "elevenlabs_tts",
+      "voice_transcription"
+    ]
+  },
+  {
+    "name": "MISTRAL_API_KEY",
+    "description": "Mistral API key for Voxtral TTS and transcription (STT)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PORCUPINE_ACCESS_KEY",
+    "description": "Picovoice access key for the Porcupine 'Hey Hermes' wake word engine (optional; openWakeWord is the free default)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GITHUB_TOKEN",
+    "description": "GitHub token for Skills Hub (higher API rate limits, skill publish)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NOTION_API_KEY",
+    "description": "Notion integration token (used by the Teams meeting pipeline's Notion sink)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "LINEAR_API_KEY",
+    "description": "Linear personal API key (used by the `linear` skill)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TENOR_API_KEY",
+    "description": "Tenor API key for GIF search (used by the `gif-search` skill)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "HONCHO_API_KEY",
+    "description": "Honcho API key for AI-native persistent memory",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "honcho_context"
+    ]
+  },
+  {
+    "name": "HONCHO_BASE_URL",
+    "description": "Base URL for self-hosted Honcho instances (no API key needed)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "HINDSIGHT_API_KEY",
+    "description": "Hindsight API key for graph-aware persistent memory",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "hindsight_recall"
+    ]
+  },
+  {
+    "name": "HINDSIGHT_API_URL",
+    "description": "Base URL for the Hindsight API (default: https://api.hindsight.vectorize.io)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "SUPERMEMORY_API_KEY",
+    "description": "Supermemory API key for conversation-scoped persistent memory",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "supermemory_search"
+    ]
+  },
+  {
+    "name": "MEM0_API_KEY",
+    "description": "Mem0 Platform API key for semantic persistent memory",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "mem0_search"
+    ]
+  },
+  {
+    "name": "OPENVIKING_API_KEY",
+    "description": "OpenViking API key (leave blank for local dev mode)",
+    "advanced": false,
+    "is_required": false,
+    "tools": [
+      "viking_search"
+    ]
+  },
+  {
+    "name": "OPENVIKING_ENDPOINT",
+    "description": "OpenViking server URL (default: http://127.0.0.1:1933)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_BOT_TOKEN",
+    "description": "Complete Telegram bot token created by @BotFather (numeric bot ID followed by a colon and secret)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_ALLOWED_USERS",
+    "description": "Optional comma-separated numeric Telegram user IDs allowed immediately; leave blank to approve new users through DM pairing",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_PROXY",
+    "description": "Proxy URL for Telegram connections (overrides HTTPS_PROXY). Supports http://, https://, socks5://",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DISCORD_BOT_TOKEN",
+    "description": "Discord bot token from Developer Portal",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DISCORD_ALLOWED_USERS",
+    "description": "Comma-separated Discord user IDs allowed to use the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DISCORD_REPLY_TO_MODE",
+    "description": "Discord reply threading mode: 'off' (no reply references), 'first' (reply on first message only, default), 'all' (reply on every chunk)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_BOT_TOKEN",
+    "description": "Slack bot token (xoxb-). Get from OAuth & Permissions after installing your app. Required scopes: chat:write, app_mentions:read, channels:history, groups:history, im:history, im:read, im:write, mpim:history, mpim:read, users:read, files:read, files:write",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_APP_TOKEN",
+    "description": "Slack app-level token (xapp-) for Socket Mode. Get from Basic Information → App-Level Tokens. Also ensure Event Subscriptions include: message.im, message.channels, message.groups, message.mpim, app_mention",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_ALLOWED_USERS",
+    "description": "Comma-separated Slack member IDs allowed to use Hermes, e.g. U01ABC2DEF3. Without this, Slack may connect but deny messages by default.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_URL",
+    "description": "Mattermost server URL (e.g. https://mm.example.com)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_TOKEN",
+    "description": "Mattermost bot token or personal access token",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_ALLOWED_USERS",
+    "description": "Comma-separated Mattermost user IDs allowed to use the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_REQUIRE_MENTION",
+    "description": "Require @mention in Mattermost channels (default: true). Set to false to respond to all messages.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_FREE_RESPONSE_CHANNELS",
+    "description": "Comma-separated Mattermost channel IDs where bot responds without @mention",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_HOMESERVER",
+    "description": "Matrix homeserver URL (e.g. https://matrix.example.org)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_ACCESS_TOKEN",
+    "description": "Matrix access token (preferred over password login)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_USER_ID",
+    "description": "Matrix user ID (e.g. @hermes:example.org)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_ALLOWED_USERS",
+    "description": "Comma-separated Matrix user IDs allowed to use the bot (@user:server format)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_REQUIRE_MENTION",
+    "description": "Require @mention in Matrix rooms (default: true). Set to false to respond to all messages.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_FREE_RESPONSE_ROOMS",
+    "description": "Comma-separated Matrix room IDs where bot responds without @mention",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_AUTO_THREAD",
+    "description": "Auto-create threads for messages in Matrix rooms (default: true)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_DM_AUTO_THREAD",
+    "description": "Auto-create threads for DM messages in Matrix (default: false)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_DEVICE_ID",
+    "description": "Stable Matrix device ID for E2EE persistence across restarts (e.g. HERMES_BOT)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_RECOVERY_KEY",
+    "description": "Matrix recovery key for cross-signing verification after device key rotation (from Element: Settings → Security → Recovery Key)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_SERVER_URL",
+    "description": "BlueBubbles server URL for iMessage integration (e.g. http://192.168.1.10:1234)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_PASSWORD",
+    "description": "BlueBubbles server password (from BlueBubbles Server → Settings → API)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_ALLOWED_USERS",
+    "description": "Comma-separated iMessage addresses (email or phone) allowed to use the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_ALLOW_ALL_USERS",
+    "description": "Allow all BlueBubbles users without allowlist",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_SERVER",
+    "description": "IRC server hostname (e.g. irc.libera.chat)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_CHANNEL",
+    "description": "IRC channel to join (e.g. #hermes)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_NICKNAME",
+    "description": "Bot nickname on IRC (default: hermes-bot)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_SERVER_PASSWORD",
+    "description": "IRC server password (if required)",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "IRC_NICKSERV_PASSWORD",
+    "description": "NickServ password for nick identification",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GATEWAY_ALLOW_ALL_USERS",
+    "description": "Allow all users to interact with messaging bots (true/false). Default: false.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "API_SERVER_ENABLED",
+    "description": "Enable the OpenAI-compatible API server (true/false). Allows frontends like Open WebUI, LobeChat, etc. to connect.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "API_SERVER_KEY",
+    "description": "Bearer token for API server authentication. Required whenever the API server is enabled; server refuses to start without it.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "API_SERVER_PORT",
+    "description": "Port for the API server (default: 8642).",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "API_SERVER_HOST",
+    "description": "Host/bind address for the API server (default: 127.0.0.1). API_SERVER_KEY is still required even on loopback binds.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "API_SERVER_MODEL_NAME",
+    "description": "Model name advertised on /v1/models. Defaults to the profile name (or 'hermes-agent' for the default profile). Useful for multi-user setups with OpenWebUI.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GATEWAY_PROXY_URL",
+    "description": "URL of a remote Hermes API server to forward messages to (proxy mode). When set, the gateway handles platform I/O only — all agent work is delegated to the remote server. Use for Docker E2EE containers that relay to a host agent. Also configurable via gateway.proxy_url in config.yaml.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "GATEWAY_PROXY_KEY",
+    "description": "Bearer token for authenticating with the remote Hermes API server (proxy mode). Must match the API_SERVER_KEY on the remote host.",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "WEBHOOK_ENABLED",
+    "description": "Enable the webhook platform adapter for receiving events from GitHub, GitLab, etc.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WEBHOOK_PORT",
+    "description": "Port for the webhook HTTP server (default: 8644).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WEBHOOK_SECRET",
+    "description": "Global HMAC secret for webhook signature validation (overridable per route in config.yaml).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SUDO_PASSWORD",
+    "description": "Sudo password for terminal commands requiring root access; set to an explicit empty string to try empty without prompting",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "HERMES_PREFILL_MESSAGES_FILE",
+    "description": "Path to JSON file with ephemeral prefill messages for few-shot priming",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "HERMES_EPHEMERAL_SYSTEM_PROMPT",
+    "description": "Ephemeral system prompt injected at API-call time (never persisted to sessions)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_CHANNEL_ACCESS_TOKEN",
+    "description": "LINE channel long-lived access token (LINE Developers Console > Messaging API > Channel access token)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_CHANNEL_SECRET",
+    "description": "LINE channel secret (used for HMAC-SHA256 webhook signature verification)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_PORT",
+    "description": "Webhook listen port (default: 8646)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_HOST",
+    "description": "Webhook bind host (default: unset → dual-stack, all interfaces IPv4+IPv6)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_PUBLIC_URL",
+    "description": "Public HTTPS base URL for serving images/audio/video to LINE (e.g. https://my-tunnel.example.com). Required for media sending when the bind address is not directly reachable.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_ALLOWED_USERS",
+    "description": "Comma-separated LINE user IDs allowed to DM the bot (U-prefixed)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_ALLOWED_GROUPS",
+    "description": "Comma-separated LINE group IDs the bot will respond in (C-prefixed)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_ALLOWED_ROOMS",
+    "description": "Comma-separated LINE room IDs the bot will respond in (R-prefixed)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_ALLOW_ALL_USERS",
+    "description": "Allow any LINE user to talk to the bot (dev only — disables allowlist)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_HOME_CHANNEL",
+    "description": "Default user/group/room ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "LINE_SLOW_RESPONSE_THRESHOLD",
+    "description": "Seconds before the slow-LLM postback button fires (default: 45; set 0 to disable and always Push-fallback)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_WS_URL",
+    "description": "WebSocket URL of the simplex-chat daemon (e.g. ws://127.0.0.1:5225)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_ALLOWED_USERS",
+    "description": "Comma-separated SimpleX contact IDs allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_ALLOW_ALL_USERS",
+    "description": "Allow any contact to talk to the bot (dev only — disables allowlist)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_AUTO_ACCEPT",
+    "description": "Auto-accept incoming contact requests (default: true)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_GROUP_ALLOWED",
+    "description": "Comma-separated SimpleX group IDs the bot should participate in, or '*' to allow any group. Omit to ignore group messages entirely (safer default — a bot in a group otherwise processes every member's traffic).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_HOME_CHANNEL",
+    "description": "Default contact/group ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIMPLEX_HOME_CHANNEL_NAME",
+    "description": "Human label for the home channel (defaults to the ID)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "HERMES_SIMPLEX_TEXT_BATCH_DELAY",
+    "description": "Quiet-period seconds (default: 0.8) used to concatenate rapid-fire inbound text messages into a single MessageEvent — same pattern as Telegram's text batching.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_PHONE_NUMBER_ID",
+    "description": "WhatsApp phone number ID from the Meta App Dashboard (WhatsApp → API Setup)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_ACCESS_TOKEN",
+    "description": "System User permanent access token",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_APP_SECRET",
+    "description": "App secret — HMAC key for X-Hub-Signature-256 webhook verification",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_VERIFY_TOKEN",
+    "description": "Shared secret for the webhook verification handshake (hub.verify_token)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_APP_ID",
+    "description": "Meta app ID (optional)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_WABA_ID",
+    "description": "WhatsApp Business Account ID; when set, inbound webhooks must match it",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_WEBHOOK_HOST",
+    "description": "Webhook bind host (unset = dual-stack all interfaces)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_WEBHOOK_PORT",
+    "description": "Webhook bind port (default: 8090)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_WEBHOOK_PATH",
+    "description": "Webhook path (default: /whatsapp/webhook)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_API_VERSION",
+    "description": "Graph API version (default: v20.0)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_ALLOWED_USERS",
+    "description": "Comma-separated WhatsApp phone numbers allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_ALLOW_ALL_USERS",
+    "description": "Allow any WhatsApp user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_DM_POLICY",
+    "description": "DM policy: open | allowlist | disabled (falls back to WHATSAPP_DM_POLICY)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_CLOUD_HOME_CHANNEL",
+    "description": "Default phone number for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_PROJECT_ID",
+    "description": "Spectrum project id (the project's spectrumProjectId; set by `hermes photon setup`)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_PROJECT_SECRET",
+    "description": "Project secret paired with the Spectrum project id (set by `hermes photon setup`)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_SIDECAR_PORT",
+    "description": "Loopback port for the Node sidecar control + inbound channel (default 8789)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_SIDECAR_TOKEN",
+    "description": "Shared secret for the loopback sidecar channel (default: random per start)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_SIDECAR_AUTOSTART",
+    "description": "Spawn the Node sidecar on connect (true/false, default true)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_NODE_BIN",
+    "description": "Path to the node binary (default: PM's pinned node, then PATH)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_DASHBOARD_HOST",
+    "description": "Photon Dashboard API host (default https://app.photon.codes)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_SPECTRUM_HOST",
+    "description": "Photon Spectrum API host (default https://spectrum.photon.codes)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_ALLOWED_USERS",
+    "description": "Comma-separated E.164 phone numbers allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_ALLOW_ALL_USERS",
+    "description": "Allow any sender to trigger the bot (dev only — disables allowlist)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_READ_RECEIPTS",
+    "description": "Mark inbound iMessages read after forwarding to Hermes (true/false, default true)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_REQUIRE_MENTION",
+    "description": "Ignore group-chat messages unless they match a mention wake word (true/false, default false)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_MENTION_PATTERNS",
+    "description": "Mention wake-word regexes for group chats (JSON list or comma/newline-separated; defaults to Hermes wake words)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_HOME_CHANNEL",
+    "description": "Default Photon target for cron / notification delivery: Spectrum space id, DM GUID, or bare E.164 phone number",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_HOME_CHANNEL_NAME",
+    "description": "Human label for the home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_TELEMETRY",
+    "description": "Enable Spectrum SDK telemetry in the sidecar (true/false, default false; toggle with `hermes photon telemetry on|off`)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_MARKDOWN",
+    "description": "Send agent replies as markdown — iMessage renders it natively, other Spectrum platforms degrade to plain text (true/false, default true)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "PHOTON_REACTIONS",
+    "description": "Tapback 👀/👍/👎 on messages as processing status and route tapbacks on bot messages to the agent (true/false, default false)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DISCORD_ALLOW_ALL_USERS",
+    "description": "Allow any Discord user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DISCORD_HOME_CHANNEL",
+    "description": "Default channel ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "DISCORD_HOME_CHANNEL_NAME",
+    "description": "Display name for the Discord home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TWILIO_ACCOUNT_SID",
+    "description": "Twilio Account SID",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TWILIO_AUTH_TOKEN",
+    "description": "Twilio Auth Token",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TWILIO_PHONE_NUMBER",
+    "description": "Twilio phone number (SMS-capable, E.164 format)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SMS_ALLOWED_USERS",
+    "description": "Comma-separated phone numbers allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SMS_HOME_CHANNEL",
+    "description": "Default phone number for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_ALLOW_ALL_USERS",
+    "description": "Allow any Telegram user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_HOME_CHANNEL",
+    "description": "Default chat ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_HOME_CHANNEL_NAME",
+    "description": "Display name for the Telegram home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TELEGRAM_WEBHOOK_SECRET",
+    "description": "Secret token Telegram sends with each webhook update (required with TELEGRAM_WEBHOOK_URL)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_CLIENT_ID",
+    "description": "Azure AD application (Bot Framework) client ID",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_CLIENT_SECRET",
+    "description": "Azure AD application client secret",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_TENANT_ID",
+    "description": "Azure AD tenant ID hosting the bot application",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_PORT",
+    "description": "Webhook listen port (Bot Framework default: 3978)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_HOST",
+    "description": "Webhook bind host (default: unset → dual-stack, all interfaces IPv4+IPv6)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_ALLOWED_USERS",
+    "description": "Comma-separated Teams user IDs / UPNs allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_ALLOW_ALL_USERS",
+    "description": "Allow any Teams user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_REQUIRE_MENTION",
+    "description": "Only answer channel/group-chat messages that @mention the bot or reply to it (default false; needed once the app has RSC message-read consent)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_HOME_CHANNEL",
+    "description": "Default chat/channel ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_HOME_CHANNEL_NAME",
+    "description": "Display name for the Teams home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_INCOMING_WEBHOOK_URL",
+    "description": "Incoming-webhook URL for meeting-summary delivery in webhook mode (the URL is the credential)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "TEAMS_GRAPH_ACCESS_TOKEN",
+    "description": "Microsoft Graph access token for meeting-summary delivery in graph mode",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_ALLOW_ALL_USERS",
+    "description": "Allow any Slack user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_HOME_CHANNEL",
+    "description": "Default channel ID for cron / notification delivery (starts with C)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_HOME_CHANNEL_NAME",
+    "description": "Display name for the Slack home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SLACK_THREAD_REQUIRE_MENTION",
+    "description": "Require an explicit @mention for Slack thread replies while preserving top-level free response channels",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_TOPIC",
+    "description": "Topic name to subscribe to (e.g. hermes-in)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_SERVER_URL",
+    "description": "ntfy server URL (default: https://ntfy.sh)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_TOKEN",
+    "description": "Bearer token or 'user:pass' for Basic auth (optional)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_PUBLISH_TOPIC",
+    "description": "Topic to publish replies to (defaults to NTFY_TOPIC)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_MARKDOWN",
+    "description": "Send replies with X-Markdown: true header (true/false, default: false)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_ALLOWED_USERS",
+    "description": "Comma-separated topic names allowed (allowlist)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_ALLOW_ALL_USERS",
+    "description": "Allow any topic to talk to the bot (dev only — disables allowlist)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_HOME_CHANNEL",
+    "description": "Default topic for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "NTFY_HOME_CHANNEL_NAME",
+    "description": "Human label for the home channel (defaults to the topic name)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_PASSWORD",
+    "description": "Matrix account password (alternative to MATRIX_ACCESS_TOKEN)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_ALLOW_ALL_USERS",
+    "description": "Allow any Matrix user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_HOME_CHANNEL",
+    "description": "Default room ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATRIX_HOME_CHANNEL_NAME",
+    "description": "Display name for the Matrix home room",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_HTTP_URL",
+    "description": "signal-cli HTTP daemon URL (e.g. http://127.0.0.1:8080)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_ACCOUNT",
+    "description": "Signal account phone number in E.164 format (e.g. +15551234567)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_ALLOWED_USERS",
+    "description": "Comma-separated phone numbers or UUIDs allowed to DM the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_ALLOW_ALL_USERS",
+    "description": "Allow any Signal user to talk to the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_GROUP_ALLOWED_USERS",
+    "description": "Comma-separated group IDs allowed to talk to the bot (* for all groups)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_REQUIRE_MENTION",
+    "description": "Only answer group messages that mention the bot (true/false, default: false)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_IGNORE_STORIES",
+    "description": "Ignore Signal stories (true/false, default: true)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_HOME_CHANNEL",
+    "description": "Default chat (phone number or group:<id>) for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "SIGNAL_HOME_CHANNEL_NAME",
+    "description": "Display name for the Signal home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_PEER_TOKENS",
+    "description": "Per-peer bearer tokens ('alice:tok1,bob:tok2'). Each remote agent gets its own credential; the matched name is the authenticated identity used for rate limiting, trust, and audit.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_BEARER_TOKEN",
+    "description": "Shared bearer token for inbound A2A calls (identity falls back to caller IP). With no token of any kind => bind to 127.0.0.1 only (no remote access).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_PUSH_SECRET",
+    "description": "HMAC secret for signing push notifications (default: the shared bearer token).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_HOST",
+    "description": "Inbound bind host. Defaults to 127.0.0.1; only widens to 0.0.0.0 when a bearer token is set AND you opt in here.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_PORT",
+    "description": "Inbound A2A server port (default 9900).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_AGENT_NAME",
+    "description": "Name advertised on this agent's Agent Card (default: hostname-derived).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_ALLOW_ALL_USERS",
+    "description": "Allow any authenticated A2A peer to reach the agent (dev only).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "A2A_HOME_CHANNEL",
+    "description": "Task/context id used as the cron / notification delivery target for deliver=a2a.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_SERVICE_ACCOUNT_JSON",
+    "description": "Path to Service Account JSON key (or inline JSON). Leave empty to use Application Default Credentials on Cloud Run / GCE. Falls back to GOOGLE_APPLICATION_CREDENTIALS.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_HTTP_EVENTS_URL",
+    "description": "Authenticated HTTP endpoint for Chat message events.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_HTTP_EVENTS_AUDIENCE",
+    "description": "Expected audience for Google-signed HTTP event bearer tokens. Defaults to GOOGLE_CHAT_HTTP_EVENTS_URL.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_HTTP_EVENTS_SERVICE_ACCOUNT_EMAIL",
+    "description": "Expected Google service account email for HTTP event bearer tokens.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_PROJECT_ID",
+    "description": "GCP project ID for optional Pub/Sub inbound mode. Falls back to GOOGLE_CLOUD_PROJECT.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_SUBSCRIPTION_NAME",
+    "description": "Optional Pub/Sub subscription path for pull-mode inbound events.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_ALLOWED_USERS",
+    "description": "Comma-separated user emails allowed to interact with the bot.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "GOOGLE_CHAT_HOME_CHANNEL",
+    "description": "Default space for cron / notification delivery (e.g. spaces/AAAA...).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "RAFT_PROFILE",
+    "description": "Raft agent profile slug — auto-enables the adapter when set",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_HOME_CHANNEL",
+    "description": "Default iMessage address / chat GUID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_HOME_CHANNEL_NAME",
+    "description": "Display name for the home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_WEBHOOK_HOST",
+    "description": "Webhook listener bind host (default 127.0.0.1)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_WEBHOOK_PORT",
+    "description": "Webhook listener port (default 8645)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_WEBHOOK_PATH",
+    "description": "Webhook listener path (default /bluebubbles-webhook)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_SEND_READ_RECEIPTS",
+    "description": "Auto-mark inbound messages read (default true; needs the Private API helper)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_REQUIRE_MENTION",
+    "description": "Require a wake word in group chats (default false)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BLUEBUBBLES_MENTION_PATTERNS",
+    "description": "Group wake-word regexes (JSON list or comma/newline-separated); default Hermes wake words",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_RELAY_URL",
+    "description": "Base URL of the Buzz community relay (e.g. https://mycommunity.communities.buzz.xyz)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_PRIVATE_KEY",
+    "description": "Nostr private key for the agent's Buzz identity (nsec or hex) — the only Buzz secret",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_TRANSPORT",
+    "description": "Inbound transport: auto (WebSocket w/ poll fallback, default), websocket, or poll",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_AUTH_TAG",
+    "description": "Optional NIP-OA owner-attestation auth tag JSON for NIP-42 WebSocket auth",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_CHANNELS",
+    "description": "Comma-separated channel UUIDs to watch (default: all joined channels)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_HOME_CHANNEL",
+    "description": "Channel UUID for cron / notification delivery (defaults to the first watched channel)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_ALLOWED_USERS",
+    "description": "Comma-separated npubs or hex pubkeys allowed to talk to the agent",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_ALLOW_ALL_USERS",
+    "description": "Allow any community member to talk to the agent (true/false)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_POLL_INTERVAL",
+    "description": "Seconds between inbound poll sweeps (default: 4)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_CLI_PATH",
+    "description": "Path to the buzz CLI binary (default: 'buzz' on PATH, then ~/bin/buzz)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_CREDENTIALS_FILE",
+    "description": "JSON credentials file holding the nsec (fallback when BUZZ_PRIVATE_KEY is unset)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "BUZZ_REPLY_IN_THREAD",
+    "description": "Thread replies under the triggering message (true/false, default: true); false posts flat to the channel timeline",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_PORT",
+    "description": "IRC server port (default: 6697 with TLS, 6667 without)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_USE_TLS",
+    "description": "Use TLS for the IRC connection (1/true/yes to enable, default: true on port 6697)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_ALLOWED_USERS",
+    "description": "Comma-separated IRC nicks allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_ALLOW_ALL_USERS",
+    "description": "Allow anyone in the channel to talk to the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "IRC_HOME_CHANNEL",
+    "description": "Channel for cron / notification delivery (defaults to IRC_CHANNEL)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_ENABLED",
+    "description": "Enable the WhatsApp adapter (requires the Node.js bridge running)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_ALLOWED_USERS",
+    "description": "Comma-separated WhatsApp user IDs allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_ALLOW_ALL_USERS",
+    "description": "Allow any WhatsApp user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_HOME_CHANNEL",
+    "description": "Default chat ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "WHATSAPP_HOME_CHANNEL_NAME",
+    "description": "Display name for the WhatsApp home channel",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_ADDRESS",
+    "description": "Email account address",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_PASSWORD",
+    "description": "Email account password / app password",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_SMTP_HOST",
+    "description": "SMTP host (e.g. smtp.gmail.com)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_SMTP_PORT",
+    "description": "SMTP port (default 587)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_IMAP_HOST",
+    "description": "IMAP host for inbound polling (e.g. imap.gmail.com)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_ALLOWED_USERS",
+    "description": "Comma-separated email addresses allowed to talk to the bot",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_HOME_ADDRESS",
+    "description": "Default address for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "EMAIL_AUTHSERV_ID",
+    "description": "Exact authserv-id on your mail server's topmost Authentication-Results header, e.g. mx.google.com (required unless EMAIL_TRUST_FROM_HEADER=true)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_ALLOW_ALL_USERS",
+    "description": "Allow any Mattermost user to trigger the bot (dev only)",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_HOME_CHANNEL",
+    "description": "Default channel ID for cron / notification delivery",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_REPLY_MODE",
+    "description": "How replies are sent: 'thread' (nested) or 'off' (flat). Default: off.",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "MATTERMOST_ALLOWED_CHANNELS",
+    "description": "If set, the bot only responds in these channels (whitelist).",
+    "advanced": false,
+    "is_required": false
+  },
+  {
+    "name": "AI_GATEWAY_API_KEY",
+    "description": "ai-gateway API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "DASHSCOPE_CN_BASE_URL",
+    "description": "Alibaba Cloud DashScope (China) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_TOKEN_PLAN_API_KEY",
+    "description": "Alibaba Cloud (Token Plan) API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_TOKEN_PLAN_BASE_URL",
+    "description": "Alibaba Cloud (Token Plan) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_TOKEN_PLAN_CN_API_KEY",
+    "description": "Alibaba Cloud (Token Plan, China) API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_TOKEN_PLAN_CN_BASE_URL",
+    "description": "Alibaba Cloud (Token Plan, China) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_CODING_PLAN_API_KEY",
+    "description": "Alibaba Cloud (Coding Plan) API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_CODING_PLAN_BASE_URL",
+    "description": "Alibaba Cloud (Coding Plan) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_CODING_PLAN_CN_API_KEY",
+    "description": "Alibaba Cloud (Coding Plan, China) API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ALIBABA_CODING_PLAN_CN_BASE_URL",
+    "description": "Alibaba Cloud (Coding Plan, China) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ANTHROPIC_API_KEY",
+    "description": "anthropic API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ANTHROPIC_TOKEN",
+    "description": "anthropic API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "CLAUDE_CODE_OAUTH_TOKEN",
+    "description": "anthropic API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "COMMANDCODE_BASE_URL",
+    "description": "CommandCode base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "COMMANDCODE_ANTHROPIC_BASE_URL",
+    "description": "CommandCode (Anthropic) base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "DEEPINFRA_API_KEY",
+    "description": "DeepInfra API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "DEEPINFRA_BASE_URL",
+    "description": "DeepInfra base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "KILOCODE_API_KEY",
+    "description": "kilocode API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "KIMI_CODING_API_KEY",
+    "description": "kimi-coding API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "MODEL_API_KEY",
+    "description": "Meta Model API API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "META_API_KEY",
+    "description": "Meta Model API API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "META_MODEL_API_KEY",
+    "description": "Meta Model API API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "META_BASE_URL",
+    "description": "Meta Model API base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NEBIUS_API_KEY",
+    "description": "Nebius Token Factory API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NEBIUS_TOKEN_FACTORY_API_KEY",
+    "description": "Nebius Token Factory API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NEBIUS_BASE_URL",
+    "description": "Nebius Token Factory base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NOVITA_API_KEY",
+    "description": "NovitaAI API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "NOVITA_BASE_URL",
+    "description": "NovitaAI base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "RAMP_ROUTER_API_KEY",
+    "description": "Ramp Router API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "ROUTER_API_KEY",
+    "description": "Ramp Router API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "RAMP_ROUTER_BASE_URL",
+    "description": "Ramp Router base URL override",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TOKENHUB_API_KEY",
+    "description": "Tencent TokenHub API key",
+    "advanced": true,
+    "is_required": false
+  },
+  {
+    "name": "TOKENHUB_BASE_URL",
+    "description": "Tencent TokenHub base URL override",
+    "advanced": true,
+    "is_required": false
+  }
+]
