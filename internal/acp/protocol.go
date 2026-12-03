@@ -1,0 +1,205 @@
+// Package acp implements a subset of the Agent Client Protocol (ACP)
+// stdio JSON-RPC surface from upstream hermes-agent v0.23.6
+// (agent-client-protocol 0.9.0).
+package acp
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"io"
+
+	"github.com/syntrofic/hermes-agent-go/internal/version"
+)
+
+// ProtocolVersion is official acp.PROTOCOL_VERSION for agent-client-protocol 0.9.0.
+const ProtocolVersion = 1
+
+// AgentName is official initialize agentInfo.name.
+const AgentName = "hermes-agent"
+
+// TerminalSetupMethodID is official TERMINAL_SETUP_AUTH_METHOD_ID.
+const TerminalSetupMethodID = "hermes-setup"
+
+const terminalSetupDescription = "Open Hermes' interactive model/provider setup in a terminal. Use this when Hermes has not been configured on this machine yet."
+
+// Implementation is official acp.schema.Implementation (name + version only when set).
+type Implementation struct {
+	Name    string `json:"name"`
+	Version string `json:"version"`
+}
+
+// PromptCapabilities is official PromptCapabilities with only explicitly set fields.
+type PromptCapabilities struct {
+	Image bool `json:"image"`
+}
+
+// SessionCapabilities is official SessionCapabilities. Empty objects advertise
+// fork / list / resume the way official Session*Capabilities() dumps with
+// exclude_unset=True.
+type SessionCapabilities struct {
+	Fork   map[string]any `json:"fork"`
+	List   map[string]any `json:"list"`
+	Resume map[string]any `json:"resume"`
+}
+
+// AgentCapabilities is the official initialize typography subset.
+type AgentCapabilities struct {
+	LoadSession         bool                `json:"loadSession"`
+	PromptCapabilities  PromptCapabilities  `json:"promptCapabilities"`
+	SessionCapabilities SessionCapabilities `json:"sessionCapabilities"`
+}
+
+// AuthMethod is an official authMethods entry (terminal setup, and later a
+// provider method when credentials resolve).
+type AuthMethod struct {
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	Type        string   `json:"type,omitempty"`
+	Args        []string `json:"args,omitempty"`
+	Description string   `json:"description,omitempty"`
+}
+
+// InitializeResult is official InitializeResponse after model_dump(
+// mode="json", by_alias=True, exclude_none=True, exclude_unset=True).
+type InitializeResult struct {
+	ProtocolVersion   int               `json:"protocolVersion"`
+	AgentCapabilities AgentCapabilities `json:"agentCapabilities"`
+	AgentInfo         Implementation    `json:"agentInfo"`
+	AuthMethods       []AuthMethod      `json:"authMethods"`
+}
+
+// TerminalSetupMethod is the official always-advertised terminal auth method.
+func TerminalSetupMethod() AuthMethod {
+	return AuthMethod{
+		ID:          TerminalSetupMethodID,
+		Name:        "Configure Hermes provider",
+		Type:        "terminal",
+		Args:        []string{"--setup"},
+		Description: terminalSetupDescription,
+	}
+}
+
+// NewInitializeResult returns official initialize typography for a process
+// with no resolved runtime provider (P10a does not advertise a provider
+// method; leftover).
+func NewInitializeResult() InitializeResult {
+	return InitializeResult{
+		ProtocolVersion: ProtocolVersion,
+		AgentCapabilities: AgentCapabilities{
+			LoadSession:        true,
+			PromptCapabilities: PromptCapabilities{Image: true},
+			SessionCapabilities: SessionCapabilities{
+				Fork:   map[string]any{},
+				List:   map[string]any{},
+				Resume: map[string]any{},
+			},
+		},
+		AgentInfo: Implementation{
+			Name:    AgentName,
+			Version: version.Version,
+		},
+		AuthMethods: []AuthMethod{TerminalSetupMethod()},
+	}
+}
+
+type rpcRequest struct {
+	JSONRPC string          `json:"jsonrpc"`
+	ID      json.RawMessage `json:"id"`
+	Method  string          `json:"method"`
+	Params  json.RawMessage `json:"params"`
+}
+
+type rpcError struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+	Data    any    `json:"data"`
+}
+
+// Serve reads official newline-delimited JSON-RPC 2.0 frames from r and
+// writes responses to w until EOF. Stdout must stay reserved for JSON-RPC
+// (callers must not log to w).
+func Serve(r io.Reader, w io.Writer) error {
+	sc := bufio.NewScanner(r)
+	// Official ACP stdio default is much larger; 4MiB is enough for initialize.
+	buf := make([]byte, 0, 64*1024)
+	sc.Buffer(buf, 4*1024*1024)
+	for sc.Scan() {
+		line := sc.Bytes()
+		if len(bytesTrimSpace(line)) == 0 {
+			continue
+		}
+		if err := handleLine(line, w); err != nil {
+			return err
+		}
+	}
+	return sc.Err()
+}
+
+func bytesTrimSpace(b []byte) []byte {
+	i, j := 0, len(b)
+	for i < j && (b[i] == ' ' || b[i] == '\t' || b[i] == '\r') {
+		i++
+	}
+	for j > i && (b[j-1] == ' ' || b[j-1] == '\t' || b[j-1] == '\r') {
+		j--
+	}
+	return b[i:j]
+}
+
+func handleLine(line []byte, w io.Writer) error {
+	var req rpcRequest
+	if err := json.Unmarshal(line, &req); err != nil {
+		return writeRPC(w, json.RawMessage("null"), nil, &rpcError{
+			Code:    -32700,
+			Message: "Parse error",
+			Data:    nil,
+		})
+	}
+	if len(req.ID) == 0 {
+		// Official notifications have no id and no response.
+		return nil
+	}
+	if req.JSONRPC != "2.0" || req.Method == "" {
+		return writeRPC(w, req.ID, nil, &rpcError{
+			Code:    -32600,
+			Message: "Invalid request",
+			Data:    nil,
+		})
+	}
+	if req.Method == "initialize" {
+		return writeRPC(w, req.ID, NewInitializeResult(), nil)
+	}
+	// Official unknown methods (including liveness probes ping/health/healthcheck)
+	// and this slice's leftover session/* / authenticate surface.
+	return writeRPC(w, req.ID, nil, &rpcError{
+		Code:    -32601,
+		Message: "Method not found",
+		Data:    map[string]string{"method": req.Method},
+	})
+}
+
+type rpcResponse struct {
+	JSONRPC string          `json:"jsonrpc"`
+	ID      json.RawMessage `json:"id"`
+	Result  any             `json:"result,omitempty"`
+	Error   *rpcError       `json:"error,omitempty"`
+}
+
+func writeRPC(w io.Writer, id json.RawMessage, result any, errObj *rpcError) error {
+	if len(id) == 0 {
+		id = json.RawMessage("null")
+	}
+	resp := rpcResponse{JSONRPC: "2.0", ID: id}
+	if errObj != nil {
+		resp.Error = errObj
+	} else {
+		resp.Result = result
+	}
+	data, err := json.Marshal(resp)
+	if err != nil {
+		return err
+	}
+	_, err = fmt.Fprintf(w, "%s\n", data)
+	return err
+}
