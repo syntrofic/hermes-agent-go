@@ -46,13 +46,30 @@ var secretAssignKeys = map[string]bool{
 }
 
 func redactSensitiveText(text string, secretFile bool) string {
+	// Official file-read typography (non-reusable prefix sentinels, URL userinfo).
+	// P5b goldens pin this path; do not change it for preview force=True masks.
+	return redactSensitiveTextMode(text, true, secretFile)
+}
+
+// RedactSensitiveTextForce is official redact_sensitive_text(..., force=True)
+// without file_read: prefix tokens use the head/tail mask, not the non-reusable
+// sentinel, and URL userinfo is left to the optional credentials flag (off here).
+func RedactSensitiveTextForce(text string) string {
+	return redactSensitiveTextMode(text, false, false)
+}
+
+func redactSensitiveTextMode(text string, fileRead, secretFile bool) string {
 	if text == "" {
 		return text
 	}
 	text = pemRe.ReplaceAllString(text, "[REDACTED PRIVATE KEY]")
 	text = authBearerRe.ReplaceAllString(text, "${1}***")
-	text = prefixTokenRe.ReplaceAllStringFunc(text, maskNonreusable)
-	text = urlUserinfoRe.ReplaceAllString(text, "${1}:***@")
+	if fileRead {
+		text = prefixTokenRe.ReplaceAllStringFunc(text, maskNonreusable)
+		text = urlUserinfoRe.ReplaceAllString(text, "${1}:***@")
+	} else {
+		text = prefixTokenRe.ReplaceAllStringFunc(text, maskTokenHeadTail)
+	}
 	text = jwtRe.ReplaceAllStringFunc(text, maskTokenHeadTail)
 	if secretFile {
 		text = redactSecretAssignments(text)
@@ -133,4 +150,10 @@ func isSecretFileArg(path string) bool {
 		}
 	}
 	return false
+}
+
+// RedactSensitiveTextFileRead is official redact_sensitive_text(..., file_read=True)
+// typography (non-reusable prefix sentinels). Used to contrast preview force=True.
+func RedactSensitiveTextFileRead(text string) string {
+	return redactSensitiveText(text, false)
 }

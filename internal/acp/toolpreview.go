@@ -7,6 +7,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
 
 // Official English typography from locales/en.yaml (D58). Theme/i18n switching
@@ -85,10 +87,36 @@ func buildToolPreview(toolName string, args map[string]any, maxLen int) string {
 }
 
 func redactToolArgsForDisplay(toolName string, args map[string]any) map[string]any {
-	// Official also runs redact_sensitive_text (force) for browser_type/browser_exec.
-	// Full secret-redaction typography stays leftover this slice; fixtures must not
-	// carry real or realistic secrets.
+	if args == nil {
+		return args
+	}
+	switch toolName {
+	case "browser_type":
+		text, ok := args["text"].(string)
+		if !ok {
+			return args
+		}
+		cp := cloneToolArgs(args)
+		cp["text"] = tools.RedactSensitiveTextForce(text)
+		return cp
+	case "browser_exec":
+		code, ok := args["code"].(string)
+		if !ok {
+			return args
+		}
+		cp := cloneToolArgs(args)
+		cp["code"] = tools.RedactSensitiveTextForce(tools.MaskTypedBrowserText(code))
+		return cp
+	}
 	return args
+}
+
+func cloneToolArgs(args map[string]any) map[string]any {
+	cp := make(map[string]any, len(args))
+	for k, v := range args {
+		cp[k] = v
+	}
+	return cp
 }
 
 func previewBuilder(toolName string, args map[string]any, maxLen int) (string, bool) {

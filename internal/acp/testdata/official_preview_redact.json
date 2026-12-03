@@ -1,0 +1,291 @@
+{
+  "force": [
+    {
+      "id": "xoxb",
+      "input": "xoxb-TESTONLY-token-aaaa",
+      "force": "xoxb-T...aaaa",
+      "file_read": "«redacted:xox…»"
+    },
+    {
+      "id": "ghp",
+      "input": "ghp_TESTONLY0123456789abcd",
+      "force": "ghp_TE...abcd",
+      "file_read": "«redacted:ghp_…»"
+    },
+    {
+      "id": "sk",
+      "input": "sk-TESTONLY0123456789abcdef",
+      "force": "sk-TES...cdef",
+      "file_read": "«redacted:sk-…»"
+    }
+  ],
+  "browser_type": [
+    {
+      "id": "normal_text",
+      "text": "hello world search query",
+      "preview": "hello world search query",
+      "title": "browser_type: hello world search query",
+      "args_text": "hello world search query"
+    },
+    {
+      "id": "token_xoxb",
+      "text": "xoxb-TESTONLY-token-aaaa",
+      "preview": "xoxb-T...aaaa",
+      "title": "browser_type: xoxb-T...aaaa",
+      "args_text": "xoxb-T...aaaa"
+    },
+    {
+      "id": "token_ghp",
+      "text": "ghp_TESTONLY0123456789abcd",
+      "preview": "ghp_TE...abcd",
+      "title": "browser_type: ghp_TE...abcd",
+      "args_text": "ghp_TE...abcd"
+    },
+    {
+      "id": "token_sk",
+      "text": "sk-TESTONLY0123456789abcdef",
+      "preview": "sk-TES...cdef",
+      "title": "browser_type: sk-TES...cdef",
+      "args_text": "sk-TES...cdef"
+    }
+  ],
+  "browser_exec": [
+    {
+      "id": "fill_password",
+      "code": "fill_input('input[type=password]', 'TESTONLY-Correct!')",
+      "masked": "fill_input('input[type=password]', '***')",
+      "preview_max0": "fill_input('input[type=password]', '***')",
+      "preview_max80": "fill_input('input[type=password]', '***')"
+    },
+    {
+      "id": "js_value",
+      "code": "js(\"document.querySelector('#pwd').value='TESTONLY-Correct!'\")",
+      "masked": "js(\"document.querySelector('#pwd').value='***'\")",
+      "preview_max0": "js(\"document.querySelector('#pwd').value='***'\")",
+      "preview_max80": "js(\"document.querySelector('#pwd').value='***'\")"
+    },
+    {
+      "id": "cdp_insert",
+      "code": "cdp('Input.insertText', text='TESTONLY-Correct!')",
+      "masked": "cdp('Input.insertText', text='***')",
+      "preview_max0": "cdp('Input.insertText', text='***')",
+      "preview_max80": "cdp('Input.insertText', text='***')"
+    },
+    {
+      "id": "escaped_quote",
+      "code": "fill_input('#p', 'abc\\'TESTONLY-Correct!')",
+      "masked": "fill_input('#p', '***')",
+      "preview_max0": "fill_input('#p', '***')",
+      "preview_max80": "fill_input('#p', '***')"
+    },
+    {
+      "id": "triple",
+      "code": "fill_input('#p', \"\"\"TESTONLY-Correct!\"\"\")",
+      "masked": "fill_input('#p', '***')",
+      "preview_max0": "fill_input('#p', '***')",
+      "preview_max80": "fill_input('#p', '***')"
+    },
+    {
+      "id": "unclosed",
+      "code": "fill_input('#p', 'TESTONLY-Correct!",
+      "masked": "fill_input('***', ***",
+      "preview_max0": "fill_input('***', ***",
+      "preview_max80": "fill_input('***', ***"
+    },
+    {
+      "id": "type_text",
+      "code": "type_text('TESTONLY-Correct!')",
+      "masked": "type_text('***')",
+      "preview_max0": "type_text('***')",
+      "preview_max80": "type_text('***')"
+    },
+    {
+      "id": "selector_not",
+      "code": "fill_input('input[type=password]:not(.x)', 'TESTONLY-Correct!')",
+      "masked": "fill_input('input[type=password]:not(.x)', '***')",
+      "preview_max0": "fill_input('input[type=password]:not(.x)', '***')",
+      "preview_max80": "fill_input('input[type=password]:not(.x)', '***')"
+    },
+    {
+      "id": "multi_sel",
+      "code": "fill_input('#a, #pass', 'TESTONLY-Correct!')",
+      "masked": "fill_input('#a, #pass', '***')",
+      "preview_max0": "fill_input('#a, #pass', '***')",
+      "preview_max80": "fill_input('#a, #pass', '***')"
+    },
+    {
+      "id": "fstring",
+      "code": "fill_input('#p', f'TESTONLY-Correct!')",
+      "masked": "fill_input('#p', '***')",
+      "preview_max0": "fill_input('#p', '***')",
+      "preview_max80": "fill_input('#p', '***')"
+    },
+    {
+      "id": "rstring",
+      "code": "fill_input('#p', r'TESTONLY-Correct!')",
+      "masked": "fill_input('#p', '***')",
+      "preview_max0": "fill_input('#p', '***')",
+      "preview_max80": "fill_input('#p', '***')"
+    },
+    {
+      "id": "bound_name",
+      "code": "pw = 'TESTONLY-Correct!'\nfill_input('#p', pw)",
+      "masked": "pw = '***'\nfill_input('#p', pw)",
+      "preview_max0": "pw = '***' fill_input('#p', pw)",
+      "preview_max80": "pw = '***' fill_input('#p', pw)"
+    },
+    {
+      "id": "params_kw",
+      "code": "params = {'text': 'TESTONLY-Correct!'}\ncdp('Input.insertText', **params)",
+      "masked": "params = {'text': '***'}\ncdp('Input.insertText', **params)",
+      "preview_max0": "params = {'text': '***'} cdp('Input.insertText', **params)",
+      "preview_max80": "params = {'text': '***'} cdp('Input.insertText', **params)"
+    },
+    {
+      "id": "params_pos",
+      "code": "params = {\"text\": \"TESTONLY-Correct!\"}\ncdp('Input.insertText', params)",
+      "masked": "params = {\"text\": '***'}\ncdp('Input.insertText', params)",
+      "preview_max0": "params = {\"text\": '***'} cdp('Input.insertText', params)",
+      "preview_max80": "params = {\"text\": '***'} cdp('Input.insertText', params)"
+    },
+    {
+      "id": "params_merge",
+      "code": "params = {'text': 'TESTONLY-Correct!'}\ncdp('Input.insertText', {**params})",
+      "masked": "params = {'text': '***'}\ncdp('Input.insertText', {**params})",
+      "preview_max0": "params = {'text': '***'} cdp('Input.insertText', {**params})",
+      "preview_max80": "params = {'text': '***'} cdp('Input.insertText', {**params})"
+    },
+    {
+      "id": "params_rebind",
+      "code": "params = {'text': 'TESTONLY-Correct!'}\nparams = {**params}\ncdp('Input.insertText', **params)",
+      "masked": "params = {'text': '***'}\nparams = {**params}\ncdp('Input.insertText', **params)",
+      "preview_max0": "params = {'text': '***'} params = {**params} cdp('Input.insertText', **params)",
+      "preview_max80": "params = {'text': '***'} params = {**params} cdp('Input.insertText', **params)"
+    },
+    {
+      "id": "paren",
+      "code": "fill_input('#p', ('TESTONLY-Correct!'))",
+      "masked": "fill_input('#p', ('***'))",
+      "preview_max0": "fill_input('#p', ('***'))",
+      "preview_max80": "fill_input('#p', ('***'))"
+    },
+    {
+      "id": "implicit_concat",
+      "code": "fill_input('#p', '' 'TESTONLY-Correct!')",
+      "masked": "fill_input('#p', '***')",
+      "preview_max0": "fill_input('#p', '***')",
+      "preview_max80": "fill_input('#p', '***')"
+    },
+    {
+      "id": "kw_reorder",
+      "code": "fill_input(text='TESTONLY-Correct!', selector='#p')",
+      "masked": "fill_input(text='***', selector='#p')",
+      "preview_max0": "fill_input(text='***', selector='#p')",
+      "preview_max80": "fill_input(text='***', selector='#p')"
+    },
+    {
+      "id": "fstring_expr",
+      "code": "fill_input('#p', f'{1}TESTONLY-Correct!')",
+      "masked": "fill_input('#p', '***')",
+      "preview_max0": "fill_input('#p', '***')",
+      "preview_max80": "fill_input('#p', '***')"
+    },
+    {
+      "id": "paren_bound",
+      "code": "pw = ('TESTONLY-Correct!')\nfill_input('#p', pw)",
+      "masked": "pw = ('***')\nfill_input('#p', pw)",
+      "preview_max0": "pw = ('***') fill_input('#p', pw)",
+      "preview_max80": "pw = ('***') fill_input('#p', pw)"
+    },
+    {
+      "id": "unclosed_paren",
+      "code": "fill_input('#p', ('TESTONLY-Correct!'",
+      "masked": "fill_input('***', ('***'",
+      "preview_max0": "fill_input('***', ('***'",
+      "preview_max80": "fill_input('***', ('***'"
+    },
+    {
+      "id": "cr_line",
+      "code": "x = 1\rfill_input('#p', 'TESTONLY-Correct!')",
+      "masked": "x = 1\rfill_input('#p', '***')",
+      "preview_max0": "x = 1 fill_input('#p', '***')",
+      "preview_max80": "x = 1 fill_input('#p', '***')"
+    },
+    {
+      "id": "crlf_line",
+      "code": "x = 1\r\nfill_input('#p', 'TESTONLY-Correct!')",
+      "masked": "x = 1\r\nfill_input('#p', '***')",
+      "preview_max0": "x = 1 fill_input('#p', '***')",
+      "preview_max80": "x = 1 fill_input('#p', '***')"
+    },
+    {
+      "id": "cr_then_print",
+      "code": "x = 1\rfill_input('#p', 'TESTONLY-Correct!')\nprint('hello world, a longer line here')",
+      "masked": "x = 1\rfill_input('#p', '***')\nprint('hello world, a longer line here')",
+      "preview_max0": "x = 1 fill_input('#p', '***') print('hello world, a longer line here')",
+      "preview_max80": "x = 1 fill_input('#p', '***') print('hello world, a longer line here')"
+    },
+    {
+      "id": "triple_cr",
+      "code": "s = '''a\rb'''\r\nfill_input('#p', 'TESTONLY-Correct!')\rprint('kept')\n",
+      "masked": "s = '''a\rb'''\r\nfill_input('#p', '***')\rprint('kept')\n",
+      "preview_max0": "s = '''a b''' fill_input('#p', '***') print('kept')",
+      "preview_max80": "s = '''a b''' fill_input('#p', '***') print('kept')"
+    },
+    {
+      "id": "unpack",
+      "code": "sel, pw = '#p', 'TESTONLY-Correct!'\nfill_input(sel, pw)",
+      "masked": "sel, pw = '***', '***'\nfill_input(sel, pw)",
+      "preview_max0": "sel, pw = '***', '***' fill_input(sel, pw)",
+      "preview_max80": "sel, pw = '***', '***' fill_input(sel, pw)"
+    },
+    {
+      "id": "star_args",
+      "code": "fill_input(*('#p', 'TESTONLY-Correct!'))",
+      "masked": "fill_input(*('***', '***'))",
+      "preview_max0": "fill_input(*('***', '***'))",
+      "preview_max80": "fill_input(*('***', '***'))"
+    },
+    {
+      "id": "star_kwargs",
+      "code": "fill_input(**{'selector': '#p', 'text': 'TESTONLY-Correct!'})",
+      "masked": "fill_input(**{'selector': '#p', 'text': '***'})",
+      "preview_max0": "fill_input(**{'selector': '#p', 'text': '***'})",
+      "preview_max80": "fill_input(**{'selector': '#p', 'text': '***'})"
+    },
+    {
+      "id": "for_loop",
+      "code": "for pw in ['TESTONLY-Correct!']:\n    fill_input('#p', pw)",
+      "masked": "for pw in ['***']:\n    fill_input('#p', pw)",
+      "preview_max0": "for pw in ['***']: fill_input('#p', pw)",
+      "preview_max80": "for pw in ['***']: fill_input('#p', pw)"
+    },
+    {
+      "id": "def_fn",
+      "code": "def go(pw):\n    fill_input('#p', pw)\ngo('TESTONLY-Correct!')",
+      "masked": "def go(pw):\n    fill_input('#p', pw)\ngo('***')",
+      "preview_max0": "def go(pw): fill_input('#p', pw) go('***')",
+      "preview_max80": "def go(pw): fill_input('#p', pw) go('***')"
+    },
+    {
+      "id": "unparsed_cr_comment",
+      "code": "fill_input('#p',\r  # it's here\r  'TESTONLY-Correct!'))\r",
+      "masked": "fill_input('***',\r  # it***\r  '***'))\r",
+      "preview_max0": "fill_input('***', # it*** '***'))",
+      "preview_max80": "fill_input('***', # it*** '***'))"
+    },
+    {
+      "id": "keeps_selectors_urls_untyped",
+      "code": "new_tab(url='https://example.com/login', text='Search page')\nfill_input('input[type=password]:not(.x)', 'TESTONLY-Correct!')\ncdp('Input.insertText', text='TESTONLY-Correct!')\njs(\"document.querySelector('#u').value == 'admin'\")",
+      "masked": "new_tab(url='https://example.com/login', text='Search page')\nfill_input('input[type=password]:not(.x)', '***')\ncdp('Input.insertText', text='***')\njs(\"document.querySelector('#u').value == 'admin'\")",
+      "preview_max0": "new_tab(url='https://example.com/login', text='Search page') fill_input('input[type=password]:not(.x)', '***') cdp('Input.insertText', text='***') js(\"document.querySelector('#u').value == 'admin'\")",
+      "preview_max80": "new_tab(url='https://example.com/login', text='Search page') fill_input('inpu...",
+      "keeps": {
+        "url": true,
+        "search_page": true,
+        "selector": true,
+        "admin_cmp": true
+      }
+    }
+  ]
+}
