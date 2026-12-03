@@ -1,0 +1,11 @@
+
+  MCP Servers:
+
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  echo             /usr/bin/true --stdio          all          ✓ enabled
+  docs             https://mcp.example.test/v1    all          ✗ disabled
+  picks            python                         2 selected   ✓ enabled
+  minus            python                         -1 excluded  ✓ enabled
+  legacy           python                         all          ✗ disabled (legacy `disabled` key; `hermes config set mcp_servers.legacy.enabled true` clears it)
+

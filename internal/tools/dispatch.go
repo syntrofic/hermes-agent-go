@@ -23,6 +23,14 @@ type Env struct {
 	Yolo                  bool
 	// State is shared across tool calls in one loop (write baselines, terminal cwd).
 	State *SessionState
+	// MCP dispatches mcp__<server>__<tool> names when a runtime is provided.
+	// Nil keeps official unknown-deferred typography. Oneshot does not auto-spawn.
+	MCP MCPCaller
+}
+
+// MCPCaller is the optional MCP dispatch hook for tool_call.
+type MCPCaller interface {
+	CallMCP(name string, args map[string]any) (result string, handled bool)
 }
 
 // NotImplementedResult is the tool-result body for a known but unported tool.

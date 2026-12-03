@@ -160,8 +160,9 @@ func listedToolSet(session []string) map[string]bool {
 	return out
 }
 
-// ToolCall enforces official deferral typography. Successful MCP/plugin
-// dispatch is not implemented in this slice.
+// ToolCall enforces official deferral typography. MCP dispatch runs only when
+// env.MCP is set and the name is in that runtime's catalog (stdio or mock).
+// plugin__ and connectors__ stay not-implemented.
 func ToolCall(args map[string]any, env Env) string {
 	entries, errMsg := normalizeToolCallEntries(args)
 	if errMsg != "" {
@@ -179,6 +180,11 @@ func ToolCall(args map[string]any, env Env) string {
 		return NotImplementedResult("tool_call")
 	}
 	name := entries[0].Name
+	if env.MCP != nil && strings.HasPrefix(name, "mcp__") {
+		if result, ok := env.MCP.CallMCP(name, entries[0].Args); ok {
+			return result
+		}
+	}
 	// In oneshot, listed session tools and static core tools are not deferrable.
 	listed := listedToolSet(session)
 	if hermesCoreTools[name] || listed[name] || !isDeferrableName(name, listed) {
