@@ -1,0 +1,10 @@
+
++-------------------------------------------------------+
+|               (^_^)? Available Commands               |
++-------------------------------------------------------+
+
+  ── Info ──
+    /help           - Show available commands (/help skills lists skill commands, /help <text> filters) (usage: /help [<page>|skills|<filter>])
+
+  Filtered by 'help' — run /help for the full list.
+

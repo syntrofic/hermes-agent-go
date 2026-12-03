@@ -1,0 +1,160 @@
+package slash
+
+import (
+	"sort"
+	"strings"
+)
+
+// Env is the scriptable (non-TUI) slash-command context.
+type Env struct {
+	CLI             bool
+	Profile         string
+	HomeDisplay     string
+	User            string
+	VersionText     string
+	InstallDir      string
+	InstallMethod   string
+	RuntimeLine     string
+	Model           string
+	Provider        string
+	SessionID       string
+	Title           string
+	MessageCount    int
+	HasAgent        bool
+	YOLO            bool
+	YOLOLocked      bool
+	Skills          map[string]string
+	ToolNames       []string
+	ToolsetNames    []string
+	EnabledToolsets map[string]bool
+}
+
+// Result is the dispatch outcome. Output is official typography (no ANSI).
+type Result struct {
+	Output        string
+	Exit          bool
+	DeleteSession bool
+	NotSlash      bool
+}
+
+const (
+	unknownNothingSent = "Unknown command {command} — nothing was sent.{hint}"
+	didYouMeanOne      = "Did you mean {suggestion}?"
+	typeHelp           = "Type /help for the full list."
+	ambiguousCommand   = "Ambiguous command: {command}"
+	didYouMeanMany     = "Did you mean: {candidates}?"
+	messagingOnly      = "{command} runs in messaging chats (Telegram, Discord, Slack, …), not in the CLI — nothing was sent."
+	unimplementedFmt   = "Error: /{name} is not implemented yet in hermes-agent-go."
+)
+
+var implemented = map[string]func(args string, raw string, env *Env) Result{
+	"help":     cmdHelp,
+	"quit":     cmdQuit,
+	"version":  cmdVersion,
+	"profile":  cmdProfile,
+	"whoami":   cmdWhoami,
+	"yolo":     cmdYolo,
+	"compress": cmdCompress,
+	"title":    cmdTitle,
+	"tools":    cmdTools,
+	"toolsets": cmdToolsets,
+	"model":    cmdModel,
+	"memory":   cmdMemory,
+	"skills":   cmdSkills,
+}
+
+// Dispatch runs one slash command against env (CLI surface by default).
+// env may be nil; a zero Env with CLI=true is used.
+func Dispatch(input string, env *Env) Result {
+	if env == nil {
+		env = &Env{}
+	}
+	text := strings.TrimSpace(input)
+	if !LooksLikeSlashCommand(text) {
+		return Result{NotSlash: true}
+	}
+	lower := strings.ToLower(text)
+	base := firstWord(lower)
+	word := strings.TrimPrefix(base, "/")
+	if def := Resolve(word); def != nil {
+		if def.GatewayOnly {
+			return textResult(strings.ReplaceAll(messagingOnly, "{command}", "/"+def.Name))
+		}
+		if fn, ok := implemented[def.Name]; ok {
+			return fn(slashArgs(text), text, env)
+		}
+		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", def.Name))
+	}
+	if notice := retiredNotice(word); notice != "" {
+		return textResult(notice)
+	}
+	return expandOrUnknown(text, lower, env)
+}
+
+func expandOrUnknown(original, lower string, env *Env) Result {
+	typed := firstWord(lower)
+	known := PrefixNames()
+	for name := range env.Skills {
+		known = append(known, name)
+	}
+	// Unique-prefix expansion against built-in COMMANDS + skills.
+	var matches []string
+	for _, k := range known {
+		if strings.HasPrefix(k, typed) {
+			matches = append(matches, k)
+		}
+	}
+	if len(matches) > 1 {
+		exact := false
+		for _, m := range matches {
+			if m == typed {
+				exact = true
+				break
+			}
+		}
+		if exact {
+			matches = []string{typed}
+		} else {
+			minLen := len(matches[0])
+			for _, m := range matches[1:] {
+				if len(m) < minLen {
+					minLen = len(m)
+				}
+			}
+			var shortest []string
+			for _, m := range matches {
+				if len(m) == minLen {
+					shortest = append(shortest, m)
+				}
+			}
+			if len(shortest) == 1 {
+				matches = shortest
+			} else {
+				matches = shortest
+			}
+		}
+	}
+	if len(matches) == 1 && matches[0] != typed {
+		expanded := matches[0] + original[len(firstWord(strings.TrimSpace(original))):]
+		return Dispatch(expanded, env)
+	}
+	if len(matches) > 1 {
+		sort.Strings(matches)
+		lead := strings.ReplaceAll(ambiguousCommand, "{command}", lower)
+		ptr := strings.ReplaceAll(didYouMeanMany, "{candidates}", strings.Join(matches, ", "))
+		return textResult(lead + "\n" + ptr)
+	}
+	hint := ""
+	if close := closeMatches(typed, known, 1, 0.6); len(close) == 1 {
+		hint = " " + strings.ReplaceAll(didYouMeanOne, "{suggestion}", close[0])
+	}
+	lead := strings.NewReplacer("{command}", typed, "{hint}", hint).Replace(unknownNothingSent)
+	return textResult(lead + "\n" + typeHelp)
+}
+
+func textResult(s string) Result {
+	if !strings.HasSuffix(s, "\n") {
+		s += "\n"
+	}
+	return Result{Output: s}
+}
