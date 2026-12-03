@@ -181,6 +181,12 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return ToolSearch(args)
 	case "skills_list":
 		return SkillsList(args)
+	case "skill_view":
+		return SkillView(args, env)
+	case "memory":
+		return Memory(args, env)
+	case "tool_call":
+		return ToolCall(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)
