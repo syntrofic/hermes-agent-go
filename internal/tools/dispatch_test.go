@@ -95,13 +95,14 @@ func TestSearchFilesContentAndNames(t *testing.T) {
 }
 
 func TestToolDescribeAndSkillsList(t *testing.T) {
+	t.Setenv("HERMES_HOME", t.TempDir())
 	got := ToolDescribe(map[string]any{"names": []any{"read_file"}})
 	if !strings.Contains(got, `"name": "read_file"`) {
 		t.Fatalf("describe %s", got)
 	}
 	got = SkillsList(nil)
 	if !strings.Contains(got, "## Skills") {
-		t.Fatalf("skills %s", got[:200])
+		t.Fatalf("skills %s", got)
 	}
 }
 

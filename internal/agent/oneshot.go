@@ -19,6 +19,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
+	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
@@ -69,13 +70,18 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	cwd, _ := os.Getwd()
 	userHome, _ := os.UserHomeDir()
 	tzName, loc := localZone(now)
+	skillOpts := skills.ScanOpts{HermesHome: home.Dir(), Home: userHome, Cwd: cwd, Oneshot: true, ToolNames: toolNames}
+	skillsIndex := skills.IndexForPrompt(skillOpts)
+	if skillsIndex == "" && skills.ShouldFallbackToSnapshot(skillOpts) {
+		skillsIndex = prompt.DefaultSkillsIndex()
+	}
 	sys := prompt.BuildSystemPrompt(prompt.Input{
 		Model:            resolved.Model,
 		Platform:         "cli",
 		SessionID:        sessionID,
 		Oneshot:          true,
 		ToolNames:        toolNames,
-		SkillsIndex:      prompt.DefaultSkillsIndex(),
+		SkillsIndex:      skillsIndex,
 		Now:              now,
 		TimezoneName:     tzName,
 		Location:         loc,

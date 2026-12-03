@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
+	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
 
 // ToolDescribe returns official function schemas for the requested names.
@@ -112,9 +113,14 @@ func searchCatalog() []struct {
 	return out
 }
 
-// SkillsList returns the checked-in v0.23.6 skills index (live scanner is deferred).
+// SkillsList returns the live official skills index, falling back to the P4a
+// snapshot only when the local skills dir and every extra search root are missing.
 func SkillsList(args map[string]any) string {
-	idx := prompt.DefaultSkillsIndex()
+	opts := skills.DefaultScanOpts()
+	idx := skills.IndexForPrompt(opts)
+	if idx == "" && skills.ShouldFallbackToSnapshot(opts) {
+		idx = prompt.DefaultSkillsIndex()
+	}
 	cat := argString(args, "category", "")
 	if cat != "" && !strings.Contains(strings.ToLower(idx), strings.ToLower(cat)) {
 		return officialJSON(map[string]any{"skills": idx, "note": "category filter is a best-effort substring; live category metadata is deferred"})
