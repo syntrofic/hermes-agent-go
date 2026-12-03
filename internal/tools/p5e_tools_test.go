@@ -426,16 +426,10 @@ func TestIsSafeURLPolicy(t *testing.T) {
 
 func TestDispatchP5eTools(t *testing.T) {
 	env := p5env(t)
-	for _, name := range []string{"skill_manage", "web_search", "web_extract"} {
+	for _, name := range []string{"skill_manage", "web_search", "web_extract", "execute_code", "browser_exec", "vision_analyze", "delegate_task"} {
 		got := Dispatch(name, `{}`, env)
 		if strings.Contains(got, "is not implemented yet") {
 			t.Fatalf("%s still unimplemented: %s", name, got)
-		}
-	}
-	for _, name := range []string{"browser_exec", "delegate_task", "execute_code", "vision_analyze"} {
-		got := Dispatch(name, `{}`, env)
-		if !strings.Contains(got, "is not implemented yet") {
-			t.Fatalf("%s should remain unimplemented, got %s", name, got)
 		}
 	}
 }

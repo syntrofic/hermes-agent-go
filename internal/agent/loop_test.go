@@ -138,8 +138,8 @@ func TestLoopUnknownAndUnimplementedThenFinal(t *testing.T) {
 			// two calls in one round: unknown + unimplemented (sequential)
 			w.Header().Set("Content-Type", "text/event-stream")
 			chunk, _ := json.Marshal(map[string]any{"choices": []any{map[string]any{"delta": map[string]any{"tool_calls": []any{
-				map[string]any{"index": 0, "id": "c0", "type": "function", "function": map[string]any{"name": "execute_cod", "arguments": "{}"}},
-				map[string]any{"index": 1, "id": "c1", "type": "function", "function": map[string]any{"name": "execute_code", "arguments": `{}`}},
+				map[string]any{"index": 0, "id": "c0", "type": "function", "function": map[string]any{"name": "cronjo", "arguments": "{}"}},
+				map[string]any{"index": 1, "id": "c1", "type": "function", "function": map[string]any{"name": "cronjob", "arguments": `{}`}},
 			}}, "finish_reason": "tool_calls"}}})
 			_, _ = io.WriteString(w, "data: "+string(chunk)+"\n\ndata: [DONE]\n\n")
 			return
@@ -147,7 +147,7 @@ func TestLoopUnknownAndUnimplementedThenFinal(t *testing.T) {
 		second, _ = body["messages"].([]any)
 		writeSSE(w, sseText("DONE", "stop"))
 	})
-	valid := []string{"read_file", "terminal", "execute_code"}
+	valid := []string{"read_file", "terminal", "cronjob"}
 	req := chatcompletions.NewOneshotRequest("mock-model", "SYS", "do stuff", "medium", nil)
 	got, err := RunLoop(context.Background(), LoopOpts{
 		Client: client, Request: req, MaxTurns: 4, ValidNames: valid,
@@ -163,14 +163,14 @@ func TestLoopUnknownAndUnimplementedThenFinal(t *testing.T) {
 			continue
 		}
 		c, _ := mm["content"].(string)
-		if mm["name"] == "execute_cod" {
+		if mm["name"] == "cronjo" {
 			unknown = c
 		}
-		if mm["name"] == "execute_code" {
+		if mm["name"] == "cronjob" {
 			unimp = c
 		}
 	}
-	if !strings.Contains(unknown, "does not exist") || !strings.Contains(unknown, "Did you mean `execute_code`") {
+	if !strings.Contains(unknown, "does not exist") || !strings.Contains(unknown, "Did you mean `cronjob`") {
 		t.Fatalf("unknown %q", unknown)
 	}
 	if !strings.Contains(unimp, "not implemented yet") {

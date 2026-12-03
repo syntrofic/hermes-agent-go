@@ -106,9 +106,9 @@ func TestToolDescribeAndSkillsList(t *testing.T) {
 }
 
 func TestDispatchUnimplementedAndUnknown(t *testing.T) {
-	env := Env{ValidNames: DefaultOneshotNames}
-	got := Dispatch("execute_code", `{}`, env)
-	if !strings.Contains(got, "not implemented yet") || !strings.Contains(got, "execute_code") {
+	env := Env{ValidNames: append(append([]string{}, DefaultOneshotNames...), "cronjob")}
+	got := Dispatch("cronjob", `{}`, env)
+	if !strings.Contains(got, "not implemented yet") || !strings.Contains(got, "cronjob") {
 		t.Fatalf("unimplemented %q", got)
 	}
 	got = Dispatch("not_a_tool", `{}`, env)

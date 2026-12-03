@@ -193,6 +193,14 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return WebSearch(args, env)
 	case "web_extract":
 		return WebExtract(args, env)
+	case "execute_code":
+		return ExecuteCode(args, env)
+	case "browser_exec":
+		return BrowserExec(args, env)
+	case "vision_analyze":
+		return VisionAnalyze(args, env)
+	case "delegate_task":
+		return DelegateTask(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)

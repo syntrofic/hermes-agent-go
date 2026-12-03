@@ -228,6 +228,27 @@ func isSafeURL(raw string) bool {
 	return true
 }
 
+func isAlwaysBlockedURL(raw string) bool {
+	host := urlHostname(raw)
+	if host == "" {
+		return false
+	}
+	if metadataHostnames[strings.ToLower(host)] {
+		return true
+	}
+	ip := net.ParseIP(host)
+	if ip == nil {
+		return false
+	}
+	ip = embeddedIPv4(ip)
+	for _, b := range metadataIPs {
+		if ip.Equal(b) {
+			return true
+		}
+	}
+	return false
+}
+
 func urlCarriesSecret(raw string) bool {
 	candidates := []string{raw}
 	if u, err := url.QueryUnescape(raw); err == nil {
