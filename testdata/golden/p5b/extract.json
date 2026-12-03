@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ipynb",
+    "file": "fixtures/sample.ipynb",
+    "want": "# ── Markdown cell 1 ──\n# Hello\nworld\n\n# ── Code cell 1 ──\nprint(1)\n\n# ── Output (cell 1) ──\n1\n\n# ── Raw cell ──\nraw body\n"
+  },
+  {
+    "id": "docx",
+    "file": "fixtures/sample.docx",
+    "want": "First paragraph\nSecond paragraph\n"
+  },
+  {
+    "id": "xlsx",
+    "file": "fixtures/sample.xlsx",
+    "want": "# ── Sheet: Data ──\nhello\tworld\n42\n"
+  },
+  {
+    "id": "sqlite",
+    "file": "fixtures/sample.sqlite",
+    "want": "# SQLite database\n\n1 table(s), 1 index/view/trigger(s)\n\n## items  (2 rows)\nCREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT)\n| id | name |\n|---|---|\n| 1 | alpha |\n| 2 | beta |\n\n## Indexes / views / triggers\n- index items_name\n\nQuery it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module)."
+  }
+]

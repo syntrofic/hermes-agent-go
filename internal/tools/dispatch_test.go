@@ -84,12 +84,12 @@ func TestSearchFilesContentAndNames(t *testing.T) {
 	if err := json.Unmarshal([]byte(got), &m); err != nil {
 		t.Fatal(err, got)
 	}
-	if int(m["count"].(float64)) < 1 {
+	if n, _ := m["total_count"].(float64); n < 1 {
 		t.Fatalf("content search %s", got)
 	}
 	got = SearchFiles(map[string]any{"pattern": "*.go", "target": "files"}, env)
 	json.Unmarshal([]byte(got), &m)
-	if int(m["count"].(float64)) < 1 {
+	if files, _ := m["files"].([]any); len(files) < 1 && (m["total_count"] == nil || m["total_count"].(float64) < 1) {
 		t.Fatalf("file search %s", got)
 	}
 }

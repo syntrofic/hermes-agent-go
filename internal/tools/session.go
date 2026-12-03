@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"fmt"
 	"os"
 	"strings"
 	"sync"
@@ -8,9 +9,11 @@ import (
 
 // SessionState is shared across tool calls in one loop (baselines + terminal cwd).
 type SessionState struct {
-	mu        sync.Mutex
-	baselines map[string]fileBaseline
-	TermCWD   string
+	mu           sync.Mutex
+	baselines    map[string]fileBaseline
+	TermCWD      string
+	dedup        map[dedupKey]dedupRec
+	searchCounts map[string]int
 }
 
 type fileBaseline struct {
@@ -23,7 +26,7 @@ type fileBaseline struct {
 
 // NewSessionState returns an empty shared state for one agent turn.
 func NewSessionState() *SessionState {
-	return &SessionState{baselines: map[string]fileBaseline{}}
+	return &SessionState{baselines: map[string]fileBaseline{}, dedup: map[dedupKey]dedupRec{}, searchCounts: map[string]int{}}
 }
 
 func (e *Env) state() *SessionState {
@@ -130,4 +133,64 @@ func fileInfoSum(path string) (size, mtime int64, sum string, exists bool, err e
 		return 0, 0, "", true, e
 	}
 	return int64(len(b)), st.ModTime().UnixNano(), sha256Hex(b), true, nil
+}
+
+type dedupKey struct {
+	Path          string
+	Offset, Limit int
+}
+
+type dedupRec struct {
+	Version string
+	Hits    int
+	Served  bool
+}
+
+func fileVersion(size, mtime int64, sum string) string {
+	return fmt.Sprintf("%d:%d:%s", size, mtime, sum)
+}
+
+func (s *SessionState) checkDedup(resolved string, offset, limit int, version string) (stubHits int, repeat bool) {
+	if s == nil || resolved == "" {
+		return 0, false
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.dedup == nil {
+		s.dedup = map[dedupKey]dedupRec{}
+	}
+	k := dedupKey{Path: resolved, Offset: offset, Limit: limit}
+	rec, ok := s.dedup[k]
+	if !ok || !rec.Served || rec.Version != version || version == "" {
+		return 0, false
+	}
+	rec.Hits++
+	s.dedup[k] = rec
+	return rec.Hits, true
+}
+
+func (s *SessionState) markReadServed(resolved string, offset, limit int, version string) {
+	if s == nil || resolved == "" {
+		return
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.dedup == nil {
+		s.dedup = map[dedupKey]dedupRec{}
+	}
+	k := dedupKey{Path: resolved, Offset: offset, Limit: limit}
+	s.dedup[k] = dedupRec{Version: version, Served: true, Hits: 0}
+}
+
+func (s *SessionState) bumpSearch(key string) int {
+	if s == nil {
+		return 1
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.searchCounts == nil {
+		s.searchCounts = map[string]int{}
+	}
+	s.searchCounts[key]++
+	return s.searchCounts[key]
 }

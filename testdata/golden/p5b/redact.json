@@ -1,0 +1,72 @@
+[
+  {
+    "id": "plain",
+    "secret_file": false,
+    "input": "hello world, nothing secret here\n",
+    "want": "hello world, nothing secret here\n",
+    "changed": false
+  },
+  {
+    "id": "ghp",
+    "secret_file": false,
+    "input": "token = ghp_abcdefghijklmnopqrstuvwxyz0123456789\n",
+    "want": "token = «redacted:ghp_…»\n",
+    "changed": true
+  },
+  {
+    "id": "bearer",
+    "secret_file": false,
+    "input": "Authorization: Bearer ghp_abcdefghijklmnopqrstuvwxyz0123456789\n",
+    "want": "Authorization: Bearer ***\n",
+    "changed": true
+  },
+  {
+    "id": "jwt",
+    "secret_file": false,
+    "input": "hdr eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4iLCJpYXQiOjE1MTYyMzkwMjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c\n",
+    "want": "hdr eyJhbG...sw5c\n",
+    "changed": true
+  },
+  {
+    "id": "url",
+    "secret_file": false,
+    "input": "postgres://alice:s3cretPassw0rd@db.example.com:5432/app\n",
+    "want": "postgres://alice:***@db.example.com:5432/app\n",
+    "changed": true
+  },
+  {
+    "id": "pem",
+    "secret_file": false,
+    "input": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0Z3CC0examplefakekeydatahereXXXXYYYYZZZZ0000111122223333\n-----END RSA PRIVATE KEY-----\n",
+    "want": "[REDACTED PRIVATE KEY]\n",
+    "changed": true
+  },
+  {
+    "id": "sk",
+    "secret_file": false,
+    "input": "OPENAI_API_KEY=sk-abcdefghijklmnopqrstuvwxyz0123456789ABCD\n",
+    "want": "OPENAI_API_KEY=«redacted:sk-…»\n",
+    "changed": true
+  },
+  {
+    "id": "envfile",
+    "secret_file": true,
+    "input": "API_KEY=super-secret-value-1234567890\nPASSWORD=hunter2hunter2\nNAME=visible\n",
+    "want": "API_KEY=«redacted-secret»\nPASSWORD=«redacted-secret»\nNAME=visible\n",
+    "changed": true
+  },
+  {
+    "id": "aws",
+    "secret_file": false,
+    "input": "aws_access_key_id = AKIAIOSFODNN7EXAMPLE\n",
+    "want": "aws_access_key_id = «redacted:AKIA…»\n",
+    "changed": true
+  },
+  {
+    "id": "slack",
+    "secret_file": false,
+    "input": "SLACK_BOT=xoxb-TESTONLYNOTASECRET\n",
+    "want": "SLACK_BOT=«redacted:xox…»\n",
+    "changed": true
+  }
+]

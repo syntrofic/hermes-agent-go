@@ -300,3 +300,16 @@ func getWriteDeniedError(resolved, expanded string, env Env) string {
 	}
 	return ""
 }
+
+func uniqueNonEmpty(in []string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, s := range in {
+		if s == "" || seen[s] {
+			continue
+		}
+		seen[s] = true
+		out = append(out, s)
+	}
+	return out
+}
