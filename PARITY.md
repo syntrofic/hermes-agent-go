@@ -822,7 +822,8 @@
 - [x] `hermes insights` 空状态与原版对照：**2/2**（无库 `  No session data yet.`；库在但 30 天窗口内无会话 `  No sessions found in the last 30 days.`）。`TestInsightsGolden`
 - [x] 可测的历史缺列调和：残缺 `sessions` 表在 `Open` 时 ADD 官方列并保留旧行（`TestReconcileAddsMissingColumns`，见 D27）
 - [x] 懒表 API：`EnsureLazyTables` 创建 `hosted_rooms*` 与 `delivery_obligations`；默认 `Open` 不创建且仍为 78 个对象（`TestEnsureLazyTables` / `TestOpenDoesNotCreateLazyTables`，见 D25/D27）
-- [ ] `sessions export` 的 md/qmd/html/trace、filters、redact、browse；insights 非空报告；完整 schema-version 数据迁移梯子；懒表列/索引与旧 inventory dump 的逐列对照（`EnsureLazyTables` 已建表，尚未做 SQL golden）
+- [x] `hermes sessions export --format md|qmd --session-id`：渲染体与原版 1/1（冻结 `exported_at`，`testdata/golden/sessions_export_alpha.md`，`TestRenderSessionMarkdownAlphaGolden`）；CLI 写 `{id}-{slug}.md` + `manifest.jsonl`，拒绝 stdout `-` 与无过滤批量导出（`TestSessionsExportMarkdownCLI`，见 D29）
+- [ ] `sessions export` 的 html/trace、filters、redact、browse；insights 非空报告；完整 schema-version 数据迁移梯子；懒表列/索引与旧 inventory dump 的逐列对照（`EnsureLazyTables` 已建表，尚未做 SQL golden）。不要为此卡住 P4。
 - [ ] 权限与原版互读互写的端到端（Python 进程打开 Go 库）自动化尚未进 `go test`（测试不依赖 Python）
 - [ ] `projects.db` 路径、格式、权限与原版互读互写兼容 — 项目
 - [ ] `auth.json / auth.lock` 路径、格式、权限与原版互读互写兼容 — 凭据池与 OAuth
@@ -979,7 +980,8 @@
 - [ ] OpenAI 兼容 API server 平台 / proxy（hermes proxy） — `hermes_cli/proxy_cli.py`
 - [ ] 备份/导入/更新/卸载/doctor/dump/debug — `hermes_cli/backup*.py`、`update_*`、`doctor*.py`
 - [x] `hermes logs` 缺文件：两行错误并 exit 1；默认 tail 带 `display_hermes_home()` 头（`TestLogsMissingAndTail`）
-- [ ] 日志：agent.log / errors.log 格式与轮转，`hermes logs -f` / `--level` / `--session` / `--since` / `--component` 过滤 — `hermes_logging.py`
+- [x] `hermes logs` 过滤与 `list`：`--level` / `--session` / `--since` / `--component` 头与行选择、非法参数/未知 log/component 文案、空目录与 just-now 列表（`TestLogsFiltersAndErrors`，12 例）。`-f` 仍为 exit 70（见 D28）
+- [ ] 日志：agent.log / errors.log 格式与轮转，`hermes logs -f` 跟随 — `hermes_logging.py`
 - [ ] i18n locales（35 个文件） — `locales/`、`agent/i18n*.py`
 - [ ] 部署：Dockerfile、docker-compose.yml、nix flake、systemd 单元（gateway） — `Dockerfile`、`docker/`、`nix/`、`hermes_cli/gateway*.py`
 - [ ] 原版测试套件（tests/ ~190 万行）里的行为契约 — `tests/`

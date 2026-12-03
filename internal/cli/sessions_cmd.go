@@ -1,14 +1,17 @@
 package cli
 
 import (
+	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/logs"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
 
@@ -80,9 +83,12 @@ func cmdSessionsExport(c *Ctx) int {
 		fmt.Fprintln(c.Stdout, "JSONL export requires an output path (use - for stdout).")
 		return 1
 	}
-	if format != "jsonl" {
+	if format != "jsonl" && format != "md" && format != "qmd" {
 		fmt.Fprintf(c.Stderr, "hermes sessions export --format %s: not implemented yet in hermes-agent-go (see PARITY.md)\n", format)
 		return 70
+	}
+	if format == "md" || format == "qmd" {
+		return cmdSessionsExportMarkdown(c, path, format, output)
 	}
 	db, err := store.Open(path)
 	if err != nil {
@@ -198,77 +204,98 @@ func cmdInsights(c *Ctx) int {
 	return 70
 }
 
-func cmdLogs(c *Ctx) int {
-	name := strArg(c, "log_name")
-	if name == "" {
-		name = "agent"
-	}
-	files := map[string]string{
-		"agent": "agent.log", "errors": "errors.log", "gateway": "gateway.log",
-		"gui": "gui.log", "desktop": "desktop.log", "update": "update.log", "handoff": "handoff.log",
-	}
-	filename, ok := files[name]
-	if !ok {
-		var names []string
-		for k := range files {
-			names = append(names, k)
-		}
-		fmt.Fprintf(c.Stdout, "Unknown log: '%s'. Available: %s\n", name, strings.Join(sorted(names), ", "))
+func cmdSessionsExportMarkdown(c *Ctx, dbPath, format, output string) int {
+	if output == "-" {
+		fmt.Fprintln(c.Stdout, "Markdown/QMD export writes files; stdout (-) is only supported with --format jsonl.")
 		return 1
 	}
-	path := home.Dir() + "/logs/" + filename
-	n := intArg(c, "lines", 50)
-	if n <= 0 {
-		n = 50
+	outDir := output
+	if outDir == "" {
+		outDir = filepath.Join(home.Dir(), "session-exports")
 	}
-	data, err := os.ReadFile(path)
+	db, err := store.Open(dbPath)
 	if err != nil {
-		if os.IsNotExist(err) {
-			fmt.Fprintf(c.Stdout, "Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path)
+		fmt.Fprintf(c.Stderr, "Could not open your session history database. Run: hermes sessions repair to fix it (a backup is made first).\nDetails: %v\n", err)
+		return 1
+	}
+	defer db.Close()
+	sid := strArg(c, "session_id")
+	if sid == "" {
+		fmt.Fprintln(c.Stdout, "Refusing bulk export without a filter. Pass --session-id or at least one filter (e.g. --older-than 90, --source telegram).")
+		return 1
+	}
+	resolved, ok, err := db.ResolveID(sid)
+	if err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	if !ok {
+		fmt.Fprintf(c.Stdout, "No session '%s'. Run: hermes sessions list to find the id.\n", sid)
+		return 1
+	}
+	line, err := db.ExportSessionJSON(resolved, false)
+	if err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	if line == "" {
+		fmt.Fprintf(c.Stdout, "No session '%s'. Run: hermes sessions list to find the id.\n", sid)
+		return 1
+	}
+	var session map[string]any
+	if err := json.Unmarshal([]byte(line), &session); err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	force := boolArg(c, "force")
+	exportedAt := float64(time.Now().Unix())
+	// Prefer sub-second accuracy when available.
+	exportedAt = float64(time.Now().UnixNano()) / 1e9
+	path, err := store.WriteSessionMarkdown(session, outDir, format, exportedAt, force)
+	if err != nil {
+		existPath := path
+		if pe, ok := err.(*os.PathError); ok && existPath == "" {
+			existPath = pe.Path
+		}
+		if errors.Is(err, os.ErrExist) {
+			fmt.Fprintf(c.Stdout, "Export already exists: %s. Pass --force to overwrite.\n", existPath)
 			return 1
 		}
 		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
 		return 1
 	}
-	lines := splitKeep(string(data))
-	if len(lines) > n {
-		lines = lines[len(lines)-n:]
+	if err := store.AppendManifestEntry(outDir, session, path, format, exportedAt); err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
 	}
-	fmt.Fprintf(c.Stdout, "--- %s/logs/%s (last %d) ---\n", home.Display(), filename, n)
-	for _, line := range lines {
-		fmt.Fprint(c.Stdout, line)
-	}
+	msgs, _ := session["messages"].([]any)
+	nmsg := len(msgs)
+	fmt.Fprintf(c.Stdout, "Exported 1 session (%d message%s) to %s\n", nmsg, plural(nmsg), path)
 	return 0
 }
 
-func splitKeep(s string) []string {
-	if s == "" {
-		return nil
+func plural(n int) string {
+	if n == 1 {
+		return ""
 	}
-	var out []string
-	start := 0
-	for i := 0; i < len(s); i++ {
-		if s[i] == '\n' {
-			out = append(out, s[start:i+1])
-			start = i + 1
-		}
-	}
-	if start < len(s) {
-		out = append(out, s[start:])
-	}
-	return out
+	return "s"
 }
 
-func sorted(in []string) []string {
-	out := append([]string{}, in...)
-	for i := 0; i < len(out); i++ {
-		for j := i + 1; j < len(out); j++ {
-			if out[j] < out[i] {
-				out[i], out[j] = out[j], out[i]
-			}
-		}
+func cmdLogs(c *Ctx) int {
+	if boolArg(c, "follow") {
+		fmt.Fprintln(c.Stderr, "hermes logs -f: not implemented yet in hermes-agent-go (see PARITY.md)")
+		return 70
 	}
-	return out
+	res := logs.Run(logs.Options{
+		Name:      strArg(c, "log_name"),
+		NumLines:  intArg(c, "lines", 50),
+		Level:     strArg(c, "level"),
+		Session:   strArg(c, "session"),
+		Since:     strArg(c, "since"),
+		Component: strArg(c, "component"),
+	})
+	fmt.Fprint(c.Stdout, res.Stdout)
+	return res.Code
 }
 
 func strArg(c *Ctx, key string) string {
