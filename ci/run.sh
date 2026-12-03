@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+go vet ./...
+go test ./...
+go build -o /tmp/hermes-ci ./cmd/hermes

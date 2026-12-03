@@ -1,0 +1,5 @@
+/hermes
+/dist/
+*.test
+*.out
+.DS_Store

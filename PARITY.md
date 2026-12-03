@@ -1,0 +1,949 @@
+# PARITY.md — hermes-agent-go 对照验收清单
+
+目标：用 Go 重写 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)（MIT），做到**可直接平替**（同一 `$HERMES_HOME`、同一 `config.yaml`/`.env`/`state.db`、同一命令行与网关行为）。
+
+- **上游基线**：release `v0.23.6`，commit `a6d60eda2aa6d0bf59189a79647ca8e35600a141`。盘点时 `main` 最新为 `a789234d31af86de37fed4466cbcc6774ba0415b`（比 v0.23.6 多 78 个提交；上游每天都在大量提交，基线以 tag 为准，定期 rebase 到新 release）。
+- **上游规模（v0.23.6）**：28,401 个受控文件；生产 Python 3,712 文件 / 约 119.7 万行；测试 Python 9,551 文件 / 约 193 万行；TypeScript/TSX（TUI、桌面应用、dashboard）约 125.6 万行；内置技能 308 文件，可选技能 820 文件，插件目录 2,789 文件。
+- **依据**：每个条目都标注了上游源码位置；`testdata/golden/` 是从**真实运行的原版**（本地 venv，隔离 `HERMES_HOME`，OpenAI 兼容 mock 服务）导出的黄金数据，是黑盒对照的基准，不是读代码推测。
+- **勾选规则**：一条被勾选，意味着对应的 Go 实现与黄金数据逐字/逐字段一致，且有自动化测试（`go test ./...` 或 `scripts/parity_*`）。未实现的保持 `[ ]`。
+- **分级**：A/B/C/D/E/F 是 CLI 与本地核心（P1–P7 覆盖）；G 网关、H 提供商（P8–P9）；I 其余子系统（P10+，其中 TUI/桌面应用/dashboard 前端建议复用原 TS 前端，通过 JSON-RPC 兼容层接入，而不是重写）。
+
+## 0. 已验证完成度
+见 `STATUS.md`（每期更新）。
+
+
+## A. CLI 子命令与参数（来源：`hermes_cli/_parser.py`、`hermes_cli/main.py`、各 `hermes_cli/*_cmd.py`；黄金文件 `golden/cli-help/*.txt` 由原版 `--help` 抓取，共 444 页）
+
+- [ ] 根命令 `hermes` 的全局选项与 usage（`golden/cli-help/ROOT.txt`） — -z/--oneshot, -m, --provider, --reasoning, -t, --resume, --continue, --worktree, --skills, --yolo, --tui 等
+- [ ] `hermes acp`  `--help` 输出逐字一致；选项 7 个 — -h, --accept-hooks, --version, --check, --setup, --setup-browser, --yes
+- [ ] `hermes approvals`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes approvals suggest`  `--help` 输出逐字一致；选项 7 个 — -h, --apply, --json, --days, --min-count, --limit, --db
+- [ ] `hermes approvals test`  `--help` 输出逐字一致；选项 3 个 — -h, --env-type, --json
+- [ ] `hermes auth`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth add`  `--help` 输出逐字一致；选项 15 个 — -h, --type, --label, --priority, --api-key, --portal-url, --inference-url, --client-id …
+- [ ] `hermes auth disconnect`  `--help` 输出逐字一致；选项 2 个 — -h, --sub
+- [ ] `hermes auth list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth logout`  `--help` 输出逐字一致；选项 2 个 — -h, --sub
+- [ ] `hermes auth priority`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth refresh`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth reset`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes auth upgrade`  `--help` 输出逐字一致；选项 3 个 — -h, --no-browser, --timeout
+- [ ] `hermes backup`  `--help` 输出逐字一致；选项 5 个 — -h, -o, -q, -l, -k
+- [ ] `hermes browser`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes browser close-profile`  `--help` 输出逐字一致；选项 2 个 — -h, --browser
+- [ ] `hermes browser export-signins`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes bundles`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes bundles create`  `--help` 输出逐字一致；选项 5 个 — -h, --skill, --description, --instruction, --force
+- [ ] `hermes bundles delete`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes bundles list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes bundles reload`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes bundles show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes chat`  `--help` 输出逐字一致；选项 35 个 — -h, -q, --query-file, --oneshot, --image, -m, -t, --reasoning …
+- [ ] `hermes checkpoints`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes checkpoints clear-legacy`  `--help` 输出逐字一致；选项 2 个 — -h, -f
+- [ ] `hermes checkpoints clear`  `--help` 输出逐字一致；选项 2 个 — -h, -f
+- [ ] `hermes checkpoints list`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
+- [ ] `hermes checkpoints prune`  `--help` 输出逐字一致；选项 5 个 — -h, --retention-days, --max-size-mb, --keep-orphans, -f
+- [ ] `hermes checkpoints status`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
+- [ ] `hermes clipboard`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes clipboard image`  `--help` 输出逐字一致；选项 3 个 — -h, --out, --json
+- [ ] `hermes codex-runtime`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes codex-runtime migrate`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, --json
+- [ ] `hermes completion`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes computer-use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes computer-use doctor`  `--help` 输出逐字一致；选项 4 个 — -h, --include, --skip, --json
+- [ ] `hermes computer-use install`  `--help` 输出逐字一致；选项 2 个 — -h, --upgrade
+- [ ] `hermes computer-use permissions`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes computer-use permissions grant`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes computer-use permissions status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes computer-use screen`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes computer-use screen install`  `--help` 输出逐字一致；选项 2 个 — -h, -y
+- [ ] `hermes computer-use screen start`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes computer-use screen status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes computer-use screen stop`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes computer-use status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config check`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config edit`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config env-path`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config get`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --raw
+- [ ] `hermes config migrate`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config path`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config set`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes config show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes config unset`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes connectors`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes connectors accounts`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [ ] `hermes connectors connect`  `--help` 输出逐字一致；选项 4 个 — -h, --alias, --reconnect, --force
+- [ ] `hermes connectors disconnect`  `--help` 输出逐字一致；选项 3 个 — -h, --alias, --yes
+- [ ] `hermes connectors list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes connectors rename`  `--help` 输出逐字一致；选项 2 个 — -h, --to
+- [ ] `hermes console`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes cron`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [ ] `hermes cron cancel`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [ ] `hermes cron create`  `--help` 输出逐字一致；选项 24 个 — -h, --name, --deliver, --failure-deliver, --repeat, --catch-up, --wrap-response, --no-wrap-response …
+- [ ] `hermes cron doctor`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes cron edit`  `--help` 输出逐字一致；选项 31 个 — -h, --schedule, --prompt, --name, --deliver, --failure-deliver, --repeat, --catch-up …
+- [ ] `hermes cron incidents`  `--help` 输出逐字一致；选项 2 个 — -h, --state
+- [ ] `hermes cron list`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [ ] `hermes cron notepad`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes cron pause`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes cron remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes cron resume`  `--help` 输出逐字一致；选项 3 个 — -h, --at, --run-now
+- [ ] `hermes cron run`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [ ] `hermes cron runs`  `--help` 输出逐字一致；选项 2 个 — -h, --limit
+- [ ] `hermes cron status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes cron tick`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [ ] `hermes curator`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator adopt`  `--help` 输出逐字一致；选项 4 个 — -h, --all-unmanaged, --dry-run, --yes
+- [ ] `hermes curator archive`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator backup`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [ ] `hermes curator ledger`  `--help` 输出逐字一致；选项 4 个 — -h, --skill, --limit, --compact
+- [ ] `hermes curator list-archived`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator list-unmanaged`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator lock`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator pause`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator pin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator prune`  `--help` 输出逐字一致；选项 4 个 — -h, --days, -y, --dry-run
+- [ ] `hermes curator purge`  `--help` 输出逐字一致；选项 4 个 — -h, --days, --dry-run, -y
+- [ ] `hermes curator restore`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator resume`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator rollback`  `--help` 输出逐字一致；选项 4 个 — -h, --list, --id, -y
+- [ ] `hermes curator run`  `--help` 输出逐字一致；选项 5 个 — -h, --sync, --background, --dry-run, --consolidate
+- [ ] `hermes curator status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator unlock`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator unpin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes curator usage`  `--help` 输出逐字一致；选项 4 个 — -h, --sort, --provenance, --json
+- [ ] `hermes dashboard`  `--help` 输出逐字一致；选项 9 个 — -h, --port, --host, --insecure, --skip-build, --isolated, --stop, --status …
+- [ ] `hermes dashboard password`  `--help` 输出逐字一致；选项 3 个 — -h, --username, --password-stdin
+- [ ] `hermes dashboard register`  `--help` 输出逐字一致；选项 4 个 — -h, --name, --redirect-uri, --portal-url
+- [ ] `hermes debug`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes debug delete`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes debug share`  `--help` 输出逐字一致；选项 7 个 — -h, --lines, --expire, --local, -y, --no-redact, --nous
+- [ ] `hermes desktop`  `--help` 输出逐字一致；选项 14 个 — -h, --source, --build-only, --fake-boot, --ignore-existing, --hermes-root, --cwd, --skip-build …
+- [ ] `hermes doctor`  `--help` 输出逐字一致；选项 4 个 — -h, --fix, --live, --ack
+- [ ] `hermes dump`  `--help` 输出逐字一致；选项 2 个 — -h, --show-keys
+- [ ] `hermes egress`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes egress config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes egress disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes egress install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes egress reload`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes egress restart`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes egress setup`  `--help` 输出逐字一致；选项 7 个 — -h, --tunnel-port, --from-bitwarden, --no-bitwarden, --rotate-tokens, --restart, --no-restart
+- [ ] `hermes egress start`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes egress status`  `--help` 输出逐字一致；选项 2 个 — -h, --show-tokens
+- [ ] `hermes egress stop`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes fallback`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes fallback add`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes fallback check`  `--help` 输出逐字一致；选项 3 个 — -h, --live, --json
+- [ ] `hermes fallback clear`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes fallback list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes fallback remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes gateway`  `--help` 输出逐字一致；选项 2 个 — -h, --accept-hooks
+- [ ] `hermes gateway attach`  `--help` 输出逐字一致；选项 5 个 — -h, --json, --start, --recover, --timeout
+- [ ] `hermes gateway enroll`  `--help` 输出逐字一致；选项 5 个 — -h, --token, --connector-url, --gateway-id, --wake-url
+- [ ] `hermes gateway ensure`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --timeout
+- [ ] `hermes gateway install`  `--help` 输出逐字一致；选项 10 个 — -h, --force, --system, --run-as-user, --start-now, --no-start-now, --start-on-login, --no-start-on-login …
+- [ ] `hermes gateway list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes gateway migrate-legacy`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, -y
+- [ ] `hermes gateway migrate`  `--help` 输出逐字一致；选项 14 个 — -h, --multiplex, --dry-run, -y, --backends, --json, --apply, --restore …
+- [ ] `hermes gateway restart`  `--help` 输出逐字一致；选项 6 个 — -h, --system, --all, --force, -y, --detach
+- [ ] `hermes gateway run`  `--help` 输出逐字一致；选项 8 个 — -h, -v, -q, --replace, --force, --no-supervise, --external-supervisor, --accept-hooks
+- [ ] `hermes gateway setup`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes gateway start`  `--help` 输出逐字一致；选项 4 个 — -h, --system, --all, --force
+- [ ] `hermes gateway status`  `--help` 输出逐字一致；选项 4 个 — -h, --deep, -l, --system
+- [ ] `hermes gateway stop`  `--help` 输出逐字一致；选项 4 个 — -h, --system, --all, -y
+- [ ] `hermes gateway tickets`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --probe, --serve
+- [ ] `hermes gateway uninstall`  `--help` 输出逐字一致；选项 2 个 — -h, --system
+- [ ] `hermes hooks`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes hooks doctor`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes hooks list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes hooks revoke`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes hooks test`  `--help` 输出逐字一致；选项 3 个 — -h, --for-tool, --payload-file
+- [ ] `hermes import`  `--help` 输出逐字一致；选项 4 个 — -h, --force, --keep-host, --messaging-off
+- [ ] `hermes insights`  `--help` 输出逐字一致；选项 3 个 — -h, --days, --source
+- [ ] `hermes journey`  `--help` 输出逐字一致；选项 8 个 — -h, --reveal, --play, --fps, --width, --height, --no-color, --json
+- [ ] `hermes journey delete`  `--help` 输出逐字一致；选项 2 个 — -h, -y
+- [ ] `hermes journey edit`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes journey list`  `--help` 输出逐字一致；选项 2 个 — -h, --no-color
+- [ ] `hermes kanban`  `--help` 输出逐字一致；选项 2 个 — -h, --board
+- [ ] `hermes kanban archive`  `--help` 输出逐字一致；选项 2 个 — -h, --rm
+- [ ] `hermes kanban assign`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban assignees`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes kanban attach-rm`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban attach`  `--help` 输出逐字一致；选项 4 个 — -h, --content-type, --name, --author
+- [ ] `hermes kanban attachments`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes kanban block`  `--help` 输出逐字一致；选项 3 个 — -h, --ids, --kind
+- [ ] `hermes kanban boards`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban boards create`  `--help` 输出逐字一致；选项 7 个 — -h, --name, --description, --icon, --color, --switch, --default-workdir
+- [ ] `hermes kanban boards export`  `--help` 输出逐字一致；选项 5 个 — -h, -o, --no-attachments, --include-logs, --json
+- [ ] `hermes kanban boards import`  `--help` 输出逐字一致；选项 4 个 — -h, --as, --switch, --json
+- [ ] `hermes kanban boards list`  `--help` 输出逐字一致；选项 3 个 — -h, --json, --all
+- [ ] `hermes kanban boards rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban boards rm`  `--help` 输出逐字一致；选项 2 个 — -h, --delete
+- [ ] `hermes kanban boards set-default-workdir`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban boards show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban boards switch`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban claim`  `--help` 输出逐字一致；选项 2 个 — -h, --ttl
+- [ ] `hermes kanban comment`  `--help` 输出逐字一致；选项 3 个 — -h, --author, --max-len
+- [ ] `hermes kanban complete`  `--help` 输出逐字一致；选项 5 个 — -h, --result, --summary, --metadata, --force
+- [ ] `hermes kanban context`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban create`  `--help` 输出逐字一致；选项 23 个 — -h, --body, --body-file, --assignee, --parent, --workspace, --branch, --project …
+- [ ] `hermes kanban daemon`  `--help` 输出逐字一致；选项 6 个 — -h, --interval, --max, --failure-limit, --pidfile, --verbose
+- [ ] `hermes kanban decompose`  `--help` 输出逐字一致；选项 5 个 — -h, --all, --tenant, --author, --json
+- [ ] `hermes kanban diagnostics`  `--help` 输出逐字一致；选项 4 个 — -h, --severity, --task, --json
+- [ ] `hermes kanban dispatch`  `--help` 输出逐字一致；选项 5 个 — -h, --dry-run, --max, --failure-limit, --json
+- [ ] `hermes kanban edit`  `--help` 输出逐字一致；选项 7 个 — -h, --title, --body, --priority, --result, --summary, --metadata
+- [ ] `hermes kanban gc`  `--help` 输出逐字一致；选项 3 个 — -h, --event-retention-days, --log-retention-days
+- [ ] `hermes kanban heartbeat`  `--help` 输出逐字一致；选项 2 个 — -h, --note
+- [ ] `hermes kanban init`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban link`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban list`  `--help` 输出逐字一致；选项 11 个 — -h, --mine, --assignee, --status, --tenant, --session, --archived, --json …
+- [ ] `hermes kanban log`  `--help` 输出逐字一致；选项 2 个 — -h, --tail
+- [ ] `hermes kanban notify-list`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes kanban notify-subscribe`  `--help` 输出逐字一致；选项 11 个 — -h, --platform, --chat-id, --thread-id, --user-id, --user-id-alt, --chat-type, --parent-chat-id …
+- [ ] `hermes kanban notify-unsubscribe`  `--help` 输出逐字一致；选项 4 个 — -h, --platform, --chat-id, --thread-id
+- [ ] `hermes kanban promote`  `--help` 输出逐字一致；选项 4 个 — -h, --ids, --dry-run, --json
+- [ ] `hermes kanban reassign`  `--help` 输出逐字一致；选项 3 个 — -h, --reclaim, --reason
+- [ ] `hermes kanban reclaim`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [ ] `hermes kanban reopen-review`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [ ] `hermes kanban repair`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes kanban request-changes`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban request-review`  `--help` 输出逐字一致；选项 5 个 — -h, --summary, --reviewer, --metadata, --force
+- [ ] `hermes kanban runs`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --state-type, --state-name
+- [ ] `hermes kanban schedule`  `--help` 输出逐字一致；选项 2 个 — -h, --ids
+- [ ] `hermes kanban set-model`  `--help` 输出逐字一致；选项 2 个 — -h, --provider
+- [ ] `hermes kanban show`  `--help` 输出逐字一致；选项 4 个 — -h, --json, --state-type, --state-name
+- [ ] `hermes kanban specify`  `--help` 输出逐字一致；选项 5 个 — -h, --all, --tenant, --author, --json
+- [ ] `hermes kanban stats`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes kanban swarm`  `--help` 输出逐字一致；选项 9 个 — -h, --worker, --verifier, --synthesizer, --tenant, --priority, --created-by, --idempotency-key …
+- [ ] `hermes kanban tail`  `--help` 输出逐字一致；选项 2 个 — -h, --interval
+- [ ] `hermes kanban unblock`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [ ] `hermes kanban unlink`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes kanban watch`  `--help` 输出逐字一致；选项 5 个 — -h, --assignee, --tenant, --kinds, --interval
+- [ ] `hermes logout`  `--help` 输出逐字一致；选项 2 个 — -h, --provider
+- [ ] `hermes logs`  `--help` 输出逐字一致；选项 7 个 — -h, -n, -f, --level, --session, --since, --component
+- [ ] `hermes lsp`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes lsp install-all`  `--help` 输出逐字一致；选项 2 个 — -h, --include-manual
+- [ ] `hermes lsp install`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes lsp list`  `--help` 输出逐字一致；选项 2 个 — -h, --installed-only
+- [ ] `hermes lsp restart`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes lsp status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes lsp which`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp add`  `--help` 输出逐字一致；选项 8 个 — -h, --url, --command, --args, --auth, --preset, --connect-timeout, --env
+- [ ] `hermes mcp catalog`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp configure`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp install`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp login`  `--help` 输出逐字一致；选项 2 个 — -h, --flow
+- [ ] `hermes mcp picker`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp reauth`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [ ] `hermes mcp remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes mcp test`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes memory`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes memory off`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes memory reset`  `--help` 输出逐字一致；选项 3 个 — -h, --yes, --target
+- [ ] `hermes memory setup`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes memory status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes migrate`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes migrate claude-code`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
+- [ ] `hermes migrate codex`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
+- [ ] `hermes migrate cursor`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --dry-run, --overwrite, -y
+- [ ] `hermes migrate grok-bot`  `--help` 输出逐字一致；选项 7 个 — -h, --source, --dry-run, --overwrite, -y, --activate-routines, --bot
+- [ ] `hermes migrate openbot`  `--help` 输出逐字一致；选项 7 个 — -h, --source, --dry-run, --overwrite, -y, --activate-routines, --bot
+- [ ] `hermes migrate openclaw`  `--help` 输出逐字一致；选项 6 个 — -h, --source, --dry-run, --overwrite, -y, --migrate-secrets
+- [ ] `hermes migrate relay`  `--help` 输出逐字一致；选项 3 个 — -h, --all-profiles, --no-validate
+- [ ] `hermes migrate xai`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --no-backup
+- [ ] `hermes moa`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes moa configure`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes moa delete`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes moa list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes model`  `--help` 输出逐字一致；选项 10 个 — -h, --refresh, --portal-url, --inference-url, --client-id, --scope, --no-browser, --timeout …
+- [ ] `hermes monitoring`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes monitoring status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pairing`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pairing approve`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pairing clear-pending`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pairing list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pairing revoke`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pause`  `--help` 输出逐字一致；选项 2 个 — -h, --reason
+- [ ] `hermes peer`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes peer add`  `--help` 输出逐字一致；选项 4 个 — -h, --url, --key, --note
+- [ ] `hermes peer dm`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes peer list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes peer remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes peer run`  `--help` 输出逐字一致；选项 3 个 — -h, --idempotency-key, --json
+- [ ] `hermes peer status`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes peer stop`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes pets`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pets doctor`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pets install`  `--help` 输出逐字一致；选项 3 个 — -h, --force, --select
+- [ ] `hermes pets list`  `--help` 输出逐字一致；选项 3 个 — -h, --installed, --limit
+- [ ] `hermes pets off`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pets remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pets scale`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pets select`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes pets show`  `--help` 输出逐字一致；选项 6 个 — -h, --state, --cycle, --once, --mode, --scale
+- [ ] `hermes plugins`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins adopt`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins auto-update`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins browse`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins capabilities`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins check-updates`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes plugins config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins doctor`  `--help` 输出逐字一致；选项 2 个 — -h, --ci
+- [ ] `hermes plugins enable`  `--help` 输出逐字一致；选项 3 个 — -h, --allow-tool-override, --no-allow-tool-override
+- [ ] `hermes plugins idle-tasks`  `--help` 输出逐字一致；选项 3 个 — -h, --pause, --resume
+- [ ] `hermes plugins install`  `--help` 输出逐字一致；选项 8 个 — -h, --force, --ref, --allow-removed, --no-deps, --yes-deps, --enable, --no-enable
+- [ ] `hermes plugins list`  `--help` 输出逐字一致；选项 6 个 — -h, --enabled, --user, --no-bundled, --plain, --json
+- [ ] `hermes plugins pack`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins pack export`  `--help` 输出逐字一致；选项 3 个 — -h, --enabled-only, --name
+- [ ] `hermes plugins pack install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes plugins pack show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins search`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes plugins show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins trust-update-url`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes plugins update`  `--help` 输出逐字一致；选项 3 个 — -h, --yes, --force
+- [ ] `hermes plugins validate`  `--help` 输出逐字一致；选项 3 个 — -h, --install-deps, --json
+- [ ] `hermes portal`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes portal info`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes portal login`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes portal open`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes portal tools`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile alias`  `--help` 输出逐字一致；选项 3 个 — -h, --remove, --name
+- [ ] `hermes profile create`  `--help` 输出逐字一致；选项 11 个 — -h, --clone, --clone-all, --clone-from, --clone-channels, --sync-imports, --no-alias, --isolated-auth …
+- [ ] `hermes profile delete`  `--help` 输出逐字一致；选项 2 个 — -h, -y
+- [ ] `hermes profile describe`  `--help` 输出逐字一致；选项 5 个 — -h, --text, --auto, --overwrite, --all
+- [ ] `hermes profile export`  `--help` 输出逐字一致；选项 2 个 — -h, -o
+- [ ] `hermes profile import`  `--help` 输出逐字一致；选项 2 个 — -h, --name
+- [ ] `hermes profile info`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile install`  `--help` 输出逐字一致；选项 5 个 — -h, --name, --alias, --force, -y
+- [ ] `hermes profile list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile migrate-identity`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile purge-identity`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes profile update`  `--help` 输出逐字一致；选项 3 个 — -h, --force-config, -y
+- [ ] `hermes profile use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project add-folder`  `--help` 输出逐字一致；选项 3 个 — -h, --label, --primary
+- [ ] `hermes project archive`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project bind-board`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project create`  `--help` 输出逐字一致；选项 8 个 — -h, --slug, --primary, --description, --icon, --color, --board, --use
+- [ ] `hermes project list`  `--help` 输出逐字一致；选项 2 个 — -h, --all
+- [ ] `hermes project remove-folder`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project restore`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project set-primary`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project show`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes project use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes prompt-size`  `--help` 输出逐字一致；选项 3 个 — -h, --platform, --json
+- [ ] `hermes proxy`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes proxy providers`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes proxy start`  `--help` 输出逐字一致；选项 4 个 — -h, --provider, --host, --port
+- [ ] `hermes proxy status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes resume`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets bitwarden`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets bitwarden disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets bitwarden install`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes secrets bitwarden setup`  `--help` 输出逐字一致；选项 4 个 — -h, --project-id, --access-token, --server-url
+- [ ] `hermes secrets bitwarden status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets bitwarden sync`  `--help` 输出逐字一致；选项 2 个 — -h, --apply
+- [ ] `hermes secrets bitwarden token`  `--help` 输出逐字一致；选项 3 个 — -h, --access-token, --no-verify
+- [ ] `hermes secrets onepassword`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets onepassword disable`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets onepassword remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets onepassword set`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets onepassword setup`  `--help` 输出逐字一致；选项 5 个 — -h, --account, --token-env, --token, --binary-path
+- [ ] `hermes secrets onepassword status`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes secrets onepassword sync`  `--help` 输出逐字一致；选项 2 个 — -h, --apply
+- [ ] `hermes secrets onepassword token`  `--help` 输出逐字一致；选项 3 个 — -h, --token, --no-verify
+- [ ] `hermes security`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes security audit`  `--help` 输出逐字一致；选项 6 个 — -h, --json, --fail-on, --skip-venv, --skip-plugins, --skip-mcp
+- [ ] `hermes send`  `--help` 输出逐字一致；选项 8 个 — -h, -t, -f, -s, --mention, -l, -q, --json
+- [ ] `hermes serve`  `--help` 输出逐字一致；选项 10 个 — -h, --port, --host, --insecure, --skip-build, --isolated, --stop, --status …
+- [ ] `hermes sessions`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes sessions adopt`  `--help` 输出逐字一致；选项 2 个 — -h, --dry-run
+- [ ] `hermes sessions archive`  `--help` 输出逐字一致；选项 26 个 — -h, --older-than, --newer-than, --before, --after, --source, --title, --end-reason …
+- [ ] `hermes sessions browse`  `--help` 输出逐字一致；选项 4 个 — -h, --source, --limit, --all
+- [ ] `hermes sessions clean-markers`  `--help` 输出逐字一致；选项 3 个 — -h, --dry-run, --no-backup
+- [ ] `hermes sessions delete`  `--help` 输出逐字一致；选项 2 个 — -h, --yes
+- [ ] `hermes sessions discard`  `--help` 输出逐字一致；选项 3 个 — -h, --admission, --yes
+- [ ] `hermes sessions export`  `--help` 输出逐字一致；选项 35 个 — -h, --format, --upload, --public, --no-redact, --only, --session-id, --older-than …
+- [ ] `hermes sessions import`  `--help` 输出逐字一致；选项 2 个 — -h, --from
+- [ ] `hermes sessions list`  `--help` 输出逐字一致；选项 5 个 — -h, --source, --all, --limit, --workspace
+- [ ] `hermes sessions optimize-storage`  `--help` 输出逐字一致；选项 4 个 — -h, --no-vacuum, --yes, --force
+- [ ] `hermes sessions optimize`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes sessions pin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes sessions pinned`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes sessions prune`  `--help` 输出逐字一致；选项 29 个 — -h, --older-than, --newer-than, --before, --after, --source, --title, --end-reason …
+- [ ] `hermes sessions recover`  `--help` 输出逐字一致；选项 8 个 — -h, --source, --output, --inspect-only, --work-dir, --chunk-size, --allow-partial, --report
+- [ ] `hermes sessions refresh-prompts`  `--help` 输出逐字一致；选项 3 个 — -h, --session, --json
+- [ ] `hermes sessions rename`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes sessions repair-profiles`  `--help` 输出逐字一致；选项 5 个 — -h, --apply, --json, --yes, --legacy-main
+- [ ] `hermes sessions repair-prompts`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --json
+- [ ] `hermes sessions repair-routing`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --max-gap-seconds
+- [ ] `hermes sessions repair`  `--help` 输出逐字一致；选项 3 个 — -h, --check-only, --no-backup
+- [ ] `hermes sessions retitle-skills`  `--help` 输出逐字一致；选项 3 个 — -h, --apply, --limit
+- [ ] `hermes sessions set-journal-mode`  `--help` 输出逐字一致；选项 3 个 — -h, --db, --force
+- [ ] `hermes sessions stats`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes sessions unpin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes setup`  `--help` 输出逐字一致；选项 6 个 — -h, --non-interactive, --reset, --reconfigure, --quick, --portal
+- [ ] `hermes skills`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills audit`  `--help` 输出逐字一致；选项 2 个 — -h, --deep
+- [ ] `hermes skills browse`  `--help` 输出逐字一致；选项 4 个 — -h, --page, --size, --source
+- [ ] `hermes skills check`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills config`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills diff`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills inspect`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills install`  `--help` 输出逐字一致；选项 5 个 — -h, --category, --name, --force, --yes
+- [ ] `hermes skills list-modified`  `--help` 输出逐字一致；选项 2 个 — -h, --json
+- [ ] `hermes skills list`  `--help` 输出逐字一致；选项 3 个 — -h, --source, --enabled-only
+- [ ] `hermes skills opt-in`  `--help` 输出逐字一致；选项 2 个 — -h, --sync
+- [ ] `hermes skills opt-out`  `--help` 输出逐字一致；选项 3 个 — -h, --remove, --yes
+- [ ] `hermes skills publish`  `--help` 输出逐字一致；选项 3 个 — -h, --to, --repo
+- [ ] `hermes skills repair-official`  `--help` 输出逐字一致；选项 3 个 — -h, --restore, --yes
+- [ ] `hermes skills reset`  `--help` 输出逐字一致；选项 3 个 — -h, --restore, --yes
+- [ ] `hermes skills search`  `--help` 输出逐字一致；选项 4 个 — -h, --source, --limit, --json
+- [ ] `hermes skills snapshot`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills snapshot export`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills snapshot import`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes skills tap`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills tap add`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills tap list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills tap remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills trust`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills uninstall`  `--help` 输出逐字一致；选项 2 个 — -h, --yes
+- [ ] `hermes skills untrust`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skills update`  `--help` 输出逐字一致；选项 2 个 — -h, --force
+- [ ] `hermes skin`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skin list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes skin set`  `--help` 输出逐字一致；选项 2 个 — -h, --skin
+- [ ] `hermes skin use`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes slack`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes slack manifest`  `--help` 输出逐字一致；选项 9 个 — -h, --write, --name, --description, --long-description, --long-description-file, --slashes-only, --no-assistant …
+- [ ] `hermes status`  `--help` 输出逐字一致；选项 3 个 — -h, --full, --deep
+- [ ] `hermes tools`  `--help` 输出逐字一致；选项 2 个 — -h, --summary
+- [ ] `hermes tools disable`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
+- [ ] `hermes tools enable`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
+- [ ] `hermes tools list`  `--help` 输出逐字一致；选项 2 个 — -h, --platform
+- [ ] `hermes tools post-setup`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes uninstall`  `--help` 输出逐字一致；选项 7 个 — -h, --full, --gui, --data, --gui-summary, --yes, --dry-run
+- [ ] `hermes update`  `--help` 输出逐字一致；选项 17 个 — -h, --gateway, --check, --plan, --list-venv-holders, --no-backup, --backup, --yes …
+- [ ] `hermes usage`  `--help` 输出逐字一致；选项 3 个 — -h, --provider, --json
+- [ ] `hermes vault`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes vault add`  `--help` 输出逐字一致；选项 2 个 — -h, --kind
+- [ ] `hermes vault key`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes vault key migrate`  `--help` 输出逐字一致；选项 2 个 — -h, --to
+- [ ] `hermes vault list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes vault rm`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes vault sources`  `--help` 输出逐字一致；选项 3 个 — -h, --disable, --enable
+- [ ] `hermes verify`  `--help` 输出逐字一致；选项 9 个 — -h, --detect-only, --save, --skip-start, --phase, --port, --timeout, --ready-timeout …
+- [ ] `hermes webapp`  `--help` 输出逐字一致；选项 7 个 — -h, --no-open, --force-build, --skip-build, --build-only, --status, --sign-out
+- [ ] `hermes webhook`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes webhook list`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes webhook remove`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes webhook subscribe`  `--help` 输出逐字一致；选项 14 个 — -h, --prompt, --events, --description, --skills, --deliver, --deliver-chat-id, --secret …
+- [ ] `hermes webhook test`  `--help` 输出逐字一致；选项 2 个 — -h, --payload
+- [ ] `hermes whatsapp-cloud`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes whatsapp`  `--help` 输出逐字一致；选项 2 个 — -h, --passkey-browser
+- [ ] `hermes worktree`  `--help` 输出逐字一致；选项 1 个 — -h
+- [ ] `hermes worktree list`  `--help` 输出逐字一致；选项 4 个 — -h, --repo, --json, --older-than
+- [ ] `hermes worktree prune`  `--help` 输出逐字一致；选项 7 个 — -h, --repo, --json, --older-than, --dry-run, --trees-only, --branches-only
+- [ ] `hermes worktree restore`  `--help` 输出逐字一致；选项 3 个 — -h, --path, --repo
+
+## B. 斜杠命令（来源：`hermes_cli/commands.py::COMMAND_REGISTRY`；`golden/slash_commands.json`，共 90 个；CLI/Gateway/TUI 共用）
+
+- [ ] `/start` — [Session] Acknowledge platform start pings without a reply；gateway_only
+- [ ] `/new` [name] — [Session] Start a new session (fresh session ID + history)；别名 reset
+- [ ] `/topic` [off|help|session-id] — [Session] Enable or inspect Telegram DM topic sessions；gateway_only
+- [ ] `/clear` — [Session] Clear screen and start a new session；cli_only
+- [ ] `/redraw` — [Session] Force a full UI repaint (recovers from terminal drift)；cli_only
+- [ ] `/history` — [Session] Show conversation history；cli_only
+- [ ] `/save` <json|md|html> [filename] [redact] — [Session] Export the current conversation (bare /save shows usage)
+- [ ] `/retry` — [Session] Retry the last message (resend to agent)
+- [ ] `/prompt` [initial text] — [Session] Compose your next prompt in $EDITOR (markdown), then send it；别名 compose；cli_only
+- [ ] `/undo` [N] — [Session] Back up N user turns and re-prompt (default 1)
+- [ ] `/rewind` [N | fork N] — [Session] Rewind to an earlier prompt to edit & resend it, or fork from there (Esc Esc)；cli_only
+- [ ] `/title` [name] — [Session] Set a title for the current session
+- [ ] `/handoff` <platform> — [Session] Hand off this session to a messaging platform (Telegram, Discord, etc.)；cli_only
+- [ ] `/branch` [--here] [name] — [Session] Branch the current session (new thread on Discord/Telegram/Slack/Matrix; --here stays here)；别名 fork
+- [ ] `/worktree` [new [name]|list|prune [--dry-run]] — [Session] Show, list, create, or prune isolated git worktrees；cli_only
+- [ ] `/compress` [here [N] | focus topic | --preview|--dry-run] — [Session] Compress conversation context (add 'here [N]' to keep recent N turns; --preview shows what would happen)；别名 compact
+- [ ] `/rollback` [number] [--all] — [Session] List or restore filesystem checkpoints (restores keep your hand-edits; --all overrides)
+- [ ] `/backup` [snapshot [list|create [label]|restore <id>|prune [N]] | export [profile] [-o out.tar.gz] | import <archive.tar.gz> [--name <name>]] — [Session] State snapshots and shareable profile archives (snapshot, export, import)；cli_only
+- [ ] `/stop` — [Session] Interrupt the running turn and stop this session's background subagents and processes
+- [ ] `/discard` — [Session] Drop a turn lost when Hermes restarted so this chat's queue runs again
+- [ ] `/pause` [reason | off] — [Session] Pause new work globally (emergency stop); '/pause off' resumes
+- [ ] `/approve` [session|always] — [Session] Approve a pending dangerous command；gateway_only
+- [ ] `/deny` [all] [reason] — [Session] Deny a pending dangerous command (optionally with a reason)；gateway_only
+- [ ] `/bg` <prompt> — [Session] Run a prompt in a separate background session
+- [ ] `/btw` <question> — [Session] Ask a side question about the current conversation without interrupting it
+- [ ] `/agents` — [Session] Show active agents and running tasks；别名 tasks
+- [ ] `/journey` [list|delete <id>|edit <id>] — [Session] Open the learning journey timeline；别名 learning, memory-graph；cli_only
+- [ ] `/queue` [<prompt>|list|edit N <prompt>|rm N|move A B|clear] — [Session] Queue a prompt for the next turn, or list/edit/rm/move/clear queued prompts；别名 q
+- [ ] `/steer` <prompt> — [Session] Inject a message after the next tool call without interrupting；别名 s
+- [ ] `/goal` [text | -- <text> | draft <text> | show | add <criterion> | remove <N|all> | subgoals | gate add <cmd> | pause | resume | clear | status | wait <pid> | unwait] — [Session] Set a standing goal Hermes works on across turns until achieved
+- [ ] `/refine` [focus instructions] — [Session] Review this conversation now and save lessons to memory/skills
+- [ ] `/review` [review instructions] — [Session] Spawn an independent subagent to review the work just discussed (PR, code, docs)
+- [ ] `/loop` [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>] | status | pause | resume | stop — [Session] Re-run a prompt on a recurring interval in this session
+- [ ] `/plan` [task] — [Session] Write a markdown implementation plan to .hermes/plans/ without executing anything
+- [ ] `/moa` <prompt> — [Session] Run one prompt through the default Mixture of Agents preset, then restore your model
+- [ ] `/status` — [Session] Show session, model, token, and context info
+- [ ] `/context` [all] — [Session] Show detailed context window view with usage gauge, category breakdown, compression stats, and throughput；别名 ctx
+- [ ] `/whoami` — [Info] Show your slash command access (admin / user)
+- [ ] `/profile` — [Info] Show active profile name and home directory
+- [ ] `/sethome` — [Session] Set this chat as the home channel；gateway_only
+- [ ] `/resume` [name|id|number | all | full | search <query>] — [Session] Browse previous sessions or resume one
+- [ ] `/config` — [Configuration] Show current configuration；cli_only
+- [ ] `/model` [model|reset] [--provider name] [--reasoning level] [--global|--session] [--refresh] | --runtime [auto|codex_app_server] — [Configuration] Switch model (session-scoped; --global to persist)
+- [ ] `/personality` [name] — [Configuration] Set a predefined personality
+- [ ] `/statusbar` [battery [on|off|status] | indicator [ascii|emoji|kaomoji|unicode]] — [Configuration] Toggle the context/model status bar；别名 sb；cli_only
+- [ ] `/timestamps` [on|off|status] — [Configuration] Toggle [HH:MM] timestamps on messages and /history；别名 ts；cli_only
+- [ ] `/diff` [staged|all|session] [--stat] [path...] — [Info] Show git changes in the working directory
+- [ ] `/verbose` [off|new|all|verbose] — [Configuration] Cycle tool progress display: off -> new -> all -> verbose；cli_only
+- [ ] `/footer` [on|off|status] — [Configuration] Toggle gateway runtime-metadata footer on final replies
+- [ ] `/mute` [duration] — [Session] Silence this chat (no replies) until you send /mute again；gateway_only
+- [ ] `/yolo` — [Configuration] Toggle YOLO mode (skip all dangerous command approvals)
+- [ ] `/approvals` [manual|smart|off] — [Configuration] Show or set the persistent dangerous-command approval mode
+- [ ] `/reasoning` [level|show|hide|full|clamp] [--global] — [Configuration] Manage reasoning effort and display
+- [ ] `/fast` [normal|fast|auto|cold|ultrafast|status] [--global] — [Configuration] Fast mode — OpenAI Priority Processing / Anthropic Fast Mode (normal/fast/auto/cold/ultrafast)
+- [ ] `/skin` [name] — [Configuration] Show or change the display skin/theme；cli_only
+- [ ] `/voice` [on|off|tts|status] — [Configuration] Toggle voice mode
+- [ ] `/wake` [on|off|status] — [Configuration] Toggle the 'Hey Hermes' wake word listener；cli_only
+- [ ] `/busy` [queue|steer|interrupt|status] — [Configuration] Control how messages behave while Hermes is working
+- [ ] `/autoprune` [on|off|later|status] — [Configuration] Turn automatic pruning of old sessions on or off
+- [ ] `/tools` [list|disable|enable] [name...] — [Tools & Skills] Manage tools: /tools [list|disable|enable] [name...]；cli_only
+- [ ] `/toolsets` — [Tools & Skills] List available toolsets；cli_only
+- [ ] `/skills` — [Tools & Skills] Search, install, inspect, or manage skills；cli_only
+- [ ] `/memory` [pending|approve|reject|approval] [id|on|off] — [Tools & Skills] Review pending memory writes / toggle the approval gate
+- [ ] `/bundles` — [Tools & Skills] List skill bundles (aliases /<name> for multiple skills)
+- [ ] `/pet` [toggle|list|scale <n>|hatch <description>|<slug>] — [Tools & Skills] Toggle or adopt a petdex mascot (/pet, /pet list, /pet <slug>)；cli_only
+- [ ] `/learn` <what to learn from> — [Tools & Skills] Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)
+- [ ] `/init` [notes] — [Tools & Skills] Generate or update AGENTS.md project instructions from a repo scan
+- [ ] `/cron` [subcommand] — [Tools & Skills] Manage scheduled tasks；cli_only
+- [ ] `/suggestions` [accept|dismiss N | catalog] — [Tools & Skills] Review suggested automations (accept/dismiss)；别名 suggest
+- [ ] `/blueprint` [name] [slot=value ...] — [Tools & Skills] Set up an automation from a blueprint template；别名 bp
+- [ ] `/curator` [subcommand] — [Tools & Skills] Background skill maintenance (status, run, pin, archive, list-archived)
+- [ ] `/kanban` [subcommand] — [Tools & Skills] Multi-profile collaboration board (tasks, links, comments)
+- [ ] `/reload` [mcp|skills] — [Tools & Skills] Reload .env (terminal), MCP servers (mcp) or the skills list (skills)
+- [ ] `/browser` [connect|disconnect|status] — [Tools & Skills] Connect browser tools to your live Chromium-family browser via CDP；cli_only
+- [ ] `/plugins` [update|auto-update [on|off]] — [Tools & Skills] List installed plugins and their status；cli_only
+- [ ] `/help` [<page>|skills|<filter>] — [Info] Show available commands (/help skills lists skill commands, /help <text> filters)
+- [ ] `/palette` — [Info] Open the fuzzy command palette (also Ctrl+P)；cli_only
+- [ ] `/restart` — [Session] Gracefully restart the gateway after draining active runs；gateway_only
+- [ ] `/usage` [reset [--force]] — [Info] Show token usage and rate limits; `reset` redeems a banked Codex limit reset
+- [ ] `/login` — [Info] Sign in with a Nous account (keeps your connectors)
+- [ ] `/billing` [topup|upgrade] — [Info] Your Nous balance and plan; `topup` adds credits, `upgrade` changes your plan
+- [ ] `/insights` [days] — [Info] Show usage insights and analytics
+- [ ] `/platforms` [list|pause <name>|resume <name>] — [Info] Show messaging platform status; pause or resume a failing platform's reconnects
+- [ ] `/copy` [number] — [Info] Copy the last assistant response to clipboard；cli_only
+- [ ] `/paste` — [Info] Attach clipboard image from your clipboard；cli_only
+- [ ] `/image` <path> — [Info] Attach a local image file for your next prompt；cli_only
+- [ ] `/update` — [Info] Update Hermes Agent to the latest version
+- [ ] `/version` — [Info] Show Hermes Agent version；别名 v
+- [ ] `/debug` [upload|nous upload|local] — [Info] Debug report (versions, config keys, error counts; no log text): shows the privacy notice; /debug upload shares links
+- [ ] `/quit` [--delete] — [Exit] Exit the CLI (use --delete to also remove session history)；别名 exit；cli_only
+
+## C. 模型工具（来源：`tools/**`，`tools/registry.py` 注册；`golden/tools_registry.json`、`golden/prompt_surface/tools/*.json` 为 schema 黄金）
+
+- [ ] `annotate_preview`（toolset `desktop_ui`）schema 与行为一致 — tools/annotate_preview_tool.py
+- [ ] `browser_cdp`（toolset `browser-cdp`）schema 与行为一致 — tools/browser_cdp_tool.py
+- [ ] `browser_dialog`（toolset `browser-cdp`）schema 与行为一致 — tools/browser_dialog_tool.py
+- [ ] `browser_exec`（toolset `browser-use`）schema 与行为一致 — tools/browser_use_cli.py
+- [ ] `browser_vault`（toolset `browser`）schema 与行为一致 — tools/browser_vault_tool.py
+- [ ] `clarify`（toolset `clarify`）schema 与行为一致 — tools/clarify_tool.py
+- [ ] `close_terminal`（toolset `desktop_ui`）schema 与行为一致 — tools/close_terminal_tool.py
+- [ ] `computer_use`（toolset `computer_use`）schema 与行为一致 — tools/computer_use/schema.py
+- [ ] `cronjob_manage`（toolset `cronjob`）schema 与行为一致 — tools/cronjob_tools.py
+- [ ] `delegate_task`（toolset `delegation`）schema 与行为一致 — tools/delegate_task_tool.py
+- [ ] `desktop_preview`（toolset `desktop_ui`）schema 与行为一致 — tools/preview_tool.py
+- [ ] `desktop_project`（toolset `project`）schema 与行为一致 — tools/project_tools.py
+- [ ] `discord`（toolset `discord`）schema 与行为一致 — ?
+- [ ] `discord_admin`（toolset `discord_admin`）schema 与行为一致 — ?
+- [ ] `drive_preview`（toolset `desktop_ui`）schema 与行为一致 — tools/drive_preview_tool.py
+- [ ] `execute_code`（toolset `code_execution`）schema 与行为一致 — tools/code_execution_tool.py
+- [ ] `focus_pane`（toolset `desktop_ui`）schema 与行为一致 — tools/focus_pane_tool.py
+- [ ] `gui_tour`（toolset `desktop_ui`）schema 与行为一致 — tools/tour_tool.py
+- [ ] `image_generate`（toolset `image_gen`）schema 与行为一致 — tools/image_generation_tool.py
+- [ ] `kanban_attach`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_attach_url`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_attachments`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_block`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_comment`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_complete`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_create`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_heartbeat`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_link`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_list`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_request_changes`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_request_review`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_schedule`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_show`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `kanban_unblock`（toolset `kanban`）schema 与行为一致 — ?
+- [ ] `manage_catalog`（toolset `catalog`）schema 与行为一致 — tools/connectors/tool.py
+- [ ] `manage_connections`（toolset `connections`）schema 与行为一致 — tools/connectors/tool.py
+- [ ] `memory`（toolset `memory`）schema 与行为一致 — tools/memory_tool.py
+- [ ] `patch`（toolset `file`）schema 与行为一致 — tools/file_tools.py
+- [ ] `process_manage`（toolset `terminal`）schema 与行为一致 — tools/process_manage_tool.py
+- [ ] `react_to_message`（toolset `desktop_ui`）schema 与行为一致 — tools/react_to_message_tool.py
+- [ ] `read_file`（toolset `file`）schema 与行为一致 — tools/file_tools.py
+- [ ] `read_terminal`（toolset `desktop_ui`）schema 与行为一致 — tools/read_terminal_tool.py
+- [ ] `read_window_below`（toolset `desktop_ui`）schema 与行为一致 — tools/read_window_tool.py
+- [ ] `search_files`（toolset `file`）schema 与行为一致 — tools/file_tools.py
+- [ ] `session_search`（toolset `session_search`）schema 与行为一致 — tools/session_search_tool.py
+- [ ] `set_theme`（toolset `desktop_ui`）schema 与行为一致 — tools/set_theme_tool.py
+- [ ] `setup_beat`（toolset `onboarding`）schema 与行为一致 — tools/setup_beat_tool.py
+- [ ] `show_tip`（toolset `desktop_ui`）schema 与行为一致 — tools/tip_tool.py
+- [ ] `skill_manage`（toolset `skills`）schema 与行为一致 — tools/skill_manager_tool.py
+- [ ] `skill_view`（toolset `skills`）schema 与行为一致 — tools/skills_tool.py
+- [ ] `skills_list`（toolset `skills`）schema 与行为一致 — tools/skills_tool.py
+- [ ] `terminal`（toolset `terminal`）schema 与行为一致 — tools/terminal_tool.py
+- [ ] `text_to_speech`（toolset `tts`）schema 与行为一致 — tools/tts_tool.py
+- [ ] `todo_list`（toolset `todo`）schema 与行为一致 — tools/todo_tool.py
+- [ ] `video_analyze`（toolset `video`）schema 与行为一致 — tools/vision_tools.py
+- [ ] `video_generate`（toolset `video_gen`）schema 与行为一致 — tools/video_generation_tool.py
+- [ ] `vision_analyze`（toolset `vision`）schema 与行为一致 — tools/vision_tools.py
+- [ ] `web_extract`（toolset `web`）schema 与行为一致 — tools/web_tools.py
+- [ ] `web_search`（toolset `web`）schema 与行为一致 — tools/web_tools.py
+- [ ] `write_file`（toolset `file`）schema 与行为一致 — tools/file_tools.py
+
+### C2. Toolsets（来源：`toolsets.py`；`golden/toolsets.json`，49 个）
+
+- [ ] toolset `web` — 工具: web_search, web_extract
+- [ ] toolset `search` — 工具: web_search
+- [ ] toolset `x_search` — 工具: x_search
+- [ ] toolset `vision` — 工具: vision_analyze
+- [ ] toolset `video` — 工具: video_analyze
+- [ ] toolset `image_gen` — 工具: image_generate
+- [ ] toolset `video_gen` — 工具: video_generate, xai_video_edit, xai_video_extend
+- [ ] toolset `computer_use` — 工具: computer_use
+- [ ] toolset `terminal` — 工具: terminal, process_manage
+- [ ] toolset `skills` — 工具: skills_list, skill_view, skill_manage
+- [ ] toolset `browser` — 工具: browser_exec, browser_cdp, browser_dialog, browser_vault
+- [ ] toolset `cronjob` — 工具: cronjob_manage
+- [ ] toolset `file` — 工具: read_file, write_file, patch, search_files
+- [ ] toolset `tts` — 工具: text_to_speech
+- [ ] toolset `todo` — 工具: todo_list
+- [ ] toolset `memory` — 工具: memory
+- [ ] toolset `context_engine` — 工具: 
+- [ ] toolset `session_search` — 工具: session_search
+- [ ] toolset `connections` — 工具: manage_connections
+- [ ] toolset `project` — 工具: desktop_project
+- [ ] toolset `bot_room` — 工具: 
+- [ ] toolset `desktop_ui` — 工具: read_terminal, close_terminal, desktop_preview, drive_preview, annotate_preview, read_window_below …
+- [ ] toolset `onboarding` — 工具: setup_beat
+- [ ] toolset `catalog` — 工具: manage_catalog
+- [ ] toolset `clarify` — 工具: clarify
+- [ ] toolset `code_execution` — 工具: execute_code
+- [ ] toolset `delegation` — 工具: delegate_task
+- [ ] toolset `kanban` — 工具: kanban_show, kanban_list, kanban_complete, kanban_block, kanban_request_review, kanban_request_changes …
+- [ ] toolset `discord` — 工具: discord
+- [ ] toolset `discord_admin` — 工具: discord_admin
+- [ ] toolset `debugging` — 工具: terminal, process_manage
+- [ ] toolset `safe` — 工具: 
+- [ ] toolset `coding` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-acp` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-api-server` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-cli` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-cron` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-telegram` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-discord` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-whatsapp` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-slack` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-signal` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-bluebubbles` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-email` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-mattermost` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-matrix` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-sms` — 工具: web_search, web_extract, terminal, process_manage, read_file, write_file …
+- [ ] toolset `hermes-webhook` — 工具: web_search, web_extract, vision_analyze, clarify
+- [ ] toolset `hermes-gateway` — 工具: 
+
+## D. config.yaml 配置项（来源：`hermes_cli/config_defaults.py::DEFAULT_CONFIG`；`golden/default_config.json`）
+
+- [ ] `model` = `""`
+- [ ] `providers` = `{}`
+- [ ] `fallback_providers` = `[]`
+- [ ] `fallback`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `credential_pool_strategies` = `{}`
+- [ ] `toolsets` = `["hermes-cli"]`
+- [ ] `database`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `runtime`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `max_concurrent_sessions` = `null`
+- [ ] `max_live_sessions` = `16`
+- [ ] `session`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `attachments`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `agent`（49 个子键） — 读取/默认值/迁移一致
+- [ ] `terminal`（36 个子键） — 读取/默认值/迁移一致
+- [ ] `web`（10 个子键） — 读取/默认值/迁移一致
+- [ ] `browser`（16 个子键） — 读取/默认值/迁移一致
+- [ ] `worktrees`（5 个子键） — 读取/默认值/迁移一致
+- [ ] `checkpoints`（7 个子键） — 读取/默认值/迁移一致
+- [ ] `context_file_max_chars` = `null`
+- [ ] `context_file_read_timeout` = `5.0`
+- [ ] `file_read_max_chars` = `100000`
+- [ ] `mcp_discovery_timeout` = `1.5`
+- [ ] `mcp_single_query_discovery_timeout` = `15.0`
+- [ ] `mcp`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `tool_output`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `tool_loop_guardrails`（6 个子键） — 读取/默认值/迁移一致
+- [ ] `compression`（34 个子键） — 读取/默认值/迁移一致
+- [ ] `prompt_caching`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `openrouter`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `bedrock`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `auxiliary`（23 个子键） — 读取/默认值/迁移一致
+- [ ] `display`（64 个子键） — 读取/默认值/迁移一致
+- [ ] `webapp`（4 个子键） — 读取/默认值/迁移一致
+- [ ] `dashboard`（16 个子键） — 读取/默认值/迁移一致
+- [ ] `privacy`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `tts`（14 个子键） — 读取/默认值/迁移一致
+- [ ] `stt`（14 个子键） — 读取/默认值/迁移一致
+- [ ] `voice`（17 个子键） — 读取/默认值/迁移一致
+- [ ] `vision`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `wake_word`（13 个子键） — 读取/默认值/迁移一致
+- [ ] `human_delay`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `context`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `memory`（8 个子键） — 读取/默认值/迁移一致
+- [ ] `delegation`（28 个子键） — 读取/默认值/迁移一致
+- [ ] `prefill_messages_file` = `""`
+- [ ] `goals`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `loops`（4 个子键） — 读取/默认值/迁移一致
+- [ ] `moa`（6 个子键） — 读取/默认值/迁移一致
+- [ ] `skills`（14 个子键） — 读取/默认值/迁移一致
+- [ ] `curator`（9 个子键） — 读取/默认值/迁移一致
+- [ ] `timezone` = `""`
+- [ ] `slack`（7 个子键） — 读取/默认值/迁移一致
+- [ ] `discord`（25 个子键） — 读取/默认值/迁移一致
+- [ ] `whatsapp` = `{}`
+- [ ] `telegram`（4 个子键） — 读取/默认值/迁移一致
+- [ ] `mattermost`（4 个子键） — 读取/默认值/迁移一致
+- [ ] `matrix`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `approvals`（13 个子键） — 读取/默认值/迁移一致
+- [ ] `command_allowlist` = `[]`
+- [ ] `quick_commands` = `{}`
+- [ ] `platform_hints` = `{}`
+- [ ] `plugins`（7 个子键） — 读取/默认值/迁移一致
+- [ ] `hooks` = `{}`
+- [ ] `hooks_auto_accept` = `false`
+- [ ] `personalities` = `{}`
+- [ ] `auth`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `security`（11 个子键） — 读取/默认值/迁移一致
+- [ ] `cron`（17 个子键） — 读取/默认值/迁移一致
+- [ ] `kanban`（18 个子键） — 读取/默认值/迁移一致
+- [ ] `bot_mode`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `code_execution`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `tools`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `logging`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `model_catalog`（4 个子键） — 读取/默认值/迁移一致
+- [ ] `model_overrides` = `{}`
+- [ ] `models_dev`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `network`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `monitoring`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `hosted_rooms`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `gateway`（29 个子键） — 读取/默认值/迁移一致
+- [ ] `streaming`（6 个子键） — 读取/默认值/迁移一致
+- [ ] `sessions`（13 个子键） — 读取/默认值/迁移一致
+- [ ] `onboarding`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `telemetry`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `doctor`（1 个子键） — 读取/默认值/迁移一致
+- [ ] `updates`（7 个子键） — 读取/默认值/迁移一致
+- [ ] `lsp`（11 个子键） — 读取/默认值/迁移一致
+- [ ] `x_search`（4 个子键） — 读取/默认值/迁移一致
+- [ ] `vault`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `secrets`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `paste_collapse_threshold` = `5`
+- [ ] `paste_collapse_threshold_fallback` = `5`
+- [ ] `paste_collapse_char_threshold` = `2000`
+- [ ] `bot_desktop`（5 个子键） — 读取/默认值/迁移一致
+- [ ] `computer_use`（10 个子键） — 读取/默认值/迁移一致
+- [ ] `proxy`（8 个子键） — 读取/默认值/迁移一致
+- [ ] `desktop`（14 个子键） — 读取/默认值/迁移一致
+- [ ] `nous`（3 个子键） — 读取/默认值/迁移一致
+- [ ] `vertex`（2 个子键） — 读取/默认值/迁移一致
+- [ ] `local_runtime`（5 个子键） — 读取/默认值/迁移一致
+- [ ] `_config_version` = `56`
+
+## E. 环境变量 / .env（来源：`hermes_cli/config.py::OPTIONAL_ENV_VARS`，331 个；仅存密钥；`golden/env_vars.json`）
+
+- [ ] 分类 `messaging`：203 个变量读取与优先级一致 — TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS, TELEGRAM_PROXY, DISCORD_BOT_TOKEN, DISCORD_ALLOWED_USERS, DISCORD_REPLY_TO_MODE …
+- [ ] 分类 `provider`：87 个变量读取与优先级一致 — NOUS_BASE_URL, HERMES_ANON_API_SECRET, OPENROUTER_API_KEY, GOOGLE_API_KEY, GEMINI_API_KEY, GEMINI_BASE_URL …
+- [ ] 分类 `setting`：4 个变量读取与优先级一致 — SUDO_PASSWORD, HERMES_PREFILL_MESSAGES_FILE, HERMES_EPHEMERAL_SYSTEM_PROMPT, RAFT_PROFILE
+- [ ] 分类 `skill`：3 个变量读取与优先级一致 — NOTION_API_KEY, LINEAR_API_KEY, TENOR_API_KEY
+- [ ] 分类 `tool`：34 个变量读取与优先级一致 — EXA_API_KEY, PARALLEL_API_KEY, FIRECRAWL_API_KEY, FIRECRAWL_API_URL, FIRECRAWL_GATEWAY_URL, TOOL_GATEWAY_URL …
+
+其他运行时变量（非 OPTIONAL_ENV_VARS）：`HERMES_HOME`、`HERMES_RUNTIME_DIR`、`TERMINAL_CWD`、`HERMES_*`（见 `hermes_constants.py`、`hermes_cli/config_env*.py`、`gateway/config_env.py`）：
+- [ ] `HERMES_HOME` 决定 home 目录与 profile 作用域 — `hermes_constants.py::get_hermes_home`
+- [ ] profile：`-p/--profile`，`profiles/<name>/` 独立 home — `hermes_cli/profiles.py`
+
+## F. 存储：`$HERMES_HOME` 目录布局与 SQLite schema
+
+- [ ] `config.yaml` 路径、格式、权限与原版互读互写兼容 — 设置（ruamel 往返，保留注释）
+- [ ] `.env` 路径、格式、权限与原版互读互写兼容 — 仅密钥
+- [ ] `SOUL.md` 路径、格式、权限与原版互读互写兼容 — 人格
+- [ ] `state.db (+wal/shm)` 路径、格式、权限与原版互读互写兼容 — 会话/消息/FTS，schema 见 golden/state_db_schema.sql
+- [ ] `projects.db` 路径、格式、权限与原版互读互写兼容 — 项目
+- [ ] `auth.json / auth.lock` 路径、格式、权限与原版互读互写兼容 — 凭据池与 OAuth
+- [ ] `sessions/` 路径、格式、权限与原版互读互写兼容 — 会话文件
+- [ ] `memories/` 路径、格式、权限与原版互读互写兼容 — 内置记忆 MEMORY.md/USER.md
+- [ ] `skills/` 路径、格式、权限与原版互读互写兼容 — 用户技能（SKILL.md frontmatter）
+- [ ] `cron/` 路径、格式、权限与原版互读互写兼容 — 定时任务存储与输出
+- [ ] `logs/ (agent.log, errors.log, gui.log, curator/)` 路径、格式、权限与原版互读互写兼容 — 日志
+- [ ] `hooks/` 路径、格式、权限与原版互读互写兼容 — shell 钩子
+- [ ] `pairing/` 路径、格式、权限与原版互读互写兼容 — DM 配对码
+- [ ] `platforms/ plugins/ kanban/ checkpoints/ backups/ state/ runtime/` 路径、格式、权限与原版互读互写兼容 — 其他
+- [ ] `gateway.pid / gateway.lock / gateway.sock / gateway_state.json` 路径、格式、权限与原版互读互写兼容 — 网关进程状态与控制 socket
+- [ ] `channel_directory.json, spawn-ledger.json, log_hash_salt, models_dev_cache.json` 路径、格式、权限与原版互读互写兼容 — 缓存与杂项
+- [ ] state.db 表 `async_delegations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `compression_locks` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `conversation_generations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `delivery_obligations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `gateway_heartbeats` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `gateway_hygiene_state` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `gateway_routing` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_events` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_links` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_owed_revokes` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_peer_reservations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_remote_runs` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_retired_ids` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_room_revoked_grants` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `hosted_rooms` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `messages` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `messages_fts` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `messages_fts_trigram` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `resumable_subagents` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `runtime_epoch` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `schema_version` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `session_admissions` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `session_model_usage` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `session_turn_leases` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `sessions` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `sqlite_sequence` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `state_meta` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `system_prompts` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `worker_executions` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [ ] state.db 表 `worker_receipts` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+
+## G. 消息网关平台（来源：`plugins/platforms/*`、`gateway/`；`hermes gateway`）
+
+- [ ] 平台适配器 `a2a` — plugins/platforms/a2a
+- [ ] 平台适配器 `bluebubbles` — plugins/platforms/bluebubbles
+- [ ] 平台适配器 `buzz` — plugins/platforms/buzz
+- [ ] 平台适配器 `discord` — plugins/platforms/discord
+- [ ] 平台适配器 `email` — plugins/platforms/email
+- [ ] 平台适配器 `google_chat` — plugins/platforms/google_chat
+- [ ] 平台适配器 `irc` — plugins/platforms/irc
+- [ ] 平台适配器 `line` — plugins/platforms/line
+- [ ] 平台适配器 `matrix` — plugins/platforms/matrix
+- [ ] 平台适配器 `mattermost` — plugins/platforms/mattermost
+- [ ] 平台适配器 `ntfy` — plugins/platforms/ntfy
+- [ ] 平台适配器 `photon` — plugins/platforms/photon
+- [ ] 平台适配器 `raft` — plugins/platforms/raft
+- [ ] 平台适配器 `signal` — plugins/platforms/signal
+- [ ] 平台适配器 `simplex` — plugins/platforms/simplex
+- [ ] 平台适配器 `slack` — plugins/platforms/slack
+- [ ] 平台适配器 `sms` — plugins/platforms/sms
+- [ ] 平台适配器 `teams` — plugins/platforms/teams
+- [ ] 平台适配器 `telegram` — plugins/platforms/telegram
+- [ ] 平台适配器 `whatsapp` — plugins/platforms/whatsapp
+- [ ] 平台适配器 `whatsapp_cloud` — plugins/platforms/whatsapp_cloud
+- [ ] gateway 进程管理：start/stop/restart/status/setup/install(systemd/launchd) — gateway/**, hermes_cli/gateway*.py
+- [ ] 控制 socket（gateway.sock）协议 — gateway/**, hermes_cli/gateway*.py
+- [ ] DM 配对与授权（pairing） — gateway/**, hermes_cli/gateway*.py
+- [ ] 投递队列/ledger（cron 与 send） — gateway/**, hermes_cli/gateway*.py
+- [ ] 斜杠命令在网关中的分发 — gateway/**, hermes_cli/gateway*.py
+- [ ] 流式/分块输出、打字指示、媒体收发 — gateway/**, hermes_cli/gateway*.py
+- [ ] hosted rooms / peer / bot mode — gateway/**, hermes_cli/gateway*.py
+- [ ] webhook 订阅（hermes webhook） — gateway/**, hermes_cli/gateway*.py
+- [ ] multiplex profiles — gateway/**, hermes_cli/gateway*.py
+
+## H. 模型与提供商（来源：`plugins/model-providers/*`、`providers/base.py`、`agent/*_adapter.py`、`hermes_cli/auth*.py`）
+
+- [ ] provider `actual` — plugins/model-providers/actual
+- [ ] provider `ai-gateway` — plugins/model-providers/ai-gateway
+- [ ] provider `alibaba` — plugins/model-providers/alibaba
+- [ ] provider `alibaba-coding-plan` — plugins/model-providers/alibaba-coding-plan
+- [ ] provider `anthropic` — plugins/model-providers/anthropic
+- [ ] provider `arcee` — plugins/model-providers/arcee
+- [ ] provider `azure-foundry` — plugins/model-providers/azure-foundry
+- [ ] provider `bedrock` — plugins/model-providers/bedrock
+- [ ] provider `commandcode` — plugins/model-providers/commandcode
+- [ ] provider `custom` — plugins/model-providers/custom
+- [ ] provider `deepinfra` — plugins/model-providers/deepinfra
+- [ ] provider `deepseek` — plugins/model-providers/deepseek
+- [ ] provider `fireworks` — plugins/model-providers/fireworks
+- [ ] provider `gmi` — plugins/model-providers/gmi
+- [ ] provider `google` — plugins/model-providers/google
+- [ ] provider `huggingface` — plugins/model-providers/huggingface
+- [ ] provider `kilocode` — plugins/model-providers/kilocode
+- [ ] provider `kimi-coding` — plugins/model-providers/kimi-coding
+- [ ] provider `lmstudio` — plugins/model-providers/lmstudio
+- [ ] provider `meta-ai` — plugins/model-providers/meta-ai
+- [ ] provider `minimax` — plugins/model-providers/minimax
+- [ ] provider `nebius-token-factory` — plugins/model-providers/nebius-token-factory
+- [ ] provider `nous` — plugins/model-providers/nous
+- [ ] provider `novita` — plugins/model-providers/novita
+- [ ] provider `nvidia` — plugins/model-providers/nvidia
+- [ ] provider `ollama-cloud` — plugins/model-providers/ollama-cloud
+- [ ] provider `openai-codex` — plugins/model-providers/openai-codex
+- [ ] provider `opencode-zen` — plugins/model-providers/opencode-zen
+- [ ] provider `openrouter` — plugins/model-providers/openrouter
+- [ ] provider `qwen-oauth` — plugins/model-providers/qwen-oauth
+- [ ] provider `router` — plugins/model-providers/router
+- [ ] provider `stepfun` — plugins/model-providers/stepfun
+- [ ] provider `tencent-tokenhub` — plugins/model-providers/tencent-tokenhub
+- [ ] provider `upstage` — plugins/model-providers/upstage
+- [ ] provider `vertex` — plugins/model-providers/vertex
+- [ ] provider `xai` — plugins/model-providers/xai
+- [ ] provider `xiaomi` — plugins/model-providers/xiaomi
+- [ ] provider `zai` — plugins/model-providers/zai
+- [ ] API mode: chat_completions（OpenAI 兼容，流式 SSE，stream_options.include_usage）
+- [ ] API mode: anthropic_messages（agent/anthropic_adapter.py）
+- [ ] API mode: codex_responses（agent/codex_responses_adapter.py）
+- [ ] API mode: bedrock（agent/bedrock_adapter.py）
+- [ ] fallback_providers 与错误分类（agent/error_classifier.py）
+- [ ] credential pool 与轮换（agent/credential_pool*.py）
+- [ ] auxiliary 模型（vision/compression/...）
+- [ ] models.dev 目录缓存与模型元数据（models_dev_cache.json）
+- [ ] 上下文压缩（agent/context_compressor*.py）
+- [ ] prompt caching 规则（root AGENTS.md 不变量）
+- [ ] OAuth 登录：nous/codex/qwen/xai/minimax/zai/openrouter 等（hermes_cli/auth_*.py）
+
+## I. 其余子系统
+
+- [ ] Agent 回合循环 — `run_agent.py::AIAgent`、`agent/turn_*.py`、`agent/conversation_loop.py`
+- [ ] 系统提示词构建（stable/volatile/context）与 golden/prompt_surface/prompts/*.txt 逐字一致 — `agent/`、`tests/ci/test_prompt_surface.py`
+- [ ] 技能系统：SKILL.md frontmatter、skills_list/skill_view/skill_manage、skills hub、guard/lint — `tools/skill_*`、`agent/skill_commands.py`、`skills/`(14 个内置分类)
+- [ ] Curator 后台技能维护 — `agent/curator*.py`、`hermes_cli/curator.py`
+- [ ] 记忆：内置 MEMORY.md/USER.md + 外部 memory provider 插件 — `tools/memory_tool*.py`、`plugins/memory`、`agent/memory_manager.py`
+- [ ] 会话：存储/恢复/重命名/导出/prune/rewind/branch — `hermes_state*.py`、`persistence/`、`hermes_cli/sessions*.py`
+- [ ] Cron：cron/interval/once 任务、scheduler tick、投递、missed runs — `cron/**`、`tools/cronjob_tools.py`
+- [ ] MCP 客户端（stdio/http/sse、OAuth、sampling、elicitation）与 `hermes mcp` — `tools/mcp/**`、`hermes_cli/mcp_*`
+- [ ] 子代理 delegate_task、async delegations、resumable subagents — `tools/delegate_*`、`agent/delegation_*`、`plugins/delegation`
+- [ ] 终端后端：local/docker/ssh/modal/daytona/vercel/managed_modal — `terminal_backends/**`
+- [ ] 审批系统 approvals / yolo / allowlist / 危险命令检测 — `approval/`、`tools/approval*.py`
+- [ ] code execution（execute_code RPC kernel） — `tools/code_*`
+- [ ] 浏览器工具与 browser providers（browser_use/browserbase/firecrawl） — `tools/browser_*`、`plugins/browser`
+- [ ] web 搜索 provider 插件（brave/ddgs/exa/firecrawl/parallel/perplexity/searxng/tavily/xai…） — `plugins/web`
+- [ ] 图像/视频/TTS/STT/语音 — `plugins/image_gen`、`plugins/video_gen`、`speech/`
+- [ ] kanban 多 profile 协作板 — `plugins/kanban`、`hermes_cli/kanban*.py`
+- [ ] 插件系统（plugin.yaml、plugin_api.json、catalog、默认插件安装） — `plugins/plugin_loader.py`、`hermes_cli/plugins*.py`、`plugin-catalog/`
+- [ ] Skins / banner / 终端 UI（prompt_toolkit+rich REPL） — `cli.py`、`hermes_cli/skin_engine.py`、`hermes_cli/cli_*_mixin.py`
+- [ ] TUI（Ink/TypeScript）+ tui_gateway JSON-RPC — `ui-tui/`、`tui_gateway/`
+- [ ] Web dashboard / serve（FastAPI 路由） — `hermes_cli/web_routers/*`、`web/`
+- [ ] Electron 桌面应用 — `apps/desktop/`
+- [ ] ACP 服务器（hermes-acp） — `acp_adapter/`
+- [ ] OpenAI 兼容 API server 平台 / proxy（hermes proxy） — `hermes_cli/proxy_cli.py`
+- [ ] 备份/导入/更新/卸载/doctor/dump/debug — `hermes_cli/backup*.py`、`update_*`、`doctor*.py`
+- [ ] 日志：agent.log / errors.log 格式与轮转，hermes logs 过滤 — `hermes_logging.py`
+- [ ] i18n locales（35 个文件） — `locales/`、`agent/i18n*.py`
+- [ ] 部署：Dockerfile、docker-compose.yml、nix flake、systemd 单元（gateway） — `Dockerfile`、`docker/`、`nix/`、`hermes_cli/gateway*.py`
+- [ ] 原版测试套件（tests/ ~190 万行）里的行为契约 — `tests/`
