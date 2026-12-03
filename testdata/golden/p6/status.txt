@@ -1,0 +1,9 @@
+Hermes CLI Status
+
+Session ID: 20260115_120000_abcdef
+Path: ~/.hermes
+Model: mock-model (openai)
+Created: 2026-01-15 12:00
+Last Activity: 2026-01-15 12:00
+Tokens: 0
+Agent Running: No

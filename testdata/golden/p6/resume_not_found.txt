@@ -1,0 +1,2 @@
+  Session not found: missing-id
+  Use /resume or `hermes sessions list` to see available sessions.

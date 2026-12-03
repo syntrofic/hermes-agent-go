@@ -1,0 +1,2 @@
+  Usage: /resume <number|session_id_or_title>
+  Tip:   Use /history or `hermes sessions list` to find sessions.

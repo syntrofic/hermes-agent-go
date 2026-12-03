@@ -1,0 +1,20 @@
+
++--------------------------------------------------+
+|            (^_^) Conversation History            |
++--------------------------------------------------+
+
+  [You #1]
+    hello there
+
+  [Hermes #2]
+    hi, how can I help?
+
+  [Tools]
+    (2 tool messages hidden)
+
+  [You #3]
+    thanks
+
+  [Hermes #4]
+    (requested 1 tool call)
+

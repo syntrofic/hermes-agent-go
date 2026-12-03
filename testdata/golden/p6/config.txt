@@ -1,0 +1,24 @@
+
++--------------------------------------------------+
+|               (^_^) Configuration                |
++--------------------------------------------------+
+
+  -- Model --
+  Model:    mock-model
+  Base URL: http://127.0.0.1:9
+  API Key:  Not set!
+
+  -- Terminal --
+  Environment: local
+  Working Dir: /tmp/hermes-fixture-cwd
+  Timeout:     180s
+
+  -- Agent --
+  Max Turns: unlimited
+  Toolsets:  all
+  Verbose:   False
+
+  -- Session --
+  Started:     2026-01-15 12:00:00
+  Config File: ~/.hermes/config.yaml (not found)
+

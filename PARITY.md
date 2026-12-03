@@ -471,11 +471,11 @@
 ## B. 斜杠命令（来源：`hermes_cli/commands.py::COMMAND_REGISTRY`；`golden/slash_commands.json`，共 90 个；CLI/Gateway/TUI 共用）
 
 - [ ] `/start` — [Session] Acknowledge platform start pings without a reply；gateway_only
-- [ ] `/new` [name] — [Session] Start a new session (fresh session ID + history)；别名 reset
+- [x] `/new` [name] — [Session] Start a new session (fresh session ID + history)；别名 reset
 - [ ] `/topic` [off|help|session-id] — [Session] Enable or inspect Telegram DM topic sessions；gateway_only
-- [ ] `/clear` — [Session] Clear screen and start a new session；cli_only
+- [x] `/clear` — [Session] Clear screen and start a new session；cli_only
 - [ ] `/redraw` — [Session] Force a full UI repaint (recovers from terminal drift)；cli_only
-- [ ] `/history` — [Session] Show conversation history；cli_only
+- [x] `/history` — [Session] Show conversation history；cli_only
 - [ ] `/save` <json|md|html> [filename] [redact] — [Session] Export the current conversation (bare /save shows usage)
 - [ ] `/retry` — [Session] Retry the last message (resend to agent)
 - [ ] `/prompt` [initial text] — [Session] Compose your next prompt in $EDITOR (markdown), then send it；别名 compose；cli_only
@@ -505,13 +505,13 @@
 - [ ] `/loop` [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>] | status | pause | resume | stop — [Session] Re-run a prompt on a recurring interval in this session
 - [ ] `/plan` [task] — [Session] Write a markdown implementation plan to .hermes/plans/ without executing anything
 - [ ] `/moa` <prompt> — [Session] Run one prompt through the default Mixture of Agents preset, then restore your model
-- [ ] `/status` — [Session] Show session, model, token, and context info
+- [x] `/status` — [Session] Show session, model, token, and context info
 - [ ] `/context` [all] — [Session] Show detailed context window view with usage gauge, category breakdown, compression stats, and throughput；别名 ctx
 - [ ] `/whoami` — [Info] Show your slash command access (admin / user)
 - [ ] `/profile` — [Info] Show active profile name and home directory
 - [ ] `/sethome` — [Session] Set this chat as the home channel；gateway_only
 - [ ] `/resume` [name|id|number | all | full | search <query>] — [Session] Browse previous sessions or resume one
-- [ ] `/config` — [Configuration] Show current configuration；cli_only
+- [x] `/config` — [Configuration] Show current configuration；cli_only
 - [ ] `/model` [model|reset] [--provider name] [--reasoning level] [--global|--session] [--refresh] | --runtime [auto|codex_app_server] — [Configuration] Switch model (session-scoped; --global to persist)
 - [ ] `/personality` [name] — [Configuration] Set a predefined personality
 - [ ] `/statusbar` [battery [on|off|status] | indicator [ascii|emoji|kaomoji|unicode]] — [Configuration] Toggle the context/model status bar；别名 sb；cli_only
@@ -964,6 +964,7 @@
 - [x] P5e oneshot remainder (subset, not full toolset/schema boxes): local `skill_manage` create/patch/write_file/remove_file/delete + atomic operations with official identifier, path-fence, frontmatter, not-found, essential-delete, and rollback typography (plugin/hub/bundled sources and write-approval staging deferred); `web_search`/`web_extract` official empty-query, no-provider, secret-URL, and SSRF typography with in-process mocks after policy (no live keys, no untrusted dials; website-policy/vendor backends deferred) — `TestSkillManageIdentifierAndPathGuards`, `TestSkillManageCreateFrontmatterAndCRUD`, `TestSkillManageAtomicBatchAndDeleteSole`, `TestSkillManagePluginNameUnimplemented`, `TestWebSearchOfficialErrorsAndMock`, `TestWebExtractURLPolicyAndMock`, `TestIsSafeURLPolicy`, `TestDispatchP5eTools`, `TestDispatchP5dTools`
 - [x] P5f oneshot leftovers (subset, not full toolset/schema boxes): `execute_code` official empty/timeout typography, env scrub, isolated staging cwd, 50KB 40/60 truncate, ephemeral kernel (no persistent kernel / `hermes_tools` RPC); `browser_exec` official empty/session/timeout typography and secret/metadata/private URL-literal policy with hook/missing-harness (no real browser); `vision_analyze` official required/region/SSRF/missing-file/data typography plus credential denylist with hook (no live vision API or untrusted fetch); `delegate_task` official validate typography, valid calls explicit not-implemented (no spawn) — `TestExecuteCodeEmptyTypography`, `TestExecuteCodeIsolatedSuccessAndEnvScrub`, `TestExecuteCodePythonErrorStatus`, `TestExecuteCodeTimeoutTypography`, `TestExecuteCodeTruncationTypography`, `TestBrowserExecOfficialErrorsAndPolicy`, `TestBrowserExecHookAfterPolicy`, `TestVisionAnalyzeOfficialErrorsAndMock`, `TestDelegateTaskOfficialValidation`, `TestDispatchP5fTools`
 - [x] P6a scriptable slash dispatcher (subset, not the full 90-command TUI/schema boxes): official 90-entry registry parity vs `slash_commands.json`; `/help` typography goldens (default / filter / empty skills); unknown + unique-prefix + ambiguous + retired + CLI messaging-only typography; `/quit`/`/exit` goodbye and `--delete`; `/version`/`/v`, `/profile`, `/whoami`, `/yolo`, `/title`, `/compress` guards, bare `/model` usage, `/tools`/`/toolsets` list, `/memory` empty, `/skills` list; remaining registered CLI commands explicit not-implemented — `TestRegistryMatchesGolden`, `TestLooksLikeSlashCommand`, `TestHelpGoldens`, `TestUnknownRetiredPrefixMessaging`, `TestQuitExit`, `TestVersionProfileWhoami`, `TestYoloTypography`, `TestCompressTitleModelMemorySkills`, `TestToolsAndToolsets`, `TestUnimplementedRegistered`
+- [x] P6b Dispatch wired into scriptable input: `hermes -z` and `hermes chat -q` intercept slash-shaped queries; `hermes chat` with non-TTY stdin is a line loop. Session typography goldens for `/status`, `/config`, `/history`, `/new`/`/reset`, `/clear` (official skip tokens / cancelled-no-input), and `/resume` id/number/title + listing (not `all`/`full`/`search`, no Rich-panel recap). 13 new tests — `TestStatusTypography`, `TestConfigTypography`, `TestHistoryTypography`, `TestNewAndClearTypography`, `TestResumeTypography`, `TestHistoryRecentFallback`, `TestSlashOneshotHelpNotAPrompt`, `TestSlashChatQueryHelp`, `TestSlashScriptableStdinLoop`, `TestSlashNewCancelledWithoutSkip`, `TestSlashConfigDoesNotLeakKey`, `TestSlashResumeFromStore`, `TestSlashStatusOnOneshotPath`
 
 
 

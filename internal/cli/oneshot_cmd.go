@@ -9,6 +9,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/agent"
 	"github.com/syntrofic/hermes-agent-go/internal/argparse"
+	"github.com/syntrofic/hermes-agent-go/internal/slash"
 	"golang.org/x/term"
 )
 
@@ -31,6 +32,11 @@ func cmdChat(c *Ctx) int {
 		return 1
 	}
 	if q == "" {
+		// Piped stdin is a scriptable REPL: slash commands hit Dispatch.
+		// A real TTY still waits for the interactive chat port (P4 long-tail).
+		if !stdinIsTTY(c.Stdin) {
+			return runScriptableChat(c)
+		}
 		return notImplemented(c, "chat")
 	}
 	oneshot := nsBool(c.Args, "oneshot_exit") || nsBool(c.Args, "quiet") || !stdoutIsTTY(c.Stdout)
@@ -42,6 +48,9 @@ func cmdChat(c *Ctx) int {
 }
 
 func runOneshot(c *Ctx, query string) int {
+	if slash.LooksLikeSlashCommand(strings.TrimSpace(query)) {
+		return runSlashQuery(c, query, nil)
+	}
 	return agent.RunOneshot(context.Background(), c.Stdout, c.Stderr, agent.OneshotOpts{
 		Query:     query,
 		Model:     nsString(c.Args, "model"),

@@ -1,0 +1,13 @@
+Hermes CLI Status
+
+Session ID: 20260115_120000_abcdef
+Path: ~/.hermes
+Title: Demo
+Model: mock-model (openai)
+Reasoning: medium (display: on)
+Approvals: default (YOLO bypass active)
+Context: 80% left · 1,024 / 5,120 tokens used
+Created: 2026-01-15 12:00
+Last Activity: 2026-01-15 13:00
+Tokens: 1,234
+Agent Running: Yes

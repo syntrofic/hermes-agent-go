@@ -27,6 +27,50 @@ type Env struct {
 	ToolNames       []string
 	ToolsetNames    []string
 	EnabledToolsets map[string]bool
+
+	// Session typography (/status, /config, /history, /new, /clear, /resume).
+	BaseURL       string
+	APIKeyDisplay string // already masked, or official "Not set!"; never a raw secret
+	TerminalEnv   string
+	WorkingDir    string
+	TimeoutSec    string // e.g. "180s"
+	MaxTurns      string // official turn_limit_label: "unlimited" or a decimal
+	Verbose       bool
+	SessionStart  string // "YYYY-MM-DD HH:MM:SS"
+	ConfigFile    string
+	ConfigStatus  string // "(loaded)" / "(not found)"
+	Created       string // "YYYY-MM-DD HH:MM"
+	LastActivity  string
+	Tokens        int
+	AgentRunning  bool
+	Reasoning     string
+	Approvals     string
+	Context       string
+	// SkipDestructiveConfirm is true when approvals.destructive_slash_confirm is off.
+	SkipDestructiveConfirm bool
+	HasSessionDB           bool
+	NowUnix                float64 // for relative_time; 0 means time.Now
+	History                []HistoryMessage
+	Recent                 []RecentSession
+	MintSessionID          func() string
+	Histories              map[string][]HistoryMessage
+	FindSession            func(target string) (RecentSession, bool)
+}
+
+// HistoryMessage is one conversation row for /history typography.
+type HistoryMessage struct {
+	Role      string
+	Content   string
+	ToolCalls int
+	Timestamp float64 // unix seconds; 0 means no timestamp suffix
+}
+
+// RecentSession is one /resume or empty-/history listing row.
+type RecentSession struct {
+	ID         string
+	Title      string
+	Preview    string
+	LastActive float64
 }
 
 // Result is the dispatch outcome. Output is official typography (no ANSI).
@@ -61,6 +105,12 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"model":    cmdModel,
 	"memory":   cmdMemory,
 	"skills":   cmdSkills,
+	"status":   cmdStatus,
+	"config":   cmdConfig,
+	"history":  cmdHistory,
+	"new":      cmdNew,
+	"clear":    cmdClear,
+	"resume":   cmdResume,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).
