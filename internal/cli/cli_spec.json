@@ -1505,6 +1505,19 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [
+      {
+       "required": false,
+       "actions": [
+        1,
+        2
+       ]
+      }
+     ],
      "name": "chat"
     },
     {
@@ -1693,6 +1706,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "model"
     },
     {
@@ -1804,6 +1822,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -1865,6 +1888,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "configure"
         },
         {
@@ -1926,6 +1954,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "delete"
         }
        ]
@@ -1948,6 +1981,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "moa"
     },
     {
@@ -2070,6 +2108,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -2114,6 +2157,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "add"
         },
         {
@@ -2160,6 +2208,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -2204,6 +2257,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "clear"
         },
         {
@@ -2280,6 +2338,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "check"
         }
        ]
@@ -2302,6 +2365,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "fallback"
     },
     {
@@ -2461,6 +2529,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -2601,6 +2674,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "prune"
         },
         {
@@ -2692,6 +2770,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "restore"
         }
        ]
@@ -2714,6 +2797,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "worktree"
     },
     {
@@ -2832,6 +2920,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "close-profile"
         },
         {
@@ -2892,6 +2985,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "export-signins"
         }
        ]
@@ -2914,6 +3012,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "browser"
     },
     {
@@ -3147,6 +3250,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "setup"
             },
             {
@@ -3191,6 +3299,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "status"
             },
             {
@@ -3267,6 +3380,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "token"
             },
             {
@@ -3327,6 +3445,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "sync"
             },
             {
@@ -3371,6 +3494,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "disable"
             },
             {
@@ -3431,6 +3559,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "install"
             }
            ]
@@ -3453,6 +3586,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "bitwarden"
         },
         {
@@ -3650,6 +3788,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "setup"
             },
             {
@@ -3694,6 +3837,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "status"
             },
             {
@@ -3770,6 +3918,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "token"
             },
             {
@@ -3843,6 +3996,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "set"
             },
             {
@@ -3902,6 +4060,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "remove"
             },
             {
@@ -3962,6 +4125,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "sync"
             },
             {
@@ -4006,6 +4174,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "disable"
             }
            ]
@@ -4028,6 +4201,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "onepassword"
         }
        ]
@@ -4050,6 +4228,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "secrets"
     },
     {
@@ -4208,6 +4391,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -4348,6 +4536,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "setup"
         },
         {
@@ -4392,6 +4585,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "start"
         },
         {
@@ -4436,6 +4634,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "stop"
         },
         {
@@ -4480,6 +4683,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "restart"
         },
         {
@@ -4524,6 +4732,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reload"
         },
         {
@@ -4584,6 +4797,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -4628,6 +4846,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "disable"
         },
         {
@@ -4672,6 +4895,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "config"
         }
        ]
@@ -4694,6 +4922,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "egress"
     },
     {
@@ -4862,6 +5095,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "xai"
         },
         {
@@ -4938,6 +5176,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "relay"
         },
         {
@@ -5063,6 +5306,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "openclaw"
         },
         {
@@ -5172,6 +5420,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "claude-code"
         },
         {
@@ -5281,6 +5534,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "codex"
         },
         {
@@ -5390,6 +5648,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "cursor"
         },
         {
@@ -5531,6 +5794,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "grok-bot"
         },
         {
@@ -5672,6 +5940,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "openbot"
         }
        ]
@@ -5694,6 +5967,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "migrate"
     },
     {
@@ -5820,6 +6098,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "migrate"
         }
        ]
@@ -5842,6 +6125,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "codex-runtime"
     },
     {
@@ -6154,6 +6442,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "run"
         },
         {
@@ -6230,6 +6523,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "ensure"
         },
         {
@@ -6338,6 +6636,19 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            2,
+            3
+           ]
+          }
+         ],
          "name": "attach"
         },
         {
@@ -6430,6 +6741,19 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [
+          {
+           "required": true,
+           "actions": [
+            2,
+            3
+           ]
+          }
+         ],
          "name": "tickets"
         },
         {
@@ -6540,6 +6864,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "start"
         },
         {
@@ -6634,6 +6963,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "stop"
         },
         {
@@ -6778,6 +7112,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "restart"
         },
         {
@@ -6889,6 +7228,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -7095,6 +7439,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -7155,6 +7504,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "uninstall"
         },
         {
@@ -7199,6 +7553,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -7243,6 +7602,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "setup"
         },
         {
@@ -7320,6 +7684,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "migrate-legacy"
         },
         {
@@ -7609,6 +7978,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "migrate"
         },
         {
@@ -7717,6 +8091,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "_GatewayCommandParser",
+         "mutex": [],
          "name": "enroll"
         }
        ]
@@ -7757,6 +8136,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "gateway"
     },
     {
@@ -7911,6 +8295,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "start"
         },
         {
@@ -7955,6 +8344,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -7999,6 +8393,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "providers"
         }
        ]
@@ -8021,6 +8420,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "proxy"
     },
     {
@@ -8161,6 +8565,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -8221,6 +8630,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -8280,6 +8694,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -8340,6 +8759,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install-all"
         },
         {
@@ -8384,6 +8808,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "restart"
         },
         {
@@ -8443,6 +8872,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "which"
         }
        ]
@@ -8465,6 +8899,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "lsp"
     },
     {
@@ -8612,6 +9051,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "setup"
     },
     {
@@ -8672,6 +9116,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "whatsapp"
     },
     {
@@ -8716,6 +9165,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "whatsapp-cloud"
     },
     {
@@ -8938,6 +9392,26 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            4,
+            5
+           ]
+          },
+          {
+           "required": false,
+           "actions": [
+            7,
+            8
+           ]
+          }
+         ],
          "name": "manifest"
         }
        ]
@@ -8960,6 +9434,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "slack"
     },
     {
@@ -9136,6 +9615,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "RawDescriptionHelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "send"
     },
     {
@@ -9324,6 +9808,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "login"
     },
     {
@@ -9388,6 +9877,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "logout"
     },
     {
@@ -9779,6 +10273,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "add"
         },
         {
@@ -9838,6 +10337,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -9911,6 +10415,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -9984,6 +10493,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reset"
         },
         {
@@ -10071,6 +10585,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "priority"
         },
         {
@@ -10144,6 +10663,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "refresh"
         },
         {
@@ -10203,6 +10727,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -10278,6 +10807,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "logout"
         },
         {
@@ -10353,6 +10887,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "disconnect"
         },
         {
@@ -10429,6 +10968,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "upgrade"
         }
        ]
@@ -10451,6 +10995,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "auth"
     },
     {
@@ -10528,6 +11077,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "status"
     },
     {
@@ -10588,6 +11142,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "pause"
     },
     {
@@ -10632,6 +11191,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "resume"
     },
     {
@@ -10824,6 +11388,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -11267,6 +11836,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "create"
         },
         {
@@ -11806,6 +12380,19 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            25,
+            26
+           ]
+          }
+         ],
          "name": "edit"
         },
         {
@@ -11865,6 +12452,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "pause"
         },
         {
@@ -11956,6 +12548,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "resume"
         },
         {
@@ -12033,6 +12630,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "run"
         },
         {
@@ -12108,6 +12710,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "cancel"
         },
         {
@@ -12170,6 +12777,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -12214,6 +12826,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -12291,6 +12908,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "runs"
         },
         {
@@ -12388,6 +13010,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "incidents"
         },
         {
@@ -12494,6 +13121,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "notepad"
         },
         {
@@ -12538,6 +13170,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "doctor"
         },
         {
@@ -12600,6 +13237,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "tick"
         }
        ]
@@ -12640,6 +13282,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "cron"
     },
     {
@@ -12985,6 +13632,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "subscribe"
         },
         {
@@ -13031,6 +13683,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -13092,6 +13749,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -13167,6 +13829,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "test"
         }
        ]
@@ -13189,6 +13856,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "webhook"
     },
     {
@@ -13387,6 +14059,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "add"
         },
         {
@@ -13433,6 +14110,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -13494,6 +14176,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -13583,6 +14270,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "dm"
         },
         {
@@ -13688,6 +14380,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "run"
         },
         {
@@ -13777,6 +14474,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -13866,6 +14568,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "stop"
         }
        ]
@@ -13888,6 +14595,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "RawDescriptionHelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "peer"
     },
     {
@@ -14001,6 +14713,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "login"
         },
         {
@@ -14045,6 +14762,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "info"
         },
         {
@@ -14089,6 +14811,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -14133,6 +14860,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "open"
         },
         {
@@ -14177,6 +14909,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "tools"
         }
        ]
@@ -14199,6 +14936,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "portal"
     },
     {
@@ -14574,6 +15316,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "init"
         },
         {
@@ -14756,6 +15503,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "list"
             },
             {
@@ -14913,6 +15665,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "create"
             },
             {
@@ -14991,6 +15748,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "rm"
             },
             {
@@ -15052,6 +15814,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "switch"
             },
             {
@@ -15098,6 +15865,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "show"
             },
             {
@@ -15171,6 +15943,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "rename"
             },
             {
@@ -15244,6 +16021,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "set-default-workdir"
             },
             {
@@ -15368,6 +16150,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "export"
             },
             {
@@ -15475,6 +16262,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "import"
             }
            ]
@@ -15497,6 +16289,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "boards"
         },
         {
@@ -15911,6 +16708,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "create"
         },
         {
@@ -16098,6 +16900,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "swarm"
         },
         {
@@ -16324,6 +17131,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -16434,6 +17246,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -16507,6 +17324,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "assign"
         },
         {
@@ -16596,6 +17418,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "set-model"
         },
         {
@@ -16671,6 +17498,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reclaim"
         },
         {
@@ -16776,6 +17608,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reassign"
         },
         {
@@ -16874,6 +17711,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "diagnostics"
         },
         {
@@ -16947,6 +17789,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "link"
         },
         {
@@ -17020,6 +17867,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "unlink"
         },
         {
@@ -17095,6 +17947,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "claim"
         },
         {
@@ -17200,6 +18057,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "comment"
         },
         {
@@ -17321,6 +18183,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "attach"
         },
         {
@@ -17396,6 +18263,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "attachments"
         },
         {
@@ -17455,6 +18327,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "attach-rm"
         },
         {
@@ -17578,6 +18455,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "complete"
         },
         {
@@ -17733,6 +18615,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "edit"
         },
         {
@@ -17843,6 +18730,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "block"
         },
         {
@@ -17932,6 +18824,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "schedule"
         },
         {
@@ -18007,6 +18904,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "unblock"
         },
         {
@@ -18130,6 +19032,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "request-review"
         },
         {
@@ -18203,6 +19110,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "request-changes"
         },
         {
@@ -18278,6 +19190,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reopen-review"
         },
         {
@@ -18399,6 +19316,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "promote"
         },
         {
@@ -18474,6 +19396,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "archive"
         },
         {
@@ -18549,6 +19476,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "tail"
         },
         {
@@ -18657,6 +19589,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "dispatch"
         },
         {
@@ -18800,6 +19737,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "daemon"
         },
         {
@@ -18908,6 +19850,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "watch"
         },
         {
@@ -18968,6 +19915,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "stats"
         },
         {
@@ -19196,6 +20148,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "notify-subscribe"
         },
         {
@@ -19271,6 +20228,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "notify-list"
         },
         {
@@ -19378,6 +20340,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "notify-unsubscribe"
         },
         {
@@ -19453,6 +20420,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "log"
         },
         {
@@ -19563,6 +20535,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "runs"
         },
         {
@@ -19638,6 +20615,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "heartbeat"
         },
         {
@@ -19698,6 +20680,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "assignees"
         },
         {
@@ -19757,6 +20744,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "context"
         },
         {
@@ -19880,6 +20872,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "specify"
         },
         {
@@ -20003,6 +21000,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "decompose"
         },
         {
@@ -20079,6 +21081,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "gc"
         },
         {
@@ -20139,6 +21146,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "repair"
         }
        ]
@@ -20162,6 +21174,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "kanban"
     },
     {
@@ -20458,6 +21475,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "create"
         },
         {
@@ -20520,6 +21542,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -20579,6 +21606,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -20684,6 +21716,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "add-folder"
         },
         {
@@ -20757,6 +21794,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove-folder"
         },
         {
@@ -20830,6 +21872,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "rename"
         },
         {
@@ -20903,6 +21950,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "set-primary"
         },
         {
@@ -20962,6 +22014,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "use"
         },
         {
@@ -21021,6 +22078,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "archive"
         },
         {
@@ -21080,6 +22142,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "restore"
         },
         {
@@ -21153,6 +22220,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "bind-board"
         }
        ]
@@ -21175,6 +22247,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "project"
     },
     {
@@ -21292,6 +22369,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -21383,6 +22465,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "test"
         },
         {
@@ -21445,6 +22532,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "revoke"
         },
         {
@@ -21489,6 +22581,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "doctor"
         }
        ]
@@ -21511,6 +22608,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "hooks"
     },
     {
@@ -21603,6 +22705,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "doctor"
     },
     {
@@ -21795,6 +22902,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "verify"
     },
     {
@@ -21974,6 +23086,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "audit"
         }
        ]
@@ -21996,6 +23113,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "security"
     },
     {
@@ -22192,6 +23314,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "suggest"
         },
         {
@@ -22283,6 +23410,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "test"
         }
        ]
@@ -22305,6 +23437,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "approvals"
     },
     {
@@ -22365,6 +23502,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "dump"
     },
     {
@@ -22562,6 +23704,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "share"
         },
         {
@@ -22621,6 +23768,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "delete"
         }
        ]
@@ -22643,6 +23795,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "RawDescriptionHelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "debug"
     },
     {
@@ -22755,6 +23912,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "backup"
     },
     {
@@ -22889,6 +24051,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -22949,6 +24116,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -23058,6 +24230,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "prune"
         },
         {
@@ -23119,6 +24296,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "clear"
         },
         {
@@ -23180,6 +24362,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "clear-legacy"
         }
        ]
@@ -23202,6 +24389,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "checkpoints"
     },
     {
@@ -23310,6 +24502,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "import"
     },
     {
@@ -23452,6 +24649,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -23496,6 +24698,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "edit"
         },
         {
@@ -23587,6 +24794,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "get"
         },
         {
@@ -23676,6 +24888,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "set"
         },
         {
@@ -23735,6 +24952,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "unset"
         },
         {
@@ -23779,6 +25001,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "path"
         },
         {
@@ -23823,6 +25050,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "env-path"
         },
         {
@@ -23867,6 +25099,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "check"
         },
         {
@@ -23911,6 +25148,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "migrate"
         }
        ]
@@ -23933,6 +25175,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "config"
     },
     {
@@ -24039,6 +25286,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -24098,6 +25350,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "use"
         },
         {
@@ -24187,6 +25444,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "set"
         }
        ]
@@ -24209,6 +25471,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "skin"
     },
     {
@@ -24253,6 +25520,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "console"
     },
     {
@@ -24365,6 +25637,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -24438,6 +25715,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "approve"
         },
         {
@@ -24511,6 +25793,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "revoke"
         },
         {
@@ -24555,6 +25842,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "clear-pending"
         }
        ]
@@ -24577,6 +25869,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "pairing"
     },
     {
@@ -24806,6 +26103,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "trust"
         },
         {
@@ -24865,6 +26167,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "untrust"
         },
         {
@@ -24973,6 +26280,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "browse"
         },
         {
@@ -25096,6 +26408,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "search"
         },
         {
@@ -25220,6 +26537,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -25279,6 +26601,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "inspect"
         },
         {
@@ -25360,6 +26687,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -25419,6 +26751,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "check"
         },
         {
@@ -25494,6 +26831,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "update"
         },
         {
@@ -25569,6 +26911,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "audit"
         },
         {
@@ -25645,6 +26992,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "uninstall"
         },
         {
@@ -25737,6 +27089,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reset"
         },
         {
@@ -25797,6 +27154,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list-modified"
         },
         {
@@ -25856,6 +27218,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "diff"
         },
         {
@@ -25933,6 +27300,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "opt-out"
         },
         {
@@ -25993,6 +27365,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "opt-in"
         },
         {
@@ -26085,6 +27462,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "repair-official"
         },
         {
@@ -26179,6 +27561,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "publish"
         },
         {
@@ -26294,6 +27681,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "export"
             },
             {
@@ -26369,6 +27761,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "import"
             }
            ]
@@ -26391,6 +27788,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "snapshot"
         },
         {
@@ -26497,6 +27899,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "list"
             },
             {
@@ -26556,6 +27963,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "add"
             },
             {
@@ -26615,6 +28027,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "remove"
             }
            ]
@@ -26637,6 +28054,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "tap"
         },
         {
@@ -26681,6 +28103,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "config"
         }
        ]
@@ -26703,6 +28130,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "skills"
     },
     {
@@ -26821,6 +28253,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -26880,6 +28317,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -27007,6 +28449,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "create"
         },
         {
@@ -27066,6 +28513,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "delete"
         },
         {
@@ -27110,6 +28562,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reload"
         }
        ]
@@ -27132,6 +28589,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "bundles"
     },
     {
@@ -27470,6 +28932,26 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            5,
+            6
+           ]
+          },
+          {
+           "required": false,
+           "actions": [
+            7,
+            8
+           ]
+          }
+         ],
          "name": "install"
         },
         {
@@ -27545,6 +29027,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "search"
         },
         {
@@ -27589,6 +29076,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "browse"
         },
         {
@@ -27680,6 +29172,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "validate"
         },
         {
@@ -27773,6 +29270,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "update"
         },
         {
@@ -27837,6 +29339,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "auto-update"
         },
         {
@@ -27896,6 +29403,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "adopt"
         },
         {
@@ -27955,6 +29467,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "trust-update-url"
         },
         {
@@ -28017,6 +29534,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "check-updates"
         },
         {
@@ -28079,6 +29601,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -28205,6 +29732,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -28296,6 +29828,19 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            2,
+            3
+           ]
+          }
+         ],
          "name": "enable"
         },
         {
@@ -28355,6 +29900,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "disable"
         },
         {
@@ -28414,6 +29964,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "capabilities"
         },
         {
@@ -28505,6 +30060,19 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            2,
+            3
+           ]
+          }
+         ],
          "name": "idle-tasks"
         },
         {
@@ -28580,6 +30148,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "doctor"
         },
         {
@@ -28718,6 +30291,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "install"
             },
             {
@@ -28794,6 +30372,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "export"
             },
             {
@@ -28853,6 +30436,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "show"
             }
            ]
@@ -28875,6 +30463,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "pack"
         },
         {
@@ -28936,6 +30529,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -28998,6 +30596,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "config"
         }
        ]
@@ -29020,6 +30623,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "plugins"
     },
     {
@@ -29222,6 +30830,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -29324,6 +30937,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "usage"
         },
         {
@@ -29433,6 +31051,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "run"
         },
         {
@@ -29477,6 +31100,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "pause"
         },
         {
@@ -29521,6 +31149,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "resume"
         },
         {
@@ -29580,6 +31213,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "pin"
         },
         {
@@ -29639,6 +31277,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "unpin"
         },
         {
@@ -29698,6 +31341,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "lock"
         },
         {
@@ -29757,6 +31405,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "unlock"
         },
         {
@@ -29801,6 +31454,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list-unmanaged"
         },
         {
@@ -29908,6 +31566,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "adopt"
         },
         {
@@ -29967,6 +31630,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "restore"
         },
         {
@@ -30011,6 +31679,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list-archived"
         },
         {
@@ -30070,6 +31743,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "archive"
         },
         {
@@ -30163,6 +31841,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "prune"
         },
         {
@@ -30223,6 +31906,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "backup"
         },
         {
@@ -30331,6 +32019,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "rollback"
         },
         {
@@ -30423,6 +32116,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "ledger"
         },
         {
@@ -30516,6 +32214,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "purge"
         }
        ]
@@ -30538,6 +32241,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "curator"
     },
     {
@@ -30721,6 +32429,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -30812,6 +32525,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -30871,6 +32589,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "select"
         },
         {
@@ -31010,6 +32733,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -31054,6 +32782,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "off"
         },
         {
@@ -31113,6 +32846,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "scale"
         },
         {
@@ -31172,6 +32910,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -31216,6 +32959,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "doctor"
         }
        ]
@@ -31238,6 +32986,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "pets"
     },
     {
@@ -31364,6 +33117,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "image"
         }
        ]
@@ -31386,6 +33144,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "clipboard"
     },
     {
@@ -31651,6 +33414,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -31727,6 +33495,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "delete"
         },
         {
@@ -31786,6 +33559,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "edit"
         }
        ]
@@ -31816,6 +33594,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "journey"
     },
     {
@@ -31943,6 +33726,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "setup"
         },
         {
@@ -31987,6 +33775,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -32031,6 +33824,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "off"
         },
         {
@@ -32112,6 +33910,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reset"
         }
        ]
@@ -32134,6 +33937,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "memory"
     },
     {
@@ -32277,6 +34085,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -32352,6 +34165,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "disable"
         },
         {
@@ -32427,6 +34245,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "enable"
         },
         {
@@ -32486,6 +34309,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "post-setup"
         }
        ]
@@ -32509,6 +34337,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "tools"
     },
     {
@@ -32643,6 +34476,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -32687,6 +34525,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         },
         {
@@ -32779,6 +34622,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "doctor"
         },
         {
@@ -32895,6 +34743,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "status"
             },
             {
@@ -32939,6 +34792,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "grant"
             }
            ]
@@ -32961,6 +34819,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "permissions"
         },
         {
@@ -33089,6 +34952,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "status"
             },
             {
@@ -33133,6 +35001,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "start"
             },
             {
@@ -33193,6 +35066,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "stop"
             },
             {
@@ -33254,6 +35132,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "install"
             }
            ]
@@ -33276,6 +35159,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "screen"
         }
        ]
@@ -33298,6 +35186,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "computer-use"
     },
     {
@@ -33579,6 +35472,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "add"
         },
         {
@@ -33640,6 +35538,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "remove"
         },
         {
@@ -33686,6 +35589,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -33745,6 +35653,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "test"
         },
         {
@@ -33806,6 +35719,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "configure"
         },
         {
@@ -33884,6 +35802,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "login"
         },
         {
@@ -33959,6 +35882,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "reauth"
         },
         {
@@ -34003,6 +35931,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "picker"
         },
         {
@@ -34047,6 +35980,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "catalog"
         },
         {
@@ -34106,6 +36044,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         }
        ]
@@ -34128,6 +36071,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "mcp"
     },
     {
@@ -34249,6 +36197,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -34324,6 +36277,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "accounts"
         },
         {
@@ -34431,6 +36389,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "connect"
         },
         {
@@ -34520,6 +36483,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "rename"
         },
         {
@@ -34612,6 +36580,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "disconnect"
         }
        ]
@@ -34634,6 +36607,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "connectors"
     },
     {
@@ -34936,6 +36914,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -35551,6 +37534,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "export"
         },
         {
@@ -35627,6 +37615,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "delete"
         },
         {
@@ -36120,6 +38113,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "prune"
         },
         {
@@ -36565,6 +38563,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "archive"
         },
         {
@@ -36625,6 +38628,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "optimize"
         },
         {
@@ -36701,6 +38709,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "clean-markers"
         },
         {
@@ -36794,6 +38807,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "optimize-storage"
         },
         {
@@ -36870,6 +38888,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "repair"
         },
         {
@@ -36964,6 +38987,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "set-journal-mode"
         },
         {
@@ -37040,6 +39068,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "repair-routing"
         },
         {
@@ -37153,6 +39186,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "repair-profiles"
         },
         {
@@ -37244,6 +39282,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "repair-prompts"
         },
         {
@@ -37320,6 +39363,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "refresh-prompts"
         },
         {
@@ -37476,6 +39524,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "recover"
         },
         {
@@ -37520,6 +39573,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "stats"
         },
         {
@@ -37593,6 +39651,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "rename"
         },
         {
@@ -37685,6 +39748,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "discard"
         },
         {
@@ -37745,6 +39813,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "adopt"
         },
         {
@@ -37804,6 +39877,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "pin"
         },
         {
@@ -37863,6 +39941,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "unpin"
         },
         {
@@ -37923,6 +40006,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "pinned"
         },
         {
@@ -37999,6 +40087,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "retitle-skills"
         },
         {
@@ -38091,6 +40184,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "browse"
         },
         {
@@ -38169,6 +40267,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "import"
         }
        ]
@@ -38191,6 +40294,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "sessions"
     },
     {
@@ -38267,6 +40375,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "insights"
     },
     {
@@ -38343,6 +40456,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "usage"
     },
     {
@@ -38437,6 +40555,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "status"
         }
        ]
@@ -38459,6 +40582,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "monitoring"
     },
     {
@@ -38597,6 +40725,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "add"
         },
         {
@@ -38641,6 +40774,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -38700,6 +40838,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "rm"
         },
         {
@@ -38776,6 +40919,19 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [
+          {
+           "required": false,
+           "actions": [
+            1,
+            2
+           ]
+          }
+         ],
          "name": "sources"
         },
         {
@@ -38889,6 +41045,11 @@
               }
              ],
              "subparsers": null,
+             "formatter_class": "HelpFormatter",
+             "prefix_chars": "-",
+             "allow_abbrev": true,
+             "parser_class": "HermesArgumentParser",
+             "mutex": [],
              "name": "migrate"
             }
            ]
@@ -38911,6 +41072,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "key"
         }
        ]
@@ -38933,6 +41099,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "vault"
     },
     {
@@ -39234,6 +41405,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "update"
     },
     {
@@ -39393,6 +41569,20 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [
+      {
+       "required": false,
+       "actions": [
+        1,
+        2,
+        3
+       ]
+      }
+     ],
      "name": "uninstall"
     },
     {
@@ -39536,6 +41726,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "acp"
     },
     {
@@ -39714,6 +41909,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "list"
         },
         {
@@ -39773,6 +41973,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "use"
         },
         {
@@ -39992,6 +42197,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "create"
         },
         {
@@ -40068,6 +42278,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "delete"
         },
         {
@@ -40191,6 +42406,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "describe"
         },
         {
@@ -40250,6 +42470,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "show"
         },
         {
@@ -40341,6 +42566,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "alias"
         },
         {
@@ -40414,6 +42644,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "rename"
         },
         {
@@ -40473,6 +42708,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "purge-identity"
         },
         {
@@ -40546,6 +42786,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "migrate-identity"
         },
         {
@@ -40622,6 +42867,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "export"
         },
         {
@@ -40697,6 +42947,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "import"
         },
         {
@@ -40821,6 +43076,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "install"
         },
         {
@@ -40913,6 +43173,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "update"
         },
         {
@@ -40972,6 +43237,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "info"
         }
        ]
@@ -40994,6 +43264,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "profile"
     },
     {
@@ -41057,6 +43332,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "completion"
     },
     {
@@ -41359,6 +43639,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "register"
         },
         {
@@ -41435,6 +43720,11 @@
           }
          ],
          "subparsers": null,
+         "formatter_class": "HelpFormatter",
+         "prefix_chars": "-",
+         "allow_abbrev": true,
+         "parser_class": "HermesArgumentParser",
+         "mutex": [],
          "name": "password"
         }
        ]
@@ -41467,6 +43757,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "dashboard"
     },
     {
@@ -41691,6 +43986,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "serve"
     },
     {
@@ -41831,6 +44131,20 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [
+      {
+       "required": false,
+       "actions": [
+        4,
+        5,
+        6
+       ]
+      }
+     ],
      "name": "webapp"
     },
     {
@@ -42085,6 +44399,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "desktop"
     },
     {
@@ -42242,6 +44561,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "RawDescriptionHelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "logs"
     },
     {
@@ -42318,6 +44642,11 @@
       }
      ],
      "subparsers": null,
+     "formatter_class": "HelpFormatter",
+     "prefix_chars": "-",
+     "allow_abbrev": true,
+     "parser_class": "HermesArgumentParser",
+     "mutex": [],
      "name": "prompt-size"
     }
    ]
@@ -42365,5 +44694,10 @@
   }
  ],
  "subparsers": null,
+ "formatter_class": "RawDescriptionHelpFormatter",
+ "prefix_chars": "-",
+ "allow_abbrev": true,
+ "parser_class": "HermesArgumentParser",
+ "mutex": [],
  "name": "hermes"
 }

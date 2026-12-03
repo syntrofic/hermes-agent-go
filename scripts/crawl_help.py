@@ -1,7 +1,8 @@
 import subprocess, os, re, sys, json
 from concurrent.futures import ThreadPoolExecutor
 HERMES="/workspace/hermes-go-engineer/oracle/venv/bin/hermes"
-env=dict(os.environ, HERMES_HOME="/workspace/hermes-go-engineer/oracle/home", COLUMNS="100", NO_COLOR="1")
+COLS=os.environ.get("CRAWL_COLUMNS","100"); OUT=os.environ.get("CRAWL_OUT","golden/cli-help")
+env=dict(os.environ, HERMES_HOME="/workspace/hermes-go-engineer/oracle/home", COLUMNS=COLS, NO_COLOR="1")
 def run(path):
     try:
         r=subprocess.run([HERMES,*path,"--help"],capture_output=True,text=True,timeout=90,env=env)
@@ -38,5 +39,5 @@ with ThreadPoolExecutor(6) as ex:
     for sub in ex.map(go,tops): results.update(sub)
 for k,v in results.items():
     fn=("ROOT" if not k else k.replace(" ","__"))+".txt"
-    open("golden/cli-help/"+fn,"w").write(v)
+    open(OUT+"/"+fn,"w").write(v)
 print(len(results))

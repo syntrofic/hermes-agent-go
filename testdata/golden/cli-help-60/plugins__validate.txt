@@ -1,0 +1,16 @@
+usage: hermes plugins validate [-h] [--install-deps]
+                               [--json]
+                               path
+
+positional arguments:
+  path            Path to the plugin directory
+
+options:
+  -h, --help      show this help message and exit
+  --install-deps  Install the plugin's declared Python
+                  dependencies
+                  (pyproject/python_dependencies) into
+                  this venv before the capability probe,
+                  exactly as `plugins install` would — the
+                  catalog CI gate
+  --json          Print machine-readable JSON (for CI)

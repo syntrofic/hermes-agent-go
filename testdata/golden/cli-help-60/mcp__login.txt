@@ -1,0 +1,12 @@
+usage: hermes mcp login [-h] [--flow {browser,device}]
+                        name
+
+positional arguments:
+  name                  Server name to re-authenticate
+
+options:
+  -h, --help            show this help message and exit
+  --flow {browser,device}
+                        OAuth flow (overrides oauth.flow):
+                        browser PKCE or RFC 8628 device
+                        code
