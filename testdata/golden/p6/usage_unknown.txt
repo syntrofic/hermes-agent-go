@@ -1,0 +1,1 @@
+  Unknown /usage subcommand: foo. Try /usage or /usage reset [--force].

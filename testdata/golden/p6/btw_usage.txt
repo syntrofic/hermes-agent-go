@@ -1,0 +1,4 @@
+  Usage: /btw <question>
+Example: /btw which file was that error in?
+Answers a quick question about this conversation without interrupting it.
+(For an independent background task, use /bg <prompt>.)

@@ -488,16 +488,16 @@
 - [ ] `/compress` [here [N] | focus topic | --preview|--dry-run] — [Session] Compress conversation context (add 'here [N]' to keep recent N turns; --preview shows what would happen)；别名 compact
 - [ ] `/rollback` [number] [--all] — [Session] List or restore filesystem checkpoints (restores keep your hand-edits; --all overrides)
 - [ ] `/backup` [snapshot [list|create [label]|restore <id>|prune [N]] | export [profile] [-o out.tar.gz] | import <archive.tar.gz> [--name <name>]] — [Session] State snapshots and shareable profile archives (snapshot, export, import)；cli_only
-- [ ] `/stop` — [Session] Interrupt the running turn and stop this session's background subagents and processes
+- [x] `/stop` — [Session] Interrupt the running turn and stop this session's background subagents and processes
 - [ ] `/discard` — [Session] Drop a turn lost when Hermes restarted so this chat's queue runs again
 - [ ] `/pause` [reason | off] — [Session] Pause new work globally (emergency stop); '/pause off' resumes
 - [ ] `/approve` [session|always] — [Session] Approve a pending dangerous command；gateway_only
 - [ ] `/deny` [all] [reason] — [Session] Deny a pending dangerous command (optionally with a reason)；gateway_only
 - [ ] `/bg` <prompt> — [Session] Run a prompt in a separate background session
 - [ ] `/btw` <question> — [Session] Ask a side question about the current conversation without interrupting it
-- [ ] `/agents` — [Session] Show active agents and running tasks；别名 tasks
+- [x] `/agents` — [Session] Show active agents and running tasks；别名 tasks
 - [ ] `/journey` [list|delete <id>|edit <id>] — [Session] Open the learning journey timeline；别名 learning, memory-graph；cli_only
-- [ ] `/queue` [<prompt>|list|edit N <prompt>|rm N|move A B|clear] — [Session] Queue a prompt for the next turn, or list/edit/rm/move/clear queued prompts；别名 q
+- [x] `/queue` [<prompt>|list|edit N <prompt>|rm N|move A B|clear] — [Session] Queue a prompt for the next turn, or list/edit/rm/move/clear queued prompts；别名 q
 - [ ] `/steer` <prompt> — [Session] Inject a message after the next tool call without interrupting；别名 s
 - [ ] `/goal` [text | -- <text> | draft <text> | show | add <criterion> | remove <N|all> | subgoals | gate add <cmd> | pause | resume | clear | status | wait <pid> | unwait] — [Session] Set a standing goal Hermes works on across turns until achieved
 - [ ] `/refine` [focus instructions] — [Session] Review this conversation now and save lessons to memory/skills
@@ -515,10 +515,10 @@
 - [ ] `/model` [model|reset] [--provider name] [--reasoning level] [--global|--session] [--refresh] | --runtime [auto|codex_app_server] — [Configuration] Switch model (session-scoped; --global to persist)
 - [ ] `/personality` [name] — [Configuration] Set a predefined personality
 - [ ] `/statusbar` [battery [on|off|status] | indicator [ascii|emoji|kaomoji|unicode]] — [Configuration] Toggle the context/model status bar；别名 sb；cli_only
-- [ ] `/timestamps` [on|off|status] — [Configuration] Toggle [HH:MM] timestamps on messages and /history；别名 ts；cli_only
+- [x] `/timestamps` [on|off|status] — [Configuration] Toggle [HH:MM] timestamps on messages and /history；别名 ts；cli_only
 - [ ] `/diff` [staged|all|session] [--stat] [path...] — [Info] Show git changes in the working directory
-- [ ] `/verbose` [off|new|all|verbose] — [Configuration] Cycle tool progress display: off -> new -> all -> verbose；cli_only
-- [ ] `/footer` [on|off|status] — [Configuration] Toggle gateway runtime-metadata footer on final replies
+- [x] `/verbose` [off|new|all|verbose] — [Configuration] Cycle tool progress display: off -> new -> all -> verbose；cli_only
+- [x] `/footer` [on|off|status] — [Configuration] Toggle gateway runtime-metadata footer on final replies
 - [ ] `/mute` [duration] — [Session] Silence this chat (no replies) until you send /mute again；gateway_only
 - [ ] `/yolo` — [Configuration] Toggle YOLO mode (skip all dangerous command approvals)
 - [ ] `/approvals` [manual|smart|off] — [Configuration] Show or set the persistent dangerous-command approval mode
@@ -965,6 +965,7 @@
 - [x] P5f oneshot leftovers (subset, not full toolset/schema boxes): `execute_code` official empty/timeout typography, env scrub, isolated staging cwd, 50KB 40/60 truncate, ephemeral kernel (no persistent kernel / `hermes_tools` RPC); `browser_exec` official empty/session/timeout typography and secret/metadata/private URL-literal policy with hook/missing-harness (no real browser); `vision_analyze` official required/region/SSRF/missing-file/data typography plus credential denylist with hook (no live vision API or untrusted fetch); `delegate_task` official validate typography, valid calls explicit not-implemented (no spawn) — `TestExecuteCodeEmptyTypography`, `TestExecuteCodeIsolatedSuccessAndEnvScrub`, `TestExecuteCodePythonErrorStatus`, `TestExecuteCodeTimeoutTypography`, `TestExecuteCodeTruncationTypography`, `TestBrowserExecOfficialErrorsAndPolicy`, `TestBrowserExecHookAfterPolicy`, `TestVisionAnalyzeOfficialErrorsAndMock`, `TestDelegateTaskOfficialValidation`, `TestDispatchP5fTools`
 - [x] P6a scriptable slash dispatcher (subset, not the full 90-command TUI/schema boxes): official 90-entry registry parity vs `slash_commands.json`; `/help` typography goldens (default / filter / empty skills); unknown + unique-prefix + ambiguous + retired + CLI messaging-only typography; `/quit`/`/exit` goodbye and `--delete`; `/version`/`/v`, `/profile`, `/whoami`, `/yolo`, `/title`, `/compress` guards, bare `/model` usage, `/tools`/`/toolsets` list, `/memory` empty, `/skills` list; remaining registered CLI commands explicit not-implemented — `TestRegistryMatchesGolden`, `TestLooksLikeSlashCommand`, `TestHelpGoldens`, `TestUnknownRetiredPrefixMessaging`, `TestQuitExit`, `TestVersionProfileWhoami`, `TestYoloTypography`, `TestCompressTitleModelMemorySkills`, `TestToolsAndToolsets`, `TestUnimplementedRegistered`
 - [x] P6b Dispatch wired into scriptable input: `hermes -z` and `hermes chat -q` intercept slash-shaped queries; `hermes chat` with non-TTY stdin is a line loop. Session typography goldens for `/status`, `/config`, `/history`, `/new`/`/reset`, `/clear` (official skip tokens / cancelled-no-input), and `/resume` id/number/title + listing (not `all`/`full`/`search`, no Rich-panel recap). 13 new tests — `TestStatusTypography`, `TestConfigTypography`, `TestHistoryTypography`, `TestNewAndClearTypography`, `TestResumeTypography`, `TestHistoryRecentFallback`, `TestSlashOneshotHelpNotAPrompt`, `TestSlashChatQueryHelp`, `TestSlashScriptableStdinLoop`, `TestSlashNewCancelledWithoutSkip`, `TestSlashConfigDoesNotLeakKey`, `TestSlashResumeFromStore`, `TestSlashStatusOnOneshotPath`
+- [x] P6c typography-first high-frequency slash subset (not the full remaining 90-command boxes): `/verbose` cycle/set/usage; `/timestamps` and `/footer` on/off/status; in-memory `/queue` list/add/edit/rm/move/clear; `/steer` usage + idle enqueue; `/stop`/`/agents` idle typography; `/usage` no-agent / no-calls / unknown / session table (no provider or Nous fetch, `reset` not-implemented); `/context` no-agent typography; `/save` usage/empty/unknown-format (export not-implemented); `/retry`/`/undo` empty/invalid/cancelled typography (actual rewind/resend not-implemented); `/copy` empty; `/insights` empty; `/debug` official privacy notice only (`upload`/`local` not-implemented, nothing uploaded); `/approvals` show typography (mode changes including `off` not-implemented); `/bg`/`/btw` usage; `/reasoning` status (switches not-implemented) — `TestContextAndUsageTypography`, `TestVerboseTimestampsFooterTypography`, `TestSaveRetryUndoTypography`, `TestStopAgentsQueueSteerCopy`, `TestInsightsDebugApprovalsBgReasoning`, `TestP6cGoldensHaveNoSecrets`, `TestSlashUsageAndContextOnScriptablePath`, `TestSlashDebugPrivacyOnScriptablePath`, `TestSlashQueueApprovalsAndTogglesStdin`
 
 
 

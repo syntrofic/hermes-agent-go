@@ -1,0 +1,15 @@
+  📊 Session Token Usage
+  ────────────────────────────────────────
+  Model:                     mock-model
+  Input tokens:                   1,000
+  Output tokens:                    200
+  ↳ Reasoning (subset):              40
+  Prompt tokens (total):          1,000
+  Completion tokens:                200
+  Total tokens:                   1,200
+  API calls:                          3
+  Session duration:                 12s
+  ────────────────────────────────────────
+  Current context:  1,024 / 8,192 (12%)
+  Messages:         4
+  Compressions:     0

@@ -1,0 +1,4 @@
+  Usage: /bg <prompt>
+Example: /bg Summarize the top HN stories today
+(For a side question about this conversation, use /btw <question>.)
+The task runs in a separate session and results display here when done.

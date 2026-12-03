@@ -1,0 +1,1 @@
+Tool progress: ALL — show every tool call.

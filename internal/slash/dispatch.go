@@ -55,6 +55,29 @@ type Env struct {
 	MintSessionID          func() string
 	Histories              map[string][]HistoryMessage
 	FindSession            func(target string) (RecentSession, bool)
+
+	// P6c display / queue / usage typography. These are session or display
+	// state only; they must not loosen approvals or call providers.
+	ToolProgressMode string // official default "all"
+	ShowTimestamps   bool
+	FooterEnabled    bool
+	FooterFields     []string
+	Queue            []string
+	APICalls         int
+	InputTokens      int
+	OutputTokens     int
+	ReasoningTokens  int
+	PromptTokens     int
+	CompletionTokens int
+	TotalTokens      int
+	Compressions     int
+	ContextUsed      int
+	ContextMax       int
+	SessionDuration  string
+	ApprovalMode     string // display only; never written by /approvals
+	ReasoningLevel   string
+	ReasoningDisplay string
+	ReasoningFull    string
 }
 
 // HistoryMessage is one conversation row for /history typography.
@@ -92,25 +115,44 @@ const (
 )
 
 var implemented = map[string]func(args string, raw string, env *Env) Result{
-	"help":     cmdHelp,
-	"quit":     cmdQuit,
-	"version":  cmdVersion,
-	"profile":  cmdProfile,
-	"whoami":   cmdWhoami,
-	"yolo":     cmdYolo,
-	"compress": cmdCompress,
-	"title":    cmdTitle,
-	"tools":    cmdTools,
-	"toolsets": cmdToolsets,
-	"model":    cmdModel,
-	"memory":   cmdMemory,
-	"skills":   cmdSkills,
-	"status":   cmdStatus,
-	"config":   cmdConfig,
-	"history":  cmdHistory,
-	"new":      cmdNew,
-	"clear":    cmdClear,
-	"resume":   cmdResume,
+	"help":       cmdHelp,
+	"quit":       cmdQuit,
+	"version":    cmdVersion,
+	"profile":    cmdProfile,
+	"whoami":     cmdWhoami,
+	"yolo":       cmdYolo,
+	"compress":   cmdCompress,
+	"title":      cmdTitle,
+	"tools":      cmdTools,
+	"toolsets":   cmdToolsets,
+	"model":      cmdModel,
+	"memory":     cmdMemory,
+	"skills":     cmdSkills,
+	"status":     cmdStatus,
+	"config":     cmdConfig,
+	"history":    cmdHistory,
+	"new":        cmdNew,
+	"clear":      cmdClear,
+	"resume":     cmdResume,
+	"context":    cmdContext,
+	"usage":      cmdUsage,
+	"verbose":    cmdVerbose,
+	"timestamps": cmdTimestamps,
+	"footer":     cmdFooter,
+	"save":       cmdSave,
+	"retry":      cmdRetry,
+	"undo":       cmdUndo,
+	"stop":       cmdStop,
+	"agents":     cmdAgents,
+	"queue":      cmdQueue,
+	"steer":      cmdSteer,
+	"copy":       cmdCopy,
+	"insights":   cmdInsights,
+	"debug":      cmdDebug,
+	"approvals":  cmdApprovals,
+	"bg":         cmdBg,
+	"btw":        cmdBtw,
+	"reasoning":  cmdReasoning,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

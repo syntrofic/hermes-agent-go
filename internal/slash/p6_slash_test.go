@@ -292,7 +292,7 @@ func TestToolsAndToolsets(t *testing.T) {
 
 func TestUnimplementedRegistered(t *testing.T) {
 	env := &Env{}
-	for _, name := range []string{"/pause", "/retry", "/undo", "/insights"} {
+	for _, name := range []string{"/pause", "/rewind", "/branch", "/plan"} {
 		got := Dispatch(name, env)
 		if got.Exit || got.NotSlash {
 			t.Fatalf("%s should stay in dispatch: %+v", name, got)

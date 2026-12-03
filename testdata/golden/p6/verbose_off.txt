@@ -1,0 +1,1 @@
+Tool progress: OFF — silent mode, just the final response.

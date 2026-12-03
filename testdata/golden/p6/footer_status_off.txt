@@ -1,0 +1,2 @@
+  Runtime footer: OFF
+  Fields: model, context_pct, cwd

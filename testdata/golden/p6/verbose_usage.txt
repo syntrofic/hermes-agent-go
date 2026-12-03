@@ -1,0 +1,1 @@
+  Usage: /verbose [off|new|all|verbose] · /verbose focus [on|off|status]

@@ -1,0 +1,3 @@
+  Reasoning effort:  medium (default)
+  Reasoning display: on ✓ (clamped to 10 lines)
+  Usage: /reasoning <none|minimal|low|medium|high|xhigh|max|ultra|show|hide|full|clamp> [--global]
