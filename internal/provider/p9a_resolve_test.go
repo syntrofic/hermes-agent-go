@@ -225,7 +225,7 @@ func TestAnthropicAndGeminiAreNotChatCompletionsSends(t *testing.T) {
 	writeModel(t, root, "model: fixture-model\n")
 	t.Setenv("ANTHROPIC_API_KEY", "TESTONLY-anthropic-key-0001")
 	rt, err := Resolve(Input{Requested: "anthropic"})
-	if err == nil || ErrorCode(err) != CodeUnsupported || rt.APIMode != APIModeAnthropic {
+	if err != nil || rt.APIMode != APIModeAnthropic {
 		t.Fatalf("anthropic err=%v rt=%+v", err, rt)
 	}
 	if rt.BaseURL != "https://api.anthropic.com" || rt.APIKey != "TESTONLY-anthropic-key-0001" {

@@ -18,6 +18,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/mcp"
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/provider"
+	"github.com/syntrofic/hermes-agent-go/internal/provider/anthropicmessages"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
@@ -59,6 +60,10 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 			return 1
 		}
 	}
+	if resolved.APIMode == provider.APIModeAnthropic && anthropicmessages.IsOAuthToken(resolved.APIKey) {
+		fmt.Fprintln(stderr, "anthropic OAuth credentials: not implemented yet in hermes-agent-go (OAuth is deferred; see PARITY.md)")
+		return 70
+	}
 	toolNames := opts.ToolNames
 	if len(toolNames) == 0 {
 		toolNames = tools.DefaultOneshotNames
@@ -98,11 +103,16 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		SkipContextFiles: true,
 	})
 	req := chatcompletions.NewOneshotRequest(resolved.Model, sys, opts.Query, resolved.Reasoning, toolList)
-	client := opts.Client
-	if client == nil {
+	var client Completer
+	if opts.Client != nil {
+		client = opts.Client
+		if opts.Client.BaseURL == "" {
+			opts.Client.BaseURL = resolved.BaseURL
+		}
+	} else if resolved.APIMode == provider.APIModeAnthropic {
+		client = &anthropicmessages.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
+	} else {
 		client = &chatcompletions.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
-	} else if client.BaseURL == "" {
-		client.BaseURL = resolved.BaseURL
 	}
 	toolEnv := tools.Env{
 		Cwd:        cwd,
@@ -143,9 +153,9 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 }
 
 type resolved struct {
-	Model, BaseURL, APIKey, Reasoning string
-	Headers                           map[string]string
-	MaxTurns                          int
+	Model, BaseURL, APIKey, Reasoning, APIMode string
+	Headers                                    map[string]string
+	MaxTurns                                   int
 }
 
 func resolve(opts OneshotOpts) (resolved, error) {
@@ -165,6 +175,7 @@ func resolve(opts OneshotOpts) (resolved, error) {
 	r.BaseURL = rt.BaseURL
 	r.APIKey = rt.APIKey
 	r.Headers = rt.Headers
+	r.APIMode = rt.APIMode
 	if r.Reasoning == "" {
 		r.Reasoning = "medium"
 	}

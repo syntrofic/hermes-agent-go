@@ -100,20 +100,11 @@ func TestOneshotOpenRouterHeadersOnMock(t *testing.T) {
 	}
 }
 
-func TestOneshotAnthropicAndOAuthStayUnimplemented(t *testing.T) {
+func TestOneshotOAuthStaysUnimplemented(t *testing.T) {
 	p9aHome(t)
-	t.Setenv("ANTHROPIC_API_KEY", "TESTONLY-anthropic-key-0001")
-	code, so, se := run("--provider", "anthropic", "-m", "claude-haiku", "-z", "hi")
-	if code != 70 || !strings.Contains(se, "anthropic_messages: not implemented yet") {
-		t.Fatalf("anthropic exit %d stderr=%q stdout=%q", code, se, so)
-	}
-	if so != "" {
-		t.Fatalf("stdout %q", so)
-	}
-
-	code, so, se = run("--provider", "nous", "-m", "fixture", "-z", "hi")
+	code, so, se := run("--provider", "nous", "-m", "fixture", "-z", "hi")
 	if code != 70 || !strings.Contains(se, "OAuth is deferred") {
-		t.Fatalf("nous exit %d stderr=%q", code, se)
+		t.Fatalf("nous exit %d stderr=%q stdout=%q", code, se, so)
 	}
 }
 

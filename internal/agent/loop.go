@@ -12,9 +12,14 @@ import (
 // MaxIterationsUnlimited is official TURN_LIMIT_UNLIMITED (no practical cap).
 const MaxIterationsUnlimited = math.MaxInt
 
+// Completer is the turn client used by RunLoop (chat completions or Anthropic Messages).
+type Completer interface {
+	Complete(ctx context.Context, req chatcompletions.Request) (chatcompletions.Result, error)
+}
+
 // LoopOpts configures one conversation turn (oneshot or later REPL).
 type LoopOpts struct {
-	Client   *chatcompletions.Client
+	Client   Completer
 	Request  chatcompletions.Request
 	MaxTurns int // 0 or negative = unlimited
 	ToolEnv  tools.Env
