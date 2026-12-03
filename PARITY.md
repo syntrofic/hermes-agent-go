@@ -816,7 +816,9 @@
 - [ ] `config.yaml` 路径、格式、权限与原版互读互写兼容 — 设置（ruamel 往返，保留注释）
 - [x] `.env` 路径、格式、权限与原版互读互写兼容（python-dotenv 解析器 + Hermes 引号/0600/保模式写入；`TestParseCases`/`TestSaveRemove` + P2 CLI golden） — 仅密钥
 - [ ] `SOUL.md` 路径、格式、权限与原版互读互写兼容 — 人格
-- [ ] `state.db (+wal/shm)` 路径、格式、权限与原版互读互写兼容 — 会话/消息/FTS，schema 见 golden/state_db_schema.sql
+- [x] `state.db` 首次打开时的官方 schema（v0.23.6 `_init_schema`，SCHEMA_VERSION 34）：Go 创建的库与原版空库的 `sqlite_master` 对照 **78/78 对象、非影子表 SQL 0 差异**（`testdata/golden/state_db_master.jsonl`，`TestSchemaMatchesOfficialMaster`）。路径为 `$HERMES_HOME/state.db`，WAL 模式，`foreign_keys=ON`。FTS 影子表 SQL 因引擎内部实现而忽略（对象名仍要求存在）。sessions/messages CRUD + FTS MATCH（`TestSessionMessageCRUD`）；再次 Open 不丢数据（`TestOpenIsIdempotent`）。
+- [ ] `state.db` 的 `hermes sessions list/export` 输出、历史版本数据迁移梯子、以及由后续子系统懒创建的表（`hosted_rooms*`、`delivery_obligations`）— 见 D25
+- [ ] 权限与原版互读互写的端到端（Python 进程打开 Go 库）自动化尚未进 `go test`（测试不依赖 Python）
 - [ ] `projects.db` 路径、格式、权限与原版互读互写兼容 — 项目
 - [ ] `auth.json / auth.lock` 路径、格式、权限与原版互读互写兼容 — 凭据池与 OAuth
 - [ ] `sessions/` 路径、格式、权限与原版互读互写兼容 — 会话文件
@@ -829,36 +831,36 @@
 - [ ] `platforms/ plugins/ kanban/ checkpoints/ backups/ state/ runtime/` 路径、格式、权限与原版互读互写兼容 — 其他
 - [ ] `gateway.pid / gateway.lock / gateway.sock / gateway_state.json` 路径、格式、权限与原版互读互写兼容 — 网关进程状态与控制 socket
 - [ ] `channel_directory.json, spawn-ledger.json, log_hash_salt, models_dev_cache.json` 路径、格式、权限与原版互读互写兼容 — 缓存与杂项
-- [ ] state.db 表 `async_delegations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `compression_locks` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `conversation_generations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `delivery_obligations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `gateway_heartbeats` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `gateway_hygiene_state` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `gateway_routing` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_events` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_links` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_owed_revokes` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_peer_reservations` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_remote_runs` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_retired_ids` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_room_revoked_grants` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `hosted_rooms` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `messages` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `messages_fts` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `messages_fts_trigram` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `resumable_subagents` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `runtime_epoch` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `schema_version` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `session_admissions` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `session_model_usage` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `session_turn_leases` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `sessions` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `sqlite_sequence` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `state_meta` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `system_prompts` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `worker_executions` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
-- [ ] state.db 表 `worker_receipts` 列/索引一致 — golden/state_db_schema.sql；`persistence/sqlite/_schema_ddl.py`
+- [x] state.db 表 `async_delegations` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `compression_locks` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `conversation_generations` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [ ] state.db 表 `delivery_obligations` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [x] state.db 表 `gateway_heartbeats` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `gateway_hygiene_state` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `gateway_routing` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [ ] state.db 表 `hosted_room_events` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_room_links` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_room_owed_revokes` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_room_peer_reservations` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_room_remote_runs` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_room_retired_ids` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_room_revoked_grants` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [ ] state.db 表 `hosted_rooms` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [x] state.db 表 `messages` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `messages_fts` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `messages_fts_trigram` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `resumable_subagents` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `runtime_epoch` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `schema_version` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `session_admissions` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `session_model_usage` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `session_turn_leases` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `sessions` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [ ] state.db 表 `sqlite_sequence` 列/索引一致 — 不在官方首次 `_init_schema` 中（懒创建或 sqlite 内部表；见 D25）；旧 dump 见 golden/state_db_schema.sql
+- [x] state.db 表 `state_meta` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `system_prompts` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `worker_executions` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
+- [x] state.db 表 `worker_receipts` 列/索引一致 — 官方首次打开 `sqlite_master`（`testdata/golden/state_db_master.jsonl`）；`TestSchemaMatchesOfficialMaster`
 
 ## G. 消息网关平台（来源：`plugins/platforms/*`、`gateway/`；`hermes gateway`）
 
