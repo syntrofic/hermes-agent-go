@@ -43,6 +43,7 @@ func (s *Server) handleSessionMessages(w http.ResponseWriter, r *http.Request) {
 	}
 	defer db.Close()
 	opts.Profile = servingProfileName()
+	opts.Home = home.Dir()
 	page, ok, err := db.GetDashboardSessionMessages(r.PathValue("session_id"), opts)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
@@ -62,7 +63,7 @@ func (s *Server) handleSessionMessages(w http.ResponseWriter, r *http.Request) {
 
 func parseSessionMessagesQuery(r *http.Request) (store.DashboardMessagesOpts, int, any) {
 	q := r.URL.Query()
-	opts := store.DashboardMessagesOpts{Offset: 0}
+	opts := store.DashboardMessagesOpts{Offset: 0, InlineImages: true}
 	defaultPage := true
 	if raw, ok := q["limit"]; ok && len(raw) > 0 {
 		if raw[0] == "" {
@@ -118,10 +119,11 @@ func parseSessionMessagesQuery(r *http.Request) (store.DashboardMessagesOpts, in
 		if raw[0] == "" {
 			return opts, http.StatusUnprocessableEntity, fastapiBoolParse("inline_images", raw[0])
 		}
-		if _, err := parseFastAPIBool(raw[0]); err != nil {
+		v, err := parseFastAPIBool(raw[0])
+		if err != nil {
 			return opts, http.StatusUnprocessableEntity, fastapiBoolParse("inline_images", raw[0])
 		}
-		// Official inline_images=false coerces data-URI image parts; leftover this slice.
+		opts.InlineImages = v
 	}
 	return opts, 0, nil
 }

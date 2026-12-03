@@ -20,7 +20,7 @@ const contentRefusedDisplayKind = "content_refused"
 // store is handled by the HTTP layer (503). Session writes stay unimplemented.
 // Returns foundSession=false for official "Session not found", and
 // foundPrompt=false for official "Prompt not found".
-func (db *DB) GetDashboardPromptPage(ref string, rowID int64, limit int, profile string) (page *pyval.Map, foundSession, foundPrompt bool, err error) {
+func (db *DB) GetDashboardPromptPage(ref string, rowID int64, limit int, profile, home string) (page *pyval.Map, foundSession, foundPrompt bool, err error) {
 	sid, ok, err := db.resolveTimelineSessionID(ref, profile)
 	if err != nil || !ok {
 		return nil, ok, false, err
@@ -56,9 +56,9 @@ func (db *DB) GetDashboardPromptPage(ref string, rowID int64, limit int, profile
 	if err != nil {
 		return nil, true, false, err
 	}
+	wires = ProjectForDisplay(wires, DisplayProjectOpts{InlineImages: true, Home: home})
 	msgs := make([]any, 0, len(wires))
 	for _, w := range wires {
-		projectAroundDisplay(w)
 		msgs = append(msgs, w)
 	}
 	if profile == "" {
@@ -200,33 +200,6 @@ func (db *DB) wireMessagesByIDs(ids []int64) ([]*pyval.Map, error) {
 		out = append(out, row)
 	}
 	return out, nil
-}
-
-// projectAroundDisplay is the official around-path subset of
-// _project_for_display: a compaction carrier keeps physical content and
-// surfaces the live ask as display_content (display_kind is dropped unless it
-// is a content_refused tag). Untyped scaffold / inline_images / failed-turn
-// kinds / history commentary stay leftover.
-func projectAroundDisplay(row *pyval.Map) {
-	if row == nil {
-		return
-	}
-	role, _ := row.Get("role")
-	if role != "user" {
-		return
-	}
-	m := messageFromWire(row)
-	if !isContextSummaryMessage(m) {
-		return
-	}
-	live, ok := stripContextSummaryHandoff(m.Content)
-	if !ok || isBlankUserContent(live) {
-		return
-	}
-	row.Set("display_content", live)
-	if kind, _ := row.Get("display_kind"); kind != contentRefusedDisplayKind {
-		row.Delete("display_kind")
-	}
 }
 
 func messageFromWire(row *pyval.Map) Message {

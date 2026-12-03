@@ -26,15 +26,17 @@ type DashboardMessagesOpts struct {
 	Offset           int
 	Latest           bool
 	IncludeCompacted bool
+	InlineImages     bool
 	Profile          string
+	Home             string
 }
 
 // GetDashboardSessionMessages is official GET /api/sessions/{id}/messages typography:
 // resolve the id (unique prefix), redirect to the resume tip, then page the
 // resume-lineage transcript (include_ancestors=True). Default view is ACTIVE
 // (live rows only); include_compacted is the DISPLAY set (active or compacted,
-// never rewind). Compaction display_content / scaffold / inline_images / history
-// commentary projection is leftover.
+// never rewind). Messages are then passed through official _project_for_display
+// typography (ProjectForDisplay).
 func (db *DB) GetDashboardSessionMessages(ref string, opts DashboardMessagesOpts) (*pyval.Map, bool, error) {
 	sid, ok, err := db.ResolveID(ref)
 	if err != nil || !ok {
@@ -46,6 +48,10 @@ func (db *DB) GetDashboardSessionMessages(ref string, opts DashboardMessagesOpts
 	if err != nil {
 		return nil, false, err
 	}
+	rows = ProjectForDisplay(rows, DisplayProjectOpts{
+		InlineImages: opts.InlineImages,
+		Home:         opts.Home,
+	})
 	msgs := make([]any, 0, len(rows))
 	for _, row := range rows {
 		msgs = append(msgs, row)

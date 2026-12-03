@@ -43,7 +43,7 @@ func (s *Server) handleSessionMessagesAround(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	defer db.Close()
-	page, foundSession, foundPrompt, err := db.GetDashboardPromptPage(r.PathValue("session_id"), rowID, limit, servingProfileName())
+	page, foundSession, foundPrompt, err := db.GetDashboardPromptPage(r.PathValue("session_id"), rowID, limit, servingProfileName(), home.Dir())
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
 		return
