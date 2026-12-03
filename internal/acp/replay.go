@@ -33,16 +33,17 @@ var toolKindMap = map[string]string{
 }
 
 type sessionUpdateEvent struct {
-	SessionUpdate string         `json:"sessionUpdate"`
-	Content       any            `json:"content,omitempty"`
-	Meta          map[string]any `json:"_meta,omitempty"`
-	ToolCallID    string         `json:"toolCallId,omitempty"`
-	Title         string         `json:"title,omitempty"`
-	Kind          string         `json:"kind,omitempty"`
-	Status        string         `json:"status,omitempty"`
-	RawInput      any            `json:"rawInput,omitempty"`
-	RawOutput     any            `json:"rawOutput,omitempty"`
-	Entries       []planEntry    `json:"entries,omitempty"`
+	SessionUpdate string              `json:"sessionUpdate"`
+	Content       any                 `json:"content,omitempty"`
+	Meta          map[string]any      `json:"_meta,omitempty"`
+	ToolCallID    string              `json:"toolCallId,omitempty"`
+	Title         string              `json:"title,omitempty"`
+	Kind          string              `json:"kind,omitempty"`
+	Status        string              `json:"status,omitempty"`
+	RawInput      any                 `json:"rawInput,omitempty"`
+	RawOutput     any                 `json:"rawOutput,omitempty"`
+	Entries       []planEntry         `json:"entries,omitempty"`
+	Locations     *[]toolCallLocation `json:"locations,omitempty"`
 }
 
 type planEntry struct {
@@ -314,44 +315,6 @@ func toolKind(name string) string {
 	return "other"
 }
 
-func toolStart(tc toolCall) sessionUpdateEvent {
-	ev := sessionUpdateEvent{
-		SessionUpdate: "tool_call",
-		ToolCallID:    tc.id,
-		Title:         tc.name, // official title is name when the preview is empty
-		Kind:          toolKind(tc.name),
-	}
-	if tc.name == "todo" {
-		ev.Content = toolContentText(startTodo(tc.args))
-		return ev
-	}
-	if isPolishedTool(tc.name) {
-		if len(tc.args) > 0 {
-			blob, _ := json.Marshal(tc.args)
-			ev.Content = toolContentText(truncateText(string(blob), 1200))
-		}
-		return ev
-	}
-	if len(tc.args) > 0 {
-		// Official unknown-tool path: echo arguments as content and raw_input.
-		blob, _ := json.Marshal(tc.args)
-		ev.Content = toolContentText(string(blob))
-		ev.RawInput = tc.args
-	}
-	return ev
-}
-
-func toolContentText(text string) []any {
-	return []any{map[string]any{"type": "content", "content": textBlock{Type: "text", Text: text}}}
-}
-
-func truncateText(s string, limit int) string {
-	if limit <= 0 || len(s) <= limit {
-		return s
-	}
-	return s[:limit]
-}
-
 func startTodo(args map[string]any) string {
 	items, ok := args["todos"].([]any)
 	if !ok {
@@ -505,31 +468,6 @@ func planUpdateFromTodoResult(result string) (sessionUpdateEvent, bool) {
 		entries = append(entries, planEntry{Content: content, Priority: "medium", Status: status})
 	}
 	return sessionUpdateEvent{SessionUpdate: "plan", Entries: entries}, true
-}
-
-func toolComplete(id, name, result string, args map[string]any) sessionUpdateEvent {
-	_ = args
-	ev := sessionUpdateEvent{
-		SessionUpdate: "tool_call_update",
-		ToolCallID:    id,
-		Kind:          toolKind(name),
-		Status:        "completed",
-	}
-	if name == "todo" {
-		if text, ok := formatTodoResult(result); ok {
-			ev.Content = toolContentText(text)
-		} else if strings.TrimSpace(result) != "" {
-			ev.Content = toolContentText(truncateText(result, 1200))
-		}
-	}
-	if strings.TrimSpace(result) != "" {
-		// Official raw_output is omitted for polished tools or structured JSON;
-		// fixture tools are unpolished string results, so the string is included.
-		if !jsonLooksStructured(result) && !isPolishedTool(name) {
-			ev.RawOutput = result
-		}
-	}
-	return ev
 }
 
 func jsonLooksStructured(s string) bool {

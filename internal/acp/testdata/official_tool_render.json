@@ -1,0 +1,951 @@
+{
+  "cases": [
+    {
+      "name": "terminal_simple",
+      "tool": "terminal",
+      "args": {
+        "command": "ls -la"
+      },
+      "title": "terminal: ls -la",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "$ ls -la",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "terminal: ls -la",
+        "toolCallId": "id-terminal_simple",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "terminal_compound",
+      "tool": "terminal",
+      "args": {
+        "command": "cd /tmp && export FOO=1 && cat notes.txt | head -n 20"
+      },
+      "title": "terminal: cat notes.txt",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "$ cd /tmp && export FOO=1 && cat notes.txt | head -n 20",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "terminal: cat notes.txt",
+        "toolCallId": "id-terminal_compound",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "terminal_complete_text",
+      "tool": "terminal",
+      "args": {
+        "command": "ls -la"
+      },
+      "title": "terminal: ls -la",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "$ ls -la",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "terminal: ls -la",
+        "toolCallId": "id-terminal_complete_text",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "ok-out",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "ok-out",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "status": "completed",
+        "toolCallId": "id-terminal_complete_text",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "terminal_complete_json",
+      "tool": "terminal",
+      "args": {
+        "command": "ls -la"
+      },
+      "title": "terminal: ls -la",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "$ ls -la",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "terminal: ls -la",
+        "toolCallId": "id-terminal_complete_json",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"success\": true, \"exit_code\": 0, \"output\": \"ok\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "✅ terminal completed\n- **exit_code:** 0\n- **output:** ok",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "status": "completed",
+        "toolCallId": "id-terminal_complete_json",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "read_file_basic",
+      "tool": "read_file",
+      "args": {
+        "path": "/tmp/foo/bar.go"
+      },
+      "title": "read_file: bar.go",
+      "start": {
+        "kind": "read",
+        "locations": [
+          {
+            "path": "/tmp/foo/bar.go"
+          }
+        ],
+        "title": "read_file: bar.go",
+        "toolCallId": "id-read_file_basic",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"content\": \"| 1| package main\", \"path\": \"/tmp/foo/bar.go\", \"total_lines\": 3}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Read /tmp/foo/bar.go — 3 total lines\n\n```\n| 1| package main\n```",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "read",
+        "status": "completed",
+        "toolCallId": "id-read_file_basic",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "read_file_range",
+      "tool": "read_file",
+      "args": {
+        "path": "/tmp/foo/bar.go",
+        "offset": 10,
+        "limit": 20
+      },
+      "title": "read_file: bar.go L10-29",
+      "start": {
+        "kind": "read",
+        "locations": [
+          {
+            "line": 10,
+            "path": "/tmp/foo/bar.go"
+          }
+        ],
+        "title": "read_file: bar.go L10-29",
+        "toolCallId": "id-read_file_range",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"content\": \"| 10| hello\\n| 11| world\", \"path\": \"/tmp/foo/bar.go\", \"total_lines\": 100}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Read /tmp/foo/bar.go (from line 10, limit 20) — 100 total lines\n\n```\n| 10| hello\n| 11| world\n```",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "read",
+        "status": "completed",
+        "toolCallId": "id-read_file_range",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "read_file_error",
+      "tool": "read_file",
+      "args": {
+        "path": "/tmp/missing.txt"
+      },
+      "title": "read_file: missing.txt",
+      "start": {
+        "kind": "read",
+        "locations": [
+          {
+            "path": "/tmp/missing.txt"
+          }
+        ],
+        "title": "read_file: missing.txt",
+        "toolCallId": "id-read_file_error",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"error\": \"not found\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Read failed: not found",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "read",
+        "status": "failed",
+        "toolCallId": "id-read_file_error",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "write_file",
+      "tool": "write_file",
+      "args": {
+        "path": "a.txt",
+        "content": "hi"
+      },
+      "title": "write_file: a.txt",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Preparing write to a.txt. Approval prompt shows the diff.",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "edit",
+        "locations": [
+          {
+            "path": "a.txt"
+          }
+        ],
+        "title": "write_file: a.txt",
+        "toolCallId": "id-write_file",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"message\": \"wrote 2 bytes\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "✅ write_file completed for `a.txt`\nwrote 2 bytes",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "edit",
+        "status": "completed",
+        "toolCallId": "id-write_file",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "patch_replace",
+      "tool": "patch",
+      "args": {
+        "path": "a.txt",
+        "old_string": "foo",
+        "new_string": "bar"
+      },
+      "title": "patch: a.txt",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Preparing replace edit for a.txt. Approval prompt shows the diff.",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "edit",
+        "locations": [
+          {
+            "path": "a.txt"
+          }
+        ],
+        "title": "patch: a.txt",
+        "toolCallId": "id-patch_replace",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"replacements\": 1}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "✅ patch completed for `a.txt`\nReplacements: 1",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "edit",
+        "status": "completed",
+        "toolCallId": "id-patch_replace",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "patch_v4a",
+      "tool": "patch",
+      "args": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n*** End Patch\n"
+      },
+      "title": "patch",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Preparing V4A edit for patch input. Approval prompt shows the diff.",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "edit",
+        "locations": [],
+        "title": "patch",
+        "toolCallId": "id-patch_v4a",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "search_files_files",
+      "tool": "search_files",
+      "args": {
+        "pattern": "TODO",
+        "target": "content",
+        "path": "src"
+      },
+      "title": "search_files: TODO",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Searching for 'TODO' (content) in src",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "search",
+        "locations": [
+          {
+            "path": "src"
+          }
+        ],
+        "title": "search_files: TODO",
+        "toolCallId": "id-search_files_files",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"files\": [\"a.go\", \"b.go\"], \"total_count\": 2}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "File search results\nFound 2 files; showing 2.\n\n- a.go\n- b.go",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "search",
+        "status": "completed",
+        "toolCallId": "id-search_files_files",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "search_files_matches",
+      "tool": "search_files",
+      "args": {
+        "pattern": "TODO"
+      },
+      "title": "search_files: TODO",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Searching for 'TODO' (content)",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "search",
+        "locations": [],
+        "title": "search_files: TODO",
+        "toolCallId": "id-search_files_matches",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"matches\": [{\"path\": \"a.go\", \"line\": 3, \"content\": \"  // TODO: later\"}], \"total_count\": 1}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Search results\nFound 1 match; showing 1.\n\n- a.go:3\n  // TODO: later",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "search",
+        "status": "completed",
+        "toolCallId": "id-search_files_matches",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "web_search",
+      "tool": "web_search",
+      "args": {
+        "query": "hermes agent"
+      },
+      "title": "web_search: hermes agent",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Searching the web for: hermes agent",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "fetch",
+        "locations": [],
+        "title": "web_search: hermes agent",
+        "toolCallId": "id-web_search",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"web\": [{\"title\": \"Hermes\", \"url\": \"https://example.invalid/h\", \"description\": \"docs\"}]}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Web results: 1\n• Hermes — https://example.invalid/h\n  docs",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "fetch",
+        "status": "completed",
+        "toolCallId": "id-web_search",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "web_extract_ok",
+      "tool": "web_extract",
+      "args": {
+        "urls": [
+          "https://example.invalid/a"
+        ]
+      },
+      "title": "web_extract: https://example.invalid/a",
+      "start": {
+        "kind": "fetch",
+        "locations": [],
+        "title": "web_extract: https://example.invalid/a",
+        "toolCallId": "id-web_extract_ok",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"success\": true, \"results\": [{\"url\": \"https://example.invalid/a\", \"title\": \"A\"}]}",
+      "complete": {
+        "kind": "fetch",
+        "status": "completed",
+        "toolCallId": "id-web_extract_ok",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "web_extract_fail",
+      "tool": "web_extract",
+      "args": {
+        "urls": [
+          "https://example.invalid/a"
+        ]
+      },
+      "title": "web_extract: https://example.invalid/a",
+      "start": {
+        "kind": "fetch",
+        "locations": [],
+        "title": "web_extract: https://example.invalid/a",
+        "toolCallId": "id-web_extract_fail",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"success\": false, \"error\": \"timeout\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Web extract failed: timeout",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "fetch",
+        "status": "failed",
+        "toolCallId": "id-web_extract_fail",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "execute_code",
+      "tool": "execute_code",
+      "args": {
+        "code": "print(1)"
+      },
+      "title": "execute_code: print(1)",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Running Python helper script:\n\n```python\nprint(1)\n```",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "execute_code: print(1)",
+        "toolCallId": "id-execute_code",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"exit_code\": 0, \"output\": \"1\\n\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Exit code: 0\n\nOutput:\n1\n",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "status": "completed",
+        "toolCallId": "id-execute_code",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "todo",
+      "tool": "todo",
+      "args": {
+        "todos": [
+          {
+            "id": "a",
+            "content": "ship P10k",
+            "status": "in_progress"
+          }
+        ]
+      },
+      "title": "todo",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Updating todo list\n\n- in_progress: ship P10k",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "other",
+        "locations": [],
+        "title": "todo",
+        "toolCallId": "id-todo",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "skill_view",
+      "tool": "skill_view",
+      "args": {
+        "name": "demo",
+        "file_path": "SKILL.md"
+      },
+      "title": "skill_view: demo → SKILL.md",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Loading skill 'demo' (SKILL.md)",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "read",
+        "locations": [],
+        "title": "skill_view: demo → SKILL.md",
+        "toolCallId": "id-skill_view",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"name\": \"demo\", \"file\": \"SKILL.md\", \"content\": \"# Demo\\n\\nHello\\n## Usage\\n\", \"description\": \"A demo skill\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "**Skill loaded**\n\n- **Name:** `demo`\n- **File:** `SKILL.md`\n- **Description:** A demo skill\n- **Content:** 23 chars loaded into agent context\n\n**Sections**\n- Demo\n- Usage\n\n_Full skill content is available to the agent but hidden here to keep ACP readable._",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "read",
+        "status": "completed",
+        "toolCallId": "id-skill_view",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "skill_manage_edit",
+      "tool": "skill_manage",
+      "args": {
+        "action": "edit",
+        "name": "demo",
+        "file_path": "SKILL.md",
+        "content": "# Demo"
+      },
+      "title": "skill_manage: demo",
+      "start": {
+        "content": [
+          {
+            "newText": "# Demo",
+            "path": "skills/demo/SKILL.md",
+            "type": "diff"
+          }
+        ],
+        "kind": "edit",
+        "locations": [],
+        "title": "skill_manage: demo",
+        "toolCallId": "id-skill_manage_edit",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "memory_add",
+      "tool": "memory",
+      "args": {
+        "action": "add",
+        "target": "user",
+        "content": "likes tea"
+      },
+      "title": "memory: +user: \"likes tea\"",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Memory add (user)\nPreview: likes tea",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "other",
+        "locations": [],
+        "title": "memory: +user: \"likes tea\"",
+        "toolCallId": "id-memory_add",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"success\": true, \"target\": \"user\", \"message\": \"saved\", \"entry_count\": 2}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "✅ Memory add saved (user)\nsaved\nEntries: 2\nPreview: likes tea",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "other",
+        "status": "completed",
+        "toolCallId": "id-memory_add",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "process_list",
+      "tool": "process",
+      "args": {
+        "action": "list"
+      },
+      "title": "process",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Process action: list",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "process",
+        "toolCallId": "id-process_list",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"processes\": [{\"session_id\": \"p1\", \"status\": \"running\", \"command\": \"sleep 1\", \"pid\": 12}]}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Processes: 1\n- `p1` — running, pid 12 — sleep 1",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "status": "completed",
+        "toolCallId": "id-process_list",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "session_search",
+      "tool": "session_search",
+      "args": {
+        "query": "prior chat"
+      },
+      "title": "session_search: recall: \"prior chat\"",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Searching past sessions for: prior chat",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "other",
+        "locations": [],
+        "title": "session_search: recall: \"prior chat\"",
+        "toolCallId": "id-session_search",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"query\": \"prior chat\", \"results\": [{\"title\": \"Old thread\", \"session_id\": \"s1\", \"last_active\": \"2026-01-01\", \"source\": \"acp\", \"message_count\": 4, \"preview\": \"hello there\"}]}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Session search results for `prior chat`\n- **Old thread** (`s1`) — 2026-01-01, acp, 4 msgs\n  hello there",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "other",
+        "status": "completed",
+        "toolCallId": "id-session_search",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "delegate_task",
+      "tool": "delegate_task",
+      "args": {
+        "goal": "summarize notes"
+      },
+      "title": "delegate_task: summarize notes",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Delegating task:\nsummarize notes",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "locations": [],
+        "title": "delegate_task: summarize notes",
+        "toolCallId": "id-delegate_task",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"results\": [{\"task_index\": 0, \"status\": \"completed\", \"summary\": \"done\", \"duration_seconds\": 1.5}]}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Delegation results: 1 task\n\n✅ Task 1: completed (1.5s)\ndone",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "execute",
+        "status": "completed",
+        "toolCallId": "id-delegate_task",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "browser_navigate",
+      "tool": "browser_navigate",
+      "args": {
+        "url": "https://example.invalid/"
+      },
+      "title": "browser_navigate: https://example.invalid/",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "{\n  \"url\": \"https://example.invalid/\"\n}",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "fetch",
+        "locations": [],
+        "title": "browser_navigate: https://example.invalid/",
+        "toolCallId": "id-browser_navigate",
+        "sessionUpdate": "tool_call"
+      },
+      "result": "{\"title\": \"Example\", \"url\": \"https://example.invalid/\", \"text\": \"hi\"}",
+      "complete": {
+        "content": [
+          {
+            "content": {
+              "text": "Example\nhttps://example.invalid/\n\nhi",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "fetch",
+        "status": "completed",
+        "toolCallId": "id-browser_navigate",
+        "sessionUpdate": "tool_call_update"
+      }
+    },
+    {
+      "name": "unknown_tool",
+      "tool": "fixture_tool",
+      "args": {
+        "alpha": 1
+      },
+      "title": "fixture_tool",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "{\n  \"alpha\": 1\n}",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "other",
+        "locations": [],
+        "rawInput": {
+          "alpha": 1
+        },
+        "title": "fixture_tool",
+        "toolCallId": "id-unknown_tool",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "skills_list_fallback",
+      "tool": "skills_list",
+      "args": {
+        "category": "demo"
+      },
+      "title": "skills_list: demo",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "{\n  \"category\": \"demo\"\n}",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "read",
+        "locations": [],
+        "title": "skills_list: demo",
+        "toolCallId": "id-skills_list_fallback",
+        "sessionUpdate": "tool_call"
+      }
+    },
+    {
+      "name": "web_search_long",
+      "tool": "web_search",
+      "args": {
+        "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "title": "web_search: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+      "start": {
+        "content": [
+          {
+            "content": {
+              "text": "Searching the web for: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "kind": "fetch",
+        "locations": [],
+        "title": "web_search: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+        "toolCallId": "id-web_search_long",
+        "sessionUpdate": "tool_call"
+      }
+    }
+  ]
+}
