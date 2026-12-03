@@ -1,0 +1,216 @@
+package tuigateway
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"strings"
+	"testing"
+	"time"
+)
+
+func serveLines(t *testing.T, epoch string, reqs string) []map[string]any {
+	t.Helper()
+	var out bytes.Buffer
+	if err := ServeWithEpoch(strings.NewReader(reqs), &out, epoch); err != nil {
+		t.Fatal(err)
+	}
+	return decodeLines(t, out.String())
+}
+
+func decodeLines(t *testing.T, raw string) []map[string]any {
+	t.Helper()
+	raw = strings.TrimSuffix(raw, "\n")
+	if raw == "" {
+		return nil
+	}
+	var frames []map[string]any
+	for _, line := range strings.Split(raw, "\n") {
+		var m map[string]any
+		if err := json.Unmarshal([]byte(line), &m); err != nil {
+			t.Fatalf("decode %q: %v", line, err)
+		}
+		frames = append(frames, m)
+	}
+	return frames
+}
+
+func TestReadyThenPing(t *testing.T) {
+	const epoch = "0123456789abcdef0123456789abcdef"
+	frames := serveLines(t, epoch, `{"jsonrpc":"2.0","id":1,"method":"ping","params":{}}`+"\n")
+	if len(frames) != 2 {
+		t.Fatalf("want ready+pong, got %d %#v", len(frames), frames)
+	}
+	ready := frames[0]
+	if ready["jsonrpc"] != "2.0" || ready["method"] != "event" {
+		t.Fatalf("ready envelope %#v", ready)
+	}
+	params := ready["params"].(map[string]any)
+	if params["type"] != "gateway.ready" {
+		t.Fatalf("type %#v", params["type"])
+	}
+	payload := params["payload"].(map[string]any)
+	if payload["change_events"] != true || payload["replay_epoch"] != epoch {
+		t.Fatalf("payload %#v", payload)
+	}
+	skin, ok := payload["skin"].(map[string]any)
+	if !ok || len(skin) != 0 {
+		t.Fatalf("stdio fail-soft skin must be {}, got %#v", payload["skin"])
+	}
+	if _, ok := payload["heartbeat"]; ok {
+		t.Fatalf("stdio ready must omit heartbeat: %#v", payload)
+	}
+	if _, ok := payload["session_authority"]; ok {
+		t.Fatalf("stdio ready must omit session_authority: %#v", payload)
+	}
+	pong := frames[1]
+	if pong["id"].(float64) != 1 {
+		t.Fatalf("id %#v", pong["id"])
+	}
+	if pong["result"].(map[string]any)["pong"] != true {
+		t.Fatalf("pong %#v", pong)
+	}
+}
+
+func TestGatewayCapabilities(t *testing.T) {
+	frames := serveLines(t, "e", `{"jsonrpc":"2.0","id":"cap","method":"gateway.capabilities","params":{}}`+"\n")
+	if len(frames) != 2 {
+		t.Fatalf("frames %d", len(frames))
+	}
+	res := frames[1]["result"].(map[string]any)
+	if res["per_session_exclusive_submit"] != true {
+		t.Fatalf("capabilities %#v", res)
+	}
+}
+
+func TestClientCapabilitiesStdio(t *testing.T) {
+	req := `{"jsonrpc":"2.0","id":2,"method":"client.capabilities","params":{"server_requests":true}}` + "\n"
+	frames := serveLines(t, "e", req)
+	res := frames[1]["result"].(map[string]any)
+	if res["declines_not_shown"] != true || res["canonical_clarify_batch"] != true {
+		t.Fatalf("flags %#v", res)
+	}
+	if res["client_activity"] != false {
+		t.Fatalf("stdio client_activity must be false, got %#v", res["client_activity"])
+	}
+	got, _ := res["server_requests"].([]any)
+	if len(got) != len(ServerRequests) {
+		t.Fatalf("server_requests len %d want %d", len(got), len(ServerRequests))
+	}
+	for i, name := range ServerRequests {
+		if got[i] != name {
+			t.Fatalf("server_requests[%d]=%v want %s", i, got[i], name)
+		}
+	}
+}
+
+func TestUnknownMethodTypography(t *testing.T) {
+	frames := serveLines(t, "e", `{"jsonrpc":"2.0","id":"1","method":"no.such.method","params":{}}`+"\n")
+	errObj := frames[1]["error"].(map[string]any)
+	if errObj["code"].(float64) != -32601 {
+		t.Fatalf("code %#v", errObj)
+	}
+	want := "unknown method: no.such.method — not available on this Hermes backend"
+	if errObj["message"] != want {
+		t.Fatalf("message %q", errObj["message"])
+	}
+}
+
+func TestPromptSubmitStaysUnknown(t *testing.T) {
+	req := `{"jsonrpc":"2.0","id":3,"method":"prompt.submit","params":{"session_id":"s","text":"hi"}}` + "\n"
+	frames := serveLines(t, "e", req)
+	errObj := frames[1]["error"].(map[string]any)
+	if errObj["code"].(float64) != -32601 {
+		t.Fatalf("code %#v", errObj)
+	}
+	if !strings.HasPrefix(errObj["message"].(string), "unknown method: prompt.submit") {
+		t.Fatalf("message %q", errObj["message"])
+	}
+}
+
+func TestParseError(t *testing.T) {
+	frames := serveLines(t, "e", "{not-json\n")
+	errObj := frames[1]["error"].(map[string]any)
+	if errObj["code"].(float64) != -32700 || errObj["message"] != "parse error" {
+		t.Fatalf("parse error %#v", errObj)
+	}
+	if frames[1]["id"] != nil {
+		t.Fatalf("id must be null, got %#v", frames[1]["id"])
+	}
+}
+
+func TestInvalidRequestAndParams(t *testing.T) {
+	frames := serveLines(t, "e",
+		"[]\n"+
+			`{"jsonrpc":"2.0","id":1,"params":{}}`+"\n"+
+			`{"jsonrpc":"2.0","id":2,"method":"ping","params":[]}`+"\n")
+	if len(frames) != 4 { // ready + 3 errors
+		t.Fatalf("got %d frames", len(frames))
+	}
+	if frames[1]["error"].(map[string]any)["code"].(float64) != -32600 {
+		t.Fatalf("array: %#v", frames[1])
+	}
+	if frames[2]["error"].(map[string]any)["message"] != "invalid request: method must be a non-empty string" {
+		t.Fatalf("missing method: %#v", frames[2])
+	}
+	if frames[3]["error"].(map[string]any)["code"].(float64) != -32602 {
+		t.Fatalf("bad params: %#v", frames[3])
+	}
+}
+
+func TestUnknownKeyIs4000(t *testing.T) {
+	frames := serveLines(t, "e", `{"jsonrpc":"2.0","id":2,"method":"ping","params":{"unexpected":true}}`+"\n")
+	errObj := frames[1]["error"].(map[string]any)
+	if errObj["code"].(float64) != 4000 {
+		t.Fatalf("code %#v", errObj)
+	}
+	msg := errObj["message"].(string)
+	if !strings.HasPrefix(msg, "invalid params for ping: unexpected: Extra inputs are not permitted") {
+		t.Fatalf("message %q", msg)
+	}
+	if !strings.Contains(msg, "run `hermes update` and restart both") {
+		t.Fatalf("missing update typography: %q", msg)
+	}
+}
+
+func TestResponseFrameIsDropped(t *testing.T) {
+	frames := serveLines(t, "e", `{"jsonrpc":"2.0","id":"srq-abc","result":{"value":"yes"}}`+"\n")
+	if len(frames) != 1 {
+		t.Fatalf("response frames must not be answered, got %#v", frames)
+	}
+}
+
+func TestServeStopsOnEOF(t *testing.T) {
+	pr, pw := io.Pipe()
+	var out bytes.Buffer
+	done := make(chan error, 1)
+	go func() { done <- ServeWithEpoch(pr, &out, "deadbeefdeadbeefdeadbeefdeadbeef") }()
+	// Close the client stdin; the server must return and not leave a goroutine.
+	if err := pw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("Serve did not return after stdin EOF")
+	}
+	frames := decodeLines(t, out.String())
+	if len(frames) != 1 || frames[0]["params"].(map[string]any)["type"] != "gateway.ready" {
+		t.Fatalf("want only ready, got %#v", frames)
+	}
+}
+
+func TestReplayEpochIsOpaqueHex(t *testing.T) {
+	a, b := NewReplayEpoch(), NewReplayEpoch()
+	if len(a) != 32 || len(b) != 32 || a == b {
+		t.Fatalf("epochs %q %q", a, b)
+	}
+	for _, c := range a {
+		if c < '0' || (c > '9' && c < 'a') || c > 'f' {
+			t.Fatalf("non-hex epoch %q", a)
+		}
+	}
+}
