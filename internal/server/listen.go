@@ -115,7 +115,7 @@ func Listen(opts Options) (*Server, error) {
 }
 
 // Handler is the loopback HTTP surface: public /api/health and /api/status,
-// token-gated /api/host/identity, /api/health/idle, and /api/ws.
+// token-gated /api/host/identity, /api/health/idle, /api/ws, and GET /api/sessions.
 func (s *Server) Handler() http.Handler {
 	if s == nil {
 		s = &Server{authRequired: false}
@@ -126,6 +126,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/host/identity", s.handleIdentity)
 	mux.HandleFunc("/api/health/idle", s.handleIdle)
 	mux.HandleFunc("/api/ws", s.handleAPIWS)
+	mux.HandleFunc("/api/sessions", s.handleSessions)
 	return mux
 }
 
