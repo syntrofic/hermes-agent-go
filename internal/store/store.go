@@ -82,6 +82,34 @@ func Open(path string) (*DB, error) {
 	return &DB{SQL: db, Path: path}, nil
 }
 
+// OpenReadOnly opens an existing state.db for reads only. It does not create
+// the file, apply DDL, or change journal mode (official ACP catalog uses a
+// reader and must not initialize storage).
+func OpenReadOnly(path string) (*DB, error) {
+	if !Exists(path) {
+		return nil, os.ErrNotExist
+	}
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return nil, err
+	}
+	dsn := "file:" + filepath.ToSlash(abs) + "?mode=ro"
+	db, err := sql.Open("sqlite", dsn)
+	if err != nil {
+		return nil, err
+	}
+	db.SetMaxOpenConns(1)
+	if _, err := db.Exec(`PRAGMA busy_timeout=5000`); err != nil {
+		db.Close()
+		return nil, err
+	}
+	if _, err := db.Exec(`PRAGMA query_only=ON`); err != nil {
+		db.Close()
+		return nil, err
+	}
+	return &DB{SQL: db, Path: path}, nil
+}
+
 func (db *DB) Close() error {
 	if db == nil || db.SQL == nil {
 		return nil

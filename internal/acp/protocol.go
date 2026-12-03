@@ -170,8 +170,12 @@ func handleLine(line []byte, w io.Writer) error {
 	if req.Method == "initialize" {
 		return writeRPC(w, req.ID, NewInitializeResult(), nil)
 	}
+	if req.Method == "session/list" {
+		cwd, cursor := parseListParams(req.Params)
+		return writeRPC(w, req.ID, ListSessions(cwd, cursor), nil)
+	}
 	// Official unknown methods (including liveness probes ping/health/healthcheck)
-	// and this slice's leftover session/* / authenticate surface.
+	// and leftover session/* / authenticate (no model dial).
 	return writeRPC(w, req.ID, nil, &rpcError{
 		Code:    -32601,
 		Message: "Method not found",
