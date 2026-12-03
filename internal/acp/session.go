@@ -8,6 +8,7 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
 
 // SessionMode is official acp.schema.SessionMode.
@@ -39,9 +40,17 @@ type memory struct {
 
 // memSession is official SessionState without an AIAgent (no model dial).
 type memSession struct {
-	ID      string
-	CWD     string
-	History int
+	ID               string
+	CWD              string
+	Title            string
+	History          int
+	Messages         []store.Message
+	Persisted        bool
+	ParentID         string
+	RootID           string
+	SessionKind      string
+	CompressionDepth int
+	UpdatedAt        float64
 }
 
 type newParams struct {
@@ -97,7 +106,14 @@ func (m *memory) listable() []SessionInfo {
 		if s.History <= 0 {
 			continue
 		}
-		out = append(out, SessionInfo{SessionID: s.ID, CWD: s.CWD, Title: buildSessionTitle("", "", s.CWD)})
+		info := SessionInfo{SessionID: s.ID, CWD: s.CWD, Title: buildSessionTitle(s.Title, "", s.CWD)}
+		if s.UpdatedAt != 0 {
+			if formatted := formatUnixISO(s.UpdatedAt); formatted != "" {
+				u := formatted
+				info.UpdatedAt = &u
+			}
+		}
+		out = append(out, info)
 	}
 	return out
 }

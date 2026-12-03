@@ -22,6 +22,8 @@ type Session struct {
 	MessageCount  int
 	ParentID      string
 	SessionKey    string
+	CWD           string
+	ModelConfig   string
 }
 
 // Message is a row in messages (fields needed for first-pass CRUD).
@@ -62,6 +64,37 @@ func nullStr(s string) any {
 		return nil
 	}
 	return s
+}
+
+// LookupSession loads one sessions row including cwd / model_config (ACP restore).
+func (db *DB) LookupSession(id string) (Session, bool, error) {
+	var s Session
+	var created, title, model, reason, parent, key, cwd, mc *string
+	var ended *float64
+	err := db.SQL.QueryRow(`
+SELECT id, source, created_source, title, model, started_at, ended_at, end_reason,
+       COALESCE(message_count, 0), parent_session_id, session_key,
+       COALESCE(cwd, ''), COALESCE(model_config, '')
+FROM sessions WHERE id = ?`, id).Scan(
+		&s.ID, &s.Source, &created, &title, &model, &s.StartedAt, &ended, &reason,
+		&s.MessageCount, &parent, &key, &cwd, &mc,
+	)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return Session{}, false, nil
+		}
+		return Session{}, false, err
+	}
+	s.CreatedSource = deref(created)
+	s.Title = deref(title)
+	s.Model = deref(model)
+	s.EndReason = deref(reason)
+	s.ParentID = deref(parent)
+	s.SessionKey = deref(key)
+	s.EndedAt = ended
+	s.CWD = deref(cwd)
+	s.ModelConfig = deref(mc)
+	return s, true, nil
 }
 
 // GetSession loads a session by id.

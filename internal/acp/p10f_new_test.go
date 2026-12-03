@@ -118,23 +118,6 @@ func TestSessionNewDoesNotLoosenCatalogFilter(t *testing.T) {
 	}
 }
 
-func TestSessionLoadStaysMethodNotFound(t *testing.T) {
-	p10cHome(t)
-	req := `{"jsonrpc":"2.0","id":1,"method":"session/load","params":{"sessionId":"x","cwd":"."}}` + "\n"
-	var out bytes.Buffer
-	if err := Serve(strings.NewReader(req), &out); err != nil {
-		t.Fatal(err)
-	}
-	var resp map[string]any
-	if err := json.Unmarshal([]byte(strings.TrimSpace(out.String())), &resp); err != nil {
-		t.Fatal(err)
-	}
-	errObj := resp["error"].(map[string]any)
-	if errObj["code"].(float64) != -32601 || errObj["message"] != "Method not found" {
-		t.Fatalf("error %v", errObj)
-	}
-}
-
 func looksLikeUUID(s string) bool {
 	if len(s) != 36 {
 		return false

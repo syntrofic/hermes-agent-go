@@ -187,13 +187,46 @@ func (s *stdioServer) handleLine(line []byte, w io.Writer) error {
 	if req.Method == "session/new" {
 		return writeRPC(w, req.ID, s.mem.newSession(parseNewParams(req.Params)), nil)
 	}
+	if req.Method == "session/load" {
+		return s.handleLoad(req, w)
+	}
 	// Official unknown methods (including liveness probes ping/health/healthcheck)
-	// and leftover session/prompt, load, resume, fork, authenticate (no model dial).
+	// and leftover session/prompt, resume, fork, authenticate (no model dial).
 	return writeRPC(w, req.ID, nil, &rpcError{
 		Code:    -32601,
 		Message: "Method not found",
 		Data:    map[string]string{"method": req.Method},
 	})
+}
+
+func (s *stdioServer) handleLoad(req rpcRequest, w io.Writer) error {
+	sid, cwd := parseLoadParams(req.Params)
+	result, updates, ok := s.mem.loadSession(sid, cwd)
+	if !ok {
+		// Official load_session returns None; agent-client-protocol 0.9.0
+		// normalizes that to an empty success object, not -32002 / -32601.
+		return writeRPC(w, req.ID, map[string]any{}, nil)
+	}
+	for _, u := range updates {
+		if err := writeNotify(w, "session/update", sessionUpdateParams{SessionID: sid, Update: u}); err != nil {
+			return err
+		}
+	}
+	return writeRPC(w, req.ID, result, nil)
+}
+
+func writeNotify(w io.Writer, method string, params any) error {
+	payload := struct {
+		JSONRPC string `json:"jsonrpc"`
+		Method  string `json:"method"`
+		Params  any    `json:"params"`
+	}{JSONRPC: "2.0", Method: method, Params: params}
+	data, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	_, err = fmt.Fprintf(w, "%s\n", data)
+	return err
 }
 
 type rpcResponse struct {
