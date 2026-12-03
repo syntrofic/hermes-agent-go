@@ -116,10 +116,20 @@ type rpcError struct {
 	Data    any    `json:"data"`
 }
 
+// stdioServer is one hermes acp process: in-memory ACP sessions live only
+// for this Serve call (official SessionManager._sessions).
+type stdioServer struct {
+	mem memory
+}
+
 // Serve reads official newline-delimited JSON-RPC 2.0 frames from r and
 // writes responses to w until EOF. Stdout must stay reserved for JSON-RPC
 // (callers must not log to w).
 func Serve(r io.Reader, w io.Writer) error {
+	return (&stdioServer{}).Serve(r, w)
+}
+
+func (s *stdioServer) Serve(r io.Reader, w io.Writer) error {
 	sc := bufio.NewScanner(r)
 	// Official ACP stdio default is much larger; 4MiB is enough for initialize.
 	buf := make([]byte, 0, 64*1024)
@@ -129,7 +139,7 @@ func Serve(r io.Reader, w io.Writer) error {
 		if len(bytesTrimSpace(line)) == 0 {
 			continue
 		}
-		if err := handleLine(line, w); err != nil {
+		if err := s.handleLine(line, w); err != nil {
 			return err
 		}
 	}
@@ -147,7 +157,7 @@ func bytesTrimSpace(b []byte) []byte {
 	return b[i:j]
 }
 
-func handleLine(line []byte, w io.Writer) error {
+func (s *stdioServer) handleLine(line []byte, w io.Writer) error {
 	var req rpcRequest
 	if err := json.Unmarshal(line, &req); err != nil {
 		return writeRPC(w, json.RawMessage("null"), nil, &rpcError{
@@ -172,10 +182,13 @@ func handleLine(line []byte, w io.Writer) error {
 	}
 	if req.Method == "session/list" {
 		cwd, cursor := parseListParams(req.Params)
-		return writeRPC(w, req.ID, ListSessions(cwd, cursor), nil)
+		return writeRPC(w, req.ID, s.mem.listSessions(cwd, cursor), nil)
+	}
+	if req.Method == "session/new" {
+		return writeRPC(w, req.ID, s.mem.newSession(parseNewParams(req.Params)), nil)
 	}
 	// Official unknown methods (including liveness probes ping/health/healthcheck)
-	// and leftover session/* / authenticate (no model dial).
+	// and leftover session/prompt, load, resume, fork, authenticate (no model dial).
 	return writeRPC(w, req.ID, nil, &rpcError{
 		Code:    -32601,
 		Message: "Method not found",

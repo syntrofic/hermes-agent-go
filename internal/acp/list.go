@@ -35,12 +35,35 @@ type listParams struct {
 	CWD    string `json:"cwd"`
 }
 
-// ListSessions is official session_manager.list_sessions + pagination:
-// persisted ACP catalog only (this process does not keep in-memory sessions),
-// cwd filter, cursor resumes after that session_id (unknown cursor → empty
-// page), pages of 50, nextCursor is the last id when more remain.
+// ListSessions is official session_manager.list_sessions + pagination
+// over the persisted ACP catalog (no in-memory sessions). Serve uses
+// memory.listSessions, which also includes in-memory sessions that have
+// history — empty session/new probes stay invisible, as official does.
 func ListSessions(cwd, cursor string) ListSessionsResult {
-	rows := catalogACP(home.Dir())
+	return paginateSessions(catalogACP(home.Dir()), cwd, cursor)
+}
+
+func appendMemThenCatalog(mem, catalog []SessionInfo) []SessionInfo {
+	seen := map[string]struct{}{}
+	var out []SessionInfo
+	for _, r := range mem {
+		if _, ok := seen[r.SessionID]; ok {
+			continue
+		}
+		seen[r.SessionID] = struct{}{}
+		out = append(out, r)
+	}
+	for _, r := range catalog {
+		if _, ok := seen[r.SessionID]; ok {
+			continue
+		}
+		seen[r.SessionID] = struct{}{}
+		out = append(out, r)
+	}
+	return out
+}
+
+func paginateSessions(rows []SessionInfo, cwd, cursor string) ListSessionsResult {
 	if cwd != "" {
 		want := normalizeCWD(cwd)
 		var filtered []SessionInfo
