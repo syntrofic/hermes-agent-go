@@ -1,0 +1,6 @@
+Title                        Workspace          Last Active   ID
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Empty one                    ws-empty           2026-05-01    sess-empty
+Local CLI                    ws-local           2026-03-15    sess-local
+Gamma title                  —                  2026-03-01    sess-gamma
+Alpha chat                   ws-alpha           2026-01-16    sess-alpha

@@ -1,0 +1,4 @@
+Title                        Workspace          Last Active   ID
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Local CLI                    ws-local           2026-03-15    sess-local
+  … more not shown (use --limit 2 to see more)

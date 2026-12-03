@@ -34,3 +34,20 @@ func Dir() string {
 
 func ConfigPath() string { return filepath.Join(Dir(), "config.yaml") }
 func EnvPath() string    { return filepath.Join(Dir(), ".env") }
+
+// Display is display_hermes_home: "~/…" when the home is under the user home, else the raw path.
+func Display() string {
+	h := Dir()
+	userHome, err := os.UserHomeDir()
+	if err != nil || userHome == "" {
+		return h
+	}
+	if h == userHome {
+		return "~"
+	}
+	pref := strings.TrimRight(userHome, "/") + "/"
+	if strings.HasPrefix(h, pref) {
+		return "~/" + strings.TrimPrefix(h, pref)
+	}
+	return h
+}

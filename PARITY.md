@@ -817,7 +817,12 @@
 - [x] `.env` 路径、格式、权限与原版互读互写兼容（python-dotenv 解析器 + Hermes 引号/0600/保模式写入；`TestParseCases`/`TestSaveRemove` + P2 CLI golden） — 仅密钥
 - [ ] `SOUL.md` 路径、格式、权限与原版互读互写兼容 — 人格
 - [x] `state.db` 首次打开时的官方 schema（v0.23.6 `_init_schema`，SCHEMA_VERSION 34）：Go 创建的库与原版空库的 `sqlite_master` 对照 **78/78 对象、非影子表 SQL 0 差异**（`testdata/golden/state_db_master.jsonl`，`TestSchemaMatchesOfficialMaster`）。路径为 `$HERMES_HOME/state.db`，WAL 模式，`foreign_keys=ON`。FTS 影子表 SQL 因引擎内部实现而忽略（对象名仍要求存在）。sessions/messages CRUD + FTS MATCH（`TestSessionMessageCRUD`）；再次 Open 不丢数据（`TestOpenIsIdempotent`）。
-- [ ] `state.db` 的 `hermes sessions list/export` 输出、历史版本数据迁移梯子、以及由后续子系统懒创建的表（`hosted_rooms*`、`delivery_obligations`）— 见 D25
+- [x] `hermes sessions list` 输出与原版对照：**9/9**（default / bare `hermes sessions` / `--all` / `--source cli` / `--source cron` / `--limit 1` / `--workspace ws-alpha` / workspace 无命中 / 无 `state.db` 且不创建文件）。金样 `testdata/golden/sessions_list_*.txt`，fixture `testdata/store/sessions_fixture.db`，`TZ=UTC`（见 D26）。`TestSessionsListGolden` / `TestSessionsListNoDB`
+- [x] `hermes sessions export` jsonl 与原版对照：**4/4**（单会话 `sess-alpha`、全部 7 行含 hidden、缺失 id exit 1、无库）。`last_active` 仅出现在 bare export_all（见 D26）。`TestSessionsExportGolden` / `TestSessionsExportNoDB`
+- [x] `hermes insights` 空状态与原版对照：**2/2**（无库 `  No session data yet.`；库在但 30 天窗口内无会话 `  No sessions found in the last 30 days.`）。`TestInsightsGolden`
+- [x] 可测的历史缺列调和：残缺 `sessions` 表在 `Open` 时 ADD 官方列并保留旧行（`TestReconcileAddsMissingColumns`，见 D27）
+- [x] 懒表 API：`EnsureLazyTables` 创建 `hosted_rooms*` 与 `delivery_obligations`；默认 `Open` 不创建且仍为 78 个对象（`TestEnsureLazyTables` / `TestOpenDoesNotCreateLazyTables`，见 D25/D27）
+- [ ] `sessions export` 的 md/qmd/html/trace、filters、redact、browse；insights 非空报告；完整 schema-version 数据迁移梯子；懒表列/索引与旧 inventory dump 的逐列对照（`EnsureLazyTables` 已建表，尚未做 SQL golden）
 - [ ] 权限与原版互读互写的端到端（Python 进程打开 Go 库）自动化尚未进 `go test`（测试不依赖 Python）
 - [ ] `projects.db` 路径、格式、权限与原版互读互写兼容 — 项目
 - [ ] `auth.json / auth.lock` 路径、格式、权限与原版互读互写兼容 — 凭据池与 OAuth
@@ -973,7 +978,8 @@
 - [ ] ACP 服务器（hermes-acp） — `acp_adapter/`
 - [ ] OpenAI 兼容 API server 平台 / proxy（hermes proxy） — `hermes_cli/proxy_cli.py`
 - [ ] 备份/导入/更新/卸载/doctor/dump/debug — `hermes_cli/backup*.py`、`update_*`、`doctor*.py`
-- [ ] 日志：agent.log / errors.log 格式与轮转，hermes logs 过滤 — `hermes_logging.py`
+- [x] `hermes logs` 缺文件：两行错误并 exit 1；默认 tail 带 `display_hermes_home()` 头（`TestLogsMissingAndTail`）
+- [ ] 日志：agent.log / errors.log 格式与轮转，`hermes logs -f` / `--level` / `--session` / `--since` / `--component` 过滤 — `hermes_logging.py`
 - [ ] i18n locales（35 个文件） — `locales/`、`agent/i18n*.py`
 - [ ] 部署：Dockerfile、docker-compose.yml、nix flake、systemd 单元（gateway） — `Dockerfile`、`docker/`、`nix/`、`hermes_cli/gateway*.py`
 - [ ] 原版测试套件（tests/ ~190 万行）里的行为契约 — `tests/`

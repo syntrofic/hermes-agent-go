@@ -25,6 +25,12 @@ func DefaultPath(hermesHome string) string {
 	return filepath.Join(hermesHome, "state.db")
 }
 
+// Exists reports whether path is already a state.db file (does not create one).
+func Exists(path string) bool {
+	st, err := os.Stat(path)
+	return err == nil && !st.IsDir()
+}
+
 // DB is an open state.db handle.
 type DB struct {
 	SQL  *sql.DB
@@ -56,9 +62,18 @@ func Open(path string) (*DB, error) {
 		db.Close()
 		return nil, err
 	}
-	if err := execScript(db, schemaApplySQL); err != nil {
+	tables, rest := partitionSchema(schemaApplySQL)
+	if err := execStatements(db, tables); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("apply schema: %w", err)
+	}
+	if err := ReconcileColumns(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("reconcile columns: %w", err)
+	}
+	if err := execStatements(db, rest); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("apply schema indexes: %w", err)
 	}
 	if err := stampFresh(db); err != nil {
 		db.Close()
@@ -100,9 +115,53 @@ func stampFresh(db *sql.DB) error {
 	return nil
 }
 
+// partitionSchema splits official DDL so CREATE TABLE/VIEW run before indexes and triggers.
+// ReconcileColumns can then ADD missing columns on an older sessions table before those indexes.
+func partitionSchema(script string) (tables, rest []string) {
+	for _, stmt := range splitSQL(script) {
+		if isTableLike(stmt) {
+			tables = append(tables, stmt)
+		} else {
+			rest = append(rest, stmt)
+		}
+	}
+	return tables, rest
+}
+
+func isTableLike(stmt string) bool {
+	s := stmt
+	for {
+		s = strings.TrimSpace(s)
+		if strings.HasPrefix(s, "--") {
+			if i := strings.IndexByte(s, '\n'); i >= 0 {
+				s = s[i+1:]
+				continue
+			}
+			return false
+		}
+		if strings.HasPrefix(s, "/*") {
+			if i := strings.Index(s, "*/"); i >= 0 {
+				s = s[i+2:]
+				continue
+			}
+			return false
+		}
+		break
+	}
+	u := strings.ToUpper(s)
+	return strings.HasPrefix(u, "CREATE TABLE") ||
+		strings.HasPrefix(u, "CREATE VIRTUAL TABLE") ||
+		strings.HasPrefix(u, "CREATE VIEW") ||
+		strings.HasPrefix(u, "INSERT")
+}
+
 // execScript runs a multi-statement DDL script (comments and string literals allowed).
 func execScript(db *sql.DB, script string) error {
-	for i, stmt := range splitSQL(script) {
+	return execStatements(db, splitSQL(script))
+}
+
+func execStatements(db *sql.DB, stmts []string) error {
+	for i, stmt := range stmts {
 		if _, err := db.Exec(stmt); err != nil {
 			head := stmt
 			if len(head) > 160 {

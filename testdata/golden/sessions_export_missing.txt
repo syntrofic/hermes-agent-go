@@ -1,0 +1,1 @@
+No session 'does-not-exist'. Run: hermes sessions list to find the id.
