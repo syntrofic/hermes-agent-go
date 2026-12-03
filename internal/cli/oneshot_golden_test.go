@@ -172,3 +172,69 @@ func TestOneshotRequiresBaseURL(t *testing.T) {
 		t.Errorf("stdout should be empty, got %q", so)
 	}
 }
+
+func TestOneshotToolLoopCLI(t *testing.T) {
+	home := oneshotHome(t)
+	cwd := t.TempDir()
+	if err := os.WriteFile(filepath.Join(cwd, "note.txt"), []byte("secret-payload\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	oldwd, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chdir(cwd); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chdir(oldwd) })
+
+	n := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		n++
+		w.Header().Set("Content-Type", "text/event-stream")
+		if n == 1 {
+			_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"note.txt\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}]}\n\n")
+			_, _ = io.WriteString(w, "data: [DONE]\n\n")
+			return
+		}
+		_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"content\":\"FOUND_IT\"},\"finish_reason\":\"stop\"}]}\n\n")
+		_, _ = io.WriteString(w, "data: [DONE]\n\n")
+	}))
+	t.Cleanup(srv.Close)
+	t.Setenv("OPENAI_BASE_URL", srv.URL)
+
+	code, so, se := run("-z", "read the note")
+	if code != 0 {
+		t.Fatalf("exit %d stderr=%q", code, se)
+	}
+	if so != "FOUND_IT\n" {
+		t.Fatalf("stdout %q stderr=%q", so, se)
+	}
+	db, err := store.Open(store.DefaultPath(home))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	sessions, err := db.ListSessions()
+	if err != nil || len(sessions) != 1 {
+		t.Fatalf("sessions %v %v", sessions, err)
+	}
+	msgs, err := db.ListMessages(sessions[0].ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	roles := []string{}
+	for _, m := range msgs {
+		roles = append(roles, m.Role)
+	}
+	// user, assistant(tool_calls), tool, assistant(final)
+	if strings.Join(roles, ",") != "user,assistant,tool,assistant" {
+		t.Fatalf("roles %v", roles)
+	}
+	if msgs[2].ToolCallID != "c1" || msgs[2].ToolName != "read_file" || !strings.Contains(msgs[2].Content, "1|secret-payload") {
+		t.Fatalf("tool row %+v", msgs[2])
+	}
+	if msgs[3].Content != "FOUND_IT" {
+		t.Fatalf("final %q", msgs[3].Content)
+	}
+}

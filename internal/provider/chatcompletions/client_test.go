@@ -48,12 +48,12 @@ func TestCompleteSSE(t *testing.T) {
 
 	c := &Client{BaseURL: srv.URL, APIKey: "sk-test-not-for-logging"}
 	req := NewOneshotRequest("mock-model", "SYS", "say hi", "medium", nil)
-	text, err := c.Complete(context.Background(), req)
+	got, err := c.Complete(context.Background(), req)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if text != "MOCK_REPLY" {
-		t.Fatalf("text=%q", text)
+	if got.Content != "MOCK_REPLY" {
+		t.Fatalf("text=%q", got.Content)
 	}
 	if gotPath != "/v1/chat/completions" {
 		t.Errorf("path %q", gotPath)
@@ -138,5 +138,28 @@ func TestOneshotRequestShapeVsGolden(t *testing.T) {
 	// System prompt is environment-dependent; golden is a live capture, not a snapshot.
 	if !strings.HasPrefix(g.Body.Messages[0].Content, "You are Hermes Agent, built by Nous Research.") {
 		t.Error("golden system prompt prefix changed")
+	}
+}
+
+func TestCompleteSSEToolCalls(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"\"}}]}}]}\n\n")
+		_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"path\\\": \\\"a.txt\\\"}\"}}]}}]}\n\n")
+		_, _ = io.WriteString(w, "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\n")
+		_, _ = io.WriteString(w, "data: [DONE]\n\n")
+	}))
+	defer srv.Close()
+	c := &Client{BaseURL: srv.URL}
+	got, err := c.Complete(context.Background(), NewOneshotRequest("mock-model", "SYS", "read a", "medium", nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Content != "" || got.FinishReason != "tool_calls" || len(got.ToolCalls) != 1 {
+		t.Fatalf("%+v", got)
+	}
+	tc := got.ToolCalls[0]
+	if tc.ID != "call_1" || tc.Function.Name != "read_file" || tc.Function.Arguments != `{"path": "a.txt"}` {
+		t.Fatalf("tool call %+v", tc)
 	}
 }

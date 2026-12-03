@@ -16,10 +16,34 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
 
-// Message is one chat message (system / user / assistant).
+// Message is one chat message (system / user / assistant / tool).
 type Message struct {
-	Role    string `json:"role"`
-	Content string `json:"content"`
+	Role       string     `json:"role"`
+	Content    string     `json:"content"`
+	Name       string     `json:"name,omitempty"`
+	ToolCallID string     `json:"tool_call_id,omitempty"`
+	ToolCalls  []ToolCall `json:"tool_calls,omitempty"`
+}
+
+// ToolCall is one OpenAI-style assistant tool_calls[] entry.
+type ToolCall struct {
+	ID       string       `json:"id,omitempty"`
+	Type     string       `json:"type,omitempty"`
+	Index    int          `json:"index,omitempty"`
+	Function ToolFunction `json:"function"`
+}
+
+// ToolFunction holds the name and JSON-string arguments.
+type ToolFunction struct {
+	Name      string `json:"name"`
+	Arguments string `json:"arguments"`
+}
+
+// Result is one assistant completion (text and/or tool_calls).
+type Result struct {
+	Content      string
+	ToolCalls    []ToolCall
+	FinishReason string
 }
 
 // StreamOptions is the official stream_options object.
@@ -83,16 +107,16 @@ func (c *Client) http() *http.Client {
 	return &http.Client{Timeout: 30 * time.Minute}
 }
 
-// Complete sends req and returns the concatenated assistant text.
-// Tool-call deltas are ignored (the tool loop is P4 long-tail).
-func (c *Client) Complete(ctx context.Context, req Request) (string, error) {
+// Complete sends req and returns the assistant text and any tool_calls.
+func (c *Client) Complete(ctx context.Context, req Request) (Result, error) {
+	var zero Result
 	raw, err := json.Marshal(req)
 	if err != nil {
-		return "", err
+		return zero, err
 	}
 	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, Endpoint(c.BaseURL), bytes.NewReader(raw))
 	if err != nil {
-		return "", err
+		return zero, err
 	}
 	httpReq.Header.Set("Content-Type", "application/json")
 	httpReq.Header.Set("Accept", "application/json")
@@ -101,13 +125,13 @@ func (c *Client) Complete(ctx context.Context, req Request) (string, error) {
 	}
 	resp, err := c.http().Do(httpReq)
 	if err != nil {
-		return "", err
+		return zero, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		body, _ := io.ReadAll(io.LimitReader(resp.Body, 2048))
 		// Do not echo the request or Authorization; status + short body only.
-		return "", fmt.Errorf("chat completions: HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
+		return zero, fmt.Errorf("chat completions: HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 	if req.Stream {
 		return readSSE(resp.Body)
@@ -115,29 +139,46 @@ func (c *Client) Complete(ctx context.Context, req Request) (string, error) {
 	return readJSON(resp.Body)
 }
 
-func readJSON(r io.Reader) (string, error) {
+func readJSON(r io.Reader) (Result, error) {
 	var env struct {
 		Choices []struct {
-			Message struct {
-				Content string `json:"content"`
+			FinishReason string `json:"finish_reason"`
+			Message      struct {
+				Content   string     `json:"content"`
+				ToolCalls []ToolCall `json:"tool_calls"`
 			} `json:"message"`
 		} `json:"choices"`
 	}
 	if err := json.NewDecoder(r).Decode(&env); err != nil {
-		return "", err
+		return Result{}, err
 	}
 	if len(env.Choices) == 0 {
-		return "", fmt.Errorf("chat completions: empty choices")
+		return Result{}, fmt.Errorf("chat completions: empty choices")
 	}
-	return env.Choices[0].Message.Content, nil
+	ch := env.Choices[0]
+	return Result{Content: ch.Message.Content, ToolCalls: ch.Message.ToolCalls, FinishReason: ch.FinishReason}, nil
 }
 
-func readSSE(r io.Reader) (string, error) {
+type sseDelta struct {
+	Content   string `json:"content"`
+	ToolCalls []struct {
+		Index    *int   `json:"index"`
+		ID       string `json:"id"`
+		Type     string `json:"type"`
+		Function struct {
+			Name      string `json:"name"`
+			Arguments string `json:"arguments"`
+		} `json:"function"`
+	} `json:"tool_calls"`
+}
+
+func readSSE(r io.Reader) (Result, error) {
 	sc := bufio.NewScanner(r)
-	// chunks can be large (usage + many tools in first event)
 	buf := make([]byte, 0, 64*1024)
 	sc.Buffer(buf, 8*1024*1024)
 	var text strings.Builder
+	acc := newToolCallAcc()
+	finish := ""
 	var data linesBuf
 	flush := func() error {
 		payload := data.Join()
@@ -147,24 +188,29 @@ func readSSE(r io.Reader) (string, error) {
 		}
 		var env struct {
 			Choices []struct {
-				Delta struct {
-					Content string `json:"content"`
-				} `json:"delta"`
-				Message struct {
-					Content string `json:"content"`
-				} `json:"message"`
+				Delta        sseDelta `json:"delta"`
+				Message      sseDelta `json:"message"`
+				FinishReason string   `json:"finish_reason"`
 			} `json:"choices"`
 		}
 		if err := json.Unmarshal([]byte(payload), &env); err != nil {
-			return nil // ignore keepalives / comments
+			return nil
 		}
 		if len(env.Choices) == 0 {
 			return nil
 		}
-		if env.Choices[0].Delta.Content != "" {
-			text.WriteString(env.Choices[0].Delta.Content)
-		} else if env.Choices[0].Message.Content != "" && text.Len() == 0 {
-			text.WriteString(env.Choices[0].Message.Content)
+		ch := env.Choices[0]
+		if ch.FinishReason != "" {
+			finish = ch.FinishReason
+		}
+		if ch.Delta.Content != "" {
+			text.WriteString(ch.Delta.Content)
+		} else if ch.Message.Content != "" && text.Len() == 0 {
+			text.WriteString(ch.Message.Content)
+		}
+		acc.feed(ch.Delta.ToolCalls)
+		if len(ch.Message.ToolCalls) > 0 && acc.empty() {
+			acc.feed(ch.Message.ToolCalls)
 		}
 		return nil
 	}
@@ -172,7 +218,7 @@ func readSSE(r io.Reader) (string, error) {
 		line := sc.Text()
 		if line == "" {
 			if err := flush(); err != nil {
-				return "", err
+				return Result{}, err
 			}
 			continue
 		}
@@ -180,15 +226,86 @@ func readSSE(r io.Reader) (string, error) {
 			data.Add(strings.TrimSpace(strings.TrimPrefix(line, "data:")))
 			continue
 		}
-		// ignore event:/id:/comment lines
 	}
 	if err := sc.Err(); err != nil {
-		return "", err
+		return Result{}, err
 	}
 	if err := flush(); err != nil {
-		return "", err
+		return Result{}, err
 	}
-	return text.String(), nil
+	calls := acc.materialize()
+	if finish == "" && len(calls) > 0 {
+		finish = "tool_calls"
+	}
+	return Result{Content: text.String(), ToolCalls: calls, FinishReason: finish}, nil
+}
+
+type toolCallAcc struct {
+	slots map[int]*ToolCall
+	args  map[int]*strings.Builder
+	order []int
+}
+
+func newToolCallAcc() *toolCallAcc {
+	return &toolCallAcc{slots: map[int]*ToolCall{}, args: map[int]*strings.Builder{}}
+}
+
+func (a *toolCallAcc) empty() bool { return len(a.order) == 0 }
+
+func (a *toolCallAcc) feed(deltas []struct {
+	Index    *int   `json:"index"`
+	ID       string `json:"id"`
+	Type     string `json:"type"`
+	Function struct {
+		Name      string `json:"name"`
+		Arguments string `json:"arguments"`
+	} `json:"function"`
+}) {
+	for _, d := range deltas {
+		idx := 0
+		if d.Index != nil {
+			idx = *d.Index
+		} else if len(a.order) > 0 {
+			idx = a.order[len(a.order)-1]
+		}
+		slot, ok := a.slots[idx]
+		if !ok {
+			slot = &ToolCall{Type: "function"}
+			a.slots[idx] = slot
+			a.order = append(a.order, idx)
+			a.args[idx] = &strings.Builder{}
+		}
+		if d.ID != "" {
+			slot.ID = d.ID
+		}
+		if d.Type != "" {
+			slot.Type = d.Type
+		}
+		if d.Function.Name != "" {
+			slot.Function.Name = d.Function.Name
+		}
+		if d.Function.Arguments != "" {
+			a.args[idx].WriteString(d.Function.Arguments)
+		}
+	}
+}
+
+func (a *toolCallAcc) materialize() []ToolCall {
+	if len(a.order) == 0 {
+		return nil
+	}
+	out := make([]ToolCall, 0, len(a.order))
+	for _, idx := range a.order {
+		tc := *a.slots[idx]
+		if b := a.args[idx]; b != nil {
+			tc.Function.Arguments = b.String()
+		}
+		if tc.Type == "" {
+			tc.Type = "function"
+		}
+		out = append(out, tc)
+	}
+	return out
 }
 
 type linesBuf []string

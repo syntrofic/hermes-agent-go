@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -29,14 +30,15 @@ type OneshotOpts struct {
 	APIKey    string
 	Reasoning string
 	Now       time.Time
+	MaxTurns  int // 0 = from config / unlimited
 	// ToolNames overrides the default 18-tool oneshot set (tests).
 	ToolNames []string
 	// Client, when set, is used instead of a new one (tests inject httptest).
 	Client *chatcompletions.Client
 }
 
-// RunOneshot sends one user query, prints only the final assistant text to
-// stdout, and persists the session. It does not start a tool loop.
+// RunOneshot sends one user query, runs the tool loop if the model emits
+// tool_calls, prints only the final assistant text, and persists the session.
 func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts) int {
 	if strings.TrimSpace(opts.Query) == "" {
 		fmt.Fprintln(stderr, "hermes: oneshot query is empty")
@@ -87,21 +89,32 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	} else if client.BaseURL == "" {
 		client.BaseURL = resolved.BaseURL
 	}
-	text, err := client.Complete(ctx, req)
+	loop, err := RunLoop(ctx, LoopOpts{
+		Client:   client,
+		Request:  req,
+		MaxTurns: resolved.MaxTurns,
+		ToolEnv: tools.Env{
+			Cwd:        cwd,
+			Home:       userHome,
+			HermesHome: home.Dir(),
+			ValidNames: toolNames,
+		},
+		ValidNames: toolNames,
+	})
 	if err != nil {
 		fmt.Fprintln(stderr, "hermes:", err)
 		return 1
 	}
-	if err := persistSession(sessionID, resolved.Model, opts.Query, text, now); err != nil {
+	if err := persistSession(sessionID, resolved.Model, loop.Messages, now); err != nil {
 		fmt.Fprintln(stderr, "hermes: persist session:", err)
-		// Still print the reply; persistence failure is not silent.
 	}
-	fmt.Fprintln(stdout, text)
+	fmt.Fprintln(stdout, loop.Final)
 	return 0
 }
 
 type resolved struct {
 	Model, BaseURL, APIKey, Reasoning string
+	MaxTurns                          int
 }
 
 func resolve(opts OneshotOpts) (resolved, error) {
@@ -128,6 +141,12 @@ func resolve(opts OneshotOpts) (resolved, error) {
 	}
 	if r.Reasoning == "" {
 		r.Reasoning = "medium"
+	}
+	r.MaxTurns = opts.MaxTurns
+	if r.MaxTurns == 0 && cfg != nil {
+		if v, ok := config.GetNested(cfg, []string{"agent", "max_turns"}); ok {
+			r.MaxTurns = resolveTurnLimit(v)
+		}
 	}
 	if r.Model == "" {
 		return r, fmt.Errorf("hermes: no model configured (pass -m/--model or `hermes config set model <id>`)")
@@ -159,7 +178,7 @@ func firstEnv(keys ...string) string {
 	return ""
 }
 
-func persistSession(id, model, user, assistant string, now time.Time) error {
+func persistSession(id, model string, messages []chatcompletions.Message, now time.Time) error {
 	db, err := store.Open(store.DefaultPath(home.Dir()))
 	if err != nil {
 		return err
@@ -169,13 +188,61 @@ func persistSession(id, model, user, assistant string, now time.Time) error {
 	if _, err := db.CreateSession(store.Session{ID: id, Source: "local", CreatedSource: "oneshot", Model: model, StartedAt: ts}); err != nil {
 		return err
 	}
-	if _, err := db.AppendMessage(store.Message{SessionID: id, Role: "user", Content: user, Timestamp: ts}); err != nil {
-		return err
-	}
-	if _, err := db.AppendMessage(store.Message{SessionID: id, Role: "assistant", Content: assistant, Timestamp: ts + 0.001}); err != nil {
-		return err
+	n := 0
+	for _, m := range messages {
+		if m.Role == "system" {
+			continue
+		}
+		row := store.Message{SessionID: id, Role: m.Role, Content: m.Content, Timestamp: ts + float64(n)*0.001, ToolCallID: m.ToolCallID, ToolName: m.Name}
+		if len(m.ToolCalls) > 0 {
+			if b, err := json.Marshal(m.ToolCalls); err == nil {
+				row.ToolCalls = string(b)
+			}
+		}
+		if _, err := db.AppendMessage(row); err != nil {
+			return err
+		}
+		n++
 	}
 	return nil
+}
+
+func resolveTurnLimit(raw any) int {
+	if raw == nil {
+		return 0
+	}
+	switch t := raw.(type) {
+	case bool:
+		return 0
+	case int:
+		if t <= 0 {
+			return 0
+		}
+		return t
+	case int64:
+		if t <= 0 {
+			return 0
+		}
+		return int(t)
+	case float64:
+		n := int(t)
+		if n <= 0 {
+			return 0
+		}
+		return n
+	case string:
+		s := strings.TrimSpace(strings.ToLower(t))
+		if s == "" || s == "none" || s == "null" || s == "unlimited" || s == "infinite" || s == "infinity" || s == "inf" || s == "-1" || s == "0" {
+			return 0
+		}
+		var n int
+		if _, err := fmt.Sscanf(s, "%d", &n); err != nil || n <= 0 {
+			return 0
+		}
+		return n
+	default:
+		return 0
+	}
 }
 
 // NewSessionID is official `%Y%m%d_%H%M%S_` + 6 hex chars (local time).
