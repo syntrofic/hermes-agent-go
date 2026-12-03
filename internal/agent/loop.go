@@ -12,7 +12,7 @@ import (
 // MaxIterationsUnlimited is official TURN_LIMIT_UNLIMITED (no practical cap).
 const MaxIterationsUnlimited = math.MaxInt
 
-// Completer is the turn client used by RunLoop (chat completions or Anthropic Messages).
+// Completer is the turn client used by RunLoop (chat completions, Anthropic Messages, or Gemini native).
 type Completer interface {
 	Complete(ctx context.Context, req chatcompletions.Request) (chatcompletions.Result, error)
 }

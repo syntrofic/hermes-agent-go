@@ -20,6 +20,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/anthropicmessages"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
+	"github.com/syntrofic/hermes-agent-go/internal/provider/gemininative"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
@@ -111,6 +112,8 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		}
 	} else if resolved.APIMode == provider.APIModeAnthropic {
 		client = &anthropicmessages.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
+	} else if resolved.Native == "gemini" {
+		client = &gemininative.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	} else {
 		client = &chatcompletions.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	}
@@ -153,9 +156,9 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 }
 
 type resolved struct {
-	Model, BaseURL, APIKey, Reasoning, APIMode string
-	Headers                                    map[string]string
-	MaxTurns                                   int
+	Model, BaseURL, APIKey, Reasoning, APIMode, Native string
+	Headers                                            map[string]string
+	MaxTurns                                           int
 }
 
 func resolve(opts OneshotOpts) (resolved, error) {
@@ -176,6 +179,7 @@ func resolve(opts OneshotOpts) (resolved, error) {
 	r.APIKey = rt.APIKey
 	r.Headers = rt.Headers
 	r.APIMode = rt.APIMode
+	r.Native = rt.Native
 	if r.Reasoning == "" {
 		r.Reasoning = "medium"
 	}

@@ -235,11 +235,11 @@ func TestAnthropicAndGeminiAreNotChatCompletionsSends(t *testing.T) {
 	os.Unsetenv("ANTHROPIC_API_KEY")
 	t.Setenv("GOOGLE_API_KEY", "TESTONLY-google-key-0001")
 	rt, err = Resolve(Input{Requested: "gemini"})
-	if err == nil || ErrorCode(err) != CodeUnsupported || rt.Native != "gemini" {
+	if err != nil || rt.Native != "gemini" || rt.APIMode != APIModeChat {
 		t.Fatalf("gemini err=%v rt=%+v", err, rt)
 	}
-	if rt.BaseURL != "https://generativelanguage.googleapis.com/v1beta" {
-		t.Fatalf("gemini base %q", rt.BaseURL)
+	if rt.BaseURL != "https://generativelanguage.googleapis.com/v1beta" || rt.APIKey != "TESTONLY-google-key-0001" {
+		t.Fatalf("gemini resolve %+v", rt)
 	}
 }
 

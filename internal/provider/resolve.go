@@ -397,11 +397,6 @@ func hostDerivedKey(baseURL string) string {
 }
 
 func decorate(rt Runtime) (Runtime, error) {
-	if rt.Native == "gemini" {
-		rt.Code = CodeUnsupported
-		return rt, errf(CodeUnsupported, rt.Provider,
-			"gemini native API: not implemented yet in hermes-agent-go (see PARITY.md)")
-	}
 	if rt.APIMode != "" && rt.APIMode != APIModeChat && rt.APIMode != APIModeAnthropic {
 		rt.Code = CodeUnsupported
 		return rt, errf(CodeUnsupported, rt.Provider,

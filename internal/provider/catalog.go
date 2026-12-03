@@ -42,7 +42,7 @@ var bundled = []Spec{
 	{
 		ID: "gemini", DisplayName: "Google AI Studio", APIMode: APIModeChat, AuthType: AuthAPIKey,
 		EnvVars: []string{"GOOGLE_API_KEY", "GEMINI_API_KEY"},
-		BaseURL: "https://generativelanguage.googleapis.com/v1beta",
+		BaseURL: "https://generativelanguage.googleapis.com/v1beta", BaseURLEnv: "GEMINI_BASE_URL",
 		Aliases: []string{"google", "google-gemini", "google-ai-studio"},
 		Native:  "gemini",
 	},
