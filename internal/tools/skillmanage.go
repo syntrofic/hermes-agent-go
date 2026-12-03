@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"gopkg.in/yaml.v3"
 )
 
@@ -220,44 +221,65 @@ type skillLoc struct {
 }
 
 func findSkill(env Env, name string) *skillLoc {
-	root := skillsDir(env)
-	if root == "" || !dirExists(root) {
+	// Official _find_skill: local, create_dir, then external_dirs — not project.
+	// Directory-name (and local-only categorized) matches win immediately; a unique
+	// frontmatter name is a last resort; two display-name hits refuse to guess.
+	opts := scanOptsFromEnv(env)
+	roots := skills.ManageRoots(opts)
+	if len(roots) == 0 {
 		return nil
 	}
-	want := filepath.Base(name)
-	var found *skillLoc
-	_ = filepath.Walk(root, func(p string, info os.FileInfo, err error) error {
-		if err != nil || info == nil || info.IsDir() || info.Name() != "SKILL.md" {
-			return nil
+	local := skillsDir(env)
+	categorized := strings.ContainsAny(name, `/\`)
+	var display []*skillLoc
+	seenDisp := map[string]bool{}
+	for _, r := range roots {
+		for _, md := range skills.IterSkillIndexFiles(r.Dir) {
+			parent := filepath.Dir(md)
+			if filepath.Base(parent) == name {
+				if validateWithinDir(parent, r.Dir) != "" {
+					continue
+				}
+				return &skillLoc{Name: name, Dir: parent, MD: md}
+			}
+			if categorized && local != "" && skills.UnderRoot(parent, local) {
+				rel, err := filepath.Rel(local, parent)
+				if err == nil && filepath.ToSlash(rel) == filepath.ToSlash(name) {
+					if validateWithinDir(parent, local) == "" {
+						return &skillLoc{Name: name, Dir: parent, MD: md}
+					}
+				}
+			}
+			b, rerr := os.ReadFile(md)
+			if rerr != nil {
+				continue
+			}
+			fm := parseFrontmatter(strings.TrimPrefix(string(b), "\ufeff"))
+			if fm["name"] != name {
+				continue
+			}
+			key, err := filepath.EvalSymlinks(md)
+			if err != nil {
+				key = md
+			}
+			if seenDisp[key] {
+				continue
+			}
+			seenDisp[key] = true
+			if validateWithinDir(parent, r.Dir) != "" {
+				continue
+			}
+			display = append(display, &skillLoc{Name: name, Dir: parent, MD: md})
 		}
-		parent := filepath.Dir(p)
-		if filepath.Base(parent) == want {
-			found = &skillLoc{Name: want, Dir: parent, MD: p}
-			return io.EOF
-		}
-		b, rerr := os.ReadFile(p)
-		if rerr != nil {
-			return nil
-		}
-		fm := parseFrontmatter(strings.TrimPrefix(string(b), "\ufeff"))
-		if fm["name"] == want {
-			found = &skillLoc{Name: want, Dir: parent, MD: p}
-			return io.EOF
-		}
-		return nil
-	})
-	if found == nil {
-		return nil
 	}
-	// only mutate skills that resolve inside the profile skills dir
-	if msg := validateWithinDir(found.Dir, root); msg != "" {
-		return nil
+	if len(display) == 1 {
+		return display[0]
 	}
-	return found
+	return nil
 }
 
 func resolveNewSkillDir(env Env, name, category string) string {
-	base := skillsDir(env)
+	base := skills.CreateBase(scanOptsFromEnv(env))
 	if strings.TrimSpace(category) != "" {
 		return filepath.Join(base, category, name)
 	}
@@ -313,8 +335,10 @@ func opShapeError(action string, args map[string]any) string {
 	return ""
 }
 
-// SkillManage implements a local, path-fenced subset of official skill_manage.
-// Plugin/hub/bundled sources outside {HERMES_HOME}/skills are not written.
+// SkillManage mutates skills under official writable roots: local $HERMES_HOME/skills
+// or skills.create_dir for creates, and local/create_dir/external_dirs for edits.
+// Trusted project skills are not writable through this tool (official find omits them).
+// Plugin/hub install sources stay not-implemented.
 func SkillManage(args map[string]any, env Env) string {
 	if ops, ok := asOpList(args["operations"]); ok && args["operations"] != nil {
 		return skillManageBatch(ops, argString(args, "name", ""), env)
@@ -538,15 +562,21 @@ func createSkill(name, content, category string, env Env) string {
 	if existing := findSkill(env, name); existing != nil {
 		return skillManageErr("A skill named '"+name+"' already exists at "+existing.Dir+".", nil)
 	}
-	root := skillsDir(env)
+	root := skills.CreateBase(scanOptsFromEnv(env))
 	if root == "" {
 		return skillManageErr("Hermes home is not set; cannot create a skill.", nil)
 	}
 	skillDir := resolveNewSkillDir(env, name, category)
-	if msg := validateWithinDir(skillDir, root); msg != "" && dirExists(root) {
-		// new path may not exist yet; check parent
-		if msg := validateWithinDir(filepath.Dir(skillDir), root); msg != "" && filepath.Dir(skillDir) != root {
-			return skillManageErr(msg, nil)
+	// create_dir may not exist yet; lexical UnderRoot is the fence until mkdir.
+	if !skills.UnderRoot(skillDir, root) {
+		return skillManageErr("Path escapes allowed directory: "+skillDir+" is not inside "+root, nil)
+	}
+	if dirExists(root) {
+		if msg := validateWithinDir(skillDir, root); msg != "" && !strings.Contains(msg, "is not inside") {
+			// A dangling symlink at the target is still an escape; a missing path is OK.
+			if st, err := os.Lstat(skillDir); err == nil && st.Mode()&os.ModeSymlink != 0 {
+				return skillManageErr(msg, nil)
+			}
 		}
 	}
 	if err := os.MkdirAll(filepath.Dir(skillDir), 0o755); err != nil {

@@ -26,6 +26,11 @@ type Env struct {
 	// MCP dispatches mcp__<server>__<tool> names when a runtime is provided.
 	// Nil keeps official unknown-deferred typography. Oneshot auto-starts validated stdio only.
 	MCP MCPCaller
+	// SkillQuarantine is official is_quarantined_project_skill for trusted
+	// project SKILL.md files. Nil is fail-closed (every project skill is
+	// quarantined). Tests inject a hook; production leaves this nil unless a
+	// scanner is later ported.
+	SkillQuarantine func(skillMD string) bool
 }
 
 // MCPCaller is the optional MCP dispatch hook for tool_call.

@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode"
+
+	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
 
 const skillLookupHint = "Use a skill name or relative path within the skills directory."
@@ -70,8 +72,26 @@ func skillsDir(env Env) string {
 	return ""
 }
 
-// SkillView loads a local skill's SKILL.md or a contained linked file.
-// Plugin namespaces, preprocess, and deps install are deferred.
+func scanOptsFromEnv(env Env) skills.ScanOpts {
+	return skills.ScanOpts{
+		HermesHome: env.HermesHome,
+		Home:       env.Home,
+		Cwd:        env.Cwd,
+		Quarantine: env.SkillQuarantine,
+	}
+}
+
+func skillFailLocate(err *skills.LocateError) string {
+	extra := map[string]any{}
+	if err.Extra != nil {
+		extra = err.Extra
+	}
+	return skillFail(err.Message, extra)
+}
+
+// SkillView loads a skill's SKILL.md or a contained linked file from the official
+// search roots (trusted project, local, create_dir, external_dirs). Plugin namespaces,
+// preprocess, and deps install stay deferred.
 func SkillView(args map[string]any, env Env) string {
 	name := strings.TrimSpace(argString(args, "name", ""))
 	if name == "" {
@@ -84,29 +104,12 @@ func SkillView(args map[string]any, env Env) string {
 		return skillFail("Plugin-qualified skill names (plugin:skill) are not implemented yet in hermes-agent-go.",
 			map[string]any{"hint": skillLookupHint})
 	}
-	root := skillsDir(env)
-	if root == "" || !dirExists(root) {
-		return skillFail("Skills directory does not exist yet. It will be created on first install.", nil)
+	opts := scanOptsFromEnv(env)
+	loc, lerr := skills.Locate(opts, name, true)
+	if lerr != nil {
+		return skillFailLocate(lerr)
 	}
-	skillDir, skillMD, amb, errMsg := locateSkill(root, name)
-	if errMsg != "" {
-		return errMsg
-	}
-	if amb {
-		return skillFail("Skill name collision for '"+name+"': "+ambMsg(name),
-			map[string]any{"hint": "Pass the exact relative path instead of the bare name, or rename one of the colliding skills so each name is unique."})
-	}
-	if skillMD == "" {
-		avail := listSkillNames(root, 20)
-		return skillFail("Skill '"+name+"' not found.", map[string]any{
-			"available_skills": avail,
-			"hint":             "Use skills_list to see all available skills",
-		})
-	}
-	filePath := strings.TrimSpace(argString(args, "file_path", ""))
-	if filePath != "" {
-		return serveSkillFile(skillDir, filePath, name)
-	}
+	skillDir, skillMD := loc.Dir, loc.MD
 	content, err := os.ReadFile(skillMD)
 	if err != nil {
 		return skillFail("Failed to read skill '"+name+"': "+err.Error(), nil)
@@ -117,8 +120,19 @@ func SkillView(args map[string]any, env Env) string {
 	if skillName == "" {
 		skillName = filepath.Base(skillDir)
 	}
-	rel, _ := filepath.Rel(root, skillMD)
-	rel = filepath.ToSlash(rel)
+	// Offer-time environment/apps gates are bypassed on explicit load.
+	// Official skill_view still refuses a host-platform mismatch and a disabled skill.
+	front, _ := skills.ParseFrontmatter(text)
+	if !skills.MatchesPlatform(skills.SkillPlatforms(front), opts.Platform) {
+		return skillFail(skills.PlatformMessage(name), map[string]any{"readiness_status": skills.PlatformUnsupported})
+	}
+	if skills.IsDisabledName(opts, skillName, loc.RelativePath) {
+		return skillFail(skills.DisabledMessage(skillName), nil)
+	}
+	if filePath := strings.TrimSpace(argString(args, "file_path", "")); filePath != "" {
+		return serveSkillFile(skillDir, filePath, name)
+	}
+	rel := skills.ViewRelPath(skillMD, skillsDir(env))
 	linked := skillLinkedFiles(skillDir)
 	res := map[string]any{
 		"success":        true,
@@ -138,10 +152,6 @@ func SkillView(args map[string]any, env Env) string {
 		res["usage_hint"] = nil
 	}
 	return officialJSON(res)
-}
-
-func ambMsg(name string) string {
-	return "2 different skills share this name in the same skills directory tier; refusing to guess."
 }
 
 func dirExists(p string) bool {
@@ -370,21 +380,6 @@ func availableSkillFiles(skillDir string) map[string][]string {
 		return nil
 	})
 	return groups
-}
-
-func listSkillNames(root string, capN int) []string {
-	var names []string
-	_ = filepath.Walk(root, func(p string, info os.FileInfo, err error) error {
-		if err != nil || info == nil || info.IsDir() || info.Name() != "SKILL.md" {
-			return nil
-		}
-		names = append(names, filepath.Base(filepath.Dir(p)))
-		return nil
-	})
-	if len(names) > capN {
-		names = names[:capN]
-	}
-	return names
 }
 
 func parseFrontmatter(content string) map[string]string {
