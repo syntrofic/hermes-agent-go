@@ -36,7 +36,7 @@ func Patch(args map[string]any, env Env) string {
 		newS = ""
 	}
 	if oldS == "" {
-		return officialJSON(map[string]any{"error": "old_string is empty — nothing to match. Set old_string to the exact text to find."})
+		return officialJSON(map[string]any{"error": emptyOldStringError})
 	}
 	replaceAll := argBool(args, "replace_all", false)
 	g, errMsg := runWriteGuards(raw, newS, env, true)
@@ -54,8 +54,8 @@ func Patch(args map[string]any, env Env) string {
 	if strings.HasPrefix(content, "\ufeff") {
 		content = strings.TrimPrefix(content, "\ufeff")
 	}
-	newContent, count, ferr := exactFindAndReplace(content, oldS, newS, replaceAll)
-	if ferr != "" || count == 0 {
+	fres, notes := fuzzyFindAndReplaceNotes(content, oldS, newS, replaceAll)
+	if fres.Error != "" || fres.Count == 0 {
 		if isAlreadyApplied(content, oldS, newS) {
 			return officialJSON(map[string]any{
 				"success":   true,
@@ -63,12 +63,16 @@ func Patch(args map[string]any, env Env) string {
 				"note":      fmt.Sprintf(alreadyAppliedNote, raw),
 			})
 		}
-		msg := ferr
+		msg := fres.Error
 		if msg == "" {
 			msg = "Could not find match for old_string in " + g.Resolved
 		}
-		return officialJSON(map[string]any{"error": msg})
+		msg += formatNoMatchHint(msg, fres.Count, oldS, content)
+		out := map[string]any{"error": msg}
+		return officialJSON(out)
 	}
+	newContent, count := fres.Content, fres.Count
+	_ = count
 	if _, werr := atomicWriteFile(g.Expanded, []byte(newContent)); werr != nil {
 		return officialJSON(map[string]any{"error": "Failed to write changes: " + werr.Error()})
 	}
@@ -83,11 +87,23 @@ func Patch(args map[string]any, env Env) string {
 	} else {
 		st.recordBlindPatch(resolved)
 	}
-	return officialJSON(map[string]any{
+	noteParts := append([]string(nil), notes...)
+	if bn := boundaryNote([]string{fres.Strategy}); bn != "" {
+		noteParts = append(noteParts, bn)
+	}
+	res := map[string]any{
 		"success":        true,
 		"diff":           unifiedDiff(content, newContent, resolved),
 		"files_modified": []string{resolved},
-	})
+		"resolved_path":  resolved,
+	}
+	if len(noteParts) > 0 {
+		res["note"] = strings.Join(noteParts, "\n")
+	}
+	if fres.Strategy != "" && fres.Strategy != "exact" {
+		res["strategy"] = fres.Strategy
+	}
+	return officialJSON(res)
 }
 
 func patchShape(args map[string]any) string {
@@ -165,13 +181,6 @@ func formatMatchLocations(content, oldS string) string {
 		rows = append(rows, fmt.Sprintf("  ... and %d more", total-capN))
 	}
 	return strings.Join(rows, "\n")
-}
-
-func isAlreadyApplied(content, oldS, newS string) bool {
-	if newS == "" || len(strings.TrimSpace(newS)) < 8 || !strings.Contains(content, newS) {
-		return false
-	}
-	return oldS == newS || !strings.Contains(content, oldS)
 }
 
 func unifiedDiff(oldC, newC, path string) string {

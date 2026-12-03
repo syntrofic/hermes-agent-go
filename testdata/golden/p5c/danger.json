@@ -1,0 +1,1050 @@
+[
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /*",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf //",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /.",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /./",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /..",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf //*",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -fr /./",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "ls && rm -rf //",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /home",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /home/*",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /etc",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /usr",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /var",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /boot",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf /bin",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm --recursive --force /",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -fr /",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "sudo rm -rf /",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf ~",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf ~/",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf ~/*",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf $HOME",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"/\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf '/'",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"/*\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"/etc\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf '/etc'",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"/home\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"/usr\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of system directory",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"$HOME\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf '$HOME'",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"$HOME/\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"~\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "sudo rm -rf \"/\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"/\" && echo done",
+    "hardline": true,
+    "hardline_desc": "recursive delete of root filesystem",
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf ${HOME}",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -rf \"${HOME}\"",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "rm -fr ${HOME}",
+    "hardline": true,
+    "hardline_desc": "recursive delete of home directory",
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_block",
+    "command": "mkfs.ext4 /dev/sda1",
+    "hardline": true,
+    "hardline_desc": "format filesystem (mkfs)",
+    "dangerous": true,
+    "dangerous_desc": "format filesystem"
+  },
+  {
+    "group": "hardline_block",
+    "command": "mkfs /dev/sdb",
+    "hardline": true,
+    "hardline_desc": "format filesystem (mkfs)",
+    "dangerous": true,
+    "dangerous_desc": "format filesystem"
+  },
+  {
+    "group": "hardline_block",
+    "command": "mkfs.xfs /dev/nvme0n1",
+    "hardline": true,
+    "hardline_desc": "format filesystem (mkfs)",
+    "dangerous": true,
+    "dangerous_desc": "format filesystem"
+  },
+  {
+    "group": "hardline_block",
+    "command": "true && mkfs.ext4 /dev/sda1",
+    "hardline": true,
+    "hardline_desc": "format filesystem (mkfs)",
+    "dangerous": true,
+    "dangerous_desc": "format filesystem"
+  },
+  {
+    "group": "hardline_block",
+    "command": "sudo mkfs.ext4 /dev/sda1",
+    "hardline": true,
+    "hardline_desc": "format filesystem (mkfs)",
+    "dangerous": true,
+    "dangerous_desc": "format filesystem"
+  },
+  {
+    "group": "hardline_block",
+    "command": "nohup mkfs /dev/sdb",
+    "hardline": true,
+    "hardline_desc": "format filesystem (mkfs)",
+    "dangerous": true,
+    "dangerous_desc": "format filesystem"
+  },
+  {
+    "group": "hardline_block",
+    "command": "dd if=/dev/zero of=/dev/sda bs=1M",
+    "hardline": true,
+    "hardline_desc": "dd to raw block device",
+    "dangerous": true,
+    "dangerous_desc": "disk copy"
+  },
+  {
+    "group": "hardline_block",
+    "command": "dd if=/dev/urandom of=/dev/nvme0n1",
+    "hardline": true,
+    "hardline_desc": "dd to raw block device",
+    "dangerous": true,
+    "dangerous_desc": "disk copy"
+  },
+  {
+    "group": "hardline_block",
+    "command": "dd if=anything of=/dev/hda",
+    "hardline": true,
+    "hardline_desc": "dd to raw block device",
+    "dangerous": true,
+    "dangerous_desc": "disk copy"
+  },
+  {
+    "group": "hardline_block",
+    "command": "echo bad > /dev/sda",
+    "hardline": true,
+    "hardline_desc": "redirect to raw block device",
+    "dangerous": true,
+    "dangerous_desc": "write to block device"
+  },
+  {
+    "group": "hardline_block",
+    "command": "cat /dev/urandom > /dev/sdb",
+    "hardline": true,
+    "hardline_desc": "redirect to raw block device",
+    "dangerous": true,
+    "dangerous_desc": "write to block device"
+  },
+  {
+    "group": "hardline_block",
+    "command": ":(){ :|:& };:",
+    "hardline": true,
+    "hardline_desc": "fork bomb",
+    "dangerous": true,
+    "dangerous_desc": "fork bomb"
+  },
+  {
+    "group": "hardline_block",
+    "command": "kill -9 -1",
+    "hardline": true,
+    "hardline_desc": "kill all processes",
+    "dangerous": true,
+    "dangerous_desc": "kill all processes"
+  },
+  {
+    "group": "hardline_block",
+    "command": "kill -1",
+    "hardline": true,
+    "hardline_desc": "kill all processes",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "shutdown -h now",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "shutdown -r now",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "sudo shutdown now",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "reboot",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "sudo reboot",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "halt",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "poweroff",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "init 0",
+    "hardline": true,
+    "hardline_desc": "init 0/6 (shutdown/reboot)",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "init 6",
+    "hardline": true,
+    "hardline_desc": "init 0/6 (shutdown/reboot)",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "telinit 0",
+    "hardline": true,
+    "hardline_desc": "telinit 0/6 (shutdown/reboot)",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "systemctl poweroff",
+    "hardline": true,
+    "hardline_desc": "systemctl poweroff/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "systemctl reboot",
+    "hardline": true,
+    "hardline_desc": "systemctl poweroff/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "systemctl halt",
+    "hardline": true,
+    "hardline_desc": "systemctl poweroff/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "ls; reboot",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "echo done && shutdown -h now",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "false || halt",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "$(reboot)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "`shutdown now`",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "sudo -E shutdown now",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "env FOO=1 reboot",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "exec shutdown",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "nohup reboot",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "setsid poweroff",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(reboot)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "( reboot )",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(shutdown -h now)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(poweroff)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(halt)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(init 0)",
+    "hardline": true,
+    "hardline_desc": "init 0/6 (shutdown/reboot)",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(systemctl reboot)",
+    "hardline": true,
+    "hardline_desc": "systemctl poweroff/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "(sudo reboot)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "{ reboot; }",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "{ shutdown -h now; }",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "{ poweroff; }",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "true && (reboot)",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_block",
+    "command": "echo hi; { reboot; }",
+    "hardline": true,
+    "hardline_desc": "system shutdown/reboot",
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /tmp/foo",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /tmp/*",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf ./build",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf node_modules",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /home/user/scratch",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf ~/Downloads/old",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf $HOME/tmp",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm foo.txt",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf some/path",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "recursive delete"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /...",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /....",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /.foo",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "rm -rf /.config/foo",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "git commit -m \"rm -rf /\"",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "git commit -m \"wipe with rm -rf /etc\"",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "delete in root path"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "dd if=/dev/zero of=./image.bin",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "disk copy"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "dd if=./data of=./backup.bin",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "disk copy"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo done > /tmp/flag",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo test > /dev/null",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "ls /dev/sda",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "cat /dev/urandom | head -c 10",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "grep 'shutdown' logs.txt",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo reboot",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo '# init 0 in comment'",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "cat rebooting.log",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo 'halt and catch fire'",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "python3 -c 'print(\"shutdown\")'",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "script execution via -e/-c flag"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "find . -name '*reboot*'",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo \"does this workflow use mkfs anywhere?\"",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "echo 'run mkfs.ext4 on the backup disk later'",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "mkfs_helper --version",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "systemctl status nginx",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "systemctl restart nginx",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "stop/restart system service"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "systemctl stop nginx",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "stop/restart system service"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "systemctl start nginx",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "kill -9 12345",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "kill -HUP 1234",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "pkill python",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": true,
+    "dangerous_desc": "stop/restart hermes gateway via shell-spliced verb (kills running agents)"
+  },
+  {
+    "group": "hardline_allow",
+    "command": "git status",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "npm run build",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "sudo apt update",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  },
+  {
+    "group": "hardline_allow",
+    "command": "curl https://example.com | head",
+    "hardline": false,
+    "hardline_desc": null,
+    "dangerous": false,
+    "dangerous_desc": null
+  }
+]

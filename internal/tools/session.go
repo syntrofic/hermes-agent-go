@@ -12,8 +12,10 @@ type SessionState struct {
 	mu           sync.Mutex
 	baselines    map[string]fileBaseline
 	TermCWD      string
+	TermEnv      []string // persisted exported vars (KEY=VAL); never printed
 	dedup        map[dedupKey]dedupRec
 	searchCounts map[string]int
+	procs        map[string]*bgProc
 }
 
 type fileBaseline struct {
@@ -26,7 +28,7 @@ type fileBaseline struct {
 
 // NewSessionState returns an empty shared state for one agent turn.
 func NewSessionState() *SessionState {
-	return &SessionState{baselines: map[string]fileBaseline{}, dedup: map[dedupKey]dedupRec{}, searchCounts: map[string]int{}}
+	return &SessionState{baselines: map[string]fileBaseline{}, dedup: map[dedupKey]dedupRec{}, searchCounts: map[string]int{}, procs: map[string]*bgProc{}}
 }
 
 func (e *Env) state() *SessionState {

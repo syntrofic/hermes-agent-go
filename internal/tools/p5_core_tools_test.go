@@ -269,7 +269,7 @@ func TestPatchExactReplaceAndUniqueness(t *testing.T) {
 	// miss
 	got = Patch(map[string]any{"path": "p.txt", "old_string": "nope-not-here", "new_string": "x"}, env)
 	err, _ = asMap(t, got)["error"].(string)
-	if !strings.Contains(err, "Could not find match for old_string in ") {
+	if !strings.Contains(err, "Could not find a match for old_string in the file") {
 		t.Fatalf("miss %q", err)
 	}
 	// empty old_string
@@ -360,11 +360,16 @@ func TestTerminalGuards(t *testing.T) {
 	if m["status"] != "blocked" || !strings.Contains(m["error"].(string), "Blocked: workdir contains disallowed character") {
 		t.Fatalf("workdir %s", got)
 	}
-	// background not started
-	got = Terminal(map[string]any{"command": "echo should-not-run", "background": true}, env)
+	// background starts a tracked process (hardline still blocked below)
+	got = Terminal(map[string]any{"command": "echo p5c-bg", "background": true}, env)
 	m = asMap(t, got)
-	if m["status"] != "blocked" || !strings.Contains(m["error"].(string), "command was NOT started") {
-		t.Fatalf("bg %s", got)
+	if m["background"] != true || m["status"] != "running" || m["session_id"] == nil || m["session_id"] == "" {
+		t.Fatalf("bg start %s", got)
+	}
+	sid, _ := m["session_id"].(string)
+	waited := ProcessManage(map[string]any{"action": "wait", "session_id": sid, "timeout": 5}, env)
+	if !strings.Contains(asMap(t, waited)["output"].(string), "p5c-bg") {
+		t.Fatalf("bg wait %s", waited)
 	}
 	// timeout > 600 refused (not silently run, not auto-bg)
 	got = Terminal(map[string]any{"command": "echo should-not-run", "timeout": 601}, env)

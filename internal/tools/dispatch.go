@@ -173,6 +173,8 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return Patch(args, env)
 	case "terminal":
 		return Terminal(args, env)
+	case "process_manage":
+		return ProcessManage(args, env)
 	case "tool_describe":
 		return ToolDescribe(args)
 	case "tool_search":

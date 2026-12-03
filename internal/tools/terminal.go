@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -19,6 +20,7 @@ const (
 	foregroundMaxTimeout   = 600
 	terminalOutputMax      = 100_000
 	cwdMarkerPrefix        = "HERMES_GO_CWD:"
+	envMarkerPrefix        = "HERMES_GO_ENV:"
 )
 
 var workdirSafeASCII = map[rune]bool{}
@@ -45,9 +47,7 @@ func Terminal(args map[string]any, env Env) string {
 	if !ok {
 		return terminalBlocked("Invalid command: expected string, got "+typeName(cmdVal), "error")
 	}
-	if argBool(args, "background", false) {
-		return terminalBlocked("background=true is not implemented yet in hermes-agent-go; the command was NOT started. Re-run as a foreground command or wait for process_manage support.", "blocked")
-	}
+	background := argBool(args, "background", false)
 	if argBool(args, "pty", false) {
 		return terminalBlocked("pty=true is not implemented yet in hermes-agent-go; the command was NOT started.", "blocked")
 	}
@@ -98,13 +98,27 @@ func Terminal(args map[string]any, env Env) string {
 			return terminalBlocked("workdir is not a directory: "+cwd, "error")
 		}
 	}
+	extraEnv := env.state().termEnvCopy()
+	if background {
+		p, err := startBackground(command, cwd, env, extraEnv)
+		if err != nil {
+			return officialJSON(map[string]any{"output": "", "exit_code": 1, "error": "Failed to start background process: " + err.Error(), "status": "error"})
+		}
+		return officialJSON(map[string]any{
+			"session_id": p.ID,
+			"status":     "running",
+			"background": true,
+			"output":     "",
+			"cwd":        cwd,
+		})
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(timeout)*time.Second)
 	defer cancel()
-	script := command + "\nprintf '\\n" + cwdMarkerPrefix + "%s\\n' \"$PWD\""
+	script := command + "\nprintf '\\n" + cwdMarkerPrefix + "%s\\n' \"$PWD\"\nprintf '" + envMarkerPrefix + "\\n'\ndeclare -px 2>/dev/null || true"
 	shell, shellArgs := terminalShell(script)
 	c := exec.CommandContext(ctx, shell, shellArgs...)
 	c.Dir = cwd
-	c.Env = os.Environ()
+	c.Env = mergeTermEnv(extraEnv)
 	c.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	var stdout, stderr bytes.Buffer
 	c.Stdout = &stdout
@@ -125,15 +139,12 @@ func Terminal(args map[string]any, env Env) string {
 	}
 	out := mergeOut(stdout.Bytes(), stderr.Bytes())
 	observed := cwd
-	if i := strings.LastIndex(out, "\n"+cwdMarkerPrefix); i >= 0 {
-		rest := out[i+1+len(cwdMarkerPrefix):]
-		rest = strings.TrimSpace(strings.Split(rest, "\n")[0])
-		if rest != "" && filepath.IsAbs(rest) {
-			observed = rest
-		}
-		out = strings.TrimSuffix(out[:i], "\n")
-	} else if strings.HasPrefix(out, cwdMarkerPrefix) {
-		out = ""
+	out, observedCWD, envBlock := splitTerminalTrailers(out)
+	if observedCWD != "" && filepath.IsAbs(observedCWD) {
+		observed = observedCWD
+	}
+	if envBlock != "" {
+		env.state().setTermEnv(parseDeclareX(envBlock))
 	}
 	out, truncated := capOutput(out)
 	exitCode := 0
@@ -233,4 +244,124 @@ func terminalBlocked(errorText, status string) string {
 		"error":     errorText,
 		"status":    status,
 	})
+}
+
+var skipPersistKeys = map[string]bool{
+	"PWD": true, "OLDPWD": true, "SHLVL": true, "_": true, "PPID": true,
+	"BASH_FUNC": true,
+}
+
+func splitTerminalTrailers(out string) (body, cwd string, envBlock string) {
+	markers := []string{cwdMarkerPrefix, envMarkerPrefix}
+	cut := -1
+	for _, m := range markers {
+		if i := strings.LastIndex(out, "\n"+m); i >= 0 && (cut < 0 || i < cut) {
+			cut = i
+		} else if strings.HasPrefix(out, m) && (cut < 0 || 0 < cut) {
+			cut = 0
+		}
+	}
+	if cut < 0 {
+		return out, "", ""
+	}
+	trailer := out
+	if cut == 0 {
+		body = ""
+		trailer = out
+	} else {
+		body = strings.TrimSuffix(out[:cut], "\n")
+		trailer = out[cut+1:]
+	}
+	for _, line := range strings.Split(trailer, "\n") {
+		if strings.HasPrefix(line, cwdMarkerPrefix) {
+			cwd = strings.TrimSpace(strings.TrimPrefix(line, cwdMarkerPrefix))
+			continue
+		}
+		if strings.HasPrefix(line, envMarkerPrefix) {
+			// remainder of trailer after this line is declare -px
+			idx := strings.Index(trailer, envMarkerPrefix)
+			rest := trailer[idx+len(envMarkerPrefix):]
+			if strings.HasPrefix(rest, "\n") {
+				rest = rest[1:]
+			}
+			envBlock = rest
+			break
+		}
+	}
+	return body, cwd, envBlock
+}
+
+func mergeTermEnv(extra []string) []string {
+	base := os.Environ()
+	if len(extra) == 0 {
+		return base
+	}
+	idx := map[string]int{}
+	for i, kv := range base {
+		k, _, ok := strings.Cut(kv, "=")
+		if ok {
+			idx[k] = i
+		}
+	}
+	out := append([]string(nil), base...)
+	for _, kv := range extra {
+		k, _, ok := strings.Cut(kv, "=")
+		if !ok {
+			continue
+		}
+		if i, seen := idx[k]; seen {
+			out[i] = kv
+		} else {
+			idx[k] = len(out)
+			out = append(out, kv)
+		}
+	}
+	return out
+}
+
+func parseDeclareX(block string) []string {
+	var out []string
+	for _, line := range strings.Split(block, "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "declare -x ") {
+			continue
+		}
+		rest := strings.TrimPrefix(line, "declare -x ")
+		key, val, ok := strings.Cut(rest, "=")
+		if !ok || key == "" || skipPersistKeys[key] || strings.HasPrefix(key, "HERMES_GO_") || strings.HasPrefix(key, "BASH_") {
+			continue
+		}
+		val = strings.TrimSpace(val)
+		if len(val) >= 2 && val[0] == '"' && val[len(val)-1] == '"' {
+			if u, err := strconvUnquote(val); err == nil {
+				val = u
+			} else {
+				val = val[1 : len(val)-1]
+			}
+		}
+		out = append(out, key+"="+val)
+	}
+	return out
+}
+
+func strconvUnquote(s string) (string, error) {
+	return strconv.Unquote(s)
+}
+
+func (s *SessionState) termEnvCopy() []string {
+	if s == nil {
+		return nil
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]string(nil), s.TermEnv...)
+}
+
+func (s *SessionState) setTermEnv(env []string) {
+	if s == nil {
+		return
+	}
+	s.mu.Lock()
+	s.TermEnv = env
+	s.mu.Unlock()
 }
