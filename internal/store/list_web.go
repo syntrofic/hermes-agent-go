@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
 // Official GET /api/sessions query typography (hermes_cli.web_routers.sessions).
@@ -384,5 +386,125 @@ func asTruthy(v any) bool {
 		return t != 0
 	default:
 		return false
+	}
+}
+
+// SessionNotFound is official GET /api/sessions/{id} 404 typography.
+const SessionNotFound = "Session not found"
+
+var dashboardFlagInts = map[string]bool{
+	"expiry_finalized": true,
+	"archived":         true,
+	"auto_archived":    true,
+	"pinned":           true,
+	"hidden":           true,
+}
+
+// GetDashboardSession is official GET /api/sessions/{session_id} typography:
+// resolve_id (exact, else a unique prefix), then as_session_row plus profile
+// stamps. Flags stay 0/1 ints (not the list endpoint's JSON booleans). Does
+// not write. Cron scheduler_owned stamping is leftover.
+func (db *DB) GetDashboardSession(ref, profile string) (*pyval.Map, bool, error) {
+	id, ok, err := db.ResolveID(ref)
+	if err != nil || !ok {
+		return nil, false, err
+	}
+	rows, err := db.SQL.Query(`SELECT s.* FROM sessions s WHERE s.id = ?`, id)
+	if err != nil {
+		return nil, false, err
+	}
+	defer rows.Close()
+	if !rows.Next() {
+		return nil, false, rows.Err()
+	}
+	cols, err := rows.Columns()
+	if err != nil {
+		return nil, false, err
+	}
+	raw := make([]any, len(cols))
+	ptrs := make([]any, len(cols))
+	for i := range raw {
+		ptrs[i] = &raw[i]
+	}
+	if err := rows.Scan(ptrs...); err != nil {
+		return nil, false, err
+	}
+	cells := map[string]any{}
+	for i, name := range cols {
+		cells[name] = sqlValue(raw[i])
+	}
+	if profile == "" {
+		profile = DashboardDefaultProfile
+	}
+	return decorateDashboardDetail(cells, profile), true, rows.Err()
+}
+
+func decorateDashboardDetail(cells map[string]any, profile string) *pyval.Map {
+	out := pyval.NewMap()
+	for _, col := range dashboardSessionColumns {
+		v, ok := cells[col]
+		if !ok {
+			out.Set(col, nil)
+			continue
+		}
+		if dashboardFlagInts[col] {
+			out.Set(col, officialFlagInt(v))
+			continue
+		}
+		out.Set(col, v)
+	}
+	for _, key := range []string{"_reset_from", "_branched_from"} {
+		if v, ok := dashboardModelConfigMarker(cells["model_config"], key); ok {
+			out.Set(key, v)
+		}
+	}
+	out.Set("profile", profile)
+	out.Set("is_default_profile", profile == DashboardDefaultProfile)
+	return out
+}
+
+func officialFlagInt(v any) int64 {
+	if asTruthy(v) {
+		return 1
+	}
+	return 0
+}
+
+func dashboardModelConfigMarker(raw any, key string) (any, bool) {
+	text, ok := raw.(string)
+	if !ok || text == "" {
+		return nil, false
+	}
+	v, err := pyval.FromJSON([]byte(text))
+	if err != nil {
+		return nil, false
+	}
+	m, ok := v.(*pyval.Map)
+	if !ok {
+		return nil, false
+	}
+	val, present := m.Get(key)
+	if !present || !markerPresent(val) {
+		return nil, false
+	}
+	return val, true
+}
+
+func markerPresent(v any) bool {
+	switch t := v.(type) {
+	case nil:
+		return false
+	case bool:
+		return t
+	case string:
+		return t != ""
+	case int64:
+		return t != 0
+	case int:
+		return t != 0
+	case float64:
+		return t != 0
+	default:
+		return true
 	}
 }

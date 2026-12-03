@@ -2,6 +2,7 @@ package server
 
 import (
 	"net/http"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -146,4 +147,61 @@ func fastapiGE(loc string, input, ge int) map[string]any {
 		"msg": "Input should be greater than or equal to " + strconv.Itoa(ge), "input": input,
 		"ctx": map[string]any{"ge": ge},
 	}}}
+}
+
+// Official GET /api/sessions/{session_id} typography (manage_router.get_session_detail).
+// Token-gated; 404 is "Session not found"; missing/empty state.db is the same
+// 503 typography as the list and does not create the file. Writes stay
+// unimplemented so a serve cannot trigger a model.
+
+func (s *Server) handleSessionDetail(w http.ResponseWriter, r *http.Request) {
+	if !s.requireToken(w, r) {
+		return
+	}
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
+		writeJSON(w, errStatus, errBody)
+		return
+	}
+	path := store.DefaultPath(home.Dir())
+	if !store.InitializedSessionStore(path) {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
+		return
+	}
+	db, err := store.OpenReadOnly(path)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
+		return
+	}
+	defer db.Close()
+	row, ok, err := db.GetDashboardSession(r.PathValue("session_id"), servingProfileName())
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
+		return
+	}
+	if !ok {
+		writeJSON(w, http.StatusNotFound, map[string]string{"detail": store.SessionNotFound})
+		return
+	}
+	body, err := compactJSON(row)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
+		return
+	}
+	writeRawJSON(w, http.StatusOK, body)
+}
+
+func servingProfileName() string {
+	dir := home.Dir()
+	if dir == "" {
+		return store.DashboardDefaultProfile
+	}
+	norm := filepath.Clean(dir)
+	if filepath.Base(filepath.Dir(norm)) == "profiles" {
+		return filepath.Base(norm)
+	}
+	return store.DashboardDefaultProfile
 }
