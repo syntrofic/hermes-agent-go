@@ -107,7 +107,6 @@ func TestGatewayLifecycleCommandsStayExit70(t *testing.T) {
 		{"gateway", "enroll"},
 		{"gateway", "migrate"},
 		{"status", "--deep"},
-		{"status", "--full"},
 		{"gateway", "status", "--deep"},
 	} {
 		code, so, se := run(args...)

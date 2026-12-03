@@ -31,11 +31,15 @@ func cmdGatewayList(c *Ctx) int {
 }
 
 func cmdAgentStatus(c *Ctx) int {
-	if boolArg(c, "deep") || boolArg(c, "full") {
+	if boolArg(c, "deep") {
 		// Official --deep dials OpenRouter with the live API key and probes
-		// 127.0.0.1:18789; --full includes that section plus credential rows.
-		fmt.Fprintln(c.Stderr, "hermes status --full/--deep: not implemented yet in hermes-agent-go (see PARITY.md)")
+		// 127.0.0.1:18789 (and may dump journalctl via other paths).
+		fmt.Fprintln(c.Stderr, "hermes status --deep: not implemented yet in hermes-agent-go (see PARITY.md)")
 		return 70
+	}
+	if boolArg(c, "full") {
+		fmt.Fprint(c.Stdout, gateway.FormatFullStatus(gateway.CollectFullStatus()))
+		return 0
 	}
 	snap := gateway.ProbeHome(home.Dir())
 	text := "stopped"
