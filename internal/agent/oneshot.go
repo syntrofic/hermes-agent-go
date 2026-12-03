@@ -98,6 +98,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 			Home:       userHome,
 			HermesHome: home.Dir(),
 			ValidNames: toolNames,
+			State:      tools.NewSessionState(),
 		},
 		ValidNames: toolNames,
 	})

@@ -139,7 +139,7 @@ func TestLoopUnknownAndUnimplementedThenFinal(t *testing.T) {
 			w.Header().Set("Content-Type", "text/event-stream")
 			chunk, _ := json.Marshal(map[string]any{"choices": []any{map[string]any{"delta": map[string]any{"tool_calls": []any{
 				map[string]any{"index": 0, "id": "c0", "type": "function", "function": map[string]any{"name": "web_searc", "arguments": "{}"}},
-				map[string]any{"index": 1, "id": "c1", "type": "function", "function": map[string]any{"name": "terminal", "arguments": `{"command":"pwd"}`}},
+				map[string]any{"index": 1, "id": "c1", "type": "function", "function": map[string]any{"name": "web_search", "arguments": `{"query":"x"}`}},
 			}}, "finish_reason": "tool_calls"}}})
 			_, _ = io.WriteString(w, "data: "+string(chunk)+"\n\ndata: [DONE]\n\n")
 			return
@@ -166,7 +166,7 @@ func TestLoopUnknownAndUnimplementedThenFinal(t *testing.T) {
 		if mm["name"] == "web_searc" {
 			unknown = c
 		}
-		if mm["name"] == "terminal" {
+		if mm["name"] == "web_search" {
 			unimp = c
 		}
 	}

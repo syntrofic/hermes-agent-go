@@ -62,11 +62,12 @@ func ReadFile(args map[string]any, env Env) string {
 	if !st.Mode().IsRegular() {
 		return officialJSON(map[string]any{"error": fmt.Sprintf("Not a regular file: %s", rawPath)})
 	}
-	return readTextFile(path, offset, limit, st.Size())
+	return readTextFile(path, offset, limit, st.Size(), env)
 }
 
-func readTextFile(path string, offset, limit int, fileSize int64) string {
+func readTextFile(path string, offset, limit int, fileSize int64, env Env) string {
 	if fileSize == 0 {
+		recordFullRead(path, env, 0)
 		return officialJSON(map[string]any{
 			"content": "", "total_lines": 0, "file_size": 0,
 			"hint": "File is empty (0 bytes).",
@@ -149,7 +150,23 @@ func readTextFile(path string, offset, limit int, fileSize int64) string {
 		// already handled by splitLines (no phantom last line)
 	}
 	_ = endsNL
+	if !truncated && start == 1 && end == total {
+		recordFullRead(path, env, fileSize)
+	}
 	return officialJSON(out)
+}
+
+func recordFullRead(path string, env Env, fileSize int64) {
+	sum := ""
+	var mtime int64
+	if st, err := os.Stat(path); err == nil {
+		mtime = st.ModTime().UnixNano()
+	}
+	if b, err := os.ReadFile(path); err == nil {
+		sum = sha256Hex(b)
+		fileSize = int64(len(b))
+	}
+	env.state().recordFull(resolveExistingOrJoin(path), fileSize, mtime, sum)
 }
 
 func splitLines(text string) []string {

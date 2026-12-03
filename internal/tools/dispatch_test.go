@@ -107,8 +107,8 @@ func TestToolDescribeAndSkillsList(t *testing.T) {
 
 func TestDispatchUnimplementedAndUnknown(t *testing.T) {
 	env := Env{ValidNames: DefaultOneshotNames}
-	got := Dispatch("terminal", `{"command":"echo hi"}`, env)
-	if !strings.Contains(got, "not implemented yet") || !strings.Contains(got, "terminal") {
+	got := Dispatch("web_search", `{"query":"hi"}`, env)
+	if !strings.Contains(got, "not implemented yet") || !strings.Contains(got, "web_search") {
 		t.Fatalf("unimplemented %q", got)
 	}
 	got = Dispatch("not_a_tool", `{}`, env)

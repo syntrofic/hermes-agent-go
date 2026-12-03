@@ -47,6 +47,9 @@ func RunLoop(ctx context.Context, opts LoopOpts) (LoopResult, error) {
 	if len(env.ValidNames) == 0 {
 		env.ValidNames = valid
 	}
+	if env.State == nil {
+		env.State = tools.NewSessionState()
+	}
 
 	var apiCalls int
 	for apiCalls < maxTurns {

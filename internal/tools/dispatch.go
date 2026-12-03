@@ -19,6 +19,10 @@ const MaxIterationsSummaryRequest = "You've reached the maximum number of tool-c
 type Env struct {
 	Cwd, Home, HermesHome string
 	ValidNames            []string
+	TaskID                string
+	Yolo                  bool
+	// State is shared across tool calls in one loop (write baselines, terminal cwd).
+	State *SessionState
 }
 
 // NotImplementedResult is the tool-result body for a known but unported tool.
@@ -163,6 +167,12 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return ReadFile(args, env)
 	case "search_files":
 		return SearchFiles(args, env)
+	case "write_file":
+		return WriteFile(args, env)
+	case "patch":
+		return Patch(args, env)
+	case "terminal":
+		return Terminal(args, env)
 	case "tool_describe":
 		return ToolDescribe(args)
 	case "tool_search":
