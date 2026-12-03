@@ -6,7 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
@@ -22,10 +21,6 @@ func (s *Server) handleSessionSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
-		writeJSON(w, errStatus, errBody)
 		return
 	}
 	q := r.URL.Query().Get("q")
@@ -45,7 +40,12 @@ func (s *Server) handleSessionSearch(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := store.DefaultPath(home.Dir())
+	scope, errStatus, errBody := resolveSessionProfile(r)
+	if errBody != nil {
+		writeJSON(w, errStatus, errBody)
+		return
+	}
+	path := dashboardStorePath(scope)
 	if !store.InitializedSessionStore(path) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
 		return
@@ -62,7 +62,7 @@ func (s *Server) handleSessionSearch(w http.ResponseWriter, r *http.Request) {
 		Source:         strings.TrimSpace(r.URL.Query().Get("source")),
 		Sources:        store.CSVList(r.URL.Query().Get("sources")),
 		ExcludeSources: store.CSVList(r.URL.Query().Get("exclude_sources")),
-		Profile:        servingProfileName(),
+		Profile:        scope.Name,
 		Now:            float64(time.Now().UnixNano()) / 1e9,
 	})
 	if err != nil {

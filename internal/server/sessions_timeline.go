@@ -4,7 +4,6 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
 
@@ -22,16 +21,17 @@ func (s *Server) handleSessionTimeline(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
-		writeJSON(w, errStatus, errBody)
-		return
-	}
 	opts, errStatus, errBody := parseSessionTimelineQuery(r)
 	if errBody != nil {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := store.DefaultPath(home.Dir())
+	scope, errStatus, errBody := resolveSessionProfile(r)
+	if errBody != nil {
+		writeJSON(w, errStatus, errBody)
+		return
+	}
+	path := dashboardStorePath(scope)
 	if !store.InitializedSessionStore(path) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
 		return
@@ -42,7 +42,7 @@ func (s *Server) handleSessionTimeline(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer db.Close()
-	opts.Profile = servingProfileName()
+	opts.Profile = scope.Name
 	page, ok, err := db.GetDashboardSessionTimeline(r.PathValue("session_id"), opts)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})

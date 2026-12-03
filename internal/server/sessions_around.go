@@ -4,7 +4,6 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
 
@@ -23,16 +22,17 @@ func (s *Server) handleSessionMessagesAround(w http.ResponseWriter, r *http.Requ
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
-		writeJSON(w, errStatus, errBody)
-		return
-	}
 	rowID, limit, errStatus, errBody := parseSessionAroundQuery(r)
 	if errBody != nil {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := store.DefaultPath(home.Dir())
+	scope, errStatus, errBody := resolveSessionProfile(r)
+	if errBody != nil {
+		writeJSON(w, errStatus, errBody)
+		return
+	}
+	path := dashboardStorePath(scope)
 	if !store.InitializedSessionStore(path) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
 		return
@@ -43,7 +43,7 @@ func (s *Server) handleSessionMessagesAround(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	defer db.Close()
-	page, foundSession, foundPrompt, err := db.GetDashboardPromptPage(r.PathValue("session_id"), rowID, limit, servingProfileName(), home.Dir())
+	page, foundSession, foundPrompt, err := db.GetDashboardPromptPage(r.PathValue("session_id"), rowID, limit, scope.Name, scope.Home)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
 		return

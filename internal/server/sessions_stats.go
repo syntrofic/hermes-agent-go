@@ -3,7 +3,6 @@ package server
 import (
 	"net/http"
 
-	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
 
@@ -19,11 +18,12 @@ func (s *Server) handleSessionStats(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
+	scope, errStatus, errBody := resolveSessionProfile(r)
+	if errBody != nil {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := store.DefaultPath(home.Dir())
+	path := dashboardStorePath(scope)
 	if !store.InitializedSessionStore(path) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
 		return

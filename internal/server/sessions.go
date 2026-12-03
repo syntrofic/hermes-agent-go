@@ -28,7 +28,13 @@ func (s *Server) handleSessions(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := store.DefaultPath(home.Dir())
+	scope, errStatus, errBody := resolveSessionProfile(r)
+	if errBody != nil {
+		writeJSON(w, errStatus, errBody)
+		return
+	}
+	opts.Profile = scope.Name
+	path := dashboardStorePath(scope)
 	if !store.InitializedSessionStore(path) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
 		return
@@ -162,11 +168,12 @@ func (s *Server) handleSessionDetail(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
+	scope, errStatus, errBody := resolveSessionProfile(r)
+	if errBody != nil {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := store.DefaultPath(home.Dir())
+	path := dashboardStorePath(scope)
 	if !store.InitializedSessionStore(path) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"detail": store.SessionStoreUninitialized})
 		return
@@ -177,7 +184,7 @@ func (s *Server) handleSessionDetail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer db.Close()
-	row, ok, err := db.GetDashboardSession(r.PathValue("session_id"), servingProfileName())
+	row, ok, err := db.GetDashboardSession(r.PathValue("session_id"), scope.Name)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"detail": "Internal server error"})
 		return

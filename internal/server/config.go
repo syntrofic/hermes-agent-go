@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"unicode/utf8"
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
-	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -33,11 +33,12 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	if errStatus, errBody := refuseOtherProfile(r); errBody != nil {
+	scope, errStatus, errBody := resolveConfigProfile(r)
+	if errBody != nil {
 		writeJSON(w, errStatus, errBody)
 		return
 	}
-	path := home.ConfigPath()
+	path := filepath.Join(scope.Home, "config.yaml")
 	var raw *pyval.Map
 	if includeDefaults {
 		cfg, err := config.Load(path)
@@ -113,17 +114,6 @@ func fastapiMissing(field string) map[string]any {
 			},
 		},
 	}
-}
-
-// refuseOtherProfile keeps this slice on the process HERMES_HOME.
-// Official None/""/"current" are the current profile; serving another
-// profile's home is leftover (must not read a real ~/.hermes).
-func refuseOtherProfile(r *http.Request) (int, any) {
-	name := strings.TrimSpace(r.URL.Query().Get("profile"))
-	if name == "" || strings.EqualFold(name, "current") {
-		return 0, nil
-	}
-	return http.StatusNotFound, map[string]string{"detail": "Profile '" + name + "' does not exist."}
 }
 
 func compactJSON(v any) ([]byte, error) {
