@@ -2,6 +2,7 @@ package acp
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/store"
@@ -41,6 +42,13 @@ type sessionUpdateEvent struct {
 	Status        string         `json:"status,omitempty"`
 	RawInput      any            `json:"rawInput,omitempty"`
 	RawOutput     any            `json:"rawOutput,omitempty"`
+	Entries       []planEntry    `json:"entries,omitempty"`
+}
+
+type planEntry struct {
+	Content  string `json:"content"`
+	Priority string `json:"priority"`
+	Status   string `json:"status"`
 }
 
 type textBlock struct {
@@ -55,7 +63,8 @@ type sessionUpdateParams struct {
 
 func replayHistory(msgs []store.Message) []sessionUpdateEvent {
 	// Official _history_replay_updates: user/assistant text (compaction _meta),
-	// content_refused ask+notice, assistant thoughts, tool_call start/complete.
+	// content_refused ask+notice, assistant thoughts, tool_call start/complete
+	// (todo results also re-emit the plan).
 	var out []sessionUpdateEvent
 	active := map[string]toolCall{}
 	for _, m := range msgs {
@@ -92,6 +101,11 @@ func replayHistory(msgs []store.Message) []sessionUpdateEvent {
 				continue
 			}
 			out = append(out, toolComplete(id, name, m.Content, args))
+			if name == "todo" {
+				if ev, ok := planUpdateFromTodoResult(m.Content); ok {
+					out = append(out, ev)
+				}
+			}
 		}
 	}
 	return out
@@ -307,15 +321,190 @@ func toolStart(tc toolCall) sessionUpdateEvent {
 		Title:         tc.name, // official title is name when the preview is empty
 		Kind:          toolKind(tc.name),
 	}
+	if tc.name == "todo" {
+		ev.Content = toolContentText(startTodo(tc.args))
+		return ev
+	}
+	if isPolishedTool(tc.name) {
+		if len(tc.args) > 0 {
+			blob, _ := json.Marshal(tc.args)
+			ev.Content = toolContentText(truncateText(string(blob), 1200))
+		}
+		return ev
+	}
 	if len(tc.args) > 0 {
 		// Official unknown-tool path: echo arguments as content and raw_input.
 		blob, _ := json.Marshal(tc.args)
-		ev.Content = []any{
-			map[string]any{"type": "content", "content": textBlock{Type: "text", Text: string(blob)}},
-		}
+		ev.Content = toolContentText(string(blob))
 		ev.RawInput = tc.args
 	}
 	return ev
+}
+
+func toolContentText(text string) []any {
+	return []any{map[string]any{"type": "content", "content": textBlock{Type: "text", Text: text}}}
+}
+
+func truncateText(s string, limit int) string {
+	if limit <= 0 || len(s) <= limit {
+		return s
+	}
+	return s[:limit]
+}
+
+func startTodo(args map[string]any) string {
+	items, ok := args["todos"].([]any)
+	if !ok {
+		return "Reading todo list"
+	}
+	lines := []string{"Updating todo list", ""}
+	shown := 0
+	for _, item := range items {
+		if shown >= 8 {
+			break
+		}
+		m, ok := item.(map[string]any)
+		if !ok {
+			continue
+		}
+		status := "pending"
+		if s, ok := m["status"].(string); ok && s != "" {
+			status = s
+		}
+		content := firstString(m, "content", "id")
+		lines = append(lines, "- "+status+": "+content)
+		shown++
+	}
+	if len(items) > 8 {
+		lines = append(lines, fmt.Sprintf("... %d more", len(items)-8))
+	}
+	return strings.Join(lines, "\n")
+}
+
+func formatTodoResult(result string) (string, bool) {
+	data, ok := jsonObject(result)
+	if !ok {
+		return "", false
+	}
+	raw, ok := data["todos"].([]any)
+	if !ok {
+		return "", false
+	}
+	icon := map[string]string{"completed": "✅", "in_progress": "🔄", "pending": "⏳", "cancelled": "✗"}
+	todos := make([]map[string]any, 0, len(raw))
+	byID := map[string]map[string]any{}
+	for _, item := range raw {
+		m, ok := item.(map[string]any)
+		if !ok {
+			continue
+		}
+		todos = append(todos, m)
+		if id := fmt.Sprint(m["id"]); id != "" && id != "<nil>" {
+			byID[id] = m
+		}
+	}
+	lines := []string{"**Todo list**", ""}
+	for _, item := range todos {
+		content := firstString(item, "content", "id")
+		if content == "" {
+			continue
+		}
+		status, _ := item["status"].(string)
+		if status == "" {
+			status = "pending"
+		}
+		mark, ok := icon[status]
+		if !ok {
+			mark = "•"
+		}
+		indent := strings.Repeat("  ", todoDepth(item, byID))
+		lines = append(lines, indent+"- "+mark+" "+content)
+	}
+	if summary, ok := data["summary"].(map[string]any); ok && len(summary) > 0 {
+		cancelled := jsonNumber(summary["cancelled"])
+		progress := fmt.Sprintf("%g completed, %g in progress, %g pending",
+			jsonNumber(summary["completed"]), jsonNumber(summary["in_progress"]), jsonNumber(summary["pending"]))
+		if cancelled != 0 {
+			progress += fmt.Sprintf(", %g cancelled", cancelled)
+		}
+		lines = append(lines, "", "**Progress:** "+progress)
+	}
+	return strings.Join(lines, "\n"), true
+}
+
+func todoDepth(item map[string]any, byID map[string]map[string]any) int {
+	depth := 0
+	seen := map[string]bool{}
+	cur := item
+	for depth < 4 {
+		parent := strings.TrimSpace(fmt.Sprint(cur["parent"]))
+		if parent == "" || parent == "<nil>" || seen[parent] {
+			break
+		}
+		next, ok := byID[parent]
+		if !ok {
+			break
+		}
+		seen[parent] = true
+		depth++
+		cur = next
+	}
+	return depth
+}
+
+func jsonObject(s string) (map[string]any, bool) {
+	var data map[string]any
+	if json.Unmarshal([]byte(s), &data) != nil || data == nil {
+		return nil, false
+	}
+	return data, true
+}
+
+func jsonNumber(v any) float64 {
+	switch n := v.(type) {
+	case float64:
+		return n
+	case int:
+		return float64(n)
+	default:
+		return 0
+	}
+}
+
+func planUpdateFromTodoResult(result string) (sessionUpdateEvent, bool) {
+	data, ok := jsonObject(result)
+	if !ok {
+		return sessionUpdateEvent{}, false
+	}
+	raw, ok := data["todos"].([]any)
+	if !ok {
+		return sessionUpdateEvent{}, false
+	}
+	statusMap := map[string]string{"pending": "pending", "in_progress": "in_progress", "completed": "completed", "cancelled": "completed"}
+	var entries []planEntry
+	for _, item := range raw {
+		m, ok := item.(map[string]any)
+		if !ok {
+			continue
+		}
+		content := firstString(m, "content", "id")
+		if content == "" {
+			continue
+		}
+		rawStatus := "pending"
+		if s, ok := m["status"].(string); ok && strings.TrimSpace(s) != "" {
+			rawStatus = strings.TrimSpace(s)
+		}
+		if rawStatus == "cancelled" {
+			content = "[cancelled] " + content
+		}
+		status, ok := statusMap[rawStatus]
+		if !ok {
+			status = "pending"
+		}
+		entries = append(entries, planEntry{Content: content, Priority: "medium", Status: status})
+	}
+	return sessionUpdateEvent{SessionUpdate: "plan", Entries: entries}, true
 }
 
 func toolComplete(id, name, result string, args map[string]any) sessionUpdateEvent {
@@ -325,6 +514,13 @@ func toolComplete(id, name, result string, args map[string]any) sessionUpdateEve
 		ToolCallID:    id,
 		Kind:          toolKind(name),
 		Status:        "completed",
+	}
+	if name == "todo" {
+		if text, ok := formatTodoResult(result); ok {
+			ev.Content = toolContentText(text)
+		} else if strings.TrimSpace(result) != "" {
+			ev.Content = toolContentText(truncateText(result, 1200))
+		}
 	}
 	if strings.TrimSpace(result) != "" {
 		// Official raw_output is omitted for polished tools or structured JSON;

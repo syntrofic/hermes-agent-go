@@ -43,6 +43,10 @@ type Message struct {
 	CompressedSummary bool
 	Active            bool
 	Compacted         bool
+	MessageUID        string
+	AbsorbedUIDs      string
+	DisplayOrder      int64
+	HasDisplayOrder   bool
 }
 
 // CreateSession inserts a new session row. Empty ID is filled with a UUID.

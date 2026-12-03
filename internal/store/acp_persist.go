@@ -6,14 +6,108 @@ import (
 	"strings"
 )
 
-// ReopenSession is the core of official sessions.reopen: clear ended_at /
-// end_reason so a later load can resume the row. Queue-row retirement,
-// legacy _reset_from freezing, and auto-archive unarchive stay leftover.
+// QueuedPromptMetadataKey is official QUEUED_PROMPT_METADATA_KEY.
+const QueuedPromptMetadataKey = "_queued_prompt"
+
+const resetEndReasonsSQL = "'session_reset', 'session_switch', 'idle', 'daily', 'suspended', 'resume_pending_expired'"
+
+func jsonExtract(column, path string) string {
+	return "json_extract(CASE WHEN json_valid(" + column + ") THEN " + column + " ELSE '{}' END, '" + path + "')"
+}
+
+// ReopenSession is official sessions.reopen: retire never-drained queued
+// user rows, freeze markerless legacy reset children as _reset_from, clear
+// ended_at/end_reason, then un-archive a lineage only the idle sweep archived.
 func (db *DB) ReopenSession(id string) error {
 	if id == "" {
 		return nil
 	}
-	_, err := db.SQL.Exec(`UPDATE sessions SET ended_at = NULL, end_reason = NULL WHERE id = ?`, id)
+	tx, err := db.SQL.Begin()
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+	if _, err := tx.Exec(`UPDATE messages SET active = 0
+		WHERE session_id = ? AND role = 'user' AND active = 1
+		  AND COALESCE(`+jsonExtract("display_metadata", "$."+QueuedPromptMetadataKey)+`, 0) = 1`, id); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`UPDATE sessions AS child SET model_config = json_set(
+			COALESCE(child.model_config, '{}'), '$._reset_from', child.parent_session_id)
+		WHERE child.parent_session_id = ?
+		  AND `+jsonExtract("child.model_config", "$._reset_from")+` IS NULL
+		  AND `+jsonExtract("child.model_config", "$._branched_from")+` IS NULL
+		  AND `+jsonExtract("child.model_config", "$._delegate_from")+` IS NULL
+		  AND COALESCE(child.source, '') != 'tool'
+		  AND child.started_at >= (SELECT p.started_at FROM sessions p WHERE p.id = child.parent_session_id)
+		  AND EXISTS (
+			SELECT 1 FROM sessions p
+			 WHERE p.id = child.parent_session_id
+			   AND p.end_reason IN (`+resetEndReasonsSQL+`)
+			   AND child.session_key IS NOT NULL
+			   AND child.session_key != ''
+			   AND child.session_key = p.session_key
+		  )`, id); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`UPDATE sessions SET ended_at = NULL, end_reason = NULL WHERE id = ?`, id); err != nil {
+		return err
+	}
+	if err := unarchiveAutoArchivedLineage(tx, id); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+const lineageCTESQL = `
+WITH RECURSIVE
+  ancestors(id) AS (
+    SELECT ?
+    UNION
+    SELECT parent.id
+    FROM ancestors a
+    JOIN sessions child ON child.id = a.id
+    JOIN sessions parent ON parent.id = child.parent_session_id
+    WHERE parent.end_reason = 'compression'
+      AND COALESCE(json_extract(CASE WHEN json_valid(child.model_config) THEN child.model_config ELSE '{}' END, '$._branched_from'), '') != parent.id
+      AND COALESCE(json_extract(CASE WHEN json_valid(child.model_config) THEN child.model_config ELSE '{}' END, '$._delegate_from'), '') != parent.id
+      AND COALESCE(json_extract(CASE WHEN json_valid(child.model_config) THEN child.model_config ELSE '{}' END, '$._reset_from'), '') != parent.id
+      AND COALESCE(child.source, '') != 'tool'
+  ),
+  descendants(id) AS (
+    SELECT ?
+    UNION
+    SELECT child.id
+    FROM descendants d
+    JOIN sessions parent ON parent.id = d.id
+    JOIN sessions child ON child.parent_session_id = parent.id
+    WHERE parent.end_reason = 'compression'
+      AND COALESCE(json_extract(CASE WHEN json_valid(child.model_config) THEN child.model_config ELSE '{}' END, '$._branched_from'), '') != parent.id
+      AND COALESCE(json_extract(CASE WHEN json_valid(child.model_config) THEN child.model_config ELSE '{}' END, '$._delegate_from'), '') != parent.id
+      AND COALESCE(json_extract(CASE WHEN json_valid(child.model_config) THEN child.model_config ELSE '{}' END, '$._reset_from'), '') != parent.id
+      AND COALESCE(child.source, '') != 'tool'
+  ),
+  lineage(id) AS (
+    SELECT id FROM ancestors
+    UNION
+    SELECT id FROM descendants
+  )`
+
+func unarchiveAutoArchivedLineage(tx *sql.Tx, sessionID string) error {
+	var one int
+	err := tx.QueryRow(lineageCTESQL+`
+		SELECT 1 FROM sessions
+		 WHERE id IN (SELECT id FROM lineage) AND archived <> 0 AND COALESCE(auto_archived, 0) = 0
+		 LIMIT 1`, sessionID, sessionID).Scan(&one)
+	if err == nil {
+		return nil // a manual archive in the lineage is left alone
+	}
+	if err != sql.ErrNoRows {
+		return err
+	}
+	_, err = tx.Exec(lineageCTESQL+`
+		UPDATE sessions SET archived = 0, auto_archived = 0
+		 WHERE id IN (SELECT id FROM lineage) AND archived <> 0`, sessionID, sessionID)
 	return err
 }
 
@@ -121,31 +215,38 @@ func (db *DB) PublishGitMetadata(id, cwd string, generation int, gitBranch, gitR
 }
 
 // ListDisplayMessages is official TranscriptView.DISPLAY for ACP replay:
-// active or compacted rows, skipping model_only display metadata, in
-// timestamp/id order. Full display-identity dedup of compacted tool copies
-// is leftover.
+// active or compacted rows plus removed-row identities for drop_removed,
+// skipping model_only on the visible set, then official display-generation
+// dedup (later tool copies of an archived original, one representative per
+// logical message, live preferred then newest, ordered by first-row id).
 func (db *DB) ListDisplayMessages(sessionID string) ([]Message, error) {
 	rows, err := db.SQL.Query(`
 SELECT id, session_id, role, content, timestamp, tool_call_id, tool_name, tool_calls,
        COALESCE(display_kind, ''), COALESCE(display_metadata, ''),
        COALESCE(reasoning, ''), COALESCE(reasoning_content, ''),
-       COALESCE(_compressed_summary, 0), COALESCE(active, 1), COALESCE(compacted, 0)
+       COALESCE(_compressed_summary, 0), COALESCE(active, 1), COALESCE(compacted, 0),
+       COALESCE(message_uid, ''), COALESCE(absorbed_message_uids, ''), display_order
 FROM messages
 WHERE session_id = ?
-  AND (COALESCE(active, 1) = 1 OR COALESCE(compacted, 0) = 1)
-  AND COALESCE(json_extract(CASE WHEN json_valid(display_metadata) THEN display_metadata ELSE '{}' END, '$.model_only'), 0) = 0
-ORDER BY timestamp, id`, sessionID)
+  AND (
+    ((COALESCE(active, 1) = 1 OR COALESCE(compacted, 0) = 1)
+      AND COALESCE(json_extract(CASE WHEN json_valid(display_metadata) THEN display_metadata ELSE '{}' END, '$.model_only'), 0) = 0)
+    OR (COALESCE(active, 1) = 0 AND COALESCE(compacted, 0) = 0)
+  )
+ORDER BY id`, sessionID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []Message
+	var all []Message
 	for rows.Next() {
 		var m Message
 		var content, tcid, tname, tcalls, dkind, dmeta, reason, rcontent *string
 		var compressed, active, compacted int
+		var order sql.NullInt64
 		if err := rows.Scan(&m.ID, &m.SessionID, &m.Role, &content, &m.Timestamp, &tcid, &tname, &tcalls,
-			&dkind, &dmeta, &reason, &rcontent, &compressed, &active, &compacted); err != nil {
+			&dkind, &dmeta, &reason, &rcontent, &compressed, &active, &compacted,
+			&m.MessageUID, &m.AbsorbedUIDs, &order); err != nil {
 			return nil, err
 		}
 		m.Content = deref(content)
@@ -159,7 +260,14 @@ ORDER BY timestamp, id`, sessionID)
 		m.CompressedSummary = compressed != 0
 		m.Active = active != 0
 		m.Compacted = compacted != 0
-		out = append(out, m)
+		if order.Valid {
+			m.DisplayOrder = order.Int64
+			m.HasDisplayOrder = true
+		}
+		all = append(all, m)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return dedupeDisplayGenerations(all), nil
 }
