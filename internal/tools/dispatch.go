@@ -187,6 +187,12 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return Memory(args, env)
 	case "tool_call":
 		return ToolCall(args, env)
+	case "skill_manage":
+		return SkillManage(args, env)
+	case "web_search":
+		return WebSearch(args, env)
+	case "web_extract":
+		return WebExtract(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)
