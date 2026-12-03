@@ -70,7 +70,7 @@ func TestOneshotToolCallHitsLocalStdioMCP(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 
 	code, so, se := run("-z", "call the echo fixture")
 	if code != 0 {
@@ -112,7 +112,7 @@ func TestOneshotToolsetsFilterSkipsUnmatchedMCP(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 
 	code, so, se := run("-t", "terminal", "-z", "call the echo fixture")
 	if code != 0 {
@@ -142,7 +142,7 @@ func TestOneshotHTTPMCPIsNotDialed(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 
 	code, so, se := run("-z", "hello")
 	if code != 0 {

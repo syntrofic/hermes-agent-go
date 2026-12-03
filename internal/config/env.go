@@ -96,6 +96,19 @@ func GetEnvValue(key string) (string, bool) {
 	return v, ok
 }
 
+// GetEnvValuePreferDotenv is official get_env_value_prefer_dotenv: a key present
+// in $HERMES_HOME/.env wins over a stale process export, even when the file
+// value is empty.
+func GetEnvValuePreferDotenv(key string) (string, bool) {
+	if v, ok := dotenv.ParseFile(home.EnvPath())[key]; ok {
+		return v, true
+	}
+	if v, ok := os.LookupEnv(key); ok {
+		return v, true
+	}
+	return "", false
+}
+
 // SaveEnvValue is save_env_value (no process-scope publish beyond os.Setenv).
 func SaveEnvValue(key, value string) error {
 	if err := ValidateEnvName(key); err != nil {

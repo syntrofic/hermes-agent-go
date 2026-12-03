@@ -54,6 +54,7 @@ func runOneshot(c *Ctx, query string) int {
 	return agent.RunOneshot(context.Background(), c.Stdout, c.Stderr, agent.OneshotOpts{
 		Query:     query,
 		Model:     nsString(c.Args, "model"),
+		Provider:  nsString(c.Args, "provider"),
 		BaseURL:   nsString(c.Args, "base_url"),
 		APIKey:    nsString(c.Args, "api_key"),
 		Reasoning: nsString(c.Args, "reasoning"),

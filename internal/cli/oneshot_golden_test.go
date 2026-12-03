@@ -15,6 +15,15 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
 
+func setMockEndpoint(t *testing.T, url string) {
+	t.Helper()
+	// Official auto path does not use OPENAI_BASE_URL as the request URL;
+	// CUSTOM_BASE_URL does. OPENAI_BASE_URL remains so OPENAI_API_KEY is
+	// host-gated to this origin only.
+	t.Setenv("CUSTOM_BASE_URL", url)
+	t.Setenv("OPENAI_BASE_URL", url)
+}
+
 func oneshotHome(t *testing.T) string {
 	t.Helper()
 	home := t.TempDir()
@@ -50,7 +59,7 @@ func TestOneshotCLIAgainstMock(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 
 	code, so, se := run("-z", "say hi")
 	if code != 0 {
@@ -147,7 +156,7 @@ func TestChatQueryOneshotNonTTY(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 	// run() writes to bytes.Buffer (not a TTY), so -q without --oneshot exits after the answer.
 	code, so, se := run("chat", "-q", "say hi")
 	if code != 0 {
@@ -161,11 +170,18 @@ func TestChatQueryOneshotNonTTY(t *testing.T) {
 func TestOneshotRequiresBaseURL(t *testing.T) {
 	oneshotHome(t)
 	t.Setenv("OPENAI_BASE_URL", "")
+	t.Setenv("CUSTOM_BASE_URL", "")
+	t.Setenv("OPENROUTER_BASE_URL", "")
+	t.Setenv("OPENROUTER_API_KEY", "")
+	os.Unsetenv("CUSTOM_BASE_URL")
+	os.Unsetenv("OPENROUTER_BASE_URL")
+	os.Unsetenv("OPENROUTER_API_KEY")
 	code, so, se := run("-z", "say hi")
 	if code != 1 {
 		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
 	}
-	if !strings.Contains(se, "base URL") {
+	// Official auto path defaults to OpenRouter but must not dial it without a key.
+	if !strings.Contains(se, "No LLM provider configured. Run `hermes model`") {
 		t.Errorf("stderr %q", se)
 	}
 	if so != "" {
@@ -201,7 +217,7 @@ func TestOneshotToolLoopCLI(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 
 	code, so, se := run("-z", "read the note")
 	if code != 0 {

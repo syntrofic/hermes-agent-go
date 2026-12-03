@@ -98,6 +98,9 @@ type Client struct {
 	HTTP    *http.Client
 	BaseURL string
 	APIKey  string
+	// Headers are extra request headers (e.g. official OpenRouter HTTP-Referer / X-Title).
+	// Authorization is set from APIKey only and must not be placed here.
+	Headers map[string]string
 }
 
 func (c *Client) http() *http.Client {
@@ -122,6 +125,12 @@ func (c *Client) Complete(ctx context.Context, req Request) (Result, error) {
 	httpReq.Header.Set("Accept", "application/json")
 	if k := strings.TrimSpace(c.APIKey); k != "" {
 		httpReq.Header.Set("Authorization", "Bearer "+k)
+	}
+	for k, v := range c.Headers {
+		if k == "" || strings.EqualFold(k, "Authorization") {
+			continue
+		}
+		httpReq.Header.Set(k, v)
 	}
 	resp, err := c.http().Do(httpReq)
 	if err != nil {

@@ -17,8 +17,8 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/mcp"
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
+	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
-	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
@@ -28,6 +28,7 @@ import (
 type OneshotOpts struct {
 	Query     string
 	Model     string
+	Provider  string
 	BaseURL   string
 	APIKey    string
 	Reasoning string
@@ -51,7 +52,12 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	resolved, err := resolve(opts)
 	if err != nil {
 		fmt.Fprintln(stderr, err.Error())
-		return 1
+		switch provider.ErrorCode(err) {
+		case provider.CodeOAuth, provider.CodeUnsupported:
+			return 70
+		default:
+			return 1
+		}
 	}
 	toolNames := opts.ToolNames
 	if len(toolNames) == 0 {
@@ -94,7 +100,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	req := chatcompletions.NewOneshotRequest(resolved.Model, sys, opts.Query, resolved.Reasoning, toolList)
 	client := opts.Client
 	if client == nil {
-		client = &chatcompletions.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey}
+		client = &chatcompletions.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	} else if client.BaseURL == "" {
 		client.BaseURL = resolved.BaseURL
 	}
@@ -138,68 +144,38 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 
 type resolved struct {
 	Model, BaseURL, APIKey, Reasoning string
+	Headers                           map[string]string
 	MaxTurns                          int
 }
 
 func resolve(opts OneshotOpts) (resolved, error) {
 	r := resolved{
-		Model:     strings.TrimSpace(opts.Model),
-		BaseURL:   strings.TrimSpace(opts.BaseURL),
-		APIKey:    strings.TrimSpace(opts.APIKey),
 		Reasoning: strings.TrimSpace(opts.Reasoning),
 	}
-	cfg, _ := config.Load(home.ConfigPath())
-	if r.Model == "" && cfg != nil {
-		r.Model = scalar(cfg, "model")
+	rt, err := provider.Resolve(provider.Input{
+		Requested: opts.Provider,
+		Model:     opts.Model,
+		BaseURL:   opts.BaseURL,
+		APIKey:    opts.APIKey,
+	})
+	if err != nil {
+		return r, err
 	}
-	if r.BaseURL == "" {
-		r.BaseURL = strings.TrimSpace(os.Getenv("OPENAI_BASE_URL"))
-	}
-	if r.BaseURL == "" && cfg != nil {
-		if v, ok := config.GetNested(cfg, []string{"model", "base_url"}); ok {
-			r.BaseURL = strings.TrimSpace(pyval.Str(v))
-		}
-	}
-	if r.APIKey == "" {
-		r.APIKey = firstEnv("OPENAI_API_KEY", "OPENROUTER_API_KEY")
-	}
+	r.Model = rt.Model
+	r.BaseURL = rt.BaseURL
+	r.APIKey = rt.APIKey
+	r.Headers = rt.Headers
 	if r.Reasoning == "" {
 		r.Reasoning = "medium"
 	}
+	cfg, _ := config.Load(home.ConfigPath())
 	r.MaxTurns = opts.MaxTurns
 	if r.MaxTurns == 0 && cfg != nil {
 		if v, ok := config.GetNested(cfg, []string{"agent", "max_turns"}); ok {
 			r.MaxTurns = resolveTurnLimit(v)
 		}
 	}
-	if r.Model == "" {
-		return r, fmt.Errorf("hermes: no model configured (pass -m/--model or `hermes config set model <id>`)")
-	}
-	if r.BaseURL == "" {
-		return r, fmt.Errorf("hermes: no API base URL configured (set OPENAI_BASE_URL or pass --base-url)")
-	}
 	return r, nil
-}
-
-func scalar(cfg *pyval.Map, key string) string {
-	v, ok := cfg.Get(key)
-	if !ok || v == nil {
-		return ""
-	}
-	s := strings.TrimSpace(pyval.Str(v))
-	if s == "None" || s == "null" {
-		return ""
-	}
-	return s
-}
-
-func firstEnv(keys ...string) string {
-	for _, k := range keys {
-		if v := strings.TrimSpace(os.Getenv(k)); v != "" {
-			return v
-		}
-	}
-	return ""
 }
 
 func persistSession(id, model string, messages []chatcompletions.Message, now time.Time) error {

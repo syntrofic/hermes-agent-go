@@ -32,7 +32,7 @@ func TestOneshotLiveSkillsIndex(t *testing.T) {
 		_, _ = io.WriteString(w, "data: [DONE]\n\n")
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("OPENAI_BASE_URL", srv.URL)
+	setMockEndpoint(t, srv.URL)
 
 	code, so, se := run("-z", "say hi")
 	if code != 0 {
