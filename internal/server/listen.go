@@ -118,7 +118,7 @@ func Listen(opts Options) (*Server, error) {
 // /api/config/defaults, and /api/config/schema; token-gated /api/host/identity,
 // /api/health/idle, /api/ws, GET /api/sessions, GET /api/sessions/search,
 // GET /api/sessions/stats, GET /api/sessions/{id}, GET /api/sessions/{id}/messages,
-// and GET /api/config.
+// GET /api/sessions/{id}/timeline, and GET /api/config.
 func (s *Server) Handler() http.Handler {
 	if s == nil {
 		s = &Server{authRequired: false}
@@ -136,6 +136,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/sessions/search", s.handleSessionSearch)
 	mux.HandleFunc("/api/sessions/stats", s.handleSessionStats)
 	mux.HandleFunc("/api/sessions/{session_id}/messages", s.handleSessionMessages)
+	mux.HandleFunc("/api/sessions/{session_id}/timeline", s.handleSessionTimeline)
 	mux.HandleFunc("/api/sessions/{session_id}", s.handleSessionDetail)
 	return mux
 }
