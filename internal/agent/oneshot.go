@@ -20,6 +20,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/anthropicmessages"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
+	"github.com/syntrofic/hermes-agent-go/internal/provider/codexresponses"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/gemininative"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
@@ -114,6 +115,8 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		client = &anthropicmessages.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	} else if resolved.Native == "gemini" {
 		client = &gemininative.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
+	} else if resolved.APIMode == provider.APIModeResponses {
+		client = &codexresponses.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	} else {
 		client = &chatcompletions.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	}

@@ -204,19 +204,31 @@ func TestOpenAIDirectAliasUsesOpenAIBaseURL(t *testing.T) {
 	}
 }
 
-func TestOfficialOpenAIHostIsResponsesNotSent(t *testing.T) {
+func TestOfficialOpenAIHostResolvesResponses(t *testing.T) {
 	root := isolateResolve(t)
 	writeModel(t, root, "model: fixture-model\n")
 	t.Setenv("OPENAI_API_KEY", "TESTONLY-openai-key-0001")
 	rt, err := Resolve(Input{Requested: "openai"})
-	if err == nil || ErrorCode(err) != CodeUnsupported {
+	if err != nil {
 		t.Fatalf("err %v", err)
-	}
-	if !strings.Contains(err.Error(), "codex_responses: not implemented yet") {
-		t.Fatalf("typography %q", err.Error())
 	}
 	if rt.BaseURL != OpenAIAPIBaseURL || rt.APIMode != APIModeResponses {
 		t.Fatalf("runtime %+v", rt)
+	}
+	if rt.APIKey != "TESTONLY-openai-key-0001" {
+		t.Fatal("wrong key")
+	}
+}
+
+func TestOfficialOpenAIHostMissingKeyTypography(t *testing.T) {
+	root := isolateResolve(t)
+	writeModel(t, root, "model: fixture-model\n")
+	rt, err := Resolve(Input{Requested: "openai"})
+	if err == nil || ErrorCode(err) != CodeMissingKey {
+		t.Fatalf("err %v rt=%+v", err, rt)
+	}
+	if !strings.Contains(err.Error(), "No usable credentials found for provider 'openai'. Set OPENAI_API_KEY.") {
+		t.Fatalf("typography %q", err.Error())
 	}
 }
 

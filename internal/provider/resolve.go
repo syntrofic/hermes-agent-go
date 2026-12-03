@@ -325,8 +325,16 @@ func finishCustomOrOpenAI(requested, model, base, key, source string) (Runtime, 
 		// Host-gated env keys, then no-key-required for a local/custom server.
 		key = firstUsable(hostGatedKeys(base)...)
 		if key == "" {
+			if mode == APIModeResponses {
+				return Runtime{}, errf(CodeMissingKey, "openai",
+					"No usable credentials found for provider 'openai'. Set OPENAI_API_KEY.")
+			}
 			key = NoKeyPlaceholder
 		}
+	}
+	if mode == APIModeResponses && (key == NoKeyPlaceholder || !HasUsableSecret(key)) {
+		return Runtime{}, errf(CodeMissingKey, "openai",
+			"No usable credentials found for provider 'openai'. Set OPENAI_API_KEY.")
 	}
 	return decorate(Runtime{
 		Provider:  "custom",
@@ -397,7 +405,7 @@ func hostDerivedKey(baseURL string) string {
 }
 
 func decorate(rt Runtime) (Runtime, error) {
-	if rt.APIMode != "" && rt.APIMode != APIModeChat && rt.APIMode != APIModeAnthropic {
+	if rt.APIMode != "" && rt.APIMode != APIModeChat && rt.APIMode != APIModeAnthropic && rt.APIMode != APIModeResponses {
 		rt.Code = CodeUnsupported
 		return rt, errf(CodeUnsupported, rt.Provider,
 			"%s: not implemented yet in hermes-agent-go (see PARITY.md)", rt.APIMode)
