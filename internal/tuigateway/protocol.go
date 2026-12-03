@@ -49,11 +49,11 @@ func invalidParamsMessage(method, loc, msg string) string {
 // WebSocket transport; session_authority is set only when a session authority
 // is attached (this serve slice has none, so it stays unset).
 type ReadyPayload struct {
-	Skin             map[string]any `json:"skin"`
-	ChangeEvents     bool           `json:"change_events"`
-	ReplayEpoch      string         `json:"replay_epoch"`
-	Heartbeat        *bool          `json:"heartbeat,omitempty"`
-	SessionAuthority *bool          `json:"session_authority,omitempty"`
+	Skin             SkinPayload `json:"skin"`
+	ChangeEvents     bool        `json:"change_events"`
+	ReplayEpoch      string      `json:"replay_epoch"`
+	Heartbeat        *bool       `json:"heartbeat,omitempty"`
+	SessionAuthority *bool       `json:"session_authority,omitempty"`
 }
 
 // Conn is one JSON-RPC peer (stdio or WebSocket).
@@ -160,7 +160,7 @@ func (c Conn) Serve(r io.Reader, w io.Writer) error {
 // ReadyNotification is official gateway.ready for this connection's transport.
 func (c Conn) ReadyNotification() readyFrame {
 	payload := ReadyPayload{
-		Skin:         map[string]any{},
+		Skin:         DefaultSkin(),
 		ChangeEvents: true,
 		ReplayEpoch:  c.Epoch,
 	}

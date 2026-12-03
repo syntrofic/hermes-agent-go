@@ -219,8 +219,13 @@ func TestWSReadyUnitTypography(t *testing.T) {
 	if _, ok := payload["session_authority"]; ok {
 		t.Fatalf("session_authority must stay unset: %s", frame)
 	}
-	if _, ok := payload["skin"].(map[string]any); !ok {
+	skin, ok := payload["skin"].(map[string]any)
+	if !ok {
 		t.Fatalf("skin %v", payload["skin"])
+	}
+	want := tuigateway.SkinMap(tuigateway.DefaultSkin())
+	if !skinMapsEqual(want, skin) {
+		t.Fatalf("WS ready skin typography mismatch\nwant %#v\n got %#v", want, skin)
 	}
 }
 
@@ -229,5 +234,39 @@ func TestStdioGatewayPingStaysUnknown(t *testing.T) {
 	b, _ := json.Marshal(resp)
 	if !strings.Contains(string(b), "unknown method: gateway.ping") {
 		t.Fatalf("%s", b)
+	}
+}
+
+func skinMapsEqual(a, b map[string]any) bool {
+	ab, err := json.Marshal(a)
+	if err != nil {
+		return false
+	}
+	bb, err := json.Marshal(b)
+	if err != nil {
+		return false
+	}
+	var ax, bx any
+	if json.Unmarshal(ab, &ax) != nil || json.Unmarshal(bb, &bx) != nil {
+		return false
+	}
+	return skinValueEqual(ax, bx)
+}
+
+func skinValueEqual(a, b any) bool {
+	switch av := a.(type) {
+	case map[string]any:
+		bv, ok := b.(map[string]any)
+		if !ok || len(av) != len(bv) {
+			return false
+		}
+		for k, v := range av {
+			if !skinValueEqual(v, bv[k]) {
+				return false
+			}
+		}
+		return true
+	default:
+		return a == b
 	}
 }

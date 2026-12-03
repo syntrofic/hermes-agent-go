@@ -54,9 +54,10 @@ func TestReadyThenPing(t *testing.T) {
 		t.Fatalf("payload %#v", payload)
 	}
 	skin, ok := payload["skin"].(map[string]any)
-	if !ok || len(skin) != 0 {
-		t.Fatalf("stdio fail-soft skin must be {}, got %#v", payload["skin"])
+	if !ok {
+		t.Fatalf("skin %#v", payload["skin"])
 	}
+	assertOfficialDefaultSkin(t, skin)
 	if _, ok := payload["heartbeat"]; ok {
 		t.Fatalf("stdio ready must omit heartbeat: %#v", payload)
 	}
@@ -212,5 +213,99 @@ func TestReplayEpochIsOpaqueHex(t *testing.T) {
 		if c < '0' || (c > '9' && c < 'a') || c > 'f' {
 			t.Fatalf("non-hex epoch %q", a)
 		}
+	}
+}
+
+func TestDefaultSkinTypography(t *testing.T) {
+	assertOfficialDefaultSkin(t, SkinMap(DefaultSkin()))
+}
+
+func assertOfficialDefaultSkin(t *testing.T, got map[string]any) {
+	t.Helper()
+	var want map[string]any
+	if err := json.Unmarshal(officialDefaultSkinJSON, &want); err != nil {
+		t.Fatal(err)
+	}
+	if !jsonEqual(want, got) {
+		t.Fatalf("default skin typography mismatch\nwant %#v\n got %#v", want, got)
+	}
+	// Official skin_payload keys only — do not invent engine-internal fields.
+	for _, banned := range []string{"spinner", "description", "tool_emojis"} {
+		if _, ok := got[banned]; ok {
+			t.Fatalf("unofficial key %q: %#v", banned, got)
+		}
+	}
+	if got["name"] != "default" {
+		t.Fatalf("name %v", got["name"])
+	}
+	if got["tool_prefix"] != "┊" {
+		t.Fatalf("tool_prefix %v", got["tool_prefix"])
+	}
+	if got["help_header"] != "(^_^)? Available Commands" {
+		t.Fatalf("help_header %v", got["help_header"])
+	}
+	if got["customCSS"] != "" || got["banner_logo"] != "" || got["banner_hero"] != "" {
+		t.Fatalf("empty typography %#v", got)
+	}
+	dark, ok := got["dark_colors"].(map[string]any)
+	if !ok || len(dark) != 0 {
+		t.Fatalf("dark_colors must be {}: %#v", got["dark_colors"])
+	}
+	colors := got["colors"].(map[string]any)
+	if colors["banner_title"] != "#FFD700" || colors["banner_border"] != "#CD7F32" || colors["ui_ok"] != "#4caf50" {
+		t.Fatalf("colors typography %#v", colors)
+	}
+	light := got["light_colors"].(map[string]any)
+	if light["banner_title"] != "#C8961E" || light["status_bar_bg"] != "#F5F5F5" {
+		t.Fatalf("light_colors typography %#v", light)
+	}
+	brand := got["branding"].(map[string]any)
+	if brand["agent_name"] != "Hermes Agent" || brand["prompt_symbol"] != "❯" || brand["help_header"] != "(^_^)? Available Commands" {
+		t.Fatalf("branding typography %#v", brand)
+	}
+}
+
+func jsonEqual(a, b any) bool {
+	ab, err := json.Marshal(a)
+	if err != nil {
+		return false
+	}
+	bb, err := json.Marshal(b)
+	if err != nil {
+		return false
+	}
+	var ax, bx any
+	if json.Unmarshal(ab, &ax) != nil || json.Unmarshal(bb, &bx) != nil {
+		return false
+	}
+	return jsonValueEqual(ax, bx)
+}
+
+func jsonValueEqual(a, b any) bool {
+	switch av := a.(type) {
+	case map[string]any:
+		bv, ok := b.(map[string]any)
+		if !ok || len(av) != len(bv) {
+			return false
+		}
+		for k, v := range av {
+			if !jsonValueEqual(v, bv[k]) {
+				return false
+			}
+		}
+		return true
+	case []any:
+		bv, ok := b.([]any)
+		if !ok || len(av) != len(bv) {
+			return false
+		}
+		for i := range av {
+			if !jsonValueEqual(av[i], bv[i]) {
+				return false
+			}
+		}
+		return true
+	default:
+		return a == b
 	}
 }
