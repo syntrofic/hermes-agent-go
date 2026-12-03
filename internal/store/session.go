@@ -28,14 +28,21 @@ type Session struct {
 
 // Message is a row in messages (fields needed for first-pass CRUD).
 type Message struct {
-	ID         int64
-	SessionID  string
-	Role       string
-	Content    string
-	Timestamp  float64
-	ToolCallID string
-	ToolName   string
-	ToolCalls  string // JSON array, official tool_calls column
+	ID                int64
+	SessionID         string
+	Role              string
+	Content           string
+	Timestamp         float64
+	ToolCallID        string
+	ToolName          string
+	ToolCalls         string // JSON array, official tool_calls column
+	DisplayKind       string
+	DisplayMetadata   string
+	Reasoning         string
+	ReasoningContent  string
+	CompressedSummary bool
+	Active            bool
+	Compacted         bool
 }
 
 // CreateSession inserts a new session row. Empty ID is filled with a UUID.

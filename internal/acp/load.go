@@ -39,7 +39,8 @@ func parseLoadParams(raw json.RawMessage) (sessionID, cwd string) {
 // loadSession is official SessionManager.update_cwd without an AIAgent:
 // memory first, else restore a source=acp row from state.db. A missing id
 // or non-acp source returns ok=false so the SDK 0.9.0 path can yield
-// result={}. cwd is applied in memory only (no git probe, no row rewrite).
+// result={}. A persisted row gets official cwd / model_config.cwd writes
+// and a local-only git metadata probe; empty in-memory probes stay ephemeral.
 func (m *memory) loadSession(sessionID, cwd string) (LoadSessionResult, []sessionUpdateEvent, bool) {
 	state, ok := m.getOrRestore(sessionID)
 	if !ok {
@@ -56,11 +57,40 @@ func (m *memory) loadSession(sessionID, cwd string) (LoadSessionResult, []sessio
 	root := state.RootID
 	m.mu.Unlock()
 
+	if persisted {
+		persistLoadCWD(sessionID, cwd)
+	}
+
 	res := LoadSessionResult{Modes: DefaultSessionModes()}
 	if persisted {
 		res.Meta = provenanceMeta(sessionID, sessionID, root, parent, kind, depth)
 	}
 	return res, replayHistory(msgs), true
+}
+
+func persistLoadCWD(sessionID, cwd string) {
+	if strings.TrimSpace(cwd) == "" {
+		return
+	}
+	path := store.DefaultPath(homeDir())
+	if !store.Exists(path) {
+		return
+	}
+	db, err := store.Open(path)
+	if err != nil {
+		return
+	}
+	defer db.Close()
+	_ = db.MergeSessionModelConfigCWD(sessionID, cwd)
+	gen, ok, err := db.UpdateSessionCWD(sessionID, cwd, "", "", false)
+	if err != nil || !ok {
+		return
+	}
+	branch, root := localGitMeta(cwd)
+	if branch == "" && root == "" {
+		return
+	}
+	_, _ = db.PublishGitMetadata(sessionID, cwd, gen, branch, root)
 }
 
 func (m *memory) getOrRestore(sessionID string) (memSession, bool) {
@@ -95,7 +125,9 @@ func restoreACP(sessionID string) (memSession, bool) {
 	if !store.Exists(path) {
 		return memSession{}, false
 	}
-	db, err := store.OpenReadOnly(path)
+	// Official update_cwd / reopen write the row; open existing state.db
+	// (Open is a no-create when the file already exists from the fixture).
+	db, err := store.Open(path)
 	if err != nil {
 		return memSession{}, false
 	}
@@ -105,6 +137,9 @@ func restoreACP(sessionID string) (memSession, bool) {
 		// Official _restore: missing row or source != "acp" is not found.
 		// local+created_source=acp stays listable but is not restored.
 		return memSession{}, false
+	}
+	if row.EndedAt != nil {
+		_ = db.ReopenSession(sessionID)
 	}
 	cwd := row.CWD
 	if strings.TrimSpace(cwd) == "" {
@@ -118,7 +153,7 @@ func restoreACP(sessionID string) (memSession, bool) {
 	if strings.TrimSpace(cwd) == "" {
 		cwd = "."
 	}
-	msgs, err := db.ListMessages(sessionID)
+	msgs, err := db.ListDisplayMessages(sessionID)
 	if err != nil {
 		msgs = nil
 	}
@@ -189,47 +224,4 @@ func provenanceMeta(acpID, current, root, parent, kind string, depth int) map[st
 		prov["parentHermesSessionId"] = parent
 	}
 	return map[string]any{"hermes": map[string]any{"sessionProvenance": prov}}
-}
-
-type sessionUpdateEvent struct {
-	SessionUpdate string    `json:"sessionUpdate"`
-	Content       textBlock `json:"content"`
-}
-
-type textBlock struct {
-	Type string `json:"type"`
-	Text string `json:"text"`
-}
-
-type sessionUpdateParams struct {
-	SessionID string             `json:"sessionId"`
-	Update    sessionUpdateEvent `json:"update"`
-}
-
-func replayHistory(msgs []store.Message) []sessionUpdateEvent {
-	// Official _history_replay_updates is larger (thoughts, tool calls,
-	// content_refused, compaction _meta). This slice replays user/assistant
-	// text chunks only — no model, no MCP, no tool execution.
-	var out []sessionUpdateEvent
-	for _, m := range msgs {
-		role := strings.TrimSpace(m.Role)
-		text := strings.TrimSpace(m.Content)
-		if text == "" {
-			continue
-		}
-		var tag string
-		switch role {
-		case "user":
-			tag = "user_message_chunk"
-		case "assistant":
-			tag = "agent_message_chunk"
-		default:
-			continue
-		}
-		out = append(out, sessionUpdateEvent{
-			SessionUpdate: tag,
-			Content:       textBlock{Type: "text", Text: text},
-		})
-	}
-	return out
 }
