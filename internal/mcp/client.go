@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -106,6 +107,36 @@ func (r *Runtime) dropLocked(name string) {
 			delete(r.routes, k)
 		}
 	}
+}
+
+func (r *Runtime) PrefixedNames() []string {
+	if r == nil {
+		return nil
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	names := make([]string, 0, len(r.routes))
+	for n := range r.routes {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	return names
+}
+
+func (r *Runtime) StartedServers() []string {
+	if r == nil {
+		return nil
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	names := make([]string, 0, len(r.sessions))
+	for n, s := range r.sessions {
+		if s != nil {
+			names = append(names, n)
+		}
+	}
+	sort.Strings(names)
+	return names
 }
 
 func (r *Runtime) Close() {

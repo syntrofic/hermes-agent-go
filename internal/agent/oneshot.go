@@ -15,6 +15,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/mcp"
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
@@ -35,6 +36,8 @@ type OneshotOpts struct {
 	ToolNames []string
 	// Client, when set, is used instead of a new one (tests inject httptest).
 	Client *chatcompletions.Client
+	// Toolsets is official -t/--toolsets: only matching mcp_servers keys are started.
+	Toolsets string
 }
 
 // RunOneshot sends one user query, runs the tool loop if the model emits
@@ -89,17 +92,31 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	} else if client.BaseURL == "" {
 		client.BaseURL = resolved.BaseURL
 	}
+	toolEnv := tools.Env{
+		Cwd:        cwd,
+		Home:       userHome,
+		HermesHome: home.Dir(),
+		ValidNames: toolNames,
+		State:      tools.NewSessionState(),
+	}
+	// Official ensure_mcp_discovery_before_agent_build (single_query): start validated
+	// stdio servers, wait up to mcp_single_query_discovery_timeout, stop when this
+	// oneshot returns. HTTP/SSE is never dialed. Failures stay off stdout.
+	mcpRes := mcp.Discover(ctx, mcp.DiscoverOpts{
+		SingleQuery: true,
+		AllowNames:  mcp.ParseToolsets(opts.Toolsets),
+	})
+	if mcpRes != nil {
+		defer mcpRes.Close()
+		if mcpRes.Runtime != nil && len(mcpRes.Runtime.PrefixedNames()) > 0 {
+			toolEnv.MCP = mcpRes.Runtime
+		}
+	}
 	loop, err := RunLoop(ctx, LoopOpts{
-		Client:   client,
-		Request:  req,
-		MaxTurns: resolved.MaxTurns,
-		ToolEnv: tools.Env{
-			Cwd:        cwd,
-			Home:       userHome,
-			HermesHome: home.Dir(),
-			ValidNames: toolNames,
-			State:      tools.NewSessionState(),
-		},
+		Client:     client,
+		Request:    req,
+		MaxTurns:   resolved.MaxTurns,
+		ToolEnv:    toolEnv,
 		ValidNames: toolNames,
 	})
 	if err != nil {

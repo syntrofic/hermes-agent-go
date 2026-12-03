@@ -57,6 +57,7 @@ func runOneshot(c *Ctx, query string) int {
 		BaseURL:   nsString(c.Args, "base_url"),
 		APIKey:    nsString(c.Args, "api_key"),
 		Reasoning: nsString(c.Args, "reasoning"),
+		Toolsets:  nsString(c.Args, "toolsets"),
 	})
 }
 
