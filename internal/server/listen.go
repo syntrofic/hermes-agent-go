@@ -43,6 +43,8 @@ type Server struct {
 	http         *http.Server
 	interrupt    <-chan struct{}
 	errc         chan error
+	serveCtx     context.Context
+	serveCancel  context.CancelFunc
 }
 
 // IsLoopbackHost reports official loopback bind names (localhost, 127.0.0.1, ::1).
@@ -79,6 +81,7 @@ func Listen(opts Options) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
+	serveCtx, serveCancel := context.WithCancel(context.Background())
 	s := &Server{
 		authRequired: false, // official should_require_auth is false on loopback
 		token:        token,
@@ -88,6 +91,8 @@ func Listen(opts Options) (*Server, error) {
 		ln:           ln,
 		interrupt:    opts.Interrupt,
 		errc:         make(chan error, 1),
+		serveCtx:     serveCtx,
+		serveCancel:  serveCancel,
 	}
 	if s.role == "" {
 		s.role = "serve"
@@ -109,8 +114,8 @@ func Listen(opts Options) (*Server, error) {
 	return s, nil
 }
 
-// Handler is the P10b HTTP surface: public /api/health and /api/status,
-// token-gated /api/host/identity and /api/health/idle.
+// Handler is the loopback HTTP surface: public /api/health and /api/status,
+// token-gated /api/host/identity, /api/health/idle, and /api/ws.
 func (s *Server) Handler() http.Handler {
 	if s == nil {
 		s = &Server{authRequired: false}
@@ -120,6 +125,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/status", s.handleStatus)
 	mux.HandleFunc("/api/host/identity", s.handleIdentity)
 	mux.HandleFunc("/api/health/idle", s.handleIdle)
+	mux.HandleFunc("/api/ws", s.handleAPIWS)
 	return mux
 }
 
@@ -172,6 +178,9 @@ func (s *Server) Wait() error {
 func (s *Server) Close() error {
 	if s == nil || s.http == nil {
 		return nil
+	}
+	if s.serveCancel != nil {
+		s.serveCancel()
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()

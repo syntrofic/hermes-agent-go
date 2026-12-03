@@ -1,6 +1,6 @@
-// Package tuigateway implements the official v0.23.6 tui_gateway stdio
-// JSON-RPC handshake and capability probes. This slice does not listen,
-// dial a model, or serve prompt/session/OAuth methods.
+// Package tuigateway implements the official v0.23.6 tui_gateway JSON-RPC
+// handshake and capability probes (stdio and the /api/ws wire). This slice
+// does not dial a model or serve prompt/session/OAuth methods.
 package tuigateway
 
 import (
@@ -45,12 +45,23 @@ func invalidParamsMessage(method, loc, msg string) string {
 	return fmt.Sprintf("invalid params for %s: %s: %s — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both", method, loc, msg)
 }
 
-// ReadyPayload is official GatewayReadyPayload on the stdio transport
-// (heartbeat and session_authority stay unset).
+// ReadyPayload is official GatewayReadyPayload. heartbeat is set only on the
+// WebSocket transport; session_authority is set only when a session authority
+// is attached (this serve slice has none, so it stays unset).
 type ReadyPayload struct {
-	Skin         map[string]any `json:"skin"`
-	ChangeEvents bool           `json:"change_events"`
-	ReplayEpoch  string         `json:"replay_epoch"`
+	Skin             map[string]any `json:"skin"`
+	ChangeEvents     bool           `json:"change_events"`
+	ReplayEpoch      string         `json:"replay_epoch"`
+	Heartbeat        *bool          `json:"heartbeat,omitempty"`
+	SessionAuthority *bool          `json:"session_authority,omitempty"`
+}
+
+// Conn is one JSON-RPC peer (stdio or WebSocket).
+type Conn struct {
+	Epoch          string
+	Heartbeat      bool // official WS ready payload only
+	ClientActivity bool // official WSTransport has ClientPresence; stdio does not
+	GatewayPing    bool // official /api/ws reader answers gateway.ping inline
 }
 
 type eventParams struct {
@@ -99,6 +110,13 @@ var handshakeAllowed = map[string]map[string]struct{}{
 		"desktop_local":   {},
 		"client":          {},
 	},
+	"client.activity": {
+		"sessions":     {},
+		"idle_seconds": {},
+		"basis":        {},
+		"can_alert":    {},
+		"away":         {},
+	},
 }
 
 // NewReplayEpoch is official event_replay.replay_epoch: uuid4().hex.
@@ -107,7 +125,7 @@ func NewReplayEpoch() string {
 	return fmt.Sprintf("%x", u[:])
 }
 
-// Serve writes official gateway.ready, then answers handshake RPCs until stdin EOF.
+// Serve writes official stdio gateway.ready, then answers handshake RPCs until stdin EOF.
 // It does not listen on a port. A broken write is reported to the caller.
 func Serve(r io.Reader, w io.Writer) error {
 	return ServeWithEpoch(r, w, NewReplayEpoch())
@@ -115,7 +133,12 @@ func Serve(r io.Reader, w io.Writer) error {
 
 // ServeWithEpoch is Serve with a fixed replay_epoch (tests).
 func ServeWithEpoch(r io.Reader, w io.Writer, epoch string) error {
-	if err := writeJSON(w, readyNotification(epoch)); err != nil {
+	return (Conn{Epoch: epoch}).Serve(r, w)
+}
+
+// Serve writes official gateway.ready for this connection, then answers handshake RPCs until EOF.
+func (c Conn) Serve(r io.Reader, w io.Writer) error {
+	if err := writeJSON(w, c.ReadyNotification()); err != nil {
 		return err
 	}
 	sc := bufio.NewScanner(r)
@@ -125,7 +148,7 @@ func ServeWithEpoch(r io.Reader, w io.Writer, epoch string) error {
 		if line == "" {
 			continue
 		}
-		if resp := HandleLine(line); resp != nil {
+		if resp := c.HandleLine(line); resp != nil {
 			if err := writeJSON(w, resp); err != nil {
 				return err
 			}
@@ -134,23 +157,36 @@ func ServeWithEpoch(r io.Reader, w io.Writer, epoch string) error {
 	return sc.Err()
 }
 
-func readyNotification(epoch string) readyFrame {
+// ReadyNotification is official gateway.ready for this connection's transport.
+func (c Conn) ReadyNotification() readyFrame {
+	payload := ReadyPayload{
+		Skin:         map[string]any{},
+		ChangeEvents: true,
+		ReplayEpoch:  c.Epoch,
+	}
+	if c.Heartbeat {
+		v := true
+		payload.Heartbeat = &v
+	}
+	if c.SessionAuthority() {
+		v := true
+		payload.SessionAuthority = &v
+	}
 	return readyFrame{
 		JSONRPC: "2.0",
 		Method:  "event",
-		Params: eventParams{
-			Type: "gateway.ready",
-			Payload: ReadyPayload{
-				Skin:         map[string]any{},
-				ChangeEvents: true,
-				ReplayEpoch:  epoch,
-			},
-		},
+		Params:  eventParams{Type: "gateway.ready", Payload: payload},
 	}
 }
 
+// SessionAuthority reports whether this connection advertises a session authority.
+// This slice never attaches one (hermes serve has no app.state.session_authority).
+func (c Conn) SessionAuthority() bool { return false }
+
 // HandleLine dispatches one NDJSON request (or returns a parse/invalid-request error).
-func HandleLine(line string) any {
+func HandleLine(line string) any { return (Conn{}).HandleLine(line) }
+
+func (c Conn) HandleLine(line string) any {
 	var raw any
 	if err := json.Unmarshal([]byte(line), &raw); err != nil {
 		return rpcResponse{
@@ -159,11 +195,13 @@ func HandleLine(line string) any {
 			Error:   &rpcError{Code: -32700, Message: "parse error"},
 		}
 	}
-	return HandleRequest(raw)
+	return c.HandleRequest(raw)
 }
 
 // HandleRequest is official _handle_admitted_request / dispatch for this handshake slice.
-func HandleRequest(raw any) any {
+func HandleRequest(raw any) any { return (Conn{}).HandleRequest(raw) }
+
+func (c Conn) HandleRequest(raw any) any {
 	obj, ok := raw.(map[string]any)
 	if !ok {
 		return errResp(nil, -32600, "invalid request: expected an object")
@@ -181,33 +219,50 @@ func HandleRequest(raw any) any {
 	if err != nil {
 		return errResp(rid, -32602, "invalid params: expected an object")
 	}
+	if method == "gateway.ping" {
+		if !c.GatewayPing {
+			return errResp(rid, -32601, unknownMethodMessage(method))
+		}
+		for key := range params {
+			return errResp(rid, 4000, invalidParamsMessage(method, key, "Extra inputs are not permitted"))
+		}
+		return c.handleKnown(rid, method, params)
+	}
 	if allowed, known := handshakeAllowed[method]; known {
 		for key := range params {
 			if _, ok := allowed[key]; !ok {
 				return errResp(rid, 4000, invalidParamsMessage(method, key, "Extra inputs are not permitted"))
 			}
 		}
-		return handleKnown(rid, method, params)
+		return c.handleKnown(rid, method, params)
 	}
 	return errResp(rid, -32601, unknownMethodMessage(method))
 }
 
-func handleKnown(rid any, method string, params map[string]any) any {
+func (c Conn) handleKnown(rid any, method string, params map[string]any) any {
 	switch method {
 	case "ping":
 		return okResp(rid, pingResult{Pong: true})
 	case "gateway.capabilities":
 		return okResp(rid, gatewayCapabilitiesResult{PerSessionExclusiveSubmit: PerSessionExclusiveSubmit})
 	case "client.capabilities":
-		// Stdio transport has no client_presence, so client_activity is false.
-		// desktop_local / client identity are ignored on this transport (official hasattr guards).
+		// desktop_local / client identity are ignored when the transport has no
+		// auth_identity / client_identity (official hasattr guards).
 		_ = params
 		return okResp(rid, clientCapabilitiesResult{
 			ServerRequests:        append([]string(nil), ServerRequests...),
 			DeclinesNotShown:      true,
 			CanonicalClarifyBatch: true,
-			ClientActivity:        false,
+			ClientActivity:        c.ClientActivity,
 		})
+	case "client.activity":
+		// Official accepts the report and keeps nothing on a transport with no presence.
+		return okResp(rid, map[string]any{})
+	case "gateway.ping":
+		if c.GatewayPing {
+			return okResp(rid, map[string]any{"ok": true})
+		}
+		return errResp(rid, -32601, unknownMethodMessage(method))
 	default:
 		return errResp(rid, -32601, unknownMethodMessage(method))
 	}
