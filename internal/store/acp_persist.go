@@ -220,12 +220,15 @@ func (db *DB) PublishGitMetadata(id, cwd string, generation int, gitBranch, gitR
 // dedup (later tool copies of an archived original, one representative per
 // logical message, live preferred then newest, ordered by first-row id).
 func (db *DB) ListDisplayMessages(sessionID string) ([]Message, error) {
+	if err := db.EnsureDisplayOrder(sessionID); err != nil {
+		return nil, err
+	}
 	rows, err := db.SQL.Query(`
 SELECT id, session_id, role, content, timestamp, tool_call_id, tool_name, tool_calls,
        COALESCE(display_kind, ''), COALESCE(display_metadata, ''),
        COALESCE(reasoning, ''), COALESCE(reasoning_content, ''),
        COALESCE(_compressed_summary, 0), COALESCE(active, 1), COALESCE(compacted, 0),
-       COALESCE(message_uid, ''), COALESCE(absorbed_message_uids, ''), display_order
+       COALESCE(message_uid, ''), COALESCE(absorbed_message_uids, ''), display_order, display_identity
 FROM messages
 WHERE session_id = ?
   AND (
@@ -244,9 +247,10 @@ ORDER BY id`, sessionID)
 		var content, tcid, tname, tcalls, dkind, dmeta, reason, rcontent *string
 		var compressed, active, compacted int
 		var order sql.NullInt64
+		var ident []byte
 		if err := rows.Scan(&m.ID, &m.SessionID, &m.Role, &content, &m.Timestamp, &tcid, &tname, &tcalls,
 			&dkind, &dmeta, &reason, &rcontent, &compressed, &active, &compacted,
-			&m.MessageUID, &m.AbsorbedUIDs, &order); err != nil {
+			&m.MessageUID, &m.AbsorbedUIDs, &order, &ident); err != nil {
 			return nil, err
 		}
 		m.Content = deref(content)
@@ -264,6 +268,7 @@ ORDER BY id`, sessionID)
 			m.DisplayOrder = order.Int64
 			m.HasDisplayOrder = true
 		}
+		m.DisplayIdentity = ident
 		all = append(all, m)
 	}
 	if err := rows.Err(); err != nil {

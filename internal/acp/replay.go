@@ -113,6 +113,9 @@ func replayHistory(msgs []store.Message) []sessionUpdateEvent {
 }
 
 func userHistoryUpdates(m store.Message) []sessionUpdateEvent {
+	if store.RestatesInflightRequest(m) {
+		m.Content = store.WithoutReplayFrame(m.Content)
+	}
 	if notice, ok := refusedNotice(m); ok {
 		var out []sessionUpdateEvent
 		if text := flattenHistoryText(m.Content); text != "" {

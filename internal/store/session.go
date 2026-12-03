@@ -47,6 +47,7 @@ type Message struct {
 	AbsorbedUIDs      string
 	DisplayOrder      int64
 	HasDisplayOrder   bool
+	DisplayIdentity   []byte
 }
 
 // CreateSession inserts a new session row. Empty ID is filled with a UUID.

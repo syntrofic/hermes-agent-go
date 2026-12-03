@@ -33,8 +33,9 @@ func Exists(path string) bool {
 
 // DB is an open state.db handle.
 type DB struct {
-	SQL  *sql.DB
-	Path string
+	SQL      *sql.DB
+	Path     string
+	ReadOnly bool
 }
 
 // Open creates or opens path, applies the official DDL, stamps schema_version,
@@ -107,7 +108,7 @@ func OpenReadOnly(path string) (*DB, error) {
 		db.Close()
 		return nil, err
 	}
-	return &DB{SQL: db, Path: path}, nil
+	return &DB{SQL: db, Path: path, ReadOnly: true}, nil
 }
 
 func (db *DB) Close() error {

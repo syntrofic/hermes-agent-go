@@ -65,11 +65,7 @@ func laterToolCopyIDs(rows []Message) map[int64]struct{} {
 }
 
 func displayDedupeKey(m Message) string {
-	if key, ok := stableToolKey(m); ok {
-		return key
-	}
-	return fmt.Sprintf("%s\x1f%s\x1f%s\x1f%s\x1f%s\x1f%s",
-		m.Role, m.Content, formatTS(m.Timestamp), m.ToolCallID, m.ToolCalls, m.ToolName)
+	return pythonRepr(displayDedupeKeyOfficial(m).asTuple())
 }
 
 func formatTS(ts float64) string {
@@ -132,10 +128,10 @@ func copyIdentities(m Message, key string) []string {
 
 // dedupeDisplayGenerations is official _dedupe_display_generations for a
 // single-session DISPLAY page: skip later tool copies, fold a compaction
-// summary carrier onto its first message_uid, prefer the live row then the
-// newest, hide a message whose newest copy is removed, and order by the
-// first durable row. User-handoff live-view rewriting and in-flight
-// restatement folding stay leftover.
+// summary carrier onto its first message_uid, fold an in-flight restatement
+// onto the request it repeats, rewrite user-handoff carriers to their live
+// view for identity, prefer the live row then the newest, hide a message
+// whose newest copy is removed, and order by the first durable row.
 func dedupeDisplayGenerations(rows []Message) []Message {
 	later := laterToolCopyIDs(rows)
 	type seenRow struct {
@@ -166,18 +162,7 @@ func dedupeDisplayGenerations(rows []Message) []Message {
 		if _, skip := later[row.ID]; skip {
 			continue
 		}
-		key := displayDedupeKey(row)
-		if row.MessageUID != "" {
-			if row.CompressedSummary {
-				if first, ok := firstByUID[row.MessageUID]; ok {
-					key = first
-				}
-			} else {
-				if _, ok := firstByUID[row.MessageUID]; !ok {
-					firstByUID[row.MessageUID] = key
-				}
-			}
-		}
+		key := foldSummaryCarrier(row, displayDedupeKey(row), firstByUID)
 		cur, ok := seen[key]
 		active := 0
 		if row.Active {
