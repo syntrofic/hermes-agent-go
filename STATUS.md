@@ -7,7 +7,8 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 |---|---|
 | P0 inventory, goldens, PARITY/PLAN, skeleton | done |
 | P1 CLI shell (argparse + command tree) | **done** (see results below); remaining P1 residue listed in PARITY.md §A |
-| P2–P11 | not started |
+| P2 home/config | **started**: `config path/env-path/get` done (3,666-row golden parity); set/unset/show and `.env` handling next |
+| P3–P11 | not started |
 
 ## Inventory summary (upstream v0.23.6)
 - Python prod ≈1.2M lines / 3,712 files; TS/TSX ≈1.26M lines; tests ≈1.93M lines.
@@ -26,4 +27,5 @@ P1 results (oracle = upstream v0.23.6 run locally, Python 3.14):
 - `--help` of all 444 parser pages: **444/444 byte-identical** at COLUMNS=100, 80 and 60 (`go test ./internal/cli -run TestHelpGolden`).
 - Argument parsing (8,714 generated argv cases: unknown flags, abbreviations, `--opt=val`, choices/type errors, required, mutex, exit codes, stderr/stdout text, parsed namespace): **8,714/8,714 identical** (`TestParseGolden`; differential script `scripts/argparse_diff.py`).
 - `hermes completion bash|zsh|fish`: byte-identical.
+- P2a: `hermes config get` replays 3,666 recorded rows (every DEFAULT_CONFIG key path + seed config × plain/json/raw) byte-identical.
 - Not ported yet: command behaviour (every command other than `completion`/`--version`/`--help` exits 70 with a not-implemented message).

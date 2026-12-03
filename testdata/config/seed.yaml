@@ -1,0 +1,40 @@
+# seed user config for config-get parity tests
+model:
+  provider: custom
+  default: mock-model
+  base_url: http://127.0.0.1:18080/v1
+agent:
+  max_turns: 42
+  disabled_toolsets: [browser, "web search"]
+display:
+  skin: ares
+  show_cost: true
+terminal:
+  backend: docker
+  cwd: "/tmp/with space"
+custom_list:
+  - alpha
+  - beta: 1
+    gamma: [1, 2.5, null]
+  - "true"
+  - 'it''s'
+weird:
+  "a.b": 1
+  empty_map: {}
+  empty_list: []
+  multi: "line1\nline2"
+  colon: "a: b"
+  num_str: "123"
+  null_str: "null"
+  unicode: "héllo – ✓"
+  float: 3.14
+  neg: -7
+  big: 12345678901234567890
+  date: "2026-12-04"
+  hash: "x # y"
+  lead: " lead"
+providers:
+  p1:
+    models:
+      grok-4.6:
+        context_length: 200000

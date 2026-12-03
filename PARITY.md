@@ -678,6 +678,13 @@
 
 ## D. config.yaml 配置项（来源：`hermes_cli/config_defaults.py::DEFAULT_CONFIG`；`golden/default_config.json`）
 
+
+**D 节已完成的子项（P2a，只读部分）**：
+- [x] `hermes config path` / `config env-path` 与原版一致（`HERMES_HOME` 解析：`internal/home`）
+- [x] `hermes config get <dotted.key> [--json] [--raw]`：defaults 深合并 + 用户文件、转义点/贪婪字面键匹配、列表下标、缺失键退出码 1、YAML/JSON 渲染（ruamel 风格缩进/引号）、秘密键脱敏。对 DEFAULT_CONFIG 全部键路径 + 种子配置共 3,666 条（plain/json/raw 三种模式）逐字一致（`TestConfigGetGolden`，生成脚本 `scripts/config_get_golden.py`）
+- [ ] `config get` 的 `.env` 键分支、未知键 stderr 提示、managed overlay、`${VAR}` 展开、`_canonicalize_config`、moa presets
+- [ ] `config show/set/unset/edit/check/migrate`（含 `_guard_section_overwrite`、容器类型守卫、route guard、secret refs、.env 路由、原子往返写）
+
 - [ ] `model` = `""`
 - [ ] `providers` = `{}`
 - [ ] `fallback_providers` = `[]`
