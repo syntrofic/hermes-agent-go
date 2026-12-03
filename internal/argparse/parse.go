@@ -670,10 +670,22 @@ func (p *Parser) checkValue(a *Action, v any) error {
 	return &argumentError{a, fmt.Sprintf("invalid choice: %s (choose from %s)", pyRepr(s), strings.Join(cs, ", "))}
 }
 
+// CommandHint, when set, supplies plugin-install and moved-command hints
+// (HermesArgumentParser._plugin_command_install_hint / _moved_command_hint).
+var CommandHint func(prog, value string) (install, moved string)
+
 // unknownCommand reproduces HermesArgumentParser._check_value's three-line error.
 func (p *Parser) unknownCommand(a *Action, value string) error {
 	lines := []string{fmt.Sprintf("%s: '%s' is not a `%s` command.", p.Prog, value, p.Prog)}
-	if close := getCloseMatches(value, a.Choices, 3, 0.6); len(close) > 0 {
+	var install, moved string
+	if CommandHint != nil {
+		install, moved = CommandHint(p.Prog, value)
+	}
+	if install != "" {
+		lines = append(lines, fmt.Sprintf("The '%s' memory plugin is not installed. Install it with: %s", value, install))
+	} else if moved != "" {
+		lines = append(lines, moved)
+	} else if close := getCloseMatches(value, a.Choices, 3, 0.6); len(close) > 0 {
 		lines = append(lines, "Did you mean: "+strings.Join(close, ", ")+"?")
 	}
 	lines = append(lines, fmt.Sprintf("Run `%s --help` to see all commands.", p.Prog))

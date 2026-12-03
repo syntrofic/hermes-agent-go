@@ -78,3 +78,8 @@ func getCloseMatches(word string, possibilities []string, n int, cutoff float64)
 	}
 	return out
 }
+
+// GetCloseMatches is Python difflib.get_close_matches.
+func GetCloseMatches(word string, possibilities []string, n int, cutoff float64) []string {
+	return getCloseMatches(word, possibilities, n, cutoff)
+}

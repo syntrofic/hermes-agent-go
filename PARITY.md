@@ -464,9 +464,9 @@
 补充条目：
 - [x] `hermes completion bash|zsh|fish` 生成脚本与原版逐字一致（`internal/cli/completion.go`，`testdata/golden/completion.*.txt`）
 - [x] 未知子命令的三行错误与 "Did you mean"（difflib 移植）一致
-- [ ] 未知子命令的 plugin/moved-command 安装提示（`hermes_cli/left_core_migration/hints.py`，依赖插件目录，P11）
-- [ ] 全局前置处理 `-p/--profile`（`main._apply_profile_override`，P2）
-- [ ] `hermes --version` 全部行（首行已一致；Install directory/Python 等为安装相关行，Go 版输出 Go 版本，属有意差异）
+- [x] 未知子命令的 plugin/moved-command 安装提示（左核心表 + 树内 memory catalog 152 名；已安装/隔离 host 分支留待 P11）
+- [x] 全局前置处理 `-p/--profile`（`main._apply_profile_override`；`TestProfileFlag`）
+- [x] `hermes --version` 全部行（首行已一致；Install directory 为二进制目录，`Install method: binary`，`Go:` 代替 Python/OpenAI SDK，不做更新检查——有意差异，`TestVersionLines`）
 
 ## B. 斜杠命令（来源：`hermes_cli/commands.py::COMMAND_REGISTRY`；`golden/slash_commands.json`，共 90 个；CLI/Gateway/TUI 共用）
 
@@ -679,11 +679,18 @@
 ## D. config.yaml 配置项（来源：`hermes_cli/config_defaults.py::DEFAULT_CONFIG`；`golden/default_config.json`）
 
 
-**D 节已完成的子项（P2a，只读部分）**：
+**D 节已完成的子项（P2）**：
 - [x] `hermes config path` / `config env-path` 与原版一致（`HERMES_HOME` 解析：`internal/home`）
-- [x] `hermes config get <dotted.key> [--json] [--raw]`：defaults 深合并 + 用户文件、转义点/贪婪字面键匹配、列表下标、缺失键退出码 1、YAML/JSON 渲染（ruamel 风格缩进/引号）、秘密键脱敏。对 DEFAULT_CONFIG 全部键路径 + 种子配置共 3,666 条（plain/json/raw 三种模式）逐字一致（`TestConfigGetGolden`，生成脚本 `scripts/config_get_golden.py`）
-- [ ] `config get` 的 `.env` 键分支、未知键 stderr 提示、managed overlay、`${VAR}` 展开、`_canonicalize_config`、moa presets
-- [ ] `config show/set/unset/edit/check/migrate`（含 `_guard_section_overwrite`、容器类型守卫、route guard、secret refs、.env 路由、原子往返写）
+- [x] `hermes config get <dotted.key> [--json] [--raw]`：defaults 深合并 + 用户文件、转义点/贪婪字面键匹配、列表下标、缺失键退出码 1、YAML/JSON 渲染（ruamel 风格缩进/引号）、秘密键脱敏。对 DEFAULT_CONFIG 全部键路径 + 种子配置共 3,666 条（plain/json/raw 三种模式）逐字一致（`TestConfigGetGolden`）
+- [x] `config get` 的 `.env` 键分支（凭证与 UPPER_SNAKE 设置）、`${VAR}` / `${env:VAR}` 展开、模型段 canonicalize、未知键 stderr 提示（16 条 P2 CLI golden + expand 用例，`TestP2CLIGolden`）
+- [x] `hermes config show`（无 TTY / `NO_COLOR` / `TERM=dumb` 下与原版一致，Install 行规范化后比对；`TestConfigShowGolden`）
+- [x] `hermes config set` / `unset`：空键用法、环境键路由与 denylist、标量/容器强制类型、section overwrite 守卫、终端键镜像到 `.env`、秘密键脱敏、未知键提示、对用户 `config.yaml` 的外科手术式写入（保留注释与既有格式）。对照 16 条 CLI golden（stdout/stderr/exit/config.yaml/.env 在替换 `{HOME}` 后逐字一致）
+- [x] `-p/--profile` 预解析（非法名退出码 2、缺失 profile 退出码 1、sticky `active_profile`、`config path` 指向 profile home；`TestProfileFlag`）
+- [x] 未知命令的 moved-command 提示（`hermes claw`、`hermes mcp serve`）与目录内 memory 插件安装提示（`hermes honcho` 等 152 个 catalog 名；`TestP2CLIGolden`）
+- [x] `hermes --version` 完整行：首行与原版一致；随后为 Go 版有意差异（`Install method: binary`、`Go:` 代替 `Python:` / `OpenAI SDK:`，不做网络更新检查；`TestVersionLines`）
+- [ ] `config get` 的 managed overlay、moa presets、runtime-read 键全集、未知键提示的着色（TTY 下）
+- [ ] `config set` 的 route guard、secret refs、platform display 键重定向、`api_base` 别名、managed/remote lock、注释保留的穷尽用例
+- [ ] `config edit`（已实现打开 `$VISUAL`/`$EDITOR`，未做 golden）、`config check` / `config migrate`（仍退出 70）
 
 - [ ] `model` = `""`
 - [ ] `providers` = `{}`
@@ -797,12 +804,12 @@
 
 其他运行时变量（非 OPTIONAL_ENV_VARS）：`HERMES_HOME`、`HERMES_RUNTIME_DIR`、`TERMINAL_CWD`、`HERMES_*`（见 `hermes_constants.py`、`hermes_cli/config_env*.py`、`gateway/config_env.py`）：
 - [ ] `HERMES_HOME` 决定 home 目录与 profile 作用域 — `hermes_constants.py::get_hermes_home`
-- [ ] profile：`-p/--profile`，`profiles/<name>/` 独立 home — `hermes_cli/profiles.py`
+- [x] profile：`-p/--profile`，`profiles/<name>/` 独立 home（解析/非法名/缺失/sticky；创建/删除/use 仍待 P2c / profile 子命令） — `hermes_cli/profiles.py`
 
 ## F. 存储：`$HERMES_HOME` 目录布局与 SQLite schema
 
 - [ ] `config.yaml` 路径、格式、权限与原版互读互写兼容 — 设置（ruamel 往返，保留注释）
-- [ ] `.env` 路径、格式、权限与原版互读互写兼容 — 仅密钥
+- [x] `.env` 路径、格式、权限与原版互读互写兼容（python-dotenv 解析器 + Hermes 引号/0600/保模式写入；`TestParseCases`/`TestSaveRemove` + P2 CLI golden） — 仅密钥
 - [ ] `SOUL.md` 路径、格式、权限与原版互读互写兼容 — 人格
 - [ ] `state.db (+wal/shm)` 路径、格式、权限与原版互读互写兼容 — 会话/消息/FTS，schema 见 golden/state_db_schema.sql
 - [ ] `projects.db` 路径、格式、权限与原版互读互写兼容 — 项目

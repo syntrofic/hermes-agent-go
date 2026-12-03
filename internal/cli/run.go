@@ -56,10 +56,26 @@ func commandPath(root *argparse.Parser, argv []string, ns argparse.Namespace) st
 }
 
 // Run is the process entry point; returns the exit code.
+func init() {
+	argparse.CommandHint = func(prog, value string) (string, string) {
+		return memoryPluginInstallHint(prog, value), movedCommandHint(prog, value)
+	}
+}
+
 func Run(argv []string, stdout, stderr io.Writer) int {
 	root, err := Root()
 	if err != nil {
 		fmt.Fprintln(stderr, "hermes: internal error:", err)
+		return 1
+	}
+	argv, perr := ApplyProfileOverride(argv, root)
+	if perr != nil {
+		if e, ok := perr.(*configExit); ok {
+			io.WriteString(stdout, e.stdout)
+			io.WriteString(stderr, e.stderr)
+			return e.code
+		}
+		fmt.Fprintln(stderr, "Error:", perr)
 		return 1
 	}
 	ns, ee := root.Parse(argv)

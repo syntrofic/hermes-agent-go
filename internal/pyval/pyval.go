@@ -341,3 +341,79 @@ func jsonString(s string) string {
 	b.WriteByte('"')
 	return b.String()
 }
+
+// Repr is Python's repr() for the subset we store in config values.
+func Repr(v any) string {
+	switch x := v.(type) {
+	case nil:
+		return "None"
+	case bool:
+		if x {
+			return "True"
+		}
+		return "False"
+	case string:
+		return pyStrRepr(x)
+	case int64:
+		return strconv.FormatInt(x, 10)
+	case int:
+		return strconv.Itoa(x)
+	case *big.Int:
+		return x.String()
+	case float64:
+		return FloatRepr(x)
+	case *Map:
+		var b strings.Builder
+		b.WriteByte('{')
+		for i, k := range x.Keys {
+			if i > 0 {
+				b.WriteString(", ")
+			}
+			b.WriteString(pyStrRepr(k))
+			b.WriteString(": ")
+			b.WriteString(Repr(x.M[k]))
+		}
+		b.WriteByte('}')
+		return b.String()
+	case []any:
+		var b strings.Builder
+		b.WriteByte('[')
+		for i, e := range x {
+			if i > 0 {
+				b.WriteString(", ")
+			}
+			b.WriteString(Repr(e))
+		}
+		b.WriteByte(']')
+		return b.String()
+	}
+	return fmt.Sprint(v)
+}
+
+func pyStrRepr(s string) string {
+	// Single-quoted Python repr for ordinary strings.
+	var b strings.Builder
+	b.WriteByte('\'')
+	for _, r := range s {
+		switch r {
+		case '\\':
+			b.WriteString(`\\`)
+		case '\'':
+			b.WriteString(`\'`)
+		case '\n':
+			b.WriteString(`\n`)
+		case '\r':
+			b.WriteString(`\r`)
+		case '\t':
+			b.WriteString(`\t`)
+		default:
+			if r < 0x20 || r == 0x7f {
+				fmt.Fprintf(&b, "\\x%02x", r)
+			} else {
+				b.WriteRune(r)
+			}
+		}
+	}
+	b.WriteByte('\'')
+	return b.String()
+}

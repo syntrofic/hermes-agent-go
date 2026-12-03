@@ -7,7 +7,7 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 |---|---|
 | P0 inventory, goldens, PARITY/PLAN, skeleton | done |
 | P1 CLI shell (argparse + command tree) | **done** (see results below); remaining P1 residue listed in PARITY.md §A |
-| P2 home/config | **started**: `config path/env-path/get` done (3,666-row golden parity); set/unset/show and `.env` handling next |
+| P2 home/config | **P2b done** (read/write/show/env/profile/hints/version); remaining: check/migrate, edit golden, managed/moa/route-guard/secret-refs |
 | P3–P11 | not started |
 
 ## Inventory summary (upstream v0.23.6)
@@ -28,4 +28,6 @@ P1 results (oracle = upstream v0.23.6 run locally, Python 3.14):
 - Argument parsing (8,714 generated argv cases: unknown flags, abbreviations, `--opt=val`, choices/type errors, required, mutex, exit codes, stderr/stdout text, parsed namespace): **8,714/8,714 identical** (`TestParseGolden`; differential script `scripts/argparse_diff.py`).
 - `hermes completion bash|zsh|fish`: byte-identical.
 - P2a: `hermes config get` replays 3,666 recorded rows (every DEFAULT_CONFIG key path + seed config × plain/json/raw) byte-identical.
-- Not ported yet: command behaviour (every command other than `completion`/`--version`/`--help` exits 70 with a not-implemented message).
+- P2b: 16 CLI goldens (`testdata/golden/p2_cli.jsonl`) for set/unset/get-env/usage/expand/section-guard/moved-command/memory-plugin hints, plus `config show` (Install line normalized) and `-p/--profile` (path/invalid/missing/sticky). `.env` parser/writer unit tests. `--version` extra lines covered with documented Go differences.
+- Still exit 70: `config check` / `config migrate` (and all non-config commands except completion/help/version).
+- Not ported yet: command behaviour of everything past P2 except the items above.

@@ -100,20 +100,29 @@ func Load(path string) (*pyval.Map, error) {
 	if err != nil {
 		return nil, err
 	}
-	if mt, ok := user.Get("max_turns"); ok {
-		agent := pyval.NewMap()
-		if a, ok := user.M["agent"].(*pyval.Map); ok {
-			for _, k := range a.Keys {
-				agent.Set(k, a.M[k])
-			}
-		}
-		if agent.M["max_turns"] == nil {
-			agent.Set("max_turns", mt)
-		}
-		user.Set("agent", agent)
-		user.Delete("max_turns")
+	migrateRootMaxTurns(user)
+	merged := DeepMerge(deepCopy(Defaults()).(*pyval.Map), user)
+	merged = Canonicalize(merged)
+	return ExpandEnvVars(merged).(*pyval.Map), nil
+}
+
+// migrateRootMaxTurns is the pre-merge half of _normalize_max_turns_config.
+func migrateRootMaxTurns(user *pyval.Map) {
+	mt, ok := user.Get("max_turns")
+	if !ok {
+		return
 	}
-	return DeepMerge(deepCopy(Defaults()).(*pyval.Map), user), nil
+	agent := pyval.NewMap()
+	if a, ok := user.M["agent"].(*pyval.Map); ok {
+		for _, k := range a.Keys {
+			agent.Set(k, a.M[k])
+		}
+	}
+	if agent.M["max_turns"] == nil {
+		agent.Set("max_turns", mt)
+	}
+	user.Set("agent", agent)
+	user.Delete("max_turns")
 }
 
 // SplitKeyPath is _split_key_path (backslash-escaped dots).
