@@ -220,17 +220,52 @@ func TestDefaultSkinTypography(t *testing.T) {
 	assertOfficialDefaultSkin(t, SkinMap(DefaultSkin()))
 }
 
+func TestOfficialDefaultToolEmojisTypography(t *testing.T) {
+	skin := DefaultSkin()
+	if skin.ToolEmojis == nil || len(skin.ToolEmojis) != 0 {
+		t.Fatalf("official default tool_emojis typography must be empty, got %#v", skin.ToolEmojis)
+	}
+	raw, err := json.Marshal(skin)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(raw, &got); err != nil {
+		t.Fatal(err)
+	}
+	assertOfficialDefaultSkin(t, got)
+
+	// Official skin_payload except path: a broken payload fails soft to empty
+	// nested objects, never a partial invented palette or invented emoji keys.
+	broken := skinFromJSON([]byte("not-json"))
+	if broken.Name != "" || broken.ToolPrefix != "" || broken.HelpHeader != "" {
+		t.Fatalf("broken payload typography leaked default fields: %#v", broken)
+	}
+	if len(broken.Colors) != 0 || len(broken.LightColors) != 0 || len(broken.DarkColors) != 0 ||
+		len(broken.Branding) != 0 || len(broken.ToolEmojis) != 0 {
+		t.Fatalf("broken payload typography invented map entries: %#v", broken)
+	}
+}
+
 func assertOfficialDefaultSkin(t *testing.T, got map[string]any) {
 	t.Helper()
 	var want map[string]any
 	if err := json.Unmarshal(officialDefaultSkinJSON, &want); err != nil {
 		t.Fatal(err)
 	}
+	// Official Python skin_payload() omits tool_emojis; official SkinConfig
+	// default typography is an empty string-to-string object. Other official
+	// snapshot fields must stay byte-comparable.
+	want["tool_emojis"] = map[string]any{}
 	if !jsonEqual(want, got) {
 		t.Fatalf("default skin typography mismatch\nwant %#v\n got %#v", want, got)
 	}
-	// Official skin_payload keys only — do not invent engine-internal fields.
-	for _, banned := range []string{"spinner", "description", "tool_emojis"} {
+	emojis, ok := got["tool_emojis"].(map[string]any)
+	if !ok || len(emojis) != 0 {
+		t.Fatalf("official default tool_emojis typography must be {}: %#v", got["tool_emojis"])
+	}
+	// spinner and description stay engine-internal and off the wire.
+	for _, banned := range []string{"spinner", "description"} {
 		if _, ok := got[banned]; ok {
 			t.Fatalf("unofficial key %q: %#v", banned, got)
 		}

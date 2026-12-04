@@ -6,16 +6,19 @@ import (
 	_ "embed"
 )
 
-// officialDefaultSkinJSON is the official v0.23.6 skin_payload() for the
-// built-in "default" skin (empty config, display.skin unset). Exported by
-// hermes_cli.skin_engine + tui_gateway.change_watcher.skin_payload.
+// officialDefaultSkinJSON is the official v0.23.6 skin_payload() snapshot for
+// the built-in "default" skin (empty config, display.skin unset). Official
+// Python skin_payload() omits engine-internal spinner/description and also
+// omits tool_emojis; this Go payload keeps that snapshot and adds official
+// SkinConfig.tool_emojis typography: a string-to-string object, empty for
+// the built-in default skin (no invented tool keys).
 //
 //go:embed testdata/official_default_skin.json
 var officialDefaultSkinJSON []byte
 
 // SkinPayload is official resolve_skin()/skin_payload() typography for
-// gateway.ready and skin.changed. Only these keys are on the wire; spinner,
-// description, and tool_emojis stay off it.
+// gateway.ready and skin.changed, plus official default tool_emojis.
+// spinner and description stay off the wire.
 type SkinPayload struct {
 	Name        string            `json:"name"`
 	Colors      map[string]string `json:"colors"`
@@ -27,6 +30,7 @@ type SkinPayload struct {
 	ToolPrefix  string            `json:"tool_prefix"`
 	HelpHeader  string            `json:"help_header"`
 	CustomCSS   string            `json:"customCSS"`
+	ToolEmojis  map[string]string `json:"tool_emojis"`
 }
 
 // DefaultSkin is official default-theme typography used when the skin engine
@@ -34,8 +38,12 @@ type SkinPayload struct {
 // official empty object (skin_payload's except path), never a partial invented
 // palette. Theme switching and user skin YAML are leftover.
 func DefaultSkin() SkinPayload {
+	return skinFromJSON(officialDefaultSkinJSON)
+}
+
+func skinFromJSON(raw []byte) SkinPayload {
 	var s SkinPayload
-	if err := json.Unmarshal(officialDefaultSkinJSON, &s); err != nil {
+	if err := json.Unmarshal(raw, &s); err != nil {
 		return emptySkin()
 	}
 	return normalizeSkin(s)
@@ -47,6 +55,7 @@ func emptySkin() SkinPayload {
 		LightColors: map[string]string{},
 		DarkColors:  map[string]string{},
 		Branding:    map[string]string{},
+		ToolEmojis:  map[string]string{},
 	}
 }
 
@@ -62,6 +71,10 @@ func normalizeSkin(s SkinPayload) SkinPayload {
 	}
 	if s.Branding == nil {
 		s.Branding = map[string]string{}
+	}
+	if s.ToolEmojis == nil {
+		// Official built-in default skin typography: tool_emojis is {}.
+		s.ToolEmojis = map[string]string{}
 	}
 	return s
 }
