@@ -35,7 +35,14 @@ func (s *Server) handleConfigSchema(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	writeRawJSON(w, http.StatusOK, officialConfigSchemaJSON)
+	// Official get_schema is public but still runs _config_profile_scope:
+	// named ?profile= uses official 400/404 typography without a token.
+	scope, errStatus, errBody := resolveConfigProfile(r)
+	if errBody != nil {
+		writeJSON(w, errStatus, errBody)
+		return
+	}
+	writeRawJSON(w, http.StatusOK, schemaWithDynamicProviderOptions(scope))
 }
 
 func writeRawJSON(w http.ResponseWriter, code int, body []byte) {
