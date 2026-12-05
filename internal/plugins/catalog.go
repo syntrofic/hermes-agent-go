@@ -1,6 +1,7 @@
 package plugins
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -299,3 +300,43 @@ func CapabilityCounts(e CatalogEntry) string {
 	return strings.Join(parts, ", ")
 }
 
+
+// EntryCapabilitySummary is official plugin_catalog.entry_capability_summary
+// (read-only install/enable prompt paragraph; no network, no install).
+func EntryCapabilitySummary(e CatalogEntry) string {
+	caps := e.Capabilities
+	var parts []string
+	for _, row := range []struct {
+		label string
+		items []string
+	}{
+		{"registers tool(s):", caps.ProvidesTools},
+		{"hook(s):", caps.ProvidesHooks},
+		{"middleware:", caps.ProvidesMiddleware},
+		{"requires env var(s):", caps.RequiresEnv},
+	} {
+		if len(row.items) == 0 {
+			continue
+		}
+		parts = append(parts, row.label+" "+strings.Join(row.items, ", "))
+	}
+	bits := []string{fmt.Sprintf("%s (%s, maintained by %s)", e.Name, e.Tier, e.Maintainer)}
+	if e.Description != "" {
+		bits = append(bits, e.Description)
+	}
+	body := "declares no tools, hooks, middleware, or env vars"
+	if len(parts) > 0 {
+		body = strings.Join(parts, "; ")
+	}
+	bits = append(bits, "This plugin "+body+".")
+	if len(e.Platforms) > 0 {
+		bits = append(bits, "Platforms: "+strings.Join(e.Platforms, ", ")+".")
+	}
+	if strings.TrimSpace(e.RequiresHermes) != "" {
+		bits = append(bits, "Requires Hermes "+strings.TrimSpace(e.RequiresHermes)+".")
+	}
+	if len(e.KnownIssues) > 0 {
+		bits = append(bits, "Known issues: "+strings.Join(e.KnownIssues, "; ")+".")
+	}
+	return strings.Join(bits, " ")
+}
