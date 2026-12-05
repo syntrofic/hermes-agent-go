@@ -153,6 +153,7 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"bg":         cmdBg,
 	"btw":        cmdBtw,
 	"reasoning":  cmdReasoning,
+	"backup":     cmdBackup,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).
