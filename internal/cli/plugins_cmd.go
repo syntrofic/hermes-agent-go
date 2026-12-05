@@ -24,7 +24,7 @@ func cmdPluginsList(c *Ctx) int {
 	disabled := plugins.NameSet(cfg, "plugins", "disabled")
 	active := plugins.ActiveNames(cfg)
 	root := plugins.UserPluginsDir(homeDir)
-	all := plugins.DiscoverUser(homeDir)
+	all := plugins.DiscoverAll(homeDir)
 	opts := plugins.ListOpts{
 		Enabled:   boolArg(c, "enabled"),
 		User:      boolArg(c, "user"),
@@ -54,17 +54,18 @@ func cmdPluginsShow(c *Ctx) int {
 	active := plugins.ActiveNames(cfg)
 	root := plugins.UserPluginsDir(homeDir)
 	status := plugins.Status(*entry, enabled, disabled, active, root)
-	meta := plugins.ReadManifestMeta(entry.Dir)
+	meta := plugins.ManifestMeta{}
 	extra := plugins.ShowExtra{}
-	if entry.Source != "bundled" && entry.Dir != "" {
-		report := plugins.AuditPluginDir(entry.Dir)
-		extra.RunsIn = plugins.FormatRunsIn(plugins.IsolationMode(cfg), report)
-	}
-	extra.SignIn = plugins.FormatSignInLine(meta.RequiresAuth)
-	if entry.Dir != "" {
+	if plugins.IsPluginDir(entry.Dir) {
+		meta = plugins.ReadManifestMeta(entry.Dir)
+		if entry.Source != "bundled" {
+			report := plugins.AuditPluginDir(entry.Dir)
+			extra.RunsIn = plugins.FormatRunsIn(plugins.IsolationMode(cfg), report)
+		}
 		n := plugins.CountSettingsFields(entry.Key, entry.Dir)
 		extra.Settings = plugins.FormatSettingsLine(n, entry.Name)
 	}
+	extra.SignIn = plugins.FormatSignInLine(meta.RequiresAuth)
 	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status, extra))
 	return 0
 }

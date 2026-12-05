@@ -1,7 +1,6 @@
 package plugins
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 
@@ -104,14 +103,16 @@ func Status(e Entry, enabled, disabled, active map[string]struct{}, pluginsRoot 
 	return "not enabled"
 }
 
-// defaultOn mirrors official _default_on for the user layer (no bundled kinds).
+// defaultOn mirrors official _default_on (bundled backend/platform/model-provider
+// kinds; user model-provider under plugins root or model-providers/). Entry-point
+// path slots are never directories → false.
 func defaultOn(e Entry, pluginsRoot string) bool {
-	if e.Dir == "" {
+	if e.Dir == "" || !IsPluginDir(e.Dir) {
 		return false
 	}
-	fi, err := os.Stat(e.Dir)
-	if err != nil || !fi.IsDir() {
-		return false
+	kind := KindOf(e.Dir)
+	if e.Source == "bundled" {
+		return kind == "model-provider" || kind == "backend" || kind == "platform"
 	}
 	base := filepath.Base(e.Dir)
 	if strings.HasPrefix(base, "_") || strings.HasPrefix(base, ".") {
@@ -123,8 +124,5 @@ func defaultOn(e Entry, pluginsRoot string) bool {
 	if parent != root && parent != mp {
 		return false
 	}
-	if parent == root {
-		return KindOf(e.Dir) == "model-provider"
-	}
-	return KindOf(e.Dir) == "model-provider"
+	return kind == "model-provider"
 }

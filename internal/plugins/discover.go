@@ -1,9 +1,10 @@
 // Package plugins implements a read-only subset of official hermes plugins
-// discovery and list presentation under $HERMES_HOME/plugins.
+// discovery and list presentation.
 //
-// Manifest metadata only (plugin.yaml / plugin.yml / plugin.json). No plugin
-// code is imported or executed; bundled trees, pip entry-point plugins,
-// catalog/provenance fetches, and live discover_plugins stay leftover.
+// Manifest metadata only (plugin.yaml / plugin.yml / plugin.json) plus pip
+// hermes_agent.plugins entry-point names from dist-info/egg-info. No plugin
+// code is imported or executed; catalog/provenance fetches and live
+// discover_plugins stay leftover.
 package plugins
 
 import (
@@ -22,9 +23,23 @@ type Entry struct {
 	Name        string
 	Version     string
 	Description string
-	Source      string // "user" or "git"
-	Dir         string
+	Source      string // "bundled", "user", "git", or "entrypoint"
+	Dir         string // directory path, or entry-point module:attr slot
 	Key         string
+}
+
+// bundledListSkip matches official _discover_all_plugins skip for the bundled
+// tree (categories with dedicated discovery, not the toggleable list surface).
+var bundledListSkip = map[string]bool{
+	"memory": true, "context_engine": true, "computer_use": true,
+	"model-providers": true, "config_backends": true,
+}
+
+// BundledPluginsDir is official bundled_plugins_dir: HERMES_BUNDLED_PLUGINS
+// only. hermes-agent-go has no in-repo plugins/ default; unset → empty bundled
+// layer (fixtures set the env to a temp tree). Never reads ~/.hermes.
+func BundledPluginsDir() string {
+	return strings.TrimSpace(os.Getenv("HERMES_BUNDLED_PLUGINS"))
 }
 
 // skippedDir names official is_skipped_plugin_dir: dunder caches, foreign
@@ -45,14 +60,36 @@ func UserPluginsDir(home string) string {
 	return filepath.Join(home, "plugins")
 }
 
-// DiscoverUser scans home/plugins for native/portable manifests (depth 0 + one
-// category recurse when a child has no manifest), matching official _scan_level
-// for the user layer only. Symlink children that escape the plugins root are
-// refused. Missing plugins dir → empty list (no mkdir).
+// DiscoverUser scans home/plugins for native/portable manifests (user layer
+// only). Prefer DiscoverAll for list/show. Symlink escape refused; no mkdir.
 func DiscoverUser(home string) []Entry {
 	root := UserPluginsDir(home)
 	seen := map[string]Entry{}
-	scanLevel(root, root, "", 0, seen)
+	scanLevel(root, root, "", 0, "user", nil, seen)
+	return entriesFromSeen(seen)
+}
+
+// DiscoverAll mirrors official _discover_all_plugins order: bundled (when
+// HERMES_BUNDLED_PLUGINS is set), user/git under $HERMES_HOME/plugins, then
+// pip hermes_agent.plugins entry points that do not collide with a directory
+// key. Never imports plugin code.
+func DiscoverAll(home string) []Entry {
+	seen := map[string]Entry{}
+	if bundled := BundledPluginsDir(); bundled != "" {
+		scanLevel(bundled, bundled, "", 0, "bundled", bundledListSkip, seen)
+	}
+	userRoot := UserPluginsDir(home)
+	scanLevel(userRoot, userRoot, "", 0, "user", nil, seen)
+	for _, e := range DiscoverEntryPoints() {
+		if _, ok := seen[e.Key]; ok {
+			continue
+		}
+		seen[e.Key] = e
+	}
+	return entriesFromSeen(seen)
+}
+
+func entriesFromSeen(seen map[string]Entry) []Entry {
 	out := make([]Entry, 0, len(seen))
 	for _, e := range seen {
 		out = append(out, e)
@@ -66,7 +103,7 @@ func DiscoverUser(home string) []Entry {
 	return out
 }
 
-func scanLevel(pluginsRoot, base, prefix string, depth int, seen map[string]Entry) {
+func scanLevel(pluginsRoot, base, prefix string, depth int, source string, skip map[string]bool, seen map[string]Entry) {
 	st, err := os.Lstat(base)
 	if err != nil || !st.IsDir() {
 		return
@@ -75,11 +112,13 @@ func scanLevel(pluginsRoot, base, prefix string, depth int, seen map[string]Entr
 	if err != nil {
 		return
 	}
-	// ReadDir already returns sorted by name on most platforms; sort for stability.
 	sort.Slice(ents, func(i, j int) bool { return ents[i].Name() < ents[j].Name() })
 	for _, de := range ents {
 		name := de.Name()
 		if skippedDir(name) {
+			continue
+		}
+		if depth == 0 && skip != nil && skip[name] {
 			continue
 		}
 		child := filepath.Join(base, name)
@@ -106,13 +145,20 @@ func scanLevel(pluginsRoot, base, prefix string, depth int, seen map[string]Entr
 				if prefix != "" {
 					nextPrefix = prefix + "/" + name
 				}
-				scanLevel(pluginsRoot, child, nextPrefix, 1, seen)
+				scanLevel(pluginsRoot, child, nextPrefix, 1, source, nil, seen)
 			}
 			continue
 		}
-		src := "user"
-		if _, err := os.Stat(filepath.Join(child, ".git")); err == nil {
-			src = "git"
+		if source == "bundled" {
+			if _, ok := seen[mi.key]; ok {
+				continue
+			}
+		}
+		src := source
+		if source == "user" {
+			if _, err := os.Stat(filepath.Join(child, ".git")); err == nil {
+				src = "git"
+			}
 		}
 		seen[mi.key] = Entry{
 			Name:        mi.name,
@@ -123,6 +169,16 @@ func scanLevel(pluginsRoot, base, prefix string, depth int, seen map[string]Entr
 			Key:         mi.key,
 		}
 	}
+}
+
+// IsPluginDir reports whether path is an existing directory (not an entry-point
+// module:attr slot).
+func IsPluginDir(path string) bool {
+	if path == "" {
+		return false
+	}
+	st, err := os.Stat(path)
+	return err == nil && st.IsDir()
 }
 
 func underDir(root, path string) bool {

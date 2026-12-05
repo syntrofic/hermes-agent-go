@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// FindUser resolves a plugin name or key against DiscoverUser (official
+// FindUser resolves a plugin name or key against DiscoverAll (official
 // _find_plugin_entry subset): exact manifest name or registry key, else a
 // unique key leaf. Legacy left-core aliases and catalog install-dir lookup
 // stay leftover. Nil when missing or ambiguous.
@@ -16,7 +16,7 @@ func FindUser(home, name string) *Entry {
 	if name == "" {
 		return nil
 	}
-	entries := DiscoverUser(home)
+	entries := DiscoverAll(home)
 	for i := range entries {
 		e := &entries[i]
 		if e.Name == name || e.Key == name {

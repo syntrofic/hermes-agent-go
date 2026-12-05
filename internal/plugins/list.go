@@ -25,7 +25,7 @@ type Row struct {
 	Removed     string `json:"removed"`
 }
 
-// Filter applies --user/--no-bundled/--enabled (bundled already absent on this cut).
+// Filter applies --user/--no-bundled/--enabled (official listing filters).
 func Filter(entries []Entry, opts ListOpts, enabled, disabled, active map[string]struct{}, pluginsRoot string) []Entry {
 	out := make([]Entry, 0, len(entries))
 	for _, e := range entries {

@@ -28,6 +28,9 @@ func oneshotHome(t *testing.T) string {
 	t.Helper()
 	home := t.TempDir()
 	t.Setenv("HERMES_HOME", home)
+	t.Setenv("HERMES_BUNDLED_PLUGINS", "")
+	t.Setenv("PYTHONPATH", "")
+	t.Setenv("VIRTUAL_ENV", "")
 	t.Setenv("HOME", filepath.Join(home, "uh"))
 	if err := os.MkdirAll(filepath.Join(home, "uh"), 0o755); err != nil {
 		t.Fatal(err)
