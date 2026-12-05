@@ -3,7 +3,9 @@ module github.com/syntrofic/hermes-agent-go
 go 1.27.3
 
 require (
+	github.com/coder/websocket v1.8.14
 	github.com/dlclark/regexp2 v1.12.0
+	github.com/go-python/gpython v0.2.0
 	github.com/google/uuid v1.6.0
 	github.com/robfig/cron/v3 v3.0.1
 	golang.org/x/term v0.48.0
@@ -12,7 +14,6 @@ require (
 )
 
 require (
-	github.com/coder/websocket v1.8.14 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect

@@ -111,10 +111,9 @@ var streamingMarkers = []string{
 }
 
 // AuditPluginDir classifies a plugin directory without importing it (official
-// audit_plugin_dir subset). Full Hermes-module alias/patch AST visitor stays
-// leftover; this cut covers portable vs host, kind:platform, unsupported
-// ctx.* calls, direct registry calls, and dashboard streaming markers via
-// comment/string-stripped source reads.
+// audit_plugin_dir). Uses a Hermes-module alias/patch AST visitor (P11p) when
+// gpython can parse the file; otherwise falls back to the P11h comment/string-
+// stripped substring scan for unsupported ctx / direct registry needles.
 func AuditPluginDir(pluginDir string) IsolationReport {
 	initPath := filepath.Join(pluginDir, "__init__.py")
 	st, err := os.Stat(initPath)
@@ -139,6 +138,7 @@ func AuditPluginDir(pluginDir string) IsolationReport {
 		}
 	}
 
+	modelProvider := kind == "model-provider"
 	for _, relPath := range listPluginPy(pluginDir) {
 		abs := filepath.Join(pluginDir, relPath)
 		if !underDir(pluginDir, abs) {
@@ -152,9 +152,15 @@ func AuditPluginDir(pluginDir string) IsolationReport {
 		if err != nil {
 			continue
 		}
+		rel := filepath.ToSlash(relPath)
+		if astReasons, ok := auditPythonAST(rel, string(data), modelProvider); ok {
+			reasons = append(reasons, astReasons...)
+			continue
+		}
+		// Unparseable by gpython (f-strings/async/match): keep P11h strip-scan.
 		code := stripPythonCommentsAndStrings(string(data))
-		reasons = append(reasons, scanUnsupportedCtx(relPath, code)...)
-		reasons = append(reasons, scanDirectRegistry(relPath, code, kind == "model-provider")...)
+		reasons = append(reasons, scanUnsupportedCtx(rel, code)...)
+		reasons = append(reasons, scanDirectRegistry(rel, code, modelProvider)...)
 	}
 
 	reasons = dedupe(reasons)
@@ -227,8 +233,6 @@ func scanUnsupportedCtx(rel, code string) []string {
 		if !strings.Contains(code, needle) {
 			continue
 		}
-		// Approximate official "{rel}:{line} ctx.{name}(): {why}" without line numbers
-		// when the call appears after comment/string strip (line map would drift).
 		out = append(out, rel+": ctx."+method+"(): "+why)
 	}
 	sort.Strings(out)
