@@ -16,10 +16,6 @@ type ShowExtra struct {
 }
 
 var (
-	pluginSettingSegmentRE = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$`)
-	pluginSettingReserved  = map[string]bool{
-		"model": true, "plugins": true, "security": true, "settings": true,
-	}
 	envNameCleanRE = regexp.MustCompile(`[^A-Z0-9]+`)
 )
 
@@ -126,19 +122,8 @@ func portableHermesConfigSchema(m map[string]any) any {
 }
 
 func validPluginSettingKey(key string) bool {
-	if key == "" || strings.ContainsAny(key, `/\`) {
-		return false
-	}
-	segs := strings.Split(key, ".")
-	if pluginSettingReserved[strings.ToLower(segs[0])] {
-		return false
-	}
-	for _, s := range segs {
-		if !pluginSettingSegmentRE.MatchString(s) {
-			return false
-		}
-	}
-	return true
+	_, err := PluginRelativeSegments(key)
+	return err == nil
 }
 
 func isSecretSpec(spec map[string]any) bool {

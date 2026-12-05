@@ -204,6 +204,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D194 | P13k (informal long-tail) ports read-only **portable naming helpers** (`_portable_slug` / `_portable_data_namespace` / `portable_mcp_server_name` / `_display_author`) plus exported `TreeKey` / `IsSkippedPluginDir`. Naming only — no mkdir PLUGIN_DATA, no load_config. |
 | D195 | P13l (informal long-tail) ports read-only **config_keys / settings-vs-schema / load-order** helpers (`ConfigKeyPath`, `ManifestConfigKeys`, `ValidateConfigSchemaSettings`, `ResolvePluginLoadOrder`, `ParsePluginDep`). Advisory only — no enable/install/import. |
 | D196 | P13m (informal long-tail) ports read-only **manifest kind / requires_hermes error** helpers (`DetectKindFromSource`, `ManifestKind`, `NormalizePluginKind`, `RequiresHermesError`, `EnvNameList`, `ManifestKey`). Source-text scan only — no import / no real-home version probe. |
+| D197 | P13n (informal long-tail) ports read-only **plugin settings/state key helpers** (`PluginRelativeSegments`, `NestedPluginValue`/`Mapping`, `PluginSettingsEntry`, `ValidatePluginStateKey`, `PluginDataNamespaceName`). Validation/naming only — no save_plugin_setting / no mkdir plugin-data / no load_config. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -236,3 +237,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `kind: standalone` stays standalone (official rule).
 - `RequiresHermesError` takes explicit running version (no `version_info` / no home probe).
 - Evidence: `p13m_manifest_kind_test.go`, `p13m_manifest_kind_load_test.go`.
+
+### D197 — P13n: plugin settings/state key validation + nested helpers (2026-12-06)
+- Ported official `_plugin_relative_segments` / `_nested_plugin_value` /
+  `_nested_plugin_mapping` / `_plugin_settings_entry` / `PluginState._validate_key` /
+  `_plugin_data_namespace` / quota constant as pure helpers.
+- Official ValueError typography preserved for relative settings keys and state keys.
+- `show` settings-key gate now shares `PluginRelativeSegments`.
+- No config write, no PLUGIN_DATA mkdir, no consent UI.
+- Evidence: `p13n_settings_state_test.go`, `p13n_settings_state_load_test.go`.
