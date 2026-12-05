@@ -210,6 +210,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D200 | P13q (informal long-tail) ports read-only **git URL resolve / plugin-name sanitize / clone+unknown message typography** (`ResolveGitURL`, `SanitizePluginName`, `CloneFailureMessage`, `UnknownPluginMessage`, clone timeout clamp/hint). No network / no git / no clone / no mkdir. |
 | D201 | P13r (informal long-tail) ports read-only **selection activation set ops**, subdir stay-inside typography, looks-like-plugin-dir, requires_env missing specs (fixture env), catalog-removed refuse + preserved-files notes. No config write / no install / no git. |
 | D202 | P13s (informal long-tail) ports read-only **catalog name gate / kill-list install block typography / surface-delta + repin consent messages / preserve+revision path classify**. No install refuse write path / no repin / no git. |
+| D203 | P13t (informal long-tail) ports read-only **detect_components / yaml agent-payload / inspect failure shape** + TriStateFlag/AskYes; CLI exit-70 automation for doctor/remove/config/pack/check-updates/auto-update/idle-tasks. No inspect clone / no install. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -293,3 +294,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `_revision_owned_without_git`.
 - No catalog install refuse write path, no repin, no git, no sidecar write.
 - Evidence: `p13s_catalog_surface_test.go`, `p13s_catalog_surface_load_test.go`.
+
+### D203 — P13t: detect_components + plugins mutator exit-70 stubs (2026-12-06)
+- Ported official `detect_components` / `_yaml_ships_agent_payload` /
+  `_read_manifest` (size/symlink gate) / `_failure` / `_is_portable_plugin_dir` /
+  `_tri_state_flag` / `_ask_yes` as fixture-safe helpers (no git/clone/import).
+- Automated exit 70 for `plugins doctor|remove|config|pack show|check-updates|
+  auto-update|idle-tasks` (install/enable/etc. already covered).
+- Evidence: `p13t_detect_components_test.go`, `p13t_detect_components_load_test.go`,
+  `internal/cli/p13t_cli_test.go`.
