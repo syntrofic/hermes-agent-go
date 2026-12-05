@@ -211,6 +211,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D201 | P13r (informal long-tail) ports read-only **selection activation set ops**, subdir stay-inside typography, looks-like-plugin-dir, requires_env missing specs (fixture env), catalog-removed refuse + preserved-files notes. No config write / no install / no git. |
 | D202 | P13s (informal long-tail) ports read-only **catalog name gate / kill-list install block typography / surface-delta + repin consent messages / preserve+revision path classify**. No install refuse write path / no repin / no git. |
 | D203 | P13t (informal long-tail) ports read-only **detect_components / yaml agent-payload / inspect failure shape** + TriStateFlag/AskYes; CLI exit-70 automation for doctor/remove/config/pack/check-updates/auto-update/idle-tasks. No inspect clone / no install. |
+| D204 | P13u (informal long-tail) ports read-only **plugins settings display helpers** (`HumanizeKey`, `DisplayValue`, `SettingsFieldRow`, `MissingRequiredLabels`, `ParseJSONSettingValue`, `SettingsFieldType`, `SecretEnvName`). Secrets never echoed — only set/not set. No config write / no editor UI. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -303,3 +304,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   auto-update|idle-tasks` (install/enable/etc. already covered).
 - Evidence: `p13t_detect_components_test.go`, `p13t_detect_components_load_test.go`,
   `internal/cli/p13t_cli_test.go`.
+
+### D204 — P13u: settings display typography (humanize/display/missing) (2026-12-06)
+- Ported official `humanize_key` / `display_value` / `_row` / `_missing_required` /
+  `parse_json_value` / `_field_type` / `secret_env_name` as pure helpers.
+- Masked/secret fields never echo stored values (set / not set only).
+- No `save_plugin_setting`, no interactive editor, no `.env` / config write.
+- Evidence: `p13u_settings_display_test.go`, `p13u_settings_display_load_test.go`.
