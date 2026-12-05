@@ -212,6 +212,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D202 | P13s (informal long-tail) ports read-only **catalog name gate / kill-list install block typography / surface-delta + repin consent messages / preserve+revision path classify**. No install refuse write path / no repin / no git. |
 | D203 | P13t (informal long-tail) ports read-only **detect_components / yaml agent-payload / inspect failure shape** + TriStateFlag/AskYes; CLI exit-70 automation for doctor/remove/config/pack/check-updates/auto-update/idle-tasks. No inspect clone / no install. |
 | D204 | P13u (informal long-tail) ports read-only **plugins settings display helpers** (`HumanizeKey`, `DisplayValue`, `SettingsFieldRow`, `MissingRequiredLabels`, `ParseJSONSettingValue`, `SettingsFieldType`, `SecretEnvName`). Secrets never echoed — only set/not set. No config write / no editor UI. |
+| D205 | P13v (informal long-tail) ports read-only **plugin pack parse/validate** (`ParsePack`, `ValidateConfigSeed`, forbidden/secret key gates, non-https URL refuse). Text fixtures only — no https fetch / no pack install. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -311,3 +312,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Masked/secret fields never echo stored values (set / not set only).
 - No `save_plugin_setting`, no interactive editor, no `.env` / config write.
 - Evidence: `p13u_settings_display_test.go`, `p13u_settings_display_load_test.go`.
+
+### D205 — P13v: plugin pack parse + config-seed forbidden-key gates (2026-12-06)
+- Ported official `parse_pack` / `validate_config_seed` / `_forbidden_key_reason` /
+  `_first_forbidden_key` / `_strip_forbidden_keys` / exact-SHA ref gate /
+  non-https pack URL refuse as pure helpers over fixture YAML text.
+- Secret-shaped keys refused by key name only (messages name the key, never a value).
+- No `load_pack` network fetch, no pack install/export write path.
+- Evidence: `p13v_plugin_packs_test.go`, `p13v_plugin_packs_load_test.go`.
