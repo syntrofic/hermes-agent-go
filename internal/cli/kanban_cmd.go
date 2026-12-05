@@ -2,6 +2,7 @@ package cli
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/kanban"
 )
@@ -13,6 +14,7 @@ func init() {
 	Register("kanban boards show", cmdKanbanBoardsShow)
 	Register("kanban list", cmdKanbanList)
 	Register("kanban show", cmdKanbanShow)
+	Register("kanban diagnostics", cmdKanbanDiagnostics)
 }
 
 func cmdKanbanBoardsList(c *Ctx) int {
@@ -74,5 +76,29 @@ func cmdKanbanShow(c *Ctx) int {
 		return 0
 	}
 	fmt.Fprint(c.Stdout, kanban.FormatTaskShow(*s))
+	return 0
+}
+
+func cmdKanbanDiagnostics(c *Ctx) int {
+	opts := kanban.DiagOpts{
+		JSON:     boolArg(c, "json"),
+		Severity: strArg(c, "severity"),
+		TaskID:   strArg(c, "task"),
+	}
+	diags, meta, err := kanban.ListDiagnostics(opts)
+	if err != nil {
+		if strings.HasPrefix(err.Error(), "no such task:") {
+			fmt.Fprintln(c.Stderr, err.Error())
+			return 1
+		}
+		fmt.Fprintf(c.Stderr, "kanban: %v\n", err)
+		return 1
+	}
+	allow := kanban.DispatchProfilesAllowlistSummary()
+	if opts.JSON {
+		fmt.Fprint(c.Stdout, kanban.FormatDiagnosticsJSON(diags, meta, allow))
+		return 0
+	}
+	fmt.Fprint(c.Stdout, kanban.FormatDiagnosticsText(diags, meta, allow))
 	return 0
 }
