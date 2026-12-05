@@ -89,7 +89,7 @@ func cmdPluginsShowInstalled(c *Ctx) int {
 		n := plugins.CountSettingsFields(entry.Key, entry.Dir)
 		extra.Settings = plugins.FormatSettingsLine(n, entry.Name)
 	}
-	extra.SignIn = plugins.FormatSignInLine(meta.RequiresAuth)
+	extra.SignIn = plugins.FormatSignInForPluginDir(entry.Dir)
 	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status, extra))
 	return 0
 }

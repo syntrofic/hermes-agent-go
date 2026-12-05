@@ -132,7 +132,7 @@ func FormatShowNotFound(name string) string {
 }
 
 // FormatShow is official non-TTY show body for a user/git plugin.
-// Extra lines follow official order; OAuth Sign-in clauses stay leftover.
+// Extra lines follow official order; Sign-in may include oauth_notice (declaration only).
 func FormatShow(e Entry, meta ManifestMeta, status string, extra ShowExtra) string {
 	var b strings.Builder
 	b.WriteByte('\n')

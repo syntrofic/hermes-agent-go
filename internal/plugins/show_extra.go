@@ -27,14 +27,52 @@ func DeclaredAuthProviders(m map[string]any) []string {
 	return stringList(m["requires_auth"])
 }
 
-// FormatSignInLine is official non-TTY Sign-in from requires_auth only.
-// OAuth client notices (hermes auth add …) stay leftover — no OAuth/login.
-func FormatSignInLine(providers []string) string {
+// RequiresAuthProvidersNotice is the requires_auth half of official
+// requires_auth_notice (no Sign-in: prefix).
+func RequiresAuthProvidersNotice(providers []string) string {
 	if len(providers) == 0 {
 		return ""
 	}
-	return "Sign-in: Uses your sign-in for: " + strings.Join(providers, ", ") +
+	return "Uses your sign-in for: " + strings.Join(providers, ", ") +
 		" (Hermes sends the requests; the plugin never receives the token)"
+}
+
+// RequiresAuthNotice is official requires_auth_notice: providers + oauth_notice.
+// Declaration typography only — no live auth / PKCE / grants.
+func RequiresAuthNotice(manifest map[string]any) string {
+	parts := []string{}
+	if p := RequiresAuthProvidersNotice(DeclaredAuthProviders(manifest)); p != "" {
+		parts = append(parts, p)
+	}
+	if o := OAuthNotice(manifest); o != "" {
+		parts = append(parts, o)
+	}
+	return strings.Join(parts, "; ")
+}
+
+// FormatSignInLine is official non-TTY Sign-in line from requires_auth providers
+// only (legacy helper). Prefer FormatSignInFromManifest for show.
+func FormatSignInLine(providers []string) string {
+	body := RequiresAuthProvidersNotice(providers)
+	if body == "" {
+		return ""
+	}
+	return "Sign-in: " + body
+}
+
+// FormatSignInFromManifest is non-TTY Sign-in including oauth_notice when declared.
+func FormatSignInFromManifest(manifest map[string]any) string {
+	body := RequiresAuthNotice(manifest)
+	if body == "" {
+		return ""
+	}
+	return "Sign-in: " + body
+}
+
+// FormatSignInForPluginDir loads the plugin manifest and formats Sign-in
+// (requires_auth + oauth declaration notice). Read-only — no auth.
+func FormatSignInForPluginDir(dir string) string {
+	return FormatSignInFromManifest(loadManifestMap(dir))
 }
 
 // FormatSettingsLine is official non-TTY Settings count (no values, no secrets).

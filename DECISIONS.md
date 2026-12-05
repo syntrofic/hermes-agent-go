@@ -215,6 +215,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D205 | P13v (informal long-tail) ports read-only **plugin pack parse/validate** (`ParsePack`, `ValidateConfigSeed`, forbidden/secret key gates, non-https URL refuse). Text fixtures only — no https fetch / no pack install. |
 | D206 | P13w (informal long-tail) ports read-only **pack review/resolve helpers** (`SourceToRepoSubdir`, `ResolvePackPlugins` against fixture catalog, `PackReviewLines`, provenance export entry/warnings). No live catalog fetch / no pack install. |
 | D207 | P13x (informal long-tail) ports read-only **OAuth declaration notice/surface** + **settings fields builder** from fixture schema/settings/env-presence (`ParseOAuthClients`, `OAuthNotice`, `OAuthSurface`, `BuildSettingsFields`); `trust-update-url` exit 70. No deep OAuth admission / no config write. |
+| D208 | P13y (informal long-tail) ports **requires_auth_notice** (providers + oauth_notice join) into show Sign-in + read-only **plugins_updates** helpers (`HTTPSUpdateURL`, `ParseFeedYML`, `SelfClonedNextStep`, `UpdateURLMismatchReason`, `HeldForNewerHermes`, `VersionIsNewer`). No feed fetch / no git ls-remote / no adopt/update. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -339,3 +340,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Automated exit 70 for `plugins trust-update-url`.
 - Evidence: `p13x_oauth_settings_test.go`, `p13x_oauth_settings_load_test.go`,
   `TestPluginsTrustUpdateURLExit70`.
+
+### D208 — P13y: Sign-in notice join + updates readonly helpers (2026-12-06)
+- Ported official `requires_auth_notice` as `RequiresAuthNotice` /
+  `FormatSignInFromManifest` (providers clause + `oauth_notice`; declaration
+  typography only — no live auth / PKCE / grants). `plugins show` Sign-in now
+  includes OAuth declaration when present.
+- Ported read-only `https_update_url`, `parse_feed_yml`, `_self_cloned_next_step`,
+  update_url mismatch / `held_for_newer_hermes` typography, and a versionTuple
+  `VersionIsNewer` (invalid → unknown). No network fetch, no git, no install.
+- Evidence: `p13y_signin_updates_test.go` (5 tests).
