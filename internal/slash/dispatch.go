@@ -75,6 +75,11 @@ type Env struct {
 	ContextMax       int
 	SessionDuration  string
 	ApprovalMode     string // display only; never written by /approvals
+	// P12d /voice status (session display only; never probes mic/APIs).
+	VoiceMode        bool
+	VoiceTTS         bool
+	VoiceRecording   bool
+	VoiceRecordKey   string // raw voice.record_key; empty → default Ctrl+B
 	ReasoningLevel   string
 	ReasoningDisplay string
 	ReasoningFull    string
@@ -154,6 +159,7 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"btw":        cmdBtw,
 	"reasoning":  cmdReasoning,
 	"backup":     cmdBackup,
+	"voice":      cmdVoice,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

@@ -15,6 +15,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/slash"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/version"
+	"github.com/syntrofic/hermes-agent-go/internal/voice"
 	"golang.org/x/term"
 )
 
@@ -97,6 +98,7 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 	}
 
 	cfg, _ := config.Load(home.ConfigPath())
+	env.VoiceRecordKey = voice.RecordKeyFromConfig(cfg)
 	if env.Model == "" && cfg != nil {
 		env.Model = cfgScalar(cfg, "model")
 	}
