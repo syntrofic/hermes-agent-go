@@ -495,26 +495,248 @@ func helperKey(call *pyast.Call) string {
 	return name
 }
 
-func isContainerExpr(node pyast.Expr) bool {
+// Official _CONTAINER_CTORS / _NAMESPACE_ESCAPES (plugin_validate_core_override.py).
+var containerCtors = map[string]bool{"set": true, "dict": true, "list": true, "frozenset": true}
+
+var namespaceEscapes = map[string]bool{
+	"globals": true, "locals": true, "vars": true, "exec": true, "eval": true,
+	"builtins": true, "__builtins__": true, "__dict__": true, "__setattr__": true,
+	"__globals__": true, "_getframe": true, "currentframe": true,
+	"f_locals": true, "f_globals": true, "ctypes": true,
+}
+
+// containerVet is per-module receiver exemption from official _vet_containers.
+type containerVet struct {
+	reboundCtors map[string]bool
+	containers   map[string]bool
+}
+
+func allContainerCtors() map[string]bool {
+	out := map[string]bool{}
+	for k := range containerCtors {
+		out[k] = true
+	}
+	return out
+}
+
+func emptyContainerVet() containerVet {
+	return containerVet{reboundCtors: map[string]bool{}, containers: map[string]bool{}}
+}
+
+// bindingPair mirrors official _bindings plain name=value pairs (else value unset).
+type bindingPair struct {
+	name  string
+	value pyast.Expr // set only for plain Name = value
+	plain bool
+}
+
+func collectModuleBindings(tree pyast.Mod) (pairs []bindingPair, names map[string]bool) {
+	names = map[string]bool{}
+	addName := func(n string) {
+		if n != "" {
+			names[n] = true
+		}
+	}
+	plainPtr := map[*pyast.Name]bool{}
+	defer func() { recover() }()
+	pyast.Walk(tree, func(n pyast.Ast) bool {
+		if x, ok := n.(*pyast.Assign); ok {
+			for _, t := range x.Targets {
+				if name, ok := t.(*pyast.Name); ok {
+					plainPtr[name] = true
+					pairs = append(pairs, bindingPair{name: string(name.Id), value: x.Value, plain: true})
+					addName(string(name.Id))
+				}
+			}
+		}
+		return true
+	})
+	pyast.Walk(tree, func(n pyast.Ast) bool {
+		switch x := n.(type) {
+		case *pyast.Name:
+			if x.Ctx != pyast.Load && !plainPtr[x] {
+				pairs = append(pairs, bindingPair{name: string(x.Id)})
+				addName(string(x.Id))
+			}
+		case *pyast.Import:
+			for _, a := range x.Names {
+				nm := string(a.AsName)
+				if nm == "" {
+					nm = strings.Split(string(a.Name), ".")[0]
+				}
+				pairs = append(pairs, bindingPair{name: nm})
+				addName(nm)
+			}
+		case *pyast.ImportFrom:
+			for _, a := range x.Names {
+				nm := string(a.AsName)
+				if nm == "" {
+					nm = strings.Split(string(a.Name), ".")[0]
+				}
+				pairs = append(pairs, bindingPair{name: nm})
+				addName(nm)
+			}
+		case *pyast.FunctionDef:
+			addName(string(x.Name))
+			pairs = append(pairs, bindingPair{name: string(x.Name)})
+			if x.Args != nil {
+				for _, a := range x.Args.Args {
+					pairs = append(pairs, bindingPair{name: string(a.Arg)})
+					addName(string(a.Arg))
+				}
+			}
+		case *pyast.ClassDef:
+			addName(string(x.Name))
+			pairs = append(pairs, bindingPair{name: string(x.Name)})
+		case *pyast.Global:
+			for _, nm := range x.Names {
+				s := string(nm)
+				pairs = append(pairs, bindingPair{name: s})
+				addName(s)
+			}
+		case *pyast.Nonlocal:
+			for _, nm := range x.Names {
+				s := string(nm)
+				pairs = append(pairs, bindingPair{name: s})
+				addName(s)
+			}
+		case *pyast.ExceptHandler:
+			if x.Name != "" {
+				pairs = append(pairs, bindingPair{name: string(x.Name)})
+				addName(string(x.Name))
+			}
+		}
+		return true
+	})
+	return pairs, names
+}
+
+func namespaceEscapesInModules(modules map[string]corePyMod, runtime map[string]bool) (dynamic bool, written map[string]bool) {
+	written = map[string]bool{}
+	for rel := range runtime {
+		mod, ok := modules[rel]
+		if !ok {
+			continue
+		}
+		escaped := false
+		func() {
+			defer func() { recover() }()
+			pyast.Walk(mod.tree, func(n pyast.Ast) bool {
+				switch x := n.(type) {
+				case *pyast.Name:
+					if namespaceEscapes[string(x.Id)] {
+						escaped = true
+						return false
+					}
+				case *pyast.Attribute:
+					if namespaceEscapes[string(x.Attr)] {
+						escaped = true
+						return false
+					}
+					if x.Ctx != pyast.Load {
+						written[string(x.Attr)] = true
+					}
+				case *pyast.Import, *pyast.ImportFrom:
+					var aliases []*pyast.Alias
+					switch t := n.(type) {
+					case *pyast.Import:
+						aliases = t.Names
+					case *pyast.ImportFrom:
+						aliases = t.Names
+					}
+					for _, a := range aliases {
+						head := strings.Split(string(a.Name), ".")[0]
+						if namespaceEscapes[head] {
+							escaped = true
+							return false
+						}
+					}
+				case *pyast.Call:
+					cn := callName(x)
+					if (cn == "setattr" || cn == "delattr") && len(x.Args) > 1 {
+						if _, ok := strLiteral(x.Args[1]); !ok {
+							escaped = true
+							return false
+						}
+						if s, ok := strLiteral(x.Args[1]); ok {
+							written[s] = true
+						}
+					}
+				}
+				return true
+			})
+		}()
+		if escaped {
+			return true, written
+		}
+	}
+	return false, written
+}
+
+func isContainerExpr(node pyast.Expr, reboundCtors map[string]bool) bool {
 	switch n := node.(type) {
-	case *pyast.List, *pyast.Dict, *pyast.Set:
+	case *pyast.List, *pyast.Dict, *pyast.Set, *pyast.ListComp, *pyast.DictComp, *pyast.SetComp:
 		return true
 	case *pyast.Call:
 		if name, ok := n.Func.(*pyast.Name); ok {
 			id := string(name.Id)
-			return id == "set" || id == "dict" || id == "list" || id == "frozenset"
+			if containerCtors[id] && !reboundCtors[id] {
+				return true
+			}
 		}
 	}
 	return false
 }
 
-func helperIndices(table helperIndexTable, call *pyast.Call) []int {
+func vetContainers(modules map[string]corePyMod, runtime map[string]bool) map[string]containerVet {
+	out := map[string]containerVet{}
+	dynamic, written := namespaceEscapesInModules(modules, runtime)
+	for rel := range runtime {
+		mod, ok := modules[rel]
+		if !ok {
+			continue
+		}
+		pairs, names := collectModuleBindings(mod.tree)
+		star := dynamic || names["*"]
+		vet := containerVet{reboundCtors: map[string]bool{}, containers: map[string]bool{}}
+		if star {
+			vet.reboundCtors = allContainerCtors()
+			out[rel] = vet
+			continue
+		}
+		for ctor := range containerCtors {
+			if names[ctor] || written[ctor] {
+				vet.reboundCtors[ctor] = true
+			}
+		}
+		bad := map[string]bool{}
+		for _, p := range pairs {
+			if !p.plain || p.value == nil || !isContainerExpr(p.value, vet.reboundCtors) {
+				bad[p.name] = true
+			}
+		}
+		// Official: containers = names - bad - written
+		for name := range names {
+			if bad[name] || written[name] || name == "*" {
+				continue
+			}
+			vet.containers[name] = true
+		}
+		out[rel] = vet
+	}
+	return out
+}
+
+func helperIndices(table helperIndexTable, call *pyast.Call, vet containerVet) []int {
 	if table == nil {
 		return nil
 	}
 	if attr, ok := call.Func.(*pyast.Attribute); ok {
-		// Container method (seen.add) is not a plugin helper.
-		if isContainerExpr(attr.Value) || (coreMutators[string(attr.Attr)] && !hasPrivateSegment(attr.Value)) {
+		// Official: container display/ctor, or Name in module containers, is not a plugin helper.
+		if isContainerExpr(attr.Value, vet.reboundCtors) {
+			return nil
+		}
+		if name, ok := attr.Value.(*pyast.Name); ok && vet.containers[string(name.Id)] {
 			return nil
 		}
 	}
@@ -593,7 +815,7 @@ func paramPrivateMutates(body []pyast.Stmt, param string) bool {
 	defer func() { recover() }()
 	for _, stmt := range body {
 		pyast.Walk(stmt, func(n pyast.Ast) bool {
-			if len(privateMutations(n, tainted, coreRoots, nil)) > 0 {
+			if len(privateMutations(n, tainted, coreRoots, nil, emptyContainerVet())) > 0 {
 				found = true
 				return false
 			}
@@ -729,7 +951,7 @@ func rebindHitsDirect(node pyast.Ast, tainted, coreRoots map[string]bool) []stri
 	return hits
 }
 
-func privateMutations(node pyast.Ast, tainted, coreRoots map[string]bool, mutators helperIndexTable) []string {
+func privateMutations(node pyast.Ast, tainted, coreRoots map[string]bool, mutators helperIndexTable, vet containerVet) []string {
 	var hits []string
 	switch n := node.(type) {
 	case *pyast.Call:
@@ -738,13 +960,13 @@ func privateMutations(node pyast.Ast, tainted, coreRoots map[string]bool, mutato
 				hits = append(hits, renderExpr(n.Func)+"(...)")
 			}
 		}
-		for _, index := range helperIndices(mutators, n) {
+		for _, index := range helperIndices(mutators, n, vet) {
 			if index < len(n.Args) && isCoreExpr(n.Args[index], tainted, coreRoots, true) {
 				arg := dottedExpr(n.Args[index])
 				if arg == "" {
 					arg = "<core>"
 				}
-				hits = append(hits, fmt.Sprintf("%s(%s, ...)", helperKey(n), arg))
+				hits = append(hits, fmt.Sprintf("%s(%s, ...)", callName(n), arg))
 			}
 		}
 	case *pyast.Assign, *pyast.AugAssign, *pyast.Delete:
@@ -787,7 +1009,7 @@ func expandTargets(target pyast.Expr) []pyast.Expr {
 	}
 }
 
-func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool, patchers, mutators helperIndexTable) []string {
+func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool, patchers, mutators helperIndexTable, vet containerVet) []string {
 	var hits []string
 	var targets []pyast.Expr
 	switch n := node.(type) {
@@ -820,20 +1042,20 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool, patchers, mu
 				hits = append(hits, fmt.Sprintf("patch('%s')", s))
 			}
 		}
-		for _, index := range helperIndices(patchers, n) {
+		for _, index := range helperIndices(patchers, n, vet) {
 			if index < len(n.Args) && isCoreExpr(n.Args[index], tainted, coreRoots, false) {
 				arg := dottedExpr(n.Args[index])
 				if arg == "" {
 					arg = "<core>"
 				}
-				hits = append(hits, fmt.Sprintf("%s(%s, ...)", helperKey(n), arg))
+				hits = append(hits, fmt.Sprintf("%s(%s, ...)", callName(n), arg))
 			}
 		}
 		seen := map[string]bool{}
 		for _, h := range hits {
 			seen[h] = true
 		}
-		for _, h := range privateMutations(n, tainted, coreRoots, mutators) {
+		for _, h := range privateMutations(n, tainted, coreRoots, mutators, vet) {
 			if !seen[h] {
 				hits = append(hits, h)
 				seen[h] = true
@@ -871,7 +1093,7 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool, patchers, mu
 	for _, h := range hits {
 		seen[h] = true
 	}
-	for _, h := range privateMutations(node, tainted, coreRoots, mutators) {
+	for _, h := range privateMutations(node, tainted, coreRoots, mutators, vet) {
 		if !seen[h] {
 			hits = append(hits, h)
 			seen[h] = true
@@ -903,6 +1125,7 @@ func coreOverrideFindings(pluginDir string) []string {
 	}
 	runtime := runtimeCoreFiles(files, local)
 	patchers, mutators := summariseHelpers(files, runtime)
+	vets := vetContainers(files, runtime)
 	type hit struct {
 		rel, target string
 		line        int
@@ -914,11 +1137,15 @@ func coreOverrideFindings(pluginDir string) []string {
 		if !ok {
 			continue
 		}
+		vet := vets[rel]
+		if vet.reboundCtors == nil {
+			vet = emptyContainerVet()
+		}
 		tainted := collectTaint(mod.tree, coreRoots)
 		func() {
 			defer func() { recover() }()
 			pyast.Walk(mod.tree, func(n pyast.Ast) bool {
-				for _, target := range rebindHits(n, tainted, coreRoots, patchers, mutators) {
+				for _, target := range rebindHits(n, tainted, coreRoots, patchers, mutators, vet) {
 					line := stmtLine(n)
 					key := fmt.Sprintf("%s|%d|%s", rel, line, target)
 					if seen[key] {
@@ -948,7 +1175,8 @@ func coreOverrideFindings(pluginDir string) []string {
 }
 
 // checkCoreOverride is official check_core_override subset: import+assignment taint,
-// direct rebind sinks, private-state mutators, and param-patcher/mutator helpers.
+// direct rebind sinks, private-state mutators, param-patcher/mutator helpers,
+// and namespace-escape / container-vet receiver exemptions.
 func checkCoreOverride(report *ValidationReport, pluginDir string) {
 	hits := coreOverrideFindings(pluginDir)
 	detail := "no runtime rebinds of Hermes core"
