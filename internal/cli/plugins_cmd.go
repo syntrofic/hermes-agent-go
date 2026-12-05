@@ -11,6 +11,8 @@ import (
 func init() {
 	Register("plugins list", cmdPluginsList)
 	Register("plugins show", cmdPluginsShow)
+	Register("plugins search", cmdPluginsSearch)
+	Register("plugins browse", cmdPluginsBrowse)
 }
 
 func cmdPluginsList(c *Ctx) int {
@@ -68,5 +70,18 @@ func cmdPluginsShow(c *Ctx) int {
 	}
 	extra.SignIn = plugins.FormatSignInLine(meta.RequiresAuth)
 	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status, extra))
+	return 0
+}
+
+func cmdPluginsSearch(c *Ctx) int {
+	term := strArg(c, "term")
+	jsonOut := boolArg(c, "json")
+	fmt.Fprint(c.Stdout, plugins.FormatSearch(term, jsonOut))
+	return 0
+}
+
+func cmdPluginsBrowse(c *Ctx) int {
+	// Official browse = cmd_search("").
+	fmt.Fprint(c.Stdout, plugins.FormatSearch("", boolArg(c, "json")))
 	return 0
 }
