@@ -203,6 +203,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D193 | P13j (informal long-tail) ports read-only **capability grant/pending helpers** (`granted_capabilities` / `plugin_capability_granted` / `pending_capabilities` / `declared_set_changed` / `consent_hash`) over fixture entry maps only — no `load_config` / no consent write / no CLI grant UI. |
 | D194 | P13k (informal long-tail) ports read-only **portable naming helpers** (`_portable_slug` / `_portable_data_namespace` / `portable_mcp_server_name` / `_display_author`) plus exported `TreeKey` / `IsSkippedPluginDir`. Naming only — no mkdir PLUGIN_DATA, no load_config. |
 | D195 | P13l (informal long-tail) ports read-only **config_keys / settings-vs-schema / load-order** helpers (`ConfigKeyPath`, `ManifestConfigKeys`, `ValidateConfigSchemaSettings`, `ResolvePluginLoadOrder`, `ParsePluginDep`). Advisory only — no enable/install/import. |
+| D196 | P13m (informal long-tail) ports read-only **manifest kind / requires_hermes error** helpers (`DetectKindFromSource`, `ManifestKind`, `NormalizePluginKind`, `RequiresHermesError`, `EnvNameList`, `ManifestKey`). Source-text scan only — no import / no real-home version probe. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -226,3 +227,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Load order: dep-before-dependent, alphabetical ties; cycle → alphabetical fallback.
 - No plugin import/enable, no config write, no mkdir PLUGIN_DATA.
 - Evidence: `p13l_config_load_order_test.go`, `p13l_config_load_order_load_test.go`.
+
+### D196 — P13m: manifest kind detection + requires_hermes error typography (2026-12-06)
+- Ported official `_detect_kind_from_source` / `_manifest_kind` (fixture source text) /
+  `_VALID_PLUGIN_KINDS` normalize + unknown-kind warning typography /
+  `requires_hermes_error` / `_env_name_list` / `manifest_key`.
+- Auto-detect exclusive/model-provider only when kind undeclared; explicit
+  `kind: standalone` stays standalone (official rule).
+- `RequiresHermesError` takes explicit running version (no `version_info` / no home probe).
+- Evidence: `p13m_manifest_kind_test.go`, `p13m_manifest_kind_load_test.go`.
