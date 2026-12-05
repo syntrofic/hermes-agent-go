@@ -120,7 +120,10 @@ func readMCPServerNames(pluginDir string) (map[string]bool, []string, error) {
 			// Read-only: admit without PLUGIN_DATA mkdir / path expansion side effects.
 			names[name] = true
 		case "streamable-http":
-			// Full remote URL/header translate leftover; type alone admits for orphan/trust.
+			if err := validateStreamableHTTP(srv); err != nil {
+				diags = append(diags, "mcp:"+name+": "+err.Error())
+				continue
+			}
 			names[name] = true
 		case "sse":
 			diags = append(diags, "mcp:"+name+": portable sse transport is not supported")
