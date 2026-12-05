@@ -19,9 +19,11 @@ type DisplayProjectOpts struct {
 	// real user home.
 	Home string
 	// ToolEmojis is official SkinConfig.tool_emojis for as_payload emoji
-	// overrides (keyed by ToolLabel.name). Nil/empty keeps built-in emoji
-	// typography. Theme switching and user skins/*.yaml loading stay leftover;
-	// callers may pass a fixture map for contrast tests.
+	// overrides (keyed by ToolLabel.name). Nil means resolve from Home via
+	// toolEmojisForHome (official load_skin(display.skin) user-file-first for
+	// that single name; built-in default is {}). An explicit empty map keeps
+	// built-in emoji typography without reading skins. Theme-switch RPCs and
+	// listing every skins/*.yaml stay leftover.
 	ToolEmojis map[string]string
 }
 
@@ -44,6 +46,12 @@ const (
 // tool_call_labels (with optional ToolEmojis overrides), and Codex history
 // commentary (full think-strip, memory fence, and enable-gated redact_sensitive_text).
 func ProjectForDisplay(messages []*pyval.Map, opts DisplayProjectOpts) []*pyval.Map {
+	// Official tool_labels_for_call reads get_active_skin().tool_emojis. When
+	// the caller has not passed an explicit fixture map, resolve the configured
+	// skin's tool_emojis from the serving profile home (empty for built-in default).
+	if opts.ToolEmojis == nil {
+		opts.ToolEmojis = toolEmojisForHome(opts.Home)
+	}
 	out := make([]*pyval.Map, 0, len(messages))
 	for _, raw := range messages {
 		if raw == nil {
