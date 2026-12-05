@@ -18,6 +18,11 @@ type DisplayProjectOpts struct {
 	// commentary policy. Empty means default-enabled and does not read a
 	// real user home.
 	Home string
+	// ToolEmojis is official SkinConfig.tool_emojis for as_payload emoji
+	// overrides (keyed by ToolLabel.name). Nil/empty keeps built-in emoji
+	// typography. Theme switching and user skins/*.yaml loading stay leftover;
+	// callers may pass a fixture map for contrast tests.
+	ToolEmojis map[string]string
 }
 
 const (
@@ -36,8 +41,8 @@ const (
 // ProjectForDisplay is official _project_for_display: compaction carriers,
 // untyped [System:] scaffold notices, failed-turn kinds, steer/withheld
 // display_content, optional inline_images=false coerce, BRIDGE_TOOL_NAMES
-// tool_call_labels, and Codex history commentary (full think-strip, memory
-// fence, and enable-gated redact_sensitive_text). Skin emoji overrides stay leftover.
+// tool_call_labels (with optional ToolEmojis overrides), and Codex history
+// commentary (full think-strip, memory fence, and enable-gated redact_sensitive_text).
 func ProjectForDisplay(messages []*pyval.Map, opts DisplayProjectOpts) []*pyval.Map {
 	out := make([]*pyval.Map, 0, len(messages))
 	for _, raw := range messages {
@@ -46,7 +51,7 @@ func ProjectForDisplay(messages []*pyval.Map, opts DisplayProjectOpts) []*pyval.
 			continue
 		}
 		msg := raw
-		if labels := storedToolCallLabels(msg); labels != nil {
+		if labels := storedToolCallLabels(msg, opts.ToolEmojis); labels != nil {
 			msg = copyWireMap(msg)
 			msg.Set("tool_call_labels", labels)
 		}

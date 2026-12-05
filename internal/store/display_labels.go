@@ -35,8 +35,10 @@ var appTitles = map[string]string{
 }
 
 // storedToolCallLabels is official _stored_tool_call_labels: only BRIDGE_TOOL_NAMES
-// calls get a tool_call_labels sidecar. Skin emoji overrides stay leftover.
-func storedToolCallLabels(message *pyval.Map) *pyval.Map {
+// calls get a tool_call_labels sidecar. toolEmojis is official SkinConfig.tool_emojis
+// applied the same way as agent.display.tool_labels_for_call (replace emoji when
+// label.name is a key). A nil/empty map keeps the built-in label emoji typography.
+func storedToolCallLabels(message *pyval.Map, toolEmojis map[string]string) *pyval.Map {
 	if message == nil {
 		return nil
 	}
@@ -68,7 +70,7 @@ func storedToolCallLabels(message *pyval.Map) *pyval.Map {
 		if callID == "" || !bridgeToolNames[name] {
 			continue
 		}
-		labels := labelsForCall(name, parseToolArgs(args))
+		labels := applyToolEmojiOverrides(labelsForCall(name, parseToolArgs(args)), toolEmojis)
 		if len(labels) == 0 {
 			continue
 		}
@@ -144,6 +146,22 @@ func (l toolLabel) asPayload() *pyval.Map {
 	m.Set("name", l.name)
 	m.Set("preview", l.preview)
 	return m
+}
+
+// applyToolEmojiOverrides is official tool_labels_for_call skin override typography:
+// when label.name is present in tool_emojis, replace only the emoji field.
+func applyToolEmojiOverrides(labels []toolLabel, toolEmojis map[string]string) []toolLabel {
+	if len(labels) == 0 || len(toolEmojis) == 0 {
+		return labels
+	}
+	out := make([]toolLabel, len(labels))
+	for i, label := range labels {
+		out[i] = label
+		if emoji, ok := toolEmojis[label.name]; ok {
+			out[i].emoji = emoji
+		}
+	}
+	return out
 }
 
 func labelsForCall(functionName string, args *pyval.Map) []toolLabel {
