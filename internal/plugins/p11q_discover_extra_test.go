@@ -213,7 +213,7 @@ func TestFilterNoBundledDropsBundledOnly(t *testing.T) {
 	if len(filtered) != 1 || filtered[0].Name != "testonly-u" {
 		t.Fatalf("%#v", filtered)
 	}
-	plain := plugins.Format(all, plugins.ListOpts{Plain: true, NoBundled: true}, nil, nil, nil, plugins.UserPluginsDir(home))
+	plain := plugins.Format(all, plugins.ListOpts{Plain: true, NoBundled: true}, nil, nil, nil, plugins.UserPluginsDir(home), nil)
 	if strings.Contains(plain, "testonly-b") || !strings.Contains(plain, "testonly-u") {
 		t.Fatalf("%q", plain)
 	}

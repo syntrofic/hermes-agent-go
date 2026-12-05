@@ -78,7 +78,7 @@ func ValidateRunState(stateType, stateName string) string {
 
 // GetTaskShow loads one task and related tables from the current board DB.
 // Read-only; missing DB/task → (nil, false). Never creates schema or runs recompute_ready.
-// Diagnostics (kanban_diagnostics) and task_graph_context stay leftover.
+// Diagnostics section and task_graph_context stay leftover.
 func GetTaskShow(taskID string, opts ShowTaskOpts) (*TaskShow, bool) {
 	taskID = strings.TrimSpace(taskID)
 	if taskID == "" {
@@ -319,7 +319,8 @@ func FormatTaskShowNotFound(id string) string {
 }
 
 // FormatTaskShow is official non-TTY `hermes kanban show <id>` typography.
-// Diagnostics section and config-sourced failure_limit stay leftover this cut.
+// Reads fixture `$HERMES_HOME` kanban.failure_limit for the max-retries line when
+// task.max_retries is unset (P11s). Diagnostics section stays leftover.
 func FormatTaskShow(s TaskShow) string {
 	t := s.Task
 	var b strings.Builder
@@ -351,12 +352,7 @@ func FormatTaskShow(s TaskShow) string {
 		}
 		showField(&b, "model", model)
 	}
-	if t.MaxRetries != nil {
-		fmt.Fprintf(&b, "  max-retries: %d (task)\n", *t.MaxRetries)
-	} else {
-		// Config kanban.failure_limit override leftover — always DEFAULT_FAILURE_LIMIT.
-		fmt.Fprintf(&b, "  max-retries: %d (default)\n", DefaultFailureLimit)
-	}
+	b.WriteString(MaxRetriesShowLine(t.MaxRetries, LoadKanbanFailureLimit()))
 	createdBy := "-"
 	if t.CreatedBy != nil && *t.CreatedBy != "" {
 		createdBy = *t.CreatedBy

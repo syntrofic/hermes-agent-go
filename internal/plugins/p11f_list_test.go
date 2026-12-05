@@ -93,7 +93,7 @@ func TestDiscoverUserNestedCategory(t *testing.T) {
 }
 
 func TestFormatEmptyInstalled(t *testing.T) {
-	out := plugins.Format(nil, plugins.ListOpts{JSON: true}, nil, nil, nil, "")
+	out := plugins.Format(nil, plugins.ListOpts{JSON: true}, nil, nil, nil, "", nil)
 	if out != plugins.FormatEmptyInstalled {
 		t.Fatalf("%q", out)
 	}
@@ -109,7 +109,7 @@ func TestFormatJSONPlainAndEnabled(t *testing.T) {
 	disabled := map[string]struct{}{}
 	active := map[string]struct{}{}
 
-	jsonOut := plugins.Format(all, plugins.ListOpts{JSON: true, NoBundled: true}, enabled, disabled, active, root)
+	jsonOut := plugins.Format(all, plugins.ListOpts{JSON: true, NoBundled: true}, enabled, disabled, active, root, nil)
 	var rows []plugins.Row
 	if err := json.Unmarshal([]byte(jsonOut), &rows); err != nil {
 		t.Fatal(err)
@@ -128,7 +128,7 @@ func TestFormatJSONPlainAndEnabled(t *testing.T) {
 		t.Fatalf("removed should be empty string")
 	}
 
-	plain := plugins.Format(all, plugins.ListOpts{Plain: true, Enabled: true, NoBundled: true}, enabled, disabled, active, root)
+	plain := plugins.Format(all, plugins.ListOpts{Plain: true, Enabled: true, NoBundled: true}, enabled, disabled, active, root, nil)
 	if !strings.Contains(plain, "testonly-on") || strings.Contains(plain, "testonly-off") {
 		t.Fatalf("plain enabled filter %q", plain)
 	}
