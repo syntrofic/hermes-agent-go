@@ -44,8 +44,9 @@ func Filter(entries []Entry, opts ListOpts, enabled, disabled, active map[string
 	return out
 }
 
-// BuildRows attaches status; catalog/provenance removed annotations stay empty (leftover).
-func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, pluginsRoot string) []Row {
+// BuildRows attaches status and list Source labels (catalog / git pin / source).
+// Removed kill-list annotation stays empty (live catalog fetch leftover).
+func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata) []Row {
 	rows := make([]Row, 0, len(entries))
 	for _, e := range entries {
 		rows = append(rows, Row{
@@ -53,7 +54,7 @@ func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, p
 			Status:      Status(e, enabled, disabled, active, pluginsRoot),
 			Version:     e.Version,
 			Description: e.Description,
-			Source:      e.Source,
+			Source:      SourceLabel(e, pluginsRoot, meta),
 			Removed:     "",
 		})
 	}
@@ -69,15 +70,15 @@ const FormatEmptyFilters = "No plugins matched the selected filters.\n"
 
 // Format renders official list output for the given opts.
 // When discovery yields zero entries, returns FormatEmptyInstalled even for --json/--plain
-// (official early-return before format branches). Rich table / catalog / provenance
-// presentation is leftover: the default (non-json/plain) path uses compact plain lines
-// plus the official footer tips.
-func Format(all []Entry, opts ListOpts, enabled, disabled, active map[string]struct{}, pluginsRoot string) string {
+// (official early-return before format branches). Rich table / provenance-class
+// sub-rows / removed kill-list stay leftover: the default (non-json/plain) path
+// uses compact plain lines plus the official footer tips.
+func Format(all []Entry, opts ListOpts, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata) string {
 	if len(all) == 0 {
 		return FormatEmptyInstalled
 	}
 	filtered := Filter(all, opts, enabled, disabled, active, pluginsRoot)
-	rows := BuildRows(filtered, enabled, disabled, active, pluginsRoot)
+	rows := BuildRows(filtered, enabled, disabled, active, pluginsRoot, meta)
 	if opts.JSON {
 		b, err := json.MarshalIndent(rows, "", "  ")
 		if err != nil {

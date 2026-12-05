@@ -25,6 +25,7 @@ func cmdPluginsList(c *Ctx) int {
 	active := plugins.ActiveNames(cfg)
 	root := plugins.UserPluginsDir(homeDir)
 	all := plugins.DiscoverAll(homeDir)
+	meta := plugins.ReadInstallMetadata(homeDir)
 	opts := plugins.ListOpts{
 		Enabled:   boolArg(c, "enabled"),
 		User:      boolArg(c, "user"),
@@ -32,7 +33,7 @@ func cmdPluginsList(c *Ctx) int {
 		Plain:     boolArg(c, "plain"),
 		JSON:      boolArg(c, "json"),
 	}
-	fmt.Fprint(c.Stdout, plugins.Format(all, opts, enabled, disabled, active, root))
+	fmt.Fprint(c.Stdout, plugins.Format(all, opts, enabled, disabled, active, root, meta))
 	return 0
 }
 
