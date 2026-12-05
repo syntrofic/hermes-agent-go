@@ -207,6 +207,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D197 | P13n (informal long-tail) ports read-only **plugin settings/state key helpers** (`PluginRelativeSegments`, `NestedPluginValue`/`Mapping`, `PluginSettingsEntry`, `ValidatePluginStateKey`, `PluginDataNamespaceName`). Validation/naming only — no save_plugin_setting / no mkdir plugin-data / no load_config. |
 | D198 | P13o (informal long-tail) ports read-only **activation/reload hint typography** + `_repo_name_from_url` / desktop folder naming (`GatewayReloadHint`, `DependencyRestartHint`, `ActivationHint`, `RepoNameFromURL`, `DesktopFolderName`). No gateway probe / no activate / no git. |
 | D199 | P13p (informal long-tail) ports read-only **live_notice typography** + known manifest field gates (`LiveNotice`, `MCPToolPrefix`, `KnownManifestFields` / `UnknownManifestFieldsWarning`, `ManifestVersionInt`). No MCP connect / no activate / no import. |
+| D200 | P13q (informal long-tail) ports read-only **git URL resolve / plugin-name sanitize / clone+unknown message typography** (`ResolveGitURL`, `SanitizePluginName`, `CloneFailureMessage`, `UnknownPluginMessage`, clone timeout clamp/hint). No network / no git / no clone / no mkdir. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -262,3 +263,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported `_KNOWN_MANIFEST_FIELDS` unknown-field warning typography +
   `SUPPORTED_MANIFEST_VERSION` / manifest_version int normalize.
 - Evidence: `p13p_live_notice_test.go`, `p13p_live_notice_load_test.go`.
+
+### D200 — P13q: ResolveGitURL + sanitize name + clone/unknown messages (2026-12-06)
+- Ported official `_resolve_git_url` (GitHub browser URL / owner/repo / #subdir /
+  `.git/` boundary) with no network.
+- Ported `_sanitize_plugin_name` stay-inside check over fixture pluginsDir
+  (Clean/Rel; no symlink follow / no mkdir).
+- Ported `_clone_failure_message` / `_unknown_plugin_message` typography +
+  clone timeout constants/clamp/hint; `LeftCoreMovedInstallHint` is a home-free
+  stand-in for moved_plugin_hint (catalog plugin id only).
+- Evidence: `p13q_git_url_test.go`, `p13q_git_url_load_test.go`.
