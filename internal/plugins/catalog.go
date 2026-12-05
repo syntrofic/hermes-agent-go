@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/version"
+
 	"gopkg.in/yaml.v3"
 )
 
@@ -16,6 +18,7 @@ var (
 	catalogNameRE  = regexp.MustCompile(`^[a-z0-9_-]{1,64}$`)
 	catalogSHARe   = regexp.MustCompile(`^[0-9a-f]{40}$`)
 	catalogVerRE   = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._+-]{0,31}$`)
+	defaultSpecClauseRE = regexp.MustCompile(`^\s*(>=|<=|==|!=|>|<)\s*\d+(\.\d+)*\s*$`)
 	catalogTiers   = map[string]bool{"official": true, "verified": true, "community": true}
 	catalogCats    = map[string]bool{
 		"desktop": true, "memory": true, "platform": true, "web": true, "tools": true,
@@ -132,8 +135,7 @@ func entryFromMapping(data map[string]any) (CatalogEntry, bool) {
 		readme = false
 	}
 	onboarding, _ := data["onboarding"].(bool)
-	// default: true only for official/verified; spec form leftover → treat non-bool as false.
-	def, _ := data["default"].(bool)
+	def := catalogDefaultHere(data["default"])
 	if def && tier != "official" && tier != "verified" {
 		def = false
 	}
@@ -164,6 +166,30 @@ func entryFromMapping(data map[string]any) (CatalogEntry, bool) {
 		},
 		KnownIssues: strListAny(data["known_issues"]),
 	}, true
+}
+
+
+// catalogDefaultHere is official plugin_catalog._default_here: true, or a
+// comma-AND of comparator clauses judged like requires_hermes (unknown running
+// version passes via versionSatisfies). Invalid specs are not defaults.
+func catalogDefaultHere(raw any) bool {
+	switch v := raw.(type) {
+	case bool:
+		return v
+	case string:
+		spec := strings.TrimSpace(v)
+		if spec == "" {
+			return false
+		}
+		for _, clause := range strings.Split(spec, ",") {
+			if !defaultSpecClauseRE.MatchString(clause) {
+				return false
+			}
+		}
+		return versionSatisfies(spec, version.Version)
+	default:
+		return false
+	}
 }
 
 func strListAny(v any) []string {
