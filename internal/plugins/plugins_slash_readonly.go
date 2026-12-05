@@ -1,0 +1,37 @@
+package plugins
+
+import "strings"
+
+// PluginsSlashReadonly routes official plugins_slash_action read-only branches.
+// update with args → usage; auto-update bad arg → usage; auto-update with
+// injected state → status line. Does NOT apply updates or write config.
+// Returns nil when the action would mutate (bare update / on|off write).
+func PluginsSlashReadonly(parts []string, autoApply bool, checkHours float64) []string {
+	if len(parts) == 0 {
+		return nil
+	}
+	switch parts[0] {
+	case "update":
+		if len(parts) > 1 {
+			return []string{PluginsSlashUpdateUsage()}
+		}
+		// bare update applies — leftover (caller keeps exit 70 / unimplemented)
+		return nil
+	case "auto-update":
+		arg := ""
+		if len(parts) > 1 {
+			arg = strings.ToLower(parts[1])
+		}
+		if arg != "" && arg != "on" && arg != "off" {
+			return []string{PluginsSlashAutoUpdateUsage()}
+		}
+		if arg == "on" || arg == "off" {
+			// would write config — leftover
+			return nil
+		}
+		// arg == "" → read state only
+		return []string{PluginsSlashAutoUpdateStateLine(autoApply, checkHours)}
+	default:
+		return nil
+	}
+}

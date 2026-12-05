@@ -219,6 +219,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D209 | P13z (informal long-tail) ports **check_local_provenance** + check-updates status/footer/JSON typography over fixture Provenance (manual/drift/self-cloned/pinned/needs_trusting). No ls-remote, no feed fetch, no sidecar write; `check-updates` CLI stays exit 70. |
 | D210 | P14a (informal long-tail) ports **check_provenanced** with injected `Fetch`/`LSRemote`/`CatalogProbe` + check-updates table row/table assembly. No default network, no git, no live catalog; CLI `check-updates` stays exit 70. |
 | D211 | P14b (informal long-tail) ports **check_pip_plugins** (injected entry points / versions / PyPI), cadence read helpers (`InstallFingerprint`, `CheckIntervalHours`, `CheckDue`, `CachedGitUpdates`), and unattended hold/summary typography (`HeldWithRef`, `HeldWithRefReason`, `UnattendedSummaryLines`, slash usage/state lines). No pull, no sidecar/results write, no live PyPI. |
+| D212 | P14c (informal long-tail) ports **catalog_pins_behind** + report lines (fixture rows + pin map), idle-task read-only name/state/`next_due`/list typography, and `/plugins` slash read-only routing stubs. No marker clear, no idle execute/write, no slash update apply. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -382,3 +383,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported unattended hold reason (`HELD_WITH_REF` / `held_with_ref`) and
   `summary_lines` / slash usage/state typography. No apply/pull/config write.
 - Evidence: `p14b_pip_cadence_hold_test.go` (3 tests).
+
+### D212 — P14c: catalog_pins_behind + idle next_due + slash readonly (2026-12-06)
+- Ported `catalog_pins_behind` / report-after-update print lines over fixture
+  sidecar rows + injected catalog name→sha (skips held --ref). No marker clear.
+- Ported idle-task registration error typography, `BaseIdleState` /
+  `ParseIdleStateJSON` / `NextDueISO` / list & pause message helpers. No
+  execute, no state write, no PLUGIN_DATA mkdir.
+- Ported `PluginsSlashReadonly` for update misuse / auto-update usage / state
+  read; bare update and on|off write remain leftover (nil).
+- Evidence: `p14c_pins_idle_slash_test.go` (3 tests).
