@@ -76,7 +76,7 @@ func TestFormatShowTypography(t *testing.T) {
 		Key:         "testonly-show",
 	}
 	meta := plugins.ManifestMeta{Emits: []string{"ping", "pong"}, Listens: []string{"other:ready"}}
-	out := plugins.FormatShow(e, meta, "not enabled", "")
+	out := plugins.FormatShow(e, meta, "not enabled", plugins.ShowExtra{})
 	for _, want := range []string{
 		"testonly-show v1.2.3\n",
 		"a demo plugin\n",
@@ -97,7 +97,7 @@ func TestFormatShowTypography(t *testing.T) {
 
 func TestFormatShowNoneAndNotFound(t *testing.T) {
 	e := plugins.Entry{Name: "bare", Source: "user", Key: "bare"}
-	out := plugins.FormatShow(e, plugins.ManifestMeta{}, "enabled", "")
+	out := plugins.FormatShow(e, plugins.ManifestMeta{}, "enabled", plugins.ShowExtra{})
 	if !strings.Contains(out, "Emits: (none)\n") || !strings.Contains(out, "Listens: (none)\n") {
 		t.Fatalf("%q", out)
 	}

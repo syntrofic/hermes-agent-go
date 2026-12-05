@@ -43,28 +43,22 @@ func FindUser(home, name string) *Entry {
 
 // ManifestMeta is the show subset read from plugin.yaml / plugin.json.
 type ManifestMeta struct {
-	Emits   []string
-	Listens []string
+	Emits        []string
+	Listens      []string
+	RequiresAuth []string
 }
 
-// ReadManifestMeta loads emits/listens (and nothing else) without importing
-// plugin code. Missing/unreadable → empty slices.
+// ReadManifestMeta loads emits/listens/requires_auth without importing plugin
+// code. Missing/unreadable → empty slices.
 func ReadManifestMeta(dir string) ManifestMeta {
-	var m map[string]any
-	if p := nativeManifestFile(dir); p != "" {
-		m = loadYAMLManifest(p)
-	} else if hasPortableManifest(dir) {
-		jm, ok := loadJSONManifest(filepath.Join(dir, "plugin.json"))
-		if !ok {
-			return ManifestMeta{}
-		}
-		m = jm
-	} else {
+	m := loadManifestMap(dir)
+	if len(m) == 0 {
 		return ManifestMeta{}
 	}
 	return ManifestMeta{
-		Emits:   stringList(m["emits"]),
-		Listens: stringList(m["listens"]),
+		Emits:        stringList(m["emits"]),
+		Listens:      stringList(m["listens"]),
+		RequiresAuth: DeclaredAuthProviders(m),
 	}
 }
 
@@ -73,14 +67,18 @@ func stringList(v any) []string {
 	case []any:
 		out := make([]string, 0, len(x))
 		for _, e := range x {
-			if s, ok := e.(string); ok && s != "" {
-				out = append(out, s)
+			if s, ok := e.(string); ok {
+				s = strings.TrimSpace(s)
+				if s != "" {
+					out = append(out, s)
+				}
 			}
 		}
 		return out
 	case []string:
 		out := make([]string, 0, len(x))
 		for _, s := range x {
+			s = strings.TrimSpace(s)
 			if s != "" {
 				out = append(out, s)
 			}
@@ -98,9 +96,8 @@ func FormatShowNotFound(name string) string {
 }
 
 // FormatShow is official non-TTY show body for a user/git plugin.
-// runsInLine is the official "Runs in: …" line (no trailing newline), empty to omit
-// (bundled). Sign-in / Settings stay leftover.
-func FormatShow(e Entry, meta ManifestMeta, status, runsInLine string) string {
+// Extra lines follow official order; OAuth Sign-in clauses stay leftover.
+func FormatShow(e Entry, meta ManifestMeta, status string, extra ShowExtra) string {
 	var b strings.Builder
 	b.WriteByte('\n')
 	if e.Version != "" {
@@ -114,11 +111,17 @@ func FormatShow(e Entry, meta ManifestMeta, status, runsInLine string) string {
 	fmt.Fprintf(&b, "Status: %s\n", status)
 	fmt.Fprintf(&b, "Source: %s\n", e.Source)
 	fmt.Fprintf(&b, "Key: %s\n", e.Key)
-	if runsInLine != "" {
-		fmt.Fprintf(&b, "%s\n", runsInLine)
+	if extra.RunsIn != "" {
+		fmt.Fprintf(&b, "%s\n", extra.RunsIn)
+	}
+	if extra.SignIn != "" {
+		fmt.Fprintf(&b, "%s\n", extra.SignIn)
 	}
 	fmt.Fprintf(&b, "Emits: %s\n", joinOrNone(meta.Emits))
 	fmt.Fprintf(&b, "Listens: %s\n", joinOrNone(meta.Listens))
+	if extra.Settings != "" {
+		fmt.Fprintf(&b, "%s\n", extra.Settings)
+	}
 	b.WriteByte('\n')
 	return b.String()
 }

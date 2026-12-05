@@ -55,11 +55,16 @@ func cmdPluginsShow(c *Ctx) int {
 	root := plugins.UserPluginsDir(homeDir)
 	status := plugins.Status(*entry, enabled, disabled, active, root)
 	meta := plugins.ReadManifestMeta(entry.Dir)
-	runsIn := ""
+	extra := plugins.ShowExtra{}
 	if entry.Source != "bundled" && entry.Dir != "" {
 		report := plugins.AuditPluginDir(entry.Dir)
-		runsIn = plugins.FormatRunsIn(plugins.IsolationMode(cfg), report)
+		extra.RunsIn = plugins.FormatRunsIn(plugins.IsolationMode(cfg), report)
 	}
-	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status, runsIn))
+	extra.SignIn = plugins.FormatSignInLine(meta.RequiresAuth)
+	if entry.Dir != "" {
+		n := plugins.CountSettingsFields(entry.Key, entry.Dir)
+		extra.Settings = plugins.FormatSettingsLine(n, entry.Name)
+	}
+	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status, extra))
 	return 0
 }

@@ -109,7 +109,7 @@ func TestIsolationModeFromConfig(t *testing.T) {
 func TestFormatShowIncludesRunsIn(t *testing.T) {
 	e := plugins.Entry{Name: "x", Version: "1", Source: "user", Key: "x"}
 	line := "Runs in: Hermes process — portable plugin (no Python): runs anywhere"
-	out := plugins.FormatShow(e, plugins.ManifestMeta{}, "enabled", line)
+	out := plugins.FormatShow(e, plugins.ManifestMeta{}, "enabled", plugins.ShowExtra{RunsIn: line})
 	if !strings.Contains(out, "Key: x\n"+line+"\nEmits:") {
 		t.Fatalf("%q", out)
 	}
