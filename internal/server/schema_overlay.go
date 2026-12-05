@@ -20,13 +20,14 @@ import (
 // ~/.hermes, never follows a symlink out of the process profiles root, and
 // does not create missing profile or plugin directories.
 //
-// Leftover: opportunistic TTS/STT plugin registries (need discover_plugins),
-// pip entry-point metadata enumeration, and live discover_plugins /
-// terminal_env_registry for terminal.backend (executes plugin code — skipped
-// for safety; see D135). Official v0.23.6 CONFIG_SCHEMA has no stt.provider
-// select-options, so official merge skips that key (this path does not invent
-// the field). AST memory-provider fallback and opted-in cwd project plugin
-// scans live in schema_memory_discover.go.
+// Leftover: opportunistic TTS/STT plugin registries (need discover_plugins;
+// there is no official TTS pip entry-point group for schema overlay), and
+// live discover_plugins / terminal_env_registry for terminal.backend
+// (executes plugin code — skipped for safety; see D135/D136). Official
+// v0.23.6 CONFIG_SCHEMA has no stt.provider select-options, so official
+// merge skips that key (this path does not invent the field). Memory AST /
+// project / pip entry-point name scans live in schema_memory_discover.go and
+// schema_entry_points.go.
 
 var (
 	officialTTSRuntimeBuiltins = map[string]bool{

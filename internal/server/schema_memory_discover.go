@@ -10,9 +10,10 @@ import (
 
 // Official plugins.memory discovery leftovers ported for schema overlay:
 // AST fallback when the first 8KB of __init__.py misses the cheap heuristic,
-// and cwd .hermes/plugins when HERMES_ENABLE_PROJECT_PLUGINS is truthy.
-// Pip entry points and live discover_plugins() stay leftover (the latter
-// executes plugin code).
+// cwd .hermes/plugins when HERMES_ENABLE_PROJECT_PLUGINS is truthy, and
+// read-only hermes_agent.memory_providers pip entry-point names from local
+// dist-info / egg-info. Live discover_plugins() stays leftover (executes
+// plugin code).
 
 func listDiscoveredMemoryProviderNames(profileHome string) []string {
 	seen := map[string]bool{}
@@ -28,6 +29,7 @@ func listDiscoveredMemoryProviderNames(profileHome string) []string {
 	}
 	add(scanMemoryProviderNames(pluginScanRoot(profileHome), profileHome))
 	add(listProjectMemoryProviderNames())
+	add(listMemoryEntryPointNames())
 	sort.Strings(names)
 	return names
 }
