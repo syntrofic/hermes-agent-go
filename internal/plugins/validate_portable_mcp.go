@@ -409,7 +409,7 @@ func reportPortableMCP(report *ValidationReport, servers map[string]any, mcpName
 		}
 		if len(unknown) > 0 {
 			sort.Strings(unknown)
-			report.warn(fmt.Sprintf("server:%s: ignored unknown keys %v (needs a newer Hermes)", name, unknown))
+			report.warn(fmt.Sprintf("server:%s: ignored unknown keys %s (needs a newer Hermes)", name, pythonListQuote(unknown)))
 			if len(filtered) == 0 {
 				continue
 			}
