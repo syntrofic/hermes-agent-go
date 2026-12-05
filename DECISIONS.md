@@ -216,6 +216,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D206 | P13w (informal long-tail) ports read-only **pack review/resolve helpers** (`SourceToRepoSubdir`, `ResolvePackPlugins` against fixture catalog, `PackReviewLines`, provenance export entry/warnings). No live catalog fetch / no pack install. |
 | D207 | P13x (informal long-tail) ports read-only **OAuth declaration notice/surface** + **settings fields builder** from fixture schema/settings/env-presence (`ParseOAuthClients`, `OAuthNotice`, `OAuthSurface`, `BuildSettingsFields`); `trust-update-url` exit 70. No deep OAuth admission / no config write. |
 | D208 | P13y (informal long-tail) ports **requires_auth_notice** (providers + oauth_notice join) into show Sign-in + read-only **plugins_updates** helpers (`HTTPSUpdateURL`, `ParseFeedYML`, `SelfClonedNextStep`, `UpdateURLMismatchReason`, `HeldForNewerHermes`, `VersionIsNewer`). No feed fetch / no git ls-remote / no adopt/update. |
+| D209 | P13z (informal long-tail) ports **check_local_provenance** + check-updates status/footer/JSON typography over fixture Provenance (manual/drift/self-cloned/pinned/needs_trusting). No ls-remote, no feed fetch, no sidecar write; `check-updates` CLI stays exit 70. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -350,3 +351,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   update_url mismatch / `held_for_newer_hermes` typography, and a versionTuple
   `VersionIsNewer` (invalid → unknown). No network fetch, no git, no install.
 - Evidence: `p13y_signin_updates_test.go` (5 tests).
+
+### D209 — P13z: check_local_provenance + check-updates status typography (2026-12-06)
+- Ported official `check_local_provenance` as `CheckLocalProvenance` over
+  fixture `LocalProvenance` (klass/row/claimed update_url/linked flags).
+  Covers manual / drift / self-cloned / pinned / new-url trust / mismatch
+  (including Python `None` when claim absent) reasons; `CheckResult.ToJSON`.
+- Ported non-TTY check-updates Status column + footer helpers. CLI
+  `plugins check-updates` remains exit 70 (no live `run_checks`).
+- Evidence: `p13z_check_local_test.go` (4 tests).
