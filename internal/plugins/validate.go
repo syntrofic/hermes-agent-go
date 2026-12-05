@@ -134,7 +134,7 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 	report.warn("capability probe skipped (static validate; plugin code is not imported)")
 	checkPrivateImports(report, pluginDir)
 	checkSecurityScan(report, pluginDir)
-	report.warn("python dependencies / core-override / desktop / language-pack / private-attribute / content threat-pattern checks leftover")
+	report.warn("python dependencies / core-override / desktop / language-pack / private-attribute / lookahead content-pattern checks leftover")
 
 	iso := AuditPluginDir(pluginDir)
 	report.Isolation = map[string]any{

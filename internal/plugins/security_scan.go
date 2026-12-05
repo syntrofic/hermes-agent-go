@@ -145,23 +145,18 @@ func ScanPluginStructure(pluginDir string) ScanResult {
 }
 
 func securityScanSummary(findings []ScanFinding) string {
+	// P12c: report pattern ids only — never match text, paths, or secret-shaped snippets.
 	var ids []string
 	seen := map[string]bool{}
 	for _, f := range findings {
 		if f.Severity != "critical" && f.Severity != "high" {
 			continue
 		}
-		key := f.PatternID
-		if f.File != "" {
-			// Official: pattern_id (basename:line) — we have no line for structure; use basename only.
-			base := filepath.Base(f.File)
-			key = fmt.Sprintf("%s (%s)", f.PatternID, base)
-		}
-		if seen[key] {
+		if f.PatternID == "" || seen[f.PatternID] {
 			continue
 		}
-		seen[key] = true
-		ids = append(ids, key)
+		seen[f.PatternID] = true
+		ids = append(ids, f.PatternID)
 	}
 	sort.Strings(ids)
 	if len(ids) == 0 {
@@ -170,10 +165,10 @@ func securityScanSummary(findings []ScanFinding) string {
 	return strings.Join(ids, ", ")
 }
 
-// checkSecurityScan is official _check_security_scan over the structure-only subset.
-// Content threat patterns (skills_guard) leftover. Never echoes secret-shaped matches.
+// checkSecurityScan is official _check_security_scan over structure + RE2-safe
+// content-threat subset. Summaries use pattern ids only (never match/path/secrets).
 func checkSecurityScan(report *ValidationReport, pluginDir string) {
-	result := ScanPluginStructure(pluginDir)
+	result := ScanPlugin(pluginDir)
 	flagged := make([]ScanFinding, 0)
 	for _, f := range result.Findings {
 		if f.Severity == "critical" || f.Severity == "high" {
