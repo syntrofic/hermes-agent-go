@@ -126,7 +126,7 @@ func readMCPServerNames(pluginDir string) (map[string]bool, []string, error) {
 			}
 			names[name] = true
 		case "sse":
-			diags = append(diags, "mcp:"+name+": portable sse transport is not supported")
+			diags = append(diags, "mcp:"+name+": "+validateSSEReject(srv).Error())
 		default:
 			diags = append(diags, "mcp:"+name+": unknown MCP server type")
 		}
@@ -299,6 +299,11 @@ func preparePortableMCP(report *ValidationReport, pluginDir string, manifest map
 			val := asString(m["trust"])
 			if val != "full" && val != "untrusted" {
 				return nil, nil, portableFail(fmt.Sprintf("server declaration '%s' trust must be 'untrusted' or 'full', not %s", name, strconv.Quote(val)))
+			}
+		}
+		if _, has := m["timeout"]; has {
+			if err := validateServerTimeout(name, m["timeout"]); err != nil {
+				return nil, nil, portableFail(err.Error())
 			}
 		}
 		declaredCost := false
