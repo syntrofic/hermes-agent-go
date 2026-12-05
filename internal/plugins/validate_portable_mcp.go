@@ -113,7 +113,7 @@ func readMCPServerNames(pluginDir string) (map[string]bool, []string, error) {
 		typ := asString(srv["type"])
 		switch typ {
 		case "stdio":
-			if err := validateStdioShape(srv); err != nil {
+			if err := validateStdioShape(pluginDir, srv); err != nil {
 				diags = append(diags, "mcp:"+name+": "+err.Error())
 				continue
 			}

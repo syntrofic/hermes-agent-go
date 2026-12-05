@@ -136,8 +136,81 @@ func discoverPortableSkillDiagnostics(pluginDir string) []string {
 	return diags
 }
 
-func validateStdioShape(srv map[string]any) error {
-	// Official _translate_stdio field/command checks without mkdir / env expansion side effects.
+var portablePlaceholderRE = regexp.MustCompile(`\$\{(PLUGIN_ROOT|PLUGIN_DATA)\}`)
+
+func expandPortablePlaceholders(value, pluginRoot, dataRoot string) string {
+	return portablePlaceholderRE.ReplaceAllStringFunc(value, func(m string) string {
+		switch portablePlaceholderRE.FindStringSubmatch(m)[1] {
+		case "PLUGIN_ROOT":
+			return pluginRoot
+		case "PLUGIN_DATA":
+			return dataRoot
+		default:
+			return m
+		}
+	})
+}
+
+// resolveScopedPath is official _resolve_scoped_path (read-only): lexical containment under
+// pluginRoot or dataRoot. Does not mkdir. Symlinks that EvalSymlinks outside the base fail closed
+// as "path escapes its resolved root"; non-existent paths use Clean/Abs only (no follow).
+func resolveScopedPath(value, pluginRoot, dataRoot string, expandPlaceholders bool) (string, error) {
+	expanded := value
+	if expandPlaceholders {
+		expanded = expandPortablePlaceholders(value, pluginRoot, dataRoot)
+	}
+	var base, candidate string
+	switch {
+	case strings.HasPrefix(value, "./"):
+		base = pluginRoot
+		candidate = filepath.Join(pluginRoot, filepath.FromSlash(expanded[2:]))
+	case value == "${PLUGIN_ROOT}" || strings.HasPrefix(value, "${PLUGIN_ROOT}/"):
+		base = pluginRoot
+		candidate = expanded
+	case value == "${PLUGIN_DATA}" || strings.HasPrefix(value, "${PLUGIN_DATA}/"):
+		base = dataRoot
+		candidate = expanded
+	default:
+		return "", fmt.Errorf("path must start with ./, ${PLUGIN_ROOT}, or ${PLUGIN_DATA}")
+	}
+	baseAbs, err := filepath.Abs(base)
+	if err != nil {
+		return "", fmt.Errorf("path escapes its resolved root")
+	}
+	candAbs, err := filepath.Abs(candidate)
+	if err != nil {
+		return "", fmt.Errorf("path escapes its resolved root")
+	}
+	baseAbs = filepath.Clean(baseAbs)
+	candAbs = filepath.Clean(candAbs)
+	if !underDir(baseAbs, candAbs) {
+		return "", fmt.Errorf("path escapes its resolved root")
+	}
+	// If the path exists and is/through a symlink, refuse escapes (do not use followed path further).
+	if evaluated, err := filepath.EvalSymlinks(candAbs); err == nil {
+		evaluated = filepath.Clean(evaluated)
+		baseEval := baseAbs
+		if be, err := filepath.EvalSymlinks(baseAbs); err == nil {
+			baseEval = filepath.Clean(be)
+		}
+		if !underDir(baseEval, evaluated) {
+			return "", fmt.Errorf("path escapes its resolved root")
+		}
+	}
+	return candAbs, nil
+}
+
+func validateDataRoot(pluginDir string) string {
+	// Logical PLUGIN_DATA for validate only — never created (official create_data=False).
+	abs, err := filepath.Abs(pluginDir)
+	if err != nil {
+		return filepath.Join(pluginDir, ".validate-plugin-data")
+	}
+	return filepath.Join(filepath.Dir(abs), ".validate-plugin-data-"+filepath.Base(abs))
+}
+
+func validateStdioShape(pluginDir string, srv map[string]any) error {
+	// Official _translate_stdio checks with create_data=False (no mkdir / no spawn).
 	allowed := map[string]bool{"type": true, "command": true, "args": true, "env": true, "cwd": true}
 	for k := range srv {
 		if !allowed[k] {
@@ -148,8 +221,15 @@ func validateStdioShape(srv map[string]any) error {
 	if !ok || command == "" || strings.ContainsRune(command, 0) {
 		return fmt.Errorf("command must be a non-empty executable token")
 	}
+	pluginAbs, err := filepath.Abs(pluginDir)
+	if err != nil {
+		return fmt.Errorf("command must be a non-empty executable token")
+	}
+	dataRoot := validateDataRoot(pluginDir)
 	if strings.HasPrefix(command, "./") {
-		// Path expand leftover for validate admission: ./ is allowed shape-wise.
+		if _, err := resolveScopedPath(command, pluginAbs, dataRoot, false); err != nil {
+			return err
+		}
 	} else if strings.ContainsAny(command, " \t\n\r") {
 		return fmt.Errorf("command must contain one executable token")
 	} else if strings.ContainsAny(command, `/\`) || command == "." || command == ".." {
@@ -182,8 +262,12 @@ func validateStdioShape(srv map[string]any) error {
 		}
 	}
 	if cwd, has := srv["cwd"]; has && cwd != nil {
-		if _, ok := cwd.(string); !ok {
+		s, ok := cwd.(string)
+		if !ok {
 			return fmt.Errorf("cwd must be a string")
+		}
+		if _, err := resolveScopedPath(s, pluginAbs, dataRoot, true); err != nil {
+			return err
 		}
 	}
 	return nil

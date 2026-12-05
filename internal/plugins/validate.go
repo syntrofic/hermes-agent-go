@@ -154,8 +154,8 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 
 func validatePortableStatic(report *ValidationReport, pluginDir string) *ValidationReport {
 	// Portable plugin.json: name + hermes config_schema + MCP trust/costs/availability
-	// + skills diagnostics + stdio shape/SSE reject (read-only; no data-dir mkdir) +
-	// security/desktop. Full stdio path translate / remote URL / version-inspect leftover.
+	// + skills diagnostics + stdio shape/SSE reject + scoped ./ path expand (read-only;
+	// no data-dir mkdir) + security/desktop. Remote URL translate / version-inspect leftover.
 	m, ok := loadJSONManifest(filepath.Join(pluginDir, "plugin.json"))
 	if !ok || m == nil {
 		report.add("portable manifest", false, "plugin.json failed validation: unreadable")
