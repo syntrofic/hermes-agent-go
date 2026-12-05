@@ -84,7 +84,6 @@ func TestPluginsOtherVerbsStayUnimplemented(t *testing.T) {
 		{"plugins"},
 		{"plugins", "install", "TESTONLY/owner-repo"},
 		{"plugins", "enable", "testonly-x"},
-		{"plugins", "show", "testonly-x"},
 	} {
 		code, so, se := run(args...)
 		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {

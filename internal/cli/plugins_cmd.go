@@ -10,6 +10,7 @@ import (
 
 func init() {
 	Register("plugins list", cmdPluginsList)
+	Register("plugins show", cmdPluginsShow)
 }
 
 func cmdPluginsList(c *Ctx) int {
@@ -32,5 +33,28 @@ func cmdPluginsList(c *Ctx) int {
 		JSON:      boolArg(c, "json"),
 	}
 	fmt.Fprint(c.Stdout, plugins.Format(all, opts, enabled, disabled, active, root))
+	return 0
+}
+
+func cmdPluginsShow(c *Ctx) int {
+	name := strArg(c, "name")
+	homeDir := home.Dir()
+	cfg, err := config.Load(home.ConfigPath())
+	if err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	entry := plugins.FindUser(homeDir, name)
+	if entry == nil {
+		fmt.Fprint(c.Stdout, plugins.FormatShowNotFound(name))
+		return 1
+	}
+	enabled := plugins.NameSet(cfg, "plugins", "enabled")
+	disabled := plugins.NameSet(cfg, "plugins", "disabled")
+	active := plugins.ActiveNames(cfg)
+	root := plugins.UserPluginsDir(homeDir)
+	status := plugins.Status(*entry, enabled, disabled, active, root)
+	meta := plugins.ReadManifestMeta(entry.Dir)
+	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status))
 	return 0
 }
