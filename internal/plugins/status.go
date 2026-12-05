@@ -52,7 +52,8 @@ func ActiveNames(cfg *pyval.Map) map[string]struct{} {
 	return out
 }
 
-// Identity is official plugin_identity without left-core legacy keys (leftover).
+// Identity is official plugin_identity: key, name (or key), plus left-core
+// legacy bundled keys for catalog plugin key (legacy_plugin_keys).
 func Identity(key, name string) map[string]struct{} {
 	out := map[string]struct{}{}
 	add := func(n string) {
@@ -66,6 +67,9 @@ func Identity(key, name string) map[string]struct{} {
 		add(name)
 	} else {
 		add(key)
+	}
+	for _, n := range LegacyPluginKeys(key) {
+		add(n)
 	}
 	return out
 }

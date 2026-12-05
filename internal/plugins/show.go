@@ -8,18 +8,22 @@ import (
 )
 
 // FindUser resolves a plugin name or key against DiscoverAll (official
-// _find_plugin_entry subset): exact manifest name or registry key, else a
-// unique key leaf. Legacy left-core aliases and catalog install-dir lookup
-// stay leftover. Nil when missing or ambiguous.
+// _find_plugin_entry): left-core legacy alias remap, exact manifest name or
+// registry key, unique key leaf, else catalog install-dir via read-only
+// .install-metadata.json. Nil when missing or ambiguous.
 func FindUser(home, name string) *Entry {
 	name = strings.TrimSpace(name)
 	if name == "" {
 		return nil
 	}
 	entries := DiscoverAll(home)
+	target := LegacyPluginAlias(name)
+	if target == "" {
+		target = name
+	}
 	for i := range entries {
 		e := &entries[i]
-		if e.Name == name || e.Key == name {
+		if e.Name == target || e.Key == target {
 			cp := *e
 			return &cp
 		}
@@ -38,7 +42,39 @@ func FindUser(home, name string) *Entry {
 		cp := leaf[0]
 		return &cp
 	}
-	return nil
+	return findByCatalogName(home, name, entries)
+}
+
+// findByCatalogName is official _catalog_installed_dir + entry match: the
+// unique user plugin whose install-metadata catalog_name equals name.
+func findByCatalogName(home, name string, entries []Entry) *Entry {
+	if name == "" || home == "" {
+		return nil
+	}
+	meta := ReadInstallMetadata(home)
+	if len(meta) == 0 {
+		return nil
+	}
+	root := UserPluginsDir(home)
+	var hit *Entry
+	hits := 0
+	for i := range entries {
+		e := &entries[i]
+		if e.Dir == "" || !IsPluginDir(e.Dir) {
+			continue
+		}
+		fields := catalogSidecarFields(e.Dir, root, meta)
+		if fields.catalogName != name {
+			continue
+		}
+		hits++
+		hit = e
+	}
+	if hits != 1 {
+		return nil
+	}
+	cp := *hit
+	return &cp
 }
 
 // ManifestMeta is the show subset read from plugin.yaml / plugin.json.
