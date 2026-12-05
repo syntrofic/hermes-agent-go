@@ -263,34 +263,6 @@ func requiresApp(raw map[string]any) bool {
 	}
 }
 
-func refineAvailability(raw map[string]any) string {
-	if !requiresApp(raw) {
-		return "no_requirements"
-	}
-	app, _ := raw["app"].(map[string]any)
-	if app == nil {
-		return "unsupported_os"
-	}
-	def, _ := app[osFamily()].(map[string]any)
-	if def == nil {
-		return "unsupported_os"
-	}
-	loc := asString(def["location"])
-	if loc == "" {
-		return "missing_app"
-	}
-	st, err := os.Lstat(loc)
-	if err != nil {
-		return "missing_app"
-	}
-	if st.Mode()&os.ModeSymlink != 0 {
-		return "missing_app"
-	}
-	// Official with presence executable + missing file → missing_app (test).
-	// Existing path without version inspect → available when version kind none / absent min_version.
-	return "available"
-}
-
 func onlyPolicyKeys(raw map[string]any) bool {
 	if len(raw) == 0 {
 		return true
@@ -344,6 +316,11 @@ func preparePortableMCP(report *ValidationReport, pluginDir string, manifest map
 				if _, hasReq := m["requires"]; !hasReq {
 					return nil, nil, portableFail(fmt.Sprintf("server declaration '%s' has liveness without app or requires", name))
 				}
+			}
+		}
+		if !onlyPolicyKeys(m) {
+			if err := validatePortableServerDeclaration(name, m); err != nil {
+				return nil, nil, portableFail(err.Error())
 			}
 		}
 	}
