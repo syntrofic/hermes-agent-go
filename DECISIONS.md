@@ -206,6 +206,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D196 | P13m (informal long-tail) ports read-only **manifest kind / requires_hermes error** helpers (`DetectKindFromSource`, `ManifestKind`, `NormalizePluginKind`, `RequiresHermesError`, `EnvNameList`, `ManifestKey`). Source-text scan only — no import / no real-home version probe. |
 | D197 | P13n (informal long-tail) ports read-only **plugin settings/state key helpers** (`PluginRelativeSegments`, `NestedPluginValue`/`Mapping`, `PluginSettingsEntry`, `ValidatePluginStateKey`, `PluginDataNamespaceName`). Validation/naming only — no save_plugin_setting / no mkdir plugin-data / no load_config. |
 | D198 | P13o (informal long-tail) ports read-only **activation/reload hint typography** + `_repo_name_from_url` / desktop folder naming (`GatewayReloadHint`, `DependencyRestartHint`, `ActivationHint`, `RepoNameFromURL`, `DesktopFolderName`). No gateway probe / no activate / no git. |
+| D199 | P13p (informal long-tail) ports read-only **live_notice typography** + known manifest field gates (`LiveNotice`, `MCPToolPrefix`, `KnownManifestFields` / `UnknownManifestFieldsWarning`, `ManifestVersionInt`). No MCP connect / no activate / no import. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -254,3 +255,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   no pid/service/env probe).
 - Ported `_repo_name_from_url` / `_desktop_folder_name` naming helpers (no git/clone).
 - Evidence: `p13o_activation_hints_test.go`, `p13o_activation_hints_load_test.go`.
+
+### D199 — P13p: live_notice + known manifest fields (2026-12-06)
+- Ported official `live_notice` / `_tool_prefix` over fixture activation maps
+  (reuses `mcp.SanitizeNameComponent`; no MCP connect).
+- Ported `_KNOWN_MANIFEST_FIELDS` unknown-field warning typography +
+  `SUPPORTED_MANIFEST_VERSION` / manifest_version int normalize.
+- Evidence: `p13p_live_notice_test.go`, `p13p_live_notice_load_test.go`.
