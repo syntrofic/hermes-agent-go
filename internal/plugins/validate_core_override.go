@@ -335,12 +335,17 @@ func collectImportTaint(tree pyast.Mod, coreRoots map[string]bool) map[string]bo
 	return tainted
 }
 
-func isCoreExpr(node pyast.Expr, tainted, coreRoots map[string]bool) bool {
+var coreMutators = map[string]bool{
+	"append": true, "extend": true, "insert": true, "remove": true, "pop": true,
+	"clear": true, "update": true, "setdefault": true, "add": true, "discard": true, "popitem": true,
+}
+
+func isCoreExpr(node pyast.Expr, tainted, coreRoots map[string]bool, calls bool) bool {
 	switch n := node.(type) {
 	case *pyast.Name:
 		return tainted[string(n.Id)]
 	case *pyast.Attribute:
-		return isCoreExpr(n.Value, tainted, coreRoots)
+		return isCoreExpr(n.Value, tainted, coreRoots, calls)
 	case *pyast.Subscript:
 		if dottedExpr(n.Value) == "sys.modules" {
 			if s, ok := indexStr(n.Slice); ok {
@@ -348,21 +353,159 @@ func isCoreExpr(node pyast.Expr, tainted, coreRoots map[string]bool) bool {
 			}
 			return false
 		}
-		return isCoreExpr(n.Value, tainted, coreRoots)
+		return isCoreExpr(n.Value, tainted, coreRoots, calls)
+	case *pyast.Call:
+		if calls && isCoreExpr(n.Func, tainted, coreRoots, calls) {
+			return true
+		}
+		return false
 	case *pyast.Tuple:
 		for _, e := range n.Elts {
-			if isCoreExpr(e, tainted, coreRoots) {
+			if isCoreExpr(e, tainted, coreRoots, calls) {
 				return true
 			}
 		}
 	case *pyast.List:
 		for _, e := range n.Elts {
-			if isCoreExpr(e, tainted, coreRoots) {
+			if isCoreExpr(e, tainted, coreRoots, calls) {
 				return true
 			}
 		}
 	}
 	return false
+}
+
+func boundNames(targets []pyast.Expr) []string {
+	var names []string
+	for _, t := range targets {
+		for _, x := range expandTargets(t) {
+			if n, ok := x.(*pyast.Name); ok {
+				names = append(names, string(n.Id))
+			}
+		}
+	}
+	return names
+}
+
+// collectTaint is import taint plus assignment taint with calls=True (core-returning calls).
+func collectTaint(tree pyast.Mod, coreRoots map[string]bool) map[string]bool {
+	tainted := collectImportTaint(tree, coreRoots)
+	for round := 0; round < 4; round++ {
+		before := len(tainted)
+		func() {
+			defer func() { recover() }()
+			pyast.Walk(tree, func(n pyast.Ast) bool {
+				switch t := n.(type) {
+				case *pyast.Assign:
+					if t.Value != nil && isCoreExpr(t.Value, tainted, coreRoots, true) {
+						for _, name := range boundNames(t.Targets) {
+							tainted[name] = true
+						}
+					}
+				case *pyast.For:
+					if t.Iter != nil && isCoreExpr(t.Iter, tainted, coreRoots, true) {
+						for _, name := range boundNames([]pyast.Expr{t.Target}) {
+							tainted[name] = true
+						}
+					}
+				}
+				return true
+			})
+		}()
+		if len(tainted) == before {
+			break
+		}
+	}
+	return tainted
+}
+
+func renderExpr(node pyast.Expr) string {
+	switch n := node.(type) {
+	case *pyast.Name:
+		return string(n.Id)
+	case *pyast.Attribute:
+		return renderExpr(n.Value) + "." + string(n.Attr)
+	case *pyast.Subscript:
+		return renderExpr(n.Value) + "[...]"
+	case *pyast.Call:
+		return renderExpr(n.Func) + "()"
+	default:
+		return "<core>"
+	}
+}
+
+func hasPrivateSegment(node pyast.Expr) bool {
+	cur := node
+	for cur != nil {
+		switch n := cur.(type) {
+		case *pyast.Attribute:
+			if strings.HasPrefix(string(n.Attr), "_") {
+				return true
+			}
+			cur = n.Value
+		case *pyast.Subscript:
+			cur = n.Value
+		case *pyast.Call:
+			cur = n.Func
+		default:
+			return false
+		}
+	}
+	return false
+}
+
+func hasMutatorCall(node pyast.Expr) bool {
+	cur := node
+	for cur != nil {
+		switch n := cur.(type) {
+		case *pyast.Call:
+			if attr, ok := n.Func.(*pyast.Attribute); ok && coreMutators[string(attr.Attr)] {
+				return true
+			}
+			cur = n.Func
+		case *pyast.Attribute:
+			cur = n.Value
+		case *pyast.Subscript:
+			cur = n.Value
+		default:
+			return false
+		}
+	}
+	return false
+}
+
+func privateCoreState(node pyast.Expr, tainted, coreRoots map[string]bool) bool {
+	return hasPrivateSegment(node) && isCoreExpr(node, tainted, coreRoots, true)
+}
+
+func privateMutations(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
+	var hits []string
+	switch n := node.(type) {
+	case *pyast.Call:
+		if attr, ok := n.Func.(*pyast.Attribute); ok && coreMutators[string(attr.Attr)] {
+			if privateCoreState(attr.Value, tainted, coreRoots) && !hasMutatorCall(attr.Value) {
+				hits = append(hits, renderExpr(n.Func)+"(...)")
+			}
+		}
+	case *pyast.Assign, *pyast.AugAssign, *pyast.Delete:
+		var targets []pyast.Expr
+		switch t := n.(type) {
+		case *pyast.Assign:
+			targets = t.Targets
+		case *pyast.AugAssign:
+			targets = []pyast.Expr{t.Target}
+		case *pyast.Delete:
+			targets = t.Targets
+		}
+		for _, target := range targets {
+			for _, x := range expandTargets(target) {
+				if sub, ok := x.(*pyast.Subscript); ok && privateCoreState(sub, tainted, coreRoots) {
+					hits = append(hits, renderExpr(sub))
+				}
+			}
+		}
+	}
+	return hits
 }
 
 func expandTargets(target pyast.Expr) []pyast.Expr {
@@ -400,17 +543,31 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
 		if i := strings.LastIndex(name, "."); i >= 0 {
 			base = name[i+1:]
 		}
-		if (name == "setattr" || name == "delattr") && len(n.Args) > 0 && isCoreExpr(n.Args[0], tainted, coreRoots) {
+		if (name == "setattr" || name == "delattr") && len(n.Args) > 0 && isCoreExpr(n.Args[0], tainted, coreRoots, false) {
 			arg := dottedExpr(n.Args[0])
 			if arg == "" {
 				arg = "<core>"
 			}
 			hits = append(hits, fmt.Sprintf("%s(%s, ...)", name, arg))
-		} else if strings.HasSuffix(name, "patch.object") && len(n.Args) > 0 && isCoreExpr(n.Args[0], tainted, coreRoots) {
-			hits = append(hits, fmt.Sprintf("patch.object(%s, ...)", dottedExpr(n.Args[0])))
+		} else if strings.HasSuffix(name, "patch.object") && len(n.Args) > 0 && isCoreExpr(n.Args[0], tainted, coreRoots, false) {
+			arg := dottedExpr(n.Args[0])
+			if arg == "" {
+				arg = "<core>"
+			}
+			hits = append(hits, fmt.Sprintf("patch.object(%s, ...)", arg))
 		} else if base == "patch" && len(n.Args) > 0 {
 			if s, ok := strLiteral(n.Args[0]); ok && isCoreModuleName(s, coreRoots) {
 				hits = append(hits, fmt.Sprintf("patch('%s')", s))
+			}
+		}
+		seen := map[string]bool{}
+		for _, h := range hits {
+			seen[h] = true
+		}
+		for _, h := range privateMutations(n, tainted, coreRoots) {
+			if !seen[h] {
+				hits = append(hits, h)
+				seen[h] = true
 			}
 		}
 		return hits
@@ -419,7 +576,7 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
 		for _, t := range expandTargets(target) {
 			switch x := t.(type) {
 			case *pyast.Attribute:
-				if isCoreExpr(x.Value, tainted, coreRoots) {
+				if isCoreExpr(x.Value, tainted, coreRoots, false) {
 					d := dottedExpr(x)
 					if d == "" {
 						d = string(x.Attr)
@@ -431,7 +588,7 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
 					if s, ok := indexStr(x.Slice); ok && isCoreModuleName(s, coreRoots) {
 						hits = append(hits, fmt.Sprintf("sys.modules['%s']", s))
 					}
-				} else if attr, ok := x.Value.(*pyast.Attribute); ok && isCoreExpr(attr.Value, tainted, coreRoots) {
+				} else if attr, ok := x.Value.(*pyast.Attribute); ok && isCoreExpr(attr.Value, tainted, coreRoots, false) {
 					d := dottedExpr(attr)
 					if d == "" {
 						d = string(attr.Attr)
@@ -439,6 +596,16 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
 					hits = append(hits, d+"[...]")
 				}
 			}
+		}
+	}
+	seen := map[string]bool{}
+	for _, h := range hits {
+		seen[h] = true
+	}
+	for _, h := range privateMutations(node, tainted, coreRoots) {
+		if !seen[h] {
+			hits = append(hits, h)
+			seen[h] = true
 		}
 	}
 	return hits
@@ -477,7 +644,7 @@ func coreOverrideFindings(pluginDir string) []string {
 		if !ok {
 			continue
 		}
-		tainted := collectImportTaint(mod.tree, coreRoots)
+		tainted := collectTaint(mod.tree, coreRoots)
 		func() {
 			defer func() { recover() }()
 			pyast.Walk(mod.tree, func(n pyast.Ast) bool {
@@ -510,9 +677,8 @@ func coreOverrideFindings(pluginDir string) []string {
 	return out
 }
 
-// checkCoreOverride is official check_core_override subset: import-taint + direct
-// rebind sinks (attr / sys.modules / setattr|delattr / patch). Private-state
-// mutators and param-patcher helpers leftover.
+// checkCoreOverride is official check_core_override subset: import+assignment taint,
+// direct rebind sinks, and private-state mutators. Param-patcher helpers leftover.
 func checkCoreOverride(report *ValidationReport, pluginDir string) {
 	hits := coreOverrideFindings(pluginDir)
 	detail := "no runtime rebinds of Hermes core"
