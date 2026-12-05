@@ -44,3 +44,31 @@ func CatalogTitles(entries []CatalogEntry) map[string]string {
 	}
 	return out
 }
+
+// CatalogPins is official catalog_pins over a fixture entry list: {name: sha}.
+func CatalogPins(entries []CatalogEntry) map[string]string {
+	out := map[string]string{}
+	for _, e := range entries {
+		if e.Name != "" && e.SHA != "" {
+			out[e.Name] = e.SHA
+		}
+	}
+	return out
+}
+
+// CatalogVersions is official catalog_versions: {name: version} for non-empty labels.
+func CatalogVersions(entries []CatalogEntry) map[string]string {
+	out := map[string]string{}
+	for _, e := range entries {
+		if v := strings.TrimSpace(e.Version); v != "" {
+			out[e.Name] = v
+		}
+	}
+	return out
+}
+
+// CatalogRowsMaps is official catalog_rows_maps from one fixture resolution:
+// pins, versions, titles (avoids triple LoadCatalog in callers).
+func CatalogRowsMaps(entries []CatalogEntry) (pins, versions, titles map[string]string) {
+	return CatalogPins(entries), CatalogVersions(entries), CatalogTitles(entries)
+}
