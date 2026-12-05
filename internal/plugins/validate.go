@@ -153,12 +153,23 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 }
 
 func validatePortableStatic(report *ValidationReport, pluginDir string) *ValidationReport {
-	// Portable plugin.json: name + hermes config_schema + security/desktop (MCP server
-	// trust/costs/availability via full Agent Plugins loader leftover).
+	// Portable plugin.json: name + hermes config_schema + MCP trust/costs/availability
+	// subset (read-only; no data-dir mkdir) + security/desktop. Full Agent Plugins
+	// translate/skills/SSE leftover.
 	m, ok := loadJSONManifest(filepath.Join(pluginDir, "plugin.json"))
 	if !ok || m == nil {
 		report.add("portable manifest", false, "plugin.json failed validation: unreadable")
 		return report
+	}
+	var mcpServers map[string]any
+	var mcpNames map[string]bool
+	if portableHasMCPSurface(m, pluginDir) {
+		var err error
+		mcpServers, mcpNames, err = preparePortableMCP(report, pluginDir, m)
+		if err != nil {
+			report.add("portable manifest", false, "plugin.json failed validation: "+err.Error())
+			return report
+		}
 	}
 	report.add("portable manifest", true, "plugin.json parses (Agent Plugins v1)")
 	name := strings.TrimSpace(asString(m["name"]))
@@ -168,6 +179,9 @@ func validatePortableStatic(report *ValidationReport, pluginDir string) *Validat
 		report.add("manifest fields", false, "plugin.json missing required 'name'")
 	}
 	checkConfigSpec(report, map[string]any{"config_schema": portableHermesConfigSchema(m)})
+	if mcpServers != nil {
+		reportPortableMCP(report, mcpServers, mcpNames)
+	}
 	checkSecurityScan(report, pluginDir)
 	checkDesktopSurface(report, pluginDir)
 	iso := AuditPluginDir(pluginDir)
