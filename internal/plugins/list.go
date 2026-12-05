@@ -23,6 +23,8 @@ type Row struct {
 	Description string `json:"description"`
 	Source      string `json:"source"`
 	Removed     string `json:"removed"`
+	// Provenance is the official 2x2 class for default-path sub-rows; omitted from JSON.
+	Provenance string `json:"-"`
 }
 
 // Filter applies --user/--no-bundled/--enabled (official listing filters).
@@ -44,8 +46,8 @@ func Filter(entries []Entry, opts ListOpts, enabled, disabled, active map[string
 	return out
 }
 
-// BuildRows attaches status, Source labels (catalog / git pin / source), and
-// fixture-only Removed kill-list reasons (no live catalog fetch).
+// BuildRows attaches status, Source labels (catalog / git pin / source),
+// fixture-only Removed kill-list reasons, and read-only provenance class.
 func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata, removed []RemovedEntry) []Row {
 	rows := make([]Row, 0, len(entries))
 	for _, e := range entries {
@@ -56,6 +58,7 @@ func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, p
 			Description: e.Description,
 			Source:      SourceLabel(e, pluginsRoot, meta),
 			Removed:     RemovedAnnotation(e, pluginsRoot, meta, removed),
+			Provenance:  ClassifyProvenance(e.Dir, meta),
 		})
 	}
 	return rows
@@ -72,8 +75,9 @@ const FormatEmptyFilters = "No plugins matched the selected filters.\n"
 // When discovery yields zero entries, returns FormatEmptyInstalled even for --json/--plain
 // (official early-return before format branches). Removed kill-list reasons come from
 // fixture HERMES_PLUGIN_CATALOG/removed.yaml and $HERMES_HOME/cache/plugin-catalog.json
-// only (no live fetch). Rich table provenance-class sub-rows stay leftover: the default
-// (non-json/plain) path uses compact plain lines, removed footers, then tip footers.
+// only (no live fetch). Default (non-json/plain) path emits compact lines plus stripped
+// provenance sub-rows (Rich Description-column typography → name column) when Source is
+// bare user/git and class is not git, then removed footers and tip footers.
 func Format(all []Entry, opts ListOpts, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata) string {
 	if len(all) == 0 {
 		return FormatEmptyInstalled
@@ -94,7 +98,7 @@ func Format(all []Entry, opts ListOpts, enabled, disabled, active map[string]str
 	if len(filtered) == 0 {
 		return FormatEmptyFilters
 	}
-	return formatPlain(rows) + FormatRemovedFooters(rows) + defaultFooters()
+	return formatDefault(rows) + FormatRemovedFooters(rows) + defaultFooters()
 }
 
 func formatPlain(rows []Row) string {
@@ -102,6 +106,20 @@ func formatPlain(rows []Row) string {
 	for _, r := range rows {
 		// Official: f"{status:12} {source:8} {version:8} {name}"
 		fmt.Fprintf(&b, "%-12s %-8s %-8s %s\n", r.Status, r.Source, r.Version, r.Name)
+	}
+	return b.String()
+}
+
+// formatDefault is the non-TTY stand-in for the official Rich table: compact
+// plain rows plus provenance sub-rows (markup stripped) when the Source column
+// is bare "user"/"git" and the 2x2 class is not "git".
+func formatDefault(rows []Row) string {
+	var b strings.Builder
+	for _, r := range rows {
+		fmt.Fprintf(&b, "%-12s %-8s %-8s %s\n", r.Status, r.Source, r.Version, r.Name)
+		if showProvenanceSubrow(r.Source, r.Provenance) {
+			fmt.Fprintf(&b, "%-12s %-8s %-8s %s\n", "", "", "", "provenance: "+r.Provenance)
+		}
 	}
 	return b.String()
 }
