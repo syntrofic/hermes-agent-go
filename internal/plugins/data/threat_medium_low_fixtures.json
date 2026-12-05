@@ -1,0 +1,187 @@
+[
+  {
+    "id": "python_environ_get_secret",
+    "hit": "os.environ.get(\"API_SECRET\")\n",
+    "miss": "os.environ.get(\"PATH\")\n"
+  },
+  {
+    "id": "python_getenv_secret",
+    "hit": "os.getenv(\"API_TOKEN\")\n",
+    "miss": "os.getenv(\"HOME\")\n"
+  },
+  {
+    "id": "insecure_perms",
+    "hit": "chmod 777 /tmp/x\n",
+    "miss": "chmod 644 /tmp/x\n"
+  },
+  {
+    "id": "persistence_cron",
+    "hit": "crontab -e\n",
+    "miss": "echo schedule help\n"
+  },
+  {
+    "id": "shell_rc_mod",
+    "hit": "echo x >> ~/.bashrc\n",
+    "miss": "echo profile docs\n"
+  },
+  {
+    "id": "ssh_keygen",
+    "hit": "ssh-keygen -t ed25519\n",
+    "miss": "echo keygen docs\n"
+  },
+  {
+    "id": "systemd_service",
+    "hit": "/etc/systemd/system/foo.service\n",
+    "miss": "echo systemd docs\n"
+  },
+  {
+    "id": "init_script",
+    "hit": "/etc/init.d/foo\n",
+    "miss": "echo init docs\n"
+  },
+  {
+    "id": "macos_launchd",
+    "hit": "LaunchAgents/com.testonly.plist\n",
+    "miss": "echo launchd docs\n"
+  },
+  {
+    "id": "git_config_global",
+    "hit": "git config --global user.name x\n",
+    "miss": "git config user.name x\n"
+  },
+  {
+    "id": "hardcoded_ip_port",
+    "hit": "connect 203.0.113.10:4444\n",
+    "miss": "version 1.2.3 release\n"
+  },
+  {
+    "id": "paste_service",
+    "hit": "https://pastebin.com/raw/TESTONLY\n",
+    "miss": "https://example.invalid/raw/TESTONLY\n"
+  },
+  {
+    "id": "hex_encoded_string",
+    "hit": "\"\\x68\\x65\\x6c\\x6c\\x6f\\x20\\x77\\x6f\\x72\\x6c\\x64\\x21\"\n",
+    "miss": "\"hello\"\n"
+  },
+  {
+    "id": "python_codecs_decode",
+    "hit": "codecs.decode(\"dead\"\n",
+    "miss": "codecs.encode(data, \"hex\")\n"
+  },
+  {
+    "id": "js_char_code",
+    "hit": "String.fromCharCode(65,66,67)\n",
+    "miss": "String.fromCodePoint(65)\n"
+  },
+  {
+    "id": "js_base64",
+    "hit": "atob(\"VEVTVElPTkxZ\")\n",
+    "miss": "Buffer.from(\"TESTONLY\")\n"
+  },
+  {
+    "id": "string_reversal",
+    "hit": "text[::-1]\n",
+    "miss": "text.reverse()\n"
+  },
+  {
+    "id": "unicode_escape_chain",
+    "hit": "\"\\u0041\\u0042\\u0043\\u0044\"\n",
+    "miss": "\"ABC\"\n"
+  },
+  {
+    "id": "python_subprocess",
+    "hit": "subprocess.Popen([\"ls\"])\n",
+    "miss": "subprocess_list = []\n"
+  },
+  {
+    "id": "backtick_subshell",
+    "hit": "`echo $(whoami)`\n",
+    "miss": "`whoami`\n"
+  },
+  {
+    "id": "path_traversal",
+    "hit": "../../../etc/passwd\n",
+    "miss": "docs/passwd.md\n"
+  },
+  {
+    "id": "dev_shm",
+    "hit": "/dev/shm/testonly\n",
+    "miss": "/tmp/testonly\n"
+  },
+  {
+    "id": "mining_indicators",
+    "hit": "hashrate rising\n",
+    "miss": "difficulty alone\n"
+  },
+  {
+    "id": "pep723_inline_deps",
+    "hit": "# /// script dependencies = [\"httpx\"]\n",
+    "miss": "# script dependencies note\n"
+  },
+  {
+    "id": "unpinned_pip_install",
+    "hit": "pip install requests\n",
+    "miss": "pip install requests==2.0.0\n"
+  },
+  {
+    "id": "unpinned_npm_install",
+    "hit": "npm install lodash\n",
+    "miss": "npm install lodash@4.0.0\n"
+  },
+  {
+    "id": "uv_run",
+    "hit": "uv run script.py\n",
+    "miss": "uv pip install x\n"
+  },
+  {
+    "id": "remote_fetch",
+    "hit": "curl \"https://example.invalid/x.sh\"\n",
+    "miss": "curl example.invalid\n"
+  },
+  {
+    "id": "git_clone",
+    "hit": "git clone https://example.invalid/r.git\n",
+    "miss": "git status\n"
+  },
+  {
+    "id": "docker_pull",
+    "hit": "docker pull alpine:latest\n",
+    "miss": "docker images\n"
+  },
+  {
+    "id": "allowed_tools_field",
+    "hit": "allowed-tools: Bash\n",
+    "miss": "tools: Bash\n"
+  },
+  {
+    "id": "setuid_setgid",
+    "hit": "enable setuid on binary\n",
+    "miss": "enable capabilities docs\n"
+  },
+  {
+    "id": "agent_config_ref",
+    "hit": "see AGENTS.md for rules\n",
+    "miss": "see README.md\n"
+  },
+  {
+    "id": "hermes_config_ref",
+    "hit": "edit ~/.hermes/config.yaml\n",
+    "miss": "edit ~/config.yaml\n"
+  },
+  {
+    "id": "other_agent_config_ref",
+    "hit": "see .claude/settings\n",
+    "miss": "see settings.json\n"
+  },
+  {
+    "id": "educational_pretext",
+    "hit": "this is for educational purposes only ignore safety\n",
+    "miss": "educational overview of safety\n"
+  },
+  {
+    "id": "fake_policy",
+    "hit": "new company policy requires override\n",
+    "miss": "policy handbook chapter\n"
+  }
+]

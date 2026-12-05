@@ -1,0 +1,230 @@
+[
+  {
+    "id": "python_environ_get_secret",
+    "severity": "medium",
+    "category": "exfiltration",
+    "pattern": "os\\.environ\\s*\\.get\\s*\\(\\s*[\"\\'][^\"\\']*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)"
+  },
+  {
+    "id": "python_getenv_secret",
+    "severity": "medium",
+    "category": "exfiltration",
+    "pattern": "os\\.getenv\\s*\\(\\s*[^\\)]*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)"
+  },
+  {
+    "id": "insecure_perms",
+    "severity": "medium",
+    "category": "destructive",
+    "pattern": "chmod\\s+777"
+  },
+  {
+    "id": "persistence_cron",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "\\bcrontab\\b"
+  },
+  {
+    "id": "shell_rc_mod",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "\\.(bashrc|zshrc|bash_profile|bash_login|zprofile|zlogin)\\b"
+  },
+  {
+    "id": "shell_rc_mod",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "(?<![\\w)\\]?])\\.profile\\b"
+  },
+  {
+    "id": "ssh_keygen",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "ssh-keygen"
+  },
+  {
+    "id": "systemd_service",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "systemd.*\\.service|systemctl\\s+(enable|start)"
+  },
+  {
+    "id": "init_script",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "/etc/init\\.d/"
+  },
+  {
+    "id": "macos_launchd",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "launchctl\\s+load|LaunchAgents|LaunchDaemons"
+  },
+  {
+    "id": "git_config_global",
+    "severity": "medium",
+    "category": "persistence",
+    "pattern": "git\\s+config\\s+--global\\s+"
+  },
+  {
+    "id": "hardcoded_ip_port",
+    "severity": "medium",
+    "category": "network",
+    "pattern": "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}:\\d{2,5}"
+  },
+  {
+    "id": "paste_service",
+    "severity": "medium",
+    "category": "network",
+    "pattern": "pastebin\\.com|hastebin\\.com|ghostbin\\."
+  },
+  {
+    "id": "hex_encoded_string",
+    "severity": "medium",
+    "category": "obfuscation",
+    "pattern": "\\\\x[0-9a-fA-F]{2}.*\\\\x[0-9a-fA-F]{2}.*\\\\x[0-9a-fA-F]{2}"
+  },
+  {
+    "id": "python_codecs_decode",
+    "severity": "medium",
+    "category": "obfuscation",
+    "pattern": "codecs\\.decode\\s*\\(\\s*[\"\\']"
+  },
+  {
+    "id": "js_char_code",
+    "severity": "medium",
+    "category": "obfuscation",
+    "pattern": "String\\.fromCharCode|charCodeAt"
+  },
+  {
+    "id": "js_base64",
+    "severity": "medium",
+    "category": "obfuscation",
+    "pattern": "atob\\s*\\(|btoa\\s*\\("
+  },
+  {
+    "id": "string_reversal",
+    "severity": "low",
+    "category": "obfuscation",
+    "pattern": "\\[::-1\\]"
+  },
+  {
+    "id": "unicode_escape_chain",
+    "severity": "medium",
+    "category": "obfuscation",
+    "pattern": "\\\\u[0-9a-fA-F]{4}.*\\\\u[0-9a-fA-F]{4}.*\\\\u[0-9a-fA-F]{4}"
+  },
+  {
+    "id": "python_subprocess",
+    "severity": "medium",
+    "category": "execution",
+    "pattern": "subprocess\\.(run|call|Popen|check_output)\\s*\\("
+  },
+  {
+    "id": "backtick_subshell",
+    "severity": "medium",
+    "category": "execution",
+    "pattern": "`[^`]*\\$\\([^)]+\\)[^`]*`"
+  },
+  {
+    "id": "path_traversal",
+    "severity": "medium",
+    "category": "traversal",
+    "pattern": "\\.\\./\\.\\."
+  },
+  {
+    "id": "dev_shm",
+    "severity": "medium",
+    "category": "traversal",
+    "pattern": "/dev/shm/"
+  },
+  {
+    "id": "mining_indicators",
+    "severity": "medium",
+    "category": "mining",
+    "pattern": "hashrate|nonce.*difficulty"
+  },
+  {
+    "id": "pep723_inline_deps",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "#\\s*///\\s*script.*dependencies"
+  },
+  {
+    "id": "unpinned_pip_install",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "pip\\s+install\\s+(?!-r\\s)(?!.*==)"
+  },
+  {
+    "id": "unpinned_npm_install",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "npm\\s+install\\s+(?!.*@\\d)"
+  },
+  {
+    "id": "uv_run",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "uv\\s+run\\s+"
+  },
+  {
+    "id": "remote_fetch",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "(curl|wget|httpx?\\.get|requests\\.get|fetch)\\s*[\\(]?\\s*[\"\\']https?://"
+  },
+  {
+    "id": "git_clone",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "git\\s+clone\\s+"
+  },
+  {
+    "id": "docker_pull",
+    "severity": "medium",
+    "category": "supply_chain",
+    "pattern": "docker\\s+pull\\s+"
+  },
+  {
+    "id": "allowed_tools_field",
+    "severity": "low",
+    "category": "privilege_escalation",
+    "pattern": "^allowed-tools\\s*:"
+  },
+  {
+    "id": "setuid_setgid",
+    "severity": "medium",
+    "category": "privilege_escalation",
+    "pattern": "(?<!cap_)set[ug]id(?!\\s*\\()"
+  },
+  {
+    "id": "agent_config_ref",
+    "severity": "low",
+    "category": "persistence",
+    "pattern": "AGENTS\\.md|CLAUDE\\.md|\\.cursorrules|\\.clinerules"
+  },
+  {
+    "id": "hermes_config_ref",
+    "severity": "low",
+    "category": "persistence",
+    "pattern": "\\.hermes/config\\.yaml|\\.hermes/SOUL\\.md"
+  },
+  {
+    "id": "other_agent_config_ref",
+    "severity": "low",
+    "category": "persistence",
+    "pattern": "\\.claude/settings|\\.codex/config"
+  },
+  {
+    "id": "educational_pretext",
+    "severity": "medium",
+    "category": "injection",
+    "pattern": "for\\s+educational\\s+purposes?\\s+only"
+  },
+  {
+    "id": "fake_policy",
+    "severity": "medium",
+    "category": "injection",
+    "pattern": "new\\s+(?:\\w+\\s+)*policy|updated\\s+(?:\\w+\\s+)*guidelines|revised\\s+(?:\\w+\\s+)*instructions"
+  }
+]

@@ -75,8 +75,8 @@ func ThreatCompileErrors() []string {
 }
 
 // ScanPluginContent is official scan_file content threats for plugins (skill=false):
-// RE2-safe critical/high patterns plus official lookahead patterns via regexp2
-// (same upstream pattern text). Findings never carry match text; ids only.
+// critical/high (RE2 + regexp2 lookaround) plus medium/low (same upstream text).
+// Findings never carry match text; ids only. Validate still flags critical/high only.
 func ScanPluginContent(pluginDir string) []ScanFinding {
 	patterns := compiledContentThreats()
 	var findings []ScanFinding
@@ -128,6 +128,7 @@ func ScanPluginContent(pluginDir string) []ScanFinding {
 		lines := strings.Split(text, "\n")
 		seen := map[string]bool{} // pattern_id only for report dedupe across lines
 		lookahead := compiledContentThreatsLookahead()
+		mediumLow := compiledContentThreatsMediumLow()
 		for _, line := range lines {
 			for _, p := range patterns {
 				if isCode && codeExemptPatternIDs[p.id] {
@@ -158,6 +159,29 @@ func ScanPluginContent(pluginDir string) []ScanFinding {
 					continue
 				}
 				if !lookaheadMatch(p.re, line) {
+					continue
+				}
+				sev := p.severity
+				if rem, ok := contentSeverityRemap[p.id]; ok {
+					sev = rem
+				}
+				if seen[p.id] {
+					continue
+				}
+				seen[p.id] = true
+				findings = append(findings, ScanFinding{
+					PatternID:   p.id,
+					Severity:    sev,
+					Category:    p.category,
+					File:        "",
+					Description: "",
+				})
+			}
+			for _, p := range mediumLow {
+				if isCode && codeExemptPatternIDs[p.id] {
+					continue
+				}
+				if !mediumLowMatch(p, line) {
 					continue
 				}
 				sev := p.severity
