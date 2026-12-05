@@ -138,7 +138,7 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 	checkLanguagePacks(report, pluginDir, manifest)
 	checkDesktopSurface(report, pluginDir)
 	checkCoreOverride(report, pluginDir)
-	report.warn("private-attribute / lookahead content-pattern / desktop regex-literal-mask checks leftover")
+	report.warn("lookahead content-pattern / desktop regex-literal-mask checks leftover")
 
 	iso := AuditPluginDir(pluginDir)
 	report.Isolation = map[string]any{

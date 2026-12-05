@@ -354,22 +354,9 @@ func collectImportHits(rel, src string, local map[string]bool) []importHit {
 	return hits
 }
 
-// checkPrivateImports warns (never fails) — official check_private_imports import half.
-// Private attribute access leftover (needs core handle method harvest).
+// checkPrivateImports warns (never fails) — official check_private_imports
+// (private imports + private core attribute access). Embedded method harvest.
 func checkPrivateImports(report *ValidationReport, pluginDir string) {
-	hits := PrivateImportFindings(pluginDir)
-	if len(hits) == 0 {
-		return
-	}
-	more := ""
-	if len(hits) > privateImportShown {
-		more = fmt.Sprintf("; and %d more", len(hits)-privateImportShown)
-	}
-	shown := hits
-	if len(shown) > privateImportShown {
-		shown = shown[:privateImportShown]
-	}
-	report.warn("private core imports (catalog rule 9: public surfaces only; these can break on any release): " +
-		strings.Join(shown, "; ") + more +
-		". Use ctx.* / documented plugin APIs, or open an issue for the seam you need.")
+	warnPrivateSites(report, "private core imports", PrivateImportFindings(pluginDir))
+	warnPrivateSites(report, "private core attribute access", PrivateAttributeFindings(pluginDir))
 }
