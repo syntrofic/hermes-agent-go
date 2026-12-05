@@ -202,6 +202,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D192 | P13i (informal long-tail) ports read-only **plugin capability declaration helpers** (official `CAPABILITY_REGISTRY` / `parse_declared_capabilities` / `capability_set_hash`): 10 v0.23.6 capability ids with consent descriptions; parse drops unknown/non-string entries (fail closed, order-preserving); hash is sha256 over sorted unique ids. `hermes plugins capabilities` stays automated exit 70 (consent/grant UI leftover; no config write). No capability probe / `--install-deps`. |
 | D193 | P13j (informal long-tail) ports read-only **capability grant/pending helpers** (`granted_capabilities` / `plugin_capability_granted` / `pending_capabilities` / `declared_set_changed` / `consent_hash`) over fixture entry maps only — no `load_config` / no consent write / no CLI grant UI. |
 | D194 | P13k (informal long-tail) ports read-only **portable naming helpers** (`_portable_slug` / `_portable_data_namespace` / `portable_mcp_server_name` / `_display_author`) plus exported `TreeKey` / `IsSkippedPluginDir`. Naming only — no mkdir PLUGIN_DATA, no load_config. |
+| D195 | P13l (informal long-tail) ports read-only **config_keys / settings-vs-schema / load-order** helpers (`ConfigKeyPath`, `ManifestConfigKeys`, `ValidateConfigSchemaSettings`, `ResolvePluginLoadOrder`, `ParsePluginDep`). Advisory only — no enable/install/import. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -217,3 +218,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `is_skipped_plugin_dir` (discover already used the same skip rules unexported).
 - No PLUGIN_DATA mkdir, no config write, no consent UI, no live catalog.
 - Evidence: `p13k_portable_names_test.go`, `p13k_portable_names_load_test.go`.
+
+### D195 — P13l: config_keys, settings schema warnings, load order (2026-12-06)
+- Ported official `_config_key_path` / `manifest_config_keys` / `validate_config_schema` /
+  `resolve_plugin_load_order` / `_dependency_entry` as pure helpers.
+- Settings-vs-schema warnings match official typography (`plugins.entries.<id>.settings…`).
+- Load order: dep-before-dependent, alphabetical ties; cycle → alphabetical fallback.
+- No plugin import/enable, no config write, no mkdir PLUGIN_DATA.
+- Evidence: `p13l_config_load_order_test.go`, `p13l_config_load_order_load_test.go`.
