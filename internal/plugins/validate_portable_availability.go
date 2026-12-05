@@ -144,32 +144,32 @@ func fileExistsRegular(path string) bool {
 	return err == nil && st.Mode()&os.ModeSymlink == 0 && st.Mode().IsRegular()
 }
 
-// readPlistShortVersionRegex reads CFBundleShortVersionString / CFBundleVersion (XML plist).
-func readPlistShortVersionRegex(bundle string) (string, bool) {
-	data, err := os.ReadFile(filepath.Join(bundle, "Contents", "Info.plist"))
-	if err != nil {
-		return "", false
-	}
-	s := string(data)
-	// Prefer CFBundleShortVersionString then CFBundleVersion.
-	for _, key := range []string{"CFBundleShortVersionString", "CFBundleVersion"} {
-		re := regexp.MustCompile(`(?s)<key>` + key + `</key>\s*<string>([^<]*)</string>`)
-		m := re.FindStringSubmatch(s)
-		if len(m) == 2 && strings.TrimSpace(m[1]) != "" {
-			return strings.TrimSpace(m[1]), true
-		}
-	}
-	return "", false
-}
-
 func inspectVersion(block map[string]any, path string) (string, bool) {
 	switch versionKindOf(block) {
 	case "none":
 		return "", false
 	case "plist":
-		return readPlistShortVersionRegex(path)
+		return readPlistVersion(path)
+	case "pe_resource", "uninstall_registry":
+		// Official: these Windows sources return UNAVAILABLE off win32 → no version value.
+		if ver, ok := inspectWindowsVersion(block, path); ok {
+			return ver, true
+		}
+		return "", false
 	default:
-		// pe_resource / uninstall_registry not available on this host path
+		return "", false
+	}
+}
+
+// inspectWindowsVersion is pe_resource / uninstall_registry. Off Windows, official is
+// UNAVAILABLE; pe_resource may still read a FileVersion from a PE fixture without WinAPIs.
+func inspectWindowsVersion(block map[string]any, path string) (string, bool) {
+	switch versionKindOf(block) {
+	case "pe_resource":
+		return readPEFileVersion(path)
+	case "uninstall_registry":
+		return readUninstallRegistryVersionFixture(block)
+	default:
 		return "", false
 	}
 }
@@ -208,6 +208,9 @@ func validatePortableServerDeclaration(serverName string, raw map[string]any) er
 				return fmt.Errorf("%s: app.%s.version.kind %q is only valid under app.%s", where, osf, vk, onlyOn)
 			}
 			perOS[osf] = vk
+			if vk == "uninstall_registry" && versionDisplayNamePrefix(block) == "" {
+				return fmt.Errorf("%s: app.%s.version.display_name_prefix is required for uninstall_registry", where, osf)
+			}
 		}
 		var unversioned []string
 		for _, osf := range []string{"darwin", "linux", "win32"} {
