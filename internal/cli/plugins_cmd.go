@@ -13,6 +13,7 @@ func init() {
 	Register("plugins show", cmdPluginsShow)
 	Register("plugins search", cmdPluginsSearch)
 	Register("plugins browse", cmdPluginsBrowse)
+	Register("plugins validate", cmdPluginsValidate)
 }
 
 func cmdPluginsList(c *Ctx) int {
@@ -113,4 +114,18 @@ func cmdPluginsBrowse(c *Ctx) int {
 	// Official browse = cmd_search("").
 	fmt.Fprint(c.Stdout, plugins.FormatSearch("", boolArg(c, "json")))
 	return 0
+}
+
+func cmdPluginsValidate(c *Ctx) int {
+	if boolArg(c, "install_deps") {
+		return notImplemented(c, "plugins validate --install-deps")
+	}
+	path := strArg(c, "path")
+	report := plugins.ValidatePluginDir(path)
+	if boolArg(c, "json") {
+		fmt.Fprint(c.Stdout, plugins.FormatValidateJSON(report))
+	} else {
+		fmt.Fprint(c.Stdout, plugins.FormatValidate(report))
+	}
+	return report.ExitCode()
 }

@@ -69,6 +69,7 @@ ci/                     # CI 定义
 | **P9** 其余模型 API/OAuth | anthropic_messages、codex_responses、bedrock、凭据池、fallback、OAuth 流程、辅助模型、压缩 | 各 provider mock 对照 |
 | **P10** serve/ACP/dashboard 兼容层 | JSON-RPC (`tui_gateway`)、`web_routers` REST、ACP；挂接原 TS 前端 | 原版前端不改动能连 Go 后端 |
 | **P11** 插件兼容与长尾 | 插件桥、kanban、浏览器/computer-use、TTS/STT、backup/update/uninstall 等 | PARITY.md I 节清零 |
+| **P12** 长尾续篇 | P11 字母用尽后以 P12 继续长尾（validate/TTS/STT/backup 变更面等） | 同 PARITY.md I 节剩余项 |
 
 ## 6. 工作量预估（诚实版）
 - 上游生产 Python ≈120 万行；Go 重写预计 50–70 万行（不含前端、含测试更多）。
