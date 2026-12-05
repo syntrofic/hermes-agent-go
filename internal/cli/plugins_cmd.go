@@ -40,6 +40,26 @@ func cmdPluginsList(c *Ctx) int {
 }
 
 func cmdPluginsShow(c *Ctx) int {
+	// Official argparse aliases info→show (plugins_action becomes "show").
+	// Official also defines cmd_info (catalog-first); the "info" dispatch key is
+	// unreachable via argparse, so when the user typed "info" we honor that
+	// catalog-first path without changing bare `plugins show` typography.
+	if argvUsedPluginsInfo(c) {
+		return cmdPluginsInfo(c)
+	}
+	return cmdPluginsShowInstalled(c)
+}
+
+func cmdPluginsInfo(c *Ctx) int {
+	name := strArg(c, "name")
+	if e := plugins.FindCatalogEntry(name); e != nil {
+		fmt.Fprint(c.Stdout, plugins.FormatCatalogInfo(*e))
+		return 0
+	}
+	return cmdPluginsShowInstalled(c)
+}
+
+func cmdPluginsShowInstalled(c *Ctx) int {
 	name := strArg(c, "name")
 	homeDir := home.Dir()
 	cfg, err := config.Load(home.ConfigPath())
@@ -71,6 +91,15 @@ func cmdPluginsShow(c *Ctx) int {
 	extra.SignIn = plugins.FormatSignInLine(meta.RequiresAuth)
 	fmt.Fprint(c.Stdout, plugins.FormatShow(*entry, meta, status, extra))
 	return 0
+}
+
+func argvUsedPluginsInfo(c *Ctx) bool {
+	for _, a := range c.Argv {
+		if a == "info" {
+			return true
+		}
+	}
+	return false
 }
 
 func cmdPluginsSearch(c *Ctx) int {
