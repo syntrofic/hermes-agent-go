@@ -218,6 +218,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D208 | P13y (informal long-tail) ports **requires_auth_notice** (providers + oauth_notice join) into show Sign-in + read-only **plugins_updates** helpers (`HTTPSUpdateURL`, `ParseFeedYML`, `SelfClonedNextStep`, `UpdateURLMismatchReason`, `HeldForNewerHermes`, `VersionIsNewer`). No feed fetch / no git ls-remote / no adopt/update. |
 | D209 | P13z (informal long-tail) ports **check_local_provenance** + check-updates status/footer/JSON typography over fixture Provenance (manual/drift/self-cloned/pinned/needs_trusting). No ls-remote, no feed fetch, no sidecar write; `check-updates` CLI stays exit 70. |
 | D210 | P14a (informal long-tail) ports **check_provenanced** with injected `Fetch`/`LSRemote`/`CatalogProbe` + check-updates table row/table assembly. No default network, no git, no live catalog; CLI `check-updates` stays exit 70. |
+| D211 | P14b (informal long-tail) ports **check_pip_plugins** (injected entry points / versions / PyPI), cadence read helpers (`InstallFingerprint`, `CheckIntervalHours`, `CheckDue`, `CachedGitUpdates`), and unattended hold/summary typography (`HeldWithRef`, `HeldWithRefReason`, `UnattendedSummaryLines`, slash usage/state lines). No pull, no sidecar/results write, no live PyPI. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -371,3 +372,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported `FormatCheckUpdateRow` / `FormatCheckUpdateTable` for non-TTY listing
   assembly. CLI remains exit 70.
 - Evidence: `p14a_check_provenanced_test.go` (5 tests).
+
+### D211 — P14b: pip check + cadence + unattended hold typography (2026-12-06)
+- Ported official `check_pip_plugins` with injectable entry points,
+  installed_version, and pypi_latest (no importlib / no live PyPI).
+- Ported cadence read helpers: install fingerprint, interval/due/auto_apply
+  over injected values, and `cached_git_updates` over fixture rows (no
+  results.json write; no marker mkdir).
+- Ported unattended hold reason (`HELD_WITH_REF` / `held_with_ref`) and
+  `summary_lines` / slash usage/state typography. No apply/pull/config write.
+- Evidence: `p14b_pip_cadence_hold_test.go` (3 tests).
