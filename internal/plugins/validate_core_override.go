@@ -478,13 +478,273 @@ func privateCoreState(node pyast.Expr, tainted, coreRoots map[string]bool) bool 
 	return hasPrivateSegment(node) && isCoreExpr(node, tainted, coreRoots, true)
 }
 
-func privateMutations(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
+type helperIndexTable map[string]map[int]bool
+
+func addHelperIndex(table helperIndexTable, name string, index int) {
+	if table[name] == nil {
+		table[name] = map[int]bool{}
+	}
+	table[name][index] = true
+}
+
+func helperKey(call *pyast.Call) string {
+	name := callName(call)
+	if i := strings.LastIndex(name, "."); i >= 0 {
+		return name[i+1:]
+	}
+	return name
+}
+
+func isContainerExpr(node pyast.Expr) bool {
+	switch n := node.(type) {
+	case *pyast.List, *pyast.Dict, *pyast.Set:
+		return true
+	case *pyast.Call:
+		if name, ok := n.Func.(*pyast.Name); ok {
+			id := string(name.Id)
+			return id == "set" || id == "dict" || id == "list" || id == "frozenset"
+		}
+	}
+	return false
+}
+
+func helperIndices(table helperIndexTable, call *pyast.Call) []int {
+	if table == nil {
+		return nil
+	}
+	if attr, ok := call.Func.(*pyast.Attribute); ok {
+		// Container method (seen.add) is not a plugin helper.
+		if isContainerExpr(attr.Value) || (coreMutators[string(attr.Attr)] && !hasPrivateSegment(attr.Value)) {
+			return nil
+		}
+	}
+	idxs := table[helperKey(call)]
+	if len(idxs) == 0 {
+		return nil
+	}
+	var out []int
+	for i := range idxs {
+		out = append(out, i)
+	}
+	sort.Ints(out)
+	return out
+}
+
+func functionParams(fn *pyast.FunctionDef, isMethod bool) []string {
+	if fn.Args == nil {
+		return nil
+	}
+	var params []string
+	for _, a := range fn.Args.Args {
+		params = append(params, string(a.Arg))
+	}
+	offset := 0
+	if isMethod && len(params) > 0 {
+		offset = 1
+	}
+	if offset >= len(params) {
+		return nil
+	}
+	return params[offset:]
+}
+
+func isStaticmethod(fn *pyast.FunctionDef) bool {
+	for _, d := range fn.DecoratorList {
+		switch x := d.(type) {
+		case *pyast.Name:
+			if string(x.Id) == "staticmethod" {
+				return true
+			}
+		case *pyast.Attribute:
+			if string(x.Attr) == "staticmethod" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func paramRebinds(body []pyast.Stmt, param string) bool {
+	tainted := map[string]bool{param: true}
+	coreRoots := map[string]bool{} // unused for param-only direct rebinds
+	found := false
+	defer func() { recover() }()
+	for _, stmt := range body {
+		pyast.Walk(stmt, func(n pyast.Ast) bool {
+			// Direct rebinds only (derived empty → skip private mutator path inside rebindHits).
+			for _, h := range rebindHitsDirect(n, tainted, coreRoots) {
+				_ = h
+				found = true
+				return false
+			}
+			return true
+		})
+		if found {
+			return true
+		}
+	}
+	return found
+}
+
+func paramPrivateMutates(body []pyast.Stmt, param string) bool {
+	tainted := map[string]bool{param: true}
+	coreRoots := map[string]bool{}
+	found := false
+	defer func() { recover() }()
+	for _, stmt := range body {
+		pyast.Walk(stmt, func(n pyast.Ast) bool {
+			if len(privateMutations(n, tainted, coreRoots, nil)) > 0 {
+				found = true
+				return false
+			}
+			return true
+		})
+		if found {
+			return true
+		}
+	}
+	return found
+}
+
+func summariseHelpers(modules map[string]corePyMod, runtime map[string]bool) (patchers, mutators helperIndexTable) {
+	patchers = helperIndexTable{}
+	mutators = helperIndexTable{}
+	for rel := range runtime {
+		mod, ok := modules[rel]
+		if !ok {
+			continue
+		}
+		func() {
+			defer func() { recover() }()
+			var walk func(body []pyast.Stmt, inClass bool)
+			walk = func(body []pyast.Stmt, inClass bool) {
+				for _, stmt := range body {
+					switch s := stmt.(type) {
+					case *pyast.FunctionDef:
+						method := inClass && !isStaticmethod(s)
+						params := functionParams(s, method)
+						for index, param := range params {
+							if paramRebinds(s.Body, param) {
+								addHelperIndex(patchers, string(s.Name), index)
+							}
+							if paramPrivateMutates(s.Body, param) {
+								addHelperIndex(mutators, string(s.Name), index)
+							}
+						}
+						// Nested defs are their own helpers.
+						walk(s.Body, false)
+					case *pyast.ClassDef:
+						walk(s.Body, true)
+					case *pyast.If:
+						walk(s.Body, inClass)
+						walk(s.Orelse, inClass)
+					case *pyast.For:
+						walk(s.Body, inClass)
+						walk(s.Orelse, inClass)
+					case *pyast.While:
+						walk(s.Body, inClass)
+						walk(s.Orelse, inClass)
+					case *pyast.With:
+						walk(s.Body, inClass)
+					case *pyast.Try:
+						walk(s.Body, inClass)
+						walk(s.Orelse, inClass)
+						walk(s.Finalbody, inClass)
+						for _, h := range s.Handlers {
+							walk(h.Body, inClass)
+						}
+					}
+				}
+			}
+			if m, ok := mod.tree.(*pyast.Module); ok {
+				walk(m.Body, false)
+			}
+		}()
+	}
+	return patchers, mutators
+}
+
+// rebindHitsDirect is direct sinks only (no private mutators, no helper tables).
+func rebindHitsDirect(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
+	var hits []string
+	var targets []pyast.Expr
+	switch n := node.(type) {
+	case *pyast.Assign:
+		targets = n.Targets
+	case *pyast.AugAssign:
+		targets = []pyast.Expr{n.Target}
+	case *pyast.Delete:
+		targets = n.Targets
+	case *pyast.Call:
+		name := callName(n)
+		base := name
+		if i := strings.LastIndex(name, "."); i >= 0 {
+			base = name[i+1:]
+		}
+		if (name == "setattr" || name == "delattr") && len(n.Args) > 0 && isCoreExpr(n.Args[0], tainted, coreRoots, false) {
+			arg := dottedExpr(n.Args[0])
+			if arg == "" {
+				arg = "<core>"
+			}
+			hits = append(hits, fmt.Sprintf("%s(%s, ...)", name, arg))
+		} else if strings.HasSuffix(name, "patch.object") && len(n.Args) > 0 && isCoreExpr(n.Args[0], tainted, coreRoots, false) {
+			arg := dottedExpr(n.Args[0])
+			if arg == "" {
+				arg = "<core>"
+			}
+			hits = append(hits, fmt.Sprintf("patch.object(%s, ...)", arg))
+		} else if base == "patch" && len(n.Args) > 0 {
+			if s, ok := strLiteral(n.Args[0]); ok && isCoreModuleName(s, coreRoots) {
+				hits = append(hits, fmt.Sprintf("patch('%s')", s))
+			}
+		}
+		return hits
+	}
+	for _, target := range targets {
+		for _, t := range expandTargets(target) {
+			switch x := t.(type) {
+			case *pyast.Attribute:
+				if isCoreExpr(x.Value, tainted, coreRoots, false) {
+					d := dottedExpr(x)
+					if d == "" {
+						d = string(x.Attr)
+					}
+					hits = append(hits, d)
+				}
+			case *pyast.Subscript:
+				if dottedExpr(x.Value) == "sys.modules" {
+					if s, ok := indexStr(x.Slice); ok && isCoreModuleName(s, coreRoots) {
+						hits = append(hits, fmt.Sprintf("sys.modules['%s']", s))
+					}
+				} else if attr, ok := x.Value.(*pyast.Attribute); ok && isCoreExpr(attr.Value, tainted, coreRoots, false) {
+					d := dottedExpr(attr)
+					if d == "" {
+						d = string(attr.Attr)
+					}
+					hits = append(hits, d+"[...]")
+				}
+			}
+		}
+	}
+	return hits
+}
+
+func privateMutations(node pyast.Ast, tainted, coreRoots map[string]bool, mutators helperIndexTable) []string {
 	var hits []string
 	switch n := node.(type) {
 	case *pyast.Call:
 		if attr, ok := n.Func.(*pyast.Attribute); ok && coreMutators[string(attr.Attr)] {
 			if privateCoreState(attr.Value, tainted, coreRoots) && !hasMutatorCall(attr.Value) {
 				hits = append(hits, renderExpr(n.Func)+"(...)")
+			}
+		}
+		for _, index := range helperIndices(mutators, n) {
+			if index < len(n.Args) && isCoreExpr(n.Args[index], tainted, coreRoots, true) {
+				arg := dottedExpr(n.Args[index])
+				if arg == "" {
+					arg = "<core>"
+				}
+				hits = append(hits, fmt.Sprintf("%s(%s, ...)", helperKey(n), arg))
 			}
 		}
 	case *pyast.Assign, *pyast.AugAssign, *pyast.Delete:
@@ -527,7 +787,7 @@ func expandTargets(target pyast.Expr) []pyast.Expr {
 	}
 }
 
-func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
+func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool, patchers, mutators helperIndexTable) []string {
 	var hits []string
 	var targets []pyast.Expr
 	switch n := node.(type) {
@@ -560,11 +820,20 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
 				hits = append(hits, fmt.Sprintf("patch('%s')", s))
 			}
 		}
+		for _, index := range helperIndices(patchers, n) {
+			if index < len(n.Args) && isCoreExpr(n.Args[index], tainted, coreRoots, false) {
+				arg := dottedExpr(n.Args[index])
+				if arg == "" {
+					arg = "<core>"
+				}
+				hits = append(hits, fmt.Sprintf("%s(%s, ...)", helperKey(n), arg))
+			}
+		}
 		seen := map[string]bool{}
 		for _, h := range hits {
 			seen[h] = true
 		}
-		for _, h := range privateMutations(n, tainted, coreRoots) {
+		for _, h := range privateMutations(n, tainted, coreRoots, mutators) {
 			if !seen[h] {
 				hits = append(hits, h)
 				seen[h] = true
@@ -602,7 +871,7 @@ func rebindHits(node pyast.Ast, tainted, coreRoots map[string]bool) []string {
 	for _, h := range hits {
 		seen[h] = true
 	}
-	for _, h := range privateMutations(node, tainted, coreRoots) {
+	for _, h := range privateMutations(node, tainted, coreRoots, mutators) {
 		if !seen[h] {
 			hits = append(hits, h)
 			seen[h] = true
@@ -633,6 +902,7 @@ func coreOverrideFindings(pluginDir string) []string {
 		}
 	}
 	runtime := runtimeCoreFiles(files, local)
+	patchers, mutators := summariseHelpers(files, runtime)
 	type hit struct {
 		rel, target string
 		line        int
@@ -648,7 +918,7 @@ func coreOverrideFindings(pluginDir string) []string {
 		func() {
 			defer func() { recover() }()
 			pyast.Walk(mod.tree, func(n pyast.Ast) bool {
-				for _, target := range rebindHits(n, tainted, coreRoots) {
+				for _, target := range rebindHits(n, tainted, coreRoots, patchers, mutators) {
 					line := stmtLine(n)
 					key := fmt.Sprintf("%s|%d|%s", rel, line, target)
 					if seen[key] {
@@ -678,7 +948,7 @@ func coreOverrideFindings(pluginDir string) []string {
 }
 
 // checkCoreOverride is official check_core_override subset: import+assignment taint,
-// direct rebind sinks, and private-state mutators. Param-patcher helpers leftover.
+// direct rebind sinks, private-state mutators, and param-patcher/mutator helpers.
 func checkCoreOverride(report *ValidationReport, pluginDir string) {
 	hits := coreOverrideFindings(pluginDir)
 	detail := "no runtime rebinds of Hermes core"
