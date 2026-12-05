@@ -217,6 +217,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D207 | P13x (informal long-tail) ports read-only **OAuth declaration notice/surface** + **settings fields builder** from fixture schema/settings/env-presence (`ParseOAuthClients`, `OAuthNotice`, `OAuthSurface`, `BuildSettingsFields`); `trust-update-url` exit 70. No deep OAuth admission / no config write. |
 | D208 | P13y (informal long-tail) ports **requires_auth_notice** (providers + oauth_notice join) into show Sign-in + read-only **plugins_updates** helpers (`HTTPSUpdateURL`, `ParseFeedYML`, `SelfClonedNextStep`, `UpdateURLMismatchReason`, `HeldForNewerHermes`, `VersionIsNewer`). No feed fetch / no git ls-remote / no adopt/update. |
 | D209 | P13z (informal long-tail) ports **check_local_provenance** + check-updates status/footer/JSON typography over fixture Provenance (manual/drift/self-cloned/pinned/needs_trusting). No ls-remote, no feed fetch, no sidecar write; `check-updates` CLI stays exit 70. |
+| D210 | P14a (informal long-tail) ports **check_provenanced** with injected `Fetch`/`LSRemote`/`CatalogProbe` + check-updates table row/table assembly. No default network, no git, no live catalog; CLI `check-updates` stays exit 70. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -360,3 +361,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported non-TTY check-updates Status column + footer helpers. CLI
   `plugins check-updates` remains exit 70 (no live `run_checks`).
 - Evidence: `p13z_check_local_test.go` (4 tests).
+
+### D210 — P14a: check_provenanced injected + check-updates table rows (2026-12-06)
+- Ported official `check_provenanced` as `CheckProvenanced` over fixture
+  `LocalProvenance` with injectable feed fetch, ls-remote, and catalog probe.
+  Local pre-branches (trusting/pinned/manual) short-circuit before injectables;
+  feed SHA vs revision, semantic version compare, ls-remote, and catalog
+  removed/unavailable/update typography covered. No live network or git.
+- Ported `FormatCheckUpdateRow` / `FormatCheckUpdateTable` for non-TTY listing
+  assembly. CLI remains exit 70.
+- Evidence: `p14a_check_provenanced_test.go` (5 tests).
