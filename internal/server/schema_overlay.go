@@ -3,7 +3,6 @@ package server
 import (
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
 	"sync"
 
@@ -21,11 +20,13 @@ import (
 // ~/.hermes, never follows a symlink out of the process profiles root, and
 // does not create missing profile or plugin directories.
 //
-// Leftover this slice: opportunistic TTS/STT plugin registries, pip entry
-// points, cwd project plugin scans, full AST memory-provider fallback, and
-// live agent.terminal_env_registry after discover_plugins(). Official
-// v0.23.6 CONFIG_SCHEMA has no stt.provider select-options, so official
-// merge skips that key (this path does not invent the field).
+// Leftover: opportunistic TTS/STT plugin registries (need discover_plugins),
+// pip entry-point metadata enumeration, and live discover_plugins /
+// terminal_env_registry for terminal.backend (executes plugin code — skipped
+// for safety; see D135). Official v0.23.6 CONFIG_SCHEMA has no stt.provider
+// select-options, so official merge skips that key (this path does not invent
+// the field). AST memory-provider fallback and opted-in cwd project plugin
+// scans live in schema_memory_discover.go.
 
 var (
 	officialTTSRuntimeBuiltins = map[string]bool{
@@ -324,7 +325,7 @@ func memoryProviderSchemaOptions(fields *pyval.Map, cfg *pyval.Map, profileHome 
 	for _, n := range options {
 		seen[n] = true
 	}
-	for _, name := range listUserMemoryProviderNames(profileHome) {
+	for _, name := range listDiscoveredMemoryProviderNames(profileHome) {
 		if !seen[name] {
 			options = append(options, name)
 			seen[name] = true
@@ -350,57 +351,10 @@ func normalizeMemoryProviderName(name any) string {
 	return s
 }
 
-func listUserMemoryProviderNames(profileHome string) []string {
-	root := pluginScanRoot(profileHome)
-	if root == "" {
-		return nil
-	}
-	entries, err := os.ReadDir(root)
-	if err != nil {
-		return nil
-	}
-	var names []string
-	for _, entry := range entries {
-		name := entry.Name()
-		if name == "" || strings.HasPrefix(name, "_") || strings.HasPrefix(name, ".") {
-			continue
-		}
-		child := filepath.Join(root, name)
-		resolved, ok := resolveUnderRoot(child, profileHome)
-		if !ok {
-			continue
-		}
-		if !isMemoryProviderDir(resolved) {
-			continue
-		}
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	return names
-}
-
-func isMemoryProviderDir(path string) bool {
-	initFile := filepath.Join(path, "__init__.py")
-	if !withinScanRoot(path, initFile) {
-		return false
-	}
-	st, err := os.Lstat(initFile)
-	if err != nil || st.Mode()&os.ModeSymlink != 0 || !st.Mode().IsRegular() {
-		return false
-	}
-	data, err := os.ReadFile(initFile)
-	if err != nil {
-		return false
-	}
-	if len(data) > 8192 {
-		data = data[:8192]
-	}
-	src := string(data)
-	return strings.Contains(src, "register_memory_provider") || strings.Contains(src, "MemoryProvider")
-}
-
-// pluginTerminalBackendNames is official merge typography with a fail-soft
-// empty plugin list: live discover_plugins / terminal_env_registry stays leftover.
+// pluginTerminalBackendNames is official _plugin_terminal_backend_rows merge
+// typography. Official discover_plugins() imports and runs plugin modules to
+// populate terminal_env_registry; that executes untrusted code, so this cut
+// fails soft to an empty plugin list (frozen terminal.backend options stay).
 func pluginTerminalBackendNames(existing []string, profileHome string) []string {
 	_ = existing
 	_ = profileHome
