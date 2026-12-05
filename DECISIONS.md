@@ -214,6 +214,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D204 | P13u (informal long-tail) ports read-only **plugins settings display helpers** (`HumanizeKey`, `DisplayValue`, `SettingsFieldRow`, `MissingRequiredLabels`, `ParseJSONSettingValue`, `SettingsFieldType`, `SecretEnvName`). Secrets never echoed — only set/not set. No config write / no editor UI. |
 | D205 | P13v (informal long-tail) ports read-only **plugin pack parse/validate** (`ParsePack`, `ValidateConfigSeed`, forbidden/secret key gates, non-https URL refuse). Text fixtures only — no https fetch / no pack install. |
 | D206 | P13w (informal long-tail) ports read-only **pack review/resolve helpers** (`SourceToRepoSubdir`, `ResolvePackPlugins` against fixture catalog, `PackReviewLines`, provenance export entry/warnings). No live catalog fetch / no pack install. |
+| D207 | P13x (informal long-tail) ports read-only **OAuth declaration notice/surface** + **settings fields builder** from fixture schema/settings/env-presence (`ParseOAuthClients`, `OAuthNotice`, `OAuthSurface`, `BuildSettingsFields`); `trust-update-url` exit 70. No deep OAuth admission / no config write. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -328,3 +329,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Provenance export entry/warning typography from fixture metadata fields
   (no home scan / no load_config / no network).
 - Evidence: `p13w_pack_review_test.go`, `p13w_pack_review_load_test.go`.
+
+### D207 — P13x: OAuth declare notice/surface + settings fields builder (2026-12-06)
+- Ported official `parse_oauth_clients` / `oauth_notice` / `oauth_surface` as
+  declaration helpers (Hermes-owned env names injected; full registry probe /
+  deep admission leftover). Static validate still fail-closes on declared oauth.
+- Ported `plugin_settings_fields` shape over explicit schema + settings + env
+  presence maps — secret fields never carry values (masked + has_value only).
+- Automated exit 70 for `plugins trust-update-url`.
+- Evidence: `p13x_oauth_settings_test.go`, `p13x_oauth_settings_load_test.go`,
+  `TestPluginsTrustUpdateURLExit70`.

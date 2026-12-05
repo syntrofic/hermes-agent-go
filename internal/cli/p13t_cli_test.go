@@ -22,3 +22,11 @@ func TestPluginsDoctorRemoveConfigPackExit70(t *testing.T) {
 		}
 	}
 }
+
+func TestPluginsTrustUpdateURLExit70(t *testing.T) {
+	oneshotHome(t)
+	code, so, se := run("plugins", "trust-update-url", "testonly-x")
+	if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
+		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
+	}
+}
