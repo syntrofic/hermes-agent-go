@@ -149,10 +149,10 @@ func entryFromMapping(data map[string]any) (CatalogEntry, bool) {
 		Category:       category,
 		RequiresHermes: strings.TrimSpace(asString(data["requires_hermes"])),
 		Subdir:         strings.TrimSpace(asString(data["subdir"])),
-		DocsURL:        strings.TrimSpace(asString(data["docs_url"])),
+		DocsURL:        catalogDocsURL(asString(data["docs_url"])),
 		Version:        version,
-		Image:          "", // image host checks leftover; ignore for fixture search
-		Screenshots:    nil,
+		Image:          catalogImageURL(asString(data["image"])),
+		Screenshots:    catalogScreenshotURLs(data["screenshots"]),
 		Readme:         readme,
 		Platforms:      strListAny(data["platforms"]),
 		Title:          strings.TrimSpace(asString(data["title"])),
