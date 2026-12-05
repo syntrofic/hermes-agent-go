@@ -113,6 +113,222 @@ func isJSIdentRune(r rune) bool {
 	return r == '_' || r == '$' || (r >= '0' && r <= '9') || (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z')
 }
 
+func jsRegexLookbehindOK(source string, slashIdx int) bool {
+	if slashIdx == 0 {
+		return true
+	}
+	prev, _ := utf8.DecodeLastRuneInString(source[:slashIdx])
+	// official (?<![\w)\]]) — not after word / ) / ]
+	if prev == ')' || prev == ']' || isJSIdentRune(prev) {
+		return false
+	}
+	return true
+}
+
+func skipJSString(source string, i int) int {
+	if i >= len(source) {
+		return i
+	}
+	quote := source[i]
+	if quote != '"' && quote != '\'' && quote != '`' {
+		return i
+	}
+	i++
+	for i < len(source) {
+		ch := source[i]
+		if ch == '\\' && i+1 < len(source) {
+			i += 2
+			continue
+		}
+		i++
+		if ch == quote {
+			break
+		}
+		if quote != '`' && ch == '\n' {
+			break
+		}
+	}
+	return i
+}
+
+// maskJSRegexLiterals blanks regex literals and matcher-style new RegExp("...")
+// string args (official _mask_regex_literals). Length-preserving (newlines kept).
+func maskJSRegexLiterals(source string) string {
+	buf := []byte(source)
+	i := 0
+	for i < len(source) {
+		c := source[i]
+		if c == '"' || c == '\'' || c == '`' {
+			i = skipJSString(source, i)
+			continue
+		}
+		if c == '/' && jsRegexLookbehindOK(source, i) {
+			if end := matchJSRegexLiteral(source, i); end > i {
+				for j := i; j < end; j++ {
+					if buf[j] != '\n' {
+						buf[j] = ' '
+					}
+				}
+				i = end
+				continue
+			}
+		}
+		i++
+	}
+	return maskJSRegExpCtorMatchers(string(buf))
+}
+
+func matchJSRegexLiteral(source string, slashIdx int) int {
+	i := slashIdx + 1
+	if i >= len(source) {
+		return slashIdx
+	}
+	bodyStart := i
+	for i < len(source) {
+		ch := source[i]
+		if ch == '\n' {
+			return slashIdx
+		}
+		if ch == '\\' && i+1 < len(source) {
+			i += 2
+			continue
+		}
+		if ch == '[' {
+			i++
+			for i < len(source) {
+				c2 := source[i]
+				if c2 == '\n' {
+					return slashIdx
+				}
+				if c2 == '\\' && i+1 < len(source) {
+					i += 2
+					continue
+				}
+				i++
+				if c2 == ']' {
+					break
+				}
+			}
+			continue
+		}
+		if ch == '/' {
+			if i == bodyStart {
+				return slashIdx
+			}
+			i++
+			for i < len(source) && source[i] >= 'a' && source[i] <= 'z' {
+				i++
+			}
+			return i
+		}
+		i++
+	}
+	return slashIdx
+}
+
+var regexpCtorMethods = []string{"replaceAll", "replace", "split", "matchAll", "match", "search"}
+
+func maskJSRegExpCtorMatchers(source string) string {
+	buf := []byte(source)
+	for _, meth := range regexpCtorMethods {
+		needle := "." + meth + "("
+		for i := 0; i < len(source); {
+			j := strings.Index(source[i:], needle)
+			if j < 0 {
+				break
+			}
+			j += i
+			k := j + len(needle)
+			for k < len(source) && (source[k] == ' ' || source[k] == '\t' || source[k] == '\n') {
+				k++
+			}
+			if end := matchNewRegExpStringArg(source, k); end > k {
+				for p := k; p < end; p++ {
+					if buf[p] != '\n' {
+						buf[p] = ' '
+					}
+				}
+				i = end
+				continue
+			}
+			i = j + 1
+		}
+	}
+	needle := "new RegExp("
+	for i := 0; i < len(source); {
+		j := strings.Index(source[i:], needle)
+		if j < 0 {
+			break
+		}
+		j += i
+		if j > 0 {
+			prev, _ := utf8.DecodeLastRuneInString(source[:j])
+			if isJSIdentRune(prev) {
+				i = j + 1
+				continue
+			}
+		}
+		k := j + len(needle)
+		for k < len(source) && (source[k] == ' ' || source[k] == '\t' || source[k] == '\n') {
+			k++
+		}
+		strEnd := skipJSString(source, k)
+		if strEnd == k {
+			i = j + 1
+			continue
+		}
+		p := strEnd
+		ok := false
+		for p < len(source) && source[p] != '\n' && source[p] != '(' {
+			if source[p] == ')' {
+				q := p + 1
+				for q < len(source) && (source[q] == ' ' || source[q] == '\t') {
+					q++
+				}
+				if q < len(source) && source[q] == '.' {
+					rest := source[q+1:]
+					if strings.HasPrefix(rest, "test(") || strings.HasPrefix(rest, "test ") ||
+						strings.HasPrefix(rest, "exec(") || strings.HasPrefix(rest, "exec ") ||
+						strings.HasPrefix(rest, "test\n") || strings.HasPrefix(rest, "exec\n") ||
+						(len(rest) >= 4 && rest[:4] == "test" && (len(rest) == 4 || !isJSIdentRune(rune(rest[4])))) ||
+						(len(rest) >= 4 && rest[:4] == "exec" && (len(rest) == 4 || !isJSIdentRune(rune(rest[4])))) {
+						ok = true
+					}
+				}
+				break
+			}
+			p++
+		}
+		if ok {
+			for r := j; r < strEnd; r++ {
+				if buf[r] != '\n' {
+					buf[r] = ' '
+				}
+			}
+			i = strEnd
+			continue
+		}
+		i = j + 1
+	}
+	return string(buf)
+}
+
+func matchNewRegExpStringArg(source string, at int) int {
+	const prefix = "new RegExp("
+	if at+len(prefix) > len(source) || source[at:at+len(prefix)] != prefix {
+		return at
+	}
+	k := at + len(prefix)
+	for k < len(source) && (source[k] == ' ' || source[k] == '\t' || source[k] == '\n') {
+		k++
+	}
+	end := skipJSString(source, k)
+	if end == k {
+		return at
+	}
+	return end
+}
+
 func isDesktopSurface(rel string, rootEntry bool) bool {
 	rel = filepath.ToSlash(rel)
 	if !strings.HasSuffix(rel, ".js") {
@@ -212,15 +428,20 @@ func isAllowedDynamicImport(haystack string, matchEnd int) bool {
 
 func desktopSurfaceFindings(source string) []desktopHit {
 	stripped := stripJSComments(source)
+	noRegex := maskJSRegexLiterals(stripped)
 	var hits []desktopHit
 	for _, rule := range desktopForbidden {
-		for _, loc := range rule.re.FindAllStringIndex(stripped, -1) {
+		haystack := stripped
+		if rule.rule == "script injection" {
+			haystack = noRegex
+		}
+		for _, loc := range rule.re.FindAllStringIndex(haystack, -1) {
 			if rule.rule == "dynamic import outside the SDK" {
-				if isAllowedDynamicImport(stripped, loc[1]) {
+				if isAllowedDynamicImport(haystack, loc[1]) {
 					continue
 				}
 			}
-			hits = append(hits, desktopHit{rule: rule.rule, line: lineOf(stripped, loc[0])})
+			hits = append(hits, desktopHit{rule: rule.rule, line: lineOf(haystack, loc[0])})
 		}
 	}
 	sort.Slice(hits, func(i, j int) bool {
@@ -280,8 +501,8 @@ func formatDesktopHits(hits []desktopHit) string {
 	return s
 }
 
-// checkDesktopSurface is official check_desktop_surface (RE2-safe pattern subset;
-// regex-literal masking for markup rules leftover — may false-positive sanitizer regexes).
+// checkDesktopSurface is official check_desktop_surface (RE2-safe patterns +
+// regex-literal / matcher-RegExp mask for script-injection markup rule).
 func checkDesktopSurface(report *ValidationReport, pluginDir string) {
 	desk := filepath.Join(pluginDir, desktopDirName)
 	hasDesk := false
