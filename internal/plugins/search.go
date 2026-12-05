@@ -7,9 +7,10 @@ import (
 )
 
 // SearchResultJSON is one official --json result row (entry.to_dict + needs_newer_hermes).
+// Official needs_newer_hermes is the catalog_hermes_error string, or null when satisfied.
 type SearchResultJSON struct {
 	CatalogEntry
-	NeedsNewerHermes bool `json:"needs_newer_hermes"`
+	NeedsNewerHermes any `json:"needs_newer_hermes"`
 }
 
 // SearchJSON is official cmd_search --json envelope.
@@ -30,14 +31,18 @@ const FormatSearchEmptyCatalog = "No catalog entries available.\n"
 const FormatSearchFooter = "Details: hermes plugins info <name>    Install: hermes plugins install <name>\n"
 
 // FormatSearch renders official search/browse output. Catalog is fixture-only
-// (HERMES_PLUGIN_CATALOG); live fetch leftover. needs_newer_hermes stays false
-// (requires_hermes version compare leftover).
+// (HERMES_PLUGIN_CATALOG); live fetch leftover. needs_newer_hermes uses CatalogHermesError
+// (string or null) — same versionSatisfies gate as plugins info (P13a).
 func FormatSearch(term string, jsonOut bool) string {
 	matches := SortCatalogBrowse(FilterCatalog(LoadCatalog(), term))
 	if jsonOut {
 		results := make([]SearchResultJSON, 0, len(matches))
 		for _, e := range matches {
-			results = append(results, SearchResultJSON{CatalogEntry: e, NeedsNewerHermes: false})
+			var newer any
+			if held := CatalogHermesError(e); held != "" {
+				newer = held
+			}
+			results = append(results, SearchResultJSON{CatalogEntry: e, NeedsNewerHermes: newer})
 		}
 		b, err := json.MarshalIndent(SearchJSON{Query: term, Results: results}, "", "  ")
 		if err != nil {
@@ -58,8 +63,13 @@ func FormatSearch(term string, jsonOut bool) string {
 		if len(desc) > 60 {
 			desc = desc[:57] + "..."
 		}
+		name := e.Name
+		if CatalogHermesError(e) != "" {
+			// Official Rich yellow subtitle stripped: "needs Hermes <spec>"
+			name = e.Name + "\nneeds Hermes " + strings.TrimSpace(e.RequiresHermes)
+		}
 		fmt.Fprintf(&b, "%-20s %-10s %-10s %-40s %-16s %s\n",
-			e.Name, e.Category, e.Tier, truncPad(desc, 40), PinLabel(e), CapabilityCounts(e))
+			name, e.Category, e.Tier, truncPad(desc, 40), PinLabel(e), CapabilityCounts(e))
 	}
 	b.WriteByte('\n')
 	b.WriteString(FormatSearchFooter)

@@ -110,8 +110,8 @@ func TestFormatSearchJSONAndEmpty(t *testing.T) {
 	if env.Query != "alpha" || len(env.Results) != 1 || env.Results[0].Name != "testonly-alpha" {
 		t.Fatalf("%#v", env)
 	}
-	if env.Results[0].NeedsNewerHermes {
-		t.Fatal("needs_newer_hermes leftover must be false")
+	if env.Results[0].NeedsNewerHermes != nil {
+		t.Fatalf("satisfied entry: needs_newer_hermes want null, got %#v", env.Results[0].NeedsNewerHermes)
 	}
 	if env.Results[0].SHA != "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" {
 		t.Fatalf("sha %q", env.Results[0].SHA)
