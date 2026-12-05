@@ -98,9 +98,9 @@ func FormatShowNotFound(name string) string {
 }
 
 // FormatShow is official non-TTY show body for a user/git plugin.
-// Runs-in / Sign-in / Settings lines stay leftover this cut (full AST isolation
-// audit, OAuth notices, and settings field collection).
-func FormatShow(e Entry, meta ManifestMeta, status string) string {
+// runsInLine is the official "Runs in: …" line (no trailing newline), empty to omit
+// (bundled). Sign-in / Settings stay leftover.
+func FormatShow(e Entry, meta ManifestMeta, status, runsInLine string) string {
 	var b strings.Builder
 	b.WriteByte('\n')
 	if e.Version != "" {
@@ -114,6 +114,9 @@ func FormatShow(e Entry, meta ManifestMeta, status string) string {
 	fmt.Fprintf(&b, "Status: %s\n", status)
 	fmt.Fprintf(&b, "Source: %s\n", e.Source)
 	fmt.Fprintf(&b, "Key: %s\n", e.Key)
+	if runsInLine != "" {
+		fmt.Fprintf(&b, "%s\n", runsInLine)
+	}
 	fmt.Fprintf(&b, "Emits: %s\n", joinOrNone(meta.Emits))
 	fmt.Fprintf(&b, "Listens: %s\n", joinOrNone(meta.Listens))
 	b.WriteByte('\n')
@@ -128,8 +131,7 @@ func joinOrNone(xs []string) string {
 }
 
 // HasPythonPackage is true when dir/__init__.py is a regular file (official
-// portable-vs-native gate for isolation audit). Unused by FormatShow this cut;
-// kept for callers that want the portable check without importing plugin code.
+// portable-vs-native gate for isolation audit).
 func HasPythonPackage(dir string) bool {
 	st, err := os.Stat(filepath.Join(dir, "__init__.py"))
 	return err == nil && st.Mode().IsRegular()
