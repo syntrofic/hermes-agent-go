@@ -220,6 +220,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D210 | P14a (informal long-tail) ports **check_provenanced** with injected `Fetch`/`LSRemote`/`CatalogProbe` + check-updates table row/table assembly. No default network, no git, no live catalog; CLI `check-updates` stays exit 70. |
 | D211 | P14b (informal long-tail) ports **check_pip_plugins** (injected entry points / versions / PyPI), cadence read helpers (`InstallFingerprint`, `CheckIntervalHours`, `CheckDue`, `CachedGitUpdates`), and unattended hold/summary typography (`HeldWithRef`, `HeldWithRefReason`, `UnattendedSummaryLines`, slash usage/state lines). No pull, no sidecar/results write, no live PyPI. |
 | D212 | P14c (informal long-tail) ports **catalog_pins_behind** + report lines (fixture rows + pin map), idle-task read-only name/state/`next_due`/list typography, and `/plugins` slash read-only routing stubs. No marker clear, no idle execute/write, no slash update apply. |
+| D213 | P14d (informal long-tail) ports idle **`_due` / `interval_due` / min_idle / run-gate** as read-only helpers with injected `now` (WouldSeed instead of writing), detail list line, idle-tasks CLI variant exit-70 automation. No seed, no execute, no claim. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -393,3 +394,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported `PluginsSlashReadonly` for update misuse / auto-update usage / state
   read; bare update and on|off write remain leftover (nil).
 - Evidence: `p14c_pins_idle_slash_test.go` (3 tests).
+
+### D213 — P14d: idle _due readonly + idle-tasks exit70 variants (2026-12-06)
+- Ported official `_due` / `interval_due` as `IdleDueReadonly` /
+  `IntervalDueReadonly` / `IdleRunGateReadonly` with injected `now`.
+  Missing last_run_at on the defer path reports `WouldSeed` + official
+  seed_summary without writing state. Immediate + nil last → due.
+- Ported `FormatIdleTaskDetailLine` and automated exit 70 for idle-tasks
+  list/pause/resume CLI variants.
+- Evidence: `p14d_idle_due_test.go` (3), `p14d_cli_test.go` (1).

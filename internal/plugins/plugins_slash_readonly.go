@@ -35,3 +35,8 @@ func PluginsSlashReadonly(parts []string, autoApply bool, checkHours float64) []
 		return nil
 	}
 }
+
+// PluginsSlashIdleTasksHint is a read-only pointer to the CLI (slash has no idle-tasks verb).
+func PluginsSlashIdleTasksHint() string {
+	return "List or pause idle tasks with `hermes plugins idle-tasks` in a terminal"
+}

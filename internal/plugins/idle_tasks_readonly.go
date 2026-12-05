@@ -209,6 +209,20 @@ func FormatIdleTaskListLine(state map[string]any) string {
 	return fmt.Sprintf("%s:%s  %s  runs=%d  last=%s  next=%s", plugin, task, status, runCount, last, next)
 }
 
+// FormatIdleTaskDetailLine is the optional second list line (error preferred over summary).
+func FormatIdleTaskDetailLine(state map[string]any) string {
+	if state == nil {
+		return ""
+	}
+	if e, ok := state["last_error"].(string); ok && e != "" {
+		return "    " + e
+	}
+	if s, ok := state["last_summary"].(string); ok && s != "" {
+		return "    " + s
+	}
+	return ""
+}
+
 // IdleTasksNoneSeeded is official empty list typography.
 func IdleTasksNoneSeeded() string {
 	return "No plugin idle tasks have been seeded in this profile."
@@ -232,4 +246,70 @@ func IdleTasksPausedResumed(plugin, task string, paused bool) string {
 		word = "paused"
 	}
 	return fmt.Sprintf("%s:%s %s", plugin, task, word)
+}
+
+
+// IdleDueResult is the read-only outcome of official _due / interval_due
+// without persisting a seed.
+type IdleDueResult struct {
+	Due         bool
+	WouldSeed   bool   // first observation would write last_run_at (defer path)
+	SeedSummary string // official seed_summary when WouldSeed
+}
+
+const idleDeferSeedSummary = "deferred first run: runs after one interval"
+
+// IdleMinIdleMet is the _run_one min_idle_hours gate (no execution).
+func IdleMinIdleMet(idleForSeconds, minIdleHours float64) bool {
+	if minIdleHours < 0 {
+		minIdleHours = 0
+	}
+	return idleForSeconds >= minIdleHours*3600.0
+}
+
+// IntervalDueReadonly is official interval_due without save:
+// missing/unparseable last_run_at → WouldSeed=true, Due=false (never writes).
+func IntervalDueReadonly(lastRunAt any, intervalHours float64, now time.Time) IdleDueResult {
+	last, ok := parseIdleLast(lastRunAt)
+	if !ok {
+		return IdleDueResult{Due: false, WouldSeed: true, SeedSummary: idleDeferSeedSummary}
+	}
+	// Official: naive last gets tzinfo=UTC before compare; then (now - last) >= interval.
+	last = time.Date(last.Year(), last.Month(), last.Day(), last.Hour(), last.Minute(), last.Second(),
+		last.Nanosecond(), time.UTC)
+	now = now.UTC()
+	due := !now.Before(last.Add(time.Duration(intervalHours * float64(time.Hour))))
+	return IdleDueResult{Due: due}
+}
+
+func parseIdleLast(lastRunAt any) (time.Time, bool) {
+	if lastRunAt == nil {
+		return time.Time{}, false
+	}
+	s, ok := lastRunAt.(string)
+	if !ok {
+		return time.Time{}, false
+	}
+	return ParseISOTime(s)
+}
+
+// IdleDueReadonly is official _due without path/save:
+// paused → not due; immediate + last_run_at is None → due; else IntervalDueReadonly.
+func IdleDueReadonly(paused bool, lastRunAt any, firstRun string, intervalHours float64, now time.Time) IdleDueResult {
+	if paused {
+		return IdleDueResult{}
+	}
+	if lastRunAt == nil && firstRun == "immediate" {
+		return IdleDueResult{Due: true}
+	}
+	return IntervalDueReadonly(lastRunAt, intervalHours, now)
+}
+
+// IdleRunGateReadonly combines min_idle + IdleDueReadonly (official _run_one
+// pre-claim gates). Never claims, starts, or writes.
+func IdleRunGateReadonly(idleForSeconds, minIdleHours float64, paused bool, lastRunAt any, firstRun string, intervalHours float64, now time.Time) IdleDueResult {
+	if !IdleMinIdleMet(idleForSeconds, minIdleHours) {
+		return IdleDueResult{}
+	}
+	return IdleDueReadonly(paused, lastRunAt, firstRun, intervalHours, now)
 }
