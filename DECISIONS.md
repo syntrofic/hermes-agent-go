@@ -200,3 +200,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D190 | P13g (informal long-tail) ports fixture catalog **pins/versions/rows_maps** plus read-only **login/browser-page backend provenance** typography (official `catalog_pins` / `catalog_versions` / `catalog_rows_maps` / `login_backend_provenance_error`): maps from one fixture LoadCatalog; provenance is a pure helper over source + catalog block + allow_removed (no ~/.hermes read, no git, no install). No capability probe / `--install-deps`. |
 | D191 | P13h (informal long-tail) ports fixture **`catalog_row_fields`** typography (official TUI/desktop installed-plugin row provenance): `CatalogInstallRecordFromBlock` builds the `read_catalog_sidecar` shape; `CatalogRowFields` fills catalog_name/tier/installed_sha and, when pins hit, catalog_sha / catalog_version (null when absent) / update_available via AtCatalogPin. No disk migrate/write, no git, no live fetch. No capability probe / `--install-deps`. |
 | D192 | P13i (informal long-tail) ports read-only **plugin capability declaration helpers** (official `CAPABILITY_REGISTRY` / `parse_declared_capabilities` / `capability_set_hash`): 10 v0.23.6 capability ids with consent descriptions; parse drops unknown/non-string entries (fail closed, order-preserving); hash is sha256 over sorted unique ids. `hermes plugins capabilities` stays automated exit 70 (consent/grant UI leftover; no config write). No capability probe / `--install-deps`. |
+| D193 | P13j (informal long-tail) ports read-only **capability grant/pending helpers** (`granted_capabilities` / `plugin_capability_granted` / `pending_capabilities` / `declared_set_changed` / `consent_hash`) over fixture entry maps only — no `load_config` / no consent write / no CLI grant UI. |
+
+### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
+- Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
+  `consent_hash` / `pending_capabilities` / `declared_set_changed` as pure helpers over an
+  explicit `plugins.entries.<id>` fixture map (no `load_config`, no `~/.hermes`, no writes).
+- `record_consent` and `plugins capabilities` consent/grant UI remain unimplemented (exit 70).
+- Evidence: `internal/plugins/p13j_capability_grant_test.go`, `p13j_capability_grant_load_test.go`.

@@ -135,3 +135,131 @@ func CapabilitySetHash(capabilities []string) string {
 	sum := sha256.Sum256([]byte(strings.Join(keys, "\n")))
 	return hex.EncodeToString(sum[:])
 }
+
+// Official config keys under plugins.entries.<plugin_id>.
+const (
+	GrantedCapabilitiesKey = "granted_capabilities"
+	CapabilitiesConsentKey = "capabilities_consent"
+)
+
+// knownCapabilities is official _known: order-preserving known ids only.
+func knownCapabilities(capabilities []string) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, c := range capabilities {
+		c = strings.TrimSpace(c)
+		if _, ok := capabilityRegistry[c]; !ok || seen[c] {
+			continue
+		}
+		seen[c] = true
+		out = append(out, c)
+	}
+	return out
+}
+
+// GrantedCapabilities is official granted_capabilities over a fixture entry map
+// (no config load / no ~/.hermes read).
+func GrantedCapabilities(entry map[string]any) []string {
+	if entry == nil {
+		return nil
+	}
+	raw, ok := entry[GrantedCapabilitiesKey]
+	if !ok {
+		return nil
+	}
+	list, ok := raw.([]any)
+	if !ok {
+		// also accept []string from typed fixtures
+		if ss, ok := raw.([]string); ok {
+			return knownCapabilities(ss)
+		}
+		return nil
+	}
+	var tmp []string
+	for _, item := range list {
+		if s, ok := item.(string); ok {
+			tmp = append(tmp, s)
+		}
+	}
+	return knownCapabilities(tmp)
+}
+
+// legacyGateSet is official _legacy_gate_set.
+func legacyGateSet(entry map[string]any, spec CapabilitySpec) bool {
+	if len(spec.LegacyPath) == 0 || entry == nil {
+		return false
+	}
+	var node any = entry
+	for _, part := range spec.LegacyPath {
+		m, ok := node.(map[string]any)
+		if !ok {
+			return false
+		}
+		node = m[part]
+	}
+	switch v := node.(type) {
+	case bool:
+		return v
+	case string:
+		return v != ""
+	default:
+		return node != nil
+	}
+}
+
+// PluginCapabilityGranted is official plugin_capability_granted over a fixture
+// entry (granted_capabilities OR legacy allow_*). Unknown ids → false. No writes.
+func PluginCapabilityGranted(entry map[string]any, capability string) bool {
+	spec, ok := capabilityRegistry[capability]
+	if !ok {
+		return false
+	}
+	for _, g := range GrantedCapabilities(entry) {
+		if g == capability {
+			return true
+		}
+	}
+	return legacyGateSet(entry, spec)
+}
+
+// ConsentHash is official consent_hash over a fixture entry.
+func ConsentHash(entry map[string]any) string {
+	if entry == nil {
+		return ""
+	}
+	consent, _ := entry[CapabilitiesConsentKey].(map[string]any)
+	if consent == nil {
+		return ""
+	}
+	h, _ := consent["hash"].(string)
+	return strings.TrimSpace(h)
+}
+
+// PendingCapabilities is official pending_capabilities: declared but ungranted.
+func PendingCapabilities(entry map[string]any, declared []string) []string {
+	granted := map[string]bool{}
+	for _, g := range GrantedCapabilities(entry) {
+		granted[g] = true
+	}
+	var out []string
+	for _, c := range knownCapabilities(declared) {
+		if !granted[c] {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// DeclaredSetChanged is official declared_set_changed.
+func DeclaredSetChanged(entry map[string]any, declared []string) bool {
+	stored := ConsentHash(entry)
+	return stored == "" || stored != CapabilitySetHash(knownCapabilities(declared))
+}
+
+// CapabilityLegacyPath returns the deprecated allow_* path for id, if any.
+func CapabilityLegacyPath(id string) []string {
+	if s, ok := capabilityRegistry[id]; ok {
+		return append([]string(nil), s.LegacyPath...)
+	}
+	return nil
+}
