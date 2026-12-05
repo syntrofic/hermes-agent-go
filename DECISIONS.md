@@ -208,6 +208,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D198 | P13o (informal long-tail) ports read-only **activation/reload hint typography** + `_repo_name_from_url` / desktop folder naming (`GatewayReloadHint`, `DependencyRestartHint`, `ActivationHint`, `RepoNameFromURL`, `DesktopFolderName`). No gateway probe / no activate / no git. |
 | D199 | P13p (informal long-tail) ports read-only **live_notice typography** + known manifest field gates (`LiveNotice`, `MCPToolPrefix`, `KnownManifestFields` / `UnknownManifestFieldsWarning`, `ManifestVersionInt`). No MCP connect / no activate / no import. |
 | D200 | P13q (informal long-tail) ports read-only **git URL resolve / plugin-name sanitize / clone+unknown message typography** (`ResolveGitURL`, `SanitizePluginName`, `CloneFailureMessage`, `UnknownPluginMessage`, clone timeout clamp/hint). No network / no git / no clone / no mkdir. |
+| D201 | P13r (informal long-tail) ports read-only **selection activation set ops**, subdir stay-inside typography, looks-like-plugin-dir, requires_env missing specs (fixture env), catalog-removed refuse + preserved-files notes. No config write / no install / no git. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -273,3 +274,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   clone timeout constants/clamp/hint; `LeftCoreMovedInstallHint` is a home-free
   stand-in for moved_plugin_hint (catalog plugin id only).
 - Evidence: `p13q_git_url_test.go`, `p13q_git_url_load_test.go`.
+
+### D201 — P13r: selection ApplyActivation + subdir/env/refuse helpers (2026-12-06)
+- Ported official `_discard_key_and_leaf` / `_apply_activation` / `_plugin_aliases`
+  (identity-only, no live discover) as in-memory set helpers — no config write.
+- Ported `_resolve_subdir_within` escape/missing/not-dir typography over fixtures.
+- Ported `_looks_like_plugin_dir` / portable/native manifest probes; `requires_env`
+  normalize + missing specs against an explicit env map (no `~/.hermes/.env`).
+- Ported `refuse_if_installed_removed` message + `_preserved_files_note`.
+- Evidence: `p13r_selection_subdir_test.go`, `p13r_selection_subdir_load_test.go`.
