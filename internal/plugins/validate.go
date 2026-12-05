@@ -82,7 +82,7 @@ func (r *ValidationReport) ToDict() map[string]any {
 // ValidatePluginDir is a static-only subset of official validate_plugin_dir:
 // reads fixture plugin path (manifest + source audit), never imports plugin
 // code, never installs deps, never writes. Capability probe / security scan /
-// oauth deep admission / python-deps / private-imports leftover.
+// oauth deep admission / python-deps / core-override / desktop leftover; language packs static-checked.
 func ValidatePluginDir(pluginDir string) *ValidationReport {
 	report := &ValidationReport{}
 	pluginDir = filepath.Clean(strings.TrimSpace(pluginDir))
@@ -134,7 +134,8 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 	report.warn("capability probe skipped (static validate; plugin code is not imported)")
 	checkPrivateImports(report, pluginDir)
 	checkSecurityScan(report, pluginDir)
-	report.warn("python dependencies / core-override / desktop / language-pack / private-attribute / lookahead content-pattern checks leftover")
+	checkLanguagePacks(report, pluginDir, manifest)
+	report.warn("python dependencies / core-override / desktop / private-attribute / lookahead content-pattern checks leftover")
 
 	iso := AuditPluginDir(pluginDir)
 	report.Isolation = map[string]any{
