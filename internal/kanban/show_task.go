@@ -24,6 +24,9 @@ type TaskShow struct {
 	Comments      []ShowComment `json:"comments"`
 	Events        []ShowEvent   `json:"events"`
 	Runs          []ShowRun     `json:"runs"`
+	// Diagnostics is text-show only (official JSON omits it). Populated via
+	// task_graph_context + compute_task_diagnostics when !JSON.
+	Diagnostics []Diagnostic `json:"-"`
 }
 
 // ShowComment is the official show JSON comment subset.
@@ -61,6 +64,7 @@ type ShowTaskOpts struct {
 	JSON      bool
 	StateType string
 	StateName string
+	Now       int64 // 0 = time.Now(); used for show diagnostics
 }
 
 // ValidateRunState returns the official paired --state-type/--state-name error, or "".
@@ -78,7 +82,8 @@ func ValidateRunState(stateType, stateName string) string {
 
 // GetTaskShow loads one task and related tables from the current board DB.
 // Read-only; missing DB/task → (nil, false). Never creates schema or runs recompute_ready.
-// Diagnostics section and task_graph_context stay leftover.
+// When !JSON, also loads task_graph_context and compute_task_diagnostics for the
+// text Diagnostics section (official show order).
 func GetTaskShow(taskID string, opts ShowTaskOpts) (*TaskShow, bool) {
 	taskID = strings.TrimSpace(taskID)
 	if taskID == "" {
@@ -118,6 +123,19 @@ func GetTaskShow(taskID string, opts ShowTaskOpts) (*TaskShow, bool) {
 		out.Runs = []ShowRun{}
 	}
 	out.LatestSummary = latestSummary(db, taskID)
+	if !opts.JSON {
+		g := graphContext(db, taskID)
+		dt, ok := getDiagTask(db, taskID)
+		if !ok {
+			dt = DiagTask{Task: t}
+		}
+		now := opts.Now
+		if now == 0 {
+			now = time.Now().Unix()
+		}
+		cfg := RuntimeDiagConfig()
+		out.Diagnostics = ComputeTaskDiagnostics(dt, out.Events, out.Runs, now, cfg, &g)
+	}
 	return out, true
 }
 
@@ -320,7 +338,7 @@ func FormatTaskShowNotFound(id string) string {
 
 // FormatTaskShow is official non-TTY `hermes kanban show <id>` typography.
 // Reads fixture `$HERMES_HOME` kanban.failure_limit for the max-retries line when
-// task.max_retries is unset (P11s). Diagnostics section stays leftover.
+// task.max_retries is unset (P11s). Includes Diagnostics section when present (P11t).
 func FormatTaskShow(s TaskShow) string {
 	t := s.Task
 	var b strings.Builder
@@ -358,7 +376,10 @@ func FormatTaskShow(s TaskShow) string {
 		createdBy = *t.CreatedBy
 	}
 	showField(&b, "created", fmt.Sprintf("%s by %s", fmtTS(t.CreatedAt), createdBy))
-	// Diagnostics would appear here in official — leftover.
+	if len(s.Diagnostics) > 0 {
+		fmt.Fprintf(&b, "\n  Diagnostics (%d):\n", len(s.Diagnostics))
+		printDiagnostics(&b, s.Diagnostics, "    ", false)
+	}
 	if t.StartedAt != nil {
 		showField(&b, "started", fmtTS(t.StartedAt))
 	}
