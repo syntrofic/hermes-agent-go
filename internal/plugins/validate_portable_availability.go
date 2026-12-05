@@ -184,41 +184,36 @@ func validatePortableServerDeclaration(serverName string, raw map[string]any) er
 		}
 	}
 	req, _ := raw["requires"].(map[string]any)
+	if err := validateRequires(where, req, app); err != nil {
+		return err
+	}
 	if req == nil {
 		return nil
 	}
-	if minRaw, has := req["min_version"]; has {
-		minVer, ok := minRaw.(string)
-		if !ok || !dottedVersionRE.MatchString(minVer) {
-			return fmt.Errorf("%s: requires.min_version must be a dotted numeric string", where)
-		}
+	if _, has := req["min_version"]; has {
 		needsApp, _ := req["app"].(bool)
-		if !needsApp {
-			return fmt.Errorf("%s: requires.min_version needs requires.app: true", where)
-		}
-		if app == nil {
-			return fmt.Errorf("%s: requires.app is true but the declaration has no 'app' block", where)
-		}
-		perOS := map[string]string{}
-		for _, osf := range []string{"win32", "darwin", "linux"} {
-			block := appOSBlock(app, osf)
-			if block == nil {
-				continue
+		if needsApp && app != nil {
+			perOS := map[string]string{}
+			for _, osf := range []string{"win32", "darwin", "linux"} {
+				block := appOSBlock(app, osf)
+				if block == nil {
+					continue
+				}
+				perOS[osf] = versionKindOf(block)
 			}
-			perOS[osf] = versionKindOf(block)
-		}
-		var unversioned []string
-		for _, osf := range []string{"darwin", "linux", "win32"} {
-			vk, ok := perOS[osf]
-			if !ok {
-				continue
+			var unversioned []string
+			for _, osf := range []string{"darwin", "linux", "win32"} {
+				vk, ok := perOS[osf]
+				if !ok {
+					continue
+				}
+				if vk == "none" && (osf != "linux" || len(perOS) == 1) {
+					unversioned = append(unversioned, osf)
+				}
 			}
-			if vk == "none" && (osf != "linux" || len(perOS) == 1) {
-				unversioned = append(unversioned, osf)
+			if len(unversioned) > 0 {
+				return fmt.Errorf("%s: requires.min_version needs a version source under app.%s (kind is none)", where, unversioned[0])
 			}
-		}
-		if len(unversioned) > 0 {
-			return fmt.Errorf("%s: requires.min_version needs a version source under app.%s (kind is none)", where, unversioned[0])
 		}
 	}
 	return nil
@@ -234,13 +229,29 @@ func sortedKeys(m map[string]string) []string {
 }
 
 func availabilityFor(raw map[string]any, osf string) availResult {
-	if !requiresApp(raw) {
+	gpu, hasGPU := requiredGPU(raw)
+	needsApp := requiresApp(raw)
+	if !needsApp && !hasGPU {
 		return availResult{state: "no_requirements"}
 	}
 	app, _ := raw["app"].(map[string]any)
-	block := appOSBlock(app, osf)
-	if block == nil {
-		return availResult{state: "unsupported_os"}
+	var block map[string]any
+	if needsApp {
+		block = appOSBlock(app, osf)
+		if block == nil {
+			// Official: OS gate runs before GPU read.
+			return availResult{state: "unsupported_os"}
+		}
+	}
+	if hasGPU {
+		cls := hostGPUClass()
+		if cls != gpu && cls != "unknown" {
+			return availResult{state: "unsupported_gpu"}
+		}
+	}
+	if !needsApp {
+		// GPU-only requirement that passed → official no_requirements.
+		return availResult{state: "no_requirements"}
 	}
 	cands := locationCandidates(block)
 	if len(cands) == 0 {
