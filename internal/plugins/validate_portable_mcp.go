@@ -111,16 +111,22 @@ func readMCPServerNames(pluginDir string) (map[string]bool, []string, error) {
 			continue
 		}
 		typ := asString(srv["type"])
-		if typ != "stdio" && typ != "streamable-http" {
-			if typ == "sse" {
-				diags = append(diags, "mcp:"+name+": portable sse transport is not supported")
-			} else {
-				diags = append(diags, "mcp:"+name+": unknown MCP server type")
+		switch typ {
+		case "stdio":
+			if err := validateStdioShape(srv); err != nil {
+				diags = append(diags, "mcp:"+name+": "+err.Error())
+				continue
 			}
-			continue
+			// Read-only: admit without PLUGIN_DATA mkdir / path expansion side effects.
+			names[name] = true
+		case "streamable-http":
+			// Full remote URL/header translate leftover; type alone admits for orphan/trust.
+			names[name] = true
+		case "sse":
+			diags = append(diags, "mcp:"+name+": portable sse transport is not supported")
+		default:
+			diags = append(diags, "mcp:"+name+": unknown MCP server type")
 		}
-		// Read-only: accept named server without expanding paths / creating data dirs.
-		names[name] = true
 	}
 	return names, diags, nil
 }

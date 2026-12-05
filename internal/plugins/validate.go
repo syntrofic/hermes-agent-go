@@ -154,8 +154,8 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 
 func validatePortableStatic(report *ValidationReport, pluginDir string) *ValidationReport {
 	// Portable plugin.json: name + hermes config_schema + MCP trust/costs/availability
-	// subset (read-only; no data-dir mkdir) + security/desktop. Full Agent Plugins
-	// translate/skills/SSE leftover.
+	// + skills diagnostics + stdio shape/SSE reject (read-only; no data-dir mkdir) +
+	// security/desktop. Full stdio path translate / remote URL / version-inspect leftover.
 	m, ok := loadJSONManifest(filepath.Join(pluginDir, "plugin.json"))
 	if !ok || m == nil {
 		report.add("portable manifest", false, "plugin.json failed validation: unreadable")
@@ -181,6 +181,9 @@ func validatePortableStatic(report *ValidationReport, pluginDir string) *Validat
 	checkConfigSpec(report, map[string]any{"config_schema": portableHermesConfigSchema(m)})
 	if mcpServers != nil {
 		reportPortableMCP(report, mcpServers, mcpNames)
+	}
+	for _, d := range discoverPortableSkillDiagnostics(pluginDir) {
+		report.warn(d)
 	}
 	checkSecurityScan(report, pluginDir)
 	checkDesktopSurface(report, pluginDir)
