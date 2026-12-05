@@ -201,6 +201,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D191 | P13h (informal long-tail) ports fixture **`catalog_row_fields`** typography (official TUI/desktop installed-plugin row provenance): `CatalogInstallRecordFromBlock` builds the `read_catalog_sidecar` shape; `CatalogRowFields` fills catalog_name/tier/installed_sha and, when pins hit, catalog_sha / catalog_version (null when absent) / update_available via AtCatalogPin. No disk migrate/write, no git, no live fetch. No capability probe / `--install-deps`. |
 | D192 | P13i (informal long-tail) ports read-only **plugin capability declaration helpers** (official `CAPABILITY_REGISTRY` / `parse_declared_capabilities` / `capability_set_hash`): 10 v0.23.6 capability ids with consent descriptions; parse drops unknown/non-string entries (fail closed, order-preserving); hash is sha256 over sorted unique ids. `hermes plugins capabilities` stays automated exit 70 (consent/grant UI leftover; no config write). No capability probe / `--install-deps`. |
 | D193 | P13j (informal long-tail) ports read-only **capability grant/pending helpers** (`granted_capabilities` / `plugin_capability_granted` / `pending_capabilities` / `declared_set_changed` / `consent_hash`) over fixture entry maps only — no `load_config` / no consent write / no CLI grant UI. |
+| D194 | P13k (informal long-tail) ports read-only **portable naming helpers** (`_portable_slug` / `_portable_data_namespace` / `portable_mcp_server_name` / `_display_author`) plus exported `TreeKey` / `IsSkippedPluginDir`. Naming only — no mkdir PLUGIN_DATA, no load_config. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -208,3 +209,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   explicit `plugins.entries.<id>` fixture map (no `load_config`, no `~/.hermes`, no writes).
 - `record_consent` and `plugins capabilities` consent/grant UI remain unimplemented (exit 70).
 - Evidence: `internal/plugins/p13j_capability_grant_test.go`, `p13j_capability_grant_load_test.go`.
+
+### D194 — P13k: portable naming + tree_key/skip-dir exports (2026-12-06)
+- Ported official `plugins_manifest._portable_slug` / `_portable_data_namespace` /
+  `portable_mcp_server_name` / `_display_author` as pure helpers (fixture goldens).
+- Exported `TreeKey` / `IsSkippedPluginDir` matching `plugin_identity.tree_key` /
+  `is_skipped_plugin_dir` (discover already used the same skip rules unexported).
+- No PLUGIN_DATA mkdir, no config write, no consent UI, no live catalog.
+- Evidence: `p13k_portable_names_test.go`, `p13k_portable_names_load_test.go`.
