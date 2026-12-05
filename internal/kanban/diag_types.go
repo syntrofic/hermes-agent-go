@@ -33,6 +33,7 @@ type DiagTask struct {
 	ClaimExpires        *int64
 	LastHeartbeatAt     *int64
 	WorkerPID           *int64
+	WorkerStartedAt     any
 	CurrentRunID        *int64
 	SpawnFailures       int // legacy
 	LastSpawnError      *string

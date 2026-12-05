@@ -22,9 +22,9 @@ func ListDiagnostics(opts DiagOpts) (map[string][]Diagnostic, map[string]DiagTas
 	if now == 0 {
 		now = time.Now().Unix()
 	}
-	cfg := opts.Config
-	if cfg == nil {
-		cfg = DiagConfig{}
+	cfg := RuntimeDiagConfig()
+	for k, v := range opts.Config {
+		cfg[k] = v
 	}
 	db, ok := openCurrentBoardRO()
 	if !ok {
@@ -112,7 +112,7 @@ func severityIndex(s string) int {
 
 func listNonArchivedDiagTasks(db *sql.DB) []DiagTask {
 	rows, err := db.Query(`SELECT id, title, body, assignee, status, priority, tenant, workspace_kind, workspace_path, branch_name, project_id, created_by, created_at, started_at, completed_at, result, skills, max_runtime_seconds, max_retries, model_override, provider_override, session_id, workflow_template_id, current_step_key, completion_contract, last_failure_error,
-COALESCE(consecutive_failures, 0), claim_lock, claim_expires, last_heartbeat_at, worker_pid, current_run_id
+COALESCE(consecutive_failures, 0), claim_lock, claim_expires, last_heartbeat_at, worker_pid, worker_started_at, current_run_id
 FROM tasks WHERE status != 'archived'`)
 	if err != nil {
 		// Fallback without optional columns (legacy fixture schemas).
@@ -146,7 +146,7 @@ FROM tasks WHERE status != 'archived'`)
 
 func getDiagTask(db *sql.DB, id string) (DiagTask, bool) {
 	row := db.QueryRow(`SELECT id, title, body, assignee, status, priority, tenant, workspace_kind, workspace_path, branch_name, project_id, created_by, created_at, started_at, completed_at, result, skills, max_runtime_seconds, max_retries, model_override, provider_override, session_id, workflow_template_id, current_step_key, completion_contract, last_failure_error,
-COALESCE(consecutive_failures, 0), claim_lock, claim_expires, last_heartbeat_at, worker_pid, current_run_id
+COALESCE(consecutive_failures, 0), claim_lock, claim_expires, last_heartbeat_at, worker_pid, worker_started_at, current_run_id
 FROM tasks WHERE id = ?`, id)
 	dt, err := scanDiagTask(row)
 	if err == nil {
@@ -167,12 +167,13 @@ func scanDiagTask(row rowScanner) (DiagTask, error) {
 	var consec int
 	var claimLock sql.NullString
 	var claimExp, lastHB, workerPID, curRun sql.NullInt64
+	var workerStarted any
 	err := row.Scan(
 		&dt.ID, &dt.Title, &body, &assignee, &dt.Status, &dt.Priority, &tenant,
 		&dt.WorkspaceKind, &wsp, &branch, &project, &createdBy,
 		&createdAt, &startedAt, &completedAt, &result, &skills,
 		&maxRuntime, &maxRetries, &model, &provider, &session, &wtid, &step, &contract, &lastFail,
-		&consec, &claimLock, &claimExp, &lastHB, &workerPID, &curRun,
+		&consec, &claimLock, &claimExp, &lastHB, &workerPID, &workerStarted, &curRun,
 	)
 	if err != nil {
 		return dt, err
@@ -206,6 +207,7 @@ func scanDiagTask(row rowScanner) (DiagTask, error) {
 	dt.ClaimExpires = nullInt(claimExp)
 	dt.LastHeartbeatAt = nullInt(lastHB)
 	dt.WorkerPID = nullInt(workerPID)
+	dt.WorkerStartedAt = workerStarted
 	dt.CurrentRunID = nullInt(curRun)
 	return dt, nil
 }

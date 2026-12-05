@@ -9,8 +9,8 @@ import (
 )
 
 // ComputeTaskDiagnostics is official compute_task_diagnostics for the shipped rules.
-// Leftover this cut: triage_aux_unavailable (needs full runtime model/aux config) and
-// stale_running (host-prefix + live PID probe).
+// Boot-witness `|` fingerprint equality vs /proc start-time compare stays leftover
+// (unverifiable fingerprints do not suppress stale_running).
 func ComputeTaskDiagnostics(task DiagTask, events []ShowEvent, runs []ShowRun, now int64, cfg DiagConfig, graph *TaskGraph) []Diagnostic {
 	if cfg == nil {
 		cfg = DiagConfig{}
@@ -30,6 +30,7 @@ func ComputeTaskDiagnostics(task DiagTask, events []ShowEvent, runs []ShowRun, n
 	var out []Diagnostic
 	for _, rule := range []func(DiagTask, []ShowEvent, []ShowRun, int64, DiagConfig) []Diagnostic{
 		ruleHallucinatedCards,
+		ruleTriageAuxUnavailable,
 		ruleProsePhantomRefs,
 		ruleRepeatedFailures,
 		ruleRepeatedCrashes,
@@ -38,6 +39,7 @@ func ComputeTaskDiagnostics(task DiagTask, events []ShowEvent, runs []ShowRun, n
 		ruleStuckInBlocked,
 		ruleBlockUnblockCycling,
 		ruleStrandedInReady,
+		ruleStaleRunning,
 	} {
 		func() {
 			defer func() { recover() }()
@@ -666,5 +668,242 @@ func ruleStrandedInReady(task DiagTask, events []ShowEvent, runs []ShowRun, now 
 			"actually polling for it.", ageStr, assignee),
 		Actions: actions, FirstSeenAt: lastReady, LastSeenAt: lastReady, Count: 1,
 		Data: map[string]any{"ready_since": lastReady, "age_seconds": int(age), "assignee": assignee, "threshold_seconds": int(threshold)},
+	}}
+}
+
+func auxSlotExplicit(slot any) bool {
+	m, ok := slot.(map[string]any)
+	if !ok || m == nil {
+		return false
+	}
+	provider := strings.ToLower(strings.TrimSpace(fmt.Sprint(m["provider"])))
+	if provider != "" && provider != "auto" && provider != "<nil>" {
+		return true
+	}
+	for _, key := range []string{"model", "base_url", "api_key"} {
+		if strings.TrimSpace(fmt.Sprint(m[key])) != "" && fmt.Sprint(m[key]) != "<nil>" {
+			return true
+		}
+	}
+	return false
+}
+
+func mainModelVisible(raw map[string]any) bool {
+	if raw == nil {
+		return false
+	}
+	modelCfg, ok := raw["model"]
+	if !ok || modelCfg == nil {
+		return false
+	}
+	if m, ok := modelCfg.(map[string]any); ok {
+		provider := strings.TrimSpace(fmt.Sprint(m["provider"]))
+		model := strings.TrimSpace(fmt.Sprint(firstNonEmpty(m, "default", "model", "name")))
+		return provider != "" && provider != "<nil>" && model != "" && model != "<nil>"
+	}
+	s := strings.TrimSpace(fmt.Sprint(modelCfg))
+	return s != "" && s != "<nil>" && s != "map[]"
+}
+
+func firstNonEmpty(m map[string]any, keys ...string) any {
+	for _, k := range keys {
+		if v, ok := m[k]; ok && v != nil && strings.TrimSpace(fmt.Sprint(v)) != "" && fmt.Sprint(v) != "<nil>" {
+			return v
+		}
+	}
+	return ""
+}
+
+// TriageAuxStatus is official triage_aux_status.
+func TriageAuxStatus(config DiagConfig) map[string]any {
+	if config == nil {
+		return nil
+	}
+	if explicit, ok := config["triage_aux_status"].(map[string]any); ok {
+		return explicit
+	}
+	aux, _ := config["auxiliary"].(map[string]any)
+	kanban, _ := config["kanban"].(map[string]any)
+	_, hasModel := config["model"]
+	if aux == nil && len(kanban) == 0 && !hasModel {
+		return nil
+	}
+	if aux == nil {
+		aux = map[string]any{}
+	}
+	auto := true
+	if kanban != nil {
+		if _, ok := kanban["auto_decompose"]; ok {
+			auto = asBool(kanban["auto_decompose"], true)
+		}
+	}
+	return map[string]any{
+		"auto_decompose":      auto,
+		"decomposer_explicit": auxSlotExplicit(aux["kanban_decomposer"]),
+		"specifier_explicit":  auxSlotExplicit(aux["triage_specifier"]),
+		"main_model_visible":  mainModelVisible(map[string]any{"model": config["model"]}),
+	}
+}
+
+func asBool(v any, def bool) bool {
+	switch x := v.(type) {
+	case bool:
+		return x
+	case string:
+		switch strings.ToLower(strings.TrimSpace(x)) {
+		case "true", "1", "yes":
+			return true
+		case "false", "0", "no":
+			return false
+		}
+	case int, int64:
+		return asInt64(v) != nil && *asInt64(v) != 0
+	}
+	return def
+}
+
+func ruleTriageAuxUnavailable(task DiagTask, events []ShowEvent, runs []ShowRun, now int64, cfg DiagConfig) []Diagnostic {
+	if task.Status != "triage" {
+		return nil
+	}
+	status := TriageAuxStatus(cfg)
+	if status == nil {
+		return nil
+	}
+	autoDecompose := asBool(status["auto_decompose"], true)
+	mainVisible := asBool(status["main_model_visible"], false)
+	decomposerExplicit := asBool(status["decomposer_explicit"], false)
+	specifierExplicit := asBool(status["specifier_explicit"], false)
+	var primarySlot, fallbackSlot, primaryDesc, detailPath string
+	if autoDecompose {
+		primarySlot, fallbackSlot, primaryDesc = "auxiliary.kanban_decomposer", "auxiliary.triage_specifier", "decomposer"
+		detailPath = "Auto-decompose is on, so the dispatcher needs auxiliary.kanban_decomposer (with auxiliary.triage_specifier as a fallback for non-fan-out tasks)."
+	} else {
+		primarySlot, fallbackSlot, primaryDesc = "auxiliary.triage_specifier", "auxiliary.kanban_decomposer", "specifier"
+		detailPath = "Auto-decompose is off, so triage tasks need `hermes kanban specify`, which uses auxiliary.triage_specifier."
+	}
+	primaryExplicit, fallbackExplicit := decomposerExplicit, specifierExplicit
+	if !autoDecompose {
+		primaryExplicit, fallbackExplicit = specifierExplicit, decomposerExplicit
+	}
+	if primaryExplicit || mainVisible {
+		return nil
+	}
+	taskID := task.ID
+	if taskID == "" {
+		taskID = "<task_id>"
+	}
+	actions := []DiagnosticAction{
+		cliHint("Configure "+primarySlot, "hermes config set "+primarySlot+".provider auto", true),
+	}
+	if !fallbackExplicit && !mainVisible {
+		actions = append(actions, cliHint("Or configure fallback "+fallbackSlot, "hermes config set "+fallbackSlot+".provider auto", false))
+	}
+	if !autoDecompose {
+		cmd := "hermes kanban specify " + taskID
+		actions = append(actions, cliHint("Specify manually: "+cmd, cmd, false))
+	}
+	return []Diagnostic{{
+		Kind: "triage_aux_unavailable", Severity: "warning",
+		Title: fmt.Sprintf("Triage %s has no usable model", primaryDesc),
+		Detail: "This task is still in triage and no working auxiliary model is visible to the " +
+			"dispatcher. " + detailPath + " The default slot uses `provider: auto` which falls back to " +
+			"the main model, but no main model is configured either. Configure the slot directly " +
+			"or set a main model so the auto fallback can take over.",
+		Actions: actions, FirstSeenAt: now, LastSeenAt: now, Count: 1,
+		Data: map[string]any{"task_id": taskID, "auto_decompose": autoDecompose, "primary_slot": primarySlot, "main_model_visible": mainVisible},
+	}}
+}
+
+func ruleStaleRunning(task DiagTask, events []ShowEvent, runs []ShowRun, now int64, cfg DiagConfig) []Diagnostic {
+	grace := cfgFloat(cfg, "stale_running_grace_seconds", 60*60)
+	if task.Status != "running" {
+		return nil
+	}
+	if task.ClaimExpires == nil || float64(now-*task.ClaimExpires) < grace {
+		return nil
+	}
+	lock := ""
+	if task.ClaimLock != nil {
+		lock = *task.ClaimLock
+	}
+	if !strings.HasPrefix(lock, HostPrefix()) {
+		return nil
+	}
+	if task.LastHeartbeatAt != nil && (now-*task.LastHeartbeatAt) <= DefaultClaimHeartbeatMaxStaleSeconds {
+		return nil
+	}
+	recorded := [][2]any{{task.WorkerPID, task.WorkerStartedAt}}
+	var runID any
+	if task.CurrentRunID != nil {
+		runID = *task.CurrentRunID
+	}
+	for _, ev := range events {
+		if runID != nil {
+			if ev.RunID == nil || fmt.Sprint(ev.RunID) != fmt.Sprint(runID) {
+				continue
+			}
+		}
+		if eventKind(ev) == "spawned" || eventKind(ev) == "worker_bound" {
+			payload := parsePayload(ev)
+			recorded = append(recorded, [2]any{payload["pid"], payload["started_at"]})
+		}
+	}
+	pidSet := map[int64]bool{}
+	for _, pair := range recorded {
+		if p := asInt64(pair[0]); p != nil {
+			pidSet[*p] = true
+		}
+		if workerAlive(pair[0], pair[1]) {
+			return nil
+		}
+	}
+	var pids []int
+	for p := range pidSet {
+		pids = append(pids, int(p))
+	}
+	sort.Ints(pids)
+	expires := *task.ClaimExpires
+	expiredSeconds := now - expires
+	ageStr := fmt.Sprintf("%dm", int(expiredSeconds/60))
+	if expiredSeconds >= 3600 {
+		ageStr = fmt.Sprintf("%.1fh", float64(expiredSeconds)/3600)
+	}
+	severity := "warning"
+	if float64(expiredSeconds) >= grace*6 {
+		severity = "critical"
+	} else if float64(expiredSeconds) >= grace*2 {
+		severity = "error"
+	}
+	pidLabel := "none"
+	if len(pids) > 0 {
+		parts := make([]string, len(pids))
+		for i, p := range pids {
+			parts[i] = strconv.Itoa(p)
+		}
+		pidLabel = strings.Join(parts, ", ")
+	}
+	var hb any
+	if task.LastHeartbeatAt != nil {
+		hb = *task.LastHeartbeatAt
+	}
+	return []Diagnostic{{
+		Kind: "stale_running", Severity: severity,
+		Title: fmt.Sprintf("Running %s past its expired claim with no live worker", ageStr),
+		Detail: fmt.Sprintf("Nothing is executing this card and nothing has reclaimed it: the claim expired "+
+			"%s ago, no heartbeat arrived inside the last hour, and no pid recorded for "+
+			"the run (%s) is alive. The dispatcher "+
+			"declines a reclaim when the run's owner receipt never resolved, so the card can "+
+			"hold its profile's worker slot indefinitely while every card queued behind it "+
+			"stays deferred. Check the card's log, then reclaim it.", ageStr, pidLabel),
+		Actions: []DiagnosticAction{
+			{Kind: "reclaim", Label: "Reclaim the dead claim", Payload: map[string]any{}, Suggested: true},
+			cliHint("Reclaim from the CLI", "hermes kanban reclaim "+task.ID, false),
+		},
+		FirstSeenAt: expires, LastSeenAt: expires, Count: 1,
+		Data: map[string]any{
+			"claim_expires": expires, "expired_seconds": int(expiredSeconds),
+			"recorded_pids": pids, "last_heartbeat_at": hb, "grace_seconds": int(grace),
+		},
 	}}
 }

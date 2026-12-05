@@ -31,7 +31,7 @@ CREATE TABLE tasks (
   provider_override TEXT, session_id TEXT, workflow_template_id TEXT, current_step_key TEXT,
   completion_contract TEXT, last_failure_error TEXT,
   consecutive_failures INTEGER NOT NULL DEFAULT 0, claim_lock TEXT, claim_expires INTEGER,
-  last_heartbeat_at INTEGER, worker_pid INTEGER, current_run_id INTEGER
+  last_heartbeat_at INTEGER, worker_pid INTEGER, worker_started_at TEXT, current_run_id INTEGER
 );
 CREATE TABLE task_links (parent_id TEXT, child_id TEXT);
 CREATE TABLE task_comments (id INTEGER PRIMARY KEY, task_id TEXT, author TEXT, body TEXT, created_at INTEGER);
