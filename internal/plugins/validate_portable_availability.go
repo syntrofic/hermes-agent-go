@@ -109,7 +109,7 @@ func locationString(block map[string]any) string {
 	case string:
 		return v
 	default:
-		return "" // list locations leftover
+		return "" // non-string location; see locationCandidates
 	}
 }
 
@@ -178,6 +178,11 @@ func inspectWindowsVersion(block map[string]any, path string) (string, bool) {
 func validatePortableServerDeclaration(serverName string, raw map[string]any) error {
 	where := fmt.Sprintf("plugin.json extension server '%s'", serverName)
 	app, _ := raw["app"].(map[string]any)
+	if app != nil {
+		if err := validateAppBlocks(where, app); err != nil {
+			return err
+		}
+	}
 	req, _ := raw["requires"].(map[string]any)
 	if req == nil {
 		return nil
@@ -194,23 +199,13 @@ func validatePortableServerDeclaration(serverName string, raw map[string]any) er
 		if app == nil {
 			return fmt.Errorf("%s: requires.app is true but the declaration has no 'app' block", where)
 		}
-		// Version kind OS constraints + unversioned check (linux alone with none).
 		perOS := map[string]string{}
 		for _, osf := range []string{"win32", "darwin", "linux"} {
 			block := appOSBlock(app, osf)
 			if block == nil {
 				continue
 			}
-			vk := versionKindOf(block)
-			if onlyOn, ok := appVersionKinds[vk]; !ok {
-				return fmt.Errorf("%s: app.%s.version.kind must be one of %v", where, osf, sortedKeys(appVersionKinds))
-			} else if onlyOn != "" && onlyOn != osf {
-				return fmt.Errorf("%s: app.%s.version.kind %q is only valid under app.%s", where, osf, vk, onlyOn)
-			}
-			perOS[osf] = vk
-			if vk == "uninstall_registry" && versionDisplayNamePrefix(block) == "" {
-				return fmt.Errorf("%s: app.%s.version.display_name_prefix is required for uninstall_registry", where, osf)
-			}
+			perOS[osf] = versionKindOf(block)
 		}
 		var unversioned []string
 		for _, osf := range []string{"darwin", "linux", "win32"} {
@@ -247,15 +242,29 @@ func availabilityFor(raw map[string]any, osf string) availResult {
 	if block == nil {
 		return availResult{state: "unsupported_os"}
 	}
-	loc := locationString(block)
-	lookedAt := loc
-	if loc == "" {
+	cands := locationCandidates(block)
+	if len(cands) == 0 {
 		return availResult{state: "missing_app"}
 	}
-	if !presenceOK(block, loc) {
+	var loc, lookedAt string
+	found := false
+	for _, c := range cands {
+		if presenceOK(block, c) {
+			loc = c
+			found = true
+			break
+		}
+		if lookedAt == "" {
+			lookedAt = c
+		}
+	}
+	if !found {
+		if abs, err := filepath.Abs(lookedAt); err == nil {
+			lookedAt = filepath.Clean(abs)
+		}
 		return availResult{state: "missing_app", path: lookedAt}
 	}
-	// Resolve looked-at for display: prefer absolute without following escape (Abs/Clean).
+	lookedAt = loc
 	if abs, err := filepath.Abs(loc); err == nil {
 		lookedAt = filepath.Clean(abs)
 	}
