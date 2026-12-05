@@ -138,8 +138,8 @@ func PinAnnotation(name string, meta InstallMetadata) string {
 }
 
 // SourceLabel is official list Source column: catalog annotation, else pin
-// annotation, else discovery source. Removed/kill-list annotation stays leftover
-// (requires live catalog fetch).
+// annotation, else discovery source. Removed kill-list reasons live on Row.Removed
+// (fixture-only; see RemovedAnnotation), not in this column.
 func SourceLabel(e Entry, pluginsRoot string, meta InstallMetadata) string {
 	if ann := CatalogAnnotation(e.Dir, pluginsRoot, meta); ann != "" {
 		return ann

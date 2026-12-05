@@ -44,9 +44,9 @@ func Filter(entries []Entry, opts ListOpts, enabled, disabled, active map[string
 	return out
 }
 
-// BuildRows attaches status and list Source labels (catalog / git pin / source).
-// Removed kill-list annotation stays empty (live catalog fetch leftover).
-func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata) []Row {
+// BuildRows attaches status, Source labels (catalog / git pin / source), and
+// fixture-only Removed kill-list reasons (no live catalog fetch).
+func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata, removed []RemovedEntry) []Row {
 	rows := make([]Row, 0, len(entries))
 	for _, e := range entries {
 		rows = append(rows, Row{
@@ -55,7 +55,7 @@ func BuildRows(entries []Entry, enabled, disabled, active map[string]struct{}, p
 			Version:     e.Version,
 			Description: e.Description,
 			Source:      SourceLabel(e, pluginsRoot, meta),
-			Removed:     "",
+			Removed:     RemovedAnnotation(e, pluginsRoot, meta, removed),
 		})
 	}
 	return rows
@@ -70,15 +70,17 @@ const FormatEmptyFilters = "No plugins matched the selected filters.\n"
 
 // Format renders official list output for the given opts.
 // When discovery yields zero entries, returns FormatEmptyInstalled even for --json/--plain
-// (official early-return before format branches). Rich table / provenance-class
-// sub-rows / removed kill-list stay leftover: the default (non-json/plain) path
-// uses compact plain lines plus the official footer tips.
+// (official early-return before format branches). Removed kill-list reasons come from
+// fixture HERMES_PLUGIN_CATALOG/removed.yaml and $HERMES_HOME/cache/plugin-catalog.json
+// only (no live fetch). Rich table provenance-class sub-rows stay leftover: the default
+// (non-json/plain) path uses compact plain lines, removed footers, then tip footers.
 func Format(all []Entry, opts ListOpts, enabled, disabled, active map[string]struct{}, pluginsRoot string, meta InstallMetadata) string {
 	if len(all) == 0 {
 		return FormatEmptyInstalled
 	}
 	filtered := Filter(all, opts, enabled, disabled, active, pluginsRoot)
-	rows := BuildRows(filtered, enabled, disabled, active, pluginsRoot, meta)
+	removed := LoadRemovedEntries(homeFromPluginsRoot(pluginsRoot))
+	rows := BuildRows(filtered, enabled, disabled, active, pluginsRoot, meta, removed)
 	if opts.JSON {
 		b, err := json.MarshalIndent(rows, "", "  ")
 		if err != nil {
@@ -92,7 +94,7 @@ func Format(all []Entry, opts ListOpts, enabled, disabled, active map[string]str
 	if len(filtered) == 0 {
 		return FormatEmptyFilters
 	}
-	return formatPlain(rows) + defaultFooters()
+	return formatPlain(rows) + FormatRemovedFooters(rows) + defaultFooters()
 }
 
 func formatPlain(rows []Row) string {

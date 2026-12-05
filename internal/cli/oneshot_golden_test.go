@@ -29,6 +29,7 @@ func oneshotHome(t *testing.T) string {
 	home := t.TempDir()
 	t.Setenv("HERMES_HOME", home)
 	t.Setenv("HERMES_BUNDLED_PLUGINS", "")
+	t.Setenv("HERMES_PLUGIN_CATALOG", "")
 	t.Setenv("PYTHONPATH", "")
 	t.Setenv("VIRTUAL_ENV", "")
 	t.Setenv("HOME", filepath.Join(home, "uh"))
