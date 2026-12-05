@@ -64,7 +64,6 @@ func TestKanbanMutatingVerbsStayUnimplemented(t *testing.T) {
 		{"kanban", "boards", "create", "testonly-x"},
 		{"kanban", "boards", "switch", "testonly-x"},
 		{"kanban", "boards", "rm", "testonly-x"},
-		{"kanban", "list"},
 		{"kanban", "init"},
 	} {
 		code, so, se := run(args...)
