@@ -12,6 +12,7 @@ func init() {
 	Register("kanban boards", cmdKanbanBoardsList)
 	Register("kanban boards show", cmdKanbanBoardsShow)
 	Register("kanban list", cmdKanbanList)
+	Register("kanban show", cmdKanbanShow)
 }
 
 func cmdKanbanBoardsList(c *Ctx) int {
@@ -49,5 +50,29 @@ func cmdKanbanList(c *Ctx) int {
 		return 1
 	}
 	fmt.Fprint(c.Stdout, kanban.FormatTaskList(tasks, opts))
+	return 0
+}
+
+func cmdKanbanShow(c *Ctx) int {
+	id := strArg(c, "task_id")
+	opts := kanban.ShowTaskOpts{
+		JSON:      boolArg(c, "json"),
+		StateType: strArg(c, "state_type"),
+		StateName: strArg(c, "state_name"),
+	}
+	if msg := kanban.ValidateRunState(opts.StateType, opts.StateName); msg != "" {
+		fmt.Fprintln(c.Stderr, msg)
+		return 2
+	}
+	s, ok := kanban.GetTaskShow(id, opts)
+	if !ok {
+		fmt.Fprint(c.Stderr, kanban.FormatTaskShowNotFound(id))
+		return 1
+	}
+	if opts.JSON {
+		fmt.Fprint(c.Stdout, kanban.FormatTaskShowJSON(*s))
+		return 0
+	}
+	fmt.Fprint(c.Stdout, kanban.FormatTaskShow(*s))
 	return 0
 }
