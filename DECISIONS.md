@@ -205,6 +205,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D195 | P13l (informal long-tail) ports read-only **config_keys / settings-vs-schema / load-order** helpers (`ConfigKeyPath`, `ManifestConfigKeys`, `ValidateConfigSchemaSettings`, `ResolvePluginLoadOrder`, `ParsePluginDep`). Advisory only — no enable/install/import. |
 | D196 | P13m (informal long-tail) ports read-only **manifest kind / requires_hermes error** helpers (`DetectKindFromSource`, `ManifestKind`, `NormalizePluginKind`, `RequiresHermesError`, `EnvNameList`, `ManifestKey`). Source-text scan only — no import / no real-home version probe. |
 | D197 | P13n (informal long-tail) ports read-only **plugin settings/state key helpers** (`PluginRelativeSegments`, `NestedPluginValue`/`Mapping`, `PluginSettingsEntry`, `ValidatePluginStateKey`, `PluginDataNamespaceName`). Validation/naming only — no save_plugin_setting / no mkdir plugin-data / no load_config. |
+| D198 | P13o (informal long-tail) ports read-only **activation/reload hint typography** + `_repo_name_from_url` / desktop folder naming (`GatewayReloadHint`, `DependencyRestartHint`, `ActivationHint`, `RepoNameFromURL`, `DesktopFolderName`). No gateway probe / no activate / no git. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -246,3 +247,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - `show` settings-key gate now shares `PluginRelativeSegments`.
 - No config write, no PLUGIN_DATA mkdir, no consent UI.
 - Evidence: `p13n_settings_state_test.go`, `p13n_settings_state_load_test.go`.
+
+### D198 — P13o: activation/reload hints + repo/desktop naming (2026-12-06)
+- Ported official `gateway_reload_hint` / `dependency_restart_hint` / `activation_hint`
+  as pure helpers over fixture maps (gatewayPresent / installedInSelectedEnv injected;
+  no pid/service/env probe).
+- Ported `_repo_name_from_url` / `_desktop_folder_name` naming helpers (no git/clone).
+- Evidence: `p13o_activation_hints_test.go`, `p13o_activation_hints_load_test.go`.
