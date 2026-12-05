@@ -213,6 +213,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D203 | P13t (informal long-tail) ports read-only **detect_components / yaml agent-payload / inspect failure shape** + TriStateFlag/AskYes; CLI exit-70 automation for doctor/remove/config/pack/check-updates/auto-update/idle-tasks. No inspect clone / no install. |
 | D204 | P13u (informal long-tail) ports read-only **plugins settings display helpers** (`HumanizeKey`, `DisplayValue`, `SettingsFieldRow`, `MissingRequiredLabels`, `ParseJSONSettingValue`, `SettingsFieldType`, `SecretEnvName`). Secrets never echoed — only set/not set. No config write / no editor UI. |
 | D205 | P13v (informal long-tail) ports read-only **plugin pack parse/validate** (`ParsePack`, `ValidateConfigSeed`, forbidden/secret key gates, non-https URL refuse). Text fixtures only — no https fetch / no pack install. |
+| D206 | P13w (informal long-tail) ports read-only **pack review/resolve helpers** (`SourceToRepoSubdir`, `ResolvePackPlugins` against fixture catalog, `PackReviewLines`, provenance export entry/warnings). No live catalog fetch / no pack install. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -320,3 +321,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Secret-shaped keys refused by key name only (messages name the key, never a value).
 - No `load_pack` network fetch, no pack install/export write path.
 - Evidence: `p13v_plugin_packs_test.go`, `p13v_plugin_packs_load_test.go`.
+
+### D206 — P13w: pack review lines + fixture catalog resolve (2026-12-06)
+- Ported official `_source_to_repo_subdir`, `resolve_pack_plugins` (fixture catalog
+  map only), and `render_pack_review` as plain-text `PackReviewLines`.
+- Provenance export entry/warning typography from fixture metadata fields
+  (no home scan / no load_config / no network).
+- Evidence: `p13w_pack_review_test.go`, `p13w_pack_review_load_test.go`.
