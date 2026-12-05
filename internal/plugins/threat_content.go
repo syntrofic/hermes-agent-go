@@ -74,9 +74,9 @@ func ThreatCompileErrors() []string {
 	return append([]string{}, compileThreatErrs...)
 }
 
-// ScanPluginContent is the RE2-safe critical/high content-threat subset of
-// official scan_file for plugins (skill=false). Findings never carry match text;
-// File is kept internally for dedupe but summaries report pattern ids only.
+// ScanPluginContent is official scan_file content threats for plugins (skill=false):
+// RE2-safe critical/high patterns plus official lookahead patterns via regexp2
+// (same upstream pattern text). Findings never carry match text; ids only.
 func ScanPluginContent(pluginDir string) []ScanFinding {
 	patterns := compiledContentThreats()
 	var findings []ScanFinding
@@ -127,6 +127,7 @@ func ScanPluginContent(pluginDir string) []ScanFinding {
 		text := strings.TrimPrefix(string(data), "\ufeff")
 		lines := strings.Split(text, "\n")
 		seen := map[string]bool{} // pattern_id only for report dedupe across lines
+		lookahead := compiledContentThreatsLookahead()
 		for _, line := range lines {
 			for _, p := range patterns {
 				if isCode && codeExemptPatternIDs[p.id] {
@@ -139,8 +140,7 @@ func ScanPluginContent(pluginDir string) []ScanFinding {
 				if rem, ok := contentSeverityRemap[p.id]; ok {
 					sev = rem
 				}
-				// medium after remap is informational for verdict (safe) — still record for completeness? Official still adds finding. Keep it.
-				key := p.id // dedupe by id for our subset reports (official is per line; we only surface ids)
+				key := p.id // dedupe by id; summaries never echo match text
 				if seen[key] {
 					continue
 				}
@@ -149,8 +149,31 @@ func ScanPluginContent(pluginDir string) []ScanFinding {
 					PatternID:   p.id,
 					Severity:    sev,
 					Category:    p.category,
-					File:        "", // never echo path in reports
-					Description: "", // never echo match/description with possible secrets
+					File:        "",
+					Description: "",
+				})
+			}
+			for _, p := range lookahead {
+				if isCode && codeExemptPatternIDs[p.id] {
+					continue
+				}
+				if !lookaheadMatch(p.re, line) {
+					continue
+				}
+				sev := p.severity
+				if rem, ok := contentSeverityRemap[p.id]; ok {
+					sev = rem
+				}
+				if seen[p.id] {
+					continue
+				}
+				seen[p.id] = true
+				findings = append(findings, ScanFinding{
+					PatternID:   p.id,
+					Severity:    sev,
+					Category:    p.category,
+					File:        "",
+					Description: "",
 				})
 			}
 		}
