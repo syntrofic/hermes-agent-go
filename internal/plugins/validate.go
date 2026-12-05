@@ -81,8 +81,9 @@ func (r *ValidationReport) ToDict() map[string]any {
 
 // ValidatePluginDir is a static-only subset of official validate_plugin_dir:
 // reads fixture plugin path (manifest + source audit), never imports plugin
-// code, never installs deps, never writes. Capability probe / security scan /
-// oauth deep admission leftover; python-deps + language packs + desktop + core-override (incl. param helpers) static-checked.
+// code, never installs deps, never writes. Capability probe / oauth deep
+// admission leftover; security scan, python-deps, language packs, desktop,
+// core-override, and declared built-in tool collisions static-checked.
 func ValidatePluginDir(pluginDir string) *ValidationReport {
 	report := &ValidationReport{}
 	pluginDir = filepath.Clean(strings.TrimSpace(pluginDir))
@@ -133,12 +134,12 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 	checkPythonDependencies(report, pluginDir, manifest)
 
 	report.warn("capability probe skipped (static validate; plugin code is not imported)")
+	checkBuiltinCollisions(report, manifest)
 	checkPrivateImports(report, pluginDir)
 	checkSecurityScan(report, pluginDir)
 	checkLanguagePacks(report, pluginDir, manifest)
 	checkDesktopSurface(report, pluginDir)
 	checkCoreOverride(report, pluginDir)
-	report.warn("lookahead content-pattern checks leftover")
 
 	iso := AuditPluginDir(pluginDir)
 	report.Isolation = map[string]any{
@@ -152,7 +153,8 @@ func ValidatePluginDir(pluginDir string) *ValidationReport {
 }
 
 func validatePortableStatic(report *ValidationReport, pluginDir string) *ValidationReport {
-	// Portable plugin.json: parse name only (full Agent Plugins loader leftover).
+	// Portable plugin.json: name + hermes config_schema + security/desktop (MCP server
+	// trust/costs/availability via full Agent Plugins loader leftover).
 	m, ok := loadJSONManifest(filepath.Join(pluginDir, "plugin.json"))
 	if !ok || m == nil {
 		report.add("portable manifest", false, "plugin.json failed validation: unreadable")
@@ -165,7 +167,9 @@ func validatePortableStatic(report *ValidationReport, pluginDir string) *Validat
 	} else {
 		report.add("manifest fields", false, "plugin.json missing required 'name'")
 	}
-	checkConfigSpec(report, map[string]any{"config_schema": m["config_schema"]})
+	checkConfigSpec(report, map[string]any{"config_schema": portableHermesConfigSchema(m)})
+	checkSecurityScan(report, pluginDir)
+	checkDesktopSurface(report, pluginDir)
 	iso := AuditPluginDir(pluginDir)
 	report.Isolation = map[string]any{
 		"verdict": iso.Verdict, "host_ready": iso.HostReady(),
