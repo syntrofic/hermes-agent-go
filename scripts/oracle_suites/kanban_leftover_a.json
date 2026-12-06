@@ -1,0 +1,224 @@
+{
+ "cases": [
+  {
+   "name": "bare_and_daemon",
+   "copy": {},
+   "setup": [],
+   "stderr": true,
+   "scrub": [],
+   "watch": [],
+   "steps": [
+    {
+     "argv": [
+      "kanban"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "daemon"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "daemon",
+      "--interval",
+      "5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "assignees_and_set_model",
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nc = sqlite3.connect('kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nrows = [\n ('t_lef0001', 'Ready One', 'alice', 'ready'),\n ('t_lef0002', 'Todo Two', 'bob', 'todo'),\n ('t_lef0003', 'Done Three', 'alice', 'done'),\n ('t_lef0004', 'Archived', 'ghost', 'archived'),\n]\nfor tid, title, who, st in rows:\n    c.execute(\n        \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) \"\n        \"VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n        (tid, title, who, st, now, 'local-only'),\n    )\n# profile dirs: default root exists via HERMES_HOME; add alice on disk\nroot = pathlib.Path(os.environ['HERMES_HOME'])\n(root / 'profiles' / 'alice').mkdir(parents=True)\n(root / 'profiles' / 'alice' / 'config.yaml').write_text('model:\\n  default: TESTONLY\\n')\nc.commit(); c.close()\nPY"
+   ],
+   "stderr": true,
+   "scrub": [],
+   "watch": [
+    "sql:kanban.db|SELECT id, model_override, provider_override FROM tasks WHERE id IN ('t_lef0001','t_lef0002','t_lef0004') ORDER BY id",
+    "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind = 'model_override_set' ORDER BY id"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "assignees"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "assignees",
+      "--json"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_lef0001",
+      "gpt-test"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_lef0001",
+      "claude-x",
+      "--provider",
+      "anthropic"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_lef0001",
+      "none"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_lef0002",
+      "m"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_nope",
+      "m"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_lef0004",
+      "m"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "set-model",
+      "t_lef0001",
+      "none",
+      "--provider",
+      "anthropic"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "notify_roundtrip",
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path('_schema.sql').read_text()\nc = sqlite3.connect('kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) \"\n    \"VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n    ('t_ntf0001', 'Notify Me', 'alice', 'ready', now, 'local-only'),\n)\nc.execute(\n    \"INSERT INTO task_events (task_id, kind, payload, created_at) VALUES (?,?,?,?)\",\n    ('t_ntf0001', 'created', None, now),\n)\nc.commit(); c.close()\nPY"
+   ],
+   "stderr": true,
+   "scrub": [
+    "\"created_at\": \\d+"
+   ],
+   "watch": [
+    "sql:kanban.db|SELECT task_id, platform, chat_id, thread_id, chat_type, delivery_mode, notifier_profile, last_event_id FROM kanban_notify_subs ORDER BY platform, chat_id, thread_id"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "notify-list",
+      "t_ntf0001"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-subscribe",
+      "t_ntf0001",
+      "--platform",
+      "telegram",
+      "--chat-id",
+      "111",
+      "--thread-id",
+      "topic-9",
+      "--notifier-profile",
+      "ops"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-list",
+      "t_ntf0001"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-list",
+      "t_ntf0001",
+      "--json"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-subscribe",
+      "t_nope",
+      "--platform",
+      "telegram",
+      "--chat-id",
+      "1",
+      "--thread-id",
+      "t"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-unsubscribe",
+      "t_ntf0001",
+      "--platform",
+      "telegram",
+      "--chat-id",
+      "111",
+      "--thread-id",
+      "topic-9"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-list",
+      "t_ntf0001"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "notify-unsubscribe",
+      "t_ntf0001",
+      "--platform",
+      "telegram",
+      "--chat-id",
+      "111",
+      "--thread-id",
+      "topic-9"
+     ]
+    }
+   ]
+  }
+ ]
+}
