@@ -470,11 +470,21 @@ func resolvePluginSkill(name, filePath string, env Env) (served string, localCat
 	}
 	qualified := namespace + ":" + bare
 	md := plugins.FindPluginSkillMD(qualified, homeDir)
+	if md == "" {
+		// Official lazy-loads the active memory provider into the PM; we only pick up
+		// filesystem skills under that provider (no Python import).
+		if plugins.ActiveMemoryProvider(homeDir) == namespace || plugins.MemoryProviderNamespaceExists(namespace, homeDir) {
+			md = plugins.FindMemoryProviderSkillMD(namespace, bare, homeDir)
+		}
+	}
 	if md != "" {
 		return servePluginSkill(md, namespace, bare, filePath, env), ""
 	}
-	if plugins.PluginNamespaceExists(namespace, homeDir) {
+	if plugins.PluginNamespaceExists(namespace, homeDir) || plugins.MemoryProviderNamespaceExists(namespace, homeDir) {
 		avail := plugins.ListPluginSkillBares(namespace, homeDir)
+		if len(avail) == 0 {
+			avail = plugins.ListMemoryProviderSkillBares(namespace, homeDir)
+		}
 		availQ := make([]any, 0, len(avail))
 		for _, s := range avail {
 			availQ = append(availQ, namespace+":"+s)

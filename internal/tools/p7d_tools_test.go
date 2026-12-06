@@ -310,3 +310,24 @@ func TestSkillViewPluginQualified(t *testing.T) {
 		t.Fatalf("manage colon name: %s", got)
 	}
 }
+
+func TestSkillViewMemoryProviderFilesystemLazy(t *testing.T) {
+	env := p5env(t)
+	// memory.provider = memplug; skills under user plugins/memplug/skills (no Python load)
+	os.WriteFile(filepath.Join(env.HermesHome, "config.yaml"), []byte("memory:\n  provider: memplug\n"), 0o644)
+	dir := filepath.Join(env.HermesHome, "plugins", "memplug", "skills", "recall")
+	os.MkdirAll(dir, 0o755)
+	os.WriteFile(filepath.Join(dir, "SKILL.md"), []byte("---\nname: recall\ndescription: TESTONLY memory skill\n---\n\n# Recall\n"), 0o644)
+
+	got := SkillView(map[string]any{"name": "memplug:recall"}, env)
+	m := asMap(t, got)
+	if m["success"] != true {
+		t.Fatalf("memory provider fs skill: %s", got)
+	}
+	if m["name"] != "memplug:recall" {
+		t.Fatalf("name: %s", got)
+	}
+	if !strings.Contains(fmt.Sprint(m["content"]), "Recall") {
+		t.Fatalf("content: %s", got)
+	}
+}

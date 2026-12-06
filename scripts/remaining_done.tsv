@@ -156,4 +156,4 @@ kanban archive	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanb
 kanban request-review	D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 kanban request-changes	D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 kanban reopen-review	D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
-plugin:skill	D-04-G0: plugins.FindPluginSkillMD + SkillView resolve/fallthrough (TestSkillViewPluginQualified); manage colon→validateSkillName
+plugin:skill	D-04-G0: FindPluginSkillMD + memory FS lazy (TestSkillViewMemoryProviderFilesystemLazy); live PM register() deferred (needs Python)
