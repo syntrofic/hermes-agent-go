@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -578,7 +579,11 @@ func guardedTx(tx *sql.Tx, ids []string) (bool, error) {
 
 // retireSessionsTx is the deletion fence (retirement.retire_sessions) for permanent deletes.
 // Terminal admission/worker receipts refuse with official reasons when still live.
-func retireSessionsTx(tx *sql.Tx, ids []string) error {
+func retireSessionsTx(tx *sql.Tx, ids []string) error { return retireSessionsExpiringTx(tx, ids, nil) }
+
+// retireSessionsExpiringTx is retire_sessions(expiring=...): an id in expiring (a housekeeping
+// sweep's) gets a marker that ages out at the retry horizon instead of a permanent one.
+func retireSessionsExpiringTx(tx *sql.Tx, ids []string, expiring map[string]bool) error {
 	for _, sid := range ids {
 		states := map[string]bool{}
 		for _, q := range []string{
@@ -613,6 +618,17 @@ func retireSessionsTx(tx *sql.Tx, ids []string) error {
 	}
 	now := float64(time.Now().UnixNano()) / 1e9
 	for _, sid := range ids {
+		if expiring[sid] {
+			val := fmt.Sprintf(`{"retired_at": %s, "own": true, "expires": true}`, strconv.FormatFloat(now, 'g', -1, 64))
+			if _, err := tx.Exec(`INSERT INTO state_meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE `+
+				`SET value=excluded.value WHERE json_valid(state_meta.value) `+
+				`AND json_extract(state_meta.value, '$.expires')`, retiredPrefix+sid, val); err != nil {
+				return err
+			}
+			tx.Exec(`DELETE FROM state_meta WHERE key = ?`, "gateway.api.settings.v1."+sid)
+			tx.Exec(`DELETE FROM state_meta WHERE key = ?`, viewerClosePrefix+sid)
+			continue
+		}
 		val, _ := json.Marshal(map[string]any{"retired_at": now, "own": true})
 		if _, err := tx.Exec(`INSERT INTO state_meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=CASE `+
 			`WHEN NOT json_valid(state_meta.value) THEN json_remove(excluded.value, '$.own') `+
@@ -696,6 +712,12 @@ func retireTerminalReceiptsTx(tx *sql.Tx, sid string) error {
 	for _, a := range adms {
 		b, _ := json.Marshal(a.m)
 		if _, err := tx.Exec(`INSERT INTO state_meta(key,value) VALUES(?,?)`, "gateway.terminal_admission.v1."+a.id, string(b)); err != nil {
+			return err
+		}
+		pr, _ := a.m["principal_id"].(string)
+		req, _ := a.m["request_id"].(string)
+		idv, _ := json.Marshal(a.id)
+		if _, err := tx.Exec(`INSERT INTO state_meta(key,value) VALUES(?,?)`, terminalIdentityKey(pr, sid, req), string(idv)); err != nil {
 			return err
 		}
 	}

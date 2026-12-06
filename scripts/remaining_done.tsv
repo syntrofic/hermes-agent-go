@@ -24,3 +24,5 @@ bundles show	D295: testdata/golden/oracle/bundles.json (TestBundlesMatchOfficial
 bundles create	D295: testdata/golden/oracle/bundles.json (TestBundlesMatchOfficial)
 bundles delete	D295: testdata/golden/oracle/bundles.json (TestBundlesMatchOfficial)
 bundles reload	D295: testdata/golden/oracle/bundles.json (TestBundlesMatchOfficial)
+sessions prune	D296: testdata/golden/sessions_prune (TestSessionsPruneArchiveMatchOfficial)
+sessions archive	D296: testdata/golden/sessions_prune (TestSessionsPruneArchiveMatchOfficial)
