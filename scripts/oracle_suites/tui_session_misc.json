@@ -1,0 +1,21 @@
+{"cases": [
+ {"name": "missing_session_guards",
+  "requests": [
+    {"method": "session.status"},
+    {"method": "session.status", "params": {"session_id": "missing"}},
+    {"method": "session.history", "params": {"session_id": "missing"}},
+    {"method": "session.save", "params": {"session_id": "missing"}},
+    {"method": "session.activate", "params": {"session_id": "missing"}},
+    {"method": "session.undo", "params": {"session_id": "missing"}},
+    {"method": "session.cwd.set", "params": {"session_id": "missing"}},
+    {"method": "session.cwd.set", "params": {"session_id": "missing", "cwd": "/tmp"}},
+    {"method": "session.branch", "params": {"session_id": "missing"}},
+    {"method": "session.branch_whole", "params": {"session_id": "missing"}},
+    {"method": "session.usage", "params": {"session_id": "missing"}},
+    {"method": "session.context_breakdown", "params": {"session_id": "missing"}},
+    {"method": "session.steer", "params": {"session_id": "missing"}},
+    {"method": "session.steer", "params": {"session_id": "missing", "text": "hi"}},
+    {"method": "session.redirect", "params": {"session_id": "missing"}},
+    {"method": "session.redirect", "params": {"session_id": "missing", "text": "hi"}}
+  ]}
+]}
