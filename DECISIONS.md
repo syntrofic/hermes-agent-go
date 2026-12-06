@@ -252,6 +252,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D242 | P15g (informal long-tail) ports **hooks doctor / test / revoke typography** over fixtures (mtime drift, smoke result lines, unknown-event) without spawn / FS / allowlist write; CLI stays exit 70. |
 | D243 | P15h (informal long-tail) expands **synthetic default-payload key coverage** (17 events; curator paths TESTONLY-) + remaining shell-hook **skip/evaluate log shapes** over fixtures (no spawn / no allowlist write / no path echo of secrets). |
 | D244 | P15i (informal long-tail) ports **consent-prompt typography** + consent gate / allowlist entry shape / revoke filter / script-path helper over fixtures (no TTY input / no allowlist write / no spawn); aligns revoke note with official wording. |
+| D245 | P15j (informal long-tail) ports **accept_for_launch / launch-consent keys** + **sync_from_config selection** (wanted / new-wire / stale / suspend-removal) over fixtures (no register / no allowlist write / no TTY). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -714,3 +715,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Fixed HooksRevokeNoteMessage to official "other running processes…restart" wording.
 - Evidence: `TestConsentPromptTypographyAndGate`, `TestAllowlistEntryRevokeScriptPathAndLogs`.
 - Next informal continues as **P15j** (not a formal PLAN stage).
+
+### D245 — P15j: launch-consent keys + sync selection (2026-12-06)
+- Ported ComputeLaunchConsentAdds / MergeLaunchConsentIntoAllowed /
+  PruneLaunchConsentNowSaved / PruneLaunchConsentNotConfigured.
+- Ported SelectSyncWantedSpecs, SelectNewWireSpecs, ComputeStaleRegistrationKeys,
+  ForgetHomeRegistrationKeys, SyncShouldSuspendRemoval, PlanShellHookSync,
+  RecordConsentFromConfigFixture. No manager wire / no FS write / no TTY.
+- Evidence: `TestLaunchConsentAndSyncSelection`, `TestPlanShellHookSyncAndRecordConsentFixture`.
+- Next informal continues as **P15k** (not a formal PLAN stage).
