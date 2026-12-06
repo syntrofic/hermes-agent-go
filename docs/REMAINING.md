@@ -12,13 +12,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G0 | 38 | 4 | 42 |
 | G1 | 151 | 54 | 205 |
 | G2 | 114 | 0 | 114 |
-| G3 | 73 | 5 | 78 |
+| G3 | 72 | 6 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| **All** | **588** | **67** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **109**. CLI leaves that still exit 70: **336**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -600,11 +600,10 @@ Official: `hermes_cli/subcommands/egress.py`. Verify: —. Go: paths without a h
 - [ ] `hermes egress status`
 - [ ] `hermes egress stop`
 
-### `hermes gateway` (14 left of 14)
+### `hermes gateway` (13 left of 14)
 Official: `hermes_cli/subcommands/gateway.py`, `hermes_cli/gateway.py`. Verify: `test_gateway.py`, `test_gateway_agent.py`, `test_gateway_agent_compress.py`, `test_gateway_agent_replay_gap.py` (+145). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes gateway`
-- [ ] `hermes gateway attach`
 - [ ] `hermes gateway enroll`
 - [ ] `hermes gateway ensure`
 - [ ] `hermes gateway install`
@@ -617,6 +616,7 @@ Official: `hermes_cli/subcommands/gateway.py`, `hermes_cli/gateway.py`. Verify: 
 - [ ] `hermes gateway stop`
 - [ ] `hermes gateway tickets`
 - [ ] `hermes gateway uninstall`
+- [x] `hermes gateway attach` — D-06-004: internal/gatewayattach Attach/Bootstrap + TestGatewayAttach* / TestAttach*
 
 ### `hermes login` (1 left of 1)
 Official: `hermes_cli/subcommands/login.py`. Verify: `test_login_backend_provenance.py`, `test_login_cli_command.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

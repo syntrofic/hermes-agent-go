@@ -101,7 +101,6 @@ func TestGatewayLifecycleCommandsStayExit70(t *testing.T) {
 		{"gateway", "uninstall"},
 		{"gateway", "setup"},
 		{"gateway", "ensure"},
-		{"gateway", "attach"},
 		{"gateway", "tickets", "--probe"},
 		{"gateway", "tickets", "--serve"},
 		{"gateway", "enroll"},
