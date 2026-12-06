@@ -1,0 +1,37 @@
+[
+ {
+  "name": "catalog_bare_miss",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "install",
+     "nosuch-catalog-plugin-xyz",
+     "--no-enable"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 1,
+    "stdout": "Error: 'nosuch-catalog-plugin-xyz' is not in the Hermes plugin catalog and is not a Git URL or \nowner/repo shorthand. Browse entries with `hermes plugins search`.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]
