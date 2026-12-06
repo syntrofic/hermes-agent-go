@@ -34,9 +34,6 @@ func cmdApprovals(c *Ctx) int {
 }
 
 func cmdApprovalsSuggest(c *Ctx) int {
-	// Full mining lands in a follow-up PR; refuse with a clear not-yet path
-	// only if we have no handler — but REMAINING forbids exit-70 stubs as done.
-	// Implement a minimal empty-history path that matches official when DB is empty.
 	return approvalsSuggest(c)
 }
 
@@ -143,18 +140,37 @@ func evaluateApprovalCommand(command, envType string) approvalVerdict {
 			"matches the hardline blocklist (never bypassable, blocked even under --yolo / approvals.mode=off)",
 			exitDeny)
 	}
+	// Sudo stdin guard — unconditional, like the hardline floor.
+	if blocked, desc := tools.CheckSudoStdinGuard(command); blocked {
+		return result("hardline-deny", strp(desc), "sudo stdin guard (unconditional block)", exitDeny)
+	}
 	if pat := matchUserDenyRule(command); pat != "" {
 		return result("user-deny", strp(pat),
 			"matches a user-defined approvals.deny rule in config.yaml (blocked even under --yolo / mode=off)",
 			exitDeny)
 	}
-	if approvalBypassActive() {
+	unread := tools.HardlineScanIncomplete(command)
+	bypass := approvalBypassActive()
+	if unread && bypass {
+		return result("scan-incomplete-deny", strp(tools.ScanIncompleteDescription),
+			"the hardline scan could not read the whole command, so only a human may approve "+
+				"it; --yolo / approvals.mode: off (like cron/-q/unattended contexts) refuse it",
+			exitDeny)
+	}
+	if bypass {
 		return result("allow", nil,
 			"approval bypass active (--yolo or approvals.mode: off); only hardline/deny rules would block",
 			exitAllow)
 	}
-	if matchPermanentAllowlist(command) {
+	if !unread && matchPermanentAllowlist(command) {
 		return result("allow", nil, "matches command_allowlist in config.yaml (permanently approved)", exitAllow)
+	}
+	if unread {
+		return result("ask-approval", strp(tools.ScanIncompleteDescription),
+			"the hardline scan could not read the whole command: the runtime asks a human "+
+				"once (no session/always scope; smart approval does not decide it) and refuses it "+
+				"where no human can answer (cron, -q, unattended platforms)",
+			exitAsk)
 	}
 	if v.Dangerous {
 		detail := fmt.Sprintf("matches a dangerous-command pattern; the runtime would raise an interactive approval prompt (pattern key: %q)", v.Desc)
@@ -173,8 +189,11 @@ func isIsolatedEnvType(envType string) bool {
 }
 
 func approvalBypassActive() bool {
-	if v := strings.TrimSpace(os.Getenv("HERMES_YOLO")); v == "1" || strings.EqualFold(v, "true") {
-		return true
+	for _, key := range []string{"HERMES_YOLO", "HERMES_YOLO_MODE"} {
+		v := strings.TrimSpace(os.Getenv(key))
+		if v == "1" || strings.EqualFold(v, "true") {
+			return true
+		}
 	}
 	cfg, err := config.Load(home.ConfigPath())
 	if err != nil || cfg == nil {
@@ -183,8 +202,16 @@ func approvalBypassActive() bool {
 	if raw, ok := cfg.Get("approvals"); ok {
 		if m, ok := raw.(*pyval.Map); ok {
 			if mode, ok := m.Get("mode"); ok {
-				if s, ok := mode.(string); ok && strings.EqualFold(strings.TrimSpace(s), "off") {
-					return true
+				switch v := mode.(type) {
+				case string:
+					if strings.EqualFold(strings.TrimSpace(v), "off") {
+						return true
+					}
+				case bool:
+					// YAML 1.1 loads `mode: off` as false.
+					if !v {
+						return true
+					}
 				}
 			}
 		}
