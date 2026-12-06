@@ -12,13 +12,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G0 | 38 | 4 | 42 |
 | G1 | 150 | 54 | 204 |
 | G2 | 114 | 0 | 114 |
-| G3 | 73 | 5 | 78 |
+| G3 | 71 | 7 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **591** | **63** | **654** |
+| **All** | **589** | **65** | **654** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **110**. CLI leaves that still exit 70: **335**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -677,11 +677,11 @@ Official: `hermes_cli/send_cmd.py`. Verify: `test_send_cmd.py`, `test_send_cmd_w
 
 - [ ] `hermes send`
 
-### `hermes slack` (2 left of 2)
+### `hermes slack` (0 left of 2)
 Official: `hermes_cli/subcommands/slack.py`. Verify: `test_slack_cli.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes slack`
-- [ ] `hermes slack manifest`
+- [x] `hermes slack` — D-06-005: testdata/golden/oracle/slack.json (TestSlackMatchOfficial)
+- [x] `hermes slack manifest` — D-06-005: testdata/golden/oracle/slack.json (TestSlackMatchOfficial)
 
 ### `hermes webapp` (1 left of 1)
 Official: `hermes_cli/subcommands/webapp.py`, `hermes_cli/webapp.py`. Verify: `test_webapp_access.py`, `test_webapp_access_ports.py`, `test_webapp_access_restart_failure.py`, `test_webapp_access_start_progress.py` (+32). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

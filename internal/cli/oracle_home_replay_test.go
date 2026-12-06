@@ -390,3 +390,5 @@ func oracleJSONMask(hh, spec string) any {
 	}
 	return map[string]any{"json": mask(data), "mode": fmt.Sprintf("0o%o", st.Mode().Perm())}
 }
+
+func TestSlackMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "slack.json") }
