@@ -6,6 +6,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/oauth"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -75,8 +76,7 @@ func Resolve(in Input) (Runtime, error) {
 	explicitURL := strings.TrimRight(strings.TrimSpace(in.BaseURL), "/")
 
 	if spec, ok := Lookup(requested); ok && spec.AuthType == AuthOAuth {
-		return Runtime{}, errf(CodeOAuth, spec.ID,
-			"%s: not implemented yet in hermes-agent-go (OAuth is deferred; see PARITY.md)", spec.ID)
+		return resolveOAuthProvider(spec, requested, model, explicitKey, explicitURL)
 	}
 
 	// Official expand_direct_api_alias: typed "openai" → custom + OPENAI_BASE_URL or api.openai.com/v1.
@@ -454,4 +454,51 @@ func containsDigit(s string) bool {
 		}
 	}
 	return false
+}
+
+// resolveOAuthProvider loads auth.json / provider OAuth state via internal/oauth
+// and returns a usable Runtime. Missing credentials keep CodeOAuth typography.
+func resolveOAuthProvider(spec Spec, requested, model, explicitKey, explicitURL string) (Runtime, error) {
+	if explicitKey != "" {
+		base := firstNonEmpty(explicitURL, oauthDefaultBase(spec.ID))
+		mode := spec.APIMode
+		return decorate(Runtime{
+			Provider: spec.ID, Requested: requested, APIMode: mode,
+			BaseURL: base, APIKey: explicitKey, Source: "explicit", Model: model,
+		})
+	}
+	creds, err := oauth.ResolveRuntimeCredentials(spec.ID, oauth.RuntimeOpts{})
+	if err != nil {
+		if ae, ok := err.(*oauth.AuthError); ok {
+			code := CodeOAuth
+			if ae.Code == "oauth_unimplemented" {
+				code = CodeOAuth
+			}
+			return Runtime{}, errf(code, spec.ID, "%s", ae.Message)
+		}
+		return Runtime{}, errf(CodeOAuth, spec.ID, "%s", err.Error())
+	}
+	base := firstNonEmpty(explicitURL, creds.BaseURL, oauthDefaultBase(spec.ID))
+	mode := firstNonEmpty(creds.APIMode, spec.APIMode)
+	return decorate(Runtime{
+		Provider: spec.ID, Requested: requested, APIMode: mode,
+		BaseURL: base, APIKey: creds.APIKey, Source: creds.Source, Model: model,
+	})
+}
+
+func oauthDefaultBase(id string) string {
+	switch id {
+	case "nous":
+		return oauth.DefaultNousInferenceURL
+	case "openai-codex":
+		return OpenAIAPIBaseURL
+	case "qwen-oauth":
+		return oauth.DefaultQwenBaseURL
+	case "xai-oauth":
+		return oauth.DefaultXaiOAuthBaseURL
+	case "minimax-oauth":
+		return oauth.MinimaxOAuthGlobalInference
+	default:
+		return ""
+	}
 }
