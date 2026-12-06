@@ -80,9 +80,9 @@ func TerminalSetupMethod() AuthMethod {
 	}
 }
 
-// NewInitializeResult returns official initialize typography for a process
-// with no resolved runtime provider (P10a does not advertise a provider
-// method; leftover).
+// NewInitializeResult returns official initialize typography. When a runtime
+// provider is resolved, official auth_methods lists it first, then the
+// always-advertised terminal setup method.
 func NewInitializeResult() InitializeResult {
 	return InitializeResult{
 		ProtocolVersion: ProtocolVersion,
@@ -99,7 +99,7 @@ func NewInitializeResult() InitializeResult {
 			Name:    AgentName,
 			Version: version.Version,
 		},
-		AuthMethods: []AuthMethod{TerminalSetupMethod()},
+		AuthMethods: authMethods(),
 	}
 }
 
@@ -168,6 +168,10 @@ func (s *stdioServer) handleLine(line []byte, w io.Writer) error {
 	}
 	if len(req.ID) == 0 {
 		// Official notifications have no id and no response.
+		// session/cancel is registered only as a notification in ACP 0.9.0.
+		if req.Method == "session/cancel" {
+			s.handleCancelNotification(req)
+		}
 		return nil
 	}
 	if req.JSONRPC != "2.0" || req.Method == "" {
@@ -190,8 +194,18 @@ func (s *stdioServer) handleLine(line []byte, w io.Writer) error {
 	if req.Method == "session/load" {
 		return s.handleLoad(req, w)
 	}
+	if req.Method == "authenticate" {
+		return s.handleAuthenticate(req, w)
+	}
+	if req.Method == "session/set_mode" {
+		return s.handleSetMode(req, w)
+	}
+	if req.Method == "session/set_model" {
+		return s.handleSetModel(req, w)
+	}
 	// Official unknown methods (including liveness probes ping/health/healthcheck)
-	// and leftover session/prompt, resume, fork, authenticate (no model dial).
+	// and leftover session/prompt, resume, fork. session/cancel is a notification
+	// (handled above when id is missing); a request with an id is method-not-found.
 	return writeRPC(w, req.ID, nil, &rpcError{
 		Code:    -32601,
 		Message: "Method not found",

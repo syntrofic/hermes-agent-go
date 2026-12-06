@@ -114,13 +114,25 @@ for g, desc, _ in GROUPS:
         w("### Partial flags that still exit 70 on registered handlers")
         w("Go: the handler exists but the named mode returns exit 70.\n")
         for pf in PARTIAL_FLAGS:
-            w(f"- [ ] partial `hermes {pf}`")
+            key = f"partial {pf}" if not pf.startswith("partial ") else pf
+            # remaining_done.tsv keys match the checkbox body after the mark:
+            # "partial `hermes acp --setup`" uses key "acp --setup" via PARTIAL_FLAGS
+            # plus prefix "partial hermes " in REMAINING; accept "acp --setup" or "partial hermes acp --setup".
+            ev = done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
+            if ev:
+                w(f"- [x] partial `hermes {pf}` — {ev}")
+            else:
+                w(f"- [ ] partial `hermes {pf}`")
         w("")
 w("## G4 — ACP and TUI gateway JSON-RPC\n")
 w("### ACP methods still `-32601`")
 w("Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_adapter/`. Needs the G0 agent loop.\n")
 for m in ["session/prompt", "session/resume", "session/fork", "authenticate", "session/cancel", "session/set_mode", "session/set_model"]:
-    w(f"- [ ] acp `{m}`")
+    key = f"acp {m}"
+    if key in done_ev:
+        w(f"- [x] acp `{m}` — {done_ev[key]}")
+    else:
+        w(f"- [ ] acp `{m}`")
 w("")
 try:
     srcm = set(re.findall(r'@method\("([a-z_.]+)"', "".join(open(f).read() for f in glob.glob(os.path.join(up, "tui_gateway/*.py")))))
