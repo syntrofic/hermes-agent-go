@@ -393,3 +393,4 @@ func oracleJSONMask(hh, spec string) any {
 func TestSkillsLocalStateMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_local.json") }
 func TestSkillsBundledOpsMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_bundled.json") }
 func TestSkillsUninstallMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_uninstall.json") }
+func TestSkillsAuditConfigMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_audit_config.json") }

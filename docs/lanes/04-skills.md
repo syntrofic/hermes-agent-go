@@ -29,3 +29,8 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
 - **D-04-106** (uninstall): `skills uninstall` with lock-path normalize/resolve guards
   (`NormalizeBundlePath` / `ResolveLockInstallPath`) matching official path-escape refusal.
   Oracle: `skills_uninstall.json`.
+
+- **D-04-107** (audit + config gate): `skills audit` / `audit --deep` via `internal/skills` guard
+  (RE2-safe THREAT_PATTERNS subset, format_scan_report / should_allow_install / trust resolve) and
+  AST deep-scan empty report; `skills config` non-TTY refuse matches official `_require_tty`.
+  Interactive curses checklist for config still stubbed on TTY. Oracle: `skills_audit_config.json`.
