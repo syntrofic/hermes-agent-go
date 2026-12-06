@@ -17,9 +17,12 @@ var (
 	ttsElevenLabsBase    string
 	ttsElevenLabsVoiceID string
 	ttsElevenLabsModelID string
+	ttsEdgeVoice         string
+	ttsEdgeWSSURL        string // injectable mock WS
 	ttsProviderOverride  string // injectable provider name for tests
 	ttsSynthesize        = tts.SynthesizeOpenAI
 	ttsSynthesizeEleven  = tts.SynthesizeElevenLabs
+	ttsSynthesizeEdge    = tts.SynthesizeEdge
 )
 
 func ttsErr(msg string) string {
@@ -140,6 +143,22 @@ func TextToSpeech(args map[string]any, env Env) string {
 	defer cancel()
 
 	switch provider {
+	case "edge":
+		voice := ttsEdgeVoice
+		if voice == "" {
+			voice = strings.TrimSpace(os.Getenv("EDGE_TTS_VOICE"))
+		}
+		wss := ttsEdgeWSSURL
+		path, err := ttsSynthesizeEdge(ctx, text, outputPath, tts.EdgeOpts{
+			Voice: voice, Rate: tts.EdgeRateFromSpeed(speed), WSSURL: wss,
+		})
+		if err != nil {
+			return ttsErr("TTS generation failed: " + err.Error())
+		}
+		return officialJSON(map[string]any{
+			"success": true, "file_path": path, "file_paths": []string{path},
+			"provider": "edge", "voice_compatible": true, "chunk_count": 1,
+		})
 	case "elevenlabs":
 		key := elevenLabsAPIKey()
 		if key == "" {
@@ -202,11 +221,15 @@ func resolveTTSProvider() string {
 			return v
 		}
 	}
-	// Prefer ElevenLabs when only that key is present (official default remains edge, leftover).
+	// Prefer ElevenLabs when only that key is present.
 	if elevenLabsAPIKey() != "" && ttsAPIKey() == "" {
 		return "elevenlabs"
 	}
-	return "openai"
+	if ttsAPIKey() != "" {
+		return "openai"
+	}
+	// Official default provider is edge (free, no key).
+	return "edge"
 }
 
 func elevenLabsAPIKey() string {
