@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -23,10 +24,13 @@ import (
 // empty layer (official behavior when the tree is missing). A relative value resolves against the
 // process cwd at call time, as official Path(override) does.
 
+const NoBundledSkillsMarker = ".no-bundled-skills"
 
 // EssentialSkills is official ESSENTIAL_SKILLS.
 var EssentialSkills = map[string]bool{essentialSkillName: true}
 
+func BundledSkillsDir() string  { return strings.TrimSpace(os.Getenv("HERMES_BUNDLED_SKILLS")) }
+func OptionalSkillsDir() string { return strings.TrimSpace(os.Getenv("HERMES_OPTIONAL_SKILLS")) }
 func ManifestPath() string      { return filepath.Join(SkillsDir(), ".bundled_manifest") }
 
 func exists(p string) bool { _, err := os.Stat(p); return p != "" && err == nil }
@@ -505,6 +509,13 @@ func externalSkillIndex() map[string]bool {
 // ---- sync_skills ----
 
 // SyncResult is official sync_skills' result dict.
+type SyncResult struct {
+	Copied, Updated, UserModified, Cleaned, Suppressed, Relocated, ShadowedByExternal []string
+	Skipped, TotalBundled                                                             int
+	OptionalBackfilled                                                                []string
+	SkippedOptOut                                                                     bool
+}
+
 type syncState struct {
 	manifest    map[string]string
 	say         func(string)
@@ -514,7 +525,102 @@ type syncState struct {
 }
 
 // SyncSkills is official sync_skills(quiet). say receives each progress line (nil = quiet).
-
+func SyncSkills(say func(string)) SyncResult {
+	if say == nil {
+		say = func(string) {}
+	}
+	res := SyncResult{}
+	essentialOnly := exists(filepath.Join(home.Dir(), NoBundledSkillsMarker))
+	if essentialOnly {
+		say("  (profile opted out of bundled skills via .no-bundled-skills — seeding essential skills only)")
+	}
+	bundledDir := BundledSkillsDir()
+	if !exists(bundledDir) {
+		return SyncResult{}
+	}
+	os.MkdirAll(SkillsDir(), 0o777)
+	skillsList := DiscoverBundled(bundledDir)
+	if essentialOnly {
+		var keep []BundledSkill
+		for _, b := range skillsList {
+			if EssentialSkills[b.Name] {
+				keep = append(keep, b)
+			}
+		}
+		skillsList = keep
+	}
+	suppressed := ReadSuppressedNames()
+	external := externalSkillIndex()
+	st := &syncState{manifest: ReadManifest(), say: say, res: &res}
+	for _, b := range skillsList {
+		if suppressed[b.Name] && !EssentialSkills[b.Name] {
+			res.Suppressed = append(res.Suppressed, b.Name)
+			continue
+		}
+		dest := RelativeDest(b.Dir, bundledDir)
+		bh := DirHash(b.Dir, false)
+		recoverOrphanBackup(dest)
+		if _, in := st.manifest[b.Name]; !exists(dest) && in && st.recoverRenamed(b.Name, dest) {
+			res.Relocated = append(res.Relocated, b.Name)
+		}
+		_, inManifest := st.manifest[b.Name]
+		switch {
+		case external[b.Name]:
+			st.deferToExternal(b.Name, dest, bh)
+		case !inManifest:
+			st.installNew(b.Name, b.Dir, dest, bh)
+		case exists(dest):
+			st.updateExisting(b.Name, b.Dir, dest, bh)
+		default:
+			res.Skipped++
+		}
+	}
+	var removed []string
+	if !essentialOnly {
+		names := map[string]bool{}
+		for _, b := range skillsList {
+			names[b.Name] = true
+		}
+		for _, k := range sortedKeys(st.manifest) {
+			if !names[k] {
+				removed = append(removed, k)
+			}
+		}
+	}
+	present := map[string]bool{}
+	if len(removed) > 0 {
+		for _, md := range ActiveSkillMDs() {
+			present[ReadSkillName(md, filepath.Base(filepath.Dir(md)))] = true
+		}
+		archive := filepath.Join(SkillsDir(), ".archive")
+		if ents, err := os.ReadDir(archive); err == nil {
+			for _, e := range ents {
+				if isDir(filepath.Join(archive, e.Name())) {
+					present[e.Name()] = true
+				}
+			}
+		}
+	}
+	for _, n := range removed {
+		if !present[n] {
+			res.Cleaned = append(res.Cleaned, n)
+			delete(st.manifest, n)
+		}
+	}
+	var only map[string]bool
+	if essentialOnly {
+		only = map[string]bool{}
+		for _, b := range skillsList {
+			only[filepath.Dir(RelativeDest(b.Dir, bundledDir))] = true
+		}
+	}
+	seedCategoryDescriptions(bundledDir, only)
+	WriteManifest(st.manifest)
+	res.TotalBundled = len(skillsList)
+	res.OptionalBackfilled = BackfillOptionalProvenance(say)
+	res.SkippedOptOut = essentialOnly
+	return res
+}
 
 func recoverOrphanBackup(dest string) {
 	orphan := strings.TrimSuffix(dest, filepath.Ext(dest)) + ".bak"
