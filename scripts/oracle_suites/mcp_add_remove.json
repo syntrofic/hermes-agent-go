@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "add_missing_transport",
+      "stderr": false,
+      "steps": [{"argv": ["mcp", "add", "x"]}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "add_invalid_url",
+      "stderr": false,
+      "steps": [{"argv": ["mcp", "add", "bad", "--url", "ftp://mcp.example.test/v1"], "stdin": "n\n"}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "configure_requires_tty",
+      "stderr": true,
+      "steps": [{"argv": ["mcp", "configure", "x"]}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "remove_missing",
+      "stderr": false,
+      "steps": [{"argv": ["mcp", "remove", "nosuch"]}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "add_stdio_enable_all_then_list_remove",
+      "stderr": false,
+      "copy": {
+        "fixtures/echo_mcp_main.go": "internal/mcp/testdata/echo_server/main.go"
+      },
+      "setup": [
+        "mkdir -p <TMP>/echomod",
+        "printf '%s\\n' 'module ecomod' 'go 1.22' > <TMP>/echomod/go.mod",
+        "cp fixtures/echo_mcp_main.go <TMP>/echomod/main.go",
+        "go build -C <TMP>/echomod -o <TMP>/echo-fixture ."
+      ],
+      "steps": [
+        {"argv": ["mcp", "add", "echo", "--command", "<TMP>/echo-fixture"], "stdin": "\n"},
+        {"argv": ["mcp", "list"]},
+        {"argv": ["mcp", "remove", "echo"], "stdin": "\n"},
+        {"argv": ["mcp", "list"]}
+      ],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "add_stdio_connect_fail_decline_save",
+      "stderr": false,
+      "steps": [
+        {"argv": ["mcp", "add", "gone", "--command", "<TMP>/no-such-mcp-bin"], "stdin": "\n"}
+      ],
+      "watch": ["config.yaml"]
+    }
+  ]
+}

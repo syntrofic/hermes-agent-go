@@ -314,8 +314,10 @@ func TestMoaMatchOfficial(t *testing.T)                    { replayOracleHomeSui
 func TestSkinMatchOfficial(t *testing.T)                   { replayOracleHomeSuite(t, "skin.json") }
 func TestConfigSetUnsetWritesMatchOfficial(t *testing.T)   { replayOracleHomeSuite(t, "config_set.json") }
 func TestToolsListEnableDisableMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "tools.json") }
-func TestMemoryStatusMatchOfficial(t *testing.T)           { replayOracleHomeSuite(t, "memory_status.json") }
-func TestBundlesMatchOfficial(t *testing.T)                { replayOracleHomeSuite(t, "bundles.json") }
+
+func TestMcpAddRemoveMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "mcp_add_remove.json") }
+func TestMemoryStatusMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "memory_status.json") }
+func TestBundlesMatchOfficial(t *testing.T)      { replayOracleHomeSuite(t, "bundles.json") }
 
 // pyTempDir mirrors tempfile.TemporaryDirectory()'s "/tmp/tmpXXXXXXXX" so path lengths, and
 // therefore Rich wrapping of printed paths, match the recorded goldens.
