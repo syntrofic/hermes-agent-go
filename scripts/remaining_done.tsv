@@ -158,3 +158,4 @@ kanban notify-unsubscribe	D-02-010: testdata/golden/oracle/kanban_leftover_a.jso
 kanban swarm	D-02-011: testdata/golden/oracle/kanban_swarm.json (TestKanbanSwarmMatchOfficial)
 kanban tail	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
 kanban watch	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
+kanban dispatch	D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanbanDispatchMatchOfficial; empty/dry-run/skip/promote/default_assignee; real spawn deferred)
