@@ -31,6 +31,12 @@ type Env struct {
 	// quarantined). Tests inject a hook; production leaves this nil unless a
 	// scanner is later ported.
 	SkillQuarantine func(skillMD string) bool
+	// SubagentRunner runs delegate_task children. Nil → official "requires a parent agent context".
+	SubagentRunner SubagentRunner
+	// DelegateDepth is the parent's nesting depth (0 at top level).
+	DelegateDepth int
+	// MaxSpawnDepth caps nesting; 0 → default 2 (official default).
+	MaxSpawnDepth int
 }
 
 // MCPCaller is the optional MCP dispatch hook for tool_call.

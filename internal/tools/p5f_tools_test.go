@@ -1,6 +1,8 @@
 package tools
 
 import (
+	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -349,14 +351,14 @@ func TestDelegateTaskOfficialValidation(t *testing.T) {
 		t.Fatalf("short typography: %s", got)
 	}
 
-	// A single short goal is allowed (legacy form and one-entry batch).
+	// A single short goal is allowed; without SubagentRunner official refuses parent context.
 	got = DelegateTask(map[string]any{"goal": "Fix tests"}, env)
-	if !strings.Contains(got, "is not implemented yet") || !strings.Contains(got, "delegate_task") {
-		t.Fatalf("valid legacy goal should stay explicit not-implemented: %s", got)
+	if asMap(t, got)["error"] != "delegate_task requires a parent agent context." {
+		t.Fatalf("valid legacy goal without runner: %s", got)
 	}
 	got = DelegateTask(map[string]any{"tasks": []any{map[string]any{"goal": "Fix tests"}}}, env)
-	if !strings.Contains(got, "is not implemented yet") {
-		t.Fatalf("valid one-entry batch should stay explicit not-implemented: %s", got)
+	if asMap(t, got)["error"] != "delegate_task requires a parent agent context." {
+		t.Fatalf("valid one-entry batch without runner: %s", got)
 	}
 
 	var many []any
@@ -393,12 +395,40 @@ func TestDelegateTaskOfficialValidation(t *testing.T) {
 		t.Fatalf("json string typography: %s", got)
 	}
 
-	// Valid payload never invents a child summary.
+	// Valid payload without runner never invents a child summary.
 	got = DelegateTask(map[string]any{"tasks": []any{map[string]any{
 		"goal": "Write a concise summary of the repository layout.", "context": "Go port.",
 	}}}, env)
-	if got != NotImplementedResult("delegate_task") {
-		t.Fatalf("valid spawn stays not-implemented: %s", got)
+	if asMap(t, got)["error"] != "delegate_task requires a parent agent context." {
+		t.Fatalf("valid spawn without runner: %s", got)
+	}
+}
+
+func TestDelegateTaskSpawnWithRunner(t *testing.T) {
+	env := p5env(t)
+	env.SubagentRunner = func(ctx context.Context, task SubagentTask) SubagentResult {
+		if task.Goal == "" {
+			t.Fatal("empty goal")
+		}
+		return SubagentResult{
+			Summary: "TESTONLY-child-summary for " + task.Goal, Status: "completed",
+			ExitReason: "completed", APICalls: 1, DurationSeconds: 0.01, Model: "test-model",
+		}
+	}
+	got := DelegateTask(map[string]any{"tasks": []any{map[string]any{
+		"goal": "Write a concise summary of the repository layout.", "context": "Go port.",
+	}}}, env)
+	m := asMap(t, got)
+	if m["error"] != nil {
+		t.Fatalf("unexpected error: %s", got)
+	}
+	results, ok := m["results"].([]any)
+	if !ok || len(results) != 1 {
+		t.Fatalf("results: %s", got)
+	}
+	entry := results[0].(map[string]any)
+	if entry["status"] != "completed" || !strings.Contains(fmt.Sprint(entry["summary"]), "TESTONLY-child-summary") {
+		t.Fatalf("entry=%v", entry)
 	}
 }
 
