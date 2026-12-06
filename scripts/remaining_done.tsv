@@ -169,3 +169,4 @@ plugins pack show	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPlugin
 plugins pack install	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
 plugins pack consent/seed	D-04: InstallPackPlugins capability consent + SeedPluginConfig (unit: TestInstallPackPluginsSeedsAndConsentFailClosed)
 kanban specify	D-02-015: testdata/golden/oracle/kanban_specify.json (TestKanbanSpecifyMatchOfficial; validation + AuxiliaryClientUnavailable; success via unit mock)
+kanban decompose	D-02-016: testdata/golden/oracle/kanban_decompose.json (TestKanbanDecomposeMatchOfficial; validation + AuxiliaryClientUnavailable; fanout/single via unit mock)
