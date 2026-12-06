@@ -9,14 +9,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 38 | 4 | 42 |
+| G0 | 37 | 5 | 42 |
 | G1 | 151 | 54 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| **All** | **588** | **67** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -24,7 +24,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (13 left of 17)
+### Infrastructure items (12 left of 17)
 
 - [ ] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: internal/tools/terminal.go (foreground + tracked background, no PTY); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
@@ -34,7 +34,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
 - [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: `internal/provider/resolve.go:411` not implemented; verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: `internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred; verify: `tests/hermes_cli/test_auth*.py`
-- [ ] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: `internal/mcp/url.go:89` not implemented; verify: `tests/tools/test_mcp*.py`
+- [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
 - [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
 - [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
