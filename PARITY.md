@@ -1205,3 +1205,4 @@
 - [x] `bundles list|show|create|delete|reload` + Rich 表格/换行渲染 — D295，`TestBundlesMatchOfficial`（7 例，宽度 30/40/60/100）
 - [x] `sessions prune|archive`（含 `--never-active`）— D296，`TestSessionsPruneArchiveMatchOfficial`（29 例，含数据库快照；常驻网关 owner 路径与持有者扫描未移植）
 - [x] `cron runs|history` / `cron incidents` / `cron notepad` — D297，`TestCronLedgerMatchOfficial`（5 例 32 步）
+- [x] `checkpoints status|list|clear|clear-legacy` — D298，`TestCheckpointsMatchOfficial`（5 例；`prune` 待移植）

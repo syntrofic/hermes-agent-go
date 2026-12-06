@@ -29,3 +29,7 @@ sessions archive	D296: testdata/golden/sessions_prune (TestSessionsPruneArchiveM
 cron runs	D297: testdata/golden/oracle/cron_ledger.json (TestCronLedgerMatchOfficial)
 cron incidents	D297: testdata/golden/oracle/cron_ledger.json (TestCronLedgerMatchOfficial)
 cron notepad	D297: testdata/golden/oracle/cron_ledger.json (TestCronLedgerMatchOfficial)
+checkpoints status	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
+checkpoints list	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
+checkpoints clear	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
+checkpoints clear-legacy	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)

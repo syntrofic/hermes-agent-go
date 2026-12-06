@@ -58,6 +58,9 @@ for case in suite["cases"]:
                 c.execute(q)
             c.commit()
             c.close()
+        for cmd in case.get("setup", []):  # shell lines run in HERMES_HOME before the steps
+            subprocess.run(["sh", "-c", cmd], cwd=hh, check=True, env={"PATH": os.environ["PATH"], "HOME": home,
+                           "HERMES_HOME": hh, "TZ": "UTC", "LANG": "C.UTF-8"})
         scrub = case.get("scrub", [])
         steps = []
         for st in case["steps"]:
@@ -72,6 +75,6 @@ for case in suite["cases"]:
             if p.stderr.strip():
                 print(f"[{case['name']}] stderr: {p.stderr.strip()[:200]}", file=sys.stderr)
         out.append({"name": case["name"], "files": case.get("files", {}), "sql": case.get("sql", {}),
-                    "scrub": case.get("scrub", []), "watch": case.get("watch", []), "steps": steps})
+                    "scrub": case.get("scrub", []), "setup": case.get("setup", []), "watch": case.get("watch", []), "steps": steps})
 json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(out), "cases ->", OUT)

@@ -13,6 +13,7 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 - G1 `bundles list|show|create|delete|reload` + Rich text/table renderer (D295): `TestBundlesMatchOfficial` (7 cases, widths 30–100); safe_dump folds long scalars at 80.
 - G1 `sessions prune|archive` incl. `--never-active` (D296): `TestSessionsPruneArchiveMatchOfficial` (29 cases, DB snapshots).
 - G1 `cron runs|history`, `cron incidents`, `cron notepad` (D297): `TestCronLedgerMatchOfficial` (5 cases, 32 steps, SQLite seeds + query watches).
+- G1 `checkpoints status|list|clear|clear-legacy` (D298): `TestCheckpointsMatchOfficial` (5 cases incl. a real git store); `checkpoints prune` pending.
 
 ## Phase progress
 | Phase | State |

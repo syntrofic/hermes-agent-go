@@ -7,6 +7,7 @@ import (
 	"math/rand"
 	_ "modernc.org/sqlite"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -24,6 +25,7 @@ type oracleHomeCase struct {
 	Files map[string]string   `json:"files"`
 	SQL   map[string][]string `json:"sql"`
 	Scrub []string            `json:"scrub"`
+	Setup []string            `json:"setup"`
 	Watch []string            `json:"watch"`
 	Steps []struct {
 		Argv   []string          `json:"argv"`
@@ -148,6 +150,14 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				}
 				db.Close()
 			}
+			for _, line := range tc.Setup {
+				cmd := exec.Command("sh", "-c", line)
+				cmd.Dir = hh
+				cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + h, "HERMES_HOME=" + hh, "TZ=UTC", "LANG=C.UTF-8"}
+				if out, err := cmd.CombinedOutput(); err != nil {
+					t.Fatalf("setup %q: %v\n%s", line, err, out)
+				}
+			}
 			for i, st := range tc.Steps {
 				for k, v := range st.Env {
 					t.Setenv(k, v)
@@ -204,4 +214,5 @@ func pyTempDir(t *testing.T) string {
 		}
 	}
 }
-func TestCronLedgerMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "cron_ledger.json") }
+func TestCronLedgerMatchOfficial(t *testing.T)  { replayOracleHomeSuite(t, "cron_ledger.json") }
+func TestCheckpointsMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "checkpoints.json") }
