@@ -56,6 +56,8 @@ type Request struct {
 	Messages        []Message          `json:"messages"`
 	Model           string             `json:"model"`
 	ReasoningEffort string             `json:"reasoning_effort,omitempty"`
+	Temperature     *float64           `json:"temperature,omitempty"`
+	MaxTokens       *int               `json:"max_tokens,omitempty"`
 	Stream          bool               `json:"stream"`
 	StreamOptions   *StreamOptions     `json:"stream_options,omitempty"`
 	Tools           []tools.OpenAITool `json:"tools,omitempty"`
