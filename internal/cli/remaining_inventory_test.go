@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"fmt"
 	"os"
 	"sort"
 	"strings"
@@ -84,3 +85,113 @@ func TestRemainingListsEveryUnimplementedCLIPath(t *testing.T) {
 		}
 	}
 }
+
+// TestRemainingCountsConsistent re-counts docs/REMAINING.md: every checkbox
+// line is one unit, each "### … (N left of M)" header must match the lines
+// under it, and the summary table must match each "## Gn" group and the total.
+func TestRemainingCountsConsistent(t *testing.T) {
+	b, err := os.ReadFile("../../docs/REMAINING.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.Split(string(b), "\n")
+	type tally struct{ open, done int }
+	groups := map[string]*tally{}
+	var order []string
+	var group string
+	var sub *tally
+	var subHdr string
+	var subWant [2]int
+	checkSub := func() {
+		if sub != nil && (sub.open != subWant[0] || sub.open+sub.done != subWant[1]) {
+			t.Errorf("%s: header says %d left of %d, lines say %d left of %d", subHdr, subWant[0], subWant[1], sub.open, sub.open+sub.done)
+		}
+		sub = nil
+	}
+	table := map[string][3]int{}
+	for _, ln := range lines {
+		var g string
+		var o, d, tot int
+		if n, _ := fmtSscanf(ln, "| %s | %d | %d | %d |", &g, &o, &d, &tot); n == 4 {
+			table[g] = [3]int{o, d, tot}
+			continue
+		}
+		if n, _ := fmtSscanf(ln, "| **All** | **%d** | **%d** | **%d** |", &o, &d, &tot); n == 3 {
+			table["All"] = [3]int{o, d, tot}
+			continue
+		}
+		switch {
+		case strings.HasPrefix(ln, "## G"):
+			checkSub()
+			group = strings.Fields(ln)[1]
+			groups[group] = &tally{}
+			order = append(order, group)
+		case strings.HasPrefix(ln, "### "):
+			checkSub()
+			i := strings.LastIndex(ln, " (")
+			if i < 0 {
+				t.Errorf("section header without tally: %q", ln)
+				continue
+			}
+			var l, m int
+			if n, _ := fmtSscanf(ln[i:], " (%d left of %d)", &l, &m); n != 2 {
+				t.Errorf("section header without tally: %q", ln)
+				continue
+			}
+			sub, subHdr, subWant = &tally{}, ln, [2]int{l, m}
+		case strings.HasPrefix(ln, "- [ ] ") || strings.HasPrefix(ln, "- [x] "):
+			if group == "" {
+				t.Errorf("checkbox outside a group: %q", ln)
+				continue
+			}
+			if sub == nil {
+				t.Errorf("checkbox outside a ### section: %q", ln)
+			}
+			if ln[3] == ' ' {
+				groups[group].open++
+				if sub != nil {
+					sub.open++
+				}
+			} else {
+				groups[group].done++
+				if sub != nil {
+					sub.done++
+				}
+			}
+		}
+	}
+	checkSub()
+	var allO, allD int
+	for _, g := range order {
+		c := groups[g]
+		allO += c.open
+		allD += c.done
+		if got, ok := table[g]; !ok || got != [3]int{c.open, c.done, c.open + c.done} {
+			t.Errorf("table row %s = %v, lines say open %d done %d", g, got, c.open, c.done)
+		}
+	}
+	if got := table["All"]; got != [3]int{allO, allD, allO + allD} {
+		t.Errorf("table total = %v, lines say open %d done %d", got, allO, allD)
+	}
+	if len(order) == 0 || allO+allD == 0 {
+		t.Fatal("no groups parsed")
+	}
+	missing := 0
+	for _, r := range cliInventory(t) {
+		if strings.HasPrefix(r, "MISSING\t") {
+			missing++
+		}
+	}
+	listed := strings.Count(string(b), "\n- [ ] `hermes ")
+	i := strings.Index(string(b), "CLI leaves that still exit 70: **")
+	var stated int
+	if i < 0 {
+		t.Fatal("no exit-70 CLI leaf count in header")
+	}
+	fmtSscanf(string(b)[i:], "CLI leaves that still exit 70: **%d**", &stated)
+	if stated != missing || listed != missing {
+		t.Errorf("exit-70 CLI leaves: header %d, unchecked hermes lines %d, inventory %d", stated, listed, missing)
+	}
+}
+
+func fmtSscanf(s, f string, a ...any) (int, error) { return fmt.Sscanf(s, f, a...) }
