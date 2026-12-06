@@ -74,6 +74,7 @@ kanban unlink	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanba
 acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
+acp --setup-browser	D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp
 plugins config	D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
 plugins trust-update-url	D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
 skills	D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)

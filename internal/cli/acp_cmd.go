@@ -21,12 +21,10 @@ func cmdACP(c *Ctx) int {
 		return 0
 	}
 	if boolArg(c, "setup") {
-		fmt.Fprintln(c.Stderr, "hermes acp --setup: not implemented yet in hermes-agent-go (see PARITY.md)")
-		return 70
+		return cmdACPSetup(c)
 	}
 	if boolArg(c, "setup_browser") {
-		fmt.Fprintln(c.Stderr, "hermes acp --setup-browser: not implemented yet in hermes-agent-go (see PARITY.md)")
-		return 70
+		return cmdACPSetupBrowser(c)
 	}
 	if err := acp.Serve(c.Stdin, c.Stdout); err != nil {
 		fmt.Fprintln(c.Stderr, "hermes acp:", err)

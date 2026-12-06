@@ -10,13 +10,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 25 | 17 | 42 |
-| G1 | 107 | 98 | 205 |
+| G1 | 106 | 99 | 205 |
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 131 | 17 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **477** | **178** | **655** |
+| **All** | **476** | **179** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (15 left of 16)
+### Partial flags that still exit 70 on registered handlers (14 left of 16)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -395,10 +395,10 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes gateway status --full`
 - [ ] partial `hermes gateway status --system`
 - [ ] partial `hermes acp --setup`
-- [ ] partial `hermes acp --setup-browser`
+- [x] partial `hermes acp --setup-browser` — D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp
 - [ ] partial `hermes profile describe --auto`
 - [x] partial `hermes profile export (full force-redaction pipeline)` — D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
-- [ ] partial `hermes acp session/set_model live model catalog`
+- [ ] partial `acp session/set_model live model catalog`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 

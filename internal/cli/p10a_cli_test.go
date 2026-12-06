@@ -110,18 +110,6 @@ func TestACPVersionAndCheck(t *testing.T) {
 	}
 }
 
-func TestACPSetupStaysUnimplemented(t *testing.T) {
-	p9aHome(t)
-	code, so, se := run("acp", "--setup")
-	if code != 70 || so != "" || !strings.Contains(se, "hermes acp --setup: not implemented yet") {
-		t.Fatalf("setup exit %d stdout=%q stderr=%q", code, so, se)
-	}
-	code, so, se = run("acp", "--setup-browser")
-	if code != 70 || so != "" || !strings.Contains(se, "hermes acp --setup-browser: not implemented yet") {
-		t.Fatalf("setup-browser exit %d stdout=%q stderr=%q", code, so, se)
-	}
-}
-
 func TestACPInitializeViaStdio(t *testing.T) {
 	p9aHome(t)
 	req := `{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":1}}` + "\n"

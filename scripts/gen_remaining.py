@@ -27,8 +27,9 @@ GROUPS = [
 PARTIAL_FLAGS = ["sessions browse", "sessions export --format html", "sessions export --format trace",
     "insights (non-empty)", "logs -f", "cron resume --at", "cron resume --run-now", "status --deep",
     "gateway status --deep", "gateway status --full", "gateway status --system", "acp --setup", "acp --setup-browser", "profile describe --auto",
-    "profile export (full force-redaction pipeline)",
-    "acp session/set_model live model catalog"]
+    "profile export (full force-redaction pipeline)"]
+# Not a CLI flag; tracks the temporary local catalog behind session/set_model (lane 07).
+PARTIAL_NOTES = ["acp session/set_model live model catalog"]
 def group_of(top):
     for g, _, tops in GROUPS:
         if top in tops: return g
@@ -128,6 +129,12 @@ for g, desc, _ in GROUPS:
                 w(f"- [x] partial `hermes {pf}` — {ev}")
             else:
                 w(f"- [ ] partial `hermes {pf}`")
+        for note in PARTIAL_NOTES:
+            ev = done_ev.get(note) or done_ev.get(f"partial {note}")
+            if ev:
+                w(f"- [x] partial `{note}` — {ev}")
+            else:
+                w(f"- [ ] partial `{note}`")
         w("")
 w("## G4 — ACP and TUI gateway JSON-RPC\n")
 w("### ACP methods still `-32601`")
