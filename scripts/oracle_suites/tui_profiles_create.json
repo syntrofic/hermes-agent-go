@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "create_empty_name",
+      "requests": [
+        {"method": "profiles.create", "params": {}},
+        {"method": "profiles.create", "params": {"name": ""}},
+        {"method": "profiles.create", "params": {"name": "   "}}
+      ]
+    },
+    {
+      "name": "create_fresh_ok",
+      "requests": [
+        {"method": "profiles.create", "params": {"name": "lane08fresh", "no_skills": true, "no_alias": true, "share_auth": false, "mirror_credentials": false}}
+      ],
+      "watch": ["profiles"]
+    },
+    {
+      "name": "create_duplicate",
+      "setup": ["mkdir -p profiles/dupme && printf 'name: dupme\\n' > profiles/dupme/profile.yaml"],
+      "requests": [
+        {"method": "profiles.create", "params": {"name": "dupme", "no_skills": true, "no_alias": true}}
+      ]
+    },
+    {
+      "name": "create_extra_keys",
+      "requests": [
+        {"method": "profiles.create", "params": {"name": "x", "zz": 1}}
+      ]
+    },
+    {
+      "name": "create_with_report",
+      "requests": [
+        {"method": "profiles.create", "params": {"name": "lane08rpt", "no_skills": true, "no_alias": true, "share_auth": false, "mirror_credentials": false, "report": true}}
+      ]
+    }
+  ]
+}
