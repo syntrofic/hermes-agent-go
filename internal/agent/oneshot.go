@@ -16,6 +16,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/mcp"
+	"github.com/syntrofic/hermes-agent-go/internal/personality"
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/anthropicmessages"
@@ -104,6 +105,9 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		HostOS:           hostOS(),
 		SkipContextFiles: true,
 	})
+	// Official: ephemeral_system_prompt is appended at API time (never cached into the stock tiers).
+	userCfg, _ := config.LoadUser(home.ConfigPath())
+	sys = personality.ApplyEphemeral(sys, personality.SessionEphemeral(userCfg))
 	req := chatcompletions.NewOneshotRequest(resolved.Model, sys, opts.Query, resolved.Reasoning, toolList)
 	var client Completer
 	if opts.Client != nil {
