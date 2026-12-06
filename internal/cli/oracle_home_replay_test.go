@@ -106,6 +106,9 @@ func oracleWatched(t *testing.T, hh, rel string) any {
 		}
 		return out
 	}
+	if strings.HasPrefix(rel, "jsonmask:") {
+		return oracleJSONMask(hh, rel[9:])
+	}
 	if strings.HasPrefix(rel, "sql:") {
 		path, query, _ := strings.Cut(rel[4:], "|")
 		if _, err := os.Stat(filepath.Join(hh, path)); err != nil {
@@ -320,4 +323,44 @@ func TestProfileDescribeRenameIdentityMatchOfficial(t *testing.T) {
 func TestProfileDeleteMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "profile_delete.json") }
 func TestProfileExportImportMatchOfficial(t *testing.T) {
 	replayOracleHomeSuite(t, "profile_archive.json")
+}
+
+// oracleJSONMask mirrors the "jsonmask:<relpath>|<key-regex>" watch of scripts/oracle_home_cases.py:
+// the JSON document with every value under a key fully matching key-regex replaced by "<MASK>".
+func oracleJSONMask(hh, spec string) any {
+	path, keyre, _ := strings.Cut(spec, "|")
+	p := filepath.Join(hh, path)
+	st, err := os.Stat(p)
+	if err != nil {
+		return nil
+	}
+	re := regexp.MustCompile("^(?:" + keyre + ")$")
+	var mask func(v any) any
+	mask = func(v any) any {
+		switch x := v.(type) {
+		case map[string]any:
+			out := map[string]any{}
+			for k, e := range x {
+				if re.MatchString(k) {
+					out[k] = "<MASK>"
+				} else {
+					out[k] = mask(e)
+				}
+			}
+			return out
+		case []any:
+			out := make([]any, len(x))
+			for i, e := range x {
+				out[i] = mask(e)
+			}
+			return out
+		}
+		return v
+	}
+	b, _ := os.ReadFile(p)
+	var data any
+	if err := json.Unmarshal(b, &data); err != nil {
+		return map[string]any{"json": string(b), "mode": fmt.Sprintf("0o%o", st.Mode().Perm())}
+	}
+	return map[string]any{"json": mask(data), "mode": fmt.Sprintf("0o%o", st.Mode().Perm())}
 }
