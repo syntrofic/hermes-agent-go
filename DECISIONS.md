@@ -254,6 +254,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D244 | P15i (informal long-tail) ports **consent-prompt typography** + consent gate / allowlist entry shape / revoke filter / script-path helper over fixtures (no TTY input / no allowlist write / no spawn); aligns revoke note with official wording. |
 | D245 | P15j (informal long-tail) ports **accept_for_launch / launch-consent keys** + **sync_from_config selection** (wanted / new-wire / stale / suspend-removal) over fixtures (no register / no allowlist write / no TTY). |
 | D246 | P15k (informal long-tail) ports **outbound register idempotence** key selection + delivery-record / queue-full / HTTP-class log shapes over fixtures (no manager wire / no HTTP send / no worker). |
+| D247 | P15l (informal long-tail) ports **hook_callback_timeout** resolve/clamp + **VALID_MIDDLEWARE** / track-callback admit + suppression deadline helpers over fixtures (no invoke / no register / no workers). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -733,3 +734,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   warnings; ClassifyOutboundHTTPStatus / ShouldRetryOutboundAttempt. No HTTP / no queue worker.
 - Evidence: `TestPlanOutboundRegisterIdempotence`, `TestOutboundDeliveryRecordAndLogShapes`.
 - Next informal continues as **P15l** (not a formal PLAN stage).
+
+### D247 — P15l: hook_callback_timeout clamp + middleware admit (2026-12-06)
+- Ported ResolveHookCallbackTimeout (default 30s; <=0 disables threaded path; <0 /
+  non-number → default; >600 clamp) with official warning typography.
+- Ported ValidMiddleware / UnknownMiddlewareWarning / AdmitTrackedCallback;
+  SetHookSuppressedUntil / SuppressionDeadlineAfterTimeout; MiddlewarePayloadDefaults.
+  No invoke_hook / no callback append / no workers.
+- Evidence: `TestResolveHookCallbackTimeoutClamp`, `TestMiddlewareValidAndTrackAdmit`.
+- Next informal continues as **P15m** (not a formal PLAN stage).
