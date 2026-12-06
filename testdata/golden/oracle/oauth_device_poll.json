@@ -1,0 +1,518 @@
+[
+ {
+  "name": "immediate",
+  "expires_in": 600,
+  "interval": 5,
+  "script": [
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "pending_then_ok",
+  "expires_in": 600,
+  "interval": 5,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 4,
+  "sleeps": [
+   5,
+   5,
+   5
+  ],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "slow_down_grows",
+  "expires_in": 600,
+  "interval": 5,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"slow_down\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"slow_down\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"slow_down\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 5,
+  "sleeps": [
+   6,
+   7,
+   8,
+   8
+  ],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "slow_down_cap",
+  "expires_in": 600,
+  "interval": 29,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"slow_down\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"slow_down\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"slow_down\"}"
+   },
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 4,
+  "sleeps": [
+   30,
+   30,
+   30
+  ],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "edge_503_backoff",
+  "expires_in": 600,
+  "interval": 1,
+  "script": [
+   {
+    "status": 503,
+    "headers": {},
+    "body": "<html>down</html>"
+   },
+   {
+    "status": 503,
+    "headers": {},
+    "body": "<html>down</html>"
+   },
+   {
+    "status": 503,
+    "headers": {},
+    "body": "<html>down</html>"
+   },
+   {
+    "status": 503,
+    "headers": {},
+    "body": "<html>down</html>"
+   },
+   {
+    "status": 503,
+    "headers": {},
+    "body": "<html>down</html>"
+   },
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 6,
+  "sleeps": [
+   5,
+   10,
+   20,
+   40,
+   60
+  ],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "edge_retry_after",
+  "expires_in": 600,
+  "interval": 2,
+  "script": [
+   {
+    "status": 429,
+    "headers": {
+     "Retry-After": "7"
+    },
+    "body": "busy"
+   },
+   {
+    "status": 429,
+    "headers": {
+     "Retry-After": "1"
+    },
+    "body": "busy"
+   },
+   {
+    "status": 502,
+    "headers": {
+     "retry-after": "120"
+    },
+    "body": "x"
+   },
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 4,
+  "sleeps": [
+   7.0,
+   2,
+   60
+  ],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "vercel_403",
+  "expires_in": 600,
+  "interval": 3,
+  "script": [
+   {
+    "status": 403,
+    "headers": {
+     "x-vercel-mitigated": "challenge"
+    },
+    "body": "blocked"
+   },
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"access_token\": \"TESTONLY-at\", \"refresh_token\": \"TESTONLY-rt\", \"expires_in\": 3600}"
+   }
+  ],
+  "posts": 2,
+  "sleeps": [
+   6
+  ],
+  "payload": {
+   "access_token": "TESTONLY-at",
+   "refresh_token": "TESTONLY-rt",
+   "expires_in": 3600
+  }
+ },
+ {
+  "name": "plain_403_non_json",
+  "expires_in": 600,
+  "interval": 3,
+  "script": [
+   {
+    "status": 403,
+    "headers": {},
+    "body": "forbidden"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [],
+  "error": "HTTPStatusError",
+  "message": "Client error '403 Forbidden' for url 'http://auth.test/token'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+  "cause": null
+ },
+ {
+  "name": "non_json_302",
+  "expires_in": 600,
+  "interval": 3,
+  "script": [
+   {
+    "status": 302,
+    "headers": {},
+    "body": "moved"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [],
+  "error": "HTTPStatusError",
+  "message": "Redirect response '302 Found' for url 'http://auth.test/token'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302",
+  "cause": null
+ },
+ {
+  "name": "access_denied",
+  "expires_in": 600,
+  "interval": 3,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"access_denied\", \"error_description\": \"nope\"}"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [],
+  "error": "RuntimeError",
+  "message": "error=access_denied desc=nope",
+  "cause": null
+ },
+ {
+  "name": "empty_error_code",
+  "expires_in": 600,
+  "interval": 3,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"foo\": 1}"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [],
+  "error": "RuntimeError",
+  "message": "error=None desc=None",
+  "cause": null
+ },
+ {
+  "name": "missing_access_token",
+  "expires_in": 600,
+  "interval": 3,
+  "script": [
+   {
+    "status": 200,
+    "headers": {},
+    "body": "{\"token_type\": \"bearer\"}"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [],
+  "error": "ValueError",
+  "message": "Token response did not include access_token",
+  "cause": null
+ },
+ {
+  "name": "expires_pending",
+  "expires_in": 12,
+  "interval": 5,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   }
+  ],
+  "posts": 3,
+  "sleeps": [
+   5,
+   5,
+   2.0
+  ],
+  "error": "TimeoutError",
+  "message": "device code expired",
+  "cause": null
+ },
+ {
+  "name": "expires_during_outage",
+  "expires_in": 20,
+  "interval": 5,
+  "script": [
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   },
+   {
+    "status": 500,
+    "headers": {},
+    "body": "x"
+   }
+  ],
+  "posts": 2,
+  "sleeps": [
+   10,
+   10.0
+  ],
+  "error": "TimeoutError",
+  "message": "device code expired",
+  "cause": "token endpoint answered HTTP 500"
+ },
+ {
+  "name": "expires_zero",
+  "expires_in": 0,
+  "interval": 5,
+  "script": [
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   },
+   {
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\": \"authorization_pending\"}"
+   }
+  ],
+  "posts": 1,
+  "sleeps": [
+   1.0
+  ],
+  "error": "TimeoutError",
+  "message": "device code expired",
+  "cause": null
+ }
+]
