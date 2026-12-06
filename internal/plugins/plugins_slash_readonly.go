@@ -40,3 +40,23 @@ func PluginsSlashReadonly(parts []string, autoApply bool, checkHours float64) []
 func PluginsSlashIdleTasksHint() string {
 	return "List or pause idle tasks with `hermes plugins idle-tasks` in a terminal"
 }
+
+// PluginsSlashDispatch is the slash-facing wrapper: prefixes official
+// "Plugin updates:" only when a mutating bare update would run (returns nil
+// body for leftover). Read-only branches return their lines as-is.
+func PluginsSlashDispatch(parts []string, autoApply bool, checkHours float64) (lines []string, mutates bool) {
+	if len(parts) == 0 {
+		return nil, false
+	}
+	if parts[0] == "update" && len(parts) == 1 {
+		return nil, true // would call update_all_unattended
+	}
+	if (parts[0] == "auto-update" || parts[0] == "autoupdate") && len(parts) > 1 {
+		arg := parts[1]
+		if arg == "on" || arg == "off" || arg == "ON" || arg == "OFF" {
+			return nil, true
+		}
+	}
+	out := PluginsSlashReadonly(parts, autoApply, checkHours)
+	return out, false
+}

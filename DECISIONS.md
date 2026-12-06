@@ -223,6 +223,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D213 | P14d (informal long-tail) ports idle **`_due` / `interval_due` / min_idle / run-gate** as read-only helpers with injected `now` (WouldSeed instead of writing), detail list line, idle-tasks CLI variant exit-70 automation. No seed, no execute, no claim. |
 | D214 | P14e (informal long-tail) ports **IdleTaskFence** start/recording/close semantics as an in-process stub (no threads/writes), abandon/shutdown warning typography, claim-age abandoned fixture helper; automates plugins unknown-subcommand Did-you-mean + remaining mutator refuse (exit 70 or argparse 2). |
 | D215 | P14f (informal long-tail) ports **BuildIdleTaskSpec** / registry key / state+lock relpaths / IdleTaskRun + summary/error boundary helpers; plugins update `--yes`/`--force` refuse typography + auto-update CLI cadence line; slash `autoupdate` alias; exit-70/argparse refuse for check/rm/uninstall/autoupdate/configure/settings aliases. No register/exec/write. |
+| D216 | P14g (informal long-tail) ports idle **claim owner JSON** parse + injected `OwnerAlive` / abandon / release-unlink decisions (fixture only, no lock I/O); `PluginsSlashDispatch` mutates flag; doctor/pack refuse automation. No claim create/unlink. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -423,3 +424,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   auto-update CLI cadence (including check_hours=0), slash `autoupdate` alias.
 - Automated refuse for plugins check/rm/uninstall/autoupdate/configure/settings.
 - Evidence: `p14f_idle_spec_flags_test.go` (3), `p14f_cli_test.go` (1).
+
+### D216 — P14g: claim owner JSON + slash dispatch mutates flag (2026-12-06)
+- Ported official claim owner record shape (`ParseClaimOwnerJSON`,
+  `ClaimOwnerMap`) and `_owner_alive` / `_abandoned` / `release_run` unlink
+  decisions with injected machine/pid/image/live-start (no /proc, no lock
+  write/unlink).
+- Ported `PluginsSlashDispatch` to mark bare update / auto-update on|off as
+  mutating leftovers. Automated doctor/pack refuse (exit 70 or argparse 2).
+- Evidence: `p14g_claim_owner_test.go` (3), `p14g_cli_test.go` (1).
