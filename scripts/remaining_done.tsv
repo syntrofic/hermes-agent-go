@@ -165,3 +165,10 @@ Cron tick execution (fire jobs, advance schedule)	D-01-014: TickExec+WithJobsLoc
 tui onboarding.state	D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
 tui onboarding.set_run	D-08-009
 tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
+lsp	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; bare ≡ status)
+lsp status	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+lsp list	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; --installed-only)
+lsp install	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; already/manual/unknown; proc.Run for npm/go)
+lsp install-all	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; already-installed path)
+lsp restart	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+lsp which	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
