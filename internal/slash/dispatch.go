@@ -3,6 +3,8 @@ package slash
 import (
 	"sort"
 	"strings"
+
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 )
 
 // Env is the scriptable (non-TUI) slash-command context.
@@ -83,6 +85,12 @@ type Env struct {
 	ReasoningLevel   string
 	ReasoningDisplay string
 	ReasoningFull    string
+
+	// P14i /plugins glance (fixture/pre-supplied rows only — no discover_plugins).
+	PluginRows         []plugins.SlashPluginRow
+	BundledPluginCount int
+	PluginAutoApply    bool
+	PluginCheckHours   float64 // injected check interval for auto-update status read
 }
 
 // HistoryMessage is one conversation row for /history typography.
@@ -160,6 +168,7 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"reasoning":  cmdReasoning,
 	"backup":     cmdBackup,
 	"voice":      cmdVoice,
+	"plugins":    cmdPlugins,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).
