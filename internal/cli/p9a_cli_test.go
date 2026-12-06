@@ -100,11 +100,14 @@ func TestOneshotOpenRouterHeadersOnMock(t *testing.T) {
 	}
 }
 
-func TestOneshotOAuthStaysUnimplemented(t *testing.T) {
+func TestOneshotNousRequiresLogin(t *testing.T) {
 	p9aHome(t)
 	code, so, se := run("--provider", "nous", "-m", "fixture", "-z", "hi")
-	if code != 70 || !strings.Contains(se, "OAuth is deferred") {
+	if code != 70 || !strings.Contains(se, "Hermes is not logged into nous.") {
 		t.Fatalf("nous exit %d stderr=%q stdout=%q", code, se, so)
+	}
+	if so != "" {
+		t.Fatalf("stdout %q", so)
 	}
 }
 

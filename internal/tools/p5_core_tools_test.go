@@ -287,11 +287,11 @@ func TestPatchExactReplaceAndUniqueness(t *testing.T) {
 	if m["success"] != true || m["no_change"] != true {
 		t.Fatalf("already %s", got)
 	}
-	// V4A refused
+	// V4A empty body applies with no file changes
 	got = Patch(map[string]any{"patch": "*** Begin Patch\n*** End Patch\n"}, env)
-	err, _ = asMap(t, got)["error"].(string)
-	if !strings.Contains(err, "V4A patch mode is not implemented yet") {
-		t.Fatalf("v4a %q", err)
+	m = asMap(t, got)
+	if m["success"] != true {
+		t.Fatalf("v4a empty %s", got)
 	}
 }
 

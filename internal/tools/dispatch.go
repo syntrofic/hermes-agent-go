@@ -31,6 +31,36 @@ type Env struct {
 	// quarantined). Tests inject a hook; production leaves this nil unless a
 	// scanner is later ported.
 	SkillQuarantine func(skillMD string) bool
+	// SubagentRunner runs delegate_task children. Nil → official "requires a parent agent context".
+	SubagentRunner SubagentRunner
+	// DelegateDepth is the parent's nesting depth (0 at top level).
+	DelegateDepth int
+	// MaxSpawnDepth caps nesting; 0 → default 2 (official default).
+	MaxSpawnDepth int
+	// Plugin dispatches plugin__<plugin>__<tool> via tool_call (optional).
+	Plugin PluginCaller
+	// Connectors dispatches connectors__ batches via tool_call (optional).
+	Connectors ConnectorCaller
+	// Clarify presents interactive questions (CLI/TUI/gateway).
+	Clarify ClarifyCallback
+	// Desktop bridges desktop_ui pane/terminal tools.
+	Desktop DesktopUI
+}
+
+// PluginCaller is the optional plugin host hook for tool_call.
+type PluginCaller interface {
+	CallPlugin(name string, args map[string]any) (result string, handled bool)
+}
+
+// ConnectorCall is one entry in a connectors__ batch.
+type ConnectorCall struct {
+	Name string
+	Args map[string]any
+}
+
+// ConnectorCaller is the optional connector gateway hook for tool_call batches.
+type ConnectorCaller interface {
+	CallConnectors(calls []ConnectorCall) string
 }
 
 // MCPCaller is the optional MCP dispatch hook for tool_call.
@@ -214,6 +244,18 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return VisionAnalyze(args, env)
 	case "delegate_task":
 		return DelegateTask(args, env)
+	case "todo_list":
+		return TodoList(args, env)
+	case "clarify":
+		return Clarify(args, env)
+	case "close_terminal":
+		return CloseTerminal(args, env)
+	case "read_terminal":
+		return ReadTerminal(args, env)
+	case "focus_pane":
+		return FocusPane(args, env)
+	case "read_window_below":
+		return ReadWindowBelow(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)

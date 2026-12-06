@@ -19,10 +19,11 @@ var LoopbackHosts = map[string]struct{}{
 	"::1":       {},
 }
 
-// ErrNonLoopback is returned when a start would bind a non-loopback address.
+// ErrNonLoopback is retained for older call sites; Listen no longer returns it.
+// Non-loopback binds engage the auth gate (see ShouldRequireAuth).
 var ErrNonLoopback = fmt.Errorf("non-loopback bind is not implemented")
 
-// Options configure a P10b loopback serve listener.
+// Options configure a hermes serve listener (default host 127.0.0.1).
 type Options struct {
 	Host      string
 	Port      int
@@ -32,7 +33,7 @@ type Options struct {
 	Interrupt <-chan struct{}
 }
 
-// Server is a loopback-only hermes serve listener.
+// Server is a hermes serve listener (loopback or gated non-loopback).
 type Server struct {
 	authRequired bool
 	token        string
@@ -56,15 +57,18 @@ func IsLoopbackHost(host string) bool {
 	return ok
 }
 
-// Listen binds host:port on loopback only. Port 0 asks the OS for a free port.
-// The caller must Close the server (tests and CLI shutdown).
+// Listen binds host:port. Default host is 127.0.0.1. Non-loopback hosts engage
+// the auth gate and refuse to start when no auth provider is registered
+// (official June 2026 hardening). Tests should only bind loopback addresses.
+// Port 0 asks the OS for a free port. The caller must Close the server.
 func Listen(opts Options) (*Server, error) {
 	host := strings.TrimSpace(opts.Host)
 	if host == "" {
 		host = "127.0.0.1"
 	}
-	if !IsLoopbackHost(host) {
-		return nil, fmt.Errorf("%w: %s", ErrNonLoopback, host)
+	needAuth := ShouldRequireAuth(host)
+	if needAuth && len(authProviders()) == 0 {
+		return nil, &ErrAuthRequired{Host: host, Message: NoAuthProviderMessage(host)}
 	}
 	token := opts.Token
 	if token == "" {
@@ -83,7 +87,7 @@ func Listen(opts Options) (*Server, error) {
 	}
 	serveCtx, serveCancel := context.WithCancel(context.Background())
 	s := &Server{
-		authRequired: false, // official should_require_auth is false on loopback
+		authRequired: needAuth,
 		token:        token,
 		role:         opts.Role,
 		servesSpa:    opts.ServesSpa,

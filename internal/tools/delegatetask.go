@@ -1,10 +1,13 @@
 package tools
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"regexp"
 	"strings"
+	"sync"
+	"time"
 )
 
 const (
@@ -194,13 +197,107 @@ func validateTaskImagePolicy(task map[string]any, i int) string {
 	return ""
 }
 
-// DelegateTask validates official spawn arguments and subagent constraints.
-// It never starts a child agent; a valid payload returns an explicit
-// not-implemented result so this slice cannot fake a subagent summary.
+const (
+	delegateDefaultMaxIter  = 40
+	delegateDefaultMaxDepth = 2
+)
+
+// DelegateTask validates spawn arguments and runs children via env.SubagentRunner
+// (official agent.subagents.spawn.delegate_task sync/oneshot join path).
 func DelegateTask(args map[string]any, env Env) string {
-	_ = env
-	if _, err := normalizeTaskList(args); err != "" {
+	action := strings.TrimSpace(strings.ToLower(argString(args, "action", "spawn")))
+	if action == "" {
+		action = "spawn"
+	}
+	switch action {
+	case "list", "steer", "stop", "continue":
+		return delegateErr("No running subagents to " + action + ". Spawn children first, or use action=spawn.")
+	case "spawn":
+		// ok
+	default:
+		return delegateErr("Unknown action '" + argString(args, "action", "") + "'. Use spawn (default), list, steer, stop, or continue.")
+	}
+
+	tasks, err := normalizeTaskList(args)
+	if err != "" {
 		return delegateErr(err)
 	}
-	return NotImplementedResult("delegate_task")
+	maxDepth := env.MaxSpawnDepth
+	if maxDepth <= 0 {
+		maxDepth = delegateDefaultMaxDepth
+	}
+	if env.DelegateDepth >= maxDepth {
+		return delegateErr(fmt.Sprintf(
+			"Delegation depth limit reached (depth=%d, max_spawn_depth=%d). Raise delegation.max_spawn_depth in config.yaml if deeper nesting is required (no hard ceiling, but each level multiplies API cost).",
+			env.DelegateDepth, maxDepth))
+	}
+	if env.SubagentRunner == nil {
+		return delegateErr("delegate_task requires a parent agent context.")
+	}
+	if argBool(args, "background", false) {
+		// Oneshot/CLI joins children; true background dispatch needs the session registry.
+		return delegateErr("Background delegation is not available in this session; children must be joined in the tool call.")
+	}
+
+	maxIter := delegateDefaultMaxIter
+	overallStart := time.Now()
+	results := make([]any, len(tasks))
+	var wg sync.WaitGroup
+	for i, t := range tasks {
+		wg.Add(1)
+		go func(i int, t map[string]any) {
+			defer wg.Done()
+			goal := strings.TrimSpace(argString(t, "goal", ""))
+			ctxStr := ""
+			switch c := t["context"].(type) {
+			case string:
+				ctxStr = c
+			}
+			start := time.Now()
+			res := env.SubagentRunner(context.Background(), SubagentTask{
+				Index: i, Goal: goal, Context: ctxStr, MaxIterations: maxIter,
+			})
+			if res.DurationSeconds <= 0 {
+				res.DurationSeconds = time.Since(start).Seconds()
+			}
+			entry := map[string]any{
+				"task_index":       i,
+				"status":           firstNonEmptyStr(res.Status, "failed"),
+				"summary":          res.Summary,
+				"api_calls":        res.APICalls,
+				"duration_seconds": res.DurationSeconds,
+				"exit_reason":      firstNonEmptyStr(res.ExitReason, "error"),
+				"truncated":        res.Truncated,
+				"tokens":           map[string]any{"input": 0, "output": 0},
+				"tool_trace":       []any{},
+				"cost_usd":         0,
+				"cost_status":      "unknown",
+			}
+			if res.Model != "" {
+				entry["model"] = res.Model
+			}
+			if res.Status == "failed" || res.Error != "" {
+				if res.Status == "" {
+					entry["status"] = "failed"
+				}
+				entry["error"] = firstNonEmptyStr(res.Error, "Subagent did not produce a response.")
+			}
+			results[i] = entry
+		}(i, t)
+	}
+	wg.Wait()
+	out := map[string]any{
+		"results":                results,
+		"total_duration_seconds": time.Since(overallStart).Seconds(),
+	}
+	return officialJSON(out)
+}
+
+func firstNonEmptyStr(vals ...string) string {
+	for _, v := range vals {
+		if strings.TrimSpace(v) != "" {
+			return v
+		}
+	}
+	return ""
 }

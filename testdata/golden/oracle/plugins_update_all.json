@@ -1,0 +1,116 @@
+[
+ {
+  "name": "update_all_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "update"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 0,
+    "stdout": "Checking installed plugins for updates...\n✓ No plugin updates to apply.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "update_all_catalog_at_pin",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9a-f]{40}",
+   "[0-9a-f]{8}"
+  ],
+  "setup": [
+   "set -e\nrm -rf <TMP>/psrc <TMP>/upallplug.git\nmkdir -p <TMP>/psrc\nprintf '%s\\n' 'name: upallplug' 'version: 0.1.0' 'description: TESTONLY' > <TMP>/psrc/plugin.yaml\nprintf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py\ngit -C <TMP>/psrc init -q\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c1\ngit clone -q --bare <TMP>/psrc <TMP>/upallplug.git\nmkdir -p plugins cache\ngit clone -q <TMP>/upallplug.git plugins/upallplug\nhermes plugins list >/dev/null 2>&1 || true\npython3 - <<'PY'\nimport json, subprocess\nsha=subprocess.check_output(['git','-C','plugins/upallplug','rev-parse','HEAD'], text=True).strip()\nmeta={'upallplug':{'pinned':True,'revision':sha,'source':'https://github.com/TESTONLY/upallplug.git','catalog':{'name':'upallplug','repo':'https://github.com/TESTONLY/upallplug.git','tier':'community','pin':sha,'sha':sha}}}\nopen('plugins/.install-metadata.json','w').write(json.dumps(meta)+'\\n')\nopen('cache/plugin-catalog.json','w').write(json.dumps({'entries':[{'name':'upallplug','repo':'https://github.com/TESTONLY/upallplug.git','sha':sha,'tier':'community','category':'tools','description':'T','maintainer':'T'}],'removed':[],'generated_at':'2026-01-01T00:00:00+00:00'})+'\\n')\nPY"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "update",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 0,
+    "stdout": "Checking installed plugins for updates...\n✓ No plugin updates to apply.\n",
+    "files": {
+     "plugins/.install-metadata.json": {
+      "text": "{\"upallplug\": {\"pinned\": true, \"revision\": \"79062b3ede87331f57347531fd96d2795d74a181\", \"source\": \"https://github.com/TESTONLY/upallplug.git\", \"catalog\": {\"name\": \"upallplug\", \"repo\": \"https://github.com/TESTONLY/upallplug.git\", \"tier\": \"community\", \"pin\": \"79062b3ede87331f57347531fd96d2795d74a181\", \"sha\": \"79062b3ede87331f57347531fd96d2795d74a181\"}}}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "update_all_behind_refuse",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9a-f]{40}",
+   "[0-9a-f]{12}",
+   "[0-9a-f]{8}"
+  ],
+  "setup": [
+   "set -e\nrm -rf <TMP>/psrc <TMP>/upallplug.git\nmkdir -p <TMP>/psrc\nprintf '%s\\n' 'name: upallplug' 'version: 0.1.0' 'description: TESTONLY' > <TMP>/psrc/plugin.yaml\nprintf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py\ngit -C <TMP>/psrc init -q\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c1\nOLD=$(git -C <TMP>/psrc rev-parse HEAD)\nprintf '%s\\n' 'name: upallplug' 'version: 0.2.0' 'description: TESTONLY v2' > <TMP>/psrc/plugin.yaml\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-02T00:00:00Z GIT_COMMITTER_DATE=2020-01-02T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c2\nNEW=$(git -C <TMP>/psrc rev-parse HEAD)\ngit clone -q --bare <TMP>/psrc <TMP>/upallplug.git\nmkdir -p plugins cache\ngit clone -q <TMP>/upallplug.git plugins/upallplug\ngit -C plugins/upallplug checkout -q \"$OLD\"\nhermes plugins list >/dev/null 2>&1 || true\npython3 -c \"import json; old='$OLD'; new='$NEW'; meta={'upallplug':{'pinned':True,'revision':old,'source':'https://github.com/TESTONLY/upallplug.git','catalog':{'name':'upallplug','repo':'https://github.com/TESTONLY/upallplug.git','tier':'community','pin':old,'sha':old}}}; open('plugins/.install-metadata.json','w').write(json.dumps(meta)+chr(10)); open('cache/plugin-catalog.json','w').write(json.dumps({'entries':[{'name':'upallplug','repo':'https://github.com/TESTONLY/upallplug.git','sha':new,'tier':'community','category':'tools','description':'T','maintainer':'T'}],'removed':[],'generated_at':'2026-01-01T00:00:00+00:00'})+chr(10))\"\n"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "update"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 1,
+    "stdout": "Checking installed plugins for updates...\n\n                    Plugin updates available                    \n┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓\n┃ # ┃ Plugin    ┃ Current      ┃ Latest       ┃ Update         ┃\n┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩\n│ 1 │ upallplug │ <SCRUB> │ <SCRUB> │ catalog re-pin │\n└───┴───────────┴──────────────┴──────────────┴────────────────┘\nNot updating: no terminal to confirm. Re-run with --yes to update these 1 plugin(s).\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]

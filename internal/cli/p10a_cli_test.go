@@ -46,10 +46,20 @@ func TestServeStatusWinsOverStop(t *testing.T) {
 	}
 }
 
-func TestDashboardStartAndNonLoopbackServeStayUnimplemented(t *testing.T) {
+func TestNonLoopbackServeRequiresAuthProvider(t *testing.T) {
+	p9aHome(t)
+	code, so, se := run("serve", "--host", "0.0.0.0")
+	if code != 1 || so != "" {
+		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
+	}
+	if !strings.Contains(se, "non-loopback") || !strings.Contains(se, "auth provider") {
+		t.Fatalf("stderr %q", se)
+	}
+}
+
+func TestDashboardStartStaysUnimplemented(t *testing.T) {
 	p9aHome(t)
 	for _, args := range [][]string{
-		{"serve", "--host", "0.0.0.0"},
 		{"dashboard"},
 		{"dashboard", "--no-open"},
 	} {
