@@ -1,0 +1,581 @@
+[
+ {
+  "name": "save_list_load_roundtrip",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "/[0-9]{8}T[0-9]{6}\\.json"
+  ],
+  "events": false,
+  "watch": [
+   "spawn-trees"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "spawn_tree.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "entries": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "s1",
+      "subagents": [
+       {
+        "id": "a",
+        "status": "done"
+       }
+      ],
+      "started_at": 1700000000.5,
+      "finished_at": 1700000060,
+      "label": "first"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+      "session_id": "s1"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "s1",
+      "subagents": [
+       {
+        "id": "b"
+       }
+      ],
+      "finished_at": 1700000120,
+      "label": "second"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+      "session_id": "s1"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "s1"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "entries": [
+       {
+        "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+        "session_id": "s1",
+        "started_at": null,
+        "finished_at": 1700000120.0,
+        "label": "second",
+        "count": 1
+       },
+       {
+        "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+        "session_id": "s1",
+        "started_at": 1700000000.5,
+        "finished_at": 1700000060.0,
+        "label": "first",
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "s1",
+      "limit": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "entries": [
+       {
+        "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+        "session_id": "s1",
+        "started_at": null,
+        "finished_at": 1700000120.0,
+        "label": "second",
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "s2",
+      "subagents": [
+       {
+        "id": "c"
+       }
+      ],
+      "finished_at": 1700000200
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "path": "<HOME>/.hermes/spawn-trees/s2<SCRUB>",
+      "session_id": "s2"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "cross_session": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "entries": [
+       {
+        "path": "<HOME>/.hermes/spawn-trees/s2<SCRUB>",
+        "session_id": "s2",
+        "started_at": null,
+        "finished_at": 1700000200.0,
+        "label": "",
+        "count": 1
+       },
+       {
+        "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+        "session_id": "s1",
+        "started_at": null,
+        "finished_at": 1700000120.0,
+        "label": "second",
+        "count": 1
+       },
+       {
+        "path": "<HOME>/.hermes/spawn-trees/s1<SCRUB>",
+        "session_id": "s1",
+        "started_at": 1700000000.5,
+        "finished_at": 1700000060.0,
+        "label": "first",
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "entries": []
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "spawn-trees": [
+    "default",
+    "missing",
+    "s1",
+    "s2"
+   ]
+  }
+ },
+ {
+  "name": "save_errors",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e",
+      "subagents": []
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "subagents list required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4000,
+      "message": "subagents list required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e",
+      "subagents": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4000,
+      "message": "subagents list required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e",
+      "subagents": [
+       {
+        "id": 1
+       }
+      ],
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for spawn_tree.save: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "load_and_escape",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "safe-id",
+      "subagents": [
+       {
+        "n": 1
+       }
+      ],
+      "finished_at": 1700001000,
+      "label": "L"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "path": "<HOME>/.hermes/spawn-trees/safe-id/20231114T223000.json",
+      "session_id": "safe-id"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "<TMP>/u/.hermes/spawn-trees/safe-id/20231114T223000.json"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "session_id": "safe-id",
+      "started_at": null,
+      "finished_at": 1700001000.0,
+      "label": "L",
+      "subagents": [
+       {
+        "n": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.load"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4000,
+      "message": "path required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4000,
+      "message": "path required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "/etc/passwd"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4030,
+      "message": "path outside spawn-trees root: '/etc/passwd' is not in the subpath of '<HOME>/.hermes/spawn-trees'"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "<TMP>/u/.hermes/spawn-trees/../config.yaml"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4030,
+      "message": "path outside spawn-trees root: '<HOME>/.hermes/config.yaml' is not in the subpath of '<HOME>/.hermes/spawn-trees'"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "session_id_sanitize",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [
+   "spawn-trees"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "a/b:c!",
+      "subagents": [
+       {
+        "id": "x"
+       }
+      ],
+      "finished_at": 1700002000
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "path": "<HOME>/.hermes/spawn-trees/a_b_c_/20231114T224640.json",
+      "session_id": "a/b:c!"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "a/b:c!"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "entries": [
+       {
+        "path": "<HOME>/.hermes/spawn-trees/a_b_c_/20231114T224640.json",
+        "session_id": "a/b:c!",
+        "started_at": null,
+        "finished_at": 1700002000.0,
+        "label": "",
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "",
+      "subagents": [
+       {
+        "id": "y"
+       }
+      ],
+      "finished_at": 1700002100
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "path": "<HOME>/.hermes/spawn-trees/default/20231114T224820.json",
+      "session_id": ""
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "entries": [
+       {
+        "path": "<HOME>/.hermes/spawn-trees/default/20231114T224820.json",
+        "session_id": "",
+        "started_at": null,
+        "finished_at": 1700002100.0,
+        "label": "",
+        "count": 1
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "spawn-trees": [
+    "a_b_c_",
+    "default"
+   ]
+  }
+ },
+ {
+  "name": "legacy_scan_without_index",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p <TMP>/u/.hermes/spawn-trees/legacy && printf '%s' '{\"session_id\":\"legacy\",\"finished_at\":1700003000,\"label\":\"old\",\"subagents\":[{\"id\":\"z\"}]}' > <TMP>/u/.hermes/spawn-trees/legacy/20240101T000000.json"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "legacy"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "entries": [
+       {
+        "path": "<HOME>/.hermes/spawn-trees/legacy/20240101T000000.json",
+        "session_id": "legacy",
+        "finished_at": 1700003000,
+        "started_at": null,
+        "label": "old",
+        "count": 1
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
