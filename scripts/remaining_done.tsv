@@ -51,3 +51,8 @@ slash /redraw	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlas
 slash /statusbar	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1, TestReadBatteryPsutilParity)
 slash /busy	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
 slash /autoprune	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+kanban boards create	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards rename	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards rm	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards set-default-workdir	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards switch	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
