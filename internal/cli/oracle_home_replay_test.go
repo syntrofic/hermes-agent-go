@@ -399,3 +399,4 @@ func TestProfileExportRedactMatchOfficial(t *testing.T) {
 	replayOracleHomeSuite(t, "profile_archive_redact.json")
 }
 func TestSkillsCheckMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_check.json") }
+func TestSkillsHubOfflineMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_offline.json") }

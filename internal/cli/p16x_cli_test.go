@@ -8,7 +8,6 @@ import (
 func TestSkillsInspectSnapshotAndMCPRemoveStayExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
-		{"skills", "inspect", "TESTONLY"},
 		{"mcp", "remove", "TESTONLY-server"},
 	} {
 		code, so, se := run(args...)

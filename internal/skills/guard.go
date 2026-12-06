@@ -292,7 +292,7 @@ func ScanSkill(skillPath, source string, trustLevel string) SkillScanResult {
 	verdict := determineVerdict(findings)
 	return SkillScanResult{
 		SkillName: name, Source: source, TrustLevel: trust, Verdict: verdict,
-		Findings: findings, ScannedAt: time.Now().UTC().Format("2006-01-02T15:04:05Z"),
+		Findings: findings, ScannedAt: time.Now().UTC().Format("2006-01-02T15:04:05.000000+00:00"),
 		Summary: buildSummary(name, verdict, findings),
 	}
 }
