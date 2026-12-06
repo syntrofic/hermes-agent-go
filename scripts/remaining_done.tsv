@@ -38,3 +38,5 @@ profile	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOffi
 profile list	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 profile use	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 profile show	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
+profile alias	D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
+profile info	D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)

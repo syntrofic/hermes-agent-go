@@ -16,6 +16,7 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 - G1 `checkpoints status|list|clear|clear-legacy` (D298): `TestCheckpointsMatchOfficial` (5 cases incl. a real git store).
 - G1 `checkpoints prune` (D300): orphan/stale/legacy/pre-v2 sweep + git `Pruner` reclaim and size cap; `TestCheckpointsPruneMatchOfficial` (6 cases, 17 steps, real git stores) + 4 unit tests.
 - G1 bare `profile`, `profile list|show|use` (D302): `TestProfileReadMatchOfficial` (2 cases, 20 steps).
+- G1 `profile alias|info` (D303): `TestProfileInfoAliasMatchOfficial` (24 steps).
 - REMAINING counts (D299): one unit per checkbox; `TestRemainingCountsConsistent` checks section tallies, group table and the CLI exit-70 count.
 
 ## Phase progress

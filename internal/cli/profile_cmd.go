@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -24,6 +25,8 @@ func init() {
 	Register("profile list", withStartupHome(cmdProfileList))
 	Register("profile use", withStartupHome(cmdProfileUse))
 	Register("profile show", withStartupHome(cmdProfileShow))
+	Register("profile alias", withStartupHome(cmdProfileAlias))
+	Register("profile info", withStartupHome(cmdProfileInfo))
 }
 
 // withStartupHome runs official startup's ensure_hermes_home for the active home first
@@ -39,8 +42,11 @@ func withStartupHome(h func(*Ctx) int) func(*Ctx) int {
 var profileChannelsJSON []byte
 
 var profileChannels struct {
-	CredentialEnvKeys map[string]string `json:"credential_env_keys"`
-	NonExclusive      []string          `json:"non_exclusive"`
+	CredentialEnvKeys   map[string]string `json:"credential_env_keys"`
+	NonExclusive        []string          `json:"non_exclusive"`
+	ReservedNames       []string          `json:"reserved_names"`
+	HermesSubcommands   []string          `json:"hermes_subcommands"`
+	MemoryProviderNames []string          `json:"memory_provider_names"`
 }
 
 func init() { _ = json.Unmarshal(profileChannelsJSON, &profileChannels) }
@@ -643,4 +649,275 @@ func existsWord(p string) string {
 		return "exists"
 	}
 	return "not configured"
+}
+
+const profileNameRule = "Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters"
+
+func strIn(s string, list []string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}
+
+// validateAliasName is profiles.validate_alias_name.
+func validateAliasName(name string) error {
+	if !home.ProfileIDRe.MatchString(name) {
+		return fmt.Errorf("Invalid alias name %s. %s.", pyRepr(name), profileNameRule)
+	}
+	return nil
+}
+
+func pyRepr(s string) string {
+	if strings.Contains(s, "'") && !strings.Contains(s, "\"") {
+		return "\"" + s + "\""
+	}
+	return "'" + strings.ReplaceAll(strings.ReplaceAll(s, "\\", "\\\\"), "'", "\\'") + "'"
+}
+
+// checkAliasCollision is profiles.check_alias_collision.
+func checkAliasCollision(name string) string {
+	canon, err := home.NormalizeProfileName(name)
+	if err != nil {
+		return err.Error()
+	}
+	if err := validateAliasName(canon); err != nil {
+		return err.Error()
+	}
+	switch {
+	case strIn(canon, profileChannels.ReservedNames):
+		return fmt.Sprintf("'%s' is a reserved name", canon)
+	case strIn(canon, profileChannels.HermesSubcommands):
+		return fmt.Sprintf("'%s' conflicts with a hermes subcommand", canon)
+	case strIn(canon, profileChannels.MemoryProviderNames):
+		return fmt.Sprintf("'%s' conflicts with the `hermes %s` memory provider command", canon, canon)
+	}
+	if found, err := exec.LookPath(canon); err == nil {
+		expected := filepath.Join(wrapperDir(), canon)
+		if found == expected && isOurWrapper(expected) {
+			return ""
+		}
+		return fmt.Sprintf("'%s' conflicts with an existing command (%s)", canon, found)
+	}
+	return ""
+}
+
+// shQuote is shlex.quote.
+func shQuote(s string) string {
+	if s == "" {
+		return "''"
+	}
+	ok := true
+	for _, r := range s {
+		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || strings.ContainsRune("@%+=:,./-_", r)) {
+			ok = false
+			break
+		}
+	}
+	if ok {
+		return s
+	}
+	return "'" + strings.ReplaceAll(s, "'", "'\"'\"'") + "'"
+}
+
+func cmdProfileAlias(c *Ctx) int {
+	name := strArg(c, "profile_name")
+	custom := strArg(c, "alias_name")
+	alias := name
+	if custom != "" {
+		alias = custom
+	}
+	if err := validateAliasName(alias); err != nil {
+		fmt.Fprintf(c.Stdout, "Error: %s\n", err)
+		return 1
+	}
+	if boolArg(c, "remove") {
+		exists := profileExists(name)
+		if custom != "" && !exists {
+			fmt.Fprintf(c.Stdout, "Error: Profile '%s' does not exist.\n", name)
+			return 1
+		}
+		removed := false
+		if canon, err := home.NormalizeProfileName(alias); err == nil && validateAliasName(canon) == nil {
+			if w := filepath.Join(wrapperDir(), canon); isOurWrapper(w) {
+				removed = os.Remove(w) == nil
+			}
+		}
+		switch {
+		case removed:
+			fmt.Fprintf(c.Stdout, "✓ Removed alias '%s'\n", alias)
+		case !exists:
+			fmt.Fprintf(c.Stdout, "Error: No alias '%s' and no profile '%s'. `hermes doctor` lists orphan aliases.\n", alias, name)
+			return 1
+		default:
+			fmt.Fprintf(c.Stdout, "No alias '%s' found to remove.\n", alias)
+		}
+		return 0
+	}
+	if !profileExists(name) {
+		fmt.Fprintf(c.Stdout, "Error: Profile '%s' does not exist.\n", name)
+		return 1
+	}
+	if col := checkAliasCollision(alias); col != "" {
+		fmt.Fprintf(c.Stdout, "Error: %s\n", col)
+		return 1
+	}
+	canon, _ := home.NormalizeProfileName(alias)
+	target := canon
+	if custom != "" {
+		target, _ = home.NormalizeProfileName(name)
+	}
+	wd := wrapperDir()
+	if err := os.MkdirAll(wd, 0o777); err != nil {
+		fmt.Fprintf(c.Stdout, "⚠ Could not create %s: %s\n", wd, err)
+		return 0
+	}
+	wp := filepath.Join(wd, canon)
+	exe := "hermes"
+	if p, err := exec.LookPath("hermes"); err == nil {
+		exe = p
+	}
+	if err := os.WriteFile(wp, []byte("#!/bin/sh\nexec "+shQuote(exe)+" -p "+target+" \"$@\"\n"), 0o666); err != nil {
+		fmt.Fprintf(c.Stdout, "⚠ Could not create wrapper at %s: %s\n", wp, err)
+		return 0
+	}
+	if st, err := os.Stat(wp); err == nil {
+		os.Chmod(wp, st.Mode().Perm()|0o111)
+	}
+	fmt.Fprintf(c.Stdout, "✓ Alias created: %s\n", wp)
+	inPath := false
+	for _, d := range filepath.SplitList(os.Getenv("PATH")) {
+		inPath = inPath || d == wd
+	}
+	if !inPath {
+		fmt.Fprintf(c.Stdout, "⚠ %s is not in your PATH.\n", wd)
+	}
+	return 0
+}
+
+// distStr is profile_distribution._str: str(data.get(key) or default).
+func distStr(m *pyval.Map, key, def string) string {
+	v, _ := m.Get(key)
+	if !pyTruthy(v) {
+		return def
+	}
+	return pyval.Str(v)
+}
+
+func cmdProfileInfo(c *Ctx) int {
+	name := strArg(c, "profile_name")
+	die := func(msg string) int { fmt.Fprintf(c.Stdout, "Error: %s\n", msg); return 1 }
+	canon, err := home.CanonValid(name)
+	if err != nil {
+		return die(err.Error())
+	}
+	dir := profileDir(canon)
+	if st, err := os.Stat(dir); err != nil || !st.IsDir() {
+		return die(fmt.Sprintf("No profile named '%s'. See your profiles with: hermes profile list", canon))
+	}
+	mf := filepath.Join(dir, "distribution.yaml")
+	if st, err := os.Stat(mf); err != nil || !st.Mode().IsRegular() {
+		fmt.Fprintf(c.Stdout, "Profile '%s' is not a distribution (no distribution.yaml).\n", name)
+		return 0
+	}
+	raw, _ := os.ReadFile(mf)
+	v, err := pyval.FromYAML([]byte(strings.TrimPrefix(string(raw), "\ufeff")))
+	if err != nil {
+		return die(fmt.Sprintf("Failed to parse %s: %s", mf, err))
+	}
+	if v == nil {
+		v = pyval.NewMap()
+	}
+	m, ok := v.(*pyval.Map)
+	if !ok {
+		return die(fmt.Sprintf("distribution.yaml must be a mapping, got %s", pyTypeName(v)))
+	}
+	if !pyTruthy(m.M["name"]) || strings.TrimSpace(distStr(m, "name", "")) == "" {
+		return die("distribution.yaml missing 'name'")
+	}
+	envRaw := m.M["env_requires"]
+	var envs []any
+	if pyTruthy(envRaw) {
+		l, ok := envRaw.([]any)
+		if !ok {
+			return die("env_requires must be a list")
+		}
+		envs = l
+	}
+	if d := m.M["distribution_owned"]; pyTruthy(d) {
+		if _, ok := d.([]any); !ok {
+			return die("distribution_owned must be a list")
+		}
+	}
+	type envReq struct {
+		name, desc string
+		required   bool
+		def        any
+	}
+	var reqs []envReq
+	for _, e := range envs {
+		em, ok := e.(*pyval.Map)
+		if !ok {
+			return die(fmt.Sprintf("env_requires entry must be a mapping, got %s", pyTypeName(e)))
+		}
+		n := strings.TrimSpace(distStr(em, "name", ""))
+		if n == "" {
+			return die("env_requires entry missing 'name'")
+		}
+		req := true
+		if r, ok := em.M["required"]; ok {
+			req = pyTruthy(r)
+		}
+		reqs = append(reqs, envReq{n, distStr(em, "description", ""), req, em.M["default"]})
+	}
+	w := c.Stdout
+	fmt.Fprintf(w, "\nDistribution: %s\n", strings.TrimSpace(distStr(m, "name", "")))
+	fmt.Fprintf(w, "Version:      %s\n", distStr(m, "version", "0.1.0"))
+	for _, f := range [][2]string{{"description", "Description:  "}, {"author", "Author:       "}, {"license", "License:      "},
+		{"hermes_requires", "Requires:     Hermes "}, {"source", "Source:       "}, {"installed_at", "Installed:    "}} {
+		if v := distStr(m, f[0], ""); v != "" {
+			fmt.Fprintf(w, "%s%s\n", f[1], v)
+		}
+	}
+	if len(reqs) > 0 {
+		fmt.Fprintln(w, "\nEnvironment variables:")
+		for _, r := range reqs {
+			tag := "required"
+			if !r.required {
+				tag = "optional"
+			}
+			line := fmt.Sprintf("  %s (%s)", r.name, tag)
+			if r.desc != "" {
+				line += " — " + r.desc
+			}
+			fmt.Fprintln(w, line)
+			if r.def != nil {
+				fmt.Fprintf(w, "      default: %s\n", pyval.Str(r.def))
+			}
+		}
+	}
+	fmt.Fprintln(w)
+	return 0
+}
+
+func pyTypeName(v any) string {
+	switch v.(type) {
+	case nil:
+		return "NoneType"
+	case bool:
+		return "bool"
+	case string:
+		return "str"
+	case int64, int:
+		return "int"
+	case float64:
+		return "float"
+	case []any:
+		return "list"
+	case *pyval.Map:
+		return "dict"
+	}
+	return fmt.Sprintf("%T", v)
 }

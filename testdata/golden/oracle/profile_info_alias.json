@@ -1,0 +1,577 @@
+[
+ {
+  "name": "profile_info_alias",
+  "files": {
+   "profiles/coder/config.yaml": "model: gpt-4o\n",
+   "profiles/dist/config.yaml": "{}\n",
+   "profiles/dist/distribution.yaml": "name: acme-dist\nversion: 2.0.1\ndescription: An example\nauthor: TESTONLY Author\nlicense: MIT\nhermes_requires: '>=0.23'\nsource: https://example.invalid/TESTONLY/dist.git\ninstalled_at: '2026-01-02T03:04:05Z'\nenv_requires:\n- name: TESTONLY_KEY\n  description: the key\n- name: OPTIONAL_X\n  required: false\n  default: 5\n- name: BARE\n",
+   "profiles/minimal/config.yaml": "{}\n",
+   "profiles/minimal/distribution.yaml": "name: m\n",
+   "profiles/badenv/config.yaml": "{}\n",
+   "profiles/badenv/distribution.yaml": "name: b\nenv_requires: nope\n",
+   "profiles/noname/config.yaml": "{}\n",
+   "profiles/noname/distribution.yaml": "version: 1\n",
+   "profiles/listy/config.yaml": "{}\n",
+   "profiles/listy/distribution.yaml": "- a\n",
+   "profiles/badentry/config.yaml": "{}\n",
+   "profiles/badentry/distribution.yaml": "name: x\nenv_requires:\n- 3\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p ../.local/bin && printf '#!/bin/sh\\necho not ours\\n' > ../.local/bin/mine && chmod +x ../.local/bin/mine"
+  ],
+  "watch": [
+   "../.local/bin",
+   "../.local/bin/coder",
+   "../.local/bin/cx"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "info",
+     "dist"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nDistribution: acme-dist\nVersion:      2.0.1\nDescription:  An example\nAuthor:       TESTONLY Author\nLicense:      MIT\nRequires:     Hermes >=0.23\nSource:       https://example.invalid/TESTONLY/dist.git\nInstalled:    2026-01-02T03:04:05Z\n\nEnvironment variables:\n  TESTONLY_KEY (required) — the key\n  OPTIONAL_X (optional)\n      default: 5\n  BARE (required)\n\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "minimal"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nDistribution: m\nVersion:      0.1.0\n\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Profile 'coder' is not a distribution (no distribution.yaml).\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Profile 'default' is not a distribution (no distribution.yaml).\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: No profile named 'nope'. See your profiles with: hermes profile list\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "Bad Name"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'bad name' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "badenv"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: env_requires must be a list\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "noname"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: distribution.yaml missing 'name'\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "listy"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: distribution.yaml must be a mapping, got list\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "info",
+     "badentry"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: env_requires entry must be a mapping, got int\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Alias created: <HOME>/.local/bin/coder\n⚠ <HOME>/.local/bin is not in your PATH.\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "cx"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Alias created: <HOME>/.local/bin/cx\n⚠ <HOME>/.local/bin is not in your PATH.\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: 'ls' conflicts with an existing command (/usr/bin/ls)\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "sessions"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: 'sessions' conflicts with a hermes subcommand\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "hermes"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: 'hermes' is a reserved name\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "Bad/Name"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Invalid alias name 'Bad/Name'. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters.\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Profile 'nope' does not exist.\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "mine",
+     "--remove"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "No alias 'mine' found to remove.\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "cx",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     }
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--name",
+     "cx",
+     "--remove"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Removed alias 'cx'\n",
+    "files": {
+     "../.local/bin": [
+      "coder",
+      "mine"
+     ],
+     "../.local/bin/coder": {
+      "text": "#!/bin/sh\nexec hermes -p coder \"$@\"\n",
+      "mode": "0o755"
+     },
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--remove"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Removed alias 'coder'\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "coder",
+     "--remove"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "No alias 'coder' found to remove.\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "ghost",
+     "--remove"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: No alias 'ghost' and no profile 'ghost'. `hermes doctor` lists orphan aliases.\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "alias",
+     "nope",
+     "--name",
+     "zz",
+     "--remove"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Profile 'nope' does not exist.\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "\n Profile          Model                        Gateway      Alias        Distribution\n ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────\n ◆default         —                            stopped      —            —\n  badentry        —                            stopped      —            x@?\n  badenv          —                            stopped      —            b@?\n  coder           gpt-4o                       stopped      —            —\n  dist            —                            stopped      —            acme-dist@2.0.1\n  listy           —                            stopped      —            —\n  minimal         —                            stopped      —            m@?\n  noname          —                            stopped      —            —\n\n",
+    "files": {
+     "../.local/bin": [
+      "mine"
+     ],
+     "../.local/bin/coder": null,
+     "../.local/bin/cx": null
+    }
+   }
+  ]
+ }
+]

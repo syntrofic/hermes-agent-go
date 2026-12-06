@@ -1,0 +1,263 @@
+{
+ "cases": [
+  {
+   "name": "profile_info_alias",
+   "files": {
+    "profiles/coder/config.yaml": "model: gpt-4o\n",
+    "profiles/dist/config.yaml": "{}\n",
+    "profiles/dist/distribution.yaml": "name: acme-dist\nversion: 2.0.1\ndescription: An example\nauthor: TESTONLY Author\nlicense: MIT\nhermes_requires: '>=0.23'\nsource: https://example.invalid/TESTONLY/dist.git\ninstalled_at: '2026-01-02T03:04:05Z'\nenv_requires:\n- name: TESTONLY_KEY\n  description: the key\n- name: OPTIONAL_X\n  required: false\n  default: 5\n- name: BARE\n",
+    "profiles/minimal/config.yaml": "{}\n",
+    "profiles/minimal/distribution.yaml": "name: m\n",
+    "profiles/badenv/config.yaml": "{}\n",
+    "profiles/badenv/distribution.yaml": "name: b\nenv_requires: nope\n",
+    "profiles/noname/config.yaml": "{}\n",
+    "profiles/noname/distribution.yaml": "version: 1\n",
+    "profiles/listy/config.yaml": "{}\n",
+    "profiles/listy/distribution.yaml": "- a\n",
+    "profiles/badentry/config.yaml": "{}\n",
+    "profiles/badentry/distribution.yaml": "name: x\nenv_requires:\n- 3\n"
+   },
+   "setup": [
+    "mkdir -p ../.local/bin && printf '#!/bin/sh\\necho not ours\\n' > ../.local/bin/mine && chmod +x ../.local/bin/mine"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "info",
+      "dist"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "minimal"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "Bad Name"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "badenv"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "noname"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "listy"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "info",
+      "badentry"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "cx"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "ls"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "sessions"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "hermes"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "Bad/Name"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "nope"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "mine",
+      "--remove"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--name",
+      "cx",
+      "--remove"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--remove"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "coder",
+      "--remove"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "ghost",
+      "--remove"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "alias",
+      "nope",
+      "--name",
+      "zz",
+      "--remove"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "list"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    }
+   ],
+   "watch": [
+    "../.local/bin",
+    "../.local/bin/coder",
+    "../.local/bin/cx"
+   ]
+  }
+ ]
+}

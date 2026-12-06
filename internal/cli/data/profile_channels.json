@@ -34,5 +34,41 @@
   "YUANBAO_APP_ID": "yuanbao",
   "YUANBAO_APP_SECRET": "yuanbao"
  },
- "non_exclusive": []
+ "non_exclusive": [],
+ "reserved_names": [
+  "default",
+  "hermes",
+  "root",
+  "sudo",
+  "test",
+  "tmp"
+ ],
+ "hermes_subcommands": [
+  "acp",
+  "chat",
+  "config",
+  "connectors",
+  "cron",
+  "doctor",
+  "dump",
+  "gateway",
+  "insights",
+  "login",
+  "logout",
+  "mcp",
+  "model",
+  "pairing",
+  "plugins",
+  "profile",
+  "sessions",
+  "setup",
+  "skills",
+  "status",
+  "tools",
+  "uninstall",
+  "update",
+  "version",
+  "whatsapp"
+ ],
+ "memory_provider_names": []
 }

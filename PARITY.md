@@ -1208,3 +1208,4 @@
 - [x] `checkpoints status|list|clear|clear-legacy` — D298，`TestCheckpointsMatchOfficial`（5 例）
 - [x] `checkpoints prune`（孤儿/过期/legacy/pre-v2 清理、git `Pruner` gc 与容量上限、确认预览绑定白名单）— D300，`TestCheckpointsPruneMatchOfficial`（6 例 17 步，真实 git 仓库）
 - [x] `profile`（状态）、`profile list|show|use` — D302，`TestProfileReadMatchOfficial`（2 例 20 步；多路复用网关的托管判定待 G3）
+- [x] `profile alias|info` — D303，`TestProfileInfoAliasMatchOfficial`（1 例 24 步，含包装脚本原文与权限）
