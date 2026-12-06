@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "missing_name",
+      "stderr": true,
+      "steps": [{"argv": ["mcp", "test"]}],
+      "watch": []
+    },
+    {
+      "name": "unknown_server",
+      "files": {
+        "config.yaml": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n"
+      },
+      "steps": [{"argv": ["mcp", "test", "nosuch"]}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "stdio_success",
+      "scrub": ["\\([0-9]+ms\\)"],
+      "copy": {
+        "fixtures/echo_mcp_main.go": "internal/mcp/testdata/echo_server/main.go"
+      },
+      "setup": [
+        "mkdir -p <TMP>/echomod",
+        "printf '%s\\n' 'module ecomod' 'go 1.22' > <TMP>/echomod/go.mod",
+        "cp fixtures/echo_mcp_main.go <TMP>/echomod/main.go",
+        "go build -C <TMP>/echomod -o <TMP>/echo-fixture .",
+        "printf '%s\\n' 'mcp_servers:' '  echo:' '    command: <TMP>/echo-fixture' '    enabled: true' > config.yaml"
+      ],
+      "steps": [{"argv": ["mcp", "test", "echo"]}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "stdio_missing_exec",
+      "scrub": ["\\([0-9.]+s\\)"],
+      "setup": [
+        "printf '%s\\n' 'mcp_servers:' '  gone:' '    command: <TMP>/no-such-mcp-bin' > config.yaml"
+      ],
+      "steps": [{"argv": ["mcp", "test", "gone"]}],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "http_fail",
+      "scrub": ["\\([0-9.]+s\\): .*"],
+      "files": {
+        "config.yaml": "mcp_servers:\n  down:\n    url: http://127.0.0.1:1/mcp\n"
+      },
+      "steps": [{"argv": ["mcp", "test", "down"]}],
+      "watch": ["config.yaml"]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+[
+ {
+  "name": "missing_name",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "test"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "usage: hermes mcp test [-h] name\nhermes mcp test: error: the following arguments are required: name\n"
+   }
+  ]
+ },
+ {
+  "name": "unknown_server",
+  "files": {
+   "config.yaml": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "test",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 3,
+    "stdout": "  ✗ Server 'nosuch' not found in config.\n  Available: echo\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "echo": {
+         "command": "/usr/bin/true"
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "stdio_success",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\([0-9]+ms\\)"
+  ],
+  "setup": [
+   "mkdir -p <TMP>/echomod",
+   "printf '%s\\n' 'module ecomod' 'go 1.22' > <TMP>/echomod/go.mod",
+   "cp fixtures/echo_mcp_main.go <TMP>/echomod/main.go",
+   "go build -C <TMP>/echomod -o <TMP>/echo-fixture .",
+   "printf '%s\\n' 'mcp_servers:' '  echo:' '    command: <TMP>/echo-fixture' '    enabled: true' > config.yaml"
+  ],
+  "copy": {
+   "fixtures/echo_mcp_main.go": "internal/mcp/testdata/echo_server/main.go"
+  },
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "test",
+     "echo"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Testing 'echo'...\n  Transport: stdio → <TMP>/echo-fixture\n  Auth: none\n  ✓ Connected <SCRUB>\n  ✓ Tools discovered: 1\n\n    echo                                 Echo arguments as JSON (local fixture)\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "echo": {
+         "command": "<TMP>/echo-fixture",
+         "enabled": true
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  echo:\n    command: <TMP>/echo-fixture\n    enabled: true\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "stdio_missing_exec",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\([0-9.]+s\\)"
+  ],
+  "setup": [
+   "printf '%s\\n' 'mcp_servers:' '  gone:' '    command: <TMP>/no-such-mcp-bin' > config.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "test",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "\n  Testing 'gone'...\n  Transport: stdio → <TMP>/no-such-mcp-bin\n  Auth: none\n  ✗ Connection failed <SCRUB>: missing executable '<TMP>/no-such-mcp-bin'\n  Install that command, or set mcp_servers.gone.command in ~/.hermes/config.yaml to its full path.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gone": {
+         "command": "<TMP>/no-such-mcp-bin"
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  gone:\n    command: <TMP>/no-such-mcp-bin\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "http_fail",
+  "files": {
+   "config.yaml": "mcp_servers:\n  down:\n    url: http://127.0.0.1:1/mcp\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\([0-9.]+s\\): .*"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "test",
+     "down"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "\n  Testing 'down'...\n  Transport: HTTP → http://127.0.0.1:1/mcp\n  Auth: none\n  ✗ Connection failed <SCRUB>\n  Check the server is running and the URL/command in its config, then run: hermes mcp test down\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "down": {
+         "url": "http://127.0.0.1:1/mcp"
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  down:\n    url: http://127.0.0.1:1/mcp\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

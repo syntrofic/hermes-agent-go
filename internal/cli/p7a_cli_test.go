@@ -70,8 +70,8 @@ func TestMcpAddStaysNotImplemented(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("help should still work: exit %d stderr=%q stdout=%q", code, se, so)
 	}
-	code, _, se = run("mcp", "test", "echo")
+	code, _, se = run("mcp", "add", "x")
 	if code != 70 || !strings.Contains(se, "not implemented yet") {
-		t.Fatalf("mcp test must stay not-implemented: exit %d stderr=%q", code, se)
+		t.Fatalf("mcp add must stay not-implemented on main: exit %d stderr=%q", code, se)
 	}
 }

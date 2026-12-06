@@ -162,3 +162,4 @@ kanban reopen-review	D-02-007: testdata/golden/oracle/kanban_review.json (TestKa
 kanban attach	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 kanban attachments	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 kanban attach-rm	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+mcp test	D-05-014: testdata/golden/oracle/mcp_test.json (TestMcpTestMatchOfficial); stdio+HTTP/SSE e2e via mcp.Connect

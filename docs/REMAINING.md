@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
 | G1 | 124 | 81 | 205 |
-| G2 | 85 | 29 | 114 |
+| G2 | 84 | 30 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **520** | **135** | **655** |
+| **All** | **519** | **136** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **163**. CLI leaves that still exit 70: **282**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **164**. CLI leaves that still exit 70: **281**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -472,7 +472,7 @@ Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit
 - [ ] `hermes lsp status`
 - [ ] `hermes lsp which`
 
-### `hermes mcp` (10 left of 10)
+### `hermes mcp` (9 left of 10)
 Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_mcp_catalog_env_boundary.py`, `test_mcp_config.py`, `test_mcp_dashboard_oauth.py` (+7). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes mcp`
@@ -484,7 +484,7 @@ Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_
 - [ ] `hermes mcp picker`
 - [ ] `hermes mcp reauth`
 - [ ] `hermes mcp remove`
-- [ ] `hermes mcp test`
+- [x] `hermes mcp test` — D-05-014: testdata/golden/oracle/mcp_test.json (TestMcpTestMatchOfficial); stdio+HTTP/SSE e2e via mcp.Connect
 
 ### `hermes pets` (9 left of 9)
 Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
