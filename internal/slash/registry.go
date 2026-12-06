@@ -11,6 +11,8 @@ import (
 var slashCommandsJSON []byte
 
 // CommandDef is one official COMMAND_REGISTRY entry (English source typography).
+// Gate is official gateway_config_gate (config dotpath; JSON null → nil). A truthy
+// config value at that path overrides cli_only for gateway surfaces.
 type CommandDef struct {
 	Name        string   `json:"name"`
 	Description string   `json:"description"`
@@ -19,6 +21,7 @@ type CommandDef struct {
 	ArgsHint    string   `json:"args_hint"`
 	CLIOnly     bool     `json:"cli_only"`
 	GatewayOnly bool     `json:"gateway_only"`
+	Gate        *string  `json:"gate"` // official gateway_config_gate; nil = None
 }
 
 var (

@@ -35,8 +35,11 @@ func TestRegistryMatchesGolden(t *testing.T) {
 		t.Fatalf("registry len=%d want 90/%d", len(got), len(want))
 	}
 	for i := range want {
-		if got[i].Name != want[i].Name || got[i].GatewayOnly != want[i].GatewayOnly {
+		if got[i].Name != want[i].Name || got[i].GatewayOnly != want[i].GatewayOnly || got[i].CLIOnly != want[i].CLIOnly {
 			t.Fatalf("entry %d: got %+v want %+v", i, got[i], want[i])
+		}
+		if gateString(got[i].Gate) != gateString(want[i].Gate) {
+			t.Fatalf("entry %d %s gate: got %q want %q", i, got[i].Name, gateString(got[i].Gate), gateString(want[i].Gate))
 		}
 		if Resolve(got[i].Name) == nil || Resolve("/"+got[i].Name) == nil {
 			t.Fatalf("lookup missed %s", got[i].Name)
@@ -47,9 +50,36 @@ func TestRegistryMatchesGolden(t *testing.T) {
 			}
 		}
 	}
+	// Official v0.23.6 COMMAND_REGISTRY gateway_config_gate (only these two are non-None).
+	wantGates := map[string]string{
+		"verbose": "display.tool_progress_command",
+		"skills":  "skills.write_approval",
+	}
+	for _, cmd := range got {
+		want, gated := wantGates[cmd.Name]
+		if !gated {
+			if cmd.Gate != nil {
+				t.Fatalf("%s: gate want nil got %q", cmd.Name, *cmd.Gate)
+			}
+			continue
+		}
+		if cmd.Gate == nil || *cmd.Gate != want {
+			t.Fatalf("%s: gate want %q got %v", cmd.Name, want, cmd.Gate)
+		}
+		if !cmd.CLIOnly {
+			t.Fatalf("%s: official gated commands are cli_only", cmd.Name)
+		}
+	}
 	if Resolve("set_home") != nil {
 		t.Fatalf("retired set_home must not resolve as a live command")
 	}
+}
+
+func gateString(p *string) string {
+	if p == nil {
+		return ""
+	}
+	return *p
 }
 
 func TestLooksLikeSlashCommand(t *testing.T) {

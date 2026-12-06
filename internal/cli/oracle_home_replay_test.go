@@ -390,3 +390,7 @@ func oracleJSONMask(hh, spec string) any {
 	}
 	return map[string]any{"json": mask(data), "mode": fmt.Sprintf("0o%o", st.Mode().Perm())}
 }
+
+func TestProfileExportRedactMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "profile_archive_redact.json")
+}
