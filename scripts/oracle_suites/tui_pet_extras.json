@@ -1,0 +1,24 @@
+{"cases": [
+ {"name": "disabled_and_guards",
+  "requests": [
+    {"method": "pet.info"},
+    {"method": "pet.info.meta"},
+    {"method": "pet.gallery"},
+    {"method": "pet.cells"},
+    {"method": "pet.disable"},
+    {"method": "pet.generate.status"},
+    {"method": "pet.select"},
+    {"method": "pet.select", "params": {"slug": ""}},
+    {"method": "pet.remove"},
+    {"method": "pet.rename"},
+    {"method": "pet.rename", "params": {"slug": "x"}},
+    {"method": "pet.export"},
+    {"method": "pet.thumb"},
+    {"method": "pet.scale"},
+    {"method": "pet.scale", "params": {"scale": "abc"}},
+    {"method": "pet.generate"},
+    {"method": "pet.generate", "params": {"prompt": ""}},
+    {"method": "pet.hatch"},
+    {"method": "pet.hatch", "params": {"token": ""}}
+  ]}
+]}
