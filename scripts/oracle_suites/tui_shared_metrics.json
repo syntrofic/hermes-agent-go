@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "status_empty",
+      "requests": [
+        {"method": "shared_metrics.status"},
+        {"method": "shared_metrics.status", "params": {}}
+      ]
+    },
+    {
+      "name": "status_from_config",
+      "files": {
+        "config.yaml": "telemetry:\n  shared_metrics:\n    enabled: true\n    send: true\n    offer_version: 2\n"
+      },
+      "requests": [
+        {"method": "shared_metrics.status"}
+      ]
+    },
+    {
+      "name": "status_reask_old_no",
+      "files": {
+        "config.yaml": "telemetry:\n  shared_metrics:\n    enabled: false\n    send: false\n"
+      },
+      "requests": [
+        {"method": "shared_metrics.status"}
+      ]
+    },
+    {
+      "name": "status_extra_keys",
+      "requests": [
+        {"method": "shared_metrics.status", "params": {"x": 1}}
+      ]
+    },
+    {
+      "name": "set_yes_and_no",
+      "watch": ["config.yaml"],
+      "requests": [
+        {"method": "shared_metrics.set", "params": {"enabled": true, "send": true}},
+        {"method": "shared_metrics.status"},
+        {"method": "shared_metrics.set", "params": {"enabled": false, "send": true}},
+        {"method": "shared_metrics.status"}
+      ]
+    },
+    {
+      "name": "set_bad_types",
+      "requests": [
+        {"method": "shared_metrics.set", "params": {"enabled": "yes", "send": true}},
+        {"raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"shared_metrics.set\",\"params\":null}"}
+      ]
+    }
+  ]
+}
