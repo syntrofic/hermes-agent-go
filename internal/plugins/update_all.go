@@ -138,7 +138,11 @@ func UpdateAll(ctx context.Context, home string, opts UpdateAllOptions, log io.W
 	for _, row := range plan.Movable {
 		fmt.Fprintln(log, UpdateAllSectionHeader(row.Name))
 		dir := filepath.Join(UserPluginsDir(home), row.Name)
-		_, moved, uerr := UpdatePlugin(ctx, home, row.Name, dir, false)
+		_, moved, uerr := UpdatePlugin(ctx, home, row.Name, dir, UpdatePluginOptions{
+			Force:       opts.Yes,
+			Interactive: opts.Interactive,
+			AskYes:      ask,
+		})
 		oc := UpdateAllOutcome{Name: row.Name}
 		if uerr != nil {
 			oc.Status = "failed"
