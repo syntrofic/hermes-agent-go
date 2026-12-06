@@ -194,3 +194,5 @@ skills snapshot import	D-04-109: testdata/golden/oracle/skills_hub_offline.json 
 skills update	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 kanban tail	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
 kanban watch	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
+mcp login	D-05-016: testdata/golden/oracle/mcp_login.json (TestMcpLoginMatchOfficial; device success via 127.0.0.1 mock; uses internal/oauth+httpx)
+mcp reauth	D-05-016: testdata/golden/oracle/mcp_login.json (TestMcpLoginMatchOfficial; --all empty + named reauth success)

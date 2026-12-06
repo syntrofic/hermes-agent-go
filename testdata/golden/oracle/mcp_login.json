@@ -1,0 +1,359 @@
+[
+ {
+  "name": "missing_name",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "login"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "usage: hermes mcp login [-h] [--flow {browser,device}] name\nhermes mcp login: error: the following arguments are required: name\n"
+   }
+  ]
+ },
+ {
+  "name": "unknown_server",
+  "files": {
+   "config.yaml": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "login",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  ✗ Server 'nosuch' not found in config.\n  Available servers: echo\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "echo": {
+         "command": "/usr/bin/true"
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "reauth_no_name",
+  "files": {
+   "config.yaml": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "reauth"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  ✗ Specify a server name, or use --all to re-auth every OAuth server.\n  Usage: hermes mcp reauth <name>   |   hermes mcp reauth --all\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "reauth_all_empty",
+  "files": {
+   "config.yaml": "mcp_servers:\n  echo:\n    command: /usr/bin/true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "reauth",
+     "--all"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  No OAuth-based MCP servers found in config.\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "refuse_bearer",
+  "files": {
+   "config.yaml": "mcp_servers:\n  bearer:\n    url: http://127.0.0.1:1/mcp\n    auth: bearer\n    headers:\n      Authorization: \"Bearer TESTONLY-x\"\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "login",
+     "bearer"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  ✗ Server 'bearer' is not configured for OAuth (auth=bearer)\n  Use `hermes mcp remove` + `hermes mcp add` to reconfigure auth.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "bearer": {
+         "url": "http://127.0.0.1:1/mcp",
+         "auth": "bearer",
+         "headers": {
+          "Authorization": "Bearer TESTONLY-x"
+         }
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  bearer:\n    url: http://127.0.0.1:1/mcp\n    auth: bearer\n    headers:\n      Authorization: \"Bearer TESTONLY-x\"\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "login_device_fail",
+  "files": {
+   "config.yaml": "mcp_servers:\n  oauthdead:\n    url: http://127.0.0.1:1/mcp\n    auth: oauth\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "login",
+     "oauthdead",
+     "--flow",
+     "device"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n  Starting OAuth flow for 'oauthdead'...\n  ✗ Authentication failed: Device OAuth network request failed\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "oauthdead": {
+         "url": "http://127.0.0.1:1/mcp",
+         "auth": "oauth"
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  oauthdead:\n    url: http://127.0.0.1:1/mcp\n    auth: oauth\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "login_device_success",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "http://127\\.0\\.0\\.1:[0-9]+"
+  ],
+  "setup": [
+   "python3 fixtures/mcp_oauth_device_mock.py <TMP>/base.txt > <TMP>/mock.log 2>&1 & echo $! > <TMP>/mock.pid; sleep 0.35",
+   "BASE=$(cat <TMP>/base.txt); printf '%s\\n' 'mcp_servers:' '  demo:' \"    url: $BASE/mcp\" '    auth: oauth' '    oauth:' '      flow: device' '      timeout: 30' > config.yaml"
+  ],
+  "copy": {
+   "fixtures/mcp_oauth_device_mock.py": "scripts/fixtures/mcp_oauth_device_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "mcp-tokens"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "login",
+     "demo",
+     "--flow",
+     "device"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n  Starting OAuth flow for 'demo'...\n  ✓ Authenticated — 1 tool(s) available\n",
+    "files": {
+     "mcp-tokens": [
+      "demo.client.json",
+      "demo.json",
+      "demo.meta.json"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "reauth_device_success",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "http://127\\.0\\.0\\.1:[0-9]+"
+  ],
+  "setup": [
+   "python3 fixtures/mcp_oauth_device_mock.py <TMP>/base.txt > <TMP>/mock.log 2>&1 & echo $! > <TMP>/mock.pid; sleep 0.35",
+   "BASE=$(cat <TMP>/base.txt); printf '%s\\n' 'mcp_servers:' '  demo:' \"    url: $BASE/mcp\" '    auth: oauth' '    oauth:' '      flow: device' '      timeout: 30' > config.yaml"
+  ],
+  "copy": {
+   "fixtures/mcp_oauth_device_mock.py": "scripts/fixtures/mcp_oauth_device_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "mcp-tokens"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "reauth",
+     "demo"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n  Starting OAuth flow for 'demo'...\n  ✓ Authenticated — 1 tool(s) available\n",
+    "files": {
+     "mcp-tokens": [
+      "demo.client.json",
+      "demo.json",
+      "demo.meta.json"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "login_browser_fail",
+  "files": {
+   "config.yaml": "mcp_servers:\n  oauthdead:\n    url: http://127.0.0.1:1/mcp\n    auth: oauth\n    oauth:\n      flow: browser\n"
+  },
+  "sql": {},
+  "scrub": [
+   "Authentication failed: .*"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "login",
+     "oauthdead",
+     "--flow",
+     "browser"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n  Starting OAuth flow for 'oauthdead'...\n  ✗ <SCRUB>\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "oauthdead": {
+         "url": "http://127.0.0.1:1/mcp",
+         "auth": "oauth",
+         "oauth": {
+          "flow": "browser"
+         }
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  oauthdead:\n    url: http://127.0.0.1:1/mcp\n    auth: oauth\n    oauth:\n      flow: browser\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]
