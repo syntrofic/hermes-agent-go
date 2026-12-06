@@ -1,0 +1,277 @@
+{
+ "cases": [
+  {
+   "name": "bare_no_tty",
+   "steps": [
+    {
+     "argv": [
+      "plugins"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "enable_unknown",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "nosuch"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "nosuch"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "bundled_toggle",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "disk-cleanup"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "disk-cleanup"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "disk-cleanup"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "disk-cleanup"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "disk-cleanup"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "openrouter"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "user_toggle",
+   "stderr": false,
+   "files": {
+    "plugins/hello/plugin.yaml": "name: hello\nversion: 0.1.0\ndescription: TESTONLY hello\n",
+    "plugins/hello/__init__.py": "def register(ctx):\n    pass\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "hello"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "hello"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "hello"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "hello",
+      "--no-allow-tool-override"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "hello",
+      "--allow-tool-override"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "auto_update",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "auto-update"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "auto-update",
+      "on"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "autoupdate"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "auto-update",
+      "off"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "auto_update_hours0",
+   "stderr": false,
+   "files": {
+    "config.yaml": "plugins:\n  auto_update_check_hours: 0\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "auto-update"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "auto-update",
+      "on"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "consent_non_tty",
+   "stderr": false,
+   "files": {
+    "plugins/capy/plugin.yaml": "name: capy\nversion: 0.1.0\ndescription: TESTONLY capy\ncapabilities:\n  - tools.override\n  - llm.model_override\n",
+    "plugins/capy/__init__.py": "def register(ctx):\n    pass\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "capy"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "capy",
+      "--allow-tool-override"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "legacy_relay",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "nemo_relay"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "enable",
+      "observability/nemo_relay"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "preserve_keys",
+   "stderr": false,
+   "files": {
+    "config.yaml": "# TESTONLY comment\nmodel:\n  default: x\nplugins:\n  enabled: [zeta, alpha]\n  auto_update_check_hours: 6\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "disable",
+      "disk-cleanup"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "auto-update"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  }
+ ]
+}

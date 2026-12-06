@@ -321,3 +321,5 @@ func TestProfileDeleteMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "pr
 func TestProfileExportImportMatchOfficial(t *testing.T) {
 	replayOracleHomeSuite(t, "profile_archive.json")
 }
+
+func TestPluginsToggleMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_toggle.json") }

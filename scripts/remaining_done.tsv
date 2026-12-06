@@ -47,3 +47,7 @@ profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestPro
 profile delete	D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
+plugins	D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
+plugins enable	D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+plugins disable	D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+plugins auto-update	D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
