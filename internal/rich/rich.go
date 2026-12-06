@@ -403,10 +403,13 @@ func expandTabs(s string) string {
 
 // Column is a Table column.
 type Column struct {
-	Header  string
-	Justify string // "left" (default), "right", "center"
-	Style   string
-	NoWrap  bool
+	Header   string
+	Justify  string // "left" (default), "right", "center"
+	Style    string
+	NoWrap   bool
+	Overflow string // ""/"ellipsis" (default), "fold"
+	Width    int    // fixed rich width (content cells; +2 padding applied like rich)
+	MaxWidth int    // rich max_width on the column
 }
 
 // Table is rich.table.Table with defaults (box HEAVY_HEAD, show_header, show_edge, padding 0/1,
@@ -581,12 +584,27 @@ func (t *Table) Render(maxWidth int) string {
 	avail := maxWidth - extra
 	widths := make([]int, nc)
 	for ci := range t.Columns {
-		_, mx := 0, 0
+		col := t.Columns[ci]
+		if col.Width > 0 {
+			w := col.Width + 2 // rich padding
+			if w > avail {
+				w = avail
+			}
+			if w < 1 {
+				w = 1
+			}
+			widths[ci] = w
+			continue
+		}
+		mx := 0
 		for _, c := range cells[ci] {
 			_, cmax := measure(c)
 			if cmax+2 > mx {
 				mx = cmax + 2
 			}
+		}
+		if col.MaxWidth > 0 && mx > col.MaxWidth+2 {
+			mx = col.MaxWidth + 2
 		}
 		if mx > avail {
 			mx = avail
@@ -599,23 +617,34 @@ func (t *Table) Render(maxWidth int) string {
 	if sum(widths) > avail {
 		wrapable := make([]bool, nc)
 		for i, c := range t.Columns {
-			wrapable[i] = !c.NoWrap
+			// fixed-width columns are not collapsed
+			wrapable[i] = !c.NoWrap && c.Width == 0
 		}
 		widths = collapseWidths(widths, wrapable, avail)
 		if sum(widths) > avail {
 			ones := make([]int, nc)
 			for i := range ones {
-				ones[i] = 1
+				if t.Columns[i].Width > 0 {
+					ones[i] = 0
+				} else {
+					ones[i] = 1
+				}
 			}
 			widths = ratioReduce(sum(widths)-avail, ones, widths, widths)
 		}
 		for ci := range widths {
+			if t.Columns[ci].Width > 0 {
+				continue // keep fixed rich width
+			}
 			mx := 0
 			for _, c := range cells[ci] {
 				_, cmax := measure(c)
 				if cmax+2 > mx {
 					mx = cmax + 2
 				}
+			}
+			if t.Columns[ci].MaxWidth > 0 && mx > t.Columns[ci].MaxWidth+2 {
+				mx = t.Columns[ci].MaxWidth + 2
 			}
 			if mx < widths[ci] {
 				widths[ci] = mx
@@ -645,7 +674,11 @@ func (t *Table) Render(maxWidth int) string {
 		lines := make([][]styledRun, nc)
 		h := 0
 		for ci := range t.Columns {
-			lines[ci] = wrapRunOverflow(cells[ci][idx], widths[ci]-2, "ellipsis")
+			ov := t.Columns[ci].Overflow
+			if ov == "" {
+				ov = "ellipsis"
+			}
+			lines[ci] = wrapRunOverflow(cells[ci][idx], widths[ci]-2, ov)
 			if len(lines[ci]) > h {
 				h = len(lines[ci])
 			}

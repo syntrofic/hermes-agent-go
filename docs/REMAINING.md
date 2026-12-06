@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
 | G1 | 149 | 56 | 205 |
-| G2 | 84 | 30 | 114 |
+| G2 | 77 | 37 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **544** | **111** | **655** |
+| **All** | **537** | **118** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **128**. CLI leaves that still exit 70: **317**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **146**. CLI leaves that still exit 70: **299**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -521,16 +521,16 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 
-### `hermes skills` (7 left of 27)
+### `hermes skills` (0 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes skills browse`
-- [ ] `hermes skills inspect`
-- [ ] `hermes skills install`
-- [ ] `hermes skills publish`
-- [ ] `hermes skills search`
-- [ ] `hermes skills snapshot import`
-- [ ] `hermes skills update`
+- [x] `hermes skills browse` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills inspect` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills install` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; official optional offline via HERMES_OPTIONAL_SKILLS)
+- [x] `hermes skills publish` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; missing-path error path; full publish still later)
+- [x] `hermes skills search` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills snapshot import` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; taps-only / empty skills)
+- [x] `hermes skills update` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 - [x] `hermes skills` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
 - [x] `hermes skills trust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
 - [x] `hermes skills untrust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)

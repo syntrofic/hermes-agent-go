@@ -86,7 +86,18 @@ func init() { Register("skills check", skillsHandler(cmdSkillsCheck)) }
 func cmdSkillsCheck(c *Ctx) int {
 	w := c.Stdout
 	name := strArg(c, "name")
-	results := skills.CheckForSkillUpdates(name, nil)
+	fetch := func(identifier, source string) (string, bool) {
+		for _, s := range skills.DefaultSources() {
+			if source != "" && s.SourceID() != source {
+				continue
+			}
+			if b := s.Fetch(identifier); b != nil {
+				return skills.BundleContentHash(b), true
+			}
+		}
+		return "", false
+	}
+	results := skills.CheckForSkillUpdates(name, fetch)
 	if len(results) == 0 {
 		hubPrint(w, "[dim]No hub-installed skills to check.[/]\n")
 		return 0
