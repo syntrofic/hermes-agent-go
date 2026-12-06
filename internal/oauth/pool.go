@@ -490,6 +490,7 @@ func daysIn(y, m int) int { return time.Date(y, time.Month(m)+1, 0, 0, 0, 0, 0, 
 
 var persistableSources = map[[2]string]bool{
 	{"anthropic", "hermes_pkce"}: true, {"minimax-oauth", "oauth"}: true, {"nous", "device_code"}: true,
+	{"openrouter", "oauth"}:         true,
 	{"openai-codex", "device_code"}: true, {"xai-oauth", "device_code"}: true,
 }
 
