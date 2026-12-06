@@ -2,6 +2,7 @@ package pyval
 
 import (
 	"fmt"
+	"math"
 	"math/big"
 	"regexp"
 	"strconv"
@@ -28,8 +29,34 @@ func isCollection(v any) bool {
 	return false
 }
 
+// DQString is a string the round-trip writer force-double-quotes (utils.files._rt_value for
+// YAML 1.1-ambiguous words such as "off").
+type DQString string
+
+// RTNull and RTFloat are None and float as ruamel's round-trip emitter writes them: an empty
+// value ("key:") and repr() floats ("1e-07"), where the safe dumper writes "null" / "1.0e-07".
+type (
+	RTNull  struct{}
+	RTFloat float64
+)
+
 func scalarText(v any) string {
 	switch x := v.(type) {
+	case DQString:
+		return doubleQuote(string(x))
+	case RTNull:
+		return ""
+	case RTFloat:
+		f := float64(x)
+		switch {
+		case math.IsInf(f, 1):
+			return ".inf"
+		case math.IsInf(f, -1):
+			return "-.inf"
+		case math.IsNaN(f):
+			return ".nan"
+		}
+		return FloatRepr(f)
 	case nil:
 		return "null"
 	case bool:
@@ -110,12 +137,7 @@ func emitEntry(lines *[]string, head string, v any, keyCol int) {
 		*lines = append(*lines, head)
 		emitSeq(lines, x, keyCol+2)
 	default:
-		t := scalarText(v)
-		if s, ok := v.(string); ok && strings.Contains(s, "\n") && strings.HasPrefix(t, "\"") {
-			*lines = append(*lines, head+" "+t)
-		} else {
-			*lines = append(*lines, head+" "+t)
-		}
+		*lines = append(*lines, joinScalar(head, scalarText(v)))
 	}
 }
 
@@ -140,18 +162,18 @@ func emitSeq(lines *[]string, items []any, dashCol int) {
 				*lines = append(*lines, pad+"- []")
 				continue
 			}
-			// nested sequence in sequence: "- - a"
+			// nested sequence in sequence: ruamel (sequence=4, offset=2) writes "-   - a"
 			sub := []string{}
-			emitSeq(&sub, x, dashCol+2)
+			emitSeq(&sub, x, dashCol+4)
 			for i, l := range sub {
 				if i == 0 {
-					*lines = append(*lines, pad+"- "+strings.TrimLeft(l, " "))
+					*lines = append(*lines, pad+"-   "+strings.TrimLeft(l, " "))
 				} else {
 					*lines = append(*lines, l)
 				}
 			}
 		default:
-			*lines = append(*lines, pad+"- "+scalarText(it))
+			*lines = append(*lines, joinScalar(pad+"-", scalarText(it)))
 		}
 	}
 }
@@ -176,8 +198,15 @@ func emitEntryAt(lines *[]string, head string, v any, keyCol int) {
 		*lines = append(*lines, head)
 		emitSeq(lines, x, keyCol+2)
 	default:
-		*lines = append(*lines, head+" "+scalarText(v))
+		*lines = append(*lines, joinScalar(head, scalarText(v)))
 	}
+}
+
+func joinScalar(head, t string) string {
+	if t == "" {
+		return head
+	}
+	return head + " " + t
 }
 
 func yamlKey(k string) string { return yamlString(k) }

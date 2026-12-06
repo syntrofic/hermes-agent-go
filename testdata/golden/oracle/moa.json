@@ -1,0 +1,601 @@
+[
+ {
+  "name": "list_defaults",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: default\nActive in config: (off)\n\n* default\n  Reference models (advise once per user turn by default):\n    1. openai-codex:gpt-6.1-sol\n    2. openrouter:deepseek/deepseek-v4-pro\n  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_ls_defaults",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "ls"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: default\nActive in config: (off)\n\n* default\n  Reference models (advise once per user turn by default):\n    1. openai-codex:gpt-6.1-sol\n    2. openrouter:deepseek/deepseek-v4-pro\n  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_two",
+  "files": {
+   "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: review\nActive in config: fast\n\n* review\n  Reference models (advise once per user turn by default):\n    1. openrouter:TESTONLY/ref-a [reasoning=high]\n    2. nous:TESTONLY-ref-b\n  Aggregator: anthropic:TESTONLY-agg (acting model — runs every step and carries almost all of the cost)\n    note: Aggregator is on anthropic; the whole tool loop will be billed there, not to openrouter.\n\n  fast\n  Reference models (advise once per user turn by default):\n    1. zai:TESTONLY-glm\n  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "default_preset": "review",
+        "active_preset": "fast",
+        "presets": {
+         "review": {
+          "reference_models": [
+           {
+            "provider": "openrouter",
+            "model": "TESTONLY/ref-a",
+            "reasoning_effort": "HIGH"
+           },
+           {
+            "provider": "nous",
+            "model": "TESTONLY-ref-b",
+            "enabled": "off"
+           }
+          ],
+          "aggregator": {
+           "provider": "anthropic",
+           "model": "TESTONLY-agg"
+          },
+          "fanout": "every_n:3"
+         },
+         "fast": {
+          "reference_models": "[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]",
+          "aggregator": {
+           "provider": "moa",
+           "model": "x"
+          },
+          "reference_temperature": "0.5"
+         }
+        }
+       },
+       "model": {
+        "provider": "openrouter",
+        "default": "TESTONLY-main"
+       }
+      },
+      "raw": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_flat_legacy",
+  "files": {
+   "config.yaml": "moa:\n  presets: {}\n  reference_models:\n    provider: deepseek\n    model: TESTONLY-ds\n  aggregator:\n    provider: zai\n    model: TESTONLY-agg\n    reasoning_effort: none\nmodel:\n  provider: auto\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: default\nActive in config: (off)\n\n* default\n  Reference models (advise once per user turn by default):\n    1. deepseek:TESTONLY-ds\n  Aggregator: zai:TESTONLY-agg [reasoning=none] (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "presets": {},
+        "reference_models": {
+         "provider": "deepseek",
+         "model": "TESTONLY-ds"
+        },
+        "aggregator": {
+         "provider": "zai",
+         "model": "TESTONLY-agg",
+         "reasoning_effort": "none"
+        }
+       },
+       "model": {
+        "provider": "auto"
+       }
+      },
+      "raw": "moa:\n  presets: {}\n  reference_models:\n    provider: deepseek\n    model: TESTONLY-ds\n  aggregator:\n    provider: zai\n    model: TESTONLY-agg\n    reasoning_effort: none\nmodel:\n  provider: auto\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_bad_slots",
+  "files": {
+   "config.yaml": "moa:\n  presets:\n    ' spaced ':\n      reference_models:\n        - provider: ''\n          model: m\n        - not-a-dict\n        - provider: moa\n          model: loop\n      aggregator: oops\n    '':\n      aggregator: {provider: a, model: b}\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: spaced\nActive in config: (off)\n\n* spaced\n  Reference models (advise once per user turn by default):\n    1. openai-codex:gpt-6.1-sol\n    2. openrouter:deepseek/deepseek-v4-pro\n  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "presets": {
+         " spaced ": {
+          "reference_models": [
+           {
+            "provider": "",
+            "model": "m"
+           },
+           "not-a-dict",
+           {
+            "provider": "moa",
+            "model": "loop"
+           }
+          ],
+          "aggregator": "oops"
+         },
+         "": {
+          "aggregator": {
+           "provider": "a",
+           "model": "b"
+          }
+         }
+        }
+       }
+      },
+      "raw": "moa:\n  presets:\n    ' spaced ':\n      reference_models:\n        - provider: ''\n          model: m\n        - not-a-dict\n        - provider: moa\n          model: loop\n      aggregator: oops\n    '':\n      aggregator: {provider: a, model: b}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_usage",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete"
+    ],
+    "stdin": "",
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_unknown",
+  "files": {
+   "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete",
+     "nope"
+    ],
+    "stdin": "",
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "default_preset": "review",
+        "active_preset": "fast",
+        "presets": {
+         "review": {
+          "reference_models": [
+           {
+            "provider": "openrouter",
+            "model": "TESTONLY/ref-a",
+            "reasoning_effort": "HIGH"
+           },
+           {
+            "provider": "nous",
+            "model": "TESTONLY-ref-b",
+            "enabled": "off"
+           }
+          ],
+          "aggregator": {
+           "provider": "anthropic",
+           "model": "TESTONLY-agg"
+          },
+          "fanout": "every_n:3"
+         },
+         "fast": {
+          "reference_models": "[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]",
+          "aggregator": {
+           "provider": "moa",
+           "model": "x"
+          },
+          "reference_temperature": "0.5"
+         }
+        }
+       },
+       "model": {
+        "provider": "openrouter",
+        "default": "TESTONLY-main"
+       }
+      },
+      "raw": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_only",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete",
+     "default"
+    ],
+    "stdin": "",
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_default_and_active",
+  "files": {
+   "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete",
+     "review"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Deleted MoA preset: review\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "default_preset": "fast",
+        "active_preset": "fast",
+        "presets": {
+         "fast": {
+          "reference_models": [
+           {
+            "provider": "zai",
+            "model": "TESTONLY-glm",
+            "enabled": true
+           }
+          ],
+          "aggregator": {
+           "provider": "openrouter",
+           "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": 0.5,
+          "enabled": true,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+         }
+        },
+        "reference_models": [
+         {
+          "provider": "zai",
+          "model": "TESTONLY-glm",
+          "enabled": true
+         }
+        ],
+        "aggregator": {
+         "provider": "openrouter",
+         "model": "anthropic/claude-opus-4.8"
+        },
+        "reference_temperature": 0.5,
+        "degraded_reference_policy": "loud",
+        "fanout": "user_turn",
+        "enabled": true
+       },
+       "model": {
+        "provider": "openrouter",
+        "default": "TESTONLY-main"
+       },
+       "_config_version": 56
+      },
+      "raw": "moa:\n  default_preset: fast\n  active_preset: fast\n  presets:\n    fast:\n      reference_models:\n        - provider: zai\n          model: TESTONLY-glm\n          enabled: true\n      aggregator: {provider: openrouter, model: anthropic/claude-opus-4.8}\n      reference_temperature: 0.5\n      enabled: true\n      degraded_reference_policy: loud\n      fanout: user_turn\n  reference_models:\n    - provider: zai\n      model: TESTONLY-glm\n      enabled: true\n  aggregator:\n    provider: openrouter\n    model: anthropic/claude-opus-4.8\n  reference_temperature: 0.5\n  degraded_reference_policy: loud\n  fanout: user_turn\n  enabled: true\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "moa",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: fast\nActive in config: fast\n\n* fast\n  Reference models (advise once per user turn by default):\n    1. zai:TESTONLY-glm\n  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "default_preset": "fast",
+        "active_preset": "fast",
+        "presets": {
+         "fast": {
+          "reference_models": [
+           {
+            "provider": "zai",
+            "model": "TESTONLY-glm",
+            "enabled": true
+           }
+          ],
+          "aggregator": {
+           "provider": "openrouter",
+           "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": 0.5,
+          "enabled": true,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+         }
+        },
+        "reference_models": [
+         {
+          "provider": "zai",
+          "model": "TESTONLY-glm",
+          "enabled": true
+         }
+        ],
+        "aggregator": {
+         "provider": "openrouter",
+         "model": "anthropic/claude-opus-4.8"
+        },
+        "reference_temperature": 0.5,
+        "degraded_reference_policy": "loud",
+        "fanout": "user_turn",
+        "enabled": true
+       },
+       "model": {
+        "provider": "openrouter",
+        "default": "TESTONLY-main"
+       },
+       "_config_version": 56
+      },
+      "raw": "moa:\n  default_preset: fast\n  active_preset: fast\n  presets:\n    fast:\n      reference_models:\n        - provider: zai\n          model: TESTONLY-glm\n          enabled: true\n      aggregator: {provider: openrouter, model: anthropic/claude-opus-4.8}\n      reference_temperature: 0.5\n      enabled: true\n      degraded_reference_policy: loud\n      fanout: user_turn\n  reference_models:\n    - provider: zai\n      model: TESTONLY-glm\n      enabled: true\n  aggregator:\n    provider: openrouter\n    model: anthropic/claude-opus-4.8\n  reference_temperature: 0.5\n  degraded_reference_policy: loud\n  fanout: user_turn\n  enabled: true\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_active",
+  "files": {
+   "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete",
+     "fast"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Deleted MoA preset: fast\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "default_preset": "review",
+        "active_preset": "",
+        "presets": {
+         "review": {
+          "reference_models": [
+           {
+            "provider": "openrouter",
+            "model": "TESTONLY/ref-a",
+            "reasoning_effort": "high",
+            "enabled": true
+           },
+           {
+            "provider": "nous",
+            "model": "TESTONLY-ref-b",
+            "enabled": false
+           }
+          ],
+          "aggregator": {
+           "provider": "anthropic",
+           "model": "TESTONLY-agg"
+          },
+          "fanout": "every_n:3",
+          "enabled": true,
+          "degraded_reference_policy": "loud"
+         }
+        },
+        "reference_models": [
+         {
+          "provider": "openrouter",
+          "model": "TESTONLY/ref-a",
+          "reasoning_effort": "high",
+          "enabled": true
+         },
+         {
+          "provider": "nous",
+          "model": "TESTONLY-ref-b",
+          "enabled": false
+         }
+        ],
+        "aggregator": {
+         "provider": "anthropic",
+         "model": "TESTONLY-agg"
+        },
+        "degraded_reference_policy": "loud",
+        "fanout": "every_n:3",
+        "enabled": true
+       },
+       "model": {
+        "provider": "openrouter",
+        "default": "TESTONLY-main"
+       },
+       "_config_version": 56
+      },
+      "raw": "moa:\n  default_preset: review\n  active_preset: ''\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: high\n          enabled: true\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: false\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n      enabled: true\n      degraded_reference_policy: loud\n  reference_models:\n    - provider: openrouter\n      model: TESTONLY/ref-a\n      reasoning_effort: high\n      enabled: true\n    - provider: nous\n      model: TESTONLY-ref-b\n      enabled: false\n  aggregator:\n    provider: anthropic\n    model: TESTONLY-agg\n  degraded_reference_policy: loud\n  fanout: every_n:3\n  enabled: true\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_fresh_two",
+  "files": {
+   "config.yaml": "moa:\n  presets:\n    a:\n      aggregator: {provider: p, model: m}\n    b: {}\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete",
+     "a"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Deleted MoA preset: a\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "presets": {
+         "b": {
+          "enabled": true,
+          "reference_models": [
+           {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "enabled": true
+           },
+           {
+            "provider": "openrouter",
+            "model": "deepseek/deepseek-v4-pro",
+            "enabled": true
+           }
+          ],
+          "aggregator": {
+           "provider": "openrouter",
+           "model": "anthropic/claude-opus-4.8"
+          },
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+         }
+        },
+        "default_preset": "b",
+        "reference_models": [
+         {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+         },
+         {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+         }
+        ],
+        "aggregator": {
+         "provider": "openrouter",
+         "model": "anthropic/claude-opus-4.8"
+        },
+        "degraded_reference_policy": "loud",
+        "fanout": "user_turn",
+        "enabled": true
+       },
+       "_config_version": 56
+      },
+      "raw": "moa:\n  presets:\n    b:\n      enabled: true\n      reference_models:\n        - provider: openai-codex\n          model: gpt-6.1-sol\n          enabled: true\n        - provider: openrouter\n          model: deepseek/deepseek-v4-pro\n          enabled: true\n      aggregator:\n        provider: openrouter\n        model: anthropic/claude-opus-4.8\n      degraded_reference_policy: loud\n      fanout: user_turn\n  default_preset: b\n  reference_models:\n    - provider: openai-codex\n      model: gpt-6.1-sol\n      enabled: true\n    - provider: openrouter\n      model: deepseek/deepseek-v4-pro\n      enabled: true\n  aggregator:\n    provider: openrouter\n    model: anthropic/claude-opus-4.8\n  degraded_reference_policy: loud\n  fanout: user_turn\n  enabled: true\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ }
+]

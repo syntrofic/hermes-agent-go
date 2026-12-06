@@ -3,48 +3,215 @@ package config
 import (
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"os"
+	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// UpdateUserConfig applies edits to the user config.yaml the way official save_config persists a
-// load_config()/mutate round trip: only user keys are written, plus _config_version when absent.
-// Each edit is a dotted key and a value for YAMLSet.
-func UpdateUserConfig(path string, edits ...KV) error {
+// LoadForSave is load_config() as a save_config caller sees it: defaults merged with the user
+// file (legacy root max_turns migrated, explicit moa.presets authoritative, root model keys
+// canonicalized) and env-expanded. The managed overlay is not applied: save_config strips
+// managed keys before writing anyway.
+func LoadForSave(path string) (*pyval.Map, error) {
+	user, err := LoadUser(path)
+	if err != nil {
+		return nil, err
+	}
+	migrateRootMaxTurns(user)
+	merged := DeepMerge(deepCopy(Defaults()).(*pyval.Map), user)
+	ApplyUserMoaPresets(merged, user)
+	merged = Canonicalize(merged)
+	return ExpandEnvVars(merged).(*pyval.Map), nil
+}
+
+// SaveConfig is official hermes_cli.config.save_config for the file backend (v0.23.6):
+// ensure_hermes_home, canonicalize, keep ${VAR} templates the user wrote, strip schema defaults
+// except paths explicit in the raw file (and _config_version), then the ruamel round-trip merge
+// onto the existing text (RoundTripMerge). A newly created file gets the commented example
+// sections. The file ends owner-only (0600).
+func SaveConfig(path string, cfg *pyval.Map) error {
+	if err := home.EnsureSkeleton(); err != nil {
+		return err
+	}
 	src, err := os.ReadFile(path)
 	if err != nil && !os.IsNotExist(err) {
 		return err
 	}
-	created := os.IsNotExist(err)
-	before, _ := loadUserBytes(src)
-	for _, e := range edits {
-		if e.Delete {
-			if src, _, err = YAMLUnset(src, e.Key); err != nil {
-				return err
+	creating := os.IsNotExist(err) || strings.TrimSpace(string(src)) == ""
+	var raw *pyval.Map
+	if !creating {
+		v, err := pyval.FromYAML(src)
+		if err != nil {
+			return err
+		}
+		if v != nil {
+			m, ok := v.(*pyval.Map)
+			if !ok {
+				return errors.New("top-level YAML must be a mapping")
 			}
+			raw = m
+		}
+	}
+	normalized := Canonicalize(deepCopy(cfg).(*pyval.Map))
+	if raw != nil {
+		preserveEnvRefs(normalized, Canonicalize(deepCopy(raw).(*pyval.Map)))
+	}
+	explicit := map[string]bool{"_config_version": true}
+	if raw != nil {
+		explicitPaths(raw, "", explicit)
+	}
+	stripped, ok := stripDefaults(normalized, Defaults(), "", explicit).(*pyval.Map)
+	if !ok {
+		stripped = pyval.NewMap()
+	}
+	out, err := RoundTripMerge(src, stripped)
+	if err != nil {
+		return err
+	}
+	if creating {
+		out = append(out, []byte(commentedSectionsForSave(stripped))...)
+	}
+	return WriteUserConfig(path, out)
+}
+
+// UpdateUserConfig is the common load_config() → mutate → save_config() round trip.
+func UpdateUserConfig(path string, edits ...KV) error {
+	cfg, err := LoadForSave(path)
+	if err != nil {
+		return err
+	}
+	for _, e := range edits {
+		parts := SplitKeyPath(e.Key)
+		if e.Delete {
+			deletePath(cfg, parts)
+		} else {
+			setPath(cfg, parts, e.Value)
+		}
+	}
+	return SaveConfig(path, cfg)
+}
+
+// KV is one dotted-key edit.
+type KV struct {
+	Key    string
+	Value  any
+	Delete bool // remove the key (dict.pop) instead of setting it
+}
+
+func setPath(m *pyval.Map, parts []string, v any) {
+	for _, p := range parts[:len(parts)-1] {
+		next, ok := m.M[p].(*pyval.Map)
+		if !ok {
+			next = pyval.NewMap()
+			m.Set(p, next)
+		}
+		m = next
+	}
+	m.Set(parts[len(parts)-1], v)
+}
+
+func deletePath(m *pyval.Map, parts []string) {
+	for _, p := range parts[:len(parts)-1] {
+		next, ok := m.M[p].(*pyval.Map)
+		if !ok {
+			return
+		}
+		m = next
+	}
+	m.Delete(parts[len(parts)-1])
+}
+
+const pathSep = "\x00"
+
+// explicitPaths is _explicit_config_paths: every leaf path present in the raw file.
+func explicitPaths(v any, prefix string, out map[string]bool) {
+	m, ok := v.(*pyval.Map)
+	if !ok || m == nil {
+		if prefix != "" {
+			out[prefix] = true
+		}
+		return
+	}
+	for _, k := range m.Keys {
+		p := k
+		if prefix != "" {
+			p = prefix + pathSep + k
+		}
+		explicitPaths(m.M[k], p, out)
+	}
+}
+
+type droppedT struct{}
+
+var dropped = droppedT{}
+
+// stripDefaults is _strip_default_values.
+func stripDefaults(v, def any, path string, preserve map[string]bool) any {
+	if path != "" && preserve[path] {
+		return deepCopy(v)
+	}
+	if m, ok := v.(*pyval.Map); ok && len(m.Keys) > 0 {
+		dm, _ := def.(*pyval.Map)
+		out := pyval.NewMap()
+		for _, k := range m.Keys {
+			var dv any
+			if dm != nil {
+				dv = dm.M[k]
+			}
+			p := k
+			if path != "" {
+				p = path + pathSep + k
+			}
+			if r := stripDefaults(m.M[k], dv, p, preserve); r != dropped {
+				out.Set(k, r)
+			}
+		}
+		if len(out.Keys) == 0 {
+			return dropped
+		}
+		return out
+	}
+	if pyEqual(v, def) && !(v == nil) == !(def == nil) {
+		return dropped
+	}
+	return deepCopy(v)
+}
+
+// preserveEnvRefs keeps a raw "${VAR}" template wherever the saved value is still exactly its
+// expansion (_preserve_env_ref_templates), so saving never bakes a secret into config.yaml.
+func preserveEnvRefs(norm, raw *pyval.Map) {
+	for _, k := range raw.Keys {
+		rv := raw.M[k]
+		nv, ok := norm.M[k]
+		if !ok {
 			continue
 		}
-		// Official save_config strips schema defaults unless the path was explicit in the raw file.
-		if !explicitPath(before, e.Key) {
-			if def, ok := DefaultValueForKey(e.Key); ok && reflectEqualPy(def, e.Value) {
-				continue
+		switch r := rv.(type) {
+		case *pyval.Map:
+			if n, ok := nv.(*pyval.Map); ok {
+				preserveEnvRefs(n, r)
+			}
+		case []any:
+			if n, ok := nv.([]any); ok && len(n) == len(r) {
+				for i := range r {
+					if rs, ok := r[i].(string); ok && strings.Contains(rs, "${") && ExpandEnvVars(rs) == n[i] {
+						n[i] = rs
+					} else if rm, ok := r[i].(*pyval.Map); ok {
+						if nm, ok := n[i].(*pyval.Map); ok {
+							preserveEnvRefs(nm, rm)
+						}
+					}
+				}
+			}
+		case string:
+			if strings.Contains(r, "${") && ExpandEnvVars(r) == nv {
+				norm.M[k] = r
 			}
 		}
-		if src, err = YAMLSet(src, e.Key, e.Value); err != nil {
-			return err
-		}
 	}
-	user, _ := loadUserBytes(src)
-	if user == nil || !hasKey(user, "_config_version") {
-		if src, err = YAMLSet(src, "_config_version", int64(LatestVersion())); err != nil {
-			return err
-		}
-	}
-	if created {
-		src = append(src, []byte(commentedSectionsForSave(user))...)
-	}
-	return WriteUserConfig(path, src)
 }
 
 //go:embed save_comments.json
@@ -100,35 +267,4 @@ func pyTruthy(v any) bool {
 		return len(x.Keys) > 0
 	}
 	return true
-}
-
-// KV is one dotted-key edit.
-type KV struct {
-	Key    string
-	Value  any
-	Delete bool // remove the key (dict.pop) instead of setting it
-}
-
-func explicitPath(m *pyval.Map, dotted string) bool {
-	if m == nil {
-		return false
-	}
-	_, ok := GetNested(m, SplitKeyPath(dotted))
-	return ok
-}
-
-func reflectEqualPy(a, b any) bool { return pyval.JSONDumps(a) == pyval.JSONDumps(b) }
-
-func hasKey(m *pyval.Map, k string) bool { _, ok := m.M[k]; return ok }
-
-func loadUserBytes(src []byte) (*pyval.Map, error) {
-	if len(src) == 0 {
-		return nil, nil
-	}
-	v, err := pyval.FromYAML(src)
-	if err != nil {
-		return nil, err
-	}
-	m, _ := v.(*pyval.Map)
-	return m, nil
 }

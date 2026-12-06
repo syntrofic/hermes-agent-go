@@ -1,0 +1,193 @@
+{
+ "cases": [
+  {
+   "name": "list_defaults",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "moa"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_ls_defaults",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "ls"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_two",
+   "files": {
+    "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_flat_legacy",
+   "files": {
+    "config.yaml": "moa:\n  presets: {}\n  reference_models:\n    provider: deepseek\n    model: TESTONLY-ds\n  aggregator:\n    provider: zai\n    model: TESTONLY-agg\n    reasoning_effort: none\nmodel:\n  provider: auto\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_bad_slots",
+   "files": {
+    "config.yaml": "moa:\n  presets:\n    ' spaced ':\n      reference_models:\n        - provider: ''\n          model: m\n        - not-a-dict\n        - provider: moa\n          model: loop\n      aggregator: oops\n    '':\n      aggregator: {provider: a, model: b}\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "delete_usage",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "delete"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "delete_unknown",
+   "files": {
+    "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "delete",
+      "nope"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "delete_only",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "delete",
+      "default"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "delete_default_and_active",
+   "files": {
+    "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "delete",
+      "review"
+     ]
+    },
+    {
+     "argv": [
+      "moa",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "delete_active",
+   "files": {
+    "config.yaml": "moa:\n  default_preset: review\n  active_preset: fast\n  presets:\n    review:\n      reference_models:\n        - provider: openrouter\n          model: TESTONLY/ref-a\n          reasoning_effort: HIGH\n        - provider: nous\n          model: TESTONLY-ref-b\n          enabled: 'off'\n      aggregator:\n        provider: anthropic\n        model: TESTONLY-agg\n      fanout: every_n:3\n    fast:\n      reference_models: '[{\"provider\": \"zai\", \"model\": \"TESTONLY-glm\"}]'\n      aggregator: {provider: moa, model: x}\n      reference_temperature: '0.5'\nmodel:\n  provider: openrouter\n  default: TESTONLY-main\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "delete",
+      "fast"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "delete_fresh_two",
+   "files": {
+    "config.yaml": "moa:\n  presets:\n    a:\n      aggregator: {provider: p, model: m}\n    b: {}\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "moa",
+      "delete",
+      "a"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  }
+ ]
+}

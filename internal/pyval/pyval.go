@@ -155,6 +155,14 @@ func nodeValue(n *yaml.Node) (any, error) {
 		}
 		return out, nil
 	case yaml.ScalarNode:
+		if isPlainUntagged(n) {
+			if v, ok := resolve11(n.Value); ok {
+				return v, nil
+			}
+			if n.ShortTag() != "!!str" && n.ShortTag() != "!!timestamp" {
+				return n.Value, nil // YAML 1.2-only forms (0o10, 1e5 without dot is 1.1-valid above)
+			}
+		}
 		switch n.ShortTag() {
 		case "!!null":
 			return nil, nil
