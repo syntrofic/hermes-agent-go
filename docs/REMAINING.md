@@ -9,14 +9,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 35 | 7 | 42 |
+| G0 | 34 | 8 | 42 |
 | G1 | 108 | 97 | 205 |
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **491** | **164** | **655** |
+| **All** | **490** | **165** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **191**. CLI leaves that still exit 70: **254**.
 
@@ -24,7 +24,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (10 left of 17)
+### Infrastructure items (9 left of 17)
 
 - [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
@@ -42,7 +42,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 - [x] **Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)** — official: `hermes_cli/config.py`; Go: done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported); verify: `tests/hermes_cli/test_config*.py`
 - [x] **`save_config` default stripping + `_config_version` stamp** — official: `hermes_cli/config.py`; Go: done (D288/D291 full-tree save; D294 ruamel 2/4/2 re-indent, comment columns, number re-emission; YAML 1.1 non-string keys still a gap); verify: `tests/hermes_cli/test_config*.py`
 - [x] **Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)** — official: `hermes_cli/tools_config.py, tools/toolsets.py`; Go: done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported); verify: `tests/hermes_cli/test_tools_config*.py`
-- [ ] **Non-loopback serve bind** — official: `hermes_cli/serve*.py`; Go: refused by design (`internal/server/listen.go:23`); stays loopback-only unless Yuchen decides otherwise; verify: `tests/hermes_cli/test_serve*.py`
+- [x] **Non-loopback serve bind** — official: `hermes_cli/serve*.py`; Go: done (D-01-017, `ShouldRequireAuth` + Listen refuses non-loopback without auth providers; default host 127.0.0.1; tests bind loopback only); verify: `tests/hermes_cli/test_serve*.py`
 
 ### Official registry tools Go does not dispatch (25 left of 25)
 Official: `tools/*.py`. Verify: `tests/tools/`.
