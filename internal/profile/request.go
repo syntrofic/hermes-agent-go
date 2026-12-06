@@ -102,7 +102,7 @@ const (
 const ProfileCreateEnsureTimeout = plugins.ProfileCreateEnsureTimeout
 
 // EnsureDefaultsFn is the default-plugin hook, bound to plugins.EnsureDefaults (PR #21).
-// Pending defaults without an installer are owed (exit 2) — never reported as success.
+// Failed / bare-name defaults stay owed (exit 2); successful InstallFromGit returns installed.
 var EnsureDefaultsFn = ensureDefaultsViaPlugins
 
 func ensureDefaultsViaPlugins(ctx context.Context, opts EnsureOptions) (int, EnsurePayload) {
