@@ -10,8 +10,6 @@ func TestPluginsDoctorCIAndPackStayRefused(t *testing.T) {
 	for _, args := range [][]string{
 		{"plugins", "doctor", "--ci"},
 		{"plugins", "doctor", "testonly-x"},
-		{"plugins", "pack"},
-		{"plugins", "pack", "export"},
 	} {
 		code, so, se := run(args...)
 		if code == 70 {
@@ -21,9 +19,10 @@ func TestPluginsDoctorCIAndPackStayRefused(t *testing.T) {
 			continue
 		}
 		if code == 2 && (strings.Contains(se, "unrecognized") || strings.Contains(se, "usage") ||
-			strings.Contains(se, "is not a `hermes plugins` command.") || strings.Contains(se, "error:")) {
+			strings.Contains(se, "invalid choice") || strings.Contains(se, "is not a `hermes plugins` command.")) {
 			continue
 		}
 		t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 	}
 }
+

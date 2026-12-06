@@ -1,0 +1,263 @@
+[
+ {
+  "name": "pack_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Usage: hermes plugins pack {install|export|show}\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "pack_show_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "show",
+     "<TMP>/missing-pack.yaml"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Pack file not found: <TMP>/missing-pack.yaml\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "pack_show_http_refuse",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "show",
+     "http://example.invalid/pack.yaml"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Pack URLs must use https:// (or pass a local file path).\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "pack_show_ok",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "printf '%s\\n' 'name: testpack' 'version: 1.0.0' 'description: TESTONLY pack' 'author: TESTONLY' 'plugins:' '  - repo: TESTONLY/owner-repo' '    ref: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' 'config:' '  owner-repo:' '    endpoint: https://example.invalid/v1' > <TMP>/test.pack.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "show",
+     "<TMP>/test.pack.yaml"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\ntestpack v1.0.0 — by TESTONLY\nTESTONLY pack\n┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Plugin              ┃ Source              ┃ Pinned ref   ┃ Capabilities (declared) ┃\n┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ TESTONLY/owner-repo │ TESTONLY/owner-repo │ aaaaaaaaaaaa │ (shown at install)      │\n└─────────────────────┴─────────────────────┴──────────────┴─────────────────────────┘\nConfig seeds (plugins.entries.<id>, non-secret):\n  owner-repo.endpoint = 'https://example.invalid/v1'\n\nInstalling a pack runs third-party code × 1 plugins. Each plugin's declared capabilities still \nrequire individual consent after install — a pack never bulk-grants.\n\nDry run only. Install with `hermes plugins pack install ...`.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "pack_export_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "export"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "name: my-hermes-pack\ndescription: Exported by `hermes plugins pack export`.\nversion: 1.0.0\nplugins: []\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "pack_export_with_provenance",
+  "files": {
+   "plugins/bareplug/plugin.yaml": "name: bareplug\nversion: 0.1.0\ndescription: TESTONLY\n",
+   "plugins/bareplug/__init__.py": "def register(ctx):\n    pass\n",
+   "plugins/localonly/plugin.yaml": "name: localonly\nversion: 0.1.0\ndescription: TESTONLY local\n",
+   "plugins/localonly/__init__.py": "def register(ctx):\n    pass\n",
+   "plugins/.install-metadata.json": "{\n  \"bareplug\": {\n    \"source\": \"https://github.com/TESTONLY/bareplug.git\",\n    \"revision\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n    \"pinned\": false\n  }\n}\n",
+   "config.yaml": "plugins:\n  enabled:\n    - bareplug\n  entries:\n    bareplug:\n      endpoint: https://example.invalid/api\n      api_key: SECRET\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "export"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "# WARNING (not exported): localonly: no Git provenance (local-only or pre-metadata install) — listed as a comment, not installable from this pack.\nname: my-hermes-pack\ndescription: Exported by `hermes plugins pack export`.\nversion: 1.0.0\nplugins:\n  - repo: TESTONLY/bareplug\n    ref: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nconfig:\n  bareplug:\n    endpoint: https://example.invalid/api\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "bareplug"
+        ],
+        "entries": {
+         "bareplug": {
+          "endpoint": "https://example.invalid/api",
+          "api_key": "SECRET"
+         }
+        }
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - bareplug\n  entries:\n    bareplug:\n      endpoint: https://example.invalid/api\n      api_key: SECRET\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "export",
+     "--enabled-only",
+     "--name",
+     "enabled-pack"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "name: enabled-pack\ndescription: Exported by `hermes plugins pack export`.\nversion: 1.0.0\nplugins:\n  - repo: TESTONLY/bareplug\n    ref: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nconfig:\n  bareplug:\n    endpoint: https://example.invalid/api\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "bareplug"
+        ],
+        "entries": {
+         "bareplug": {
+          "endpoint": "https://example.invalid/api",
+          "api_key": "SECRET"
+         }
+        }
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - bareplug\n  entries:\n    bareplug:\n      endpoint: https://example.invalid/api\n      api_key: SECRET\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "pack_install_nontty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "printf '%s\\n' 'name: testpack' 'version: 1.0.0' 'description: TESTONLY' 'plugins:' '  - repo: TESTONLY/owner-repo' '    ref: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' > <TMP>/test.pack.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "pack",
+     "install",
+     "<TMP>/test.pack.yaml"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "\ntestpack v1.0.0\nTESTONLY\n┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Plugin              ┃ Source              ┃ Pinned ref   ┃ Capabilities (declared) ┃\n┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ TESTONLY/owner-repo │ TESTONLY/owner-repo │ aaaaaaaaaaaa │ (shown at install)      │\n└─────────────────────┴─────────────────────┴──────────────┴─────────────────────────┘\n\nInstalling a pack runs third-party code × 1 plugins. Each plugin's declared capabilities still \nrequire individual consent after install — a pack never bulk-grants.\nError: Pack install requires an interactive terminal to review and confirm the pack contents (no \n--yes in v1).\n",
+    "files": {
+     "config.yaml": null,
+     "plugins/.install-metadata.json": null
+    }
+   }
+  ]
+ }
+]
