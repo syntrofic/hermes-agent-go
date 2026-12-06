@@ -35,6 +35,7 @@ type oracleTUICase struct {
 	Setup      []string            `json:"setup"`
 	Env        map[string]string   `json:"env"`
 	Scrub      []string            `json:"scrub"`
+	ScrubMap   [][]string          `json:"scrub_map"`
 	Events     bool                `json:"events"`
 	Watch      []string            `json:"watch"`
 	Steps      []oracleTUIStep     `json:"steps"`
@@ -122,11 +123,25 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 			for _, s := range tc.Scrub {
 				scrubs = append(scrubs, regexp.MustCompile(s))
 			}
+			type scrubRepl struct {
+				re   *regexp.Regexp
+				repl string
+			}
+			var scrubMaps []scrubRepl
+			for _, pair := range tc.ScrubMap {
+				if len(pair) != 2 {
+					t.Fatalf("scrub_map entry needs [pat, repl], got %#v", pair)
+				}
+				scrubMaps = append(scrubMaps, scrubRepl{regexp.MustCompile(pair[0]), pair[1]})
+			}
 			clean := func(v any) any {
 				b := marshalNoEscape(v)
 				s := strings.ReplaceAll(strings.ReplaceAll(string(b), env.Home, "<HOME>"), tmp, "<TMP>")
 				for _, re := range scrubs {
 					s = re.ReplaceAllString(s, "<SCRUB>")
+				}
+				for _, sm := range scrubMaps {
+					s = sm.re.ReplaceAllString(s, sm.repl)
 				}
 				var out any
 				if err := json.Unmarshal([]byte(s), &out); err != nil {
