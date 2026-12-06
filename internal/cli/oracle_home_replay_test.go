@@ -246,7 +246,12 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				for k, a := range st.Argv {
 					argv[k] = strings.ReplaceAll(a, "<TMP>", tmp)
 				}
+				// The recorder runs each official step with cwd=<TMP> (scripts/oracle_home_cases.py);
+				// cwd-sensitive commands (project-root discovery, relative output paths) need the same.
+				prevWD, _ := os.Getwd()
+				os.Chdir(tmp)
 				code, so, se := run(argv...)
+				os.Chdir(prevWD)
 				runStdin = prev
 				so = strings.ReplaceAll(strings.ReplaceAll(so, h, "<HOME>"), tmp, "<TMP>")
 				for _, pat := range tc.Scrub {
