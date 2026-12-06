@@ -1,0 +1,1959 @@
+[
+ {
+  "name": "list_gallery",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}",
+   "pets/boba/pet.json": "{\"displayName\": \"Boba\"}",
+   "pets/boba/spritesheet.webp": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 6 pet(s):\n  ✓ boba                         Boba  (pet)\n    mochi                        Mochi Cat  (pet)\n    zed                           zed   (pet)\n    Taro                         Taro ☕  (pet)\n    evil                         Evil  (pet)\n    gone                         Gone  (pet)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "  BO "
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 1 pet(s) matching 'bo':\n  ✓ boba                         Boba  (pet)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "cat"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 1 pet(s) matching 'cat':\n    mochi                        Mochi Cat  (pet)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--limit",
+     "2"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 6 pet(s):\n  ✓ boba                         Boba  (pet)\n    mochi                        Mochi Cat  (pet)\n  … 4 more (use --limit 0 or --query to filter)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--limit",
+     "0"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 6 pet(s):\n  ✓ boba                         Boba  (pet)\n    mochi                        Mochi Cat  (pet)\n    zed                           zed   (pet)\n    Taro                         Taro ☕  (pet)\n    evil                         Evil  (pet)\n    gone                         Gone  (pet)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--limit",
+     "-1"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 6 pet(s):\n  ✓ boba                         Boba  (pet)\n    mochi                        Mochi Cat  (pet)\n    zed                           zed   (pet)\n    Taro                         Taro ☕  (pet)\n    evil                         Evil  (pet)\n    gone                         Gone  (pet)\n  … 7 more (use --limit 0 or --query to filter)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "nomatch"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 0 pet(s) matching 'nomatch':\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "list_overflow",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"pet00\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet00/sprite.webp\",\n      \"displayName\": \"Pet 0\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet00/pet.json\"\n     },\n     {\n      \"slug\": \"pet01\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet01/sprite.webp\",\n      \"displayName\": \"Pet 1\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet01/pet.json\"\n     },\n     {\n      \"slug\": \"pet02\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet02/sprite.webp\",\n      \"displayName\": \"Pet 2\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet02/pet.json\"\n     },\n     {\n      \"slug\": \"pet03\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet03/sprite.webp\",\n      \"displayName\": \"Pet 3\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet03/pet.json\"\n     },\n     {\n      \"slug\": \"pet04\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet04/sprite.webp\",\n      \"displayName\": \"Pet 4\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet04/pet.json\"\n     },\n     {\n      \"slug\": \"pet05\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet05/sprite.webp\",\n      \"displayName\": \"Pet 5\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet05/pet.json\"\n     },\n     {\n      \"slug\": \"pet06\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet06/sprite.webp\",\n      \"displayName\": \"Pet 6\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet06/pet.json\"\n     },\n     {\n      \"slug\": \"pet07\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet07/sprite.webp\",\n      \"displayName\": \"Pet 7\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet07/pet.json\"\n     },\n     {\n      \"slug\": \"pet08\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet08/sprite.webp\",\n      \"displayName\": \"Pet 8\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet08/pet.json\"\n     },\n     {\n      \"slug\": \"pet09\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet09/sprite.webp\",\n      \"displayName\": \"Pet 9\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet09/pet.json\"\n     },\n     {\n      \"slug\": \"pet10\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet10/sprite.webp\",\n      \"displayName\": \"Pet 10\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet10/pet.json\"\n     },\n     {\n      \"slug\": \"pet11\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet11/sprite.webp\",\n      \"displayName\": \"Pet 11\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet11/pet.json\"\n     },\n     {\n      \"slug\": \"pet12\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet12/sprite.webp\",\n      \"displayName\": \"Pet 12\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet12/pet.json\"\n     },\n     {\n      \"slug\": \"pet13\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet13/sprite.webp\",\n      \"displayName\": \"Pet 13\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet13/pet.json\"\n     },\n     {\n      \"slug\": \"pet14\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet14/sprite.webp\",\n      \"displayName\": \"Pet 14\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet14/pet.json\"\n     },\n     {\n      \"slug\": \"pet15\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet15/sprite.webp\",\n      \"displayName\": \"Pet 15\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet15/pet.json\"\n     },\n     {\n      \"slug\": \"pet16\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet16/sprite.webp\",\n      \"displayName\": \"Pet 16\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet16/pet.json\"\n     },\n     {\n      \"slug\": \"pet17\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet17/sprite.webp\",\n      \"displayName\": \"Pet 17\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet17/pet.json\"\n     },\n     {\n      \"slug\": \"pet18\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet18/sprite.webp\",\n      \"displayName\": \"Pet 18\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet18/pet.json\"\n     },\n     {\n      \"slug\": \"pet19\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet19/sprite.webp\",\n      \"displayName\": \"Pet 19\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet19/pet.json\"\n     },\n     {\n      \"slug\": \"pet20\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet20/sprite.webp\",\n      \"displayName\": \"Pet 20\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet20/pet.json\"\n     },\n     {\n      \"slug\": \"pet21\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet21/sprite.webp\",\n      \"displayName\": \"Pet 21\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet21/pet.json\"\n     },\n     {\n      \"slug\": \"pet22\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet22/sprite.webp\",\n      \"displayName\": \"Pet 22\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet22/pet.json\"\n     },\n     {\n      \"slug\": \"pet23\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet23/sprite.webp\",\n      \"displayName\": \"Pet 23\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet23/pet.json\"\n     },\n     {\n      \"slug\": \"pet24\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet24/sprite.webp\",\n      \"displayName\": \"Pet 24\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet24/pet.json\"\n     },\n     {\n      \"slug\": \"pet25\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet25/sprite.webp\",\n      \"displayName\": \"Pet 25\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet25/pet.json\"\n     },\n     {\n      \"slug\": \"pet26\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet26/sprite.webp\",\n      \"displayName\": \"Pet 26\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet26/pet.json\"\n     },\n     {\n      \"slug\": \"pet27\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet27/sprite.webp\",\n      \"displayName\": \"Pet 27\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet27/pet.json\"\n     },\n     {\n      \"slug\": \"pet28\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet28/sprite.webp\",\n      \"displayName\": \"Pet 28\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet28/pet.json\"\n     },\n     {\n      \"slug\": \"pet29\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet29/sprite.webp\",\n      \"displayName\": \"Pet 29\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet29/pet.json\"\n     },\n     {\n      \"slug\": \"pet30\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet30/sprite.webp\",\n      \"displayName\": \"Pet 30\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet30/pet.json\"\n     },\n     {\n      \"slug\": \"pet31\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet31/sprite.webp\",\n      \"displayName\": \"Pet 31\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet31/pet.json\"\n     },\n     {\n      \"slug\": \"pet32\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet32/sprite.webp\",\n      \"displayName\": \"Pet 32\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet32/pet.json\"\n     },\n     {\n      \"slug\": \"pet33\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet33/sprite.webp\",\n      \"displayName\": \"Pet 33\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet33/pet.json\"\n     },\n     {\n      \"slug\": \"pet34\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet34/sprite.webp\",\n      \"displayName\": \"Pet 34\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet34/pet.json\"\n     },\n     {\n      \"slug\": \"pet35\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet35/sprite.webp\",\n      \"displayName\": \"Pet 35\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet35/pet.json\"\n     },\n     {\n      \"slug\": \"pet36\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet36/sprite.webp\",\n      \"displayName\": \"Pet 36\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet36/pet.json\"\n     },\n     {\n      \"slug\": \"pet37\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet37/sprite.webp\",\n      \"displayName\": \"Pet 37\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet37/pet.json\"\n     },\n     {\n      \"slug\": \"pet38\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet38/sprite.webp\",\n      \"displayName\": \"Pet 38\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet38/pet.json\"\n     },\n     {\n      \"slug\": \"pet39\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet39/sprite.webp\",\n      \"displayName\": \"Pet 39\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet39/pet.json\"\n     },\n     {\n      \"slug\": \"pet40\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet40/sprite.webp\",\n      \"displayName\": \"Pet 40\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet40/pet.json\"\n     },\n     {\n      \"slug\": \"pet41\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet41/sprite.webp\",\n      \"displayName\": \"Pet 41\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet41/pet.json\"\n     },\n     {\n      \"slug\": \"pet42\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet42/sprite.webp\",\n      \"displayName\": \"Pet 42\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet42/pet.json\"\n     },\n     {\n      \"slug\": \"pet43\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet43/sprite.webp\",\n      \"displayName\": \"Pet 43\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet43/pet.json\"\n     },\n     {\n      \"slug\": \"pet44\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/pet44/sprite.webp\",\n      \"displayName\": \"Pet 44\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/pet44/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 45 pet(s):\n    pet00                        Pet 0  (pet)\n    pet01                        Pet 1  (pet)\n    pet02                        Pet 2  (pet)\n    pet03                        Pet 3  (pet)\n    pet04                        Pet 4  (pet)\n    pet05                        Pet 5  (pet)\n    pet06                        Pet 6  (pet)\n    pet07                        Pet 7  (pet)\n    pet08                        Pet 8  (pet)\n    pet09                        Pet 9  (pet)\n    pet10                        Pet 10  (pet)\n    pet11                        Pet 11  (pet)\n    pet12                        Pet 12  (pet)\n    pet13                        Pet 13  (pet)\n    pet14                        Pet 14  (pet)\n    pet15                        Pet 15  (pet)\n    pet16                        Pet 16  (pet)\n    pet17                        Pet 17  (pet)\n    pet18                        Pet 18  (pet)\n    pet19                        Pet 19  (pet)\n    pet20                        Pet 20  (pet)\n    pet21                        Pet 21  (pet)\n    pet22                        Pet 22  (pet)\n    pet23                        Pet 23  (pet)\n    pet24                        Pet 24  (pet)\n    pet25                        Pet 25  (pet)\n    pet26                        Pet 26  (pet)\n    pet27                        Pet 27  (pet)\n    pet28                        Pet 28  (pet)\n    pet29                        Pet 29  (pet)\n    pet30                        Pet 30  (pet)\n    pet31                        Pet 31  (pet)\n    pet32                        Pet 32  (pet)\n    pet33                        Pet 33  (pet)\n    pet34                        Pet 34  (pet)\n    pet35                        Pet 35  (pet)\n    pet36                        Pet 36  (pet)\n    pet37                        Pet 37  (pet)\n    pet38                        Pet 38  (pet)\n    pet39                        Pet 39  (pet)\n  … 5 more (use --limit 0 or --query to filter)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "pet0"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 10 pet(s) matching 'pet0':\n    pet00                        Pet 0  (pet)\n    pet01                        Pet 1  (pet)\n    pet02                        Pet 2  (pet)\n    pet03                        Pet 3  (pet)\n    pet04                        Pet 4  (pet)\n    pet05                        Pet 5  (pet)\n    pet06                        Pet 6  (pet)\n    pet07                        Pet 7  (pet)\n    pet08                        Pet 8  (pet)\n    pet09                        Pet 9  (pet)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--limit",
+     "44"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 45 pet(s):\n    pet00                        Pet 0  (pet)\n    pet01                        Pet 1  (pet)\n    pet02                        Pet 2  (pet)\n    pet03                        Pet 3  (pet)\n    pet04                        Pet 4  (pet)\n    pet05                        Pet 5  (pet)\n    pet06                        Pet 6  (pet)\n    pet07                        Pet 7  (pet)\n    pet08                        Pet 8  (pet)\n    pet09                        Pet 9  (pet)\n    pet10                        Pet 10  (pet)\n    pet11                        Pet 11  (pet)\n    pet12                        Pet 12  (pet)\n    pet13                        Pet 13  (pet)\n    pet14                        Pet 14  (pet)\n    pet15                        Pet 15  (pet)\n    pet16                        Pet 16  (pet)\n    pet17                        Pet 17  (pet)\n    pet18                        Pet 18  (pet)\n    pet19                        Pet 19  (pet)\n    pet20                        Pet 20  (pet)\n    pet21                        Pet 21  (pet)\n    pet22                        Pet 22  (pet)\n    pet23                        Pet 23  (pet)\n    pet24                        Pet 24  (pet)\n    pet25                        Pet 25  (pet)\n    pet26                        Pet 26  (pet)\n    pet27                        Pet 27  (pet)\n    pet28                        Pet 28  (pet)\n    pet29                        Pet 29  (pet)\n    pet30                        Pet 30  (pet)\n    pet31                        Pet 31  (pet)\n    pet32                        Pet 32  (pet)\n    pet33                        Pet 33  (pet)\n    pet34                        Pet 34  (pet)\n    pet35                        Pet 35  (pet)\n    pet36                        Pet 36  (pet)\n    pet37                        Pet 37  (pet)\n    pet38                        Pet 38  (pet)\n    pet39                        Pet 39  (pet)\n    pet40                        Pet 40  (pet)\n    pet41                        Pet 41  (pet)\n    pet42                        Pet 42  (pet)\n    pet43                        Pet 43  (pet)\n  … 1 more (use --limit 0 or --query to filter)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_500",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"status\": 500,\n   \"text\": \"boom\"\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ could not fetch petdex manifest: Server error '500 Internal Server Error' for url 'https://pub-petdex.r2.dev/manifest.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500\n"
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_404",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"status\": 404\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ could not fetch petdex manifest: Client error '404 Not Found' for url 'https://pub-petdex.r2.dev/manifest.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n"
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_not_json",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"text\": \"<html>nope</html>\"\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ could not fetch petdex manifest: Expecting value: line 1 column 1 (char 0)\n"
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_empty_body",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"text\": \"\"\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ could not fetch petdex manifest: Expecting value: line 1 column 1 (char 0)\n"
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_no_pets",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"total\": 0\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ petdex manifest had no 'pets' array\n"
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_pets_not_list",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"pets\": {\n     \"boba\": 1\n    }\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ petdex manifest had no 'pets' array\n"
+   }
+  ]
+ },
+ {
+  "name": "list_manifest_array",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": [\n    1,\n    2\n   ]\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ petdex manifest had no 'pets' array\n"
+   }
+  ]
+ },
+ {
+  "name": "install_webp_with_upstream_pet_json",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Boba Tea ☕ → <HOME>/.hermes/pets/boba\n✓ Boba Tea ☕ is now the active pet (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"displayName\": \"Boba Tea \\u2615\",\n  \"spritesheetPath\": \"spritesheet.webp\",\n  \"id\": \"boba-upstream\",\n  \"tags\": [\n    \"tea\",\n    1,\n    2.5,\n    null,\n    true,\n    {\n      \"nested\": {}\n    }\n  ],\n  \"empty\": []\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--installed"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "Installed pets (1):\n  boba                     Boba Tea ☕\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"displayName\": \"Boba Tea \\u2615\",\n  \"spritesheetPath\": \"spritesheet.webp\",\n  \"id\": \"boba-upstream\",\n  \"tags\": [\n    \"tea\",\n    1,\n    2.5,\n    null,\n    true,\n    {\n      \"nested\": {}\n    }\n  ],\n  \"empty\": []\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       1 (boba)\n  display.pet.enabled:     True\n  display.pet.slug:        boba\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  ✓ ready\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"displayName\": \"Boba Tea \\u2615\",\n  \"spritesheetPath\": \"spritesheet.webp\",\n  \"id\": \"boba-upstream\",\n  \"tags\": [\n    \"tea\",\n    1,\n    2.5,\n    null,\n    true,\n    {\n      \"nested\": {}\n    }\n  ],\n  \"empty\": []\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "petdex gallery — 1 pet(s) matching 'boba':\n  ✓ boba                         Boba  (pet)\n\nInstall one with: hermes pets install <slug>\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"displayName\": \"Boba Tea \\u2615\",\n  \"spritesheetPath\": \"spritesheet.webp\",\n  \"id\": \"boba-upstream\",\n  \"tags\": [\n    \"tea\",\n    1,\n    2.5,\n    null,\n    true,\n    {\n      \"nested\": {}\n    }\n  ],\n  \"empty\": []\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_png_without_pet_json",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "mochi"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Mochi Cat → <HOME>/.hermes/pets/mochi\n✓ Mochi Cat is now the active pet (display.pet.slug=mochi, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "mochi"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: mochi\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"mochi\",\n  \"displayName\": \"Mochi Cat\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.png\"\n}"
+      ],
+      [
+       "mochi/spritesheet.png",
+       "f",
+       "0o644",
+       "sha256:cc72f280c23704aa6613161509260695a6cbbea6d93898e7974c6ac3c54c3078"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_no_display_name",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "zed"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ]
+     ]
+    },
+    "stderr": "✗ install failed: download failed for https://assets.petdex.dev/pets/ zed /sprite.webp: Client error '404 Not Found' for url 'https://assets.petdex.dev/pets/%20zed%20/sprite.webp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n"
+   }
+  ]
+ },
+ {
+  "name": "install_case_insensitive",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "taro"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Taro ☕ → <HOME>/.hermes/pets/taro\n✓ Taro ☕ is now the active pet (display.pet.slug=taro, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "taro"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: taro\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "taro",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "taro/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"taro\",\n  \"displayName\": \"Taro \\u2615\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "taro/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:69895134470b4bcb284505dfbaf8e4513e78449d3b31bd142713832a166d7ee0"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "install",
+     "TARO"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Taro ☕ → <HOME>/.hermes/pets/TARO\n  Make it active with: hermes pets select TARO\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "taro"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: taro\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "TARO",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "TARO/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"TARO\",\n  \"displayName\": \"Taro \\u2615\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "TARO/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:69895134470b4bcb284505dfbaf8e4513e78449d3b31bd142713832a166d7ee0"
+      ],
+      [
+       "taro",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "taro/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"taro\",\n  \"displayName\": \"Taro \\u2615\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "taro/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:69895134470b4bcb284505dfbaf8e4513e78449d3b31bd142713832a166d7ee0"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_not_in_manifest",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": "✗ install failed: pet 'ghost' is not in the petdex manifest\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "install",
+     "nosheet"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": "✗ install failed: pet 'nosheet' is not in the petdex manifest\n"
+   }
+  ]
+ },
+ {
+  "name": "install_non_petdex_host",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "evil"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": "✗ install failed: refusing non-petdex spritesheet host for 'evil'\n"
+   }
+  ]
+ },
+ {
+  "name": "install_download_404",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "gone",
+       "d",
+       "0o755",
+       null
+      ]
+     ]
+    },
+    "stderr": "✗ install failed: download failed for https://assets.petdex.dev/pets/gone/sprite.webp: Client error '404 Not Found' for url 'https://assets.petdex.dev/pets/gone/sprite.webp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--installed"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "No pets installed. Try: hermes pets install boba\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "gone",
+       "d",
+       "0o755",
+       null
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_manifest_500",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"status\": 500\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": "✗ install failed: could not fetch petdex manifest: Server error '500 Internal Server Error' for url 'https://pub-petdex.r2.dev/manifest.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500\n"
+   }
+  ]
+ },
+ {
+  "name": "install_while_active",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}",
+   "pets/boba/pet.json": "{\"displayName\": \"Boba\"}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "mochi"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Mochi Cat → <HOME>/.hermes/pets/mochi\n  Make it active with: hermes pets select mochi\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"mochi\",\n  \"displayName\": \"Mochi Cat\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.png\"\n}"
+      ],
+      [
+       "mochi/spritesheet.png",
+       "f",
+       "0o644",
+       "sha256:cc72f280c23704aa6613161509260695a6cbbea6d93898e7974c6ac3c54c3078"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "install",
+     "zed",
+     "--select"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\"displayName\": \"Boba\"}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"mochi\",\n  \"displayName\": \"Mochi Cat\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.png\"\n}"
+      ],
+      [
+       "mochi/spritesheet.png",
+       "f",
+       "0o644",
+       "sha256:cc72f280c23704aa6613161509260695a6cbbea6d93898e7974c6ac3c54c3078"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ]
+     ]
+    },
+    "stderr": "✗ install failed: download failed for https://assets.petdex.dev/pets/ zed /sprite.webp: Client error '404 Not Found' for url 'https://assets.petdex.dev/pets/%20zed%20/sprite.webp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n"
+   }
+  ]
+ },
+ {
+  "name": "install_force",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}",
+   "pets/boba/pet.json": "{\"displayName\": \"Boba\"}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba",
+     "--force"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Boba Tea ☕ → <HOME>/.hermes/pets/boba\n  Make it active with: hermes pets select boba\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"displayName\": \"Boba Tea \\u2615\",\n  \"spritesheetPath\": \"spritesheet.webp\",\n  \"id\": \"boba-upstream\",\n  \"tags\": [\n    \"tea\",\n    1,\n    2.5,\n    null,\n    true,\n    {\n      \"nested\": {}\n    }\n  ],\n  \"empty\": []\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_pet_json_404",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"status\": 404\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Boba → <HOME>/.hermes/pets/boba\n✓ Boba is now the active pet (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_pet_json_not_object",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": [\n    \"x\"\n   ]\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Boba → <HOME>/.hermes/pets/boba\n✓ Boba is now the active pet (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_pet_json_not_json",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"boba\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/boba/sprite.webp\",\n      \"displayName\": \"Boba\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/boba/pet.json\"\n     },\n     {\n      \"slug\": \"mochi\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/mochi/sprite.png\",\n      \"displayName\": \"Mochi Cat\"\n     },\n     {\n      \"slug\": \" zed \",\n      \"kind\": \"\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/ zed /sprite.webp\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/ zed /pet.json\"\n     },\n     {\n      \"slug\": \"nosheet\",\n      \"displayName\": \"No Sheet\"\n     },\n     \"not-a-dict\",\n     {\n      \"slug\": \"Taro\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/Taro/sprite.webp\",\n      \"displayName\": \"Taro ☕\",\n      \"petJsonUrl\": \"https://evil.example/taro/pet.json\"\n     },\n     {\n      \"slug\": \"evil\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://evil.example/pets/evil/sprite.webp\",\n      \"displayName\": \"Evil\",\n      \"petJsonUrl\": \"https://evil.example/pets/evil/pet.json\"\n     },\n     {\n      \"slug\": \"gone\",\n      \"kind\": \"pet\",\n      \"submittedBy\": \"TESTONLY-user\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/gone/sprite.webp\",\n      \"displayName\": \"Gone\",\n      \"petJsonUrl\": \"https://assets.petdex.dev/pets/gone/pet.json\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"text\": \"nope\"\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Boba → <HOME>/.hermes/pets/boba\n✓ Boba is now the active pet (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:4a580c6d4d27b59da15aa7d1263f46425410b2d530f20bab5429cd3595de1163"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_query_string_png",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"qs\",\n      \"displayName\": \"QS\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/qs/sheet.PNG?v=2\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/qs/sheet.PNG?v=2\": {\n   \"file\": \"legacy.png\"\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "qs"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed QS → <HOME>/.hermes/pets/qs\n✓ QS is now the active pet (display.pet.slug=qs, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "qs"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: qs\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "qs",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "qs/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"qs\",\n  \"displayName\": \"QS\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.png\"\n}"
+      ],
+      [
+       "qs/spritesheet.png",
+       "f",
+       "0o644",
+       "sha256:cc72f280c23704aa6613161509260695a6cbbea6d93898e7974c6ac3c54c3078"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_redirected_asset",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"hop\",\n      \"displayName\": \"Hop\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/hop/a.webp\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/hop/a.webp\": {\n   \"status\": 302,\n   \"headers\": {\n    \"location\": \"https://assets.petdex.dev/pets/hop/b.webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/hop/b.webp\": {\n   \"file\": \"legacy.webp\"\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "hop"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 0,
+    "stdout": "✓ installed Hop → <HOME>/.hermes/pets/hop\n✓ Hop is now the active pet (display.pet.slug=hop, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "hop"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: hop\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "hop",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "hop/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"hop\",\n  \"displayName\": \"Hop\",\n  \"description\": \"\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "hop/spritesheet.webp",
+       "f",
+       "0o644",
+       "sha256:69895134470b4bcb284505dfbaf8e4513e78449d3b31bd142713832a166d7ee0"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_redirect_to_unresolvable",
+  "files": {
+   "mock/sitecustomize.py": "# Loaded by the official CLI through PYTHONPATH=u/.hermes/mock (scripts/oracle_suites/pets_net.json).\n# Replaces the network under utils.url_safety with an in-process httpx.MockTransport that serves\n# $HERMES_HOME/mock/routes.json, and resolves the mock hosts to a public address so the official\n# is_safe_url check runs unchanged. The Go replay serves the same routes from a 127.0.0.1 TLS server.\nimport json\nimport os\n\n_HH = os.environ.get(\"HERMES_HOME\", \"\")\n_ROUTES_PATH = os.path.join(_HH, \"mock\", \"routes.json\")\n\n\ndef _response(request):\n    import httpx\n    routes = json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))\n    if request.headers.get(\"user-agent\") != \"hermes-agent-petdex\":\n        return httpx.Response(400, request=request, content=b\"bad user agent\")\n    r = routes[\"urls\"].get(str(request.url))\n    if r is None:\n        return httpx.Response(404, request=request)\n    if \"file\" in r:\n        body = open(os.path.join(_HH, \"mock\", r[\"file\"]), \"rb\").read()\n    elif \"json\" in r:\n        body = json.dumps(r[\"json\"]).encode()\n    else:\n        body = r.get(\"text\", \"\").encode()\n    return httpx.Response(r.get(\"status\", 200), headers=r.get(\"headers\", {}), content=body, request=request)\n\n\ndef _install():\n    import socket\n    import httpx\n    import utils.url_safety as us\n    hosts = set(json.load(open(_ROUTES_PATH, encoding=\"utf-8\"))[\"hosts\"])\n\n    def getaddrinfo(hostname, port=None):\n        if hostname in hosts:\n            return [(socket.AF_INET, socket.SOCK_STREAM, 6, \"\", (\"93.184.216.34\", port or 0))]\n        raise socket.gaierror(-2, \"Name or service not known\")\n\n    us._getaddrinfo = getaddrinfo\n    us.create_ssrf_safe_client = lambda **kw: httpx.Client(transport=httpx.MockTransport(_response), **kw)\n\n\nif os.path.isfile(_ROUTES_PATH):\n    _install()\n",
+   "mock/routes.json": "{\n \"hosts\": [\n  \"petdex.dev\",\n  \"assets.petdex.dev\",\n  \"pub-petdex.r2.dev\",\n  \"evil.example\"\n ],\n \"urls\": {\n  \"https://petdex.dev/api/manifest\": {\n   \"status\": 307,\n   \"headers\": {\n    \"location\": \"https://pub-petdex.r2.dev/manifest.json\"\n   }\n  },\n  \"https://pub-petdex.r2.dev/manifest.json\": {\n   \"json\": {\n    \"generatedAt\": \"2026-01-01\",\n    \"total\": 1,\n    \"pets\": [\n     {\n      \"slug\": \"hop\",\n      \"displayName\": \"Hop\",\n      \"spritesheetUrl\": \"https://assets.petdex.dev/pets/hop/a.webp\"\n     }\n    ]\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/sprite.webp\": {\n   \"file\": \"codex.webp\",\n   \"headers\": {\n    \"content-type\": \"image/webp\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/boba/pet.json\": {\n   \"json\": {\n    \"displayName\": \"Boba Tea ☕\",\n    \"spritesheetPath\": \"old.webp\",\n    \"id\": \"boba-upstream\",\n    \"tags\": [\n     \"tea\",\n     1,\n     2.5,\n     null,\n     true,\n     {\n      \"nested\": {}\n     }\n    ],\n    \"empty\": []\n   }\n  },\n  \"https://assets.petdex.dev/pets/mochi/sprite.png\": {\n   \"file\": \"legacy.png\"\n  },\n  \"https://assets.petdex.dev/pets/zed/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/Taro/sprite.webp\": {\n   \"file\": \"legacy.webp\"\n  },\n  \"https://assets.petdex.dev/pets/gone/sprite.webp\": {\n   \"status\": 404,\n   \"text\": \"missing\"\n  },\n  \"https://assets.petdex.dev/pets/gone/pet.json\": {\n   \"json\": {\n    \"displayName\": \"never fetched\"\n   }\n  },\n  \"https://assets.petdex.dev/pets/hop/a.webp\": {\n   \"status\": 302,\n   \"headers\": {\n    \"location\": \"https://assets.petdex.dev/pets/hop/c.webp\"\n   }\n  }\n }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {
+   "mock/codex.webp": "testdata/pets/codex.webp",
+   "mock/legacy.png": "testdata/pets/legacy.png",
+   "mock/legacy.webp": "testdata/pets/legacy.webp"
+  },
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "hop"
+    ],
+    "stdin": "",
+    "env": {
+     "PYTHONPATH": "u/.hermes/mock"
+    },
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "hop",
+       "d",
+       "0o755",
+       null
+      ]
+     ]
+    },
+    "stderr": "✗ install failed: download failed for https://assets.petdex.dev/pets/hop/a.webp: Client error '404 Not Found' for url 'https://assets.petdex.dev/pets/hop/c.webp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n"
+   }
+  ]
+ }
+]

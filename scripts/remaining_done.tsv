@@ -47,6 +47,15 @@ profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestPro
 profile delete	D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
+pets	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets doctor	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestPetsQuotedFalseDisablesAndToggleEnables
+pets install	D-05-002: testdata/golden/oracle/pets.json + pets_net.json (TestPetsMatchOfficial, TestPetsNetMatchOfficial)
+pets list	D-05-002: testdata/golden/oracle/pets.json + pets_net.json (TestPetsMatchOfficial, TestPetsNetMatchOfficial)
+pets off	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets remove	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets scale	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestSetPetScaleWritesClampedValue
+pets select	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets show	D-05-003: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); testdata/golden/pets_render.json (TestRendererMatchesOfficial)
 kanban boards create	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 kanban boards rename	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 kanban boards rm	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
