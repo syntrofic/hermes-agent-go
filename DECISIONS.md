@@ -266,6 +266,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D256 | P15u (informal long-tail) ports **PlanGetConfig** / **HasPluginEnabled** + locale/platform/slack handler admit typography (no register write / no config write). |
 | D257 | P15v (informal long-tail) ports **AdmitRedactionPatterns** + dashboard/scoped-provider/aux-inherit admit typography (no register write / no matcher rebuild). |
 | D258 | P15w (informal long-tail) ports **PlatformActions** gate/envelope + pinned-update/adopt refuse + state-quota typography (no adapter invoke / no pull / no write). |
+| D259 | P15x (informal long-tail) ports **PlanTrustUpdateURL** + **PlanCatalogRepinGate** refuse/success typography (no sidecar write / no clone / no pull / no consent UI). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -865,3 +866,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `TestPluginsUpdatePinnedAndNotGitRefuse`, `TestPluginsAdoptRefuseAndSuccessTypography`,
   `TestPluginStateQuotaExceededTypography`.
 - Next informal continues as **P15x** (not a formal PLAN stage).
+
+### D259 — P15x: trust-update-url + catalog re-pin refuse typography (2026-12-06)
+- Ported TrustUpdateNoProvenanceError / NothingMessage / HTTPSRefuseError / SuccessLines and
+  PlanTrustUpdateURL over fixtures (official empty→None compare; https normalize; no sidecar write).
+- Ported CatalogNoLongerInCatalogError / CatalogRepinHeldHermesError / AlreadyAtPin / UpdatedToPin /
+  CheckingLine / NonInteractiveRefuse / WideningHeader and PlanCatalogRepinGate early refuses
+  (missing / removed / at-pin / held / consent_required / would_repin). No clone / no pull /
+  no backup write / no consent TTY / no live catalog fetch.
+- Evidence: `TestTrustUpdateURLRefuseTypography`, `TestPlanTrustUpdateURL`,
+  `TestCatalogRepinRefuseTypography`, `TestPlanCatalogRepinGate`.
+- Next informal continues as **P15y** (not a formal PLAN stage).
