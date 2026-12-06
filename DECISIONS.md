@@ -222,6 +222,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D212 | P14c (informal long-tail) ports **catalog_pins_behind** + report lines (fixture rows + pin map), idle-task read-only name/state/`next_due`/list typography, and `/plugins` slash read-only routing stubs. No marker clear, no idle execute/write, no slash update apply. |
 | D213 | P14d (informal long-tail) ports idle **`_due` / `interval_due` / min_idle / run-gate** as read-only helpers with injected `now` (WouldSeed instead of writing), detail list line, idle-tasks CLI variant exit-70 automation. No seed, no execute, no claim. |
 | D214 | P14e (informal long-tail) ports **IdleTaskFence** start/recording/close semantics as an in-process stub (no threads/writes), abandon/shutdown warning typography, claim-age abandoned fixture helper; automates plugins unknown-subcommand Did-you-mean + remaining mutator refuse (exit 70 or argparse 2). |
+| D215 | P14f (informal long-tail) ports **BuildIdleTaskSpec** / registry key / state+lock relpaths / IdleTaskRun + summary/error boundary helpers; plugins update `--yes`/`--force` refuse typography + auto-update CLI cadence line; slash `autoupdate` alias; exit-70/argparse refuse for check/rm/uninstall/autoupdate/configure/settings aliases. No register/exec/write. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -413,3 +414,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   (no lock files). CLI: unknown `plugins upgrade` Did-you-mean + other
   mutators stay refuse (exit 70 or argparse exit 2).
 - Evidence: `p14e_idle_fence_test.go` (3), `p14e_cli_test.go` (1).
+
+### D215 — P14f: BuildIdleTaskSpec + update flag typography (2026-12-06)
+- Ported official `build_idle_task_spec` as `BuildIdleTaskSpec` (name/first_run/
+  numbers/finite/floor) plus registry key, relative state/lock paths,
+  `IdleTaskRun`, summary/error boundary trims. No register, exec, or mkdir.
+- Ported update `--yes`/`--force` refuse strings, unknown-action line,
+  auto-update CLI cadence (including check_hours=0), slash `autoupdate` alias.
+- Automated refuse for plugins check/rm/uninstall/autoupdate/configure/settings.
+- Evidence: `p14f_idle_spec_flags_test.go` (3), `p14f_cli_test.go` (1).

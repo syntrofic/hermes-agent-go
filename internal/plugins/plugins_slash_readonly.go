@@ -17,7 +17,7 @@ func PluginsSlashReadonly(parts []string, autoApply bool, checkHours float64) []
 		}
 		// bare update applies — leftover (caller keeps exit 70 / unimplemented)
 		return nil
-	case "auto-update":
+	case "auto-update", "autoupdate":
 		arg := ""
 		if len(parts) > 1 {
 			arg = strings.ToLower(parts[1])
