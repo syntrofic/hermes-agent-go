@@ -50,9 +50,6 @@ func (c *Client) http() *http.Client {
 // Official prefer_stream defaults to true; JSON create() is accepted as a fallback.
 func (c *Client) Complete(ctx context.Context, req chatcompletions.Request) (chatcompletions.Result, error) {
 	var zero chatcompletions.Result
-	if IsOAuthToken(strings.TrimSpace(c.APIKey)) {
-		return zero, fmt.Errorf("anthropic OAuth credentials: not implemented yet in hermes-agent-go (OAuth is deferred; see PARITY.md)")
-	}
 	body, err := buildBody(req, c.maxTokens())
 	if err != nil {
 		return zero, err
@@ -64,9 +61,19 @@ func (c *Client) Complete(ctx context.Context, req chatcompletions.Request) (cha
 	httpReq.Header.Set("Content-Type", "application/json")
 	httpReq.Header.Set("Accept", "application/json, text/event-stream")
 	httpReq.Header.Set("anthropic-version", APIVersion)
-	httpReq.Header.Set("anthropic-beta", strings.Join(defaultBetas, ","))
-	if k := strings.TrimSpace(c.APIKey); k != "" {
-		httpReq.Header.Set("x-api-key", k)
+	key := strings.TrimSpace(c.APIKey)
+	oauth := IsOAuthToken(key)
+	betas := defaultBetas
+	if oauth {
+		betas = append(append([]string{}, defaultBetas...), "claude-code-20250219", "oauth-2025-04-20")
+	}
+	httpReq.Header.Set("anthropic-beta", strings.Join(betas, ","))
+	if key != "" {
+		if oauth {
+			httpReq.Header.Set("Authorization", "Bearer "+key)
+		} else {
+			httpReq.Header.Set("x-api-key", key)
+		}
 	}
 	for k, v := range c.Headers {
 		if k == "" || strings.EqualFold(k, "Authorization") || strings.EqualFold(k, "x-api-key") {
