@@ -9,8 +9,6 @@ func TestPluginsAliasMutatorsStayExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
 		{"plugins", "check"},
-		{"plugins", "rm", "testonly-x"},
-		{"plugins", "uninstall", "testonly-x"},
 	} {
 		code, so, se := run(args...)
 		if code == 70 {

@@ -9,7 +9,6 @@ func TestPluginsDoctorRemoveConfigPackExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
 		{"plugins", "doctor"},
-		{"plugins", "remove", "testonly-x"},
 		{"plugins", "pack", "show", "TESTONLY-pack.yaml"},
 		{"plugins", "check-updates"},
 		{"plugins", "idle-tasks"},

@@ -69,3 +69,7 @@ acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWith
 plugins config	D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
 plugins trust-update-url	D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
 partial profile export (full force-redaction pipeline)	D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
+plugins install	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git URL / owner-repo; catalog bare names deferred)
+plugins update	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
+plugins remove	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+plugins adopt	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
