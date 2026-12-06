@@ -1,0 +1,840 @@
+[
+ {
+  "name": "create_basic",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/current",
+   "kanban/boards",
+   "sql:kanban/boards/alpha/kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "alpha"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'alpha' created.\n  Display name: Alpha\n  DB path:      <HOME>/.hermes/kanban/boards/alpha/kanban.db\n  Use `hermes kanban boards switch alpha` to make it current.\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "alpha"
+     ],
+     "sql:kanban/boards/alpha/kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "kanban_notify_subs"
+      ],
+      [
+       "sqlite_sequence"
+      ],
+      [
+       "task_attachments"
+      ],
+      [
+       "task_comments"
+      ],
+      [
+       "task_events"
+      ],
+      [
+       "task_links"
+      ],
+      [
+       "task_runs"
+      ],
+      [
+       "tasks"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n    alpha                     Alpha                         (empty)\n\nCurrent board: default\nSwitch boards with `hermes kanban boards switch <slug>`.\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "alpha"
+     ],
+     "sql:kanban/boards/alpha/kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "kanban_notify_subs"
+      ],
+      [
+       "sqlite_sequence"
+      ],
+      [
+       "task_attachments"
+      ],
+      [
+       "task_comments"
+      ],
+      [
+       "task_events"
+      ],
+      [
+       "task_links"
+      ],
+      [
+       "task_runs"
+      ],
+      [
+       "tasks"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_flags_and_switch",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/current",
+   "kanban/boards"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "atm10-server",
+     "--name",
+     "ATM10",
+     "--description",
+     "prod board",
+     "--icon",
+     "A",
+     "--color",
+     "#8b5cf6",
+     "--default-workdir",
+     "/tmp/testonly-atm",
+     "--switch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'atm10-server' created.\n  Display name: ATM10\n  DB path:      <HOME>/.hermes/kanban/boards/atm10-server/kanban.db\n  Switched to 'atm10-server'.\n",
+    "files": {
+     "kanban/current": {
+      "text": "atm10-server\n",
+      "mode": "0o644"
+     },
+     "kanban/boards": [
+      "atm10-server"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "show"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Current board: atm10-server\n  Display name: ATM10\n  Description:  prod board\n  DB path:      <HOME>/.hermes/kanban/boards/atm10-server/kanban.db\n  Tasks:        0 total\n",
+    "files": {
+     "kanban/current": {
+      "text": "atm10-server\n",
+      "mode": "0o644"
+     },
+     "kanban/boards": [
+      "atm10-server"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_already_exists",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/boards"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "dup",
+     "--name",
+     "First"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'dup' created.\n  Display name: First\n  DB path:      <HOME>/.hermes/kanban/boards/dup/kanban.db\n  Use `hermes kanban boards switch dup` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "dup"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "dup",
+     "--name",
+     "Second"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'dup' already exists.\n  Display name: Second\n  DB path:      <HOME>/.hermes/kanban/boards/dup/kanban.db\n  Use `hermes kanban boards switch dup` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "dup"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_default",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/boards/default",
+   "sql:kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'default' created.\n  Display name: Default\n  DB path:      <HOME>/.hermes/kanban.db\n  Use `hermes kanban boards switch default` to make it current.\n",
+    "files": {
+     "kanban/boards/default": [
+      "board.json"
+     ],
+     "sql:kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "kanban_notify_subs"
+      ],
+      [
+       "sqlite_sequence"
+      ],
+      [
+       "task_attachments"
+      ],
+      [
+       "task_comments"
+      ],
+      [
+       "task_events"
+      ],
+      [
+       "task_links"
+      ],
+      [
+       "task_runs"
+      ],
+      [
+       "tasks"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_invalid_slug",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "-nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "usage: hermes kanban boards create [-h] [--name NAME] [--description DESCRIPTION] [--icon ICON]\n                                   [--color COLOR] [--switch] [--default-workdir DEFAULT_WORKDIR]\n                                   slug\nhermes kanban boards create: error: the following arguments are required: slug\n"
+   }
+  ]
+ },
+ {
+  "name": "switch_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "switch",
+     "missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban boards switch: board 'missing' does not exist. Create it with `hermes kanban boards create missing`.\n"
+   }
+  ]
+ },
+ {
+  "name": "switch_use_alias_and_current",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/current"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "new",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'beta' created.\n  Display name: Beta\n  DB path:      <HOME>/.hermes/kanban/boards/beta/kanban.db\n  Use `hermes kanban boards switch beta` to make it current.\n",
+    "files": {
+     "kanban/current": null
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "use",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Active board is now 'beta'.\n",
+    "files": {
+     "kanban/current": {
+      "text": "beta\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "current"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Current board: beta\n  Display name: Beta\n  DB path:      <HOME>/.hermes/kanban/boards/beta/kanban.db\n  Tasks:        0 total\n",
+    "files": {
+     "kanban/current": {
+      "text": "beta\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "rename_and_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "kanban/boards"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "gamma"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'gamma' created.\n  Display name: Gamma\n  DB path:      <HOME>/.hermes/kanban/boards/gamma/kanban.db\n  Use `hermes kanban boards switch gamma` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "gamma"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "rename",
+     "gamma",
+     "Gamma Board"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'gamma' renamed to 'Gamma Board'.\n",
+    "files": {
+     "kanban/boards": [
+      "gamma"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n    gamma                     Gamma Board                   (empty)\n\nCurrent board: default\nSwitch boards with `hermes kanban boards switch <slug>`.\n",
+    "files": {
+     "kanban/boards": [
+      "gamma"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "rename",
+     "nope",
+     "X"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban/boards": [
+      "gamma"
+     ]
+    },
+    "stderr": "kanban boards rename: board 'nope' does not exist\n"
+   }
+  ]
+ },
+ {
+  "name": "set_default_workdir",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "delta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'delta' created.\n  Display name: Delta\n  DB path:      <HOME>/.hermes/kanban/boards/delta/kanban.db\n  Use `hermes kanban boards switch delta` to make it current.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "set-default-workdir",
+     "delta",
+     "/tmp/testonly-delta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'delta' default workdir set to '/tmp/testonly-delta'.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "set-default-workdir",
+     "delta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'delta' default workdir set to '/tmp/testonly-delta'.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "set-default-workdir",
+     "delta",
+     "/tmp/testonly-delta2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'delta' default workdir set to '/tmp/testonly-delta2'.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "set-default-workdir",
+     "nope",
+     "/tmp/x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban boards set-default-workdir: board 'nope' does not exist\n"
+   }
+  ]
+ },
+ {
+  "name": "rm_archive_and_switch_archived",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "boards/_archived/[a-z0-9_-]+-[0-9]+(?:-[0-9]+)?"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "kanban/current",
+   "kanban/boards"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "gone",
+     "--name",
+     "My Board",
+     "--switch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'gone' created.\n  Display name: My Board\n  DB path:      <HOME>/.hermes/kanban/boards/gone/kanban.db\n  Switched to 'gone'.\n",
+    "files": {
+     "kanban/current": {
+      "text": "gone\n",
+      "mode": "0o644"
+     },
+     "kanban/boards": [
+      "gone"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "rm",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'gone' archived → <HOME>/.hermes/kanban/<SCRUB>\nRecover by moving the directory back to <root>/kanban/boards/<slug>/ and deleting the archived tombstone board.json left in its place.\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "_archived",
+      "gone"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n\nCurrent board: default\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "_archived",
+      "gone"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "list",
+     "--all"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n    gone                      My Board [archived]           (empty)\n\nCurrent board: default\nSwitch boards with `hermes kanban boards switch <slug>`.\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "_archived",
+      "gone"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "switch",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "_archived",
+      "gone"
+     ]
+    },
+    "stderr": "kanban boards switch: board 'gone' is archived.\n"
+   }
+  ]
+ },
+ {
+  "name": "rm_delete_and_default_rejected",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "kanban/boards"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "nuked"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'nuked' created.\n  Display name: Nuked\n  DB path:      <HOME>/.hermes/kanban/boards/nuked/kanban.db\n  Use `hermes kanban boards switch nuked` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "nuked"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "delete",
+     "nuked"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'nuked' deleted.\n",
+    "files": {
+     "kanban/boards": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "list",
+     "--all"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n\nCurrent board: default\n",
+    "files": {
+     "kanban/boards": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "rm",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban/boards": []
+    },
+    "stderr": "kanban boards rm: the 'default' board cannot be removed\n"
+   }
+  ]
+ },
+ {
+  "name": "create_after_archive",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "boards/_archived/[a-z0-9_-]+-[0-9]+(?:-[0-9]+)?"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/boards"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "recycle"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'recycle' created.\n  Display name: Recycle\n  DB path:      <HOME>/.hermes/kanban/boards/recycle/kanban.db\n  Use `hermes kanban boards switch recycle` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "recycle"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "rm",
+     "recycle"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'recycle' archived → <HOME>/.hermes/kanban/<SCRUB>\nRecover by moving the directory back to <root>/kanban/boards/<slug>/ and deleting the archived tombstone board.json left in its place.\n",
+    "files": {
+     "kanban/boards": [
+      "_archived",
+      "recycle"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "recycle"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'recycle' already exists.\n  Display name: Recycle\n  DB path:      <HOME>/.hermes/kanban/boards/recycle/kanban.db\n  Use `hermes kanban boards switch recycle` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "_archived",
+      "recycle"
+     ]
+    }
+   }
+  ]
+ }
+]
