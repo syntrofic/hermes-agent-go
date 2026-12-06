@@ -1,0 +1,422 @@
+[
+ {
+  "name": "stats_and_runs",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\"now\": \\d+",
+   "\\d+(?:\\.\\d+)?[smh]",
+   ", \\d+[smhd] ago"
+  ],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os, time\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nnow = 1700000000\nrows = [\n (\"t_obs0001\", \"Todo One\", \"alice\", \"todo\", None),\n (\"t_obs0002\", \"Done One\", \"alice\", \"done\", None),\n (\"t_obs0003\", \"Running\", \"bob\", \"running\", \"testhost:1\"),\n (\"t_obs0004\", \"Context Me\", \"alice\", \"todo\", None),\n]\nfor r in rows:\n    c.execute(\n        \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,\"\n        \"workspace_kind,claim_lock,completion_contract) \"\n        \"VALUES (?,?,?,?,?,0,'user',?,'scratch',?,?)\",\n        (r[0], r[1], \"TESTONLY body for \"+r[0], r[2], r[3], now, r[4], \"local-only\"),\n    )\n# runs for t_obs0003 and closed for t_obs0002\nc.execute(\n    \"INSERT INTO task_runs (task_id, profile, status, outcome, summary, error, started_at, ended_at, claim_lock) \"\n    \"VALUES ('t_obs0002','alice','done','completed','TESTONLY finished',NULL,?,?,NULL)\",\n    (now, now+30),\n)\nc.execute(\n    \"INSERT INTO task_runs (task_id, profile, status, started_at, claim_lock) \"\n    \"VALUES ('t_obs0003','bob','running',?,'testhost:1')\",\n    (now,),\n)\nc.execute(\"UPDATE tasks SET current_run_id=2, started_at=? WHERE id='t_obs0003'\", (now,))\n# old event on done task for gc\nc.execute(\n    \"INSERT INTO task_events (task_id, kind, payload, created_at) VALUES (?,?,?,?)\",\n    (\"t_obs0002\", \"completed\", '{\"summary\":\"old\"}', now - 40*24*3600),\n)\nc.execute(\n    \"INSERT INTO task_events (task_id, kind, payload, created_at) VALUES (?,?,?,?)\",\n    (\"t_obs0002\", \"commented\", None, now),\n)\n# worker log for t_obs0003\nroot = pathlib.Path(os.environ[\"HOME\"]) / \".hermes\" / \"kanban\" / \"logs\"\nroot.mkdir(parents=True, exist_ok=True)\n(root / \"t_obs0003.log\").write_text(\"line1 TESTONLY\\nline2 keep\\nline3 end\\n\", encoding=\"utf-8\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "stats"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "By status:\n  triage    0\n  todo      2\n  scheduled  0\n  ready     0\n  running   1\n  blocked   0\n  review    0\n  done      1\n\nBy assignee:\n  alice                 done=1, todo=2\n  bob                   running=1\n",
+    "files": {
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "running",
+       1
+      ],
+      [
+       "todo",
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "stats",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"by_status\": {\n    \"done\": 1,\n    \"running\": 1,\n    \"todo\": 2\n  },\n  \"by_assignee\": {\n    \"alice\": {\n      \"done\": 1,\n      \"todo\": 2\n    },\n    \"bob\": {\n      \"running\": 1\n    }\n  },\n  \"oldest_ready_age_seconds\": null,\n  <SCRUB>\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "running",
+       1
+      ],
+      [
+       "todo",
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "runs",
+     "t_obs0002"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "#    OUTCOME       PROFILE            ELAPSED  STARTED\n  1  completed     alice                  <SCRUB>  2023-11-14 22:13\n     → TESTONLY finished\n",
+    "files": {
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "running",
+       1
+      ],
+      [
+       "todo",
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "runs",
+     "t_obs0003"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "#    OUTCOME       PROFILE            ELAPSED  STARTED\n  1  (running)     bob               <SCRUB>  2023-11-14 22:13\n",
+    "files": {
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "running",
+       1
+      ],
+      [
+       "todo",
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "runs",
+     "t_obs0001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "(no runs yet for t_obs0001)\n",
+    "files": {
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "running",
+       1
+      ],
+      [
+       "todo",
+       2
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "runs",
+     "t_obs0002",
+     "--state-type",
+     "outcome"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT status, COUNT(*) FROM tasks WHERE status != 'archived' GROUP BY status ORDER BY status": [
+      [
+       "done",
+       1
+      ],
+      [
+       "running",
+       1
+      ],
+      [
+       "todo",
+       2
+      ]
+     ]
+    },
+    "stderr": "kanban runs: pass both --state-type and --state-name, or omit both\n"
+   }
+  ]
+ },
+ {
+  "name": "log_context_gc_repair",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\"now\": \\d+",
+   "\\d+(?:\\.\\d+)?[smh]",
+   ", \\d+[smhd] ago"
+  ],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os, time\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nnow = 1700000000\nrows = [\n (\"t_obs0001\", \"Todo One\", \"alice\", \"todo\", None),\n (\"t_obs0002\", \"Done One\", \"alice\", \"done\", None),\n (\"t_obs0003\", \"Running\", \"bob\", \"running\", \"testhost:1\"),\n (\"t_obs0004\", \"Context Me\", \"alice\", \"todo\", None),\n]\nfor r in rows:\n    c.execute(\n        \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,\"\n        \"workspace_kind,claim_lock,completion_contract) \"\n        \"VALUES (?,?,?,?,?,0,'user',?,'scratch',?,?)\",\n        (r[0], r[1], \"TESTONLY body for \"+r[0], r[2], r[3], now, r[4], \"local-only\"),\n    )\n# runs for t_obs0003 and closed for t_obs0002\nc.execute(\n    \"INSERT INTO task_runs (task_id, profile, status, outcome, summary, error, started_at, ended_at, claim_lock) \"\n    \"VALUES ('t_obs0002','alice','done','completed','TESTONLY finished',NULL,?,?,NULL)\",\n    (now, now+30),\n)\nc.execute(\n    \"INSERT INTO task_runs (task_id, profile, status, started_at, claim_lock) \"\n    \"VALUES ('t_obs0003','bob','running',?,'testhost:1')\",\n    (now,),\n)\nc.execute(\"UPDATE tasks SET current_run_id=2, started_at=? WHERE id='t_obs0003'\", (now,))\n# old event on done task for gc\nc.execute(\n    \"INSERT INTO task_events (task_id, kind, payload, created_at) VALUES (?,?,?,?)\",\n    (\"t_obs0002\", \"completed\", '{\"summary\":\"old\"}', now - 40*24*3600),\n)\nc.execute(\n    \"INSERT INTO task_events (task_id, kind, payload, created_at) VALUES (?,?,?,?)\",\n    (\"t_obs0002\", \"commented\", None, now),\n)\n# worker log for t_obs0003\nroot = pathlib.Path(os.environ[\"HOME\"]) / \".hermes\" / \"kanban\" / \"logs\"\nroot.mkdir(parents=True, exist_ok=True)\n(root / \"t_obs0003.log\").write_text(\"line1 TESTONLY\\nline2 keep\\nline3 end\\n\", encoding=\"utf-8\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id",
+   "kanban/logs"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "log",
+     "t_obs0003"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "line1 TESTONLY\nline2 keep\nline3 end\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [
+      [
+       "completed"
+      ],
+      [
+       "commented"
+      ]
+     ],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "log",
+     "t_obs0003",
+     "--tail",
+     "12"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "line3 end\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [
+      [
+       "completed"
+      ],
+      [
+       "commented"
+      ]
+     ],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "log",
+     "t_nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [
+      [
+       "completed"
+      ],
+      [
+       "commented"
+      ]
+     ],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": "(no log for t_nope — task may not have spawned yet)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "context",
+     "t_obs0004"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "# Kanban task t_obs0004: Context Me\n\nAssignee: alice\nStatus:   todo\nWorkspace: scratch @ (unresolved)\n\n## Body\nTESTONLY body for t_obs0004\n\n## Recent work by @alice\n- t_obs0002 — Done One (2023-11-14 22:13<SCRUB>): TESTONLY finished\n\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [
+      [
+       "completed"
+      ],
+      [
+       "commented"
+      ]
+     ],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "context",
+     "t_nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [
+      [
+       "completed"
+      ],
+      [
+       "commented"
+      ]
+     ],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": "kanban: unknown task t_nope\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "gc",
+     "--event-retention-days",
+     "30",
+     "--log-retention-days",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "GC complete: 0 workspace(s), 2 event row(s), 0 log file(s) removed\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "repair"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "<HOME>/.hermes/kanban.db: integrity_check ok — no repair needed.\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_obs0002' ORDER BY id": [],
+     "kanban/logs": [
+      "t_obs0003.log"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "repair_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\"now\": \\d+",
+   "\\d+(?:\\.\\d+)?[smh]",
+   ", \\d+[smhd] ago"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "repair"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No kanban DB at <HOME>/.hermes/kanban.db — nothing to repair.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "repair",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"status\": \"missing\",\n  \"db_path\": \"<HOME>/.hermes/kanban.db\",\n  \"messages\": [],\n  \"post_repair_messages\": [],\n  \"backup_path\": null,\n  \"reindexed\": []\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ }
+]
