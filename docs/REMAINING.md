@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 145 | 3 | 148 |
+| G4 | 143 | 5 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **588** | **67** | **655** |
+| **All** | **586** | **69** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -762,8 +762,8 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
-Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.
+### TUI gateway methods beyond the handshake (141 of 145) (139 left of 141)
+Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
 - [ ] tui `approval.received`
@@ -831,7 +831,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `onboarding.skip`
 - [ ] tui `onboarding.start`
 - [ ] tui `onboarding.state`
-- [ ] tui `paste.collapse`
+- [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
 - [ ] tui `pet.cancel`
 - [ ] tui `plugins.catalog.lookup`
@@ -887,7 +887,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `subagent.steer`
 - [ ] tui `subagent.tail`
 - [ ] tui `subscription.preview`
-- [ ] tui `system.battery`
+- [x] tui `system.battery` — D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 - [ ] tui `vault.add`
 - [ ] tui `vault.list`
 - [ ] tui `vault.lock`

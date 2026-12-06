@@ -1,8 +1,10 @@
 package tuigateway
 
 import (
+	"encoding/json"
 	"fmt"
 	"sort"
+	"strings"
 	"sync"
 )
 
@@ -88,4 +90,62 @@ func RejectExtra(rid any, method string, params map[string]any, allowed ...strin
 // InvalidParams is the official 4000 frame for one pydantic error location.
 func InvalidParams(rid any, method, loc, msg string) any {
 	return errResp(rid, 4000, invalidParamsMessage(method, loc, msg))
+}
+
+// HandlerError is the official -32000 frame entry.py / rpc_dispatch.py send
+// when a handler raises: "handler error: <str(exc)>".
+func HandlerError(rid any, exc string) any {
+	return errResp(rid, -32000, "handler error: "+exc)
+}
+
+// PyTypeName is Python type(v).__name__ for a value json.loads produced
+// (HandleLine decodes numbers as json.Number to keep int vs float).
+func PyTypeName(v any) string {
+	switch x := v.(type) {
+	case nil:
+		return "NoneType"
+	case bool:
+		return "bool"
+	case string:
+		return "str"
+	case []any:
+		return "list"
+	case map[string]any:
+		return "dict"
+	case json.Number:
+		if strings.ContainsAny(string(x), ".eE") {
+			return "float"
+		}
+		return "int"
+	case float64:
+		if x == float64(int64(x)) {
+			return "int"
+		}
+		return "float"
+	case int, int64:
+		return "int"
+	}
+	return fmt.Sprintf("%T", v)
+}
+
+// PyTruthy is Python bool(v) for a json.loads value.
+func PyTruthy(v any) bool {
+	switch x := v.(type) {
+	case nil:
+		return false
+	case bool:
+		return x
+	case string:
+		return x != ""
+	case []any:
+		return len(x) > 0
+	case map[string]any:
+		return len(x) > 0
+	case json.Number:
+		f, err := x.Float64()
+		return err != nil || f != 0
+	case float64:
+		return x != 0
+	}
+	return true
 }

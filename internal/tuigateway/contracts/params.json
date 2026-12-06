@@ -1,0 +1,5616 @@
+{
+ "methods": {
+  "agents.list": {
+   "ref": "AgentsListParams"
+  },
+  "approval.pending": {
+   "ref": "ApprovalPendingParams"
+  },
+  "approval.received": {
+   "ref": "ApprovalReceivedParams"
+  },
+  "approval.respond": {
+   "ref": "ApprovalRespondParams"
+  },
+  "billing.auto_reload": {
+   "ref": "BillingAutoReloadParams"
+  },
+  "billing.charge": {
+   "ref": "BillingChargeParams"
+  },
+  "billing.charge_status": {
+   "ref": "BillingChargeStatusParams"
+  },
+  "billing.keep_going_on_credits": {
+   "ref": "BillingKeepGoingOnCreditsParams"
+  },
+  "billing.state": {
+   "ref": "ProfileParams"
+  },
+  "billing.step_up": {
+   "ref": "BillingStepUpParams"
+  },
+  "bot_delivery.list": {
+   "ref": "BotDeliveryListParams"
+  },
+  "bot_relay.deliver": {
+   "ref": "BotRelayDeliverParams"
+  },
+  "bot_relay.outbox.drain": {
+   "ref": "BotRelayOutboxDrainParams"
+  },
+  "bot_relay.reply": {
+   "ref": "BotRelayReplyParams"
+  },
+  "bot_relay.roster.sync": {
+   "ref": "BotRelayRosterSyncParams"
+  },
+  "browser.manage": {
+   "ref": "BrowserManageParams"
+  },
+  "clarify.lock": {
+   "ref": "ClarifyLockParams"
+  },
+  "cli.exec": {
+   "ref": "CliExecParams"
+  },
+  "client.activity": {
+   "ref": "ClientActivityParams"
+  },
+  "client.capabilities": {
+   "ref": "ClientCapabilitiesParams"
+  },
+  "clipboard.paste": {
+   "ref": "ClipboardPasteParams"
+  },
+  "command.dispatch": {
+   "ref": "CommandDispatchParams"
+  },
+  "command.resolve": {
+   "ref": "CommandResolveParams"
+  },
+  "commands.catalog": {
+   "ref": "CommandsCatalogParams"
+  },
+  "complete.path": {
+   "ref": "CompletePathParams"
+  },
+  "complete.slash": {
+   "ref": "CompleteSlashParams"
+  },
+  "config.get": {
+   "ref": "ConfigGetParams"
+  },
+  "config.set": {
+   "ref": "ConfigSetParams"
+  },
+  "config.show": {
+   "ref": "ConfigShowParams"
+  },
+  "connection.respond": {
+   "ref": "ConnectionRespondParams"
+  },
+  "connectors.accounts": {
+   "ref": "ConnectorAccountsParams"
+  },
+  "connectors.accounts.remove": {
+   "ref": "ConnectorAccountsRemoveParams"
+  },
+  "connectors.accounts.rename": {
+   "ref": "ConnectorAccountsRenameParams"
+  },
+  "connectors.catalog": {
+   "ref": "ProfileParams"
+  },
+  "connectors.connect": {
+   "ref": "ConnectorsConnectParams"
+  },
+  "connectors.list": {
+   "ref": "ConnectorsListParams"
+  },
+  "connectors.operation.status": {
+   "ref": "ConnectionOperationParams"
+  },
+  "connectors.operation.wake": {
+   "ref": "ConnectionOperationParams"
+  },
+  "connectors.policy.get": {
+   "ref": "ProfileParams"
+  },
+  "connectors.policy.set": {
+   "ref": "ConnectorPolicySetParams"
+  },
+  "connectors.tools": {
+   "ref": "ConnectorToolsParams"
+  },
+  "cron.manage": {
+   "ref": "CronManageParams"
+  },
+  "delegation.pause": {
+   "ref": "DelegationPauseParams"
+  },
+  "delegation.status": {
+   "ref": "ProfileParams"
+  },
+  "diagnostics.share_nous": {
+   "ref": "DiagnosticsShareNousParams"
+  },
+  "display.install": {
+   "ref": "ProfileParams"
+  },
+  "display.lease.acquire": {
+   "ref": "DisplayLeaseAcquireParams"
+  },
+  "display.lease.release": {
+   "ref": "DisplayLeaseReleaseParams"
+  },
+  "display.observe": {
+   "ref": "DisplayObserveParams"
+  },
+  "display.start": {
+   "ref": "ProfileParams"
+  },
+  "display.status": {
+   "ref": "ProfileParams"
+  },
+  "display.stop": {
+   "ref": "DisplayStopParams"
+  },
+  "display.switchSandboxImage": {
+   "ref": "DisplaySwitchSandboxImageParams"
+  },
+  "display.thumbnail": {
+   "ref": "ProfileParams"
+  },
+  "file.attach": {
+   "ref": "FileAttachParams"
+  },
+  "free_tier.ack_notice": {
+   "ref": "ProfileParams"
+  },
+  "free_tier.challenge_result": {
+   "ref": "FreeTierChallengeResultParams"
+  },
+  "free_tier.claim_nudge": {
+   "ref": "FreeTierClaimNudgeParams"
+  },
+  "free_tier.provision": {
+   "ref": "ProfileParams"
+  },
+  "free_tier.status": {
+   "ref": "ProfileParams"
+  },
+  "gateway.capabilities": {
+   "ref": "PingParams"
+  },
+  "groups.approve": {
+   "ref": "GroupsApproveParams"
+  },
+  "groups.attachment.download": {
+   "ref": "GroupsAttachmentDownloadParams"
+  },
+  "groups.attachment.upload": {
+   "ref": "GroupsAttachmentUploadParams"
+  },
+  "groups.capabilities": {
+   "ref": "GroupsCapabilitiesParams"
+  },
+  "groups.context": {
+   "ref": "GroupsContextParams"
+  },
+  "groups.continue": {
+   "ref": "GroupsContinueParams"
+  },
+  "groups.create": {
+   "ref": "GroupsCreateParams"
+  },
+  "groups.demote": {
+   "ref": "GroupsDemoteParams"
+  },
+  "groups.disband": {
+   "ref": "GroupsDisbandParams"
+  },
+  "groups.discard": {
+   "ref": "GroupsDiscardParams"
+  },
+  "groups.list": {
+   "ref": "GroupsListParams"
+  },
+  "groups.log": {
+   "ref": "GroupsLogParams"
+  },
+  "groups.peer.invite": {
+   "ref": "GroupsPeerInviteParams"
+  },
+  "groups.peer.register": {
+   "ref": "GroupsPeerRegisterParams"
+  },
+  "groups.peer.revoke": {
+   "ref": "GroupsPeerRevokeParams"
+  },
+  "groups.promote": {
+   "ref": "GroupsPromoteParams"
+  },
+  "groups.rename": {
+   "ref": "GroupsRenameParams"
+  },
+  "groups.replica_state": {
+   "ref": "GroupsReplicaStateParams"
+  },
+  "groups.replicate": {
+   "ref": "GroupsReplicateParams"
+  },
+  "groups.retry": {
+   "ref": "GroupsRetryParams"
+  },
+  "groups.send": {
+   "ref": "GroupsSendParams"
+  },
+  "groups.state": {
+   "ref": "GroupsStateParams"
+  },
+  "groups.stop": {
+   "ref": "GroupsStopParams"
+  },
+  "handoff.fail": {
+   "ref": "HandoffFailParams"
+  },
+  "handoff.request": {
+   "ref": "HandoffRequestParams"
+  },
+  "handoff.state": {
+   "ref": "SessionParams"
+  },
+  "i18n.catalog": {
+   "ref": "I18nCatalogParams"
+  },
+  "i18n.languages": {
+   "ref": "ProfileParams"
+  },
+  "image.attach": {
+   "ref": "ImageAttachParams"
+  },
+  "image.attach_bytes": {
+   "ref": "ImageAttachBytesParams"
+  },
+  "image.detach": {
+   "ref": "ImageDetachParams"
+  },
+  "image.generate": {
+   "ref": "ImageGenerateParams"
+  },
+  "image.render": {
+   "ref": "ImageRenderParams"
+  },
+  "input.detect_drop": {
+   "ref": "InputDetectDropParams"
+  },
+  "insights.get": {
+   "ref": "InsightsGetParams"
+  },
+  "learning.delete": {
+   "ref": "LearningNodeParams"
+  },
+  "learning.detail": {
+   "ref": "LearningNodeParams"
+  },
+  "learning.edit": {
+   "ref": "LearningEditParams"
+  },
+  "learning.frames": {
+   "ref": "LearningFramesParams"
+  },
+  "llm.oneshot": {
+   "ref": "LlmOneshotParams"
+  },
+  "machine.facts": {
+   "ref": "Params"
+  },
+  "mcp.catalog": {
+   "ref": "ProfileParams"
+  },
+  "mcp.servers.add": {
+   "ref": "McpServersAddParams"
+  },
+  "mcp.servers.list": {
+   "ref": "ProfileParams"
+  },
+  "mcp.servers.oauth.callback": {
+   "ref": "McpOauthCallbackParams"
+  },
+  "mcp.servers.oauth.cancel": {
+   "ref": "McpOauthFlowParams"
+  },
+  "mcp.servers.oauth.poll": {
+   "ref": "McpOauthFlowParams"
+  },
+  "mcp.servers.oauth.start": {
+   "ref": "McpOauthStartParams"
+  },
+  "mcp.servers.remove": {
+   "ref": "McpServerNameParams"
+  },
+  "mcp.servers.set_api_key": {
+   "ref": "McpServersSetApiKeyParams"
+  },
+  "mcp.servers.status": {
+   "ref": "ProfileParams"
+  },
+  "mcp.servers.test": {
+   "ref": "McpServerNameParams"
+  },
+  "message.react": {
+   "ref": "MessageReactParams"
+  },
+  "model.disconnect": {
+   "ref": "ModelDisconnectParams"
+  },
+  "model.options": {
+   "ref": "ModelOptionsParams"
+  },
+  "model.save_key": {
+   "ref": "ModelSaveKeyParams"
+  },
+  "onboarding.set_run": {
+   "ref": "OnboardingSetRunParams"
+  },
+  "onboarding.skip": {
+   "ref": "OnboardingSkipParams"
+  },
+  "onboarding.start": {
+   "ref": "OnboardingStartParams"
+  },
+  "onboarding.state": {
+   "ref": "OnboardingStateParams"
+  },
+  "paste.collapse": {
+   "ref": "PasteCollapseParams"
+  },
+  "pdf.attach": {
+   "ref": "PdfAttachParams"
+  },
+  "pet.cancel": {
+   "ref": "PetCancelParams"
+  },
+  "pet.cells": {
+   "ref": "PetCellsParams"
+  },
+  "pet.disable": {
+   "ref": "ProfileParams"
+  },
+  "pet.export": {
+   "ref": "PetSlugParams"
+  },
+  "pet.gallery": {
+   "ref": "PetGalleryParams"
+  },
+  "pet.generate": {
+   "ref": "PetGenerateParams"
+  },
+  "pet.generate.status": {
+   "ref": "ProfileParams"
+  },
+  "pet.hatch": {
+   "ref": "PetHatchParams"
+  },
+  "pet.info": {
+   "ref": "PetInfoParams"
+  },
+  "pet.info.meta": {
+   "ref": "ProfileParams"
+  },
+  "pet.remove": {
+   "ref": "PetSlugParams"
+  },
+  "pet.rename": {
+   "ref": "PetRenameParams"
+  },
+  "pet.scale": {
+   "ref": "PetScaleParams"
+  },
+  "pet.select": {
+   "ref": "PetSlugParams"
+  },
+  "pet.thumb": {
+   "ref": "PetThumbParams"
+  },
+  "ping": {
+   "ref": "PingParams"
+  },
+  "plugins.catalog.lookup": {
+   "ref": "PluginCatalogLookupParams"
+  },
+  "plugins.list": {
+   "ref": "PluginsListParams"
+  },
+  "plugins.manage": {
+   "ref": "PluginsManageParams"
+  },
+  "preview.restart": {
+   "ref": "PreviewRestartParams"
+  },
+  "process.kill": {
+   "ref": "ProcessKillParams"
+  },
+  "process.list": {
+   "ref": "ProcessListParams"
+  },
+  "process.stop": {
+   "ref": "ProcessStopParams"
+  },
+  "profiles.configure": {
+   "ref": "ProfilesConfigureParams"
+  },
+  "profiles.create": {
+   "ref": "ProfilesCreateParams"
+  },
+  "profiles.describe": {
+   "ref": "ProfileNameParams"
+  },
+  "profiles.get_asset": {
+   "ref": "ProfilesGetAssetParams"
+  },
+  "profiles.list": {
+   "ref": "ProfilesListParams"
+  },
+  "profiles.set_asset": {
+   "ref": "ProfilesSetAssetParams"
+  },
+  "project.facts": {
+   "ref": "ProjectFactsParams"
+  },
+  "projects.add_folder": {
+   "ref": "ProjectsAddFolderParams"
+  },
+  "projects.archive": {
+   "ref": "ProjectsArchiveParams"
+  },
+  "projects.create": {
+   "ref": "ProjectsCreateParams"
+  },
+  "projects.delete": {
+   "ref": "ProjectIdParams"
+  },
+  "projects.discover_repos": {
+   "ref": "ProjectsDiscoverReposParams"
+  },
+  "projects.for_cwd": {
+   "ref": "ProjectsForCwdParams"
+  },
+  "projects.get": {
+   "ref": "ProjectIdParams"
+  },
+  "projects.list": {
+   "ref": "ProfileParams"
+  },
+  "projects.project_sessions": {
+   "ref": "ProjectsProjectSessionsParams"
+  },
+  "projects.record_repos": {
+   "ref": "ProjectsRecordReposParams"
+  },
+  "projects.remove_folder": {
+   "ref": "ProjectFolderParams"
+  },
+  "projects.set_active": {
+   "ref": "ProjectsSetActiveParams"
+  },
+  "projects.set_primary": {
+   "ref": "ProjectFolderParams"
+  },
+  "projects.tree": {
+   "ref": "ProjectsTreeParams"
+  },
+  "projects.update": {
+   "ref": "ProjectsUpdateParams"
+  },
+  "prompt.background": {
+   "ref": "SideAgentParams"
+  },
+  "prompt.btw": {
+   "ref": "SideAgentParams"
+  },
+  "prompt.submit": {
+   "ref": "PromptSubmitParams"
+  },
+  "reload.env": {
+   "ref": "ReloadEnvParams"
+  },
+  "reload.mcp": {
+   "ref": "ReloadMcpParams"
+  },
+  "request.answer": {
+   "ref": "RequestAnswerParams"
+  },
+  "rollback.diff": {
+   "ref": "RollbackDiffParams"
+  },
+  "rollback.list": {
+   "ref": "RollbackListParams"
+  },
+  "rollback.restore": {
+   "ref": "RollbackRestoreParams"
+  },
+  "session.activate": {
+   "ref": "SessionActivateParams"
+  },
+  "session.active_list": {
+   "ref": "SessionActiveListParams"
+  },
+  "session.archive": {
+   "ref": "SessionArchiveParams"
+  },
+  "session.branch": {
+   "ref": "SessionBranchParams"
+  },
+  "session.branch_stored": {
+   "ref": "SessionBranchStoredParams"
+  },
+  "session.branch_whole": {
+   "ref": "SessionBranchWholeParams"
+  },
+  "session.close": {
+   "ref": "SessionCloseParams"
+  },
+  "session.compress": {
+   "ref": "SessionCompressParams"
+  },
+  "session.context_breakdown": {
+   "ref": "SessionContextBreakdownParams"
+  },
+  "session.control": {
+   "ref": "SessionControlParams"
+  },
+  "session.control.read": {
+   "ref": "SessionControlReadParams"
+  },
+  "session.create": {
+   "ref": "SessionCreateParams"
+  },
+  "session.cwd.set": {
+   "ref": "SessionCwdSetParams"
+  },
+  "session.delete": {
+   "ref": "SessionDeleteParams"
+  },
+  "session.events.since": {
+   "ref": "SessionEventsSinceParams"
+  },
+  "session.events.stats": {
+   "ref": "SessionEventsStatsParams"
+  },
+  "session.foreign.import": {
+   "ref": "SessionForeignIdParams"
+  },
+  "session.foreign.list": {
+   "ref": "SessionForeignListParams"
+  },
+  "session.foreign.preview": {
+   "ref": "SessionForeignIdParams"
+  },
+  "session.history": {
+   "ref": "SessionHistoryParams"
+  },
+  "session.interrupt": {
+   "ref": "SessionInterruptParams"
+  },
+  "session.list": {
+   "ref": "SessionListParams"
+  },
+  "session.most_recent": {
+   "ref": "SessionMostRecentParams"
+  },
+  "session.redirect": {
+   "ref": "SessionCorrectionParams"
+  },
+  "session.resume": {
+   "ref": "SessionResumeParams"
+  },
+  "session.save": {
+   "ref": "SessionSaveParams"
+  },
+  "session.set_hidden": {
+   "ref": "SessionSetHiddenParams"
+  },
+  "session.status": {
+   "ref": "SessionStatusParams"
+  },
+  "session.steer": {
+   "ref": "SessionCorrectionParams"
+  },
+  "session.title": {
+   "ref": "SessionTitleParams"
+  },
+  "session.undo": {
+   "ref": "SessionUndoParams"
+  },
+  "session.usage": {
+   "ref": "SessionUsageParams"
+  },
+  "session.workspace.move": {
+   "ref": "SessionWorkspaceMoveParams"
+  },
+  "setup.runtime_check": {
+   "ref": "SetupRuntimeCheckParams"
+  },
+  "setup.status": {
+   "ref": "ProfileParams"
+  },
+  "shared_metrics.desktop_daily": {
+   "ref": "SharedMetricsDesktopDailyParams"
+  },
+  "shared_metrics.desktop_dislike": {
+   "ref": "SharedMetricsDesktopDislikeParams"
+  },
+  "shared_metrics.desktop_feature_use": {
+   "ref": "SharedMetricsDesktopFeatureUseParams"
+  },
+  "shared_metrics.desktop_friction": {
+   "ref": "SharedMetricsDesktopFrictionParams"
+  },
+  "shared_metrics.desktop_long_frames": {
+   "ref": "SharedMetricsDesktopLongFramesParams"
+  },
+  "shared_metrics.desktop_onboarding": {
+   "ref": "SharedMetricsDesktopOnboardingParams"
+  },
+  "shared_metrics.set": {
+   "ref": "SharedMetricsSetParams"
+  },
+  "shared_metrics.slash_command": {
+   "ref": "SharedMetricsSlashCommandParams"
+  },
+  "shared_metrics.startup_latency": {
+   "ref": "SharedMetricsStartupLatencyParams"
+  },
+  "shared_metrics.status": {
+   "ref": "ProfileParams"
+  },
+  "shared_metrics.update_run": {
+   "ref": "SharedMetricsUpdateRunParams"
+  },
+  "shell.exec": {
+   "ref": "ShellExecParams"
+  },
+  "skills.manage": {
+   "ref": "SkillsManageParams"
+  },
+  "skills.reload": {
+   "ref": "SkillsReloadParams"
+  },
+  "slash.exec": {
+   "ref": "SlashExecParams"
+  },
+  "spawn_tree.list": {
+   "ref": "SpawnTreeListParams"
+  },
+  "spawn_tree.load": {
+   "ref": "SpawnTreeLoadParams"
+  },
+  "spawn_tree.save": {
+   "ref": "SpawnTreeSaveParams"
+  },
+  "subagent.interrupt": {
+   "ref": "SubagentIdParams"
+  },
+  "subagent.list": {
+   "ref": "SessionParams"
+  },
+  "subagent.roster": {
+   "ref": "ProfileParams"
+  },
+  "subagent.steer": {
+   "ref": "SubagentSteerParams"
+  },
+  "subagent.tail": {
+   "ref": "SubagentIdParams"
+  },
+  "subscription.change": {
+   "ref": "SubscriptionChangeParams"
+  },
+  "subscription.preview": {
+   "ref": "SubscriptionPreviewParams"
+  },
+  "subscription.resume": {
+   "ref": "ProfileParams"
+  },
+  "subscription.state": {
+   "ref": "ProfileParams"
+  },
+  "subscription.upgrade": {
+   "ref": "SubscriptionUpgradeParams"
+  },
+  "system.battery": {
+   "ref": "SystemBatteryParams"
+  },
+  "terminal.resize": {
+   "ref": "TerminalResizeParams"
+  },
+  "tools.configure": {
+   "ref": "ToolsConfigureParams"
+  },
+  "tools.list": {
+   "ref": "_SessionScoped"
+  },
+  "tools.show": {
+   "ref": "_SessionScoped"
+  },
+  "toolsets.list": {
+   "ref": "_SessionScoped"
+  },
+  "usage.bars": {
+   "ref": "ProfileParams"
+  },
+  "vault.add": {
+   "ref": "VaultAddParams"
+  },
+  "vault.list": {
+   "ref": "ProfileParams"
+  },
+  "vault.lock": {
+   "ref": "VaultLockParams"
+  },
+  "vault.preview.fill": {
+   "ref": "VaultPreviewFillParams"
+  },
+  "vault.remove": {
+   "ref": "VaultRemoveParams"
+  },
+  "vault.source.set": {
+   "ref": "VaultSourceSetParams"
+  },
+  "vault.sources": {
+   "ref": "ProfileParams"
+  },
+  "vault.unlock": {
+   "ref": "VaultUnlockParams"
+  },
+  "verification.status": {
+   "ref": "VerificationStatusParams"
+  },
+  "voice.record": {
+   "ref": "VoiceRecordParams"
+  },
+  "voice.toggle": {
+   "ref": "VoiceToggleParams"
+  },
+  "voice.tts": {
+   "ref": "VoiceTtsParams"
+  },
+  "wake.feed": {
+   "ref": "WakeFeedParams"
+  },
+  "wake.pause": {
+   "ref": "WakeControlParams"
+  },
+  "wake.resume": {
+   "ref": "WakeControlParams"
+  },
+  "wake.start": {
+   "ref": "WakeStartParams"
+  },
+  "wake.status": {
+   "ref": "WakeStatusParams"
+  },
+  "wake.stop": {
+   "ref": "WakeStopParams"
+  }
+ },
+ "defs": {
+  "AccountOwner": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "type",
+     null
+    ]
+   ]
+  },
+  "AgentsListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ApprovalChoice": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "ApprovalPendingParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ApprovalReceivedParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "request_id",
+     null
+    ]
+   ]
+  },
+  "ApprovalRespondParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "choice",
+     null
+    ],
+    [
+     "all",
+     null
+    ],
+    [
+     "request_id",
+     null
+    ],
+    [
+     "reason",
+     null
+    ]
+   ]
+  },
+  "BillingAutoReloadParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "enabled",
+     null
+    ],
+    [
+     "threshold",
+     null
+    ],
+    [
+     "top_up_amount",
+     null
+    ]
+   ]
+  },
+  "BillingChargeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "amount_usd",
+     null
+    ],
+    [
+     "idempotency_key",
+     null
+    ]
+   ]
+  },
+  "BillingChargeStatusParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "charge_id",
+     null
+    ]
+   ]
+  },
+  "BillingKeepGoingOnCreditsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "enabled",
+     null
+    ]
+   ]
+  },
+  "BillingStepUpParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "BotDeliveryListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "BotRelayDeliverParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "message",
+     null
+    ],
+    [
+     "from_profile",
+     null
+    ],
+    [
+     "from_handle",
+     null
+    ],
+    [
+     "from_connection",
+     null
+    ]
+   ]
+  },
+  "BotRelayOutboxDrainParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "BotRelayReplyParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ],
+    [
+     "reply",
+     null
+    ],
+    [
+     "error",
+     null
+    ],
+    [
+     "reason",
+     null
+    ]
+   ]
+  },
+  "BotRelayRosterSyncParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "agents",
+     {
+      "list": {
+       "ref": "RelayAgentRow"
+      }
+     }
+    ]
+   ]
+  },
+  "BrowserAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "BrowserManageParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "action",
+     {
+      "ref": "BrowserAction"
+     }
+    ],
+    [
+     "url",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "CanonicalClientIdentity": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "name",
+     null
+    ],
+    [
+     "version",
+     null
+    ],
+    [
+     "kind",
+     null
+    ]
+   ]
+  },
+  "ClarifyLockParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "request_id",
+     null
+    ],
+    [
+     "question_id",
+     null
+    ],
+    [
+     "answer",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "CliExecParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "argv",
+     null
+    ],
+    [
+     "timeout",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ClientActivityParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "sessions",
+     null
+    ],
+    [
+     "idle_seconds",
+     null
+    ],
+    [
+     "basis",
+     null
+    ],
+    [
+     "can_alert",
+     null
+    ],
+    [
+     "away",
+     null
+    ]
+   ]
+  },
+  "ClientCapabilitiesParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "server_requests",
+     null
+    ],
+    [
+     "desktop_local",
+     null
+    ],
+    [
+     "client",
+     {
+      "ref": "CanonicalClientIdentity"
+     }
+    ]
+   ]
+  },
+  "ClipboardPasteParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "CommandDispatchParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "name",
+     null
+    ],
+    [
+     "arg",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "CommandResolveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "name",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "CommandsCatalogParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "CompletePathParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "word",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "CompleteSlashParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "text",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ConfigGetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "key",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "ConfigSetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "key",
+     null
+    ],
+    [
+     "value",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "scope",
+     null
+    ],
+    [
+     "confirm_expensive_model",
+     null
+    ]
+   ]
+  },
+  "ConfigShowParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ConnectionAnswer": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "targets",
+     {
+      "list": {
+       "ref": "ConnectionAnswerTarget"
+      }
+     }
+    ],
+    [
+     "settled_by",
+     {
+      "ref": "ConnectionSettleReason"
+     }
+    ],
+    [
+     "said",
+     null
+    ]
+   ]
+  },
+  "ConnectionAnswerStatus": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "ConnectionAnswerTarget": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "name",
+     null
+    ],
+    [
+     "status",
+     {
+      "ref": "ConnectionAnswerStatus"
+     }
+    ],
+    [
+     "detail",
+     null
+    ],
+    [
+     "env",
+     null
+    ]
+   ]
+  },
+  "ConnectionOperationParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "owner",
+     null
+    ],
+    [
+     "op_id",
+     null
+    ]
+   ]
+  },
+  "ConnectionRespondParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "owner",
+     null
+    ],
+    [
+     "op_id",
+     null
+    ],
+    [
+     "result",
+     {
+      "ref": "ConnectionAnswer"
+     }
+    ]
+   ]
+  },
+  "ConnectionSettleReason": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "ConnectorAccountsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "connector",
+     null
+    ]
+   ]
+  },
+  "ConnectorAccountsRemoveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "connection_id",
+     null
+    ]
+   ]
+  },
+  "ConnectorAccountsRenameParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "connection_id",
+     null
+    ],
+    [
+     "alias",
+     null
+    ]
+   ]
+  },
+  "ConnectorChange": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "type",
+     null
+    ],
+    [
+     "connector",
+     null
+    ],
+    [
+     "enabled",
+     null
+    ]
+   ]
+  },
+  "ConnectorPolicySetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "change",
+     null
+    ],
+    [
+     "expected_revision",
+     null
+    ]
+   ]
+  },
+  "ConnectorToolsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "slug",
+     null
+    ],
+    [
+     "refresh",
+     null
+    ]
+   ]
+  },
+  "ConnectorsConnectParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "owner",
+     null
+    ],
+    [
+     "connectors",
+     null
+    ],
+    [
+     "reconnect",
+     null
+    ],
+    [
+     "alias",
+     null
+    ],
+    [
+     "connection_id",
+     null
+    ]
+   ]
+  },
+  "ConnectorsListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "owner",
+     null
+    ]
+   ]
+  },
+  "CronAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "CronManageParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "action",
+     {
+      "ref": "CronAction"
+     }
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "include_disabled",
+     null
+    ],
+    [
+     "schedule",
+     null
+    ],
+    [
+     "prompt",
+     null
+    ],
+    [
+     "repeat",
+     null
+    ],
+    [
+     "continuity",
+     null
+    ],
+    [
+     "deliver",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "DelegationPauseParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "paused",
+     null
+    ]
+   ]
+  },
+  "DiagnosticsShareNousParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "error_context",
+     null
+    ],
+    [
+     "extra_files",
+     null
+    ],
+    [
+     "log_lines",
+     null
+    ]
+   ]
+  },
+  "DisplayLeaseAcquireParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "viewer_id",
+     null
+    ],
+    [
+     "reason",
+     null
+    ]
+   ]
+  },
+  "DisplayLeaseReleaseParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "viewer_id",
+     null
+    ],
+    [
+     "force",
+     null
+    ]
+   ]
+  },
+  "DisplayObserveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "viewer_id",
+     null
+    ]
+   ]
+  },
+  "DisplayStopParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "force",
+     null
+    ]
+   ]
+  },
+  "DisplaySwitchSandboxImageParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "approve",
+     null
+    ]
+   ]
+  },
+  "FileAttachParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "path",
+     null
+    ],
+    [
+     "data_url",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "staged_upload",
+     {
+      "ref": "StagedFileUpload"
+     }
+    ]
+   ]
+  },
+  "ForeignSource": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "FreeTierChallengeResultParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "url",
+     null
+    ],
+    [
+     "attempt",
+     null
+    ],
+    [
+     "outcome",
+     null
+    ]
+   ]
+  },
+  "FreeTierClaimNudgeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "kind",
+     null
+    ]
+   ]
+  },
+  "GroupsApproveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "member_id",
+     null
+    ],
+    [
+     "task_id",
+     null
+    ],
+    [
+     "execution_generation",
+     null
+    ],
+    [
+     "choice",
+     {
+      "ref": "ApprovalChoice"
+     }
+    ],
+    [
+     "request_id",
+     null
+    ]
+   ]
+  },
+  "GroupsAttachmentDownloadParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "event_id",
+     null
+    ],
+    [
+     "attachment_id",
+     null
+    ]
+   ]
+  },
+  "GroupsAttachmentUploadParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "upload_id",
+     null
+    ],
+    [
+     "kind",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "mime",
+     null
+    ],
+    [
+     "data_base64",
+     null
+    ]
+   ]
+  },
+  "GroupsCapabilitiesParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "GroupsContextParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "event_id",
+     null
+    ],
+    [
+     "purpose",
+     null
+    ],
+    [
+     "notes",
+     null
+    ],
+    [
+     "routing",
+     null
+    ],
+    [
+     "lead_member_id",
+     null
+    ]
+   ]
+  },
+  "GroupsContinueParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "discussion_event_id",
+     null
+    ]
+   ]
+  },
+  "GroupsCreateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "members",
+     {
+      "list": {
+       "ref": "RoomMemberInput"
+      }
+     }
+    ],
+    [
+     "authority_gateway_id",
+     null
+    ]
+   ]
+  },
+  "GroupsDemoteParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "observed_gateway_id",
+     null
+    ],
+    [
+     "observed_epoch",
+     null
+    ]
+   ]
+  },
+  "GroupsDisbandParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "cancel_id",
+     null
+    ]
+   ]
+  },
+  "GroupsDiscardParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "member_id",
+     null
+    ],
+    [
+     "task_id",
+     null
+    ],
+    [
+     "execution_generation",
+     null
+    ]
+   ]
+  },
+  "GroupsListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "include_disbanded",
+     null
+    ],
+    [
+     "limit",
+     null
+    ],
+    [
+     "offset",
+     null
+    ]
+   ]
+  },
+  "GroupsLogParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "since_seq",
+     null
+    ],
+    [
+     "limit",
+     null
+    ],
+    [
+     "include_disbanded",
+     null
+    ]
+   ]
+  },
+  "GroupsPeerInviteParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "home_install_id",
+     null
+    ],
+    [
+     "authority_gateway_id",
+     null
+    ],
+    [
+     "authority_epoch",
+     null
+    ],
+    [
+     "member_id",
+     null
+    ],
+    [
+     "grant_id",
+     null
+    ],
+    [
+     "ttl_seconds",
+     null
+    ],
+    [
+     "status_ttl_seconds",
+     null
+    ]
+   ]
+  },
+  "GroupsPeerRegisterParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "member_id",
+     null
+    ],
+    [
+     "target_url",
+     null
+    ],
+    [
+     "target_profile",
+     null
+    ],
+    [
+     "grant",
+     null
+    ],
+    [
+     "catalog",
+     null
+    ],
+    [
+     "cancellation_scope_id",
+     null
+    ],
+    [
+     "trace_id",
+     null
+    ]
+   ]
+  },
+  "GroupsPeerRevokeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "grant",
+     null
+    ]
+   ]
+  },
+  "GroupsPromoteParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "confirm",
+     null
+    ],
+    [
+     "reason",
+     null
+    ]
+   ]
+  },
+  "GroupsRenameParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "event_id",
+     null
+    ],
+    [
+     "name",
+     null
+    ]
+   ]
+  },
+  "GroupsReplicaStateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ]
+   ]
+  },
+  "GroupsReplicateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "room_name",
+     null
+    ],
+    [
+     "members",
+     {
+      "list": {
+       "ref": "RoomMemberInput"
+      }
+     }
+    ],
+    [
+     "page",
+     null
+    ]
+   ]
+  },
+  "GroupsRetryParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "task_id",
+     null
+    ],
+    [
+     "member_id",
+     null
+    ],
+    [
+     "execution_generation",
+     null
+    ]
+   ]
+  },
+  "GroupsSendParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "event_id",
+     null
+    ],
+    [
+     "payload",
+     null
+    ]
+   ]
+  },
+  "GroupsStateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "include_disbanded",
+     null
+    ]
+   ]
+  },
+  "GroupsStopParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "room_id",
+     null
+    ],
+    [
+     "cancel_id",
+     null
+    ]
+   ]
+  },
+  "HandoffFailParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "error",
+     null
+    ]
+   ]
+  },
+  "HandoffRequestParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "platform",
+     null
+    ]
+   ]
+  },
+  "I18nCatalogParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "lang",
+     null
+    ],
+    [
+     "surface",
+     {
+      "ref": "LocaleSurface"
+     }
+    ]
+   ]
+  },
+  "ImageAttachBytesParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "content_base64",
+     null
+    ],
+    [
+     "data",
+     null
+    ],
+    [
+     "filename",
+     null
+    ],
+    [
+     "ext",
+     null
+    ]
+   ]
+  },
+  "ImageAttachParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "path",
+     null
+    ]
+   ]
+  },
+  "ImageDetachParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "path",
+     null
+    ]
+   ]
+  },
+  "ImageGenerateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "prompt",
+     null
+    ],
+    [
+     "aspect_ratio",
+     null
+    ],
+    [
+     "probe",
+     null
+    ],
+    [
+     "max_bytes",
+     null
+    ]
+   ]
+  },
+  "ImageRenderParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "path",
+     null
+    ],
+    [
+     "cols",
+     null
+    ],
+    [
+     "rows",
+     null
+    ],
+    [
+     "graphics",
+     null
+    ],
+    [
+     "terminal",
+     null
+    ]
+   ]
+  },
+  "InputDetectDropParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "text",
+     null
+    ]
+   ]
+  },
+  "InsightsGetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "days",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "LearningEditParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "id",
+     null
+    ],
+    [
+     "content",
+     null
+    ]
+   ]
+  },
+  "LearningFramesParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "cols",
+     null
+    ],
+    [
+     "rows",
+     null
+    ],
+    [
+     "frames",
+     null
+    ]
+   ]
+  },
+  "LearningNodeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "id",
+     null
+    ]
+   ]
+  },
+  "LlmOneshotParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "template",
+     null
+    ],
+    [
+     "instructions",
+     null
+    ],
+    [
+     "input",
+     null
+    ],
+    [
+     "variables",
+     null
+    ],
+    [
+     "task",
+     null
+    ],
+    [
+     "temperature",
+     null
+    ],
+    [
+     "max_tokens",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "LocaleSurface": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "McpOauthCallbackParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "code",
+     null
+    ],
+    [
+     "state",
+     null
+    ],
+    [
+     "error",
+     null
+    ],
+    [
+     "iss",
+     null
+    ]
+   ]
+  },
+  "McpOauthFlowParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "McpOauthStartParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "client_redirect_uri",
+     null
+    ]
+   ]
+  },
+  "McpServerNameParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ]
+   ]
+  },
+  "McpServersAddParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "preset",
+     null
+    ],
+    [
+     "config",
+     null
+    ],
+    [
+     "bearer_token",
+     null
+    ]
+   ]
+  },
+  "McpServersSetApiKeyParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "value",
+     null
+    ],
+    [
+     "env_var",
+     null
+    ]
+   ]
+  },
+  "MessageReactParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "row_id",
+     null
+    ],
+    [
+     "newest_role",
+     null
+    ],
+    [
+     "emoji",
+     null
+    ],
+    [
+     "author",
+     {
+      "ref": "ReactionAuthor"
+     }
+    ]
+   ]
+  },
+  "ModelDisconnectParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "slug",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "ModelOptionsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "explicit_only",
+     null
+    ],
+    [
+     "include_unconfigured",
+     null
+    ],
+    [
+     "refresh",
+     null
+    ]
+   ]
+  },
+  "ModelSaveKeyParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "slug",
+     null
+    ],
+    [
+     "api_key",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "OnboardingFactsSource": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "OnboardingSetRunParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "run",
+     null
+    ],
+    [
+     "mark_profile_offered",
+     null
+    ]
+   ]
+  },
+  "OnboardingSkipParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "OnboardingStartParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "rerun",
+     null
+    ],
+    [
+     "fresh_launch",
+     null
+    ],
+    [
+     "assume_fresh",
+     null
+    ],
+    [
+     "facts_source",
+     {
+      "ref": "OnboardingFactsSource"
+     }
+    ],
+    [
+     "locale",
+     null
+    ]
+   ]
+  },
+  "OnboardingStateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "assume_fresh",
+     null
+    ]
+   ]
+  },
+  "Params": {
+   "extra": "forbid",
+   "fields": []
+  },
+  "PasteCollapseParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "text",
+     null
+    ]
+   ]
+  },
+  "PdfAttachParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "path",
+     null
+    ],
+    [
+     "content_base64",
+     null
+    ],
+    [
+     "data",
+     null
+    ],
+    [
+     "filename",
+     null
+    ],
+    [
+     "first_page",
+     null
+    ],
+    [
+     "last_page",
+     null
+    ]
+   ]
+  },
+  "PetCancelParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "token",
+     null
+    ]
+   ]
+  },
+  "PetCellsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "state",
+     null
+    ],
+    [
+     "cols",
+     null
+    ],
+    [
+     "graphics",
+     null
+    ],
+    [
+     "terminal",
+     null
+    ]
+   ]
+  },
+  "PetGalleryParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "localOnly",
+     null
+    ]
+   ]
+  },
+  "PetGenerateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "prompt",
+     null
+    ],
+    [
+     "referenceImage",
+     null
+    ],
+    [
+     "count",
+     null
+    ],
+    [
+     "style",
+     null
+    ],
+    [
+     "provider",
+     null
+    ]
+   ]
+  },
+  "PetHatchParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "token",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "cancelToken",
+     null
+    ],
+    [
+     "index",
+     null
+    ],
+    [
+     "description",
+     null
+    ],
+    [
+     "prompt",
+     null
+    ],
+    [
+     "style",
+     null
+    ],
+    [
+     "provider",
+     null
+    ]
+   ]
+  },
+  "PetInfoParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "knownRevision",
+     null
+    ]
+   ]
+  },
+  "PetRenameParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "slug",
+     null
+    ],
+    [
+     "name",
+     null
+    ]
+   ]
+  },
+  "PetScaleParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "scale",
+     null
+    ]
+   ]
+  },
+  "PetSlugParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "slug",
+     null
+    ]
+   ]
+  },
+  "PetThumbParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "slug",
+     null
+    ],
+    [
+     "url",
+     null
+    ]
+   ]
+  },
+  "PingParams": {
+   "extra": "forbid",
+   "fields": []
+  },
+  "PluginCatalogLookupParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ]
+   ]
+  },
+  "PluginsAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "PluginsListParams": {
+   "extra": "forbid",
+   "fields": []
+  },
+  "PluginsManageParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "action",
+     {
+      "ref": "PluginsAction"
+     }
+    ],
+    [
+     "key",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "enable",
+     null
+    ],
+    [
+     "identifier",
+     null
+    ],
+    [
+     "repo",
+     null
+    ],
+    [
+     "catalog_name",
+     null
+    ],
+    [
+     "force",
+     null
+    ],
+    [
+     "ref",
+     null
+    ],
+    [
+     "inspected_sha",
+     null
+    ],
+    [
+     "accept_capabilities",
+     null
+    ],
+    [
+     "values",
+     null
+    ],
+    [
+     "names",
+     null
+    ]
+   ]
+  },
+  "PreviewRestartParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "url",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ],
+    [
+     "context",
+     null
+    ]
+   ]
+  },
+  "ProcessKillParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "process_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ProcessListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ProcessStopParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ProfileNameParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ]
+   ]
+  },
+  "ProfileParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ProfilesConfigureParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "ui_meta",
+     null
+    ],
+    [
+     "ui_meta_expected_revisions",
+     null
+    ],
+    [
+     "soul",
+     null
+    ],
+    [
+     "description",
+     null
+    ],
+    [
+     "model",
+     null
+    ],
+    [
+     "provider",
+     null
+    ],
+    [
+     "confirm_expensive_model",
+     null
+    ],
+    [
+     "disabled_skills",
+     null
+    ],
+    [
+     "enabled_toolsets",
+     null
+    ],
+    [
+     "enabled_mcp_servers",
+     null
+    ]
+   ]
+  },
+  "ProfilesCreateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "description",
+     null
+    ],
+    [
+     "clone_from",
+     null
+    ],
+    [
+     "clone_all",
+     null
+    ],
+    [
+     "clone_channels",
+     null
+    ],
+    [
+     "no_skills",
+     null
+    ],
+    [
+     "no_alias",
+     null
+    ],
+    [
+     "soul",
+     null
+    ],
+    [
+     "model",
+     null
+    ],
+    [
+     "provider",
+     null
+    ],
+    [
+     "share_auth",
+     null
+    ],
+    [
+     "mirror_credentials",
+     null
+    ],
+    [
+     "clone_config",
+     null
+    ],
+    [
+     "sync_imports",
+     null
+    ],
+    [
+     "report",
+     null
+    ]
+   ]
+  },
+  "ProfilesGetAssetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "asset",
+     null
+    ]
+   ]
+  },
+  "ProfilesListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "include_sessions",
+     null
+    ]
+   ]
+  },
+  "ProfilesSetAssetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "asset",
+     null
+    ],
+    [
+     "data",
+     null
+    ],
+    [
+     "clear",
+     null
+    ]
+   ]
+  },
+  "ProjectFactsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ]
+   ]
+  },
+  "ProjectFolderParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ],
+    [
+     "path",
+     null
+    ]
+   ]
+  },
+  "ProjectIdParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ]
+   ]
+  },
+  "ProjectsAddFolderParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ],
+    [
+     "path",
+     null
+    ],
+    [
+     "label",
+     null
+    ],
+    [
+     "is_primary",
+     null
+    ]
+   ]
+  },
+  "ProjectsArchiveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ],
+    [
+     "restore",
+     null
+    ]
+   ]
+  },
+  "ProjectsCreateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "folders",
+     null
+    ],
+    [
+     "slug",
+     null
+    ],
+    [
+     "primary_path",
+     null
+    ],
+    [
+     "description",
+     null
+    ],
+    [
+     "icon",
+     null
+    ],
+    [
+     "color",
+     null
+    ],
+    [
+     "board_slug",
+     null
+    ],
+    [
+     "use",
+     null
+    ]
+   ]
+  },
+  "ProjectsDiscoverReposParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "scan",
+     null
+    ]
+   ]
+  },
+  "ProjectsForCwdParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ]
+   ]
+  },
+  "ProjectsProjectSessionsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "project_id",
+     null
+    ],
+    [
+     "session_limit",
+     null
+    ]
+   ]
+  },
+  "ProjectsRecordReposParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "repos",
+     {
+      "list": {
+       "union": [
+        {
+         "ref": "RecordRepoItem"
+        },
+        null
+       ]
+      }
+     }
+    ],
+    [
+     "discovery_policy",
+     {
+      "ref": "RepoDiscoveryPolicyParams"
+     }
+    ]
+   ]
+  },
+  "ProjectsSetActiveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ]
+   ]
+  },
+  "ProjectsTreeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "preview_limit",
+     null
+    ],
+    [
+     "session_limit",
+     null
+    ]
+   ]
+  },
+  "ProjectsUpdateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "description",
+     null
+    ],
+    [
+     "icon",
+     null
+    ],
+    [
+     "color",
+     null
+    ],
+    [
+     "board_slug",
+     null
+    ]
+   ]
+  },
+  "PromptSubmitParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "text",
+     null
+    ],
+    [
+     "display_kind",
+     null
+    ],
+    [
+     "interrupted",
+     null
+    ],
+    [
+     "queued",
+     null
+    ],
+    [
+     "surface",
+     null
+    ],
+    [
+     "voice_context",
+     null
+    ],
+    [
+     "voice_turn",
+     null
+    ],
+    [
+     "title_preview",
+     null
+    ],
+    [
+     "truncate_before_user_ordinal",
+     null
+    ],
+    [
+     "truncate_before_row_id",
+     null
+    ],
+    [
+     "truncate_before_message_id",
+     null
+    ],
+    [
+     "confirm_truncate",
+     null
+    ],
+    [
+     "confirm_empty_truncate",
+     null
+    ],
+    [
+     "confirm_deep_truncate",
+     null
+    ],
+    [
+     "rebind_survivor_row_ids",
+     null
+    ],
+    [
+     "_hosted_task",
+     null
+    ],
+    [
+     "_turn_author",
+     null
+    ],
+    [
+     "_hosted_terminal_callback",
+     null
+    ],
+    [
+     "_hosted_images",
+     null
+    ]
+   ]
+  },
+  "ReactionAuthor": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "RecordRepoItem": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "root",
+     null
+    ],
+    [
+     "label",
+     null
+    ]
+   ]
+  },
+  "RelayAgentRow": {
+   "extra": "allow",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "handle",
+     null
+    ],
+    [
+     "connection_id",
+     null
+    ],
+    [
+     "connection_label",
+     null
+    ],
+    [
+     "title",
+     null
+    ],
+    [
+     "description",
+     null
+    ],
+    [
+     "online",
+     null
+    ]
+   ]
+  },
+  "ReloadEnvParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "ReloadMcpParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "confirm",
+     null
+    ],
+    [
+     "always",
+     null
+    ],
+    [
+     "rev",
+     null
+    ]
+   ]
+  },
+  "RepoDiscoveryPolicyParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "enabled",
+     null
+    ],
+    [
+     "roots",
+     null
+    ],
+    [
+     "exclude_paths",
+     null
+    ],
+    [
+     "repo_scan_enabled",
+     null
+    ],
+    [
+     "repo_scan_roots",
+     null
+    ],
+    [
+     "repo_scan_exclude_paths",
+     null
+    ]
+   ]
+  },
+  "RequestAnswerParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "id",
+     null
+    ],
+    [
+     "result",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "RollbackDiffParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "hash",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "RollbackListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "undo_since",
+     null
+    ],
+    [
+     "undo_message_id",
+     null
+    ]
+   ]
+  },
+  "RollbackRestoreParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "hash",
+     null
+    ],
+    [
+     "file_path",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "all",
+     null
+    ]
+   ]
+  },
+  "RoomMemberInput": {
+   "extra": "allow",
+   "fields": [
+    [
+     "member_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "handle",
+     null
+    ],
+    [
+     "display_name",
+     null
+    ],
+    [
+     "target",
+     null
+    ]
+   ]
+  },
+  "SeedMessage": {
+   "extra": "allow",
+   "fields": [
+    [
+     "role",
+     null
+    ],
+    [
+     "content",
+     null
+    ],
+    [
+     "text",
+     null
+    ],
+    [
+     "display_kind",
+     null
+    ]
+   ]
+  },
+  "SessionActivateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "cols",
+     null
+    ],
+    [
+     "omit_messages",
+     null
+    ]
+   ]
+  },
+  "SessionActiveListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "current_session_id",
+     null
+    ]
+   ]
+  },
+  "SessionArchiveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "session_key",
+     null
+    ],
+    [
+     "archived",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionBranchParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "count",
+     null
+    ],
+    [
+     "idempotency_key",
+     null
+    ]
+   ]
+  },
+  "SessionBranchStoredParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "parent_session_id",
+     null
+    ],
+    [
+     "cols",
+     null
+    ],
+    [
+     "source",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ],
+    [
+     "idempotency_key",
+     null
+    ]
+   ]
+  },
+  "SessionBranchWholeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "idempotency_key",
+     null
+    ]
+   ]
+  },
+  "SessionCloseParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionCompressParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "focus_topic",
+     null
+    ]
+   ]
+  },
+  "SessionContextBreakdownParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionControlArgs": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "text",
+     null
+    ],
+    [
+     "index",
+     null
+    ]
+   ]
+  },
+  "SessionControlParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "action",
+     null
+    ],
+    [
+     "args",
+     {
+      "ref": "SessionControlArgs"
+     }
+    ]
+   ]
+  },
+  "SessionControlReadParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "SessionCorrectionParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "text",
+     null
+    ]
+   ]
+  },
+  "SessionCreateParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "cols",
+     null
+    ],
+    [
+     "source",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ],
+    [
+     "cwd_explicit",
+     null
+    ],
+    [
+     "messages",
+     {
+      "list": {
+       "ref": "SeedMessage"
+      }
+     }
+    ],
+    [
+     "parent_session_id",
+     null
+    ],
+    [
+     "title",
+     null
+    ],
+    [
+     "model",
+     null
+    ],
+    [
+     "provider",
+     null
+    ],
+    [
+     "reasoning_effort",
+     null
+    ],
+    [
+     "fast",
+     null
+    ],
+    [
+     "service_tier",
+     null
+    ],
+    [
+     "close_on_disconnect",
+     null
+    ],
+    [
+     "hidden",
+     null
+    ],
+    [
+     "room_plumbing",
+     null
+    ],
+    [
+     "follow_profile_config",
+     null
+    ],
+    [
+     "idempotency_key",
+     null
+    ]
+   ]
+  },
+  "SessionCwdSetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ]
+   ]
+  },
+  "SessionDeleteParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionEventsSinceParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "last_seen",
+     null
+    ],
+    [
+     "replay_epoch",
+     null
+    ]
+   ]
+  },
+  "SessionEventsStatsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionForeignIdParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ]
+   ]
+  },
+  "SessionForeignListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "source",
+     {
+      "ref": "ForeignSource"
+     }
+    ],
+    [
+     "offset",
+     null
+    ],
+    [
+     "limit",
+     null
+    ]
+   ]
+  },
+  "SessionHistoryParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionInterruptParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "expected_hosted_task_id",
+     null
+    ],
+    [
+     "resume",
+     null
+    ]
+   ]
+  },
+  "SessionListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "title",
+     null
+    ],
+    [
+     "limit",
+     null
+    ],
+    [
+     "include_hidden",
+     null
+    ]
+   ]
+  },
+  "SessionMostRecentParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionOwner": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "type",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "SessionParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionResumeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "cols",
+     null
+    ],
+    [
+     "source",
+     null
+    ],
+    [
+     "lazy",
+     null
+    ],
+    [
+     "defer_history",
+     null
+    ],
+    [
+     "omit_messages",
+     null
+    ],
+    [
+     "eager_build",
+     null
+    ],
+    [
+     "close_on_disconnect",
+     null
+    ],
+    [
+     "inline_images",
+     null
+    ]
+   ]
+  },
+  "SessionSaveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionSetHiddenParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "hidden",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionStatusParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionTitleParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "title",
+     null
+    ]
+   ]
+  },
+  "SessionUndoParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "intent",
+     {
+      "ref": "UndoIntent"
+     }
+    ]
+   ]
+  },
+  "SessionUsageParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SessionWorkspaceMoveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_key",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ]
+   ]
+  },
+  "SetupRuntimeCheckParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "provider",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopActionDay": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "action",
+     null
+    ],
+    [
+     "via",
+     null
+    ],
+    [
+     "count",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopDailyParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "day",
+     null
+    ],
+    [
+     "bot_count",
+     null
+    ],
+    [
+     "modes",
+     {
+      "list": {
+       "ref": "SharedMetricsDesktopModeDay"
+      }
+     }
+    ],
+    [
+     "actions",
+     {
+      "list": {
+       "ref": "SharedMetricsDesktopActionDay"
+      }
+     }
+    ]
+   ]
+  },
+  "SharedMetricsDesktopDislikeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "signal",
+     null
+    ],
+    [
+     "target",
+     null
+    ],
+    [
+     "setting",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopFeatureUseParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "area",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopFrictionParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "kind",
+     null
+    ],
+    [
+     "detail",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopLongFrameCount": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "bucket",
+     null
+    ],
+    [
+     "count",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopLongFramesParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "day",
+     null
+    ],
+    [
+     "frames",
+     {
+      "list": {
+       "ref": "SharedMetricsDesktopLongFrameCount"
+      }
+     }
+    ],
+    [
+     "visible_ms",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopModeDay": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "mode",
+     null
+    ],
+    [
+     "active_ms",
+     null
+    ],
+    [
+     "messages_sent",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsDesktopOnboardingParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "step",
+     null
+    ],
+    [
+     "event",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsSetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "enabled",
+     null
+    ],
+    [
+     "send",
+     null
+    ],
+    [
+     "first_run",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsSlashCommandParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "command",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsStartupLatencyParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "elapsed_ms",
+     null
+    ],
+    [
+     "surface",
+     null
+    ],
+    [
+     "launch_id",
+     null
+    ]
+   ]
+  },
+  "SharedMetricsUpdateRunParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "outcome",
+     null
+    ],
+    [
+     "failed_stage",
+     null
+    ],
+    [
+     "mechanism",
+     null
+    ],
+    [
+     "duration_ms",
+     null
+    ],
+    [
+     "from_commit_date",
+     null
+    ]
+   ]
+  },
+  "ShellExecParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "command",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SideAgentParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "text",
+     null
+    ]
+   ]
+  },
+  "SkillsAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "SkillsManageParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "action",
+     {
+      "ref": "SkillsAction"
+     }
+    ],
+    [
+     "query",
+     null
+    ],
+    [
+     "page",
+     null
+    ],
+    [
+     "page_size",
+     null
+    ]
+   ]
+  },
+  "SkillsReloadParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "SlashExecParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "command",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "ask_owner",
+     null
+    ]
+   ]
+  },
+  "SpawnTreeListParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "cross_session",
+     null
+    ],
+    [
+     "limit",
+     null
+    ]
+   ]
+  },
+  "SpawnTreeLoadParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "path",
+     null
+    ]
+   ]
+  },
+  "SpawnTreeSaveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "subagents",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "started_at",
+     null
+    ],
+    [
+     "finished_at",
+     null
+    ],
+    [
+     "label",
+     null
+    ]
+   ]
+  },
+  "StagedFileUpload": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "install_id",
+     null
+    ],
+    [
+     "path",
+     null
+    ],
+    [
+     "profile_home",
+     null
+    ]
+   ]
+  },
+  "SubagentIdParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "subagent_id",
+     null
+    ]
+   ]
+  },
+  "SubagentSteerParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "subagent_id",
+     null
+    ],
+    [
+     "text",
+     null
+    ]
+   ]
+  },
+  "SubscriptionChangeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "subscription_type_id",
+     null
+    ],
+    [
+     "cancel",
+     null
+    ]
+   ]
+  },
+  "SubscriptionPreviewParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "subscription_type_id",
+     null
+    ]
+   ]
+  },
+  "SubscriptionUpgradeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "subscription_type_id",
+     null
+    ],
+    [
+     "idempotency_key",
+     null
+    ]
+   ]
+  },
+  "SystemBatteryParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "TerminalResizeParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ],
+    [
+     "cols",
+     null
+    ]
+   ]
+  },
+  "ToolsAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "ToolsChange": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "type",
+     null
+    ],
+    [
+     "connector",
+     null
+    ],
+    [
+     "disabled_tools",
+     null
+    ]
+   ]
+  },
+  "ToolsConfigureParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "action",
+     {
+      "ref": "ToolsAction"
+     }
+    ],
+    [
+     "names",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "UndoIntent": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "VaultAddParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "kind",
+     {
+      "ref": "VaultKind"
+     }
+    ],
+    [
+     "label",
+     null
+    ],
+    [
+     "origin",
+     null
+    ],
+    [
+     "secret",
+     null
+    ]
+   ]
+  },
+  "VaultKind": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "VaultLockParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ]
+   ]
+  },
+  "VaultPreviewFillParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "handle",
+     null
+    ],
+    [
+     "target",
+     null
+    ]
+   ]
+  },
+  "VaultRemoveParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "id",
+     null
+    ]
+   ]
+  },
+  "VaultSourceSetParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "enabled",
+     null
+    ]
+   ]
+  },
+  "VaultUnlockParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "name",
+     null
+    ],
+    [
+     "password",
+     null
+    ]
+   ]
+  },
+  "VerificationStatusParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "session_key",
+     null
+    ],
+    [
+     "cwd",
+     null
+    ]
+   ]
+  },
+  "VoiceRecordAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "VoiceRecordParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "action",
+     {
+      "ref": "VoiceRecordAction"
+     }
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "VoiceToggleAction": {
+   "extra": "ignore",
+   "fields": []
+  },
+  "VoiceToggleParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "action",
+     {
+      "ref": "VoiceToggleAction"
+     }
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "VoiceTtsParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "text",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "WakeControlParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "WakeFeedParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "pcm",
+     null
+    ],
+    [
+     "pcm_b64",
+     null
+    ],
+    [
+     "sample_rate",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "WakeStartParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "surface",
+     null
+    ],
+    [
+     "persist",
+     null
+    ],
+    [
+     "client_capture",
+     null
+    ],
+    [
+     "session_id",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "WakeStatusParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "surface",
+     null
+    ],
+    [
+     "client_capture",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "WakeStopParams": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "persist",
+     null
+    ],
+    [
+     "profile",
+     null
+    ]
+   ]
+  },
+  "_SessionScoped": {
+   "extra": "forbid",
+   "fields": [
+    [
+     "session_id",
+     null
+    ]
+   ]
+  }
+ }
+}

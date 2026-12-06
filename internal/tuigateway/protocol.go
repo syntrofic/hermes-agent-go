@@ -171,22 +171,40 @@ func (c Conn) SessionAuthority() bool { return false }
 func HandleLine(line string) any { return (Conn{}).HandleLine(line) }
 
 func (c Conn) HandleLine(line string) any {
+	// UseNumber keeps int vs float (Python json.loads) so handlers can mirror
+	// Python type behavior, and ids echo with their original spelling.
 	var raw any
-	if err := json.Unmarshal([]byte(line), &raw); err != nil {
+	dec := json.NewDecoder(strings.NewReader(line))
+	dec.UseNumber()
+	if err := dec.Decode(&raw); err != nil || dec.More() {
 		return rpcResponse{
 			JSONRPC: "2.0",
 			ID:      nil,
 			Error:   &rpcError{Code: -32700, Message: "parse error"},
 		}
 	}
-	return c.HandleRequest(raw)
+	var ord *ordered
+	if obj, ok := raw.(map[string]any); ok {
+		var env struct {
+			Params json.RawMessage `json:"params"`
+		}
+		if json.Unmarshal([]byte(line), &env) == nil && len(env.Params) > 0 {
+			ord, _ = parseOrdered(env.Params)
+		}
+		_ = obj
+	}
+	return c.handleRequest(raw, ord)
 }
 
 // HandleRequest is official _handle_admitted_request / dispatch: validate the
 // envelope, then route to the handler registered for the method (registry.go).
 func HandleRequest(raw any) any { return (Conn{}).HandleRequest(raw) }
 
-func (c Conn) HandleRequest(raw any) any {
+func (c Conn) HandleRequest(raw any) any { return c.handleRequest(raw, nil) }
+
+// handleRequest dispatches raw; ord is the wire-ordered params (nil: derive
+// from raw with sorted keys).
+func (c Conn) handleRequest(raw any, ord *ordered) any {
 	obj, ok := raw.(map[string]any)
 	if !ok {
 		return errResp(nil, -32600, "invalid request: expected an object")
@@ -207,6 +225,14 @@ func (c Conn) HandleRequest(raw any) any {
 	h, ok := Lookup(method)
 	if !ok {
 		return errResp(rid, -32601, unknownMethodMessage(method))
+	}
+	if HasContract(method) {
+		if ord == nil {
+			ord = orderedFromAny(params)
+		}
+		if problem := contractProblem(method, ord); problem != "" {
+			return errResp(rid, 4000, problem)
+		}
 	}
 	return h(c, rid, params)
 }
