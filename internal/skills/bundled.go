@@ -15,19 +15,15 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// Bundled / optional skill trees (official tools/skills_sync*.py, tools/skills_sync_bundled_ops.py).
-//
-// D-04-103: hermes-agent-go does not carry the official skills/ and optional-skills/ trees in the
-// binary yet. Like plugins (D148, HERMES_BUNDLED_PLUGINS), the trees resolve from the official
-// package-manager overrides HERMES_BUNDLED_SKILLS / HERMES_OPTIONAL_SKILLS only; unset means an
-// empty layer (official behavior when the tree is missing). A relative value resolves against the
-// process cwd at call time, as official Path(override) does.
-
+// Bundled / optional skill helpers for hermes skills CLI (list/diff/reset/opt-*/repair).
+// Trees resolve via BundledSkillsDir / OptionalSkillsDir in sync_skills.go (D-04-103 / #46):
+// HERMES_BUNDLED_SKILLS / HERMES_OPTIONAL_SKILLS override, else the embedded payload.
+// SyncSkills / SyncResult / NoBundledSkillsMarker live in sync_skills.go (lane 00).
 
 // EssentialSkills is official ESSENTIAL_SKILLS.
 var EssentialSkills = map[string]bool{essentialSkillName: true}
 
-func ManifestPath() string      { return filepath.Join(SkillsDir(), ".bundled_manifest") }
+func ManifestPath() string { return filepath.Join(SkillsDir(), ".bundled_manifest") }
 
 func exists(p string) bool { _, err := os.Stat(p); return p != "" && err == nil }
 func lexists(p string) bool {
@@ -500,162 +496,6 @@ func externalSkillIndex() map[string]bool {
 	}
 	delete(out, "")
 	return out
-}
-
-// ---- sync_skills ----
-
-// SyncResult is official sync_skills' result dict.
-type syncState struct {
-	manifest    map[string]string
-	say         func(string)
-	res         *SyncResult
-	activeIndex map[string][]string
-	hubPaths    map[string]bool
-}
-
-// SyncSkills is official sync_skills(quiet). say receives each progress line (nil = quiet).
-
-
-func recoverOrphanBackup(dest string) {
-	orphan := strings.TrimSuffix(dest, filepath.Ext(dest)) + ".bak"
-	if exists(orphan) && !exists(dest) {
-		moveDir(orphan, dest)
-	}
-}
-
-func relSkillsPosix(p string) (string, bool) {
-	rel, err := filepath.Rel(SkillsDir(), p)
-	if err != nil || strings.HasPrefix(rel, "..") {
-		return "", false
-	}
-	return filepath.ToSlash(rel), true
-}
-
-func (st *syncState) recoverRenamed(name, dest string) bool {
-	origin := st.manifest[name]
-	if origin == "" {
-		return false
-	}
-	if st.activeIndex == nil {
-		st.activeIndex = map[string][]string{}
-		for _, md := range ActiveSkillMDs() {
-			n := ReadSkillName(md, filepath.Base(filepath.Dir(md)))
-			st.activeIndex[n] = append(st.activeIndex[n], filepath.Dir(md))
-		}
-		st.hubPaths = readHubInstallPaths()
-	}
-	for _, cand := range st.activeIndex[name] {
-		if cand == dest || !isDir(cand) {
-			continue
-		}
-		rel, ok := relSkillsPosix(cand)
-		if !ok || st.hubPaths[rel] {
-			continue
-		}
-		drel, _ := relSkillsPosix(dest)
-		if !MatchesOriginHash(cand, origin, "") {
-			st.say(fmt.Sprintf("  ⚠ %s: upstream moved this skill to %s, but your modified copy at %s was kept — it will not receive updates. Run `hermes skills reset %s --restore` to move to the new location.", name, drel, rel, name))
-			continue
-		}
-		if moveDir(cand, dest) != nil {
-			return false
-		}
-		st.say(fmt.Sprintf("  → %s (moved %s → %s)", name, rel, drel))
-		return true
-	}
-	return false
-}
-
-func (st *syncState) deferToExternal(name, dest, bh string) {
-	st.res.ShadowedByExternal = append(st.res.ShadowedByExternal, name)
-	st.res.Skipped++
-	st.say(fmt.Sprintf("  ⇢ %s (deferred to external_dirs, not written to local tree)", name))
-	if exists(dest) && DirHash(dest, false) == bh {
-		RmtreeWritable(dest)
-		st.say(fmt.Sprintf("  ✓ removed stale shadow of %s", name))
-		delete(st.manifest, name)
-	}
-}
-
-func (st *syncState) installNew(name, src, dest, bh string) {
-	if exists(dest) {
-		st.res.Skipped++
-		if DirHash(dest, false) == bh {
-			st.manifest[name] = bh
-		} else {
-			st.say(fmt.Sprintf("  ⚠ %s: bundled version shipped but you already have a local skill by this name — yours was kept. Run `hermes skills reset %s` to replace it with the bundled version.", name, name))
-		}
-		return
-	}
-	os.MkdirAll(filepath.Dir(dest), 0o777)
-	if err := CopyTree(src, dest); err != nil {
-		st.say(fmt.Sprintf("  ! Failed to copy %s: %v", name, err))
-		return
-	}
-	st.res.Copied = append(st.res.Copied, name)
-	st.manifest[name] = bh
-	st.say("  + " + name)
-}
-
-func (st *syncState) updateExisting(name, src, dest, bh string) {
-	origin := st.manifest[name]
-	if origin != "" && bh == origin {
-		st.res.Skipped++
-		return
-	}
-	uh := DirHash(dest, false)
-	if origin == "" {
-		st.manifest[name] = uh
-		st.res.Skipped++
-		return
-	}
-	if !MatchesOriginHash(dest, origin, uh) {
-		st.res.UserModified = append(st.res.UserModified, name)
-		st.say(fmt.Sprintf("  ~ %s (user-modified, skipping)", name))
-		return
-	}
-	if err := replaceSkillDir(src, dest); err != nil {
-		st.say(fmt.Sprintf("  ! Failed to update %s: %v", name, err))
-		return
-	}
-	st.manifest[name] = bh
-	st.res.Updated = append(st.res.Updated, name)
-	st.say(fmt.Sprintf("  ↑ %s (updated)", name))
-}
-
-func replaceSkillDir(src, dest string) error {
-	backup := strings.TrimSuffix(dest, filepath.Ext(dest)) + ".bak"
-	if exists(backup) {
-		RmtreeWritable(backup)
-	}
-	if err := os.Rename(dest, backup); err != nil {
-		return err
-	}
-	if err := CopyTree(src, dest); err != nil {
-		if exists(backup) {
-			if exists(dest) {
-				RmtreeWritable(dest)
-			}
-			if !exists(dest) {
-				os.Rename(backup, dest)
-			}
-		}
-		return err
-	}
-	RmtreeWritable(backup)
-	return nil
-}
-
-func seedCategoryDescriptions(bundledDir string, only map[string]bool) {
-	for _, md := range pyRglobName(bundledDir, "DESCRIPTION.md") {
-		rel, _ := filepath.Rel(bundledDir, md)
-		dest := filepath.Join(SkillsDir(), rel)
-		if (only != nil && !only[filepath.Dir(dest)]) || exists(dest) {
-			continue
-		}
-		os.MkdirAll(filepath.Dir(dest), 0o777)
-		copyFile2(filepath.Join(bundledDir, rel), dest)
-	}
 }
 
 // ---- hub lock helpers used by sync ----

@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "name": "publish_no_description",
+      "setup": [
+        "mkdir -p <TMP>/u/.hermes/skills/nodesc",
+        "printf -- '---\\nname: nodesc\\n---\\n\\n# No desc\\n' > <TMP>/u/.hermes/skills/nodesc/SKILL.md"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "publish",
+            "nodesc",
+            "--to",
+            "github",
+            "--repo",
+            "TESTONLY/skills"
+          ],
+          "env": {
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+            "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+          }
+        }
+      ]
+    },
+    {
+      "name": "publish_missing_repo",
+      "setup": [
+        "mkdir -p <TMP>/u/.hermes/skills/okpub",
+        "printf -- '---\\nname: okpub\\ndescription: TESTONLY publishable\\n---\\n\\n# Ok\\n' > <TMP>/u/.hermes/skills/okpub/SKILL.md"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "publish",
+            "okpub",
+            "--to",
+            "github"
+          ],
+          "env": {
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+            "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+          }
+        }
+      ]
+    },
+    {
+      "name": "publish_clawhub",
+      "setup": [
+        "mkdir -p <TMP>/u/.hermes/skills/okpub",
+        "printf -- '---\\nname: okpub\\ndescription: TESTONLY publishable\\n---\\n\\n# Ok\\n' > <TMP>/u/.hermes/skills/okpub/SKILL.md"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "publish",
+            "okpub",
+            "--to",
+            "clawhub"
+          ],
+          "env": {
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+            "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+          }
+        }
+      ]
+    },
+    {
+      "name": "publish_no_auth",
+      "setup": [
+        "mkdir -p <TMP>/u/.hermes/skills/okpub",
+        "printf -- '---\\nname: okpub\\ndescription: TESTONLY publishable\\n---\\n\\n# Ok\\n' > <TMP>/u/.hermes/skills/okpub/SKILL.md"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "publish",
+            "okpub",
+            "--to",
+            "github",
+            "--repo",
+            "TESTONLY/skills"
+          ],
+          "env": {
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+            "HERMES_OPTIONAL_SKILLS": "u/no-optional",
+            "GITHUB_TOKEN": "",
+            "GH_TOKEN": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "install_url_loopback",
+      "setup": [
+        "mkdir -p <TMP>/serve/url-hello <TMP>/u/no-bundled <TMP>/u/no-optional",
+        "printf -- '---\\nname: url-hello\\ndescription: TESTONLY url skill\\n---\\n\\n# URL Hello\\n\\nFrom loopback.\\n' > <TMP>/serve/url-hello/SKILL.md",
+        "fuser -k 18765/tcp 2>/dev/null || true; sleep 0.2",
+        "python3 -m http.server 18765 --bind 127.0.0.1 --directory <TMP>/serve >/tmp/hermes-skills-http-18765.log 2>&1 & echo $! > <TMP>/http.pid",
+        "for i in 1 2 3 4 5 6 7 8 9 10; do curl -sf -o /dev/null http://127.0.0.1:18765/url-hello/SKILL.md && break; sleep 0.1; done"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "install",
+            "http://127.0.0.1:18765/url-hello/SKILL.md",
+            "--yes"
+          ],
+          "env": {
+            "HERMES_ALLOW_PRIVATE_URLS": "1",
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+            "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+          }
+        }
+      ],
+      "scrub": [
+        "url-hello-[A-Za-z0-9_]+",
+        "20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:.+\\-]+",
+        "sha256:[0-9a-f]{64}",
+        "127\\.0\\.0\\.1:18765"
+      ],
+      "watch": [
+        "tree:skills/url-hello",
+        "jsonmask:skills/.hub/lock.json|installed_at|updated_at|scanned_at|bundle_hash|content_hash"
+      ]
+    },
+    {
+      "name": "install_github_unresolved",
+      "setup": [
+        "mkdir -p <TMP>/u/no-bundled <TMP>/u/no-optional"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "install",
+            "TESTONLY/nosuch-repo/skills/ghost",
+            "--yes"
+          ],
+          "env": {
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+            "HERMES_OPTIONAL_SKILLS": "u/no-optional",
+            "GITHUB_TOKEN": "",
+            "GH_TOKEN": ""
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "snapshot_import_with_skills",
+      "setup": [
+        "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+        "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md",
+        "printf '%s\\n' '{\"version\":1,\"skills\":[{\"name\":\"hello-skill\",\"identifier\":\"official/demo-cat/hello-skill\",\"category\":\"demo-cat\"}],\"taps\":[]}' > <TMP>/snap-skills.json"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "skills",
+            "snapshot",
+            "import",
+            "<TMP>/snap-skills.json",
+            "--force"
+          ],
+          "env": {
+            "HERMES_OPTIONAL_SKILLS": "u/opt",
+            "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+          }
+        }
+      ],
+      "scrub": [
+        "hello-skill-[A-Za-z0-9_]+",
+        "20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:.+\\-]+",
+        "sha256:[0-9a-f]{64}"
+      ],
+      "watch": [
+        "tree:skills/demo-cat/hello-skill",
+        "jsonmask:skills/.hub/lock.json|installed_at|updated_at|scanned_at|bundle_hash|content_hash"
+      ]
+    }
+  ]
+}
