@@ -7,3 +7,5 @@ func TestPluginsToggleMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "pl
 func TestPluginsConfigMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_config.json") }
 
 func TestPluginsInstallMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_install.json") }
+
+func TestPluginsPackMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "plugins_pack.json") }

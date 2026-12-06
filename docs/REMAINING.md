@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
 | G1 | 149 | 56 | 205 |
-| G2 | 87 | 27 | 114 |
+| G2 | 83 | 31 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **547** | **108** | **655** |
+| **All** | **543** | **112** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **136**. CLI leaves that still exit 70: **309**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **140**. CLI leaves that still exit 70: **305**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -499,17 +499,13 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (8 left of 18)
+### `hermes plugins` (4 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
 - [ ] `hermes plugins doctor`
 - [ ] `hermes plugins idle-tasks`
-- [ ] `hermes plugins pack`
-- [ ] `hermes plugins pack export`
-- [ ] `hermes plugins pack install`
-- [ ] `hermes plugins pack show`
 - [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
 - [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 - [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
@@ -520,6 +516,10 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins update` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+- [x] `hermes plugins pack` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; usage refuse)
+- [x] `hermes plugins pack show` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file; HTTPS deferred)
+- [x] `hermes plugins pack export` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial)
+- [x] `hermes plugins pack install` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
 
 ### `hermes skills` (10 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
