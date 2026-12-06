@@ -400,3 +400,4 @@ func TestProfileExportRedactMatchOfficial(t *testing.T) {
 }
 func TestSkillsCheckMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_check.json") }
 func TestSkillsHubOfflineMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_offline.json") }
+func TestSkillsHubNetMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_net.json") }

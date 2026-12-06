@@ -150,8 +150,10 @@ func (o OfficialSource) Fetch(identifier string) *SkillBundle {
 	}
 }
 
-// DefaultSources is the hub router subset used offline (official local tree).
-func DefaultSources() []SkillSource { return []SkillSource{OfficialSource{}} }
+// DefaultSources is the hub router: official optional tree, URL, then GitHub (API later).
+func DefaultSources() []SkillSource {
+	return []SkillSource{OfficialSource{}, UrlSource{}, GitHubSource{}}
+}
 
 // SelectSources filters by source id.
 func SelectSources(all []SkillSource, filter string) []SkillSource {
@@ -201,13 +203,13 @@ func UnifiedSearch(query string, sources []SkillSource, sourceFilter string, lim
 	return out
 }
 
-// ResolveIdentifier is official _resolve_identifier (local sources).
+// ResolveIdentifier is official _resolve_identifier.
 func ResolveIdentifier(identifier string, sources []SkillSource) (string, *SkillMeta, *SkillBundle, SkillSource) {
 	identifier = strings.TrimSpace(identifier)
 	if identifier == "" {
 		return "", nil, nil, nil
 	}
-	if !strings.Contains(identifier, "/") {
+	if !strings.Contains(identifier, "/") && !strings.HasPrefix(identifier, "http://") && !strings.HasPrefix(identifier, "https://") {
 		hits := UnifiedSearch(identifier, sources, "all", 50)
 		var exact []SkillMeta
 		for _, h := range hits {
@@ -227,12 +229,23 @@ func ResolveIdentifier(identifier string, sources []SkillSource) (string, *Skill
 		bundle := s.Fetch(identifier)
 		if bundle != nil {
 			if meta == nil {
-				meta = s.Inspect(identifier)
+				meta = &SkillMeta{
+					Name: bundle.Name, Source: bundle.Source, Identifier: bundle.Identifier,
+					TrustLevel: bundle.TrustLevel, Description: frontmatterDesc(bundle.Files["SKILL.md"]),
+				}
 			}
 			return identifier, meta, bundle, s
 		}
 		if firstMeta == nil && meta != nil {
 			firstMeta, firstSrc = meta, s
+		}
+	}
+	// Slash identifiers that look like github owner/repo/path: keep id for download-failure messaging.
+	if firstSrc == nil {
+		for _, s := range sources {
+			if g, ok := s.(GitHubSource); ok && g.Claims(identifier) {
+				return identifier, nil, nil, s
+			}
 		}
 	}
 	return identifier, firstMeta, nil, firstSrc

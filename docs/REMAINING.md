@@ -546,10 +546,10 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 - [x] `hermes skills check` — D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
 - [x] `hermes skills browse` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
 - [x] `hermes skills inspect` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
-- [x] `hermes skills install` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; official optional offline via HERMES_OPTIONAL_SKILLS)
-- [x] `hermes skills publish` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; missing-path error path; full publish still later)
+- [x] `hermes skills install` — D-04-109: skills_hub_offline.json + skills_hub_net.json (TestSkillsHubOfflineMatchOfficial / TestSkillsHubNetMatchOfficial; URL loopback; GitHub unresolved)
+- [x] `hermes skills publish` — D-04-109: skills_hub_offline.json + skills_hub_net.json (no-description / missing-repo / clawhub / no-auth; GitHub PR flow still later)
 - [x] `hermes skills search` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
-- [x] `hermes skills snapshot import` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; taps-only / empty skills)
+- [x] `hermes skills snapshot import` — D-04-109: skills_hub_offline.json + skills_hub_net.json (taps-only / empty / import with skills)
 - [x] `hermes skills update` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
