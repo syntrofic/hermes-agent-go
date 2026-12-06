@@ -56,6 +56,22 @@ def watched(hh, rel):
         rows = [list(r) for r in c.execute(query)]
         c.close()
         return rows
+    if rel.startswith("jsonmask:"):  # "jsonmask:<relpath>|<key-regex>": JSON with matching keys' values masked
+        path, keyre = rel[9:].split("|", 1)
+        p = os.path.join(hh, path)
+        if not os.path.exists(p):
+            return None
+        def mask(v):
+            if isinstance(v, dict):
+                return {k: ("<MASK>" if re.fullmatch(keyre, k) else mask(x)) for k, x in v.items()}
+            if isinstance(v, list):
+                return [mask(x) for x in v]
+            return v
+        try:
+            data = mask(json.load(open(p, encoding="utf-8")))
+        except ValueError:
+            data = open(p, encoding="utf-8").read()
+        return {"json": data, "mode": oct(os.stat(p).st_mode & 0o777)}
     p = os.path.join(hh, rel)
     if os.path.isdir(p):
         return sorted(os.listdir(p))
