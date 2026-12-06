@@ -1,0 +1,223 @@
+{
+ "cases": [
+  {
+   "name": "save_list_load_roundtrip",
+   "scrub": [
+    "/[0-9]{8}T[0-9]{6}\\.json"
+   ],
+   "requests": [
+    {
+     "method": "spawn_tree.list"
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "s1",
+      "subagents": [
+       {
+        "id": "a",
+        "status": "done"
+       }
+      ],
+      "started_at": 1700000000.5,
+      "finished_at": 1700000060,
+      "label": "first"
+     }
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "s1",
+      "subagents": [
+       {
+        "id": "b"
+       }
+      ],
+      "finished_at": 1700000120,
+      "label": "second"
+     }
+    },
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "s1"
+     }
+    },
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "s1",
+      "limit": 1
+     }
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "s2",
+      "subagents": [
+       {
+        "id": "c"
+       }
+      ],
+      "finished_at": 1700000200
+     }
+    },
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "cross_session": true
+     }
+    },
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "missing"
+     }
+    }
+   ],
+   "watch": [
+    "spawn-trees"
+   ]
+  },
+  {
+   "name": "save_errors",
+   "requests": [
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e",
+      "subagents": []
+     }
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e"
+     }
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e",
+      "subagents": "x"
+     }
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "e",
+      "subagents": [
+       {
+        "id": 1
+       }
+      ],
+      "zz": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "load_and_escape",
+   "requests": [
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "safe-id",
+      "subagents": [
+       {
+        "n": 1
+       }
+      ],
+      "finished_at": 1700001000,
+      "label": "L"
+     }
+    },
+    {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "<TMP>/u/.hermes/spawn-trees/safe-id/20231114T223000.json"
+     }
+    },
+    {
+     "method": "spawn_tree.load"
+    },
+    {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": ""
+     }
+    },
+    {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "/etc/passwd"
+     }
+    },
+    {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "<TMP>/u/.hermes/spawn-trees/../config.yaml"
+     }
+    }
+   ]
+  },
+  {
+   "name": "session_id_sanitize",
+   "requests": [
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "a/b:c!",
+      "subagents": [
+       {
+        "id": "x"
+       }
+      ],
+      "finished_at": 1700002000
+     }
+    },
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "a/b:c!"
+     }
+    },
+    {
+     "method": "spawn_tree.save",
+     "params": {
+      "session_id": "",
+      "subagents": [
+       {
+        "id": "y"
+       }
+      ],
+      "finished_at": 1700002100
+     }
+    },
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": ""
+     }
+    }
+   ],
+   "watch": [
+    "spawn-trees"
+   ]
+  },
+  {
+   "name": "legacy_scan_without_index",
+   "setup": [
+    "mkdir -p <TMP>/u/.hermes/spawn-trees/legacy && printf '%s' '{\"session_id\":\"legacy\",\"finished_at\":1700003000,\"label\":\"old\",\"subagents\":[{\"id\":\"z\"}]}' > <TMP>/u/.hermes/spawn-trees/legacy/20240101T000000.json"
+   ],
+   "requests": [
+    {
+     "method": "spawn_tree.list",
+     "params": {
+      "session_id": "legacy"
+     }
+    }
+   ]
+  }
+ ]
+}

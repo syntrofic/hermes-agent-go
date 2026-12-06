@@ -13,7 +13,6 @@ func TestPluginsDoctorRemoveConfigPackExit70(t *testing.T) {
 		{"plugins", "config", "testonly-x"},
 		{"plugins", "pack", "show", "TESTONLY-pack.yaml"},
 		{"plugins", "check-updates"},
-		{"plugins", "auto-update"},
 		{"plugins", "idle-tasks"},
 	} {
 		code, so, se := run(args...)

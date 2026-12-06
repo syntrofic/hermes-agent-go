@@ -64,8 +64,6 @@ func TestPluginsMutatorsStillExit70(t *testing.T) {
 	p11fHome(t)
 	for _, args := range [][]string{
 		{"plugins", "install", "TESTONLY/owner-repo"},
-		{"plugins", "enable", "testonly-x"},
-		{"plugins", "disable", "testonly-x"},
 		{"plugins", "update", "testonly-x"},
 		{"plugins", "adopt", "testonly-x"},
 	} {

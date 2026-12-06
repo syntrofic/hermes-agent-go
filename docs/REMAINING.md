@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 144 | 61 | 205 |
-| G2 | 114 | 0 | 114 |
+| G2 | 110 | 4 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 145 | 3 | 148 |
+| G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **582** | **73** | **655** |
+| **All** | **567** | **88** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **115**. CLI leaves that still exit 70: **330**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **119**. CLI leaves that still exit 70: **326**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -499,18 +499,14 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (18 left of 18)
+### `hermes plugins` (14 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes plugins`
 - [ ] `hermes plugins adopt`
-- [ ] `hermes plugins auto-update`
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
 - [ ] `hermes plugins config`
-- [ ] `hermes plugins disable`
 - [ ] `hermes plugins doctor`
-- [ ] `hermes plugins enable`
 - [ ] `hermes plugins idle-tasks`
 - [ ] `hermes plugins install`
 - [ ] `hermes plugins pack`
@@ -520,6 +516,10 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [ ] `hermes plugins remove`
 - [ ] `hermes plugins trust-update-url`
 - [ ] `hermes plugins update`
+- [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
+- [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins auto-update` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 
 ### `hermes skills` (27 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -762,8 +762,8 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
-Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.
+### TUI gateway methods beyond the handshake (141 of 145) (130 left of 141)
+Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
 - [ ] tui `approval.received`
@@ -831,17 +831,17 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `onboarding.skip`
 - [ ] tui `onboarding.start`
 - [ ] tui `onboarding.state`
-- [ ] tui `paste.collapse`
+- [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
-- [ ] tui `pet.cancel`
-- [ ] tui `plugins.catalog.lookup`
+- [x] tui `pet.cancel` — D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+- [x] tui `plugins.catalog.lookup` — D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)
 - [ ] tui `preview.restart`
 - [ ] tui `profiles.create`
-- [ ] tui `project.facts`
+- [x] tui `project.facts` — D-08-006: oracle/tui_project.json (TestOracleTUIProject)
 - [ ] tui `prompt.background`
 - [ ] tui `prompt.btw`
 - [ ] tui `prompt.submit`
-- [ ] tui `request.answer`
+- [x] tui `request.answer` — D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
 - [ ] tui `session.active_list`
 - [ ] tui `session.archive`
 - [ ] tui `session.branch_stored`
@@ -863,8 +863,8 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `session.set_hidden`
 - [ ] tui `session.title`
 - [ ] tui `session.workspace.move`
-- [ ] tui `setup.runtime_check`
-- [ ] tui `setup.status`
+- [x] tui `setup.runtime_check` — D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
+- [x] tui `setup.status` — D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
 - [ ] tui `shared_metrics.desktop_daily`
 - [ ] tui `shared_metrics.desktop_dislike`
 - [ ] tui `shared_metrics.desktop_feature_use`
@@ -878,16 +878,16 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `shared_metrics.update_run`
 - [ ] tui `shell.exec`
 - [ ] tui `slash.exec`
-- [ ] tui `spawn_tree.list`
-- [ ] tui `spawn_tree.load`
-- [ ] tui `spawn_tree.save`
+- [x] tui `spawn_tree.list` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.load` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.save` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 - [ ] tui `subagent.interrupt`
 - [ ] tui `subagent.list`
 - [ ] tui `subagent.roster`
 - [ ] tui `subagent.steer`
 - [ ] tui `subagent.tail`
 - [ ] tui `subscription.preview`
-- [ ] tui `system.battery`
+- [x] tui `system.battery` — D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 - [ ] tui `vault.add`
 - [ ] tui `vault.list`
 - [ ] tui `vault.lock`
