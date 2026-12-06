@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 151 | 36 | 187 |
-| G2 | 100 | 0 | 100 |
-| G3 | 67 | 0 | 67 |
-| G6 | 13 | 0 | 13 |
+| G1 | 166 | 36 | 202 |
+| G2 | 114 | 0 | 114 |
+| G3 | 78 | 0 | 78 |
+| G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **570** | **40** | **610** |
+| **All** | **612** | **40** | **652** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **85**. CLI leaves that still exit 70: **318**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **85**. CLI leaves that still exit 70: **360**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -75,9 +75,10 @@ Official: `tools/*.py`. Verify: `tests/tools/`.
 
 ## G1 — Local state and config (needs: atomic config/file write, state.db writer, profile dirs)
 
-### `hermes approvals` (2 left of 2)
+### `hermes approvals` (3 left of 3)
 Official: `hermes_cli/subcommands/approvals.py`. Verify: `test_approvals_command.py`, `test_approvals_suggest.py`, `test_approvals_test.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes approvals`
 - [ ] `hermes approvals suggest`
 - [ ] `hermes approvals test`
 
@@ -122,9 +123,10 @@ Official: `hermes_cli/subcommands/cron.py`, `hermes_cli/cron.py`. Verify: `test_
 - [x] `hermes cron incidents` — D297: testdata/golden/oracle/cron_ledger.json (TestCronLedgerMatchOfficial)
 - [x] `hermes cron notepad` — D297: testdata/golden/oracle/cron_ledger.json (TestCronLedgerMatchOfficial)
 
-### `hermes debug` (2 left of 2)
+### `hermes debug` (3 left of 3)
 Official: `hermes_cli/subcommands/debug.py`, `hermes_cli/debug.py`. Verify: `test_debug.py`, `test_debug_public_summary.py`, `test_debug_share_update_logs.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes debug`
 - [ ] `hermes debug delete`
 - [ ] `hermes debug share`
 
@@ -147,16 +149,18 @@ Official: `hermes_cli/_parser.py`. Verify: `test_import_keep_host.py`. Go: paths
 
 - [ ] `hermes import`
 
-### `hermes journey` (3 left of 3)
+### `hermes journey` (4 left of 4)
 Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: `test_journey_render.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes journey`
 - [ ] `hermes journey delete`
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (48 left of 48)
+### `hermes kanban` (49 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes kanban`
 - [ ] `hermes kanban archive`
 - [ ] `hermes kanban assign`
 - [ ] `hermes kanban assignees`
@@ -206,9 +210,10 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [ ] `hermes kanban unlink`
 - [ ] `hermes kanban watch`
 
-### `hermes memory` (1 left of 4)
+### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes memory`
 - [ ] `hermes memory setup`
 - [x] `hermes memory off` — D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemoryOffResetMatchOfficial)
 - [x] `hermes memory reset` — D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemoryOffResetMatchOfficial)
@@ -231,9 +236,10 @@ Official: `hermes_cli/subcommands/pause.py`. Verify: —. Go: paths without a ha
 
 - [ ] `hermes pause`
 
-### `hermes profile` (15 left of 15)
+### `hermes profile` (16 left of 16)
 Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Verify: `test_profile_alias_orphan_removal.py`, `test_profile_cleanup_foreign_unit.py`, `test_profile_clone_channels.py`, `test_profile_credential_collisions.py` (+47). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes profile`
 - [ ] `hermes profile alias`
 - [ ] `hermes profile create`
 - [ ] `hermes profile delete`
@@ -250,9 +256,10 @@ Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Veri
 - [ ] `hermes profile update`
 - [ ] `hermes profile use`
 
-### `hermes project` (11 left of 11)
+### `hermes project` (12 left of 12)
 Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, `test_projects_cli.py`, `test_projects_db.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes project`
 - [ ] `hermes project add-folder`
 - [ ] `hermes project archive`
 - [ ] `hermes project bind-board`
@@ -275,15 +282,18 @@ Official: `hermes_cli/_parser.py`. Verify: `test_resume_alias_model.py`, `test_r
 
 - [ ] `hermes resume`
 
-### `hermes secrets` (13 left of 13)
+### `hermes secrets` (16 left of 16)
 Official: `hermes_cli/subcommands/secrets.py`. Verify: `test_secrets_bitwarden_markup_escape.py`, `test_secrets_bitwarden_non_tty.py`, `test_secrets_bitwarden_server_url.py`, `test_secrets_bitwarden_sync.py` (+2). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes secrets`
+- [ ] `hermes secrets bitwarden`
 - [ ] `hermes secrets bitwarden disable`
 - [ ] `hermes secrets bitwarden install`
 - [ ] `hermes secrets bitwarden setup`
 - [ ] `hermes secrets bitwarden status`
 - [ ] `hermes secrets bitwarden sync`
 - [ ] `hermes secrets bitwarden token`
+- [ ] `hermes secrets onepassword`
 - [ ] `hermes secrets onepassword disable`
 - [ ] `hermes secrets onepassword remove`
 - [ ] `hermes secrets onepassword set`
@@ -292,9 +302,10 @@ Official: `hermes_cli/subcommands/secrets.py`. Verify: `test_secrets_bitwarden_m
 - [ ] `hermes secrets onepassword sync`
 - [ ] `hermes secrets onepassword token`
 
-### `hermes security` (1 left of 1)
+### `hermes security` (2 left of 2)
 Official: `hermes_cli/subcommands/security.py`. Verify: `test_security_advisories.py`, `test_security_audit.py`, `test_security_audit_startup.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes security`
 - [ ] `hermes security audit`
 
 ### `hermes sessions` (15 left of 23)
@@ -331,9 +342,10 @@ Official: `hermes_cli/subcommands/skin.py`, `hermes_cli/skin_cmd.py`. Verify: `t
 - [x] `hermes skin use` — D293: testdata/golden/oracle/skin.json (TestSkinMatchOfficial)
 - [x] `hermes skin set` — D293: testdata/golden/oracle/skin.json (TestSkinMatchOfficial)
 
-### `hermes tools` (1 left of 4)
+### `hermes tools` (2 left of 5)
 Official: `hermes_cli/subcommands/tools.py`. Verify: `test_tools_config.py`, `test_tools_config_post_setup.py`, `test_tools_disable_enable.py`, `test_toolset_validation.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes tools`
 - [ ] `hermes tools post-setup`
 - [x] `hermes tools list` — D294: testdata/golden/oracle/tools.json (TestToolsListEnableDisableMatchOfficial)
 - [x] `hermes tools enable` — D294: testdata/golden/oracle/tools.json (TestToolsListEnableDisableMatchOfficial)
@@ -344,10 +356,12 @@ Official: `hermes_cli/subcommands/usage.py`. Verify: `test_usage_command.py`. Go
 
 - [ ] `hermes usage`
 
-### `hermes vault` (5 left of 5)
+### `hermes vault` (7 left of 7)
 Official: `hermes_cli/subcommands/vault.py`, `hermes_cli/vault.py`. Verify: `test_vault_key_cli.py`, `test_vault_sources_shape.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes vault`
 - [ ] `hermes vault add`
+- [ ] `hermes vault key`
 - [ ] `hermes vault key migrate`
 - [ ] `hermes vault list`
 - [ ] `hermes vault rm`
@@ -358,9 +372,10 @@ Official: `hermes_cli/subcommands/verify.py`, `hermes_cli/verify_cmd.py`. Verify
 
 - [ ] `hermes verify`
 
-### `hermes worktree` (3 left of 3)
+### `hermes worktree` (4 left of 4)
 Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Verify: `test_worktree.py`, `test_worktree_cleanup_repo_config.py`, `test_worktree_command.py`, `test_worktree_gc.py` (+7). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes worktree`
 - [ ] `hermes worktree list`
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
@@ -384,31 +399,36 @@ Go: the handler exists but the named mode returns exit 70.
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 
-### `hermes computer-use` (9 left of 9)
+### `hermes computer-use` (12 left of 12)
 Official: `hermes_cli/subcommands/computer_use.py`. Verify: `test_computer_use_cli.py`, `test_computer_use_screen_install.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes computer-use`
 - [ ] `hermes computer-use doctor`
 - [ ] `hermes computer-use install`
+- [ ] `hermes computer-use permissions`
 - [ ] `hermes computer-use permissions grant`
 - [ ] `hermes computer-use permissions status`
+- [ ] `hermes computer-use screen`
 - [ ] `hermes computer-use screen install`
 - [ ] `hermes computer-use screen start`
 - [ ] `hermes computer-use screen status`
 - [ ] `hermes computer-use screen stop`
 - [ ] `hermes computer-use status`
 
-### `hermes connectors` (5 left of 5)
+### `hermes connectors` (6 left of 6)
 Official: `hermes_cli/subcommands/connectors.py`, `hermes_cli/connectors_cmd.py`. Verify: `test_connectors_cmd.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes connectors`
 - [ ] `hermes connectors accounts`
 - [ ] `hermes connectors connect`
 - [ ] `hermes connectors disconnect`
 - [ ] `hermes connectors list`
 - [ ] `hermes connectors rename`
 
-### `hermes curator` (19 left of 19)
+### `hermes curator` (20 left of 20)
 Official: `hermes_cli/subcommands/curator.py`, `hermes_cli/curator.py`. Verify: `test_curator_archive_prune.py`, `test_curator_lock.py`, `test_curator_pin_unmanaged.py`, `test_curator_pin_visibility.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes curator`
 - [ ] `hermes curator adopt`
 - [ ] `hermes curator archive`
 - [ ] `hermes curator backup`
@@ -429,17 +449,19 @@ Official: `hermes_cli/subcommands/curator.py`, `hermes_cli/curator.py`. Verify: 
 - [ ] `hermes curator unpin`
 - [ ] `hermes curator usage`
 
-### `hermes hooks` (4 left of 4)
+### `hermes hooks` (5 left of 5)
 Official: `hermes_cli/subcommands/hooks.py`, `hermes_cli/hooks.py`. Verify: `test_hooks_cli.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes hooks`
 - [ ] `hermes hooks doctor`
 - [ ] `hermes hooks list`
 - [ ] `hermes hooks revoke`
 - [ ] `hermes hooks test`
 
-### `hermes lsp` (6 left of 6)
+### `hermes lsp` (7 left of 7)
 Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes lsp`
 - [ ] `hermes lsp install`
 - [ ] `hermes lsp install-all`
 - [ ] `hermes lsp list`
@@ -447,9 +469,10 @@ Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit
 - [ ] `hermes lsp status`
 - [ ] `hermes lsp which`
 
-### `hermes mcp` (9 left of 9)
+### `hermes mcp` (10 left of 10)
 Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_mcp_catalog_env_boundary.py`, `test_mcp_config.py`, `test_mcp_dashboard_oauth.py` (+7). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes mcp`
 - [ ] `hermes mcp add`
 - [ ] `hermes mcp catalog`
 - [ ] `hermes mcp configure`
@@ -460,9 +483,10 @@ Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_
 - [ ] `hermes mcp remove`
 - [ ] `hermes mcp test`
 
-### `hermes pets` (8 left of 8)
+### `hermes pets` (9 left of 9)
 Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes pets`
 - [ ] `hermes pets doctor`
 - [ ] `hermes pets install`
 - [ ] `hermes pets list`
@@ -472,9 +496,10 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (16 left of 16)
+### `hermes plugins` (18 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes plugins`
 - [ ] `hermes plugins adopt`
 - [ ] `hermes plugins auto-update`
 - [ ] `hermes plugins capabilities`
@@ -485,6 +510,7 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [ ] `hermes plugins enable`
 - [ ] `hermes plugins idle-tasks`
 - [ ] `hermes plugins install`
+- [ ] `hermes plugins pack`
 - [ ] `hermes plugins pack export`
 - [ ] `hermes plugins pack install`
 - [ ] `hermes plugins pack show`
@@ -492,9 +518,10 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [ ] `hermes plugins trust-update-url`
 - [ ] `hermes plugins update`
 
-### `hermes skills` (24 left of 24)
+### `hermes skills` (27 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes skills`
 - [ ] `hermes skills audit`
 - [ ] `hermes skills browse`
 - [ ] `hermes skills check`
@@ -510,8 +537,10 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 - [ ] `hermes skills repair-official`
 - [ ] `hermes skills reset`
 - [ ] `hermes skills search`
+- [ ] `hermes skills snapshot`
 - [ ] `hermes skills snapshot export`
 - [ ] `hermes skills snapshot import`
+- [ ] `hermes skills tap`
 - [ ] `hermes skills tap add`
 - [ ] `hermes skills tap list`
 - [ ] `hermes skills tap remove`
@@ -522,9 +551,10 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 
-### `hermes auth` (10 left of 10)
+### `hermes auth` (11 left of 11)
 Official: `hermes_cli/subcommands/auth.py`, `hermes_cli/auth.py`. Verify: `test_auth_codex_bounded_body.py`, `test_auth_codex_browser_login.py`, `test_auth_codex_no_proxy_ipv6.py`, `test_auth_codex_provider.py` (+24). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes auth`
 - [ ] `hermes auth add`
 - [ ] `hermes auth disconnect`
 - [ ] `hermes auth list`
@@ -536,9 +566,10 @@ Official: `hermes_cli/subcommands/auth.py`, `hermes_cli/auth.py`. Verify: `test_
 - [ ] `hermes auth status`
 - [ ] `hermes auth upgrade`
 
-### `hermes browser` (2 left of 2)
+### `hermes browser` (3 left of 3)
 Official: `hermes_cli/subcommands/browser.py`. Verify: `test_browser_connect_default_chromium.py`, `test_browser_connect_dual_stack.py`, `test_browser_connect_media_permissions.py`, `test_browser_connect_real_profile_snapshot_errors.py` (+3). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes browser`
 - [ ] `hermes browser close-profile`
 - [ ] `hermes browser export-signins`
 
@@ -552,9 +583,10 @@ Official: `hermes_cli/_parser.py`. Verify: `test_desktop_apparmor_install_non_li
 
 - [ ] `hermes desktop`
 
-### `hermes egress` (9 left of 9)
+### `hermes egress` (10 left of 10)
 Official: `hermes_cli/subcommands/egress.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes egress`
 - [ ] `hermes egress config`
 - [ ] `hermes egress disable`
 - [ ] `hermes egress install`
@@ -565,9 +597,10 @@ Official: `hermes_cli/subcommands/egress.py`. Verify: —. Go: paths without a h
 - [ ] `hermes egress status`
 - [ ] `hermes egress stop`
 
-### `hermes gateway` (13 left of 13)
+### `hermes gateway` (14 left of 14)
 Official: `hermes_cli/subcommands/gateway.py`, `hermes_cli/gateway.py`. Verify: `test_gateway.py`, `test_gateway_agent.py`, `test_gateway_agent_compress.py`, `test_gateway_agent_replay_gap.py` (+145). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes gateway`
 - [ ] `hermes gateway attach`
 - [ ] `hermes gateway enroll`
 - [ ] `hermes gateway ensure`
@@ -592,22 +625,25 @@ Official: `hermes_cli/subcommands/logout.py`. Verify: —. Go: paths without a h
 
 - [ ] `hermes logout`
 
-### `hermes monitoring` (1 left of 1)
+### `hermes monitoring` (2 left of 2)
 Official: `hermes_cli/subcommands/monitoring.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes monitoring`
 - [ ] `hermes monitoring status`
 
-### `hermes pairing` (4 left of 4)
+### `hermes pairing` (5 left of 5)
 Official: `hermes_cli/subcommands/pairing.py`, `hermes_cli/pairing.py`. Verify: `test_pairing.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes pairing`
 - [ ] `hermes pairing approve`
 - [ ] `hermes pairing clear-pending`
 - [ ] `hermes pairing list`
 - [ ] `hermes pairing revoke`
 
-### `hermes peer` (7 left of 7)
+### `hermes peer` (8 left of 8)
 Official: `hermes_cli/subcommands/peer.py`. Verify: `test_peer_cmd.py`, `test_peer_dm_reporting.py`, `test_peer_unknown_profile_verdict.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes peer`
 - [ ] `hermes peer add`
 - [ ] `hermes peer dm`
 - [ ] `hermes peer list`
@@ -616,18 +652,20 @@ Official: `hermes_cli/subcommands/peer.py`. Verify: `test_peer_cmd.py`, `test_pe
 - [ ] `hermes peer status`
 - [ ] `hermes peer stop`
 
-### `hermes portal` (5 left of 5)
+### `hermes portal` (6 left of 6)
 Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes portal`
 - [ ] `hermes portal info`
 - [ ] `hermes portal login`
 - [ ] `hermes portal open`
 - [ ] `hermes portal status`
 - [ ] `hermes portal tools`
 
-### `hermes proxy` (3 left of 3)
+### `hermes proxy` (4 left of 4)
 Official: `hermes_cli/_parser.py`. Verify: `test_proxy.py`, `test_proxy_off_loop.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes proxy`
 - [ ] `hermes proxy providers`
 - [ ] `hermes proxy start`
 - [ ] `hermes proxy status`
@@ -637,9 +675,10 @@ Official: `hermes_cli/send_cmd.py`. Verify: `test_send_cmd.py`, `test_send_cmd_w
 
 - [ ] `hermes send`
 
-### `hermes slack` (1 left of 1)
+### `hermes slack` (2 left of 2)
 Official: `hermes_cli/subcommands/slack.py`. Verify: `test_slack_cli.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes slack`
 - [ ] `hermes slack manifest`
 
 ### `hermes webapp` (1 left of 1)
@@ -647,9 +686,10 @@ Official: `hermes_cli/subcommands/webapp.py`, `hermes_cli/webapp.py`. Verify: `t
 
 - [ ] `hermes webapp`
 
-### `hermes webhook` (4 left of 4)
+### `hermes webhook` (5 left of 5)
 Official: `hermes_cli/subcommands/webhook.py`, `hermes_cli/webhook.py`. Verify: `test_webhook_cli.py`, `test_webhook_cron_profile.py`, `test_webhook_deliver_target.py`, `test_webhook_signature_cli.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes webhook`
 - [ ] `hermes webhook list`
 - [ ] `hermes webhook remove`
 - [ ] `hermes webhook subscribe`
@@ -667,9 +707,10 @@ Official: `hermes_cli/_parser.py`. Verify: `test_whatsapp_cloud_setup.py`. Go: p
 
 ## G6 — Lifecycle (needs: everything above)
 
-### `hermes codex-runtime` (1 left of 1)
+### `hermes codex-runtime` (2 left of 2)
 Official: `hermes_cli/subcommands/codex_runtime.py`. Verify: `test_codex_runtime_plugin_migration.py`, `test_codex_runtime_switch.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes codex-runtime`
 - [ ] `hermes codex-runtime migrate`
 
 ### `hermes doctor` (1 left of 1)
@@ -677,9 +718,10 @@ Official: `hermes_cli/subcommands/doctor.py`, `hermes_cli/doctor.py`. Verify: `t
 
 - [ ] `hermes doctor`
 
-### `hermes migrate` (8 left of 8)
+### `hermes migrate` (9 left of 9)
 Official: `hermes_cli/subcommands/migrate.py`, `hermes_cli/migrate.py`. Verify: `test_migrate_xai.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
+- [ ] `hermes migrate`
 - [ ] `hermes migrate claude-code`
 - [ ] `hermes migrate codex`
 - [ ] `hermes migrate cursor`

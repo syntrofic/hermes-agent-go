@@ -1274,3 +1274,6 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - `gitlock.clear_stale_tmp_packs` (10-minute floor, skipped while any `git`/`git-*` process runs; Linux `/proc` scan stands in for psutil and fails closed).
 - `_run_git` port shared with status (`HERMES_CHECKPOINT_TIMEOUT` clamped 10–60 s, gc ×3, process-group kill on timeout). Project metadata and pre-v2 scans now use directory order like `iterdir`/`glob`, and `projects/.x.json` counts (pathlib glob matches dotfiles).
 - 6 official-recorded cases / 17 steps (`scripts/oracle_suites/checkpoints_prune.json`, real bare stores with deterministic commits, packed-refs and directory snapshots) in `TestCheckpointsPruneMatchOfficial`; busy lock, allowlist binding, `--keep-orphans` no-prompt (ported from `test_checkpoints_prune.py`) and tmp-pack sweep are Go unit tests.
+
+## D301 — REMAINING also counts bare group commands that still exit 70 (2026-12-07)
+- argparse groups with an optional subcommand run their own default when called bare (`hermes profile` → status, `hermes gateway` → foreground run, `hermes skills` …). Go dispatched those to `notImplemented` (exit 70) but the inventory only walked leaves, so 42 exit-70 paths were missing from REMAINING. `cliInventory` now emits the bare path of every such group; the CLI exit-70 count goes from 318 to 360.

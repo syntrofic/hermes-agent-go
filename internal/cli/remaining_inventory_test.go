@@ -30,7 +30,10 @@ func cliInventory(t *testing.T) []string {
 		key := strings.Join(path, " ")
 		_, reg := handlers[key]
 		leaf := sub == nil || sub.Dest == argparse.SuppressStr
-		if reg || leaf {
+		// A group whose subcommand is optional runs its own default when called bare
+		// (e.g. `hermes profile` → status), so the bare path counts like a leaf.
+		bare := sub != nil && !sub.Required && key != ""
+		if reg || leaf || bare {
 			st := "MISSING"
 			if reg {
 				st = "handler"
