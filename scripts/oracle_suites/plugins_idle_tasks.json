@@ -1,0 +1,27 @@
+{"cases": [
+ {"name": "idle_empty", "stderr": false,
+  "steps": [{"argv": ["plugins", "idle-tasks"]}],
+  "watch": ["config.yaml"]},
+ {"name": "idle_pause_needs_plugin", "stderr": false,
+  "steps": [{"argv": ["plugins", "idle-tasks", "--pause", "sweep"]}],
+  "watch": ["config.yaml"]},
+ {"name": "idle_list_seeded", "stderr": false,
+  "files": {
+    "plugin-data/idledemo/idle-tasks/sweep.json": "{\"plugin\":\"idledemo\",\"task\":\"sweep\",\"paused\":false,\"run_count\":0,\"last_run_at\":\"\",\"last_status\":\"\",\"last_summary\":\"\",\"last_error\":\"\",\"interval_hours\":24}\n"
+  },
+  "steps": [{"argv": ["plugins", "idle-tasks"]}],
+  "watch": ["config.yaml", "plugin-data/idledemo/idle-tasks/sweep.json"]},
+ {"name": "idle_pause_resume", "stderr": false,
+  "files": {
+    "plugin-data/idledemo/idle-tasks/sweep.json": "{\"plugin\":\"idledemo\",\"task\":\"sweep\",\"paused\":false,\"run_count\":0,\"last_run_at\":\"\",\"last_status\":\"\",\"last_error\":\"\",\"last_summary\":\"\",\"interval_hours\":24}\n"
+  },
+  "steps": [
+    {"argv": ["plugins", "idle-tasks", "idledemo", "--pause", "sweep"]},
+    {"argv": ["plugins", "idle-tasks", "idledemo"]},
+    {"argv": ["plugins", "idle-tasks", "idledemo", "--resume", "sweep"]}
+  ],
+  "watch": ["plugin-data/idledemo/idle-tasks/sweep.json"]},
+ {"name": "idle_not_found", "stderr": false,
+  "steps": [{"argv": ["plugins", "idle-tasks", "idledemo", "--pause", "nosuch"]}],
+  "watch": ["config.yaml"]}
+]}

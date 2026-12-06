@@ -1,0 +1,193 @@
+[
+ {
+  "name": "idle_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No plugin idle tasks have been seeded in this profile.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "idle_pause_needs_plugin",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks",
+     "--pause",
+     "sweep"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "idle_list_seeded",
+  "files": {
+   "plugin-data/idledemo/idle-tasks/sweep.json": "{\"plugin\":\"idledemo\",\"task\":\"sweep\",\"paused\":false,\"run_count\":0,\"last_run_at\":\"\",\"last_status\":\"\",\"last_summary\":\"\",\"last_error\":\"\",\"interval_hours\":24}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "plugin-data/idledemo/idle-tasks/sweep.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "idledemo:sweep  seeded  runs=0  last=-  next=-\n",
+    "files": {
+     "config.yaml": null,
+     "plugin-data/idledemo/idle-tasks/sweep.json": {
+      "text": "{\"plugin\":\"idledemo\",\"task\":\"sweep\",\"paused\":false,\"run_count\":0,\"last_run_at\":\"\",\"last_status\":\"\",\"last_summary\":\"\",\"last_error\":\"\",\"interval_hours\":24}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "idle_pause_resume",
+  "files": {
+   "plugin-data/idledemo/idle-tasks/sweep.json": "{\"plugin\":\"idledemo\",\"task\":\"sweep\",\"paused\":false,\"run_count\":0,\"last_run_at\":\"\",\"last_status\":\"\",\"last_error\":\"\",\"last_summary\":\"\",\"interval_hours\":24}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugin-data/idledemo/idle-tasks/sweep.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks",
+     "idledemo",
+     "--pause",
+     "sweep"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "idledemo:sweep paused\n",
+    "files": {
+     "plugin-data/idledemo/idle-tasks/sweep.json": {
+      "text": "{\n  \"interval_hours\": 24,\n  \"last_error\": \"\",\n  \"last_run_at\": \"\",\n  \"last_run_duration_seconds\": null,\n  \"last_status\": \"\",\n  \"last_summary\": \"\",\n  \"paused\": true,\n  \"plugin\": \"idledemo\",\n  \"run_count\": 0,\n  \"task\": \"sweep\"\n}",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks",
+     "idledemo"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "idledemo:sweep  paused  runs=0  last=-  next=-\n",
+    "files": {
+     "plugin-data/idledemo/idle-tasks/sweep.json": {
+      "text": "{\n  \"interval_hours\": 24,\n  \"last_error\": \"\",\n  \"last_run_at\": \"\",\n  \"last_run_duration_seconds\": null,\n  \"last_status\": \"\",\n  \"last_summary\": \"\",\n  \"paused\": true,\n  \"plugin\": \"idledemo\",\n  \"run_count\": 0,\n  \"task\": \"sweep\"\n}",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks",
+     "idledemo",
+     "--resume",
+     "sweep"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "idledemo:sweep resumed\n",
+    "files": {
+     "plugin-data/idledemo/idle-tasks/sweep.json": {
+      "text": "{\n  \"interval_hours\": 24,\n  \"last_error\": \"\",\n  \"last_run_at\": \"\",\n  \"last_run_duration_seconds\": null,\n  \"last_status\": \"\",\n  \"last_summary\": \"\",\n  \"paused\": false,\n  \"plugin\": \"idledemo\",\n  \"run_count\": 0,\n  \"task\": \"sweep\"\n}",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "idle_not_found",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "idle-tasks",
+     "idledemo",
+     "--pause",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]

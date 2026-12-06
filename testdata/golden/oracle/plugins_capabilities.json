@@ -1,0 +1,149 @@
+[
+ {
+  "name": "capabilities_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "capabilities"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No plugins declare or hold capabilities.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "capabilities_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "capabilities",
+     "missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No plugin named 'missing'. Run `hermes plugins list` to see the exact names (nested plugins use \ntheir full key, e.g. web/firecrawl). Bundled plugins can only be enabled or disabled. To add one: \n`hermes plugins install <owner/repo>`.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "capabilities_declared",
+  "files": {
+   "plugins/capdemo/plugin.yaml": "name: capdemo\nversion: 0.1.0\ndescription: TESTONLY caps\ncapabilities:\n  - tools.override\n  - llm.side_question\n",
+   "plugins/capdemo/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "capabilities"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "capdemo (user)\n  tools.override: not granted\n  llm.side_question: not granted\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "capabilities_named",
+  "files": {
+   "plugins/capdemo/plugin.yaml": "name: capdemo\nversion: 0.1.0\ndescription: TESTONLY caps\ncapabilities:\n  - tools.override\n  - llm.side_question\n",
+   "plugins/capdemo/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "capabilities",
+     "capdemo"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "capdemo (user)\n  tools.override: not granted\n  llm.side_question: not granted\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "capabilities_named_none",
+  "files": {
+   "plugins/plain/plugin.yaml": "name: plain\nversion: 0.1.0\ndescription: TESTONLY plain\n",
+   "plugins/plain/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "capabilities",
+     "plain"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "plain (user)\n  declared: (none)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]

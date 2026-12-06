@@ -11,7 +11,6 @@ func TestPluginsDoctorRemoveConfigPackExit70(t *testing.T) {
 		{"plugins", "doctor"},
 		{"plugins", "pack", "show", "TESTONLY-pack.yaml"},
 		{"plugins", "check-updates"},
-		{"plugins", "idle-tasks"},
 	} {
 		code, so, se := run(args...)
 		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {

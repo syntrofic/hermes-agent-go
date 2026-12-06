@@ -1,0 +1,29 @@
+{"cases": [
+ {"name": "capabilities_empty", "stderr": false,
+  "steps": [{"argv": ["plugins", "capabilities"]}],
+  "watch": ["config.yaml"]},
+ {"name": "capabilities_unknown", "stderr": false,
+  "steps": [{"argv": ["plugins", "capabilities", "missing"]}],
+  "watch": ["config.yaml"]},
+ {"name": "capabilities_declared", "stderr": false,
+  "files": {
+    "plugins/capdemo/plugin.yaml": "name: capdemo\nversion: 0.1.0\ndescription: TESTONLY caps\ncapabilities:\n  - tools.override\n  - llm.side_question\n",
+    "plugins/capdemo/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "steps": [{"argv": ["plugins", "capabilities"]}],
+  "watch": ["config.yaml"]},
+ {"name": "capabilities_named", "stderr": false,
+  "files": {
+    "plugins/capdemo/plugin.yaml": "name: capdemo\nversion: 0.1.0\ndescription: TESTONLY caps\ncapabilities:\n  - tools.override\n  - llm.side_question\n",
+    "plugins/capdemo/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "steps": [{"argv": ["plugins", "capabilities", "capdemo"]}],
+  "watch": ["config.yaml"]},
+ {"name": "capabilities_named_none", "stderr": false,
+  "files": {
+    "plugins/plain/plugin.yaml": "name: plain\nversion: 0.1.0\ndescription: TESTONLY plain\n",
+    "plugins/plain/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "steps": [{"argv": ["plugins", "capabilities", "plain"]}],
+  "watch": ["config.yaml"]}
+]}
