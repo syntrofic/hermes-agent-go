@@ -315,8 +315,10 @@ func wrapRunOverflow(r styledRun, width int, overflow string) []styledRun {
 		}
 		parts = append(parts, line.slice(prev, len(line.runes)))
 		for _, p := range parts {
+			// Text.wrap: every divided line is rstrip_end(width)'d, then truncated.
+			p = rstripEnd(p, width)
 			if overflow == "ellipsis" {
-				p = truncateEllipsis(rstripEnd(p, width), width)
+				p = truncateEllipsis(p, width)
 			}
 			out = append(out, p)
 		}

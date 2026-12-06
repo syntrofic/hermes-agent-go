@@ -12,13 +12,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G0 | 38 | 4 | 42 |
 | G1 | 150 | 54 | 204 |
 | G2 | 114 | 0 | 114 |
-| G3 | 78 | 0 | 78 |
+| G3 | 69 | 9 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **596** | **58** | **654** |
+| **All** | **587** | **67** | **654** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **103**. CLI leaves that still exit 70: **342**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **112**. CLI leaves that still exit 70: **333**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -585,19 +585,19 @@ Official: `hermes_cli/_parser.py`. Verify: `test_desktop_apparmor_install_non_li
 
 - [ ] `hermes desktop`
 
-### `hermes egress` (10 left of 10)
+### `hermes egress` (1 left of 10)
 Official: `hermes_cli/subcommands/egress.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes egress`
-- [ ] `hermes egress config`
-- [ ] `hermes egress disable`
 - [ ] `hermes egress install`
-- [ ] `hermes egress reload`
-- [ ] `hermes egress restart`
-- [ ] `hermes egress setup`
-- [ ] `hermes egress start`
-- [ ] `hermes egress status`
-- [ ] `hermes egress stop`
+- [x] `hermes egress` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress config` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress disable` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress reload` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress restart` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress setup` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress start` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress status` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+- [x] `hermes egress stop` — D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
 
 ### `hermes gateway` (14 left of 14)
 Official: `hermes_cli/subcommands/gateway.py`, `hermes_cli/gateway.py`. Verify: `test_gateway.py`, `test_gateway_agent.py`, `test_gateway_agent_compress.py`, `test_gateway_agent_replay_gap.py` (+145). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
