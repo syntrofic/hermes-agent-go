@@ -15,8 +15,8 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
-| G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| G5 | 50 | 3 | 53 |
+| **All** | **586** | **69** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -913,7 +913,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 
 - [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). Go has only a non-TTY stdin line loop.
 
-### Slash commands that print `/x is not implemented yet` (42 left of 42)
+### Slash commands that print `/x is not implemented yet` (39 left of 42)
 Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.
 
 - [ ] slash `/redraw`
@@ -940,15 +940,15 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/wake`
 - [ ] slash `/busy`
 - [ ] slash `/autoprune`
-- [ ] slash `/bundles`
+- [x] slash `/bundles` — D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; list-only like official CLI /bundles)
 - [ ] slash `/pet`
 - [ ] slash `/learn`
 - [ ] slash `/init`
-- [ ] slash `/cron`
+- [x] slash `/cron` — D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; overview/list/add/pause/resume/remove against cron.Store)
 - [ ] slash `/suggestions`
 - [ ] slash `/blueprint`
 - [ ] slash `/curator`
-- [ ] slash `/kanban`
+- [x] slash `/kanban` — D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; bare help + boards list/create/switch/show/rm + task list; other verbs still missing Go backends)
 - [ ] slash `/reload`
 - [ ] slash `/browser`
 - [ ] slash `/palette`

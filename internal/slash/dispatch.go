@@ -169,6 +169,9 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"backup":     cmdBackup,
 	"voice":      cmdVoice,
 	"plugins":    cmdPlugins,
+	"bundles":    cmdBundles,
+	"cron":       cmdCron,
+	"kanban":     cmdKanban,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

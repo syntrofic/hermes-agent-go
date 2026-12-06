@@ -1,0 +1,225 @@
+[
+ {
+  "name": "bundles_empty",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/bundles",
+    "stdin": null,
+    "stdout": "  No skill bundles installed.\n  Create one with: hermes bundles create <name> --skill <s1> --skill <s2>\n  Directory: <HOME>/.hermes/skill-bundles\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/bundles bogon",
+    "stdin": null,
+    "stdout": "  No skill bundles installed.\n  Create one with: hermes bundles create <name> --skill <s1> --skill <s2>\n  Directory: <HOME>/.hermes/skill-bundles\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "bundles_with_one",
+  "files": {},
+  "setup": [
+   "mkdir -p \"$HERMES_HOME/skill-bundles\"",
+   "printf '%s\\n' 'name: demobundle' 'description: Demo bundle for slash.' 'skills: [demo-skill, other-skill]' > \"$HERMES_HOME/skill-bundles/demobundle.yaml\""
+  ],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/bundles",
+    "stdin": null,
+    "stdout": "\n  ▣ Skill Bundles (1 installed):\n    /demobundle           - Demo bundle for slash. (2 skills)\n        · demo-skill\n        · other-skill\n\n  Invoke a bundle with /<slug>. Manage with `hermes bundles`.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "cron_empty_overview",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/cron",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------------------------+\n|                       (^_^) Scheduled Tasks                        |\n+--------------------------------------------------------------------+\n\n  Commands:\n    /cron list\n    /cron add \"every 2h\" \"Check server status\" [--skill blogwatcher]\n    /cron edit <job_id> --schedule \"every 4h\" --prompt \"New task\"\n    /cron edit <job_id> --skill blogwatcher --skill maps\n    /cron edit <job_id> --remove-skill blogwatcher\n    /cron edit <job_id> --clear-skills\n    /cron pause <job_id>\n    /cron resume <job_id>\n    /cron run <job_id>\n    /cron remove <job_id>\n\n  No scheduled jobs. Use '/cron add' to create one.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron list",
+    "stdin": null,
+    "stdout": "(._.) No scheduled jobs.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron bogon",
+    "stdin": null,
+    "stdout": "(._.) Unknown cron command: bogon\n  Available: list, add, edit, pause, resume, run, remove\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron add",
+    "stdin": null,
+    "stdout": "(._.) Usage: /cron add <schedule> <prompt>\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron pause missing-job",
+    "stdin": null,
+    "stdout": "(x_x) Failed to pause job: Job with ID or name 'missing-job' not found. Use cronjob(action='list') to inspect jobs.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron resume missing-job",
+    "stdin": null,
+    "stdout": "(x_x) Failed to resume job: Job with ID or name 'missing-job' not found. Use cronjob(action='list') to inspect jobs.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron remove missing-job",
+    "stdin": null,
+    "stdout": "(x_x) Failed to remove job: Job with ID or name 'missing-job' not found. Use cronjob(action='list') to inspect jobs.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "cron_add_list_pause",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/cron add \"every 2h\" \"Check status\"",
+    "stdin": null,
+    "stdout": "(^_^)b Created job: <SCRUB>\n  Schedule: every 120m\n  Next run: <SCRUB>\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron list",
+    "stdin": null,
+    "stdout": "\nScheduled Jobs:\n--------------------------------------------------------------------------------\n  ID: <SCRUB>\n  Name: Check status\n  State: scheduled\n  Schedule: every 120m (forever)\n  Next run: <SCRUB>\n  Prompt: Check status\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/cron",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------------------------+\n|                       (^_^) Scheduled Tasks                        |\n+--------------------------------------------------------------------+\n\n  Commands:\n    /cron list\n    /cron add \"every 2h\" \"Check server status\" [--skill blogwatcher]\n    /cron edit <job_id> --schedule \"every 4h\" --prompt \"New task\"\n    /cron edit <job_id> --skill blogwatcher --skill maps\n    /cron edit <job_id> --remove-skill blogwatcher\n    /cron edit <job_id> --clear-skills\n    /cron pause <job_id>\n    /cron resume <job_id>\n    /cron run <job_id>\n    /cron remove <job_id>\n\n  Current Jobs:\n  ---------------------------------------------------------------\n    <SCRUB> | every 120m      | forever \n      Check status\n      Next: <SCRUB>\n\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "kanban_bare_help",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/kanban",
+    "stdin": null,
+    "stdout": "**/kanban** — manage the shared task board.\n\nCommon subcommands:\n  `list` (alias `ls`)   List tasks on the current board\n  `show <id>`           Task details + comments + events\n  `stats`               Per-status / per-assignee counts\n  `create <title>…`     Create a task (auto-subscribes you to events)\n  `comment <id> <msg>`  Append a comment\n  `attach <id> <path>`  Attach a local file; `attachments <id>` to list\n  `complete <id>…`      Mark task(s) done\n  `request-review <id>` Enter first-class review; `request-changes <id> <reason>` returns an active review to its implementer\n  `block <id> [reason]` Mark blocked; `schedule <id> [reason]` parks time-delay work; `unblock <id>` to revive\n  `assign <id> <profile>`  Reassign\n  `boards list`         Show all boards\n  `assignees`           Known profiles + counts\n  `context <id>`        Full worker-context dump\n  `runs <id>`           Attempt history\n  `log <id>`            Worker log\n\nRun `/kanban <subcommand> -h` for arguments. Read-only commands are safe while an agent is running.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban help",
+    "stdin": null,
+    "stdout": "**/kanban** — manage the shared task board.\n\nCommon subcommands:\n  `list` (alias `ls`)   List tasks on the current board\n  `show <id>`           Task details + comments + events\n  `stats`               Per-status / per-assignee counts\n  `create <title>…`     Create a task (auto-subscribes you to events)\n  `comment <id> <msg>`  Append a comment\n  `attach <id> <path>`  Attach a local file; `attachments <id>` to list\n  `complete <id>…`      Mark task(s) done\n  `request-review <id>` Enter first-class review; `request-changes <id> <reason>` returns an active review to its implementer\n  `block <id> [reason]` Mark blocked; `schedule <id> [reason]` parks time-delay work; `unblock <id>` to revive\n  `assign <id> <profile>`  Reassign\n  `boards list`         Show all boards\n  `assignees`           Known profiles + counts\n  `context <id>`        Full worker-context dump\n  `runs <id>`           Attempt history\n  `log <id>`            Worker log\n\nRun `/kanban <subcommand> -h` for arguments. Read-only commands are safe while an agent is running.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban --help",
+    "stdin": null,
+    "stdout": "**/kanban** — manage the shared task board.\n\nCommon subcommands:\n  `list` (alias `ls`)   List tasks on the current board\n  `show <id>`           Task details + comments + events\n  `stats`               Per-status / per-assignee counts\n  `create <title>…`     Create a task (auto-subscribes you to events)\n  `comment <id> <msg>`  Append a comment\n  `attach <id> <path>`  Attach a local file; `attachments <id>` to list\n  `complete <id>…`      Mark task(s) done\n  `request-review <id>` Enter first-class review; `request-changes <id> <reason>` returns an active review to its implementer\n  `block <id> [reason]` Mark blocked; `schedule <id> [reason]` parks time-delay work; `unblock <id>` to revive\n  `assign <id> <profile>`  Reassign\n  `boards list`         Show all boards\n  `assignees`           Known profiles + counts\n  `context <id>`        Full worker-context dump\n  `runs <id>`           Attempt history\n  `log <id>`            Worker log\n\nRun `/kanban <subcommand> -h` for arguments. Read-only commands are safe while an agent is running.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "kanban_boards_and_list",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/kanban boards list",
+    "stdin": null,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n\nCurrent board: default\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban list",
+    "stdin": null,
+    "stdout": "(no matching tasks)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban boards create batch3board",
+    "stdin": null,
+    "stdout": "Board 'batch3board' created.\n  Display name: Batch3board\n  DB path:      <HOME>/.hermes/kanban/boards/batch3board/kanban.db\n  Use `hermes kanban boards switch batch3board` to make it current.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban boards list",
+    "stdin": null,
+    "stdout": "    SLUG                      NAME                          COUNTS\n●   default                   Default                       (empty)\n    batch3board               Batch3board                   (empty)\n\nCurrent board: default\nSwitch boards with `hermes kanban boards switch <slug>`.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban boards switch batch3board",
+    "stdin": null,
+    "stdout": "Active board is now 'batch3board'.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban boards show",
+    "stdin": null,
+    "stdout": "Current board: batch3board\n  Display name: Batch3board\n  DB path:      <HOME>/.hermes/kanban/boards/batch3board/kanban.db\n  Tasks:        0 total\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban boards switch default",
+    "stdin": null,
+    "stdout": "Active board is now 'default'.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/kanban boards rm batch3board",
+    "stdin": null,
+    "stdout": "Board 'batch3board' archived → <HOME>/.hermes/kanban/boards/_archived/<SCRUB>\nRecover by moving the directory back to <root>/kanban/boards/<slug>/ and deleting the archived tombstone board.json left in its place.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "kanban_unknown_sub",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/kanban not-a-real-verb",
+    "stdin": null,
+    "stdout": "⚠ /kanban usage error\nusage: /kanban [-h] [--board <slug>]\n               {init,boards,create,swarm,list,ls,show,assign,set-model,reclaim,reassign,diagnostics,diag,link,unlink,claim,comment,attach,attachments,attach-rm,complete,edit,block,schedule,unblock,request-review,request-changes,reopen-review,promote,archive,tail,dispatch,daemon,watch,stats,notify-subscribe,notify-list,notify-unsubscribe,log,runs,heartbeat,assignees,context,specify,decompose,gc,repair} ...\nargument kanban_action: invalid choice: 'not-a-real-verb' (choose from 'init', 'boards', 'create', 'swarm', 'list', 'ls', 'show', 'assign', 'set-model', 'reclaim', 'reassign', 'diagnostics', 'diag', 'link', 'unlink', 'claim', 'comment', 'attach', 'attachments', 'attach-rm', 'complete', 'edit', 'block', 'schedule', 'unblock', 'request-review', 'request-changes', 'reopen-review', 'promote', 'archive', 'tail', 'dispatch', 'daemon', 'watch', 'stats', 'notify-subscribe', 'notify-list', 'notify-unsubscribe', 'log', 'runs', 'heartbeat', 'assignees', 'context', 'specify', 'decompose', 'gc', 'repair')\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ }
+]
