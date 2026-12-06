@@ -66,3 +66,6 @@ acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWith
 partial profile export (full force-redaction pipeline)	D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
 tui pet.cancel	D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
 tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
+tui pet.cancel	D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
+tui plugins.catalog.lookup	D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)

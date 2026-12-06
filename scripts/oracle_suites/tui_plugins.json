@@ -1,0 +1,17 @@
+{"cases": [
+ {"name": "catalog_lookup_shapes",
+  "requests": [
+    {"method": "plugins.catalog.lookup", "params": {"name": ""}},
+    {"method": "plugins.catalog.lookup"},
+    {"method": "plugins.catalog.lookup", "params": {"name": null}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "owner/repo"}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "https://example.com/x"}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "Not_Valid!"}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "google-meet"}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "no-such-plugin-zzzz"}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "GOOGLE-MEET"}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "  google-meet  "}},
+    {"method": "plugins.catalog.lookup", "params": {"name": "google-meet", "profile": "default"}},
+    {"method": "plugins.catalog.lookup", "params": {"zz": 1}}
+  ]}
+]}
