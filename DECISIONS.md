@@ -236,6 +236,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D226 | P14q (informal long-tail) ports **`PublishStagedRegistrations`** / `SelectStagedForPublish` over fixture staged handles + **`MissingInitPyError`** / `RequireInitPy` typography (no import/exec/manager). |
 | D227 | P14r (informal long-tail) ports dual-kind **`DropFallbackHooks`** / ownership + targeted unload key/collect / reverse dispose (fixture maps only; no live manager). |
 | D228 | P14s (informal long-tail) ports **`ResolvePluginKey`** variants + unload-all **preledger tool-name** / persistent carryover selection (no registry deregister / no container clear). |
+| D229 | P14t (informal long-tail) ports hook-timeout skip selection + skill-name / inject_message warning typography (fixture state only; no worker threads / no register / no inject). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -554,3 +555,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   for tools.registry unavailable / tool deregister failed.
 - Does not call tools.registry, platform_registry, or clear live containers.
 - Evidence: `TestResolvePluginKeyVariants`, `TestPreledgerToolNamesAndCarryover`.
+
+### D229 — P14t: hook-timeout gate + skill/inject typography (2026-12-06)
+- Ported ShouldSkipHookCallback / RecordHookAbandoned / ReleaseHookGate over
+  fixture HookTimeoutState; skip/timeout/abandoned-cap/worker-start warnings.
+  No worker threads.
+- Ported ValidateSkillName, SkillQualifiedName, RequireSkillMD, skill clash /
+  owners helpers; inject_message warning typography. No register / no inject.
+- Evidence: `TestShouldSkipHookCallbackSelection`,
+  `TestValidateSkillNameAndInjectWarnings`.
