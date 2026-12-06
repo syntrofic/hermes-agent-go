@@ -242,6 +242,8 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return BrowserExec(args, env)
 	case "vision_analyze":
 		return VisionAnalyze(args, env)
+	case "image_generate":
+		return ImageGenerate(args, env)
 	case "delegate_task":
 		return DelegateTask(args, env)
 	case "todo_list":

@@ -96,6 +96,7 @@ w("### Official registry tools Go does not dispatch")
 w("Official: `tools/*.py`. Verify: `tests/tools/`.\n")
 _done_tools = {
     "clarify", "close_terminal", "focus_pane", "read_terminal", "read_window_below", "todo_list",
+    "image_generate",
 }
 for tname in "annotate_preview browser_cdp browser_dialog browser_vault clarify close_terminal computer_use cronjob_manage desktop_preview desktop_project drive_preview focus_pane gui_tour image_generate react_to_message read_terminal read_window_below session_search set_theme setup_beat show_tip text_to_speech todo_list video_analyze video_generate".split():
     mark = "x" if tname in _done_tools else " "
