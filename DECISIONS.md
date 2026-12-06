@@ -291,6 +291,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D281 | P16t (informal long-tail) ports clone argv / autostash message fixtures + top-level mutator exit-70 (no clone / stash / install). |
 | D282 | P16u (informal long-tail) ports install post-enable refuse/prompt typography + setup/login/model/skills exit-70 (no enable / no deps / no TTY). |
 | D283 | P16v (informal long-tail) ports install manifest/readable refuse typography + tools/profile/webhook/sessions/gateway/mcp exit-70 (no read / chmod / install). |
+| D284 | P16w (informal long-tail) ports publish failure_class / recorded-install source + memory/skills browse exit-70 (no publish / no metrics / no install). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1151,3 +1152,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestManifestInstallRefuseTypography`, `TestPlanReadManifestForInstall`,
   `TestToolsProfileWebhookSessionsGatewayStayExit70`.
 - Next informal continues as **P16w** (not a formal PLAN stage).
+
+### D284 — P16w: publish failure_class / recorded-install source + memory/skills exit-70 (2026-12-06)
+- Ported PublishFailureClass, InstallCmdFailLine (Blocked/Error), RecordedInstallSource,
+  PlanRecordedInstallAdmit (fixture-only; no publish / metrics / install).
+- Automated `memory` / `skills browse|search|reset|list-modified` stay exit 70.
+- Evidence: `TestPublishFailureClassAndInstallFailLine`, `TestRecordedInstallSourceAndPlan`,
+  `TestMemoryAndSkillsBrowseSearchStayExit70`.
+- Next informal continues as **P16x** (not a formal PLAN stage).
