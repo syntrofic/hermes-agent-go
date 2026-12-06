@@ -1,0 +1,694 @@
+{
+ "cases": [
+  {
+   "name": "bare",
+   "files": {},
+   "setup": [],
+   "steps": [
+    {
+     "argv": [
+      "pairing"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "list_empty",
+   "files": {},
+   "setup": [],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "list_pending_and_approved",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"fedcba9876543210\\\": {\\\"hash\\\": \\\"dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"u-9\\\", \\\"user_name\\\": \\\"bob the builder with a long name\\\", \\\"age\\\": 0}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/discord-pending.json','w'))\"",
+    "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/slack-approved.json') or '.',exist_ok=True);json.dump({\\\"U01\\\": {\\\"user_name\\\": \\\"carol\\\", \\\"approved_at\\\": 1.0}, \\\"U02\\\": {\\\"approved_at\\\": 2.0}},open('platforms/pairing/slack-approved.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/slack-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/slack-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "list_only_approved",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"42\\\": {\\\"user_name\\\": \\\"zed\\\", \\\"approved_at\\\": 1.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "list_legacy_and_expired",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"plain\\\": {\\\"user_id\\\": \\\"7\\\", \\\"user_name\\\": \\\"old\\\", \\\"age\\\": 5}, \\\"aaaaaaaaaaaaaaaa\\\": {\\\"hash\\\": \\\"933ee0cc1b9dbb4719bf4d77d051cb3632406cadc859f3f5c53506b58a7317c9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"8\\\", \\\"user_name\\\": \\\"late\\\", \\\"age\\\": 61}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_request_id",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "Telegram",
+      "A1B2C3D4E5F60718"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_code_spaced_lower",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "zxcv6789"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_code_named",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"fedcba9876543210\\\": {\\\"hash\\\": \\\"dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"u-9\\\", \\\"user_name\\\": \\\"bob the builder with a long name\\\", \\\"age\\\": 0}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/discord-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "discord",
+      " QWER2345 "
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_not_found",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "NOPE2345"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_missing_request_id",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ffffffffffffffff"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_lockout",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_failures_reset",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "BAD00001"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ABCD2345"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_locked_request_id_ok",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+    "python3 -c \"import json,time;json.dump({'_lockout:telegram':time.time()+1800},open('platforms/pairing/_rate_limits.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "a1b2c3d4e5f60718"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_locked_code",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+    "python3 -c \"import json,time;json.dump({'_lockout:telegram':time.time()+1800},open('platforms/pairing/_rate_limits.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ABCD2345"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "approve_allowlist_sync",
+   "files": {
+    ".env": "TELEGRAM_ALLOWED_USERS=999,888\nOTHER=1\n"
+   },
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ABCD2345"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "revoke",
+      "telegram",
+      "111"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+    ".env"
+   ]
+  },
+  {
+   "name": "approve_allowlist_star",
+   "files": {
+    ".env": "TELEGRAM_ALLOWED_USERS=*\n"
+   },
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ABCD2345"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+    ".env"
+   ]
+  },
+  {
+   "name": "approve_no_allowlist",
+   "files": {
+    ".env": "OTHER=1\n"
+   },
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ABCD2345"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+    ".env"
+   ]
+  },
+  {
+   "name": "whatsapp_normalize",
+   "files": {
+    ".env": "WHATSAPP_ALLOWED_USERS=777\n"
+   },
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"1111222233334444\\\": {\\\"hash\\\": \\\"25e89165a9057369fe8b98ef928d0b404a288fa16fde17cb0e74a12b242d2163\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"+6012:47@s.whatsapp.net\\\", \\\"user_name\\\": \\\"wa\\\", \\\"age\\\": 1}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/whatsapp-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "whatsapp",
+      "WHAT2345"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "revoke",
+      "whatsapp",
+      "6012:47@s.whatsapp.net"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/whatsapp-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/whatsapp-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+    ".env"
+   ]
+  },
+  {
+   "name": "revoke_found_with_pending",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+    "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"111\\\": {\\\"user_name\\\": \\\"alice\\\", \\\"approved_at\\\": 1.0}, \\\"5\\\": {\\\"user_name\\\": \\\"\\\", \\\"approved_at\\\": 1.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "revoke",
+      "TELEGRAM",
+      "111"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "revoke_unreadable_pending",
+   "files": {},
+   "setup": [
+    "mkdir -p platforms/pairing && printf 'not json' > platforms/pairing/telegram-pending.json",
+    "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"5\\\": {\\\"user_name\\\": \\\"\\\", \\\"approved_at\\\": 1.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "revoke",
+      "telegram",
+      "5"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "revoke_missing",
+   "files": {},
+   "setup": [],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "revoke",
+      "telegram",
+      "404"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "clear_pending",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"fedcba9876543210\\\": {\\\"hash\\\": \\\"dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"u-9\\\", \\\"user_name\\\": \\\"bob the builder with a long name\\\", \\\"age\\\": 0}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/discord-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "clear-pending"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "clear-pending"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "legacy_dir_in_use",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('pairing/telegram-pending.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "pairing",
+      "approve",
+      "telegram",
+      "ABCD2345"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:pairing/telegram-pending.json|approved_at|created_at|_lockout:.*"
+   ]
+  },
+  {
+   "name": "split_dirs_merge",
+   "files": {},
+   "setup": [
+    "python3 -c \"import json,os;os.makedirs(os.path.dirname('pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"1\\\": {\\\"user_name\\\": \\\"legacy\\\", \\\"approved_at\\\": 1.0}},open('pairing/telegram-approved.json','w'))\"",
+    "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"2\\\": {\\\"user_name\\\": \\\"new\\\", \\\"approved_at\\\": 2.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pairing",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "platforms/pairing",
+    "pairing",
+    "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+    "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*"
+   ]
+  }
+ ]
+}
