@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 151 | 54 | 205 |
-| G2 | 108 | 6 | 114 |
+| G2 | 104 | 6 | 110 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 145 | 3 | 148 |
+| G4 | 143 | 5 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **583** | **72** | **655** |
+| **All** | **577** | **74** | **651** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **114**. CLI leaves that still exit 70: **331**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **118**. CLI leaves that still exit 70: **327**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -499,21 +499,17 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (12 left of 18)
+### `hermes plugins` (8 left of 14)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes plugins adopt`
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
 - [ ] `hermes plugins doctor`
 - [ ] `hermes plugins idle-tasks`
-- [ ] `hermes plugins install`
 - [ ] `hermes plugins pack`
 - [ ] `hermes plugins pack export`
 - [ ] `hermes plugins pack install`
 - [ ] `hermes plugins pack show`
-- [ ] `hermes plugins remove`
-- [ ] `hermes plugins update`
 - [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
 - [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 - [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
@@ -762,8 +758,8 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
-Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.
+### TUI gateway methods beyond the handshake (141 of 145) (139 left of 141)
+Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
 - [ ] tui `approval.received`
@@ -831,7 +827,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `onboarding.skip`
 - [ ] tui `onboarding.start`
 - [ ] tui `onboarding.state`
-- [ ] tui `paste.collapse`
+- [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
 - [ ] tui `pet.cancel`
 - [ ] tui `plugins.catalog.lookup`
@@ -887,7 +883,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `subagent.steer`
 - [ ] tui `subagent.tail`
 - [ ] tui `subscription.preview`
-- [ ] tui `system.battery`
+- [x] tui `system.battery` — D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 - [ ] tui `vault.add`
 - [ ] tui `vault.list`
 - [ ] tui `vault.lock`

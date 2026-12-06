@@ -1,0 +1,152 @@
+[
+ {
+  "name": "battery_default",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "system.battery"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "available": false,
+      "percent": null,
+      "plugged": null,
+      "category": "dim"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "system.battery",
+     "params": {
+      "profile": null
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "available": false,
+      "percent": null,
+      "plugged": null,
+      "category": "dim"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "system.battery",
+     "params": {
+      "profile": "default"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "available": false,
+      "percent": null,
+      "plugged": null,
+      "category": "dim"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "battery_extra_keys",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "system.battery",
+     "params": {
+      "x": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for system.battery: x: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   },
+   {
+    "request": {
+     "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"system.battery\",\"params\":{\"zeta\":1,\"alpha\":2}}"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for system.battery: zeta: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "battery_bad_params_type",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"system.battery\",\"params\":[1]}"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32602,
+      "message": "invalid params: expected an object"
+     }
+    }
+   },
+   {
+    "request": {
+     "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"system.battery\",\"params\":null}"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "available": false,
+      "percent": null,
+      "plugged": null,
+      "category": "dim"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

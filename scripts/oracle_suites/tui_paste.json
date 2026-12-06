@@ -1,0 +1,10 @@
+{"cases": [
+ {"name": "collapse_counts_and_files", "scrub": ["_[0-9]{6}\\.txt"],
+  "requests": [{"method": "paste.collapse", "params": {"text": "a\nb\nc"}},
+               {"method": "paste.collapse", "params": {"text": "single"}},
+               {"method": "paste.collapse", "params": {"text": "trail\n\n"}},
+               {"method": "paste.collapse", "params": {"text": "ünïcode ✓\r\nline2"}}],
+  "watch": ["pastes"]},
+ {"name": "collapse_empty_and_missing", "requests": [{"method": "paste.collapse", "params": {"text": ""}}, {"method": "paste.collapse"}, {"method": "paste.collapse", "params": {"text": null}}, {"method": "paste.collapse", "params": {"text": "x", "extra": 1}}], "watch": ["pastes"]},
+ {"name": "collapse_non_string", "scrub": ["_[0-9]{6}\\.txt"], "requests": [{"method": "paste.collapse", "params": {"text": 5}}, {"method": "paste.collapse", "params": {"text": ["a"]}}, {"method": "paste.collapse", "params": {"text": 0}}, {"method": "paste.collapse", "params": {"text": "ok"}}], "watch": ["pastes"]}
+]}
