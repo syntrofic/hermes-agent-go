@@ -282,6 +282,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D272 | P16k (informal long-tail) ports enable/disable/remove typography + legacy relay refuse (no enable / disable / remove write). |
 | D273 | P16l (informal long-tail) ports desktop install/remove refuse envelopes + auto-update state fixture (no clone / publish / delete / config write). |
 | D274 | P16m (informal long-tail) ports pack show/install CLI typography + toggle non-TTY admit (no pack install / no toggle write). |
+| D275 | P16n (informal long-tail) ports update-prepare refuses + git-pull autostash outcome typography (no pull / stash / clone). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1054,3 +1055,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPackShowTrailingLines`, `TestPlanPackInstallAdmit`,
   `TestPlanPackInstallResultAndExport`, `TestToggleAdmitAndLabels`.
 - Next informal continues as **P16n** (not a formal PLAN stage).
+
+### D275 — P16n: update-prepare refuses + git-pull autostash outcomes (2026-12-06)
+- Ported UpdatePreparePinned/NoOwnedGit/Feed/LocalChanges/NameChanged/RenameCollision/
+  ConcurrentChange refuses, CouldNotInspectPluginEditsError, UpdatedToCatalogPin/FeedCommit
+  outputs, PlanUpdatePrepareEarlyRefuse, GitNotInstalled / PullFailed / TimedOut notes,
+  LocalChanges Restored/Preserved/ReApplied/Conflicted notes, PlanGitPullPluginOutcome
+  (no git / foreign / stash / pull / reapply branches). No pull / stash / clone / publish.
+- Evidence: `TestUpdatePrepareRefuseTypography`, `TestPlanUpdatePrepareEarlyRefuse`,
+  `TestPlanGitPullPluginOutcome`.
+- Next informal continues as **P16o** (not a formal PLAN stage).
