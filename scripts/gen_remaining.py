@@ -119,7 +119,7 @@ for g, desc, _ in GROUPS:
             # remaining_done.tsv keys match the checkbox body after the mark:
             # "partial `hermes acp --setup`" uses key "acp --setup" via PARTIAL_FLAGS
             # plus prefix "partial hermes " in REMAINING; accept "acp --setup" or "partial hermes acp --setup".
-            ev = done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
+            ev = done_ev.get(key) or done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
             if ev:
                 w(f"- [x] partial `hermes {pf}` — {ev}")
             else:
