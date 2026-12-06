@@ -20,15 +20,6 @@ var CountedTables = []string{"tasks", "task_links", "task_comments", "task_event
 
 var dispatchableStatuses = []string{"ready", "running", "todo", "scheduled"}
 
-// AttachmentsRoot is official attachments_root(board) for an explicit board.
-func AttachmentsRoot(slug string) string {
-	s := slugOrDefault(slug)
-	if s == DefaultBoard {
-		return filepath.Join(Home(), "kanban", "attachments")
-	}
-	return filepath.Join(BoardDir(s), "attachments")
-}
-
 // WorkerLogsDir is official worker_logs_dir(board) for an explicit board.
 func WorkerLogsDir(slug string) string {
 	s := slugOrDefault(slug)

@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
-| G1 | 127 | 78 | 205 |
+| G1 | 124 | 81 | 205 |
 | G2 | 85 | 29 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **523** | **132** | **655** |
+| **All** | **520** | **135** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **160**. CLI leaves that still exit 70: **285**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **163**. CLI leaves that still exit 70: **282**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -157,14 +157,11 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (22 left of 49)
+### `hermes kanban` (19 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes kanban`
 - [ ] `hermes kanban assignees`
-- [ ] `hermes kanban attach`
-- [ ] `hermes kanban attach-rm`
-- [ ] `hermes kanban attachments`
 - [ ] `hermes kanban context`
 - [ ] `hermes kanban daemon`
 - [ ] `hermes kanban decompose`
@@ -209,6 +206,9 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [x] `hermes kanban request-review` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 - [x] `hermes kanban request-changes` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 - [x] `hermes kanban reopen-review` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
+- [x] `hermes kanban attach` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+- [x] `hermes kanban attachments` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+- [x] `hermes kanban attach-rm` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
