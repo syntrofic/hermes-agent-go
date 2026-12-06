@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+
 )
 
 // HooksDoctorNothingMessage is doctor empty-config banner.
@@ -211,8 +212,7 @@ func FormatHooksTestRunResult(r ShellHookSpawnDiag, parsed map[string]any) []str
 		}
 	}
 	if parsed != nil {
-		b, _ := json.Marshal(parsed)
-		lines = append(lines, fmt.Sprintf("      parsed (Hermes wire shape): %s", string(b)))
+		lines = append(lines, fmt.Sprintf("      parsed (Hermes wire shape): %s", dumpsParsedWire(parsed)))
 	} else {
 		lines = append(lines, "      parsed: <none — hook contributed nothing to the dispatcher>")
 	}

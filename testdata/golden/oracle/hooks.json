@@ -1,0 +1,411 @@
+[
+ {
+  "name": "bare",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "shell-hooks-allowlist.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Usage: hermes hooks {list|test|revoke|doctor}\nRun 'hermes hooks --help' for details.\n",
+    "files": {
+     "config.yaml": null,
+     "shell-hooks-allowlist.json": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "list_empty",
+  "files": {
+   "config.yaml": "model: test\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "shell-hooks-allowlist.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No shell hooks or outbound webhooks configured in ~/.hermes/config.yaml.\nSee `hermes hooks --help` or\n    website/docs/user-guide/features/hooks.md\nfor the config schema and worked examples.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": "test"
+      },
+      "raw": "model: test\n",
+      "mode": "0o644"
+     },
+     "shell-hooks-allowlist.json": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "list_consent",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "was [^,]+, now [^)]+"
+  ],
+  "setup": [
+   "python3 - <<'P'\nimport os, json, pathlib\nhh = os.environ[\"HERMES_HOME\"]\nscript = os.path.join(hh, \"hook.sh\")\npathlib.Path(script).write_text(\"#!/usr/bin/env bash\\nprintf '{}\\\\n'\\n\")\nos.chmod(script, 0o755)\ncfg = {\n  \"hooks\": {\n    \"pre_tool_call\": [{\"matcher\": \"terminal\", \"command\": script, \"timeout\": 30}],\n    \"on_session_start\": [{\"command\": script}],\n  }\n}\npathlib.Path(hh, \"config.yaml\").write_text(\n  \"hooks:\\n  pre_tool_call:\\n    - matcher: terminal\\n      command: %s\\n      timeout: 30\\n  on_session_start:\\n    - command: %s\\n\" % (script, script)\n)\n# approve only pre_tool_call\npathlib.Path(hh, \"shell-hooks-allowlist.json\").write_text(json.dumps({\n  \"approvals\": [{\n    \"event\": \"pre_tool_call\",\n    \"command\": script,\n    \"approved_at\": \"2020-01-01T00:00:00Z\",\n    \"script_mtime_at_approval\": \"2020-01-01T00:00:00Z\",\n  }]\n}, indent=2) + \"\\n\")\nos.chmod(os.path.join(hh, \"shell-hooks-allowlist.json\"), 0o600)\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "jsonmask:shell-hooks-allowlist.json|approved_at|script_mtime_at_approval|command"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Configured shell hooks (2 total):\n\n  [on_session_start]\n    - <HOME>/.hermes/hook.sh (timeout=60s, ✗ not allowlisted)\n\n  [pre_tool_call]\n    - <HOME>/.hermes/hook.sh matcher='terminal' (timeout=30s, ✓ allowed)\n      approved_at: 2020-01-01T00:00:00Z\n      ⚠ script modified since approval (<SCRUB>) — run `hermes hooks doctor` to re-validate\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "hooks": {
+        "pre_tool_call": [
+         {
+          "matcher": "terminal",
+          "command": "<TMP>/u/.hermes/hook.sh",
+          "timeout": 30
+         }
+        ],
+        "on_session_start": [
+         {
+          "command": "<TMP>/u/.hermes/hook.sh"
+         }
+        ]
+       }
+      },
+      "raw": "hooks:\n  pre_tool_call:\n    - matcher: terminal\n      command: <TMP>/u/.hermes/hook.sh\n      timeout: 30\n  on_session_start:\n    - command: <TMP>/u/.hermes/hook.sh\n",
+      "mode": "0o644"
+     },
+     "jsonmask:shell-hooks-allowlist.json|approved_at|script_mtime_at_approval|command": {
+      "json": {
+       "approvals": [
+        {
+         "event": "pre_tool_call",
+         "command": "<MASK>",
+         "approved_at": "<MASK>",
+         "script_mtime_at_approval": "<MASK>"
+        }
+       ]
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "test_payload_shape",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d+\\.\\d+s"
+  ],
+  "setup": [
+   "python3 - <<'P'\nimport os, pathlib\nhh = os.environ[\"HERMES_HOME\"]\ncapture = os.path.join(hh, \"captured.json\")\nscript = os.path.join(hh, \"cap.sh\")\npathlib.Path(script).write_text(\"#!/usr/bin/env bash\\ncat - > '%s'\\nprintf '{}\\\\n'\\n\" % capture)\nos.chmod(script, 0o755)\npathlib.Path(hh, \"config.yaml\").write_text(\n  \"hooks:\\n  subagent_stop:\\n    - command: %s\\n\" % script\n)\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "captured.json",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "test",
+     "subagent_stop"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Firing 1 hook(s) for event 'subagent_stop':\n\n  → <HOME>/.hermes/cap.sh\n      exit=0  elapsed=<SCRUB>\n      stdout: {}\n      parsed: <none — hook contributed nothing to the dispatcher>\n\n",
+    "files": {
+     "captured.json": {
+      "text": "{\"hook_event_name\": \"subagent_stop\", \"tool_name\": null, \"tool_input\": null, \"session_id\": \"parent-sess\", \"cwd\": \"<TMP>\", \"profile\": \"default\", \"extra\": {\"child_role\": null, \"child_summary\": \"Synthetic summary for hooks test\", \"child_status\": \"completed\", \"tool_call_history\": [{\"tool_name\": \"write_file\", \"tool_input\": {\"argument_keys\": [\"content\", \"path\"], \"targets\": {\"path\": \"notes/report.txt\"}}, \"input_bytes\": 128, \"output_bytes\": 32, \"status\": \"ok\"}], \"duration_ms\": 1234, \"kanban_task_id\": \"\"}}",
+      "mode": "0o644"
+     },
+     "config.yaml": {
+      "yaml": {
+       "hooks": {
+        "subagent_stop": [
+         {
+          "command": "<TMP>/u/.hermes/cap.sh"
+         }
+        ]
+       }
+      },
+      "raw": "hooks:\n  subagent_stop:\n    - command: <TMP>/u/.hermes/cap.sh\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "test_block",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d+\\.\\d+s"
+  ],
+  "setup": [
+   "python3 - <<'P'\nimport os, pathlib\nhh = os.environ[\"HERMES_HOME\"]\nscript = os.path.join(hh, \"block.sh\")\npathlib.Path(script).write_text(\"\"\"#!/usr/bin/env bash\nprintf '{\"decision\": \"block\", \"reason\": \"nope\"}\\\\n'\n\"\"\")\nos.chmod(script, 0o755)\npathlib.Path(hh, \"config.yaml\").write_text(\n  \"hooks:\\n  pre_tool_call:\\n    - matcher: terminal\\n      command: %s\\n\" % script\n)\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "test",
+     "pre_tool_call",
+     "--for-tool",
+     "terminal"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Firing 1 hook(s) for event 'pre_tool_call':\n\n  → <HOME>/.hermes/block.sh\n      exit=0  elapsed=<SCRUB>\n      stdout: {\"decision\": \"block\", \"reason\": \"nope\"}\n      parsed (Hermes wire shape): {\"action\": \"block\", \"message\": \"nope\"}\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "hooks": {
+        "pre_tool_call": [
+         {
+          "matcher": "terminal",
+          "command": "<TMP>/u/.hermes/block.sh"
+         }
+        ]
+       }
+      },
+      "raw": "hooks:\n  pre_tool_call:\n    - matcher: terminal\n      command: <TMP>/u/.hermes/block.sh\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "revoke",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'P'\nimport os, json, pathlib\nhh = os.environ[\"HERMES_HOME\"]\nscript = os.path.join(hh, \"rev.sh\")\npathlib.Path(script).write_text(\"#!/usr/bin/env bash\\n\")\nos.chmod(script, 0o755)\npathlib.Path(hh, \"shell-hooks-allowlist.json\").write_text(json.dumps({\n  \"approvals\": [{\n    \"event\": \"on_session_start\",\n    \"command\": script,\n    \"approved_at\": \"2020-01-01T00:00:00Z\",\n    \"script_mtime_at_approval\": \"2020-01-01T00:00:00Z\",\n  }]\n}, indent=2)+\"\\n\")\nos.chmod(os.path.join(hh,\"shell-hooks-allowlist.json\"), 0o600)\n# stash path for argv via symlink name known\npathlib.Path(hh, \"rev.path\").write_text(script)\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:shell-hooks-allowlist.json|approved_at|script_mtime_at_approval|command"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "revoke",
+     "<TMP>/u/.hermes/rev.sh"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Removed 1 allowlist entry/entries for: <HOME>/.hermes/rev.sh\nNote: a running gateway stops running it within about 30 seconds (unless --accept-hooks / HERMES_ACCEPT_HOOKS / hooks_auto_accept approves every hook there); other running processes keep it until they restart.\n",
+    "files": {
+     "jsonmask:shell-hooks-allowlist.json|approved_at|script_mtime_at_approval|command": {
+      "json": {
+       "approvals": []
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_mtime_drift",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d+\\.\\d+s",
+   "was [^,]+, now [^)]+"
+  ],
+  "setup": [
+   "python3 - <<'P'\nimport os, json, pathlib\nhh = os.environ[\"HERMES_HOME\"]\nscript = os.path.join(hh, \"drift.sh\")\npathlib.Path(script).write_text(\"#!/usr/bin/env bash\\nprintf '{}\\\\n'\\n\")\nos.chmod(script, 0o755)\npathlib.Path(hh, \"shell-hooks-allowlist.json\").write_text(json.dumps({\n  \"approvals\": [{\n    \"event\": \"on_session_start\",\n    \"command\": script,\n    \"approved_at\": \"2000-01-01T00:00:00Z\",\n    \"script_mtime_at_approval\": \"2000-01-01T00:00:00Z\",\n  }]\n}, indent=2)+\"\\n\")\nos.chmod(os.path.join(hh,\"shell-hooks-allowlist.json\"), 0o600)\npathlib.Path(hh, \"config.yaml\").write_text(\n  \"hooks:\\n  on_session_start:\\n    - command: %s\\n\" % script\n)\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Checking 1 configured shell hook(s)...\n\n  [on_session_start] <HOME>/.hermes/drift.sh\n      ✓ script exists and is executable\n      ✓ allowlisted (approved 2000-01-01T00:00:00Z)\n      ⚠ script modified since approval (<SCRUB>) — review changes, then `hermes hooks revoke` + re-approve to refresh\n      ✓ produced valid JSON on synthetic payload (exit=0, <SCRUB>)\n\n1 issue(s) found.  Fix before relying on these hooks.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "hooks": {
+        "on_session_start": [
+         {
+          "command": "<TMP>/u/.hermes/drift.sh"
+         }
+        ]
+       }
+      },
+      "raw": "hooks:\n  on_session_start:\n    - command: <TMP>/u/.hermes/drift.sh\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_unallowlisted",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'P'\nimport os, pathlib\nhh = os.environ[\"HERMES_HOME\"]\nsentinel = os.path.join(hh, \"executed\")\nscript = os.path.join(hh, \"unall.sh\")\npathlib.Path(script).write_text(\"#!/usr/bin/env bash\\ntouch '%s'\\nprintf '{}\\\\n'\\n\" % sentinel)\nos.chmod(script, 0o755)\npathlib.Path(hh, \"config.yaml\").write_text(\n  \"hooks:\\n  on_session_start:\\n    - command: %s\\n\" % script\n)\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "executed"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Checking 1 configured shell hook(s)...\n\n  [on_session_start] <HOME>/.hermes/unall.sh\n      ✓ script exists and is executable\n      ✗ not allowlisted — hook will NOT fire at runtime (run with --accept-hooks once, or confirm at the TTY prompt)\n      ℹ skipped JSON smoke test — not allowlisted yet. Approve the hook first (via TTY prompt or --accept-hooks), then re-run `hermes hooks doctor`.\n\n1 issue(s) found.  Fix before relying on these hooks.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "hooks": {
+        "on_session_start": [
+         {
+          "command": "<TMP>/u/.hermes/unall.sh"
+         }
+        ]
+       }
+      },
+      "raw": "hooks:\n  on_session_start:\n    - command: <TMP>/u/.hermes/unall.sh\n",
+      "mode": "0o644"
+     },
+     "executed": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "test_fail_closed_open",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d+\\.\\d+s"
+  ],
+  "setup": [
+   "python3 - <<'P'\nimport pathlib, os\nhh = os.environ[\"HERMES_HOME\"]\npathlib.Path(hh, \"config.yaml\").write_text(\"\"\"hooks:\n  pre_tool_call:\n    - matcher: terminal\n      command: /nonexistent/hook-closed.sh\n      fail_closed: true\n    - matcher: terminal\n      command: /nonexistent/hook-open.sh\nhooks_auto_accept: true\n\"\"\")\nP"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "hooks",
+     "test",
+     "pre_tool_call",
+     "--for-tool",
+     "terminal"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Firing 2 hook(s) for event 'pre_tool_call':\n\n  → /nonexistent/hook-closed.sh\n      ✗ error: command not found\n      parsed (Hermes wire shape): {\"action\": \"block\", \"message\": \"hook /nonexistent/hook-closed.sh failed closed: command not found\"}\n\n  → /nonexistent/hook-open.sh\n      ✗ error: command not found\n      parsed: <none — hook contributed nothing to the dispatcher>\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "hooks": {
+        "pre_tool_call": [
+         {
+          "matcher": "terminal",
+          "command": "/nonexistent/hook-closed.sh",
+          "fail_closed": true
+         },
+         {
+          "matcher": "terminal",
+          "command": "/nonexistent/hook-open.sh"
+         }
+        ]
+       },
+       "hooks_auto_accept": true
+      },
+      "raw": "hooks:\n  pre_tool_call:\n    - matcher: terminal\n      command: /nonexistent/hook-closed.sh\n      fail_closed: true\n    - matcher: terminal\n      command: /nonexistent/hook-open.sh\nhooks_auto_accept: true\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

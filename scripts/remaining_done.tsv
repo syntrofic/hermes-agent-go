@@ -61,3 +61,8 @@ acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAnd
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
 partial profile export (full force-redaction pipeline)	D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
+hooks	D-05-007..011: testdata/golden/oracle/hooks.json (TestHooksMatchOfficial); SpawnShellHook→proc.Run
+hooks doctor	D-05-007..011: TestHooksMatchOfficial (mtime drift + unallowlisted skip)
+hooks list	D-05-007..011: TestHooksMatchOfficial (consent + drift scrub)
+hooks revoke	D-05-007..011: TestHooksMatchOfficial + TestHooksRevokeRemovesEntry
+hooks test	D-05-007..011: TestHooksMatchOfficial + TestHooksFailClosedVsFailOpen

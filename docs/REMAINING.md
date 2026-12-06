@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 151 | 54 | 205 |
-| G2 | 114 | 0 | 114 |
+| G2 | 109 | 5 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| **All** | **584** | **71** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **113**. CLI leaves that still exit 70: **332**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -452,14 +452,14 @@ Official: `hermes_cli/subcommands/curator.py`, `hermes_cli/curator.py`. Verify: 
 - [ ] `hermes curator unpin`
 - [ ] `hermes curator usage`
 
-### `hermes hooks` (5 left of 5)
+### `hermes hooks` (0 left of 5)
 Official: `hermes_cli/subcommands/hooks.py`, `hermes_cli/hooks.py`. Verify: `test_hooks_cli.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes hooks`
-- [ ] `hermes hooks doctor`
-- [ ] `hermes hooks list`
-- [ ] `hermes hooks revoke`
-- [ ] `hermes hooks test`
+- [x] `hermes hooks` — D-05-007..011: testdata/golden/oracle/hooks.json (TestHooksMatchOfficial); SpawnShellHook→proc.Run
+- [x] `hermes hooks doctor` — D-05-007..011: TestHooksMatchOfficial (mtime drift + unallowlisted skip)
+- [x] `hermes hooks list` — D-05-007..011: TestHooksMatchOfficial (consent + drift scrub)
+- [x] `hermes hooks revoke` — D-05-007..011: TestHooksMatchOfficial + TestHooksRevokeRemovesEntry
+- [x] `hermes hooks test` — D-05-007..011: TestHooksMatchOfficial + TestHooksFailClosedVsFailOpen
 
 ### `hermes lsp` (7 left of 7)
 Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
