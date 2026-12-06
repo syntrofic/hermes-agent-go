@@ -1,0 +1,17 @@
+{"cases": [
+ {"name": "status_and_pause",
+  "requests": [
+    {"method": "delegation.status"},
+    {"method": "delegation.status", "params": {}},
+    {"method": "delegation.pause", "params": {}},
+    {"method": "delegation.status"},
+    {"method": "delegation.pause", "params": {"paused": false}},
+    {"method": "delegation.status"},
+    {"method": "delegation.pause", "params": {"paused": true}},
+    {"method": "delegation.status"},
+    {"method": "subagent.steer", "params": {}},
+    {"method": "subagent.steer", "params": {"subagent_id": "x"}},
+    {"method": "subagent.steer", "params": {"subagent_id": "x", "text": "hi"}},
+    {"method": "subagent.steer", "params": {"subagent_id": "x", "text": "hi", "session_id": "missing"}}
+  ]}
+]}
