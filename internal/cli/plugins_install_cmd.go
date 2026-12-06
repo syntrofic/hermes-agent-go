@@ -3,6 +3,7 @@ package cli
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -176,8 +177,30 @@ func cmdPluginsUpdate(c *Ctx) int {
 	} else {
 		richOut(c.Stdout, "[dim]Updating "+name+"...[/dim]")
 	}
-	out, moved, err := plugins.UpdatePlugin(context.Background(), h, name, dir, boolArg(c, "force"))
+	var widenBuf strings.Builder
+	out, moved, err := plugins.UpdatePlugin(context.Background(), h, name, dir, plugins.UpdatePluginOptions{
+		Force:       boolArg(c, "force"),
+		Interactive: stdoutIsTTY(c.Stdout),
+		AskYes:      func(prompt string) bool { return askYes(c, prompt) },
+		WidenLog:    &widenBuf,
+	})
+	if widenBuf.Len() > 0 {
+		for _, line := range strings.Split(strings.TrimSuffix(widenBuf.String(), "\n"), "\n") {
+			switch {
+			case strings.HasPrefix(strings.TrimSpace(line), "The new pin of"):
+				richOut(c.Stdout, "[yellow]"+line+"[/yellow]")
+			case strings.Contains(line, "Non-interactive session: update NOT applied"):
+				richOut(c.Stdout, "[yellow]"+strings.TrimSpace(line)+"[/yellow]")
+			default:
+				fmt.Fprintln(c.Stdout, line)
+			}
+		}
+	}
 	if err != nil {
+		var consent *plugins.ErrRepinConsentRequired
+		if errors.As(err, &consent) {
+			return pluginsFail(c, "[yellow]Update of "+name+" not applied:[/yellow] "+err.Error())
+		}
 		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
 	}
 	if catalog {
