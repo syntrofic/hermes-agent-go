@@ -447,7 +447,7 @@ func TestDispatchP5fTools(t *testing.T) {
 		t.Fatalf("dispatch delegate_task: %s", got)
 	}
 	got := Dispatch("delegate_task", `{"goal":"Fix the tests"}`, env)
-	if got != NotImplementedResult("delegate_task") {
-		t.Fatalf("valid delegate stays not-implemented: %s", got)
+	if asMap(t, got)["error"] != "delegate_task requires a parent agent context." {
+		t.Fatalf("valid delegate without runner: %s", got)
 	}
 }
