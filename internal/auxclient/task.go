@@ -3,10 +3,10 @@
 // api_modes the agent loop already dials (chat_completions,
 // anthropic_messages, codex_responses, gemini native).
 //
-// Full official recovery (transient retries, fallback_chain, pool rotation,
-// MoA) is intentionally iterative — this package lands the shared resolve +
-// call surface that profile describe --auto, curator ReviewRunner, compress,
-// and kanban aux slots need first.
+// CallWithRecovery walks auxiliary.<task>.fallback_chain after a primary
+// failure. Transient retries, parameter rungs, pool rotation, and MoA remain
+// leftover — this package lands resolve + call + chain recovery that profile
+// describe --auto, curator ReviewRunner, compress, and kanban aux slots need.
 package auxclient
 
 import (
@@ -28,7 +28,13 @@ type TaskBlock struct {
 	TimeoutSec      float64
 	ReasoningEffort string
 	ExtraBody       map[string]any
+	FallbackChain   []FallbackEntry
 	Raw             *pyval.Map
+}
+
+// FallbackEntry is one auxiliary.<task>.fallback_chain item.
+type FallbackEntry struct {
+	Provider, Model, BaseURL, APIKey, APIMode string
 }
 
 // LoadTask reads auxiliary.<task> from the deep-merged config (defaults + user).
@@ -71,7 +77,31 @@ func TaskFromConfig(cfg *pyval.Map, task string) TaskBlock {
 			out.ExtraBody[k] = eb.M[k]
 		}
 	}
+	out.FallbackChain = parseFallbackChain(block.M["fallback_chain"])
 	return out
+}
+
+func parseFallbackChain(raw any) []FallbackEntry {
+	switch t := raw.(type) {
+	case []any:
+		out := make([]FallbackEntry, 0, len(t))
+		for _, item := range t {
+			m, ok := item.(*pyval.Map)
+			if !ok || m == nil {
+				continue
+			}
+			out = append(out, FallbackEntry{
+				Provider: strField(m, "provider", ""),
+				Model:    strField(m, "model", ""),
+				BaseURL:  strField(m, "base_url", ""),
+				APIKey:   strField(m, "api_key", ""),
+				APIMode:  strField(m, "api_mode", ""),
+			})
+		}
+		return out
+	default:
+		return nil
+	}
 }
 
 func strField(m *pyval.Map, key, def string) string {
