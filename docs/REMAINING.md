@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 151 | 54 | 205 |
+| G1 | 144 | 61 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| **All** | **582** | **73** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **115**. CLI leaves that still exit 70: **330**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -157,12 +157,11 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (44 left of 49)
+### `hermes kanban` (37 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes kanban`
 - [ ] `hermes kanban archive`
-- [ ] `hermes kanban assign`
 - [ ] `hermes kanban assignees`
 - [ ] `hermes kanban attach`
 - [ ] `hermes kanban attach-rm`
@@ -171,18 +170,13 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [ ] `hermes kanban boards export`
 - [ ] `hermes kanban boards import`
 - [ ] `hermes kanban claim`
-- [ ] `hermes kanban comment`
 - [ ] `hermes kanban complete`
 - [ ] `hermes kanban context`
-- [ ] `hermes kanban create`
 - [ ] `hermes kanban daemon`
 - [ ] `hermes kanban decompose`
 - [ ] `hermes kanban dispatch`
-- [ ] `hermes kanban edit`
 - [ ] `hermes kanban gc`
 - [ ] `hermes kanban heartbeat`
-- [ ] `hermes kanban init`
-- [ ] `hermes kanban link`
 - [ ] `hermes kanban log`
 - [ ] `hermes kanban notify-list`
 - [ ] `hermes kanban notify-subscribe`
@@ -202,13 +196,19 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [ ] `hermes kanban swarm`
 - [ ] `hermes kanban tail`
 - [ ] `hermes kanban unblock`
-- [ ] `hermes kanban unlink`
 - [ ] `hermes kanban watch`
 - [x] `hermes kanban boards create` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rename` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rm` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards set-default-workdir` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards switch` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban init` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban create` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban assign` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban edit` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban comment` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban link` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban unlink` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

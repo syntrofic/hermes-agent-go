@@ -84,7 +84,6 @@ func TestKanbanStillUnimplementedLeaves(t *testing.T) {
 	p11jHome(t)
 	for _, args := range [][]string{
 		{"kanban"},
-		{"kanban", "init"},
 	} {
 		code, so, se := run(args...)
 		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {

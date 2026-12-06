@@ -96,10 +96,10 @@ func TestKanbanListAndLs(t *testing.T) {
 	}
 }
 
-func TestKanbanCreateStillUnimplemented(t *testing.T) {
+func TestKanbanCreateBasic(t *testing.T) {
 	p11lHome(t)
 	code, so, se := run("kanban", "create", "x")
-	if code != 70 || so != "" || !strings.Contains(se, "not implemented yet") {
+	if code != 0 || !strings.Contains(so, "Created ") || se != "" {
 		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
 	}
 }

@@ -57,7 +57,15 @@ pairing approve	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchO
 pairing clear-pending	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing list	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+kanban init	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban create	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban assign	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban edit	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban comment	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban link	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban unlink	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
 acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
 partial profile export (full force-redaction pipeline)	D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
+ Stashed changes
