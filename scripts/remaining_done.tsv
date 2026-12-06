@@ -142,7 +142,7 @@ kanban repair	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanOb
 kanban	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; bare help)
 kanban assignees	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 kanban set-model	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
-kanban daemon	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; deprecation path; --force deferred)
+kanban daemon	D-02-014: testdata/golden/oracle/kanban_daemon_force.json + kanban_leftover_a.json (TestKanbanDaemonForceMatchOfficial / TestKanbanLeftoverAMatchOfficial; --force loop + deprecation)
 kanban notify-list	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 kanban notify-subscribe	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 kanban notify-unsubscribe	D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)

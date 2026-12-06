@@ -432,7 +432,7 @@ func (c *concurrentBuf) String() string {
 }
 
 // runWithInterruptSQL mirrors scripts/oracle_home_cases.py interrupt_wait_for + interrupt_sql:
-// run the CLI concurrently, wait until stdout contains waitFor (or start immediately),
+// run the CLI concurrently, wait until stdout/stderr contains waitFor (or start immediately),
 // apply SQL inserts against HERMES_HOME/kanban.db, then let HERMES_KANBAN_MAX_POLL_TICKS finish.
 func runWithInterruptSQL(t *testing.T, hermesHome string, argv []string, waitFor string, sqls []string) (int, string, string) {
 	t.Helper()
@@ -448,9 +448,9 @@ func runWithInterruptSQL(t *testing.T, hermesHome string, argv []string, waitFor
 		case code := <-done:
 			return code, outB.String(), errB.String()
 		case <-deadline:
-			t.Fatalf("timeout waiting for %q in stdout; got %q", waitFor, outB.String())
+			t.Fatalf("timeout waiting for %q in stdout/stderr; got stdout=%q stderr=%q", waitFor, outB.String(), errB.String())
 		case <-time.After(20 * time.Millisecond):
-			if strings.Contains(outB.String(), waitFor) {
+			if strings.Contains(outB.String(), waitFor) || strings.Contains(errB.String(), waitFor) {
 				ready = true
 			}
 		}
