@@ -241,6 +241,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D231 | P14v (informal long-tail) ports system-prompt section id/format/budget selection + **`StreamHoldingHook`** / HoldsStreamFromRegistrations (fixture only; no register / no manager). |
 | D232 | P14w (informal long-tail) ports **`AdmitPromptSectionText`** skip typography + event emit admission / depth+pending drop warnings (no callable exec / no dispatch). |
 | D233 | P14x (informal long-tail) ports **`HookCallbackKwargs`** signature narrowing + subscribe/remove fixture helpers / telemetry setdefault / emit qualify (no live callables / no dispatch). |
+| D234 | P14y (informal long-tail) ports pre_tool_call fail-closed **block directives** + held-stream transform selection / rewrite pick (fixtures only; no invoke). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -601,3 +602,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported AppendEventSubscription / RemovePluginSubscriptions,
   EventSubscriberMustBeCallable, QualifyPluginEvent. Fixture maps only.
 - Evidence: `TestHookCallbackKwargsNarrowing`, `TestTelemetryAndSubscriptions`.
+
+### D234 — P14y: fail-closed blocks + held_transforms selection (2026-12-06)
+- Ported PreToolCallTimeoutBlockDirective / PolicyErrorBlockDirective /
+  FailClosedBlockOnSkip|Raise; HoldStreamIgnoredWarning /
+  ShouldApplyHoldStream; SelectHeldTransformIDs; FirstHeldTransformRewrite;
+  AsyncHookTimedOutWarning. No live hook invoke / no manager.
+- Evidence: `TestFailClosedBlockDirectives`, `TestHeldStreamSelectionAndRewrite`.
