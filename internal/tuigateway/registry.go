@@ -100,7 +100,6 @@ func HandlerError(rid any, exc string) any {
 
 // PyTypeName is Python type(v).__name__ for a value json.loads produced
 // (HandleLine decodes numbers as json.Number to keep int vs float).
-func HandlerError(rid any, exc string) any { return errResp(rid, -32000, "handler error: "+exc) }
 func PyTypeName(v any) string {
 	switch x := v.(type) {
 	case nil:
