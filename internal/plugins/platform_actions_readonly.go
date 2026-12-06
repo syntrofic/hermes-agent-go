@@ -172,3 +172,45 @@ func PlatformActionAuditLine(pluginID, verb, platform string, ok bool, errCode s
 	return fmt.Sprintf("platform_action plugin=%s verb=%s platform=%s ok=%v%s",
 		pluginID, verb, platform, ok, extra)
 }
+
+// PlatformActionsActionFailedErr is action_failed typography (detail clipped to 512).
+func PlatformActionsActionFailedErr(detail string) map[string]any {
+	if len(detail) > 512 {
+		detail = detail[:512]
+	}
+	return PlatformActionErr("action_failed", detail)
+}
+
+// PlatformActionsProfileUnresolvedErr is adapter_not_registered when profile resolve fails.
+func PlatformActionsProfileUnresolvedErr(platform string) map[string]any {
+	return PlatformActionErr("adapter_not_registered",
+		fmt.Sprintf("no %s adapter is registered (active profile could not be resolved)", platform))
+}
+
+// PlatformActionsNotRoutedErr is adapter_not_registered when shared-bot routing refuses.
+func PlatformActionsNotRoutedErr(platform, chatID, profileName string) map[string]any {
+	return PlatformActionErr("adapter_not_registered",
+		fmt.Sprintf("%s:%s is not routed to profile %s", platform, chatID, profileName))
+}
+
+// PlatformActionsDiscordClientUnavailableErr is discord client's adapter_disconnected.
+func PlatformActionsDiscordClientUnavailableErr() map[string]any {
+	return PlatformActionErr("adapter_disconnected", "discord client unavailable")
+}
+
+// PlatformActionsDiscordIDsMustBeNumericErr is discord invalid_argument for non-numeric ids.
+func PlatformActionsDiscordIDsMustBeNumericErr() map[string]any {
+	return PlatformActionErr("invalid_argument", "discord ids must be numeric")
+}
+
+// PlatformActionAuditFromResult builds the audit line from a result envelope (no I/O).
+func PlatformActionAuditFromResult(pluginID, verb, platform string, result map[string]any) string {
+	ok, _ := result["ok"].(bool)
+	errCode := ""
+	if !ok {
+		if e, ok := result["error"].(string); ok {
+			errCode = e
+		}
+	}
+	return PlatformActionAuditLine(pluginID, verb, platform, ok, errCode)
+}

@@ -268,6 +268,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D258 | P15w (informal long-tail) ports **PlatformActions** gate/envelope + pinned-update/adopt refuse + state-quota typography (no adapter invoke / no pull / no write). |
 | D259 | P15x (informal long-tail) ports **PlanTrustUpdateURL** + **PlanCatalogRepinGate** refuse/success typography (no sidecar write / no clone / no pull / no consent UI). |
 | D260 | P15y (informal long-tail) ports **PlanUpdateAll** skip/movable reason typography + update-all CLI refuse/summary lines (no apply / no pull / no TTY). |
+| D261 | P15z (informal long-tail) ports **PlanUpdateOneOutcome** old..new / not-applied refuse + PlatformActions audit edges (no apply / no adapter invoke). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -888,3 +889,15 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `TestPlanUpdateAllSatisfiedMinHermesIsMovable`, `TestUpdateAllCLITypography`,
   `TestShortUpdateFailureAndSummary`.
 - Next informal continues as **P15z** (not a formal PLAN stage).
+
+### D261 — P15z: update-all outcome detail + PlatformActions audit edges (2026-12-06)
+- Ported CheckUpdatesTableTitle / UpdateAllPlanTableTitle / Summary header / slash update header /
+  FormatUpdateMovedDetail / UpdateOfNotAppliedLine / NotAppliedDetail / no-longer-installed /
+  Blocked/Error/Exception lines / PlanUpdateOneOutcome / FormatUpdateAllOutcomesSummary /
+  UpdateAllAnyFailed / FormatCheckUpdatesEmptyTable (no apply / no pull / no TTY).
+- Ported PlatformActionsActionFailedErr (512 clip) / ProfileUnresolved / NotRouted /
+  Discord client+numeric refuses / PlatformActionAuditFromResult (no adapter invoke / no I/O).
+- Evidence: `TestUpdateAllTitlesAndMovedDetail`, `TestUpdateNotAppliedAndErrorTypography`,
+  `TestPlanUpdateOneOutcome`, `TestFormatUpdateAllOutcomesSummaryAndAnyFailed`,
+  `TestPlatformActionsAuditEdges`.
+- P15 letter sequence ends; next informal continues as **P16a** (not a formal PLAN stage).
