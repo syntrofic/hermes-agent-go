@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "daemon_force_bounded",
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n"
+      },
+      "stderr": true,
+      "scrub": ["pid=[0-9]+"],
+      "watch": [],
+      "steps": [
+        {
+          "argv": ["kanban", "daemon", "--force", "--interval", "0.2"],
+          "env": {"HERMES_KANBAN_MAX_POLL_TICKS": "2"},
+          "interrupt_wait_for": "STANDALONE via --force",
+          "interrupt_after": 0.45
+        },
+        {
+          "argv": ["kanban", "daemon", "--force", "--interval", "0.2", "--verbose"],
+          "env": {"HERMES_KANBAN_MAX_POLL_TICKS": "2"},
+          "interrupt_wait_for": "STANDALONE via --force",
+          "interrupt_after": 0.45
+        },
+        {
+          "argv": ["kanban", "daemon", "--force", "--interval", "0.2", "--pidfile", "<TMP>/u/.hermes/daemon.pid"],
+          "env": {"HERMES_KANBAN_MAX_POLL_TICKS": "1"},
+          "interrupt_wait_for": "STANDALONE via --force",
+          "interrupt_after": 0.35
+        }
+      ]
+    }
+  ]
+}

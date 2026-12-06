@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "name": "empty_dispatch",
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n"
+      },
+      "stderr": true,
+      "watch": [],
+      "steps": [
+        {"argv": ["kanban", "dispatch"]},
+        {"argv": ["kanban", "dispatch", "--json"]},
+        {"argv": ["kanban", "dispatch", "--dry-run"]},
+        {"argv": ["kanban", "dispatch", "--dry-run", "--json"]}
+      ]
+    },
+    {
+      "name": "skip_promote_dry_spawn",
+      "copy": {"_schema.sql": "internal/kanban/schema.sql"},
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n"
+      },
+      "setup": [
+        "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nfor idx in (\n 'CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)',\n 'CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)',\n 'CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)',\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n ('t_disp_unassigned', 'Unassigned Ready', None, None, 'ready', 0, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_disp_ghost', 'Ghost Assignee', None, 'ghost-profile', 'ready', 5, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_disp_ready', 'Spawnable Ready', None, 'default', 'ready', 10, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_disp_todo', 'Promote Me', None, None, 'todo', 0, 'user', now, 'scratch', None, None, 'local-only'),\n]\nfor r in rows:\n    c.execute(\n        'INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,'\n        'workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', r)\nc.commit(); c.close()\nPY"
+      ],
+      "stderr": true,
+      "watch": [
+        "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id",
+        "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id"
+      ],
+      "steps": [
+        {"argv": ["kanban", "dispatch", "--dry-run", "--max", "10"]},
+        {"argv": ["kanban", "dispatch", "--dry-run", "--json", "--max", "10"]},
+        {"argv": ["kanban", "dispatch", "--max", "0"]},
+        {"argv": ["kanban", "dispatch", "--json", "--max", "0"]}
+      ]
+    },
+    {
+      "name": "default_assignee_dry",
+      "copy": {"_schema.sql": "internal/kanban/schema.sql"},
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n  default_assignee: default\n"
+      },
+      "setup": [
+        "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    'INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,'\n    'workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',\n    ('t_disp_fill', 'Fill Default', None, None, 'ready', 0, 'user', now, 'scratch', None, None, 'local-only'))\nc.commit(); c.close()\nPY"
+      ],
+      "stderr": true,
+      "watch": [
+        "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id",
+        "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id"
+      ],
+      "steps": [
+        {"argv": ["kanban", "dispatch", "--dry-run", "--max", "1"]},
+        {"argv": ["kanban", "dispatch", "--dry-run", "--json", "--max", "1"]}
+      ]
+    }
+  ]
+}

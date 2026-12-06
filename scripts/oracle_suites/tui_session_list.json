@@ -1,0 +1,95 @@
+{
+ "cases": [
+  {
+   "name": "list_empty",
+   "requests": [
+    {
+     "method": "session.list"
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "limit": 5
+     }
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "include_hidden": true
+     }
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "title": "nope"
+     }
+    }
+   ]
+  },
+  {
+   "name": "most_recent_empty",
+   "requests": [
+    {
+     "method": "session.most_recent"
+    },
+    {
+     "method": "session.most_recent",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "name": "active_list_empty",
+   "requests": [
+    {
+     "method": "session.active_list"
+    },
+    {
+     "method": "session.active_list",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "name": "list_seeded",
+   "files": {
+    "seed-sessions": "1\n"
+   },
+   "setup": [
+    "/workspace/hermes-go-engineer/oracle/venv/bin/python - <<'PY'\nimport os, sqlite3, sys\nfrom pathlib import Path\nhh = Path(os.environ[\"HERMES_HOME\"])\nsys.path.insert(0, \"/workspace/hermes-go-engineer/par/08/src-hermes\")\nfrom persistence_assembly import open_persistence, profile_scope\nopen_persistence(profile_scope(home=hh), eager=True)\ncon = sqlite3.connect(hh/\"state.db\")\ncon.execute(\"DELETE FROM sessions\")\ncon.execute(\"INSERT INTO sessions (id, source, title, started_at, message_count, last_activity_at, hidden, archived) VALUES ('sess_alpha','cli','Alpha chat',1700000000.0,2,1700000100.0,0,0)\")\ncon.execute(\"INSERT INTO sessions (id, source, title, started_at, message_count, last_activity_at, hidden, archived) VALUES ('sess_hidden','cli','Hidden',1700000200.0,1,1700000300.0,1,0)\")\ncon.execute(\"INSERT INTO sessions (id, source, title, started_at, message_count, last_activity_at, hidden, archived) VALUES ('sess_kanban','kanban','Worker',1700000400.0,0,1700000500.0,0,0)\")\ncon.commit(); con.close()\nprint(\"seeded\")\nPY"
+   ],
+   "requests": [
+    {
+     "method": "session.list"
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "include_hidden": true
+     }
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "limit": 1
+     }
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "title": "Alpha"
+     }
+    },
+    {
+     "method": "session.list",
+     "params": {
+      "title": "Alpha chat"
+     }
+    },
+    {
+     "method": "session.most_recent"
+    }
+   ]
+  }
+ ]
+}

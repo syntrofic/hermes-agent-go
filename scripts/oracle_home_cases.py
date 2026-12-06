@@ -5,7 +5,7 @@ A suite is a JSON file: {"cases": [{"name", "files": {relpath: text}, "steps": [
 "watch": [relpath, ...]}]}. Each case gets HOME=<tmp>/u and HERMES_HOME=<tmp>/u/.hermes, writes
 `files` under HERMES_HOME, runs each step with the official CLI, and records stdout (tmp path
 replaced by <HOME>), exit code, and the watched files after each step (YAML parsed to data;
-missing = null). Optional step keys for long-running poll loops: interrupt_wait_for (stdout
+missing = null). Optional step keys for long-running poll loops: interrupt_wait_for (stdout/stderr
 substring), interrupt_sql (SQLite statements against HERMES_HOME/kanban.db after the wait),
 interrupt_after (seconds to sleep before SIGINT). Pair with env HERMES_KANBAN_MAX_POLL_TICKS for
 Go replay. Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
@@ -153,7 +153,9 @@ for case in suite["cases"]:
                 deadline = time.time() + 60
                 ready = wait_for is None
                 while time.time() < deadline and proc.poll() is None:
-                    if not ready and wait_for and wait_for in "".join(out_chunks):
+                    # Match stdout or stderr (daemon --force banner is on stderr).
+                    combined = "".join(out_chunks) + "".join(err_chunks)
+                    if not ready and wait_for and wait_for in combined:
                         ready = True
                         for q in st.get("interrupt_sql") or []:
                             dbp = os.path.join(hh, "kanban.db")

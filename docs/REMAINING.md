@@ -9,34 +9,34 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 33 | 9 | 42 |
-| G1 | 108 | 97 | 205 |
+| G0 | 24 | 18 | 42 |
+| G1 | 107 | 98 | 205 |
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 134 | 14 | 148 |
+| G4 | 131 | 17 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **489** | **166** | **655** |
+| **All** | **476** | **179** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **191**. CLI leaves that still exit 70: **254**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (9 left of 17)
+### Infrastructure items (6 left of 17)
 
 - [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
 - [ ] **process_manage leftover actions (write/submit/close/…)** — official: `tools/process_registry.py`; Go: `internal/tools/process_manage.go:180` not implemented; verify: `tests/tools/test_process*.py`
-- [ ] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: `internal/tools/patch.go:22` not implemented; verify: `tests/tools/test_patch*.py`
+- [x] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: done (D-01-018, `parseV4APatch` + `applyV4APatch` wired in `Patch`; local FS validate/apply); verify: `tests/tools/test_patch*.py`
 - [ ] **HTTP client with configurable endpoint and mock-server tests** — official: `agent/*, tools/web_tools.py`; Go: provider clients exist; web/vision use mock backends; verify: `tests/tools/test_web*.py`
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
 - [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up; verify: `tests/hermes_cli/test_auth*.py`
 - [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
-- [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
-- [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
+- [x] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred); verify: `tests/tools/test_delegate*.py`
+- [x] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: done (D-01-020, tool_call re-dispatch: MCP + injectable Plugin/Connectors hosts; core/listed still refuse); verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
 - [x] **Cron tick execution (fire jobs, advance schedule)** — official: `cron/scheduler.py`; Go: done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only); verify: `tests/cron/*`
 - [x] **Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)** — official: `hermes_cli/config.py`; Go: done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported); verify: `tests/hermes_cli/test_config*.py`
@@ -44,32 +44,32 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 - [x] **Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)** — official: `hermes_cli/tools_config.py, tools/toolsets.py`; Go: done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported); verify: `tests/hermes_cli/test_tools_config*.py`
 - [x] **Non-loopback serve bind** — official: `hermes_cli/serve*.py`; Go: done (D-01-017, `ShouldRequireAuth` + Listen refuses non-loopback without auth providers; default host 127.0.0.1; tests bind loopback only); verify: `tests/hermes_cli/test_serve*.py`
 
-### Official registry tools Go does not dispatch (24 left of 25)
+### Official registry tools Go does not dispatch (18 left of 25)
 Official: `tools/*.py`. Verify: `tests/tools/`.
 
 - [ ] tool `annotate_preview`
 - [ ] tool `browser_cdp`
 - [ ] tool `browser_dialog`
 - [ ] tool `browser_vault`
-- [ ] tool `clarify`
-- [ ] tool `close_terminal`
+- [x] tool `clarify`
+- [x] tool `close_terminal`
 - [ ] tool `computer_use`
 - [x] tool `cronjob_manage`
 - [ ] tool `desktop_preview`
 - [ ] tool `desktop_project`
 - [ ] tool `drive_preview`
-- [ ] tool `focus_pane`
+- [x] tool `focus_pane`
 - [ ] tool `gui_tour`
 - [ ] tool `image_generate`
 - [ ] tool `react_to_message`
-- [ ] tool `read_terminal`
-- [ ] tool `read_window_below`
+- [x] tool `read_terminal`
+- [x] tool `read_window_below`
 - [ ] tool `session_search`
 - [ ] tool `set_theme`
 - [ ] tool `setup_beat`
 - [ ] tool `show_tip`
 - [ ] tool `text_to_speech`
-- [ ] tool `todo_list`
+- [x] tool `todo_list`
 - [ ] tool `video_analyze`
 - [ ] tool `video_generate`
 
@@ -157,11 +157,10 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (3 left of 49)
+### `hermes kanban` (2 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes kanban decompose`
-- [ ] `hermes kanban dispatch`
 - [ ] `hermes kanban specify`
 - [x] `hermes kanban boards create` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rename` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
@@ -202,13 +201,14 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [x] `hermes kanban` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; bare help)
 - [x] `hermes kanban assignees` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban set-model` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
-- [x] `hermes kanban daemon` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; deprecation path; --force deferred)
+- [x] `hermes kanban daemon` — D-02-014: testdata/golden/oracle/kanban_daemon_force.json + kanban_leftover_a.json (TestKanbanDaemonForceMatchOfficial / TestKanbanLeftoverAMatchOfficial; --force loop + deprecation)
 - [x] `hermes kanban notify-list` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban notify-subscribe` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban notify-unsubscribe` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban swarm` — D-02-011: testdata/golden/oracle/kanban_swarm.json (TestKanbanSwarmMatchOfficial)
 - [x] `hermes kanban tail` — D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
 - [x] `hermes kanban watch` — D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
+- [x] `hermes kanban dispatch` — D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanbanDispatchMatchOfficial; empty/dry-run/skip/promote/default_assignee; real spawn deferred)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -762,7 +762,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (130 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (127 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -827,10 +827,10 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `model.disconnect`
 - [ ] tui `model.options`
 - [ ] tui `model.save_key`
-- [ ] tui `onboarding.set_run`
-- [ ] tui `onboarding.skip`
+- [x] tui `onboarding.set_run` — D-08-009
+- [x] tui `onboarding.skip` — D-08-009 (4001 without live session; start follow-up)
 - [ ] tui `onboarding.start`
-- [ ] tui `onboarding.state`
+- [x] tui `onboarding.state` — D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
 - [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
 - [x] tui `pet.cancel` — D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)

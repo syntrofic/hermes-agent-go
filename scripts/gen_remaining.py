@@ -74,14 +74,14 @@ for item in [
  ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet)", "tests/tools/test_terminal*.py"),
  ("terminal `pty=true`, timeout promotion to background, detached background", "tools/terminal_tool.py", "refused (`internal/tools/terminal.go:52,60,228`)", "tests/tools/test_terminal*.py"),
  ("process_manage leftover actions (write/submit/close/…)", "tools/process_registry.py", "`internal/tools/process_manage.go:180` not implemented", "tests/tools/test_process*.py"),
- ("V4A `patch` mode", "tools/patch_parser.py", "`internal/tools/patch.go:22` not implemented", "tests/tools/test_patch*.py"),
+ ("V4A `patch` mode", "tools/patch_parser.py", "done (D-01-018, `parseV4APatch` + `applyV4APatch` wired in `Patch`; local FS validate/apply)", "tests/tools/test_patch*.py"),
  ("HTTP client with configurable endpoint and mock-server tests", "agent/*, tools/web_tools.py", "provider clients exist; web/vision use mock backends", "tests/tools/test_web*.py"),
  ("Agent loop and model call: chat_completions", "run_agent.py, agent/", "done for oneshot and sequential tool loop (P4)", "tests/agent/*"),
  ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate()", "tests/agent/test_*transport*.py"),
  ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up", "tests/hermes_cli/test_auth*.py"),
  ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`)", "tests/tools/test_mcp*.py"),
- ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
- ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
+ ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred)", "tests/tools/test_delegate*.py"),
+ ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "done (D-01-020, tool_call re-dispatch: MCP + injectable Plugin/Connectors hosts; core/listed still refuse)", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
  ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only)", "tests/cron/*"),
  ("Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)", "hermes_cli/config.py", "done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported)", "tests/hermes_cli/test_config*.py"),
@@ -94,7 +94,10 @@ for item in [
 w("")
 w("### Official registry tools Go does not dispatch")
 w("Official: `tools/*.py`. Verify: `tests/tools/`.\n")
-_done_tools = {"cronjob_manage"}
+_done_tools = {
+    "clarify", "close_terminal", "focus_pane", "read_terminal", "read_window_below", "todo_list",
+    "cronjob_manage",
+}
 for tname in "annotate_preview browser_cdp browser_dialog browser_vault clarify close_terminal computer_use cronjob_manage desktop_preview desktop_project drive_preview focus_pane gui_tour image_generate react_to_message read_terminal read_window_below session_search set_theme setup_beat show_tip text_to_speech todo_list video_analyze video_generate".split():
     mark = "x" if tname in _done_tools else " "
     w(f"- [{mark}] tool `{tname}`")

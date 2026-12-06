@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "state_default",
+      "requests": [
+        {"method": "onboarding.state"},
+        {"method": "onboarding.state", "params": {"assume_fresh": true}},
+        {"method": "onboarding.state", "params": {"assume_fresh": false}}
+      ]
+    },
+    {
+      "name": "state_run_true",
+      "files": {
+        "config.yaml": "onboarding:\n  run: true\n"
+      },
+      "requests": [
+        {"method": "onboarding.state"}
+      ]
+    },
+    {
+      "name": "state_run_false",
+      "files": {
+        "config.yaml": "onboarding:\n  run: false\n"
+      },
+      "requests": [
+        {"method": "onboarding.state"}
+      ]
+    },
+    {
+      "name": "set_run_toggle",
+      "requests": [
+        {"method": "onboarding.set_run", "params": {"run": true}},
+        {"method": "onboarding.state"},
+        {"method": "onboarding.set_run", "params": {"run": false}},
+        {"method": "onboarding.state"}
+      ],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "set_run_bad",
+      "requests": [
+        {"method": "onboarding.set_run", "params": {}},
+        {"method": "onboarding.set_run", "params": {"run": "yes"}}
+      ]
+    },
+    {
+      "name": "state_extra",
+      "requests": [
+        {"method": "onboarding.state", "params": {"x": 1}}
+      ]
+    },
+    {
+      "name": "skip_no_session",
+      "requests": [
+        {"method": "onboarding.skip", "params": {}},
+        {"method": "onboarding.skip", "params": {"session_id": "missing"}}
+      ]
+    }
+  ]
+}
