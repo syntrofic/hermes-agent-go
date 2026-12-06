@@ -1,0 +1,534 @@
+[
+ {
+  "name": "search_official",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/opt/other/zeta <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md",
+   "printf -- '---\\nname: zeta\\ndescription: TESTONLY zeta\\n---\\n\\n# Z\\n' > <TMP>/u/opt/other/zeta/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "search",
+     "hello",
+     "--source",
+     "official",
+     "--limit",
+     "5"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "\nSearching for: hello\n                                      Skills Hub — 1 result(s)                                      \n┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Name        ┃ Description                   ┃ Source   ┃ Trust    ┃ Identifier                   ┃\n┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ hello-skill │ TESTONLY hello skill for      │ official │ official │ official/demo-cat/hello-skil │\n│             │ oracle                        │          │          │ l                            │\n└─────────────┴───────────────────────────────┴──────────┴──────────┴──────────────────────────────┘\nUse: hermes skills inspect <identifier> to preview, hermes skills install <identifier> to install \n(--json for scripting)\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "search_json",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "search",
+     "hello",
+     "--source",
+     "official",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "[\n  {\n    \"name\": \"hello-skill\",\n    \"identifier\": \"official/demo-cat/hello-skill\",\n    \"source\": \"official\",\n    \"trust_level\": \"builtin\",\n    \"description\": \"TESTONLY hello skill for oracle\"\n  }\n]\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "search_none",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "search",
+     "zzznomatch",
+     "--source",
+     "official"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "\nSearching for: zzznomatch\nNo skills found matching your query.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "inspect_official",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "inspect",
+     "official/demo-cat/hello-skill"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "\n╭─────────────────────────────────────── Skill: hello-skill ───────────────────────────────────────╮\n│ Name: hello-skill                                                                                │\n│ Description: TESTONLY hello skill for oracle                                                     │\n│ Source: official                                                                                 │\n│ Trust: official                                                                                  │\n│ Identifier: official/demo-cat/hello-skill                                                        │\n╰──────────────────────────────────────────────────────────────────────────────────────────────────╯\n╭──────────────────────────────────────── SKILL.md Preview ────────────────────────────────────────╮\n│ ---                                                                                              │\n│ name: hello-skill                                                                                │\n│ description: TESTONLY hello skill for oracle                                                     │\n│ ---                                                                                              │\n│                                                                                                  │\n│ # Hello                                                                                          │\n│                                                                                                  │\n│ Say hello.                                                                                       │\n│                                                                                                  │\n╰───────────────────────────── hermes skills install <id> to install ──────────────────────────────╯\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "inspect_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt <TMP>/u/no-bundled"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "inspect",
+     "official/nope"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "Error: Could not find 'official/nope' in any source.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "browse_official",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/opt/other/zeta <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md",
+   "printf -- '---\\nname: zeta\\ndescription: TESTONLY zeta\\n---\\n\\n# Z\\n' > <TMP>/u/opt/other/zeta/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "browse",
+     "--source",
+     "official",
+     "--size",
+     "10"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "\nSkills Hub — Browse — official  (2 skills loaded, page 1/1)\n★ 2 official optional skill(s) from Nous Research\n\n┏━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃    # ┃ Name        ┃ Description            ┃ Source       ┃ Trust      ┃ Identifier             ┃\n┡━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩\n│    1 │ hello-skill │ TESTONLY hello skill   │ official     │ ★ official │ official/demo-cat/hell │\n│      │             │ for oracle             │              │            │ o-skill                │\n│    2 │ zeta        │ TESTONLY zeta          │ official     │ ★ official │ official/other/zeta    │\n└──────┴─────────────┴────────────────────────┴──────────────┴────────────┴────────────────────────┘\nTip: 'hermes skills inspect <identifier>' to preview, 'hermes skills install <identifier>' to \ninstall, 'hermes skills search <query>' to search deeper\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "browse_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/empty-opt <TMP>/u/no-bundled"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "browse",
+     "--source",
+     "official"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/empty-opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "No skills found in the Skills Hub.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "install_official",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "hello-skill-[A-Za-z0-9_]+",
+   "20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:.+\\-]+",
+   "sha256:[0-9a-f]{64}"
+  ],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "tree:skills/demo-cat/hello-skill",
+   "jsonmask:skills/.hub/lock.json|installed_at|updated_at|scanned_at|bundle_hash|content_hash"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "install",
+     "official/demo-cat/hello-skill",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "\nFetching: official/demo-cat/hello-skill\nQuarantined to .hub/quarantine/<SCRUB>/hello-skill\nRunning security scan...\nScan: hello-skill (official/builtin)  Verdict: SAFE\nDecision: ALLOWED — Allowed (builtin source, safe verdict)\nScan provenance: fresh; scanner skills-guard-v16; hash \n<SCRUB>\nSource: official/demo-cat/hello-skill; scanned <SCRUB>; rules: none\nInstalled: demo-cat/hello-skill\nFiles: SKILL.md\n\n",
+    "files": {
+     "tree:skills/demo-cat/hello-skill": [
+      [
+       "SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: hello-skill\ndescription: TESTONLY hello skill for oracle\n---\n\n# Hello\n\nSay hello.\n"
+      ]
+     ],
+     "jsonmask:skills/.hub/lock.json|installed_at|updated_at|scanned_at|bundle_hash|content_hash": {
+      "json": {
+       "version": 1,
+       "installed": {
+        "hello-skill": {
+         "source": "official",
+         "identifier": "official/demo-cat/hello-skill",
+         "trust_level": "builtin",
+         "scan_verdict": "safe",
+         "content_hash": "<MASK>",
+         "install_path": "demo-cat/hello-skill",
+         "files": [
+          "SKILL.md"
+         ],
+         "metadata": {},
+         "scan_provenance": {
+          "bundle_hash": "<MASK>",
+          "scanner_version": "skills-guard-v16",
+          "source": "official",
+          "source_url": "official/demo-cat/hello-skill",
+          "trust_level": "builtin",
+          "verdict": "safe",
+          "findings": [],
+          "rules": [],
+          "scanned_at": "<MASK>",
+          "summary": "hello-skill: clean scan, no threats detected",
+          "fresh": true
+         },
+         "installed_at": "<MASK>",
+         "updated_at": "<MASK>"
+        }
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "install_already",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"hello-skill\": {\n      \"source\": \"official\",\n      \"identifier\": \"official/demo-cat/hello-skill\",\n      \"trust_level\": \"builtin\",\n      \"install_path\": \"demo-cat/hello-skill\",\n      \"content_hash\": \"sha256:deadbeefdeadbeef\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "hello-skill-[A-Za-z0-9_]+",
+   "20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:.+\\-]+",
+   "sha256:[0-9a-f]{64}"
+  ],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md",
+   "mkdir -p skills/demo-cat/hello-skill",
+   "cp <TMP>/u/opt/demo-cat/hello-skill/SKILL.md skills/demo-cat/hello-skill/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "install",
+     "official/demo-cat/hello-skill",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "\nFetching: official/demo-cat/hello-skill\nWarning: 'hello-skill' is already installed at demo-cat/hello-skill\nUse --force to reinstall.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "update_none",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"hello-skill\": {\n      \"source\": \"official\",\n      \"identifier\": \"official/demo-cat/hello-skill\",\n      \"trust_level\": \"builtin\",\n      \"install_path\": \"demo-cat/hello-skill\",\n      \"content_hash\": \"sha256:7180df6b062aabb5\",\n      \"metadata\": {}\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/opt/demo-cat/hello-skill <TMP>/u/no-bundled",
+   "printf -- '---\\nname: hello-skill\\ndescription: TESTONLY hello skill for oracle\\n---\\n\\n# Hello\\n\\nSay hello.\\n' > <TMP>/u/opt/demo-cat/hello-skill/SKILL.md",
+   "mkdir -p skills/demo-cat/hello-skill",
+   "cp <TMP>/u/opt/demo-cat/hello-skill/SKILL.md skills/demo-cat/hello-skill/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "check"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "             Skill Updates             \n┏━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓\n┃ Name        ┃ Source   ┃ Status     ┃\n┡━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩\n│ hello-skill │ official │ up_to_date │\n└─────────────┴──────────┴────────────┘\n0 update(s) available across 1 checked skill(s)\n\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "skills",
+     "update"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_SKILLS": "u/opt",
+     "HERMES_BUNDLED_SKILLS": "u/no-bundled"
+    },
+    "exit": 0,
+    "stdout": "No updates available.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "publish_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "publish",
+     "<TMP>/missing-skill"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Error: No SKILL.md found at <TMP>/missing-skill\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_import_bad_json",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "printf 'not-json' > <TMP>/bad.json"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "import",
+     "<TMP>/bad.json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Invalid JSON in <TMP>/bad.json\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_import_missing_file",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "import",
+     "<TMP>/nope.json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: File not found: <TMP>/nope.json\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_import_empty_skills",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "printf '{\\n  \"hermes_version\": \"0.1.0\",\\n  \"skills\": [],\\n  \"taps\": []\\n}\\n' > <TMP>/snap.json"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/taps.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "import",
+     "<TMP>/snap.json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No skills in snapshot to install.\n\n",
+    "files": {
+     "skills/.hub/taps.json": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "snapshot_import_taps_only",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "printf '{\\n  \"hermes_version\": \"0.1.0\",\\n  \"skills\": [],\\n  \"taps\": [{\"repo\": \"TESTONLY/skills\", \"path\": \"skills/\"}]\\n}\\n' > <TMP>/snap.json"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/taps.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "import",
+     "<TMP>/snap.json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Restored 1 tap(s)\nNo skills in snapshot to install.\n\n",
+    "files": {
+     "skills/.hub/taps.json": {
+      "text": "{\n  \"taps\": [\n    {\n      \"repo\": \"TESTONLY/skills\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

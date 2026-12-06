@@ -9,67 +9,67 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 38 | 4 | 42 |
-| G1 | 150 | 55 | 205 |
-| G2 | 114 | 0 | 114 |
+| G0 | 25 | 17 | 42 |
+| G1 | 106 | 99 | 205 |
+| G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 145 | 3 | 148 |
+| G4 | 131 | 17 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **588** | **67** | **655** |
+| **All** | **476** | **179** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (13 left of 17)
+### Infrastructure items (6 left of 17)
 
-- [ ] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: internal/tools/terminal.go (foreground + tracked background, no PTY); verify: `tests/tools/test_terminal*.py`
+- [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
 - [ ] **process_manage leftover actions (write/submit/close/…)** — official: `tools/process_registry.py`; Go: `internal/tools/process_manage.go:180` not implemented; verify: `tests/tools/test_process*.py`
-- [ ] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: `internal/tools/patch.go:22` not implemented; verify: `tests/tools/test_patch*.py`
+- [x] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: done (D-01-018, `parseV4APatch` + `applyV4APatch` wired in `Patch`; local FS validate/apply); verify: `tests/tools/test_patch*.py`
 - [ ] **HTTP client with configurable endpoint and mock-server tests** — official: `agent/*, tools/web_tools.py`; Go: provider clients exist; web/vision use mock backends; verify: `tests/tools/test_web*.py`
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
-- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: `internal/provider/resolve.go:411` not implemented; verify: `tests/agent/test_*transport*.py`
-- [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: `internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred; verify: `tests/hermes_cli/test_auth*.py`
-- [ ] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: `internal/mcp/url.go:89` not implemented; verify: `tests/tools/test_mcp*.py`
-- [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
-- [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
+- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`
+- [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up; verify: `tests/hermes_cli/test_auth*.py`
+- [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
+- [x] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred); verify: `tests/tools/test_delegate*.py`
+- [x] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: done (D-01-020, tool_call re-dispatch: MCP + injectable Plugin/Connectors hosts; core/listed still refuse); verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
-- [ ] **Cron tick execution (fire jobs, advance schedule)** — official: `cron/scheduler.py`; Go: `internal/cron/tick.go:44` reports due jobs only; verify: `tests/cron/*`
+- [x] **Cron tick execution (fire jobs, advance schedule)** — official: `cron/scheduler.py`; Go: done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only); verify: `tests/cron/*`
 - [x] **Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)** — official: `hermes_cli/config.py`; Go: done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported); verify: `tests/hermes_cli/test_config*.py`
 - [x] **`save_config` default stripping + `_config_version` stamp** — official: `hermes_cli/config.py`; Go: done (D288/D291 full-tree save; D294 ruamel 2/4/2 re-indent, comment columns, number re-emission; YAML 1.1 non-string keys still a gap); verify: `tests/hermes_cli/test_config*.py`
 - [x] **Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)** — official: `hermes_cli/tools_config.py, tools/toolsets.py`; Go: done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported); verify: `tests/hermes_cli/test_tools_config*.py`
-- [ ] **Non-loopback serve bind** — official: `hermes_cli/serve*.py`; Go: refused by design (`internal/server/listen.go:23`); stays loopback-only unless Yuchen decides otherwise; verify: `tests/hermes_cli/test_serve*.py`
+- [x] **Non-loopback serve bind** — official: `hermes_cli/serve*.py`; Go: done (D-01-017, `ShouldRequireAuth` + Listen refuses non-loopback without auth providers; default host 127.0.0.1; tests bind loopback only); verify: `tests/hermes_cli/test_serve*.py`
 
-### Official registry tools Go does not dispatch (25 left of 25)
+### Official registry tools Go does not dispatch (19 left of 25)
 Official: `tools/*.py`. Verify: `tests/tools/`.
 
 - [ ] tool `annotate_preview`
 - [ ] tool `browser_cdp`
 - [ ] tool `browser_dialog`
 - [ ] tool `browser_vault`
-- [ ] tool `clarify`
-- [ ] tool `close_terminal`
+- [x] tool `clarify`
+- [x] tool `close_terminal`
 - [ ] tool `computer_use`
 - [ ] tool `cronjob_manage`
 - [ ] tool `desktop_preview`
 - [ ] tool `desktop_project`
 - [ ] tool `drive_preview`
-- [ ] tool `focus_pane`
+- [x] tool `focus_pane`
 - [ ] tool `gui_tour`
 - [ ] tool `image_generate`
 - [ ] tool `react_to_message`
-- [ ] tool `read_terminal`
-- [ ] tool `read_window_below`
+- [x] tool `read_terminal`
+- [x] tool `read_window_below`
 - [ ] tool `session_search`
 - [ ] tool `set_theme`
 - [ ] tool `setup_beat`
 - [ ] tool `show_tip`
 - [ ] tool `text_to_speech`
-- [ ] tool `todo_list`
+- [x] tool `todo_list`
 - [ ] tool `video_analyze`
 - [ ] tool `video_generate`
 
@@ -157,58 +157,58 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (44 left of 49)
+### `hermes kanban` (2 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes kanban`
-- [ ] `hermes kanban archive`
-- [ ] `hermes kanban assign`
-- [ ] `hermes kanban assignees`
-- [ ] `hermes kanban attach`
-- [ ] `hermes kanban attach-rm`
-- [ ] `hermes kanban attachments`
-- [ ] `hermes kanban block`
-- [ ] `hermes kanban boards export`
-- [ ] `hermes kanban boards import`
-- [ ] `hermes kanban claim`
-- [ ] `hermes kanban comment`
-- [ ] `hermes kanban complete`
-- [ ] `hermes kanban context`
-- [ ] `hermes kanban create`
-- [ ] `hermes kanban daemon`
 - [ ] `hermes kanban decompose`
-- [ ] `hermes kanban dispatch`
-- [ ] `hermes kanban edit`
-- [ ] `hermes kanban gc`
-- [ ] `hermes kanban heartbeat`
-- [ ] `hermes kanban init`
-- [ ] `hermes kanban link`
-- [ ] `hermes kanban log`
-- [ ] `hermes kanban notify-list`
-- [ ] `hermes kanban notify-subscribe`
-- [ ] `hermes kanban notify-unsubscribe`
-- [ ] `hermes kanban promote`
-- [ ] `hermes kanban reassign`
-- [ ] `hermes kanban reclaim`
-- [ ] `hermes kanban reopen-review`
-- [ ] `hermes kanban repair`
-- [ ] `hermes kanban request-changes`
-- [ ] `hermes kanban request-review`
-- [ ] `hermes kanban runs`
-- [ ] `hermes kanban schedule`
-- [ ] `hermes kanban set-model`
 - [ ] `hermes kanban specify`
-- [ ] `hermes kanban stats`
-- [ ] `hermes kanban swarm`
-- [ ] `hermes kanban tail`
-- [ ] `hermes kanban unblock`
-- [ ] `hermes kanban unlink`
-- [ ] `hermes kanban watch`
 - [x] `hermes kanban boards create` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rename` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rm` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards set-default-workdir` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards switch` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban init` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban create` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban assign` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban edit` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban comment` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban link` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban unlink` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban claim` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban heartbeat` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban complete` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban block` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban unblock` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban schedule` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban promote` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban reclaim` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban reassign` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban archive` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban boards export` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+- [x] `hermes kanban boards import` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+- [x] `hermes kanban request-review` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
+- [x] `hermes kanban request-changes` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
+- [x] `hermes kanban reopen-review` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
+- [x] `hermes kanban attach` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+- [x] `hermes kanban attachments` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+- [x] `hermes kanban attach-rm` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+- [x] `hermes kanban stats` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban runs` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban log` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban context` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban gc` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban repair` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; bare help)
+- [x] `hermes kanban assignees` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
+- [x] `hermes kanban set-model` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
+- [x] `hermes kanban daemon` — D-02-014: testdata/golden/oracle/kanban_daemon_force.json + kanban_leftover_a.json (TestKanbanDaemonForceMatchOfficial / TestKanbanLeftoverAMatchOfficial; --force loop + deprecation)
+- [x] `hermes kanban notify-list` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
+- [x] `hermes kanban notify-subscribe` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
+- [x] `hermes kanban notify-unsubscribe` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
+- [x] `hermes kanban swarm` — D-02-011: testdata/golden/oracle/kanban_swarm.json (TestKanbanSwarmMatchOfficial)
+- [x] `hermes kanban tail` — D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
+- [x] `hermes kanban watch` — D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
+- [x] `hermes kanban dispatch` — D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanbanDispatchMatchOfficial; empty/dry-run/skip/promote/default_assignee; real spawn deferred)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -236,10 +236,9 @@ Official: `hermes_cli/subcommands/pause.py`. Verify: —. Go: paths without a ha
 
 - [ ] `hermes pause`
 
-### `hermes profile` (3 left of 16)
+### `hermes profile` (2 left of 16)
 Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Verify: `test_profile_alias_orphan_removal.py`, `test_profile_cleanup_foreign_unit.py`, `test_profile_clone_channels.py`, `test_profile_credential_collisions.py` (+47). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes profile create`
 - [ ] `hermes profile install`
 - [ ] `hermes profile update`
 - [x] `hermes profile` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
@@ -255,6 +254,7 @@ Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Veri
 - [x] `hermes profile delete` — D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 - [x] `hermes profile export` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 - [x] `hermes profile import` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
+- [x] `hermes profile create` — D-00-003: testdata/golden/oracle/profile_create.json (TestProfileCreateMatchOfficial)
 
 ### `hermes project` (12 left of 12)
 Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, `test_projects_cli.py`, `test_projects_db.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (15 left of 16)
+### Partial flags that still exit 70 on registered handlers (14 left of 16)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -397,7 +397,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes acp --setup`
 - [x] partial `hermes acp --setup-browser` — D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp
 - [ ] partial `hermes profile describe --auto`
-- [ ] partial `hermes profile export (full force-redaction pipeline)`
+- [x] partial `hermes profile export (full force-redaction pipeline)` — D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
 - [ ] partial `acp session/set_model live model catalog`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
@@ -499,58 +499,58 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (18 left of 18)
+### `hermes plugins` (4 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes plugins`
-- [ ] `hermes plugins adopt`
-- [ ] `hermes plugins auto-update`
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
-- [ ] `hermes plugins config`
-- [ ] `hermes plugins disable`
 - [ ] `hermes plugins doctor`
-- [ ] `hermes plugins enable`
 - [ ] `hermes plugins idle-tasks`
-- [ ] `hermes plugins install`
-- [ ] `hermes plugins pack`
-- [ ] `hermes plugins pack export`
-- [ ] `hermes plugins pack install`
-- [ ] `hermes plugins pack show`
-- [ ] `hermes plugins remove`
-- [ ] `hermes plugins trust-update-url`
-- [ ] `hermes plugins update`
+- [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
+- [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins auto-update` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins config` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
+- [x] `hermes plugins trust-update-url` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
+- [x] `hermes plugins install` — D-04-005: testdata/golden/oracle/plugins_install.json + plugins_catalog_live.json (TestPluginsInstallMatchOfficial / TestPluginsCatalogLiveMatchOfficial; live catalog + bare-name install)
+- [x] `hermes plugins update` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
+- [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+- [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+- [x] `hermes plugins pack` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; usage refuse)
+- [x] `hermes plugins pack show` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file + HTTPS LoadPack via httpx)
+- [x] `hermes plugins pack export` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial)
+- [x] `hermes plugins pack install` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out via InstallPackPlugins)
 
-### `hermes skills` (27 left of 27)
+### `hermes skills` (0 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes skills`
-- [ ] `hermes skills audit`
-- [ ] `hermes skills browse`
-- [ ] `hermes skills check`
-- [ ] `hermes skills config`
-- [ ] `hermes skills diff`
-- [ ] `hermes skills inspect`
-- [ ] `hermes skills install`
-- [ ] `hermes skills list`
-- [ ] `hermes skills list-modified`
-- [ ] `hermes skills opt-in`
-- [ ] `hermes skills opt-out`
-- [ ] `hermes skills publish`
-- [ ] `hermes skills repair-official`
-- [ ] `hermes skills reset`
-- [ ] `hermes skills search`
-- [ ] `hermes skills snapshot`
-- [ ] `hermes skills snapshot export`
-- [ ] `hermes skills snapshot import`
-- [ ] `hermes skills tap`
-- [ ] `hermes skills tap add`
-- [ ] `hermes skills tap list`
-- [ ] `hermes skills tap remove`
-- [ ] `hermes skills trust`
-- [ ] `hermes skills uninstall`
-- [ ] `hermes skills untrust`
-- [ ] `hermes skills update`
+- [x] `hermes skills` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills trust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills untrust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap add` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap list` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap remove` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills snapshot` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills snapshot export` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills list` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills list-modified` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills diff` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills reset` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills opt-out` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills opt-in` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills repair-official` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills uninstall` — D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
+- [x] `hermes skills audit` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial)
+- [x] `hermes skills config` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial; non-TTY gate; interactive curses UI still stub on TTY)
+- [x] `hermes skills check` — D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
+- [x] `hermes skills browse` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills inspect` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills install` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; official optional offline via HERMES_OPTIONAL_SKILLS)
+- [x] `hermes skills publish` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; missing-path error path; full publish still later)
+- [x] `hermes skills search` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills snapshot import` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; taps-only / empty skills)
+- [x] `hermes skills update` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 
@@ -762,8 +762,8 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
-Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.
+### TUI gateway methods beyond the handshake (141 of 145) (127 left of 141)
+Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
 - [ ] tui `approval.received`
@@ -827,21 +827,21 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `model.disconnect`
 - [ ] tui `model.options`
 - [ ] tui `model.save_key`
-- [ ] tui `onboarding.set_run`
-- [ ] tui `onboarding.skip`
+- [x] tui `onboarding.set_run` — D-08-009
+- [x] tui `onboarding.skip` — D-08-009 (4001 without live session; start follow-up)
 - [ ] tui `onboarding.start`
-- [ ] tui `onboarding.state`
-- [ ] tui `paste.collapse`
+- [x] tui `onboarding.state` — D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
+- [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
-- [ ] tui `pet.cancel`
-- [ ] tui `plugins.catalog.lookup`
+- [x] tui `pet.cancel` — D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+- [x] tui `plugins.catalog.lookup` — D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)
 - [ ] tui `preview.restart`
 - [ ] tui `profiles.create`
-- [ ] tui `project.facts`
+- [x] tui `project.facts` — D-08-006: oracle/tui_project.json (TestOracleTUIProject)
 - [ ] tui `prompt.background`
 - [ ] tui `prompt.btw`
 - [ ] tui `prompt.submit`
-- [ ] tui `request.answer`
+- [x] tui `request.answer` — D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
 - [ ] tui `session.active_list`
 - [ ] tui `session.archive`
 - [ ] tui `session.branch_stored`
@@ -863,8 +863,8 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `session.set_hidden`
 - [ ] tui `session.title`
 - [ ] tui `session.workspace.move`
-- [ ] tui `setup.runtime_check`
-- [ ] tui `setup.status`
+- [x] tui `setup.runtime_check` — D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
+- [x] tui `setup.status` — D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
 - [ ] tui `shared_metrics.desktop_daily`
 - [ ] tui `shared_metrics.desktop_dislike`
 - [ ] tui `shared_metrics.desktop_feature_use`
@@ -878,16 +878,16 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `shared_metrics.update_run`
 - [ ] tui `shell.exec`
 - [ ] tui `slash.exec`
-- [ ] tui `spawn_tree.list`
-- [ ] tui `spawn_tree.load`
-- [ ] tui `spawn_tree.save`
+- [x] tui `spawn_tree.list` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.load` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.save` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 - [ ] tui `subagent.interrupt`
 - [ ] tui `subagent.list`
 - [ ] tui `subagent.roster`
 - [ ] tui `subagent.steer`
 - [ ] tui `subagent.tail`
 - [ ] tui `subscription.preview`
-- [ ] tui `system.battery`
+- [x] tui `system.battery` — D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 - [ ] tui `vault.add`
 - [ ] tui `vault.list`
 - [ ] tui `vault.lock`

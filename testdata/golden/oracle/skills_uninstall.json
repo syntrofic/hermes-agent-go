@@ -1,0 +1,279 @@
+[
+ {
+  "name": "missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "nope",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'nope' is not a hub-installed skill (may be a builtin)\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "cancel",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p skills/demo",
+   "printf -- '---\\nname: demo\\ndescription: D\\n---\\n' > skills/demo/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/lock.json",
+   "tree:skills/demo"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "demo"
+    ],
+    "stdin": "n\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nUninstall 'demo'?\nConfirm [y/N]: Cancelled.\n\n",
+    "files": {
+     "skills/.hub/lock.json": {
+      "text": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n",
+      "mode": "0o644"
+     },
+     "tree:skills/demo": [
+      [
+       "SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: demo\ndescription: D\n---\n"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "ok_yes",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p skills/demo/refs",
+   "printf -- '---\\nname: demo\\ndescription: D\\n---\\n' > skills/demo/SKILL.md",
+   "printf x > skills/demo/refs/a.txt"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/lock.json",
+   "tree:skills/demo"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "demo",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Uninstalled 'demo' from demo\n\n",
+    "files": {
+     "skills/.hub/lock.json": {
+      "text": "{\n  \"version\": 1,\n  \"installed\": {}\n}\n",
+      "mode": "0o644"
+     },
+     "tree:skills/demo": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "nested_ok",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"nested\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"mlops/nested\",\n      \"identifier\": \"TESTONLY/nested\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p skills/mlops/nested",
+   "printf -- '---\\nname: nested\\n---\\n' > skills/mlops/nested/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/lock.json",
+   "tree:skills/mlops/nested",
+   "tree:skills/mlops"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "nested",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Uninstalled 'nested' from mlops/nested\n\n",
+    "files": {
+     "skills/.hub/lock.json": {
+      "text": "{\n  \"version\": 1,\n  \"installed\": {}\n}\n",
+      "mode": "0o644"
+     },
+     "tree:skills/mlops/nested": null,
+     "tree:skills/mlops": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "unsafe_escape",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"evil\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"../evil\",\n      \"identifier\": \"TESTONLY/evil\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "evil",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Refusing to uninstall 'evil': Unsafe install path: ../evil\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "unsafe_mismatch",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"a\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"b\",\n      \"identifier\": \"TESTONLY/a\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "a",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Refusing to uninstall 'a': Unsafe install path: b\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "already_gone_dir",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"ghost\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"ghost\",\n      \"identifier\": \"TESTONLY/ghost\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/lock.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "ghost",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Uninstalled 'ghost' from ghost\n\n",
+    "files": {
+     "skills/.hub/lock.json": {
+      "text": "{\n  \"version\": 1,\n  \"installed\": {}\n}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "confirm_yes",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p skills/demo",
+   "printf -- '---\\nname: demo\\n---\\n' > skills/demo/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/lock.json",
+   "tree:skills/demo"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "uninstall",
+     "demo"
+    ],
+    "stdin": "y\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nUninstall 'demo'?\nConfirm [y/N]: Uninstalled 'demo' from demo\n\n",
+    "files": {
+     "skills/.hub/lock.json": {
+      "text": "{\n  \"version\": 1,\n  \"installed\": {}\n}\n",
+      "mode": "0o644"
+     },
+     "tree:skills/demo": null
+    }
+   }
+  ]
+ }
+]

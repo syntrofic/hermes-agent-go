@@ -5,9 +5,12 @@ A suite is a JSON file: {"cases": [{"name", "files": {relpath: text}, "steps": [
 "watch": [relpath, ...]}]}. Each case gets HOME=<tmp>/u and HERMES_HOME=<tmp>/u/.hermes, writes
 `files` under HERMES_HOME, runs each step with the official CLI, and records stdout (tmp path
 replaced by <HOME>), exit code, and the watched files after each step (YAML parsed to data;
-missing = null). Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
+missing = null). Optional step keys for long-running poll loops: interrupt_wait_for (stdout/stderr
+substring), interrupt_sql (SQLite statements against HERMES_HOME/kanban.db after the wait),
+interrupt_after (seconds to sleep before SIGINT). Pair with env HERMES_KANBAN_MAX_POLL_TICKS for
+Go replay. Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
 """
-import glob, hashlib, json, os, re, shutil, sqlite3, subprocess, sys, tarfile, tempfile
+import glob, hashlib, json, os, re, shutil, sqlite3, subprocess, sys, tarfile, tempfile, time
 from ruamel.yaml import YAML
 _Y = YAML(typ="safe", pure=True)
 
@@ -130,9 +133,62 @@ for case in suite["cases"]:
                    "LANG": "C.UTF-8", "NO_COLOR": "1", "TERM": "dumb", "COLUMNS": "100"}
             env.update(st.get("env", {}))
             argv = [a.replace("<TMP>", tmp) for a in st["argv"]]
-            p = subprocess.run([HERMES, *argv], input=st.get("stdin", ""), capture_output=True,
-                               text=True, env=env, cwd=tmp, timeout=120)
-            rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
+            interrupt_after = st.get("interrupt_after")
+            wait_for = st.get("interrupt_wait_for")  # substring on stdout before arming interrupt
+            if interrupt_after is not None:
+                import signal as _signal, selectors, threading
+                proc = subprocess.Popen([HERMES, *argv], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                       stderr=subprocess.PIPE, text=True, env=env, cwd=tmp, bufsize=1)
+                out_chunks, err_chunks = [], []
+                def _pump(stream, sink):
+                    try:
+                        for line in iter(stream.readline, ""):
+                            sink.append(line)
+                    finally:
+                        try: stream.close()
+                        except Exception: pass
+                t_out = threading.Thread(target=_pump, args=(proc.stdout, out_chunks), daemon=True)
+                t_err = threading.Thread(target=_pump, args=(proc.stderr, err_chunks), daemon=True)
+                t_out.start(); t_err.start()
+                deadline = time.time() + 60
+                ready = wait_for is None
+                while time.time() < deadline and proc.poll() is None:
+                    # Match stdout or stderr (daemon --force banner is on stderr).
+                    combined = "".join(out_chunks) + "".join(err_chunks)
+                    if not ready and wait_for and wait_for in combined:
+                        ready = True
+                        for q in st.get("interrupt_sql") or []:
+                            dbp = os.path.join(hh, "kanban.db")
+                            c = sqlite3.connect(dbp)
+                            c.execute(q)
+                            c.commit(); c.close()
+                        time.sleep(float(interrupt_after))
+                        break
+                    if ready and wait_for is None:
+                        for q in st.get("interrupt_sql") or []:
+                            dbp = os.path.join(hh, "kanban.db")
+                            c = sqlite3.connect(dbp)
+                            c.execute(q)
+                            c.commit(); c.close()
+                        time.sleep(float(interrupt_after))
+                        break
+                    time.sleep(0.05)
+                if proc.poll() is None:
+                    proc.send_signal(_signal.SIGINT)
+                try:
+                    proc.wait(timeout=30)
+                except Exception:
+                    proc.kill(); proc.wait()
+                t_out.join(timeout=2); t_err.join(timeout=2)
+                class _P: pass
+                p = _P(); p.returncode = proc.returncode
+                p.stdout = "".join(out_chunks); p.stderr = "".join(err_chunks)
+            else:
+                p = subprocess.run([HERMES, *argv], input=st.get("stdin", ""), capture_output=True,
+                                   text=True, env=env, cwd=tmp, timeout=120)
+            rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}),
+                   "interrupt_after": interrupt_after, "interrupt_wait_for": wait_for, "interrupt_sql": st.get("interrupt_sql") or [],
+                   "exit": p.returncode,
                    "stdout": scrubbed(p.stdout.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub),
                    "files": _tmp_masked({rel: watched(hh, rel) for rel in case.get("watch", [])}, tmp)}
             if case.get("stderr"):  # opt-in: compare stderr too

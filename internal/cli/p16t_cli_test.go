@@ -8,10 +8,6 @@ import (
 func TestTopLevelMutatorsStayExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
-		{"skills", "update"},
-		{"skills", "install", "TESTONLY/skill"},
-		{"skills", "uninstall", "TESTONLY-skill"},
-		{"skills", "trust"},
 		{"uninstall"},
 		{"uninstall", "--yes"},
 		{"proxy"},

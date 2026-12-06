@@ -1,0 +1,216 @@
+[
+ {
+  "name": "catalog_lookup_shapes",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": null
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "owner/repo"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "https://example.com/x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "Not_Valid!"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "google-meet"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "status": "found",
+      "entry": {
+       "name": "google-meet",
+       "repo": "https://github.com/NousResearch/hermes-official-plugins",
+       "sha": "f814c83d070944b376f16b20379867d64cef3d4b",
+       "subdir": "google-meet",
+       "tier": "official"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "no-such-plugin-zzzz"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "status": "unknown"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "GOOGLE-MEET"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "status": "invalid_name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "  google-meet  "
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "result": {
+      "status": "found",
+      "entry": {
+       "name": "google-meet",
+       "repo": "https://github.com/NousResearch/hermes-official-plugins",
+       "sha": "f814c83d070944b376f16b20379867d64cef3d4b",
+       "subdir": "google-meet",
+       "tier": "official"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "name": "google-meet",
+      "profile": "default"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "result": {
+      "status": "found",
+      "entry": {
+       "name": "google-meet",
+       "repo": "https://github.com/NousResearch/hermes-official-plugins",
+       "sha": "f814c83d070944b376f16b20379867d64cef3d4b",
+       "subdir": "google-meet",
+       "tier": "official"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.catalog.lookup",
+     "params": {
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for plugins.catalog.lookup: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

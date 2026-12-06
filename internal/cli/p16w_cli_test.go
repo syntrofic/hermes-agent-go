@@ -9,10 +9,6 @@ func TestMemoryAndSkillsBrowseSearchStayExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
 		{"memory"},
-		{"skills", "browse"},
-		{"skills", "search", "TESTONLY"},
-		{"skills", "reset", "TESTONLY-skill", "--yes"},
-		{"skills", "list-modified"},
 	} {
 		code, so, se := run(args...)
 		if code == 70 {

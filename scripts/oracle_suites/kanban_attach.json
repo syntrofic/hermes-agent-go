@@ -1,0 +1,95 @@
+{
+ "cases": [
+  {
+   "name": "attach_list_rm",
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,\"\n    \"workspace_kind,completion_contract) VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n    (\"t_att0001\", \"Has Attach\", \"default\", \"ready\", now, \"local-only\"),\n)\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,\"\n    \"workspace_kind,completion_contract) VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n    (\"t_att0002\", \"Empty\", \"default\", \"ready\", now, \"local-only\"),\n)\n# steps run with cwd=<TMP>; HOME=<TMP>/u \u2014 drop files next to home\nroot = pathlib.Path(os.environ[\"HOME\"]).parent\n(root / \"TESTONLY_note.txt\").write_text(\"TESTONLY hello attach\\n\", encoding=\"utf-8\")\n(root / \"TESTONLY_note2.txt\").write_text(\"TESTONLY second\\n\", encoding=\"utf-8\")\nc.commit(); c.close()\nPY"
+   ],
+   "stderr": true,
+   "scrub": [
+    "/workspace/[^\\\"'\\s]+/kanban/attachments/",
+    "[A-Za-z0-9._-]+:\\d+"
+   ],
+   "watch": [
+    "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id",
+    "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id",
+    "kanban/attachments"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "attach",
+      "t_att0001",
+      "TESTONLY_note.txt"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attach",
+      "t_att0001",
+      "TESTONLY_note2.txt",
+      "--name",
+      "renamed.txt",
+      "--author",
+      "alice"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attachments",
+      "t_att0001"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attachments",
+      "t_att0002"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attach-rm",
+      "1"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attachments",
+      "t_att0001"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attach",
+      "t_nope",
+      "TESTONLY_note.txt"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attach-rm",
+      "999"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "attachments",
+      "t_nope"
+     ]
+    }
+   ]
+  }
+ ]
+}

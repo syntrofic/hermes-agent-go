@@ -1,0 +1,335 @@
+{
+ "cases": [
+  {
+   "name": "init_fresh",
+   "watch": [
+    "sql:kanban.db|SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY 1",
+    "sql:kanban.db|SELECT COUNT(*) FROM tasks"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "init"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create_basic_and_options",
+   "scrub": [
+    "t_[0-9a-f]{8}",
+    "\"created_at\": \\d+"
+   ],
+   "watch": [
+    "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id",
+    "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id",
+    "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Alpha Task",
+      "--body",
+      "TESTONLY body A",
+      "--priority",
+      "3"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Beta Triage",
+      "--triage",
+      "--tenant",
+      "acme"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Worktree Task",
+      "--workspace",
+      "worktree:/tmp/testonly-wt",
+      "--branch",
+      "wt/testonly"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Idem One",
+      "--idempotency-key",
+      "TESTONLY-idem-1"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Idem Two Should Reuse",
+      "--idempotency-key",
+      "TESTONLY-idem-1"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "JSON Task",
+      "--json"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Blocked Start",
+      "--initial-status",
+      "blocked"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create_errors",
+   "stderr": true,
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "X",
+      "--body",
+      "a",
+      "--body-file",
+      "/tmp/nope"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "X",
+      "--branch",
+      "x"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "X",
+      "--workspace",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "X",
+      "--workspace",
+      "dir:"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "X",
+      "--max-retries",
+      "0"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "X",
+      "--max-runtime",
+      "bogus"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create_with_assignee_warns",
+   "stderr": true,
+   "scrub": [
+    "t_[0-9a-f]{8}"
+   ],
+   "watch": [
+    "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Assigned",
+      "--assignee",
+      "default"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "assign_edit_comment_link",
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\nc.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nfor idx in (\n \"CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)\",\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n (\"t_aaaa0001\", \"Parent Done\", None, None, \"done\", 0, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0002\", \"Child Ready\", None, None, \"ready\", 1, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0003\", \"Edit Me\", \"old body\", \"old\", \"ready\", 0, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0004\", \"Comment Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0005\", \"Link Child\", None, None, \"ready\", 0, \"user\", now, \"scratch\", \"local-only\"),\n]\nc.executemany(\n \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?)\",\n rows)\nc.commit(); c.close()\nPY"
+   ],
+   "stderr": true,
+   "watch": [
+    "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id",
+    "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2",
+    "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id",
+    "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "assign",
+      "t_aaaa0003",
+      "Default"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "assign",
+      "t_aaaa0003",
+      "none"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "edit",
+      "t_aaaa0003",
+      "--title",
+      "Edited Title",
+      "--body",
+      "new body",
+      "--priority",
+      "9"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "comment",
+      "t_aaaa0004",
+      "hello",
+      "world",
+      "--author",
+      "TESTONLY-author"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "comment",
+      "t_aaaa0004",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "--max-len",
+      "40"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "link",
+      "t_aaaa0001",
+      "t_aaaa0002"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "link",
+      "t_aaaa0003",
+      "t_aaaa0005"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "unlink",
+      "t_aaaa0003",
+      "t_aaaa0005"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "assign",
+      "t_nope",
+      "x"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "edit",
+      "t_aaaa0003"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "link",
+      "t_aaaa0002",
+      "t_aaaa0002"
+     ]
+    },
+    {
+     "argv": [
+      "kanban",
+      "unlink",
+      "t_aaaa0001",
+      "t_aaaa0005"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create_with_parent_todo",
+   "scrub": [
+    "t_[0-9a-f]{8}"
+   ],
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nc.execute(\"INSERT INTO tasks (id,title,status,priority,created_by,created_at,workspace_kind,completion_contract) VALUES ('t_bbbb0001','Open Parent','ready',0,'user',1700000000,'scratch','local-only')\")\nc.commit(); c.close()\nPY"
+   ],
+   "watch": [
+    "sql:kanban.db|SELECT title, status FROM tasks ORDER BY title",
+    "sql:kanban.db|SELECT parent_id FROM task_links ORDER BY 1",
+    "sql:kanban.db|SELECT COUNT(*) FROM task_links",
+    "sql:kanban.db|SELECT kind FROM task_events WHERE kind IN ('created','dependency_wait','linked') ORDER BY id"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "kanban",
+      "create",
+      "Child Of Open",
+      "--parent",
+      "t_bbbb0001"
+     ]
+    }
+   ]
+  }
+ ]
+}

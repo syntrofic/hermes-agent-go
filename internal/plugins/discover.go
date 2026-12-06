@@ -35,11 +35,14 @@ var bundledListSkip = map[string]bool{
 	"model-providers": true, "config_backends": true,
 }
 
-// BundledPluginsDir is official bundled_plugins_dir: HERMES_BUNDLED_PLUGINS
-// only. hermes-agent-go has no in-repo plugins/ default; unset → empty bundled
-// layer (fixtures set the env to a temp tree). Never reads ~/.hermes.
+// BundledPluginsDir is official get_bundled_plugins_dir: HERMES_BUNDLED_PLUGINS when set (an
+// empty value means no bundled layer; fixtures use that), else the official v0.23.6 bundled
+// manifests shipped inside this binary (materializedBundledDir). Never reads ~/.hermes.
 func BundledPluginsDir() string {
-	return strings.TrimSpace(os.Getenv("HERMES_BUNDLED_PLUGINS"))
+	if v, ok := os.LookupEnv("HERMES_BUNDLED_PLUGINS"); ok {
+		return strings.TrimSpace(v)
+	}
+	return materializedBundledDir()
 }
 
 // skippedDir names official is_skipped_plugin_dir: dunder caches, foreign

@@ -29,7 +29,6 @@ PARTIAL_FLAGS = ["sessions browse", "sessions export --format html", "sessions e
     "gateway status --deep", "gateway status --full", "gateway status --system", "acp --setup", "acp --setup-browser", "profile describe --auto",
     "profile export (full force-redaction pipeline)"]
 # Not a CLI flag; tracks the temporary local catalog behind session/set_model (lane 07).
-# Keep this out of PARTIAL_FLAGS so REMAINING does not spell it as `hermes acp session/set_model ...`.
 PARTIAL_NOTES = ["acp session/set_model live model catalog"]
 def group_of(top):
     for g, _, tops in GROUPS:
@@ -73,31 +72,35 @@ w("Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behav
 w("## G0 — Infrastructure (do first)\n")
 w("### Infrastructure items\n")
 for item in [
- ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "internal/tools/terminal.go (foreground + tracked background, no PTY)", "tests/tools/test_terminal*.py"),
+ ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet)", "tests/tools/test_terminal*.py"),
  ("terminal `pty=true`, timeout promotion to background, detached background", "tools/terminal_tool.py", "refused (`internal/tools/terminal.go:52,60,228`)", "tests/tools/test_terminal*.py"),
  ("process_manage leftover actions (write/submit/close/…)", "tools/process_registry.py", "`internal/tools/process_manage.go:180` not implemented", "tests/tools/test_process*.py"),
- ("V4A `patch` mode", "tools/patch_parser.py", "`internal/tools/patch.go:22` not implemented", "tests/tools/test_patch*.py"),
+ ("V4A `patch` mode", "tools/patch_parser.py", "done (D-01-018, `parseV4APatch` + `applyV4APatch` wired in `Patch`; local FS validate/apply)", "tests/tools/test_patch*.py"),
  ("HTTP client with configurable endpoint and mock-server tests", "agent/*, tools/web_tools.py", "provider clients exist; web/vision use mock backends", "tests/tools/test_web*.py"),
  ("Agent loop and model call: chat_completions", "run_agent.py, agent/", "done for oneshot and sequential tool loop (P4)", "tests/agent/*"),
- ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "`internal/provider/resolve.go:411` not implemented", "tests/agent/test_*transport*.py"),
- ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "`internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred", "tests/hermes_cli/test_auth*.py"),
- ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "`internal/mcp/url.go:89` not implemented", "tests/tools/test_mcp*.py"),
- ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
- ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
+ ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate()", "tests/agent/test_*transport*.py"),
+ ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up", "tests/hermes_cli/test_auth*.py"),
+ ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`)", "tests/tools/test_mcp*.py"),
+ ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred)", "tests/tools/test_delegate*.py"),
+ ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "done (D-01-020, tool_call re-dispatch: MCP + injectable Plugin/Connectors hosts; core/listed still refuse)", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
- ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "`internal/cron/tick.go:44` reports due jobs only", "tests/cron/*"),
+ ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only)", "tests/cron/*"),
  ("Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)", "hermes_cli/config.py", "done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported)", "tests/hermes_cli/test_config*.py"),
  ("`save_config` default stripping + `_config_version` stamp", "hermes_cli/config.py", "done (D288/D291 full-tree save; D294 ruamel 2/4/2 re-indent, comment columns, number re-emission; YAML 1.1 non-string keys still a gap)", "tests/hermes_cli/test_config*.py"),
  ("Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)", "hermes_cli/tools_config.py, tools/toolsets.py", "done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported)", "tests/hermes_cli/test_tools_config*.py"),
- ("Non-loopback serve bind", "hermes_cli/serve*.py", "refused by design (`internal/server/listen.go:23`); stays loopback-only unless Yuchen decides otherwise", "tests/hermes_cli/test_serve*.py"),
+ ("Non-loopback serve bind", "hermes_cli/serve*.py", "done (D-01-017, `ShouldRequireAuth` + Listen refuses non-loopback without auth providers; default host 127.0.0.1; tests bind loopback only)", "tests/hermes_cli/test_serve*.py"),
 ]:
     mark = "x" if item[2].startswith("done") else " "
     w(f"- [{mark}] **{item[0]}** — official: `{item[1]}`; Go: {item[2]}; verify: `{item[3]}`")
 w("")
 w("### Official registry tools Go does not dispatch")
 w("Official: `tools/*.py`. Verify: `tests/tools/`.\n")
+_done_tools = {
+    "clarify", "close_terminal", "focus_pane", "read_terminal", "read_window_below", "todo_list",
+}
 for tname in "annotate_preview browser_cdp browser_dialog browser_vault clarify close_terminal computer_use cronjob_manage desktop_preview desktop_project drive_preview focus_pane gui_tour image_generate react_to_message read_terminal read_window_below session_search set_theme setup_beat show_tip text_to_speech todo_list video_analyze video_generate".split():
-    w(f"- [ ] tool `{tname}`")
+    mark = "x" if tname in _done_tools else " "
+    w(f"- [{mark}] tool `{tname}`")
 w("")
 order = ["G1", "G2", "G3", "G6"]
 for g, desc, _ in GROUPS:
@@ -117,7 +120,11 @@ for g, desc, _ in GROUPS:
         w("### Partial flags that still exit 70 on registered handlers")
         w("Go: the handler exists but the named mode returns exit 70.\n")
         for pf in PARTIAL_FLAGS:
-            ev = done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
+            key = f"partial {pf}" if not pf.startswith("partial ") else pf
+            # remaining_done.tsv keys match the checkbox body after the mark:
+            # "partial `hermes acp --setup`" uses key "acp --setup" via PARTIAL_FLAGS
+            # plus prefix "partial hermes " in REMAINING; accept "acp --setup" or "partial hermes acp --setup".
+            ev = done_ev.get(key) or done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
             if ev:
                 w(f"- [x] partial `hermes {pf}` — {ev}")
             else:
@@ -145,10 +152,13 @@ except Exception:
     srcm = set()
 have = {"ping","gateway.capabilities","client.capabilities","client.activity","gateway.ping"}
 rest = sorted(srcm - have)
-w(f"### TUI gateway methods with no Go handler ({len(rest)} of {len(srcm)})")
-w("Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.\n")
+w(f"### TUI gateway methods beyond the handshake ({len(rest)} of {len(srcm)})")
+w("Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.\n")
 for m in rest:
-    w(f"- [ ] tui `{m}`")
+    if f"tui {m}" in done_ev:
+        w(f"- [x] tui `{m}` — {done_ev[f'tui {m}']}")
+    else:
+        w(f"- [ ] tui `{m}`")
 w("")
 w("## G5 — TUI, slash commands, themes, browser\n")
 w("### Full TUI\n")

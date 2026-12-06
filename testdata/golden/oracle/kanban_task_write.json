@@ -1,0 +1,2183 @@
+[
+ {
+  "name": "init_fresh",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "sql:kanban.db|SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY 1",
+   "sql:kanban.db|SELECT COUNT(*) FROM tasks"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "init"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Kanban DB initialized at <HOME>/.hermes/kanban.db\n\nDiscovered 1 profile(s) on disk; any of these can be an --assignee:\n  default\n\nNext step: start the gateway so ready tasks actually get picked up.\n  hermes gateway start\n\nThe gateway hosts an embedded dispatcher that ticks every 60 seconds\nby default (config: kanban.dispatch_interval_seconds). Without a\nrunning gateway, tasks stay in 'ready' forever.\n",
+    "files": {
+     "sql:kanban.db|SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY 1": [
+      [
+       "kanban_notify_subs"
+      ],
+      [
+       "task_attachments"
+      ],
+      [
+       "task_comments"
+      ],
+      [
+       "task_events"
+      ],
+      [
+       "task_links"
+      ],
+      [
+       "task_runs"
+      ],
+      [
+       "tasks"
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks": [
+      [
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_basic_and_options",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "t_[0-9a-f]{8}",
+   "\"created_at\": \\d+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id",
+   "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id",
+   "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Alpha Task",
+     "--body",
+     "TESTONLY body A",
+     "--priority",
+     "3"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (ready, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Beta Triage",
+     "--triage",
+     "--tenant",
+     "acme"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (triage, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ],
+      [
+       "Beta Triage",
+       "triage",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       "acme",
+       "user",
+       "local-only",
+       null,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "triage",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Worktree Task",
+     "--workspace",
+     "worktree:/tmp/testonly-wt",
+     "--branch",
+     "wt/testonly"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (ready, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ],
+      [
+       "Beta Triage",
+       "triage",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       "acme",
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Worktree Task",
+       "ready",
+       null,
+       0,
+       "worktree",
+       "/tmp/testonly-wt",
+       "wt/testonly",
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "triage",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Idem One",
+     "--idempotency-key",
+     "TESTONLY-idem-1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (ready, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ],
+      [
+       "Beta Triage",
+       "triage",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       "acme",
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Idem One",
+       "ready",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       "TESTONLY-idem-1",
+       null
+      ],
+      [
+       "Worktree Task",
+       "ready",
+       null,
+       0,
+       "worktree",
+       "/tmp/testonly-wt",
+       "wt/testonly",
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "triage",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Idem Two Should Reuse",
+     "--idempotency-key",
+     "TESTONLY-idem-1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (ready, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ],
+      [
+       "Beta Triage",
+       "triage",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       "acme",
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Idem One",
+       "ready",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       "TESTONLY-idem-1",
+       null
+      ],
+      [
+       "Worktree Task",
+       "ready",
+       null,
+       0,
+       "worktree",
+       "/tmp/testonly-wt",
+       "wt/testonly",
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "triage",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "JSON Task",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"id\": \"<SCRUB>\",\n  \"title\": \"JSON Task\",\n  \"body\": null,\n  \"assignee\": null,\n  \"status\": \"ready\",\n  \"priority\": 0,\n  \"tenant\": null,\n  \"workspace_kind\": \"scratch\",\n  \"workspace_path\": null,\n  \"branch_name\": null,\n  \"project_id\": null,\n  \"created_by\": \"user\",\n  <SCRUB>,\n  \"started_at\": null,\n  \"completed_at\": null,\n  \"result\": null,\n  \"skills\": [],\n  \"max_runtime_seconds\": null,\n  \"max_retries\": null,\n  \"model_override\": null,\n  \"provider_override\": null,\n  \"session_id\": null,\n  \"workflow_template_id\": null,\n  \"current_step_key\": null,\n  \"completion_contract\": \"local-only\",\n  \"last_failure_error\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ],
+      [
+       "Beta Triage",
+       "triage",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       "acme",
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Idem One",
+       "ready",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       "TESTONLY-idem-1",
+       null
+      ],
+      [
+       "JSON Task",
+       "ready",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Worktree Task",
+       "ready",
+       null,
+       0,
+       "worktree",
+       "/tmp/testonly-wt",
+       "wt/testonly",
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "triage",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Blocked Start",
+     "--initial-status",
+     "blocked"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (blocked, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee, priority, workspace_kind, workspace_path, branch_name, tenant, created_by, completion_contract, idempotency_key, body FROM tasks ORDER BY title, id": [
+      [
+       "Alpha Task",
+       "ready",
+       null,
+       3,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       "TESTONLY body A"
+      ],
+      [
+       "Beta Triage",
+       "triage",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       "acme",
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Blocked Start",
+       "blocked",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Idem One",
+       "ready",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       "TESTONLY-idem-1",
+       null
+      ],
+      [
+       "JSON Task",
+       "ready",
+       null,
+       0,
+       "scratch",
+       null,
+       null,
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ],
+      [
+       "Worktree Task",
+       "ready",
+       null,
+       0,
+       "worktree",
+       "/tmp/testonly-wt",
+       "wt/testonly",
+       null,
+       "user",
+       "local-only",
+       null,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT kind, json_extract(payload,'$.status'), json_extract(payload,'$.assignee') FROM task_events WHERE kind='created' ORDER BY id": [
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "triage",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "ready",
+       null
+      ],
+      [
+       "created",
+       "blocked",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM tasks WHERE idempotency_key='TESTONLY-idem-1'": [
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_errors",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "X",
+     "--body",
+     "a",
+     "--body-file",
+     "/tmp/nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: --body and --body-file are mutually exclusive\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "X",
+     "--branch",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: --branch is only valid with --workspace worktree\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "X",
+     "--workspace",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: unknown --workspace value 'nope': use scratch, worktree, worktree:<path>, or dir:<path>\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "X",
+     "--workspace",
+     "dir:"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: --workspace dir: requires a path after the colon\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "X",
+     "--max-retries",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: --max-retries must be >= 1 (got 0); use 1 to trip on the first failure.\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "X",
+     "--max-runtime",
+     "bogus"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: --max-runtime: malformed duration 'bogus'\n"
+   }
+  ]
+ },
+ {
+  "name": "create_with_assignee_warns",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "t_[0-9a-f]{8}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Assigned",
+     "--assignee",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (ready, assignee=default)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title": [
+      [
+       "Assigned",
+       "ready",
+       "default"
+      ]
+     ]
+    },
+    "stderr": "\n⚠  No gateway is running — the task will sit in 'ready' until you start it. Run:\n    hermes gateway start\nThe gateway hosts an embedded dispatcher (tick interval 60s by default); your task will be picked up on the next tick after the gateway comes up.\n"
+   }
+  ]
+ },
+ {
+  "name": "assign_edit_comment_link",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\nc.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nfor idx in (\n \"CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)\",\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n (\"t_aaaa0001\", \"Parent Done\", None, None, \"done\", 0, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0002\", \"Child Ready\", None, None, \"ready\", 1, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0003\", \"Edit Me\", \"old body\", \"old\", \"ready\", 0, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0004\", \"Comment Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", \"local-only\"),\n (\"t_aaaa0005\", \"Link Child\", None, None, \"ready\", 0, \"user\", now, \"scratch\", \"local-only\"),\n]\nc.executemany(\n \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?)\",\n rows)\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id",
+   "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2",
+   "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "assign",
+     "t_aaaa0003",
+     "Default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Assigned t_aaaa0003 to Default\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edit Me",
+       "ready",
+       "default",
+       0,
+       "old body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "assign",
+     "t_aaaa0003",
+     "none"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Assigned t_aaaa0003 to (unassigned)\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edit Me",
+       "ready",
+       null,
+       0,
+       "old body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "edit",
+     "t_aaaa0003",
+     "--title",
+     "Edited Title",
+     "--body",
+     "new body",
+     "--priority",
+     "9"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Edited t_aaaa0003\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "comment",
+     "t_aaaa0004",
+     "hello",
+     "world",
+     "--author",
+     "TESTONLY-author"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Comment added to t_aaaa0004\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "comment",
+     "t_aaaa0004",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "--max-len",
+     "40"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Comment added to t_aaaa0004\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "link",
+     "t_aaaa0001",
+     "t_aaaa0002"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Linked t_aaaa0001 -> t_aaaa0002\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "link",
+     "t_aaaa0003",
+     "t_aaaa0005"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Linked t_aaaa0003 -> t_aaaa0005\nNote: t_aaaa0005 was ready and is now todo — parent t_aaaa0003 is not done yet. The ready -> running claim re-checks parents, so the child only runs after the parent completes; use `hermes kanban unlink t_aaaa0003 t_aaaa0005` to run it now.\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "todo",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ],
+      [
+       "t_aaaa0003",
+       "t_aaaa0005"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "dependency_wait"
+      ],
+      [
+       "t_aaaa0005",
+       "linked"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "unlink",
+     "t_aaaa0003",
+     "t_aaaa0005"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Unlinked t_aaaa0003 -> t_aaaa0005\n",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "dependency_wait"
+      ],
+      [
+       "t_aaaa0005",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "unlinked"
+      ],
+      [
+       "t_aaaa0005",
+       "promoted"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "assign",
+     "t_nope",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "dependency_wait"
+      ],
+      [
+       "t_aaaa0005",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "unlinked"
+      ],
+      [
+       "t_aaaa0005",
+       "promoted"
+      ]
+     ]
+    },
+    "stderr": "no such task: t_nope\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "edit",
+     "t_aaaa0003"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "dependency_wait"
+      ],
+      [
+       "t_aaaa0005",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "unlinked"
+      ],
+      [
+       "t_aaaa0005",
+       "promoted"
+      ]
+     ]
+    },
+    "stderr": "kanban edit: provide --title, --body, --priority, or --result\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "link",
+     "t_aaaa0002",
+     "t_aaaa0002"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "dependency_wait"
+      ],
+      [
+       "t_aaaa0005",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "unlinked"
+      ],
+      [
+       "t_aaaa0005",
+       "promoted"
+      ]
+     ]
+    },
+    "stderr": "kanban: a task cannot depend on itself\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "unlink",
+     "t_aaaa0001",
+     "t_aaaa0005"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, title, status, assignee, priority, body FROM tasks WHERE id LIKE 't_aaaa%' ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Parent Done",
+       "done",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Child Ready",
+       "ready",
+       null,
+       1,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Edited Title",
+       "ready",
+       null,
+       9,
+       "new body"
+      ],
+      [
+       "t_aaaa0004",
+       "Comment Me",
+       "ready",
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0005",
+       "Link Child",
+       "ready",
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id, child_id FROM task_links ORDER BY 1,2": [
+      [
+       "t_aaaa0001",
+       "t_aaaa0002"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, body FROM task_comments ORDER BY id": [
+      [
+       "t_aaaa0004",
+       "TESTONLY-author",
+       "hello world"
+      ],
+      [
+       "t_aaaa0004",
+       "default",
+       "xxxx\n\n[trimmed to 40 chars by --max-len]"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('assigned','edited','reprioritized','commented','linked','unlinked','dependency_wait','promoted') ORDER BY id": [
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "assigned"
+      ],
+      [
+       "t_aaaa0003",
+       "reprioritized"
+      ],
+      [
+       "t_aaaa0003",
+       "edited"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0004",
+       "commented"
+      ],
+      [
+       "t_aaaa0002",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "dependency_wait"
+      ],
+      [
+       "t_aaaa0005",
+       "linked"
+      ],
+      [
+       "t_aaaa0005",
+       "unlinked"
+      ],
+      [
+       "t_aaaa0005",
+       "promoted"
+      ]
+     ]
+    },
+    "stderr": "No such link: t_aaaa0001 -> t_aaaa0005\n"
+   }
+  ]
+ },
+ {
+  "name": "create_with_parent_todo",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "t_[0-9a-f]{8}"
+  ],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nc.execute(\"INSERT INTO tasks (id,title,status,priority,created_by,created_at,workspace_kind,completion_contract) VALUES ('t_bbbb0001','Open Parent','ready',0,'user',1700000000,'scratch','local-only')\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": false,
+  "watch": [
+   "sql:kanban.db|SELECT title, status FROM tasks ORDER BY title",
+   "sql:kanban.db|SELECT parent_id FROM task_links ORDER BY 1",
+   "sql:kanban.db|SELECT COUNT(*) FROM task_links",
+   "sql:kanban.db|SELECT kind FROM task_events WHERE kind IN ('created','dependency_wait','linked') ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "create",
+     "Child Of Open",
+     "--parent",
+     "t_bbbb0001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created <SCRUB>  (todo, assignee=-)\n",
+    "files": {
+     "sql:kanban.db|SELECT title, status FROM tasks ORDER BY title": [
+      [
+       "Child Of Open",
+       "todo"
+      ],
+      [
+       "Open Parent",
+       "ready"
+      ]
+     ],
+     "sql:kanban.db|SELECT parent_id FROM task_links ORDER BY 1": [
+      [
+       "t_bbbb0001"
+      ]
+     ],
+     "sql:kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban.db|SELECT kind FROM task_events WHERE kind IN ('created','dependency_wait','linked') ORDER BY id": [
+      [
+       "created"
+      ],
+      [
+       "dependency_wait"
+      ]
+     ]
+    }
+   }
+  ]
+ }
+]

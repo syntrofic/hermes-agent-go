@@ -127,6 +127,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		ValidNames: toolNames,
 		State:      tools.NewSessionState(),
 	}
+	toolEnv.SubagentRunner = MakeSubagentRunner(client, toolEnv, resolved.Model, nil)
 	// Official ensure_mcp_discovery_before_agent_build (single_query): start validated
 	// stdio servers, wait up to mcp_single_query_discovery_timeout, stop when this
 	// oneshot returns. HTTP/SSE is never dialed. Failures stay off stdout.

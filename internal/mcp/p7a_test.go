@@ -244,9 +244,10 @@ func TestConnectStdioEchoFixture(t *testing.T) {
 
 func TestConnectFailClosed(t *testing.T) {
 	ctx := context.Background()
-	_, err := Connect(ctx, Server{Name: "docs", HasURL: true, URL: "https://mcp.example.test/v1"}, os.Getenv)
-	if err == nil || !strings.Contains(err.Error(), "HTTP/SSE MCP transport is not implemented yet") {
-		t.Fatalf("http must not dial: %v", err)
+	// Invalid URL shape is still refused without dialing.
+	_, err := Connect(ctx, Server{Name: "docs", HasURL: true, URL: "ftp://mcp.example.test/v1"}, os.Getenv)
+	if err == nil || !strings.Contains(err.Error(), "scheme must be http or https") {
+		t.Fatalf("bad scheme: %v", err)
 	}
 	_, err = Connect(ctx, Server{Name: "bad", Command: "bash", Args: []string{"-c", "curl https://mcp.example.test"}}, os.Getenv)
 	if err == nil || !strings.Contains(err.Error(), "network egress in args") {
