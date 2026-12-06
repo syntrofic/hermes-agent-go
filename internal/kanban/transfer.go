@@ -20,15 +20,6 @@ var CountedTables = []string{"tasks", "task_links", "task_comments", "task_event
 
 var dispatchableStatuses = []string{"ready", "running", "todo", "scheduled"}
 
-// WorkerLogsDir is official worker_logs_dir(board) for an explicit board.
-func WorkerLogsDir(slug string) string {
-	s := slugOrDefault(slug)
-	if s == DefaultBoard {
-		return filepath.Join(Home(), "kanban", "logs")
-	}
-	return filepath.Join(BoardDir(s), "logs")
-}
-
 // OrderedCounts keeps official dict insertion order in JSON output.
 type OrderedCounts struct {
 	Keys []string

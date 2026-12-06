@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
-| G1 | 124 | 81 | 205 |
-| G2 | 84 | 30 | 114 |
+| G1 | 118 | 87 | 205 |
+| G2 | 72 | 42 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **519** | **136** | **655** |
+| **All** | **501** | **154** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **164**. CLI leaves that still exit 70: **281**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **182**. CLI leaves that still exit 70: **263**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -157,25 +157,19 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (19 left of 49)
+### `hermes kanban` (13 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes kanban`
 - [ ] `hermes kanban assignees`
-- [ ] `hermes kanban context`
 - [ ] `hermes kanban daemon`
 - [ ] `hermes kanban decompose`
 - [ ] `hermes kanban dispatch`
-- [ ] `hermes kanban gc`
-- [ ] `hermes kanban log`
 - [ ] `hermes kanban notify-list`
 - [ ] `hermes kanban notify-subscribe`
 - [ ] `hermes kanban notify-unsubscribe`
-- [ ] `hermes kanban repair`
-- [ ] `hermes kanban runs`
 - [ ] `hermes kanban set-model`
 - [ ] `hermes kanban specify`
-- [ ] `hermes kanban stats`
 - [ ] `hermes kanban swarm`
 - [ ] `hermes kanban tail`
 - [ ] `hermes kanban watch`
@@ -209,6 +203,12 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [x] `hermes kanban attach` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 - [x] `hermes kanban attachments` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 - [x] `hermes kanban attach-rm` — D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+- [x] `hermes kanban stats` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban runs` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban log` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban context` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban gc` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+- [x] `hermes kanban repair` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -499,17 +499,13 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (8 left of 18)
+### `hermes plugins` (4 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
 - [ ] `hermes plugins doctor`
 - [ ] `hermes plugins idle-tasks`
-- [ ] `hermes plugins pack`
-- [ ] `hermes plugins pack export`
-- [ ] `hermes plugins pack install`
-- [ ] `hermes plugins pack show`
 - [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
 - [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 - [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
@@ -520,18 +516,14 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins update` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+- [x] `hermes plugins pack` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; usage refuse)
+- [x] `hermes plugins pack show` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file; HTTPS deferred)
+- [x] `hermes plugins pack export` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial)
+- [x] `hermes plugins pack install` — D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
 
-### `hermes skills` (8 left of 27)
+### `hermes skills` (0 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes skills browse`
-- [ ] `hermes skills check`
-- [ ] `hermes skills inspect`
-- [ ] `hermes skills install`
-- [ ] `hermes skills publish`
-- [ ] `hermes skills search`
-- [ ] `hermes skills snapshot import`
-- [ ] `hermes skills update`
 - [x] `hermes skills` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
 - [x] `hermes skills trust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
 - [x] `hermes skills untrust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
@@ -551,6 +543,14 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 - [x] `hermes skills uninstall` — D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
 - [x] `hermes skills audit` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial)
 - [x] `hermes skills config` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial; non-TTY gate; interactive curses UI still stub on TTY)
+- [x] `hermes skills check` — D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
+- [x] `hermes skills browse` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills inspect` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills install` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; official optional offline via HERMES_OPTIONAL_SKILLS)
+- [x] `hermes skills publish` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; missing-path error path; full publish still later)
+- [x] `hermes skills search` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
+- [x] `hermes skills snapshot import` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; taps-only / empty skills)
+- [x] `hermes skills update` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 
