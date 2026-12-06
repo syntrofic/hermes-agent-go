@@ -160,9 +160,8 @@ func listedToolSet(session []string) map[string]bool {
 	return out
 }
 
-// ToolCall enforces official deferral typography. MCP dispatch runs only when
-// env.MCP is set and the name is in that runtime's catalog (stdio or mock).
-// plugin__ and connectors__ stay not-implemented.
+// ToolCall is the deferral bridge (official resolve_underlying_call + re-dispatch).
+// MCP / plugin__ / connectors__ go through injectable hosts; core/listed tools refuse.
 func ToolCall(args map[string]any, env Env) string {
 	entries, errMsg := normalizeToolCallEntries(args)
 	if errMsg != "" {
@@ -177,7 +176,14 @@ func ToolCall(args map[string]any, env Env) string {
 		}
 	}
 	if strings.HasPrefix(entries[0].Name, connectorNamePrefix) {
-		return NotImplementedResult("tool_call")
+		if env.Connectors == nil {
+			return toolCallError("Connector tools are not available in this session. Grant access with manage_connections, then retry with the connectors__ name tool_search returns.")
+		}
+		calls := make([]ConnectorCall, len(entries))
+		for i, e := range entries {
+			calls[i] = ConnectorCall{Name: e.Name, Args: e.Args}
+		}
+		return env.Connectors.CallConnectors(calls)
 	}
 	name := entries[0].Name
 	if env.MCP != nil && strings.HasPrefix(name, "mcp__") {
@@ -185,11 +191,16 @@ func ToolCall(args map[string]any, env Env) string {
 			return result
 		}
 	}
-	// In oneshot, listed session tools and static core tools are not deferrable.
+	if env.Plugin != nil && strings.HasPrefix(name, "plugin__") {
+		if result, ok := env.Plugin.CallPlugin(name, entries[0].Args); ok {
+			return result
+		}
+	}
 	listed := listedToolSet(session)
 	if hermesCoreTools[name] || listed[name] || !isDeferrableName(name, listed) {
 		return toolCallError(notDeferrableError(name, session))
 	}
+	// Deferrable but no host handled it (unknown MCP/plugin name).
 	return toolCallError(notDeferrableError(name, session))
 }
 

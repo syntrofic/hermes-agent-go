@@ -81,7 +81,7 @@ for item in [
  ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up", "tests/hermes_cli/test_auth*.py"),
  ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`)", "tests/tools/test_mcp*.py"),
  ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred)", "tests/tools/test_delegate*.py"),
- ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
+ ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "done (D-01-020, tool_call re-dispatch: MCP + injectable Plugin/Connectors hosts; core/listed still refuse)", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
  ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only)", "tests/cron/*"),
  ("Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)", "hermes_cli/config.py", "done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported)", "tests/hermes_cli/test_config*.py"),
