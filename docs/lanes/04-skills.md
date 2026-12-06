@@ -19,6 +19,13 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
   `internal/skills/bundled` tree (optional without env → empty cache dir + provenance index).
   Shared entrypoint stays `skills.SyncSkills(say func(string)) SyncResult`. Skills PRs that still
   ship env-only stubs must drop them when merging `origin/main` so the symbols are not redefined.
+
+- **D-04-103** (skills sync): Go does not embed the official `skills/` / `optional-skills/` trees.
+  `BundledSkillsDir` / `OptionalSkillsDir` read only `HERMES_BUNDLED_SKILLS` / `HERMES_OPTIONAL_SKILLS`
+  (relative values resolve against cwd); unset means an empty layer. Matches the D148 “no vendored
+  tree” precedent. Lanes that need a default tree (00 profile create, 10 update) should set the env
+  or vendor the trees separately — propose embedding/vendoring (~18MB) to the coordinator if wanted.
+  Shared interface used: `skills.SyncSkills(say func(string)) SyncResult`.
 - **D-04-104** (skills local state): `hermes skills` usage, `trust`/`untrust`, `tap`/`tap add|list|remove`,
   `snapshot` usage + `snapshot export`. Hub state under `skills/.hub/` (lock flock, taps, audit log).
   Project trust writes `skills.trusted_project_dirs` via config save. Oracle: `skills_local.json`.
@@ -33,3 +40,7 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
   (RE2-safe THREAT_PATTERNS subset, format_scan_report / should_allow_install / trust resolve) and
   AST deep-scan empty report; `skills config` non-TTY refuse matches official `_require_tty`.
   Interactive curses checklist for config still stubbed on TTY. Oracle: `skills_audit_config.json`.
+
+- **D-04-108** (`skills check`): offline statuses (`orphaned`, `invalid_install`, empty) match
+  official; live hash compare uses optional `SkillFetcher` (nil → `unavailable`) until hub
+  source adapters are wired. Oracle: `skills_check.json`.

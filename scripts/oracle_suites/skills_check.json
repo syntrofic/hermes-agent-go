@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "steps": [{"argv": ["skills", "check"]}]
+    },
+    {
+      "name": "missing_name",
+      "steps": [{"argv": ["skills", "check", "nope"]}],
+      "files": {
+        "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+      }
+    },
+    {
+      "name": "orphaned",
+      "steps": [{"argv": ["skills", "check"]}],
+      "files": {
+        "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"ghost\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"ghost\",\n      \"identifier\": \"TESTONLY/ghost\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+      }
+    },
+    {
+      "name": "invalid_install",
+      "steps": [{"argv": ["skills", "check"]}],
+      "files": {
+        "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"evil\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"../evil\",\n      \"identifier\": \"TESTONLY/evil\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+      }
+    },
+    {
+      "name": "orphaned_named",
+      "steps": [{"argv": ["skills", "check", "ghost"]}],
+      "files": {
+        "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"ghost\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"ghost\",\n      \"identifier\": \"TESTONLY/ghost\",\n      \"content_hash\": \"abcd\"\n    },\n    \"other\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"other\",\n      \"identifier\": \"TESTONLY/other\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+      }
+    }
+  ]
+}
