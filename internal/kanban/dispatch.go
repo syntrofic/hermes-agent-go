@@ -53,16 +53,18 @@ type RespawnGuard struct {
 
 // DispatchOnceOpts are dispatch_once kwargs used by the CLI.
 type DispatchOnceOpts struct {
-	DryRun                   bool
-	MaxSpawn                 *int
-	MaxInProgress            *int
-	FailureLimit             int
-	DefaultAssignee          *string
-	MaxInProgressPerProfile  *int
-	StaleTimeoutSeconds      int
-	ReconcileOrphans         bool
-	Board                    string
-	DisableReviewDispatch    bool // when true, skip review lane (official default: enabled)
+	DryRun                  bool
+	MaxSpawn                *int
+	MaxInProgress           *int
+	FailureLimit            int
+	DefaultAssignee         *string
+	MaxInProgressPerProfile *int
+	StaleTimeoutSeconds     int
+	ReconcileOrphans        bool
+	Board                   string
+	DisableReviewDispatch   bool // when true, skip review lane (official default: enabled)
+	ClaimTTLSeconds         *int
+	Spawn                   SpawnFn // optional injectable spawn; nil → DefaultSpawnFn / stub / hermes
 }
 
 // DispatchOnce is official dispatch_once (board .dispatch.lock + locked tick).
@@ -391,7 +393,14 @@ func dispatchLaneTask(db *sql.DB, row laneRow, assignee string, res *DispatchRes
 			return false
 		}
 	}
-	// respawn guard deferred to dispatch-b
+	reason, err := CheckRespawnGuard(db, taskID, lane)
+	if err == nil && reason != "" {
+		res.RespawnGuarded = append(res.RespawnGuarded, RespawnGuard{taskID, reason})
+		if !opts.DryRun {
+			_ = AppendEvent(db, taskID, "respawn_guarded", map[string]any{"reason": reason}, nil)
+		}
+		return false
+	}
 	if opts.DryRun {
 		res.Spawned = append(res.Spawned, SpawnedRow{taskID, assignee, ""})
 		if perProfileCap != nil {
@@ -399,13 +408,7 @@ func dispatchLaneTask(db *sql.DB, row laneRow, assignee string, res *DispatchRes
 		}
 		return true
 	}
-	// Real spawn deferred to dispatch-b: claim + workspace + worker.
-	// Without a spawn implementation, leave the ready card for a later PR
-	// rather than falsely claiming a PID. Surface as non-spawn this tick by
-	// not consuming a slot — but that would diverge from official for
-	// non-dry-run. Official would claim and spawn. For dispatch-a oracle we
-	// only exercise dry_run / empty / skip paths.
-	return false
+	return tryDispatchSpawn(db, taskID, assignee, lane, res, opts, perProfileCap, perProfileRunning)
 }
 
 func appendSkippedNonspawnable(db *sql.DB, taskID, assignee string) error {

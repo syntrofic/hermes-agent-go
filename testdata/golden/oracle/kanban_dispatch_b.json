@@ -1,0 +1,67 @@
+[
+ {
+  "name": "respawn_guard_recent_success",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) \"\n    \"VALUES ('t_guard','Done recently','default','ready',0,'user',?,'scratch','local-only')\", (now,))\nc.execute(\n    \"INSERT INTO task_runs (task_id, profile, status, outcome, started_at, ended_at) \"\n    \"VALUES ('t_guard','default','completed','completed',?,?)\", (now-30, now-10))\nc.commit(); c.close()\n# pin now via frozen? harness uses live clock — use ended_at close to real now\nimport time\nreal = int(time.time())\nc = sqlite3.connect(hh / 'kanban.db')\nc.execute('UPDATE task_runs SET started_at=?, ended_at=? WHERE task_id=?', (real-30, real-10, 't_guard'))\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_guard' AND kind='respawn_guarded' ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [\n    {\n      \"task_id\": \"t_guard\",\n      \"reason\": \"recent_success\"\n    }\n  ],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_guard' AND kind='respawn_guarded' ORDER BY id": [
+      [
+       "respawn_guarded"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [\n    {\n      \"task_id\": \"t_guard\",\n      \"reason\": \"recent_success\"\n    }\n  ],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT kind FROM task_events WHERE task_id='t_guard' AND kind='respawn_guarded' ORDER BY id": [
+      [
+       "respawn_guarded"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]
