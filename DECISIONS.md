@@ -283,6 +283,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D273 | P16l (informal long-tail) ports desktop install/remove refuse envelopes + auto-update state fixture (no clone / publish / delete / config write). |
 | D274 | P16m (informal long-tail) ports pack show/install CLI typography + toggle non-TTY admit (no pack install / no toggle write). |
 | D275 | P16n (informal long-tail) ports update-prepare refuses + git-pull autostash outcome typography (no pull / stash / clone). |
+| D276 | P16o (informal long-tail) ports deps-refresh refuses + autostash/publish decline typography (no install / stash / sync_venv). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1065,3 +1066,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestUpdatePrepareRefuseTypography`, `TestPlanUpdatePrepareEarlyRefuse`,
   `TestPlanGitPullPluginOutcome`.
 - Next informal continues as **P16o** (not a formal PLAN stage).
+
+### D276 — P16o: deps-refresh refuses + autostash/publish decline typography (2026-12-06)
+- Ported NodeDependenciesCouldNotBeRefreshedError, UpdateDeclaresNewPythonDepsRefuse /
+  UpdateDeclinedError, PlanRefreshDeclaredDependencies (node/disabled/no-need/unattended/
+  declined/would-consent; no install), AutostashCouldNotStashError,
+  CouldNotDetermineInstalledGitRevisionError, Install/ReinstallDeclinedError,
+  PlanPublishConsentRefuse. No npm/python install / stash / sync_venv / write.
+- Evidence: `TestDepsRefreshRefuseTypography`, `TestPlanRefreshDeclaredDependencies`,
+  `TestAutostashAndPublishConsentTypography`.
+- Next informal continues as **P16p** (not a formal PLAN stage).
