@@ -1,0 +1,259 @@
+{
+ "cases": [
+  {
+   "name": "fresh_defaults",
+   "files": {
+    "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+    ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+    "auth.json": "{\"version\": 1}\n"
+   },
+   "watch": [
+    "profiles",
+    "profiles/coder",
+    "profiles/coder/config.yaml",
+    "profiles/coder/.env",
+    "profiles/coder/profile.yaml",
+    "profiles/coder/SOUL.md",
+    "profiles/coder/auth.json",
+    "profiles/coder/skills",
+    "../.local/bin",
+    "profiles/coder/skills/.bundled_manifest"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "create",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "coder"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "fresh_flags",
+   "files": {},
+   "watch": [
+    "profiles",
+    "profiles/coder",
+    "profiles/coder/config.yaml",
+    "profiles/coder/.env",
+    "profiles/coder/profile.yaml",
+    "profiles/coder/SOUL.md",
+    "profiles/coder/auth.json",
+    "profiles/coder/skills",
+    "../.local/bin",
+    "profiles/coder/skills/.bundled_manifest"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "create",
+      "coder",
+      "--no-skills",
+      "--no-alias",
+      "--description",
+      "Writes code."
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "fresh_isolated_nocreds",
+   "files": {
+    "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+    ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+    "auth.json": "{\"version\": 1}\n"
+   },
+   "watch": [
+    "profiles",
+    "profiles/coder",
+    "profiles/coder/config.yaml",
+    "profiles/coder/.env",
+    "profiles/coder/profile.yaml",
+    "profiles/coder/SOUL.md",
+    "profiles/coder/auth.json",
+    "profiles/coder/skills",
+    "../.local/bin",
+    "profiles/coder/skills/.bundled_manifest",
+    "profiles/two/.env",
+    "profiles/two/config.yaml",
+    "profiles/two/auth.json"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "create",
+      "coder",
+      "--isolated-auth",
+      "--no-skills"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "two",
+      "--no-credentials",
+      "--no-skills"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "clone",
+   "files": {
+    "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+    ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+    "SOUL.md": "custom soul\n",
+    "skills/mine/SKILL.md": "---\nname: mine\n---\n",
+    "memories/MEMORY.md": "m\n"
+   },
+   "watch": [
+    "profiles",
+    "profiles/coder",
+    "profiles/coder/config.yaml",
+    "profiles/coder/.env",
+    "profiles/coder/profile.yaml",
+    "profiles/coder/SOUL.md",
+    "profiles/coder/auth.json",
+    "profiles/coder/skills",
+    "../.local/bin",
+    "profiles/coder/skills/.bundled_manifest",
+    "profiles/coder/memories"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "create",
+      "coder",
+      "--clone"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "clone_all",
+   "files": {
+    "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+    ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+    "SOUL.md": "custom soul\n",
+    "skills/mine/SKILL.md": "---\nname: mine\n---\n",
+    "memories/MEMORY.md": "m\n",
+    "notes/x.txt": "x\n"
+   },
+   "watch": [
+    "profiles",
+    "profiles/coder",
+    "profiles/coder/config.yaml",
+    "profiles/coder/.env",
+    "profiles/coder/profile.yaml",
+    "profiles/coder/SOUL.md",
+    "profiles/coder/auth.json",
+    "profiles/coder/skills",
+    "../.local/bin",
+    "profiles/coder/skills/.bundled_manifest",
+    "profiles/coder/memories",
+    "profiles/coder/notes"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "create",
+      "coder",
+      "--clone-all"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "errors",
+   "files": {},
+   "watch": [
+    "profiles"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "create",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "Bad Name!"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "x",
+      "--no-skills",
+      "--clone"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "x",
+      "--sync-imports"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "x",
+      "--clone-channels"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "x",
+      "--clone-from",
+      "ghost"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "x",
+      "--clone",
+      "--no-credentials"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "create",
+      "hermes"
+     ]
+    }
+   ],
+   "stderr": true
+  }
+ ]
+}

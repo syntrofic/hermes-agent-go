@@ -1,0 +1,820 @@
+[
+ {
+  "name": "fresh_defaults",
+  "files": {
+   "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+   ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+   "auth.json": "{\"version\": 1}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "profiles/coder",
+   "profiles/coder/config.yaml",
+   "profiles/coder/.env",
+   "profiles/coder/profile.yaml",
+   "profiles/coder/SOUL.md",
+   "profiles/coder/auth.json",
+   "profiles/coder/skills",
+   "../.local/bin",
+   "profiles/coder/skills/.bundled_manifest"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "create",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile 'coder' created at <HOME>/.hermes/profiles/coder\n44 bundled skills synced.\nWrapper created: <HOME>/.local/bin/coder\n\n⚠ <HOME>/.local/bin is not in your PATH.\n  Add to your shell config (~/.bashrc or ~/.zshrc):\n    export PATH=\"$HOME/.local/bin:$PATH\"\nCopied API keys from 'default' (bot tokens and allowlists left out).\nLogins and subscriptions are shared with the default profile (--isolated-auth copies them).\n\nNext steps:\n  coder setup              Configure API keys and model\n  coder chat               Start chatting\n  coder gateway start      Start the messaging gateway\n\n  Edit ~/.hermes/profiles/coder/.env for different API keys\n  Edit ~/.hermes/profiles/coder/SOUL.md for different personality\n\n",
+    "files": {
+     "profiles": [
+      "coder"
+     ],
+     "profiles/coder": [
+      ".env",
+      ".env.lock",
+      "SOUL.md",
+      "audio_cache",
+      "backups",
+      "config.yaml",
+      "cron",
+      "home",
+      "hooks",
+      "image_cache",
+      "logs",
+      "memories",
+      "pairing",
+      "plans",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "anthropic/claude-sonnet-4",
+        "provider": "openrouter"
+       },
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/.env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY-or\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": null,
+     "profiles/coder/SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": null,
+     "profiles/coder/skills": [
+      ".bundled_manifest",
+      "apple",
+      "autonomous-ai-agents",
+      "creative",
+      "devops",
+      "email",
+      "media",
+      "note-taking",
+      "productivity",
+      "research",
+      "social-media",
+      "software-development",
+      "web"
+     ],
+     "../.local/bin": [
+      "coder"
+     ],
+     "profiles/coder/skills/.bundled_manifest": {
+      "text": "apple-notes:a969ab89eaf759c3ff421709808f15b6\napple-reminders:b38e5f2558c2842808fe85df10226598\narchitecture-diagram:ca5e216b2014eef4f38f0a488eaf3545\narxiv:1f2aed59cd49092c6dd1dc54272d7ccd\nascii-video:3241aa768bdd9dc923b92e8939373de8\nbaoyu-infographic:8b8c82ea5d373a4dc93d47df5f9833a8\nblocked-page-recovery:846204f76da00a9c199a56086b68dea6\nclaude-code:8038eb0eadd870a89f2ff90c07fe2961\nclaude-design:d2f6dc934eb7df1dd90d3e7216f7cecd\ncodebase-inspection:1775b8518df273a4d671c4afe54696b4\ncodex:4c716449fd88683f8832a682da60ee85\ncompetitor-news-monitor:3a0452873c3c1e6dc0f7391bdb9c5b99\ncomputer-use:f5430c74aa3644b50234fb9737b70444\ndocument-to-action-items:7bb2c30062d373d5c3ef9b8f2958cec6\ndogfood:2992c4a2c35e13fbec54229b1b56e8e7\nemail-inbox-triage:e1a93e160552107366dd009159e5fa1a\nfindmy:7435a65c3e7bd7c162f22db27a1c91a5\ngithub:f811d3283a65ba8a3c1ee64e996f0f59\ngoogle-workspace:75d96f315c94c2336e485cbb5155e790\ngrounded-citations:9f8dccbce4bb98068a07cab4e942a9f5\nhermes-agent:8c9a3a988e22da210263754efd1d8621\nhimalaya:d215ffaa3c1aecbc68a326e45d6927c8\nhumanizer:b3fa12781b41b4008fba21073632e3d0\nimessage:f545da0f5cc64dd9ee1ffd2b7733a11b\nmanim-video:1a7eb916c6f586c2facdae9813c48f6b\nmaps:bd34cac38e29563a1cac4c900fd32bfc\nmeeting-action-items:64b9fc27471b089911636417373f7173\nmicrosoft-office:8d17d6daabe8266729ae8967ef897a53\nobsidian:7db3d16697eabd5881fc4bb04eae0713\np5js:3b046539036de75d6902492cf54b4617\npdf:ce9d71ec80e937897941e686b6b6d7c0\npopular-web-designs:97bc1d97cd8e41810050a74a27522350\nproduct-price-monitor:0f4ee987727a024a6810013acabdbcc5\nrequesting-code-review:a5f1e52435ea08f7251e4353cb54f545\nsdlc-review:4a4be11e979ac444fdc9c277b8500a81\nsimplify-code:d8c912c7bbde4fd4e21630dac5fcbbf5\nsongwriting-and-ai-music:3be4030c70ead6ca8d5db04c7cbcc3b7\nspike:16489d68d54735a6935ea95b05bd497d\nsystematic-debugging:09b23d68c842d5273b02f59223b0b580\nteams-meeting-pipeline:f087b65e4a9aa6624111cda4f3a5b663\ntest-driven-development:d1245a9a2350c1a5295907f41f137e69\nweekly-review-planning:747ec918655fef81e087e166c3e88570\nxurl:bb9c33efe0e1e037061398b7981431a1\nyoutube-content:51a0793b5aaf97ace30e2da603394ef1\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: A profile named 'coder' already exists. Switch to it with `hermes profile use coder`, see all profiles with `hermes profile list`, or choose a different name.\n",
+    "files": {
+     "profiles": [
+      "coder"
+     ],
+     "profiles/coder": [
+      ".env",
+      ".env.lock",
+      "SOUL.md",
+      "audio_cache",
+      "backups",
+      "config.yaml",
+      "cron",
+      "home",
+      "hooks",
+      "image_cache",
+      "logs",
+      "memories",
+      "pairing",
+      "plans",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "anthropic/claude-sonnet-4",
+        "provider": "openrouter"
+       },
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/.env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY-or\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": null,
+     "profiles/coder/SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": null,
+     "profiles/coder/skills": [
+      ".bundled_manifest",
+      "apple",
+      "autonomous-ai-agents",
+      "creative",
+      "devops",
+      "email",
+      "media",
+      "note-taking",
+      "productivity",
+      "research",
+      "social-media",
+      "software-development",
+      "web"
+     ],
+     "../.local/bin": [
+      "coder"
+     ],
+     "profiles/coder/skills/.bundled_manifest": {
+      "text": "apple-notes:a969ab89eaf759c3ff421709808f15b6\napple-reminders:b38e5f2558c2842808fe85df10226598\narchitecture-diagram:ca5e216b2014eef4f38f0a488eaf3545\narxiv:1f2aed59cd49092c6dd1dc54272d7ccd\nascii-video:3241aa768bdd9dc923b92e8939373de8\nbaoyu-infographic:8b8c82ea5d373a4dc93d47df5f9833a8\nblocked-page-recovery:846204f76da00a9c199a56086b68dea6\nclaude-code:8038eb0eadd870a89f2ff90c07fe2961\nclaude-design:d2f6dc934eb7df1dd90d3e7216f7cecd\ncodebase-inspection:1775b8518df273a4d671c4afe54696b4\ncodex:4c716449fd88683f8832a682da60ee85\ncompetitor-news-monitor:3a0452873c3c1e6dc0f7391bdb9c5b99\ncomputer-use:f5430c74aa3644b50234fb9737b70444\ndocument-to-action-items:7bb2c30062d373d5c3ef9b8f2958cec6\ndogfood:2992c4a2c35e13fbec54229b1b56e8e7\nemail-inbox-triage:e1a93e160552107366dd009159e5fa1a\nfindmy:7435a65c3e7bd7c162f22db27a1c91a5\ngithub:f811d3283a65ba8a3c1ee64e996f0f59\ngoogle-workspace:75d96f315c94c2336e485cbb5155e790\ngrounded-citations:9f8dccbce4bb98068a07cab4e942a9f5\nhermes-agent:8c9a3a988e22da210263754efd1d8621\nhimalaya:d215ffaa3c1aecbc68a326e45d6927c8\nhumanizer:b3fa12781b41b4008fba21073632e3d0\nimessage:f545da0f5cc64dd9ee1ffd2b7733a11b\nmanim-video:1a7eb916c6f586c2facdae9813c48f6b\nmaps:bd34cac38e29563a1cac4c900fd32bfc\nmeeting-action-items:64b9fc27471b089911636417373f7173\nmicrosoft-office:8d17d6daabe8266729ae8967ef897a53\nobsidian:7db3d16697eabd5881fc4bb04eae0713\np5js:3b046539036de75d6902492cf54b4617\npdf:ce9d71ec80e937897941e686b6b6d7c0\npopular-web-designs:97bc1d97cd8e41810050a74a27522350\nproduct-price-monitor:0f4ee987727a024a6810013acabdbcc5\nrequesting-code-review:a5f1e52435ea08f7251e4353cb54f545\nsdlc-review:4a4be11e979ac444fdc9c277b8500a81\nsimplify-code:d8c912c7bbde4fd4e21630dac5fcbbf5\nsongwriting-and-ai-music:3be4030c70ead6ca8d5db04c7cbcc3b7\nspike:16489d68d54735a6935ea95b05bd497d\nsystematic-debugging:09b23d68c842d5273b02f59223b0b580\nteams-meeting-pipeline:f087b65e4a9aa6624111cda4f3a5b663\ntest-driven-development:d1245a9a2350c1a5295907f41f137e69\nweekly-review-planning:747ec918655fef81e087e166c3e88570\nxurl:bb9c33efe0e1e037061398b7981431a1\nyoutube-content:51a0793b5aaf97ace30e2da603394ef1\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "fresh_flags",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "profiles/coder",
+   "profiles/coder/config.yaml",
+   "profiles/coder/.env",
+   "profiles/coder/profile.yaml",
+   "profiles/coder/SOUL.md",
+   "profiles/coder/auth.json",
+   "profiles/coder/skills",
+   "../.local/bin",
+   "profiles/coder/skills/.bundled_manifest"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "create",
+     "coder",
+     "--no-skills",
+     "--no-alias",
+     "--description",
+     "Writes code."
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile 'coder' created at <HOME>/.hermes/profiles/coder\nNo bundled skills seeded (--no-skills). Delete .no-bundled-skills in the profile to opt back in.\nLogins and subscriptions are shared with the default profile (--isolated-auth copies them).\n\nNext steps:\n  coder setup              Configure API keys and model\n  coder chat               Start chatting\n  coder gateway start      Start the messaging gateway\n\n  ⚠ This profile has no API keys yet. Run 'coder setup' first,\n    or it will inherit keys from your shell environment.\n  Edit ~/.hermes/profiles/coder/SOUL.md to customize personality\n\n",
+    "files": {
+     "profiles": [
+      "coder"
+     ],
+     "profiles/coder": [
+      ".env",
+      ".no-bundled-skills",
+      "SOUL.md",
+      "cron",
+      "home",
+      "logs",
+      "memories",
+      "plans",
+      "profile.yaml",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": null,
+     "profiles/coder/.env": {
+      "text": "# Per-profile secrets for this Hermes profile.\n# API keys and tokens set here override the shell environment.\n# Behavioral settings belong in config.yaml, not here.\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": {
+      "yaml": {
+       "description": "Writes code.",
+       "description_auto": false
+      },
+      "raw": "description: Writes code.\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/coder/SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": null,
+     "profiles/coder/skills": [
+      ".bundled_manifest",
+      "autonomous-ai-agents"
+     ],
+     "../.local/bin": null,
+     "profiles/coder/skills/.bundled_manifest": {
+      "text": "hermes-agent:8c9a3a988e22da210263754efd1d8621\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "fresh_isolated_nocreds",
+  "files": {
+   "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+   ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+   "auth.json": "{\"version\": 1}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "profiles/coder",
+   "profiles/coder/config.yaml",
+   "profiles/coder/.env",
+   "profiles/coder/profile.yaml",
+   "profiles/coder/SOUL.md",
+   "profiles/coder/auth.json",
+   "profiles/coder/skills",
+   "../.local/bin",
+   "profiles/coder/skills/.bundled_manifest",
+   "profiles/two/.env",
+   "profiles/two/config.yaml",
+   "profiles/two/auth.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "create",
+     "coder",
+     "--isolated-auth",
+     "--no-skills"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile 'coder' created at <HOME>/.hermes/profiles/coder\nNo bundled skills seeded (--no-skills). Delete .no-bundled-skills in the profile to opt back in.\nWrapper created: <HOME>/.local/bin/coder\n\n⚠ <HOME>/.local/bin is not in your PATH.\n  Add to your shell config (~/.bashrc or ~/.zshrc):\n    export PATH=\"$HOME/.local/bin:$PATH\"\nCopied API keys from 'default' (bot tokens and allowlists left out).\nCopied logins from 'default' (single-use OAuth logins are still read from the default profile).\n\nNext steps:\n  coder setup              Configure API keys and model\n  coder chat               Start chatting\n  coder gateway start      Start the messaging gateway\n\n  Edit ~/.hermes/profiles/coder/.env for different API keys\n  Edit ~/.hermes/profiles/coder/SOUL.md for different personality\n\n",
+    "files": {
+     "profiles": [
+      "coder"
+     ],
+     "profiles/coder": [
+      ".env",
+      ".env.lock",
+      ".no-bundled-skills",
+      "SOUL.md",
+      "audio_cache",
+      "auth.json",
+      "backups",
+      "config.yaml",
+      "cron",
+      "home",
+      "hooks",
+      "image_cache",
+      "logs",
+      "memories",
+      "pairing",
+      "plans",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "anthropic/claude-sonnet-4",
+        "provider": "openrouter"
+       },
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/.env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY-or\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": null,
+     "profiles/coder/SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": {
+      "text": "{\"version\": 1}\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/skills": [
+      ".bundled_manifest",
+      "autonomous-ai-agents"
+     ],
+     "../.local/bin": [
+      "coder"
+     ],
+     "profiles/coder/skills/.bundled_manifest": {
+      "text": "hermes-agent:8c9a3a988e22da210263754efd1d8621\n",
+      "mode": "0o644"
+     },
+     "profiles/two/.env": null,
+     "profiles/two/config.yaml": null,
+     "profiles/two/auth.json": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "two",
+     "--no-credentials",
+     "--no-skills"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile 'two' created at <HOME>/.hermes/profiles/two\nNo bundled skills seeded (--no-skills). Delete .no-bundled-skills in the profile to opt back in.\nWrapper created: <HOME>/.local/bin/two\n\n⚠ <HOME>/.local/bin is not in your PATH.\n  Add to your shell config (~/.bashrc or ~/.zshrc):\n    export PATH=\"$HOME/.local/bin:$PATH\"\nLogins and subscriptions are shared with the default profile.\n\nNext steps:\n  two setup              Configure API keys and model\n  two chat               Start chatting\n  two gateway start      Start the messaging gateway\n\n  ⚠ This profile has no API keys yet. Run 'two setup' first,\n    or it will inherit keys from your shell environment.\n  Edit ~/.hermes/profiles/two/SOUL.md to customize personality\n\n",
+    "files": {
+     "profiles": [
+      "coder",
+      "two"
+     ],
+     "profiles/coder": [
+      ".env",
+      ".env.lock",
+      ".no-bundled-skills",
+      "SOUL.md",
+      "audio_cache",
+      "auth.json",
+      "backups",
+      "config.yaml",
+      "cron",
+      "home",
+      "hooks",
+      "image_cache",
+      "logs",
+      "memories",
+      "pairing",
+      "plans",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "anthropic/claude-sonnet-4",
+        "provider": "openrouter"
+       },
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/.env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY-or\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": null,
+     "profiles/coder/SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": {
+      "text": "{\"version\": 1}\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/skills": [
+      ".bundled_manifest",
+      "autonomous-ai-agents"
+     ],
+     "../.local/bin": [
+      "coder",
+      "two"
+     ],
+     "profiles/coder/skills/.bundled_manifest": {
+      "text": "hermes-agent:8c9a3a988e22da210263754efd1d8621\n",
+      "mode": "0o644"
+     },
+     "profiles/two/.env": {
+      "text": "# Per-profile secrets for this Hermes profile.\n# API keys and tokens set here override the shell environment.\n# Behavioral settings belong in config.yaml, not here.\n",
+      "mode": "0o600"
+     },
+     "profiles/two/config.yaml": null,
+     "profiles/two/auth.json": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "clone",
+  "files": {
+   "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+   ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+   "SOUL.md": "custom soul\n",
+   "skills/mine/SKILL.md": "---\nname: mine\n---\n",
+   "memories/MEMORY.md": "m\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "profiles/coder",
+   "profiles/coder/config.yaml",
+   "profiles/coder/.env",
+   "profiles/coder/profile.yaml",
+   "profiles/coder/SOUL.md",
+   "profiles/coder/auth.json",
+   "profiles/coder/skills",
+   "../.local/bin",
+   "profiles/coder/skills/.bundled_manifest",
+   "profiles/coder/memories"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "create",
+     "coder",
+     "--clone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile 'coder' created at <HOME>/.hermes/profiles/coder\nCloned config, .env, SOUL.md, and skills from default.\nMessaging channels were NOT cloned (telegram): a copied bot token or allowlist would make two gateways fight over one bot.\n  Configure this profile's own bots:  hermes -p coder setup   (or the dashboard Messaging page)\n  To copy the source's channels anyway:  hermes profile create coder --clone --clone-channels\nWrapper created: <HOME>/.local/bin/coder\n\n⚠ <HOME>/.local/bin is not in your PATH.\n  Add to your shell config (~/.bashrc or ~/.zshrc):\n    export PATH=\"$HOME/.local/bin:$PATH\"\nLogins and subscriptions are shared with the default profile (--isolated-auth copies them).\n\nNext steps:\n  coder setup              Configure API keys and model\n  coder chat               Start chatting\n  coder gateway start      Start the messaging gateway\n\n  Edit ~/.hermes/profiles/coder/.env for different API keys\n  Edit ~/.hermes/profiles/coder/SOUL.md for different personality\n\n",
+    "files": {
+     "profiles": [
+      "coder"
+     ],
+     "profiles/coder": [
+      ".env",
+      ".env.lock",
+      "SOUL.md",
+      "audio_cache",
+      "backups",
+      "config.yaml",
+      "cron",
+      "home",
+      "hooks",
+      "image_cache",
+      "logs",
+      "memories",
+      "pairing",
+      "plans",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "anthropic/claude-sonnet-4",
+        "provider": "openrouter"
+       },
+       "memory": {
+        "provider": "holographic"
+       },
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\nmemory:\n  provider: holographic\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/.env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY-or\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": null,
+     "profiles/coder/SOUL.md": {
+      "text": "custom soul\n",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": null,
+     "profiles/coder/skills": [
+      "mine"
+     ],
+     "../.local/bin": [
+      "coder"
+     ],
+     "profiles/coder/skills/.bundled_manifest": null,
+     "profiles/coder/memories": [
+      "MEMORY.md"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "clone_all",
+  "files": {
+   "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\ntelegram:\n  allowed_users: ['1']\nmemory:\n  provider: holographic\n",
+   ".env": "OPENROUTER_API_KEY=TESTONLY-or\nTELEGRAM_BOT_TOKEN=TESTONLY-tg\n",
+   "SOUL.md": "custom soul\n",
+   "skills/mine/SKILL.md": "---\nname: mine\n---\n",
+   "memories/MEMORY.md": "m\n",
+   "notes/x.txt": "x\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "profiles/coder",
+   "profiles/coder/config.yaml",
+   "profiles/coder/.env",
+   "profiles/coder/profile.yaml",
+   "profiles/coder/SOUL.md",
+   "profiles/coder/auth.json",
+   "profiles/coder/skills",
+   "../.local/bin",
+   "profiles/coder/skills/.bundled_manifest",
+   "profiles/coder/memories",
+   "profiles/coder/notes"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "create",
+     "coder",
+     "--clone-all"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile 'coder' created at <HOME>/.hermes/profiles/coder\nFull copy from default (excluding session history, cron jobs, backups, and snapshots).\nMessaging channels were NOT cloned (telegram): a copied bot token or allowlist would make two gateways fight over one bot.\n  Configure this profile's own bots:  hermes -p coder setup   (or the dashboard Messaging page)\n  To copy the source's channels anyway:  hermes profile create coder --clone-all --clone-channels\nWrapper created: <HOME>/.local/bin/coder\n\n⚠ <HOME>/.local/bin is not in your PATH.\n  Add to your shell config (~/.bashrc or ~/.zshrc):\n    export PATH=\"$HOME/.local/bin:$PATH\"\nLogins and subscriptions are shared with the default profile (--isolated-auth copies them).\n\nNext steps:\n  coder setup              Configure API keys and model\n  coder chat               Start chatting\n  coder gateway start      Start the messaging gateway\n\n  Edit ~/.hermes/profiles/coder/.env for different API keys\n  Edit ~/.hermes/profiles/coder/SOUL.md for different personality\n\n",
+    "files": {
+     "profiles": [
+      "coder"
+     ],
+     "profiles/coder": [
+      ".env",
+      "SOUL.md",
+      "audio_cache",
+      "backups",
+      "cache",
+      "config.yaml",
+      "cron",
+      "home",
+      "hooks",
+      "image_cache",
+      "installs",
+      "logs",
+      "memories",
+      "notes",
+      "pairing",
+      "plans",
+      "sessions",
+      "skills",
+      "skins",
+      "workspace"
+     ],
+     "profiles/coder/config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "anthropic/claude-sonnet-4",
+        "provider": "openrouter"
+       },
+       "memory": {
+        "provider": "holographic"
+       }
+      },
+      "raw": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\nmemory:\n  provider: holographic\n",
+      "mode": "0o640"
+     },
+     "profiles/coder/.env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY-or\n",
+      "mode": "0o600"
+     },
+     "profiles/coder/profile.yaml": null,
+     "profiles/coder/SOUL.md": {
+      "text": "custom soul\n",
+      "mode": "0o644"
+     },
+     "profiles/coder/auth.json": null,
+     "profiles/coder/skills": [
+      "mine"
+     ],
+     "../.local/bin": [
+      "coder"
+     ],
+     "profiles/coder/skills/.bundled_manifest": null,
+     "profiles/coder/memories": [
+      "MEMORY.md"
+     ],
+     "profiles/coder/notes": [
+      "x.txt"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "errors",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "create",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot create a profile named 'default' — it is the built-in profile (~/.hermes).\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "Bad Name!"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'bad name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "x",
+     "--no-skills",
+     "--clone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: --no-skills is mutually exclusive with --clone / --clone-from / --clone-all (cloning explicitly copies skills from the source profile).\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "x",
+     "--sync-imports"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: --sync-imports requires --clone or --clone-from (there is no import manifest to carry over without a source profile).\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "x",
+     "--clone-channels"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: --clone-channels only applies to a clone (--clone, --clone-from or --clone-all).\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "x",
+     "--clone-from",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Source profile 'ghost' does not exist at <HOME>/.hermes/profiles/ghost\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "x",
+     "--clone",
+     "--no-credentials"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "profiles": null
+    },
+    "stderr": "Error: --no-credentials cannot be combined with --clone / --clone-from / --clone-all (a clone copies the source's keys); create without cloning instead.\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "create",
+     "hermes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile name 'hermes' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

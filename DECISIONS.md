@@ -1327,3 +1327,19 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Known gap: `RedactSensitiveTextForce` is still the P5 subset (prefix tokens, Bearer, PEM, JWT). The official force pipeline (`agent/redact.py` plus 15 helper modules: ENV/YAML/JSON assignments, CLI flags, connection strings, URL credentials, …) is not ported. `scripts/oracle_suites/profile_archive_redact.json` records the official output for assignment-shaped secrets. Its replay test lands with that port, tracked as partial `profile export (full force-redaction pipeline)`.
 - Harness: `tar:<glob>` watches (member name/type/mode/linkname/content, sha256 for binary), `tree:<rel>` watches (recursive kind/mode/content|link), and `<TMP>` substitution in argv/setup/stdout so paths outside the home can be checked.
 - Evidence: `TestProfileExportImportMatchOfficial` (6 cases, 30 steps: a round trip with links/binary/envelopes/credential exclusion, an outside link refused on import, the default allow-list, managed paths, errors, and 14 malformed or edge-case archives).
+
+## D310 — `pyval.YAMLDump`: ruamel double-quoted folding and quote-style choice (2026-12-07)
+- Ports ruamel `Emitter.write_double_quoted` (allow_unicode, best_width 80): `ESCAPE_REPLACEMENTS` (`\a \b \v \f \e \N \_ \L \P`), `\xXX`/`\uXXXX`/`\UXXXXXXXX` for non-printables, and the fold before a space or after an escape. The fold has the backslash continuation rule: none when the next word holds no quotes and the next line does not start with a space. Escapes now follow ruamel's printable ranges, where Go's `unicode.IsPrint` treated U+00A0 as non-printable.
+- Ports the style choice from `analyze_scalar` + `choose_scalar_style`. Special characters, `space_break` and `break_space` force double quotes. A quoted scalar holding `'` or `\n` is double-quoted. Bare Unicode line breaks (`\x85`, `\u2028`, `\u2029`) stay single-quoted and are written as the break char plus the indent (`write_line_break(br)` + `write_indent`).
+- Evidence: `TestYAMLDoubleQuotedMatchesOfficial`, 1,800 strings (600 random mixes × map/nested/sequence) recorded from official `hermes_yaml.safe_dump` by `scripts/gen_yaml_dq_corpus.py`, 1,800/1,800 identical.
+- The remaining YAML writer gap is still D294's YAML 1.1 non-string mapping keys.
+
+## D311 — `profile create`: official cases recorded, port planned (2026-12-07)
+- `scripts/oracle_suites/profile_create.json` → `testdata/golden/oracle/profile_create.json` (6 cases: fresh defaults, `--no-skills --no-alias --description`, `--isolated-auth` / `--no-credentials`, `--clone`, `--clone-all`, 8 refusals). There is no replay test yet; the handler still exits 70.
+- What the port needs, in order:
+  1. The bundled skills tree plus `tools/skills_sync.sync_skills` (`.bundled_manifest` `name:md5`; 44 skills on a fresh profile, essentials only with `.no-bundled-skills`). The Go binary has to carry the official `skills/` tree (3.9 MB) the way the Python install does.
+  2. `create_profile`: staging + publish, `_bootstrap_profile_dir`, `finish_profile_layout`, `_clone_all_into` with its exclude tables (already dumped in `profile_tables.json`), and `strip_channel_settings`.
+  3. `mirror_launch_credentials`: `.env` copy over the placeholder stub with channel keys stripped, the `auth.json` share/copy, the single-use OAuth grant strip, and voice sections.
+  4. `inherit_launch_model`: `normalize_main_model_assignment` and endpoint seeds. This step also writes `config.yaml` through `save_config` and runs `ensure_hermes_home` for the new profile (`backups/`, `.env.lock`, …).
+  5. The receipt printout.
+- `default_plugins.ensure_defaults` (catalog fetch + installs) belongs to the G2 plugin manager. Until then a Go create records it as an explicit warning, never a silent skip.
