@@ -9,3 +9,5 @@ memory reset	D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemo
 fallback list	D289: testdata/golden/oracle/fallback.json (TestFallbackMatchOfficial)
 fallback remove	D289: testdata/golden/oracle/fallback.json (non-TTY cancel path recorded; TTY uses numbered fallback)
 fallback clear	D289: testdata/golden/oracle/fallback.json (TestFallbackMatchOfficial)
+moa list	D292: testdata/golden/oracle/moa.json (TestMoaMatchOfficial)
+moa delete	D292: testdata/golden/oracle/moa.json (TestMoaMatchOfficial)

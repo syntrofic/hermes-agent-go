@@ -119,3 +119,4 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 
 func TestMemoryOffResetMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "memory.json") }
 func TestFallbackMatchOfficial(t *testing.T)       { replayOracleHomeSuite(t, "fallback.json") }
+func TestMoaMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "moa.json") }

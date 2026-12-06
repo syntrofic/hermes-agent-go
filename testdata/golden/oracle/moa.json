@@ -597,5 +597,183 @@
     }
    }
   ]
+ },
+ {
+  "name": "rm_alias_unknown",
+  "files": {
+   "config.yaml": "moa:\n  presets:\n    a: {}\n    b: {}\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "rm",
+     "a"
+    ],
+    "stdin": "",
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "presets": {
+         "a": {},
+         "b": {}
+        }
+       }
+      },
+      "raw": "moa:\n  presets:\n    a: {}\n    b: {}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "delete_with_coercions",
+  "files": {
+   "config.yaml": "moa:\n  privacy_filter: yes\n  save_traces: true\n  presets:\n    a:\n      reference_models:\n        - {provider: p1, model: m1, reasoning_effort: {effort: deep}}\n        - {provider: p2, model: m2, reasoning_effort: false, enabled: 0}\n      aggregator_temperature: '1_0'\n      reference_timeout: -3\n      fanout: {mode: every_n, n: '3.0'}\n      degraded_reference_policy: SILENT\n    b:\n      reference_timeout: 45\n      fanout: every_n:1\n      enabled: maybe\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "moa",
+     "delete",
+     "a"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Deleted MoA preset: a\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "privacy_filter": "full",
+        "presets": {
+         "b": {
+          "reference_timeout": 45,
+          "fanout": "per_iteration",
+          "enabled": true,
+          "reference_models": [
+           {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "enabled": true
+           },
+           {
+            "provider": "openrouter",
+            "model": "deepseek/deepseek-v4-pro",
+            "enabled": true
+           }
+          ],
+          "aggregator": {
+           "provider": "openrouter",
+           "model": "anthropic/claude-opus-4.8"
+          },
+          "degraded_reference_policy": "loud"
+         }
+        },
+        "default_preset": "b",
+        "reference_models": [
+         {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+         },
+         {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+         }
+        ],
+        "aggregator": {
+         "provider": "openrouter",
+         "model": "anthropic/claude-opus-4.8"
+        },
+        "reference_timeout": 45.0,
+        "degraded_reference_policy": "loud",
+        "fanout": "per_iteration",
+        "enabled": true
+       },
+       "_config_version": 56
+      },
+      "raw": "moa:\n  privacy_filter: full\n  presets:\n    b:\n      reference_timeout: 45\n      fanout: per_iteration\n      enabled: true\n      reference_models:\n        - provider: openai-codex\n          model: gpt-6.1-sol\n          enabled: true\n        - provider: openrouter\n          model: deepseek/deepseek-v4-pro\n          enabled: true\n      aggregator:\n        provider: openrouter\n        model: anthropic/claude-opus-4.8\n      degraded_reference_policy: loud\n  default_preset: b\n  reference_models:\n    - provider: openai-codex\n      model: gpt-6.1-sol\n      enabled: true\n    - provider: openrouter\n      model: deepseek/deepseek-v4-pro\n      enabled: true\n  aggregator:\n    provider: openrouter\n    model: anthropic/claude-opus-4.8\n  reference_timeout: 45.0\n  degraded_reference_policy: loud\n  fanout: per_iteration\n  enabled: true\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "moa"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Mixture of Agents presets\nDefault: b\nActive in config: (off)\n\n* b\n  Reference models (advise once per user turn by default):\n    1. openai-codex:gpt-6.1-sol\n    2. openrouter:deepseek/deepseek-v4-pro\n  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "moa": {
+        "privacy_filter": "full",
+        "presets": {
+         "b": {
+          "reference_timeout": 45,
+          "fanout": "per_iteration",
+          "enabled": true,
+          "reference_models": [
+           {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "enabled": true
+           },
+           {
+            "provider": "openrouter",
+            "model": "deepseek/deepseek-v4-pro",
+            "enabled": true
+           }
+          ],
+          "aggregator": {
+           "provider": "openrouter",
+           "model": "anthropic/claude-opus-4.8"
+          },
+          "degraded_reference_policy": "loud"
+         }
+        },
+        "default_preset": "b",
+        "reference_models": [
+         {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+         },
+         {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+         }
+        ],
+        "aggregator": {
+         "provider": "openrouter",
+         "model": "anthropic/claude-opus-4.8"
+        },
+        "reference_timeout": 45.0,
+        "degraded_reference_policy": "loud",
+        "fanout": "per_iteration",
+        "enabled": true
+       },
+       "_config_version": 56
+      },
+      "raw": "moa:\n  privacy_filter: full\n  presets:\n    b:\n      reference_timeout: 45\n      fanout: per_iteration\n      enabled: true\n      reference_models:\n        - provider: openai-codex\n          model: gpt-6.1-sol\n          enabled: true\n        - provider: openrouter\n          model: deepseek/deepseek-v4-pro\n          enabled: true\n      aggregator:\n        provider: openrouter\n        model: anthropic/claude-opus-4.8\n      degraded_reference_policy: loud\n  default_preset: b\n  reference_models:\n    - provider: openai-codex\n      model: gpt-6.1-sol\n      enabled: true\n    - provider: openrouter\n      model: deepseek/deepseek-v4-pro\n      enabled: true\n  aggregator:\n    provider: openrouter\n    model: anthropic/claude-opus-4.8\n  reference_timeout: 45.0\n  degraded_reference_policy: loud\n  fanout: per_iteration\n  enabled: true\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
  }
 ]

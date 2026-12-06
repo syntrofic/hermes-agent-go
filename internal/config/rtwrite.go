@@ -121,6 +121,7 @@ func stripComments(n *yaml.Node) *yaml.Node {
 type rtEdit struct {
 	start, end int
 	text       string
+	seq        int
 }
 
 type rtw struct {
@@ -150,15 +151,25 @@ func newRTW(src string) *rtw {
 }
 
 func (w *rtw) edit(start, end int, text string) {
-	w.edits = append(w.edits, rtEdit{start, end, text})
+	w.edits = append(w.edits, rtEdit{start: start, end: end, text: text})
 }
 
 func (w *rtw) apply() string {
-	sort.SliceStable(w.edits, func(i, j int) bool {
-		if w.edits[i].start != w.edits[j].start {
-			return w.edits[i].start > w.edits[j].start
+	// Apply back to front. At one offset a removal goes first, then insertions in reverse
+	// creation order, so an insertion created earlier (a nested mapping's new keys) ends up
+	// before one created later (its parent's new keys).
+	for i := range w.edits {
+		w.edits[i].seq = i
+	}
+	sort.Slice(w.edits, func(i, j int) bool {
+		a, b := w.edits[i], w.edits[j]
+		if a.start != b.start {
+			return a.start > b.start
 		}
-		return w.edits[i].end > w.edits[j].end
+		if a.end != b.end {
+			return a.end > b.end
+		}
+		return a.seq > b.seq
 	})
 	out := w.src
 	for _, e := range w.edits {

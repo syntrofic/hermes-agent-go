@@ -7,6 +7,7 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 - G1 sessions mutators (D287): `sessions rename|pin|unpin|pinned|stats|delete` write state.db like official v0.23.6; 28 official-recorded cases in `TestSessionsMutatorsMatchOfficial`.
 - G1 memory off/reset (D288): oracle-recorded parity in `TestMemoryOffResetMatchOfficial`; G0 `ensure_hermes_home` bootstrap and save_config default stripping.
 - G1 fallback list/remove/clear (D289): 15 official-recorded cases in `TestFallbackMatchOfficial`.
+- G1 moa list/delete (D292); G0 official save_config + round-trip writer (D291).
 
 ## Phase progress
 | Phase | State |

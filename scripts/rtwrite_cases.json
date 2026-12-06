@@ -720,5 +720,23 @@
     "non_interactive_local_changes": "stash"
    }
   }
+ },
+ {
+  "name": "nested_and_root_append_at_eof",
+  "src": "moa:\n  presets:\n    a: 1\n",
+  "state": {
+   "moa": {
+    "presets": {
+     "a": 1,
+     "b": {
+      "x": [
+       1
+      ]
+     }
+    },
+    "d": "e"
+   },
+   "_config_version": 56
+  }
  }
 ]
