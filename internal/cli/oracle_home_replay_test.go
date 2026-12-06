@@ -394,3 +394,7 @@ func TestSkillsLocalStateMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, 
 func TestSkillsBundledOpsMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_bundled.json") }
 func TestSkillsUninstallMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_uninstall.json") }
 func TestSkillsAuditConfigMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_audit_config.json") }
+
+func TestProfileExportRedactMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "profile_archive_redact.json")
+}

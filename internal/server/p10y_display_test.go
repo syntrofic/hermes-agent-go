@@ -181,7 +181,7 @@ func TestCommentaryStripFenceRedactTypography(t *testing.T) {
 	if commentaryHas(msgs[3], "TESTONLY-commentary-token") {
 		t.Fatal("commentary redact typography")
 	}
-	if !commentaryHas(msgs[3], "Authorization: Bearer ***") {
+	if !commentaryHas(msgs[3], "Authorization: Bearer TESTON...oken") {
 		t.Fatal("commentary redact typography")
 	}
 

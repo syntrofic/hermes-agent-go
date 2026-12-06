@@ -22,7 +22,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
-	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	"github.com/syntrofic/hermes-agent-go/internal/redact"
 )
 
 // Official profile_cmd._profile_export / _profile_import over profiles.export_profile /
@@ -293,7 +293,7 @@ func scrubExportSecrets(staged string) {
 			return nil
 		}
 		text := strings.TrimPrefix(string(raw), "\ufeff")
-		red := tools.RedactSensitiveTextForce(maskSecretEnvelopes(text))
+		red := redact.Force(maskSecretEnvelopes(text))
 		if red == text {
 			return nil
 		}
