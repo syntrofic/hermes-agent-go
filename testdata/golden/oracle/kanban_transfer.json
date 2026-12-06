@@ -1,0 +1,2089 @@
+[
+ {
+  "name": "export_import_roundtrip",
+  "files": {
+   "kanban/boards/proj/board.json": "{\n  \"slug\": \"proj\",\n  \"name\": \"Project X\",\n  \"description\": \"TESTONLY desc\",\n  \"icon\": \"P\",\n  \"color\": \"#123456\",\n  \"default_workdir\": \"/tmp/testonly-wd\",\n  \"project_id\": \"p_1\",\n  \"created_at\": 1700000000,\n  \"archived\": false\n}\n",
+   "kanban/boards/proj/attachments/t_aaaa0001/spec.txt": "hello",
+   "kanban/boards/proj/logs/t_aaaa0001.log": "log line\n"
+  },
+  "sql": {
+   "kanban/boards/proj/kanban.db": [
+    "CREATE TABLE IF NOT EXISTS tasks (\n    id                   TEXT PRIMARY KEY,\n    title                TEXT NOT NULL,\n    body                 TEXT,\n    assignee             TEXT,\n    status               TEXT NOT NULL,\n    priority             INTEGER DEFAULT 0,\n    created_by           TEXT,\n    created_at           INTEGER NOT NULL,\n    started_at           INTEGER,\n    completed_at         INTEGER,\n    workspace_kind       TEXT NOT NULL DEFAULT 'scratch',\n    workspace_path       TEXT,\n    branch_name          TEXT,\n    project_id           TEXT,\n    claim_lock           TEXT,\n    claim_expires        INTEGER,\n    tenant               TEXT,\n    result               TEXT,\n    idempotency_key      TEXT,\n    consecutive_failures INTEGER NOT NULL DEFAULT 0,\n    worker_pid           INTEGER,\n    worker_started_at    INTEGER,\n    last_failure_error   TEXT,\n    max_runtime_seconds  INTEGER,\n    last_heartbeat_at    INTEGER,\n    current_run_id       INTEGER,\n    workflow_template_id TEXT,\n    current_step_key     TEXT,\n    skills               TEXT,\n    model_override       TEXT,\n    provider_override    TEXT,\n    reasoning_effort     TEXT,\n    max_retries          INTEGER,\n    goal_mode            INTEGER NOT NULL DEFAULT 0,\n    goal_max_turns       INTEGER,\n    session_id           TEXT,\n    block_kind           TEXT,\n    block_recurrences    INTEGER NOT NULL DEFAULT 0\n)",
+    "CREATE TABLE IF NOT EXISTS task_links (\n    parent_id  TEXT NOT NULL,\n    child_id   TEXT NOT NULL,\n    PRIMARY KEY (parent_id, child_id)\n)",
+    "CREATE TABLE IF NOT EXISTS task_comments (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    task_id    TEXT NOT NULL,\n    author     TEXT NOT NULL,\n    body       TEXT NOT NULL,\n    created_at INTEGER NOT NULL\n)",
+    "CREATE TABLE IF NOT EXISTS task_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    task_id    TEXT NOT NULL,\n    run_id     INTEGER,\n    kind       TEXT NOT NULL,\n    payload    TEXT,\n    created_at INTEGER NOT NULL\n)",
+    "CREATE TABLE IF NOT EXISTS task_runs (\n    id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n    task_id             TEXT NOT NULL,\n    profile             TEXT,\n    step_key            TEXT,\n    status              TEXT NOT NULL,\n    claim_lock          TEXT,\n    claim_expires       INTEGER,\n    worker_pid          INTEGER,\n    worker_started_at   INTEGER,\n    max_runtime_seconds INTEGER,\n    last_heartbeat_at   INTEGER,\n    started_at          INTEGER NOT NULL,\n    ended_at            INTEGER,\n    outcome             TEXT,\n    summary             TEXT,\n    metadata            TEXT,\n    error               TEXT\n)",
+    "CREATE TABLE IF NOT EXISTS task_attachments (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    task_id      TEXT NOT NULL,\n    filename     TEXT NOT NULL,\n    stored_path  TEXT NOT NULL,\n    content_type TEXT,\n    size         INTEGER NOT NULL DEFAULT 0,\n    uploaded_by  TEXT,\n    created_at   INTEGER NOT NULL\n)",
+    "CREATE TABLE IF NOT EXISTS kanban_notify_subs (\n    task_id       TEXT NOT NULL,\n    platform      TEXT NOT NULL,\n    chat_id       TEXT NOT NULL,\n    thread_id     TEXT NOT NULL DEFAULT '',\n    user_id       TEXT,\n    user_id_alt   TEXT,\n    chat_type     TEXT,\n    notifier_profile TEXT,\n    delivery_mode TEXT NOT NULL DEFAULT 'notify',\n    delivery_metadata TEXT,\n    created_at    INTEGER NOT NULL,\n    last_event_id INTEGER NOT NULL DEFAULT 0,\n    last_ping_event_id INTEGER NOT NULL DEFAULT 0,\n    PRIMARY KEY (task_id, platform, chat_id, thread_id)\n)",
+    "CREATE INDEX IF NOT EXISTS idx_tasks_status          ON tasks(status)",
+    "CREATE INDEX IF NOT EXISTS idx_links_child           ON task_links(child_id)",
+    "CREATE INDEX IF NOT EXISTS idx_links_parent          ON task_links(parent_id)",
+    "CREATE INDEX IF NOT EXISTS idx_comments_task         ON task_comments(task_id, created_at)",
+    "CREATE INDEX IF NOT EXISTS idx_events_task           ON task_events(task_id, created_at)",
+    "CREATE INDEX IF NOT EXISTS idx_runs_task             ON task_runs(task_id, started_at)",
+    "CREATE INDEX IF NOT EXISTS idx_runs_status           ON task_runs(status)",
+    "CREATE INDEX IF NOT EXISTS idx_attachments_task      ON task_attachments(task_id, created_at)",
+    "CREATE INDEX IF NOT EXISTS idx_notify_task           ON kanban_notify_subs(task_id)",
+    "INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error) VALUES ('t_aaaa0001','Task A','body A','dev','running',1,'cli',1700000000,'worktree','/old/wt/a','wt/a','p_1','host:1',1700009999,4242,1,1700000500,'s_old',2,'boom')",
+    "INSERT INTO tasks (id,title,status,created_at,workspace_kind) VALUES ('t_aaaa0002','Task B','done',1700000100,'scratch')",
+    "INSERT INTO tasks (id,title,status,created_at,workspace_kind,workspace_path) VALUES ('t_aaaa0003','Task C','todo',1700000200,'dir','/old/dir/c')",
+    "INSERT INTO tasks (id,title,status,created_at,workspace_kind,workspace_path) VALUES ('t_aaaa0004','Task D','blocked',1700000300,'worktree','/old/wt/d')",
+    "INSERT INTO task_links (parent_id,child_id) VALUES ('t_aaaa0001','t_aaaa0002')",
+    "INSERT INTO task_comments (task_id,author,body,created_at) VALUES ('t_aaaa0001','dev','hello',1700000010)",
+    "INSERT INTO task_events (task_id,kind,payload,created_at) VALUES ('t_aaaa0001','created','{}',1700000000)",
+    "INSERT INTO task_runs (task_id,profile,status,claim_lock,worker_pid,started_at,last_heartbeat_at) VALUES ('t_aaaa0001','dev','running','host:1',4242,1700000400,1700000500)",
+    "INSERT INTO task_runs (task_id,profile,status,started_at,ended_at,outcome,worker_pid) VALUES ('t_aaaa0002','dev','done',1700000100,1700000150,'completed',99)",
+    "INSERT INTO task_attachments (task_id,filename,stored_path,size,created_at) VALUES ('t_aaaa0001','spec.txt','/old/machine/kanban/boards/proj/attachments/t_aaaa0001/spec.txt',5,1700000020)",
+    "INSERT INTO task_attachments (task_id,filename,stored_path,size,created_at) VALUES ('t_aaaa0001','gone.bin','/old/machine/kanban/boards/proj/attachments/t_aaaa0001/gone.bin',3,1700000030)",
+    "INSERT INTO kanban_notify_subs (task_id,platform,chat_id,created_at) VALUES ('t_aaaa0001','telegram','TESTONLY-chat',1700000040)"
+   ]
+  },
+  "scrub": [
+   "\"size\": \\d+",
+   "Size: +[0-9.]+ [KMGT]?B",
+   "\"exported_at\": \\d+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/current",
+   "kanban/boards",
+   "kanban/boards/proj-2",
+   "kanban/boards/proj-2/attachments/t_aaaa0001",
+   "kanban/boards/proj-2/logs",
+   "kanban/boards/other",
+   "kanban/boards/other/logs",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments",
+   "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links",
+   "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id",
+   "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id",
+   "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id",
+   "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs",
+   "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id",
+   "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments",
+   "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links",
+   "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id",
+   "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "export",
+     "proj",
+     "-o",
+     "<TMP>/out/proj",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"board\": \"proj\",\n  \"archive\": \"<TMP>/out/proj.tar.gz\",\n  <SCRUB>,\n  \"counts\": {\n    \"tasks\": 4,\n    \"task_links\": 1,\n    \"task_comments\": 1,\n    \"task_events\": 1,\n    \"task_runs\": 2,\n    \"task_attachments\": 2,\n    \"attachment_files\": 1,\n    \"log_files\": 0\n  }\n}\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "proj"
+     ],
+     "kanban/boards/proj-2": null,
+     "kanban/boards/proj-2/attachments/t_aaaa0001": null,
+     "kanban/boards/proj-2/logs": null,
+     "kanban/boards/other": null,
+     "kanban/boards/other/logs": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links": null,
+     "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links": null,
+     "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "running",
+       "worktree",
+       "/old/wt/a",
+       "wt/a",
+       "p_1",
+       "host:1",
+       1700009999,
+       4242,
+       1,
+       1700000500,
+       "s_old",
+       2,
+       "boom"
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "todo",
+       "dir",
+       "/old/dir/c",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       "/old/wt/d",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "running",
+       null,
+       "host:1",
+       4242,
+       1700000500,
+       1
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       99,
+       null,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "export",
+     "proj",
+     "-o",
+     "<TMP>/out/proj-noatt.tar.gz",
+     "--no-attachments",
+     "--include-logs"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Exported board 'proj' → <TMP>/out/proj-noatt.tar.gz\n  <SCRUB>\n  Tasks:       4\n  Comments:    1\n  Attachments: 0\nImport it with `hermes kanban boards import <archive>`.\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "proj"
+     ],
+     "kanban/boards/proj-2": null,
+     "kanban/boards/proj-2/attachments/t_aaaa0001": null,
+     "kanban/boards/proj-2/logs": null,
+     "kanban/boards/other": null,
+     "kanban/boards/other/logs": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links": null,
+     "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links": null,
+     "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "running",
+       "worktree",
+       "/old/wt/a",
+       "wt/a",
+       "p_1",
+       "host:1",
+       1700009999,
+       4242,
+       1,
+       1700000500,
+       "s_old",
+       2,
+       "boom"
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "todo",
+       "dir",
+       "/old/dir/c",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       "/old/wt/d",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "running",
+       null,
+       "host:1",
+       4242,
+       1700000500,
+       1
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       99,
+       null,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/out/proj.tar.gz",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"board\": \"proj-2\",\n  \"requested_board\": \"proj\",\n  \"renamed\": true,\n  \"name\": \"Project X\",\n  \"path\": \"<HOME>/.hermes/kanban/boards/proj-2\",\n  \"db_path\": \"<HOME>/.hermes/kanban/boards/proj-2/kanban.db\",\n  \"source\": {\n    \"board\": \"proj\",\n    <SCRUB>,\n    \"hermes_version\": \"0.23.6\"\n  },\n  \"counts\": {\n    \"tasks\": 4,\n    \"task_links\": 1,\n    \"task_comments\": 1,\n    \"task_events\": 5,\n    \"task_runs\": 2,\n    \"task_attachments\": 1\n  },\n  \"attachments_restored\": 1,\n  \"tasks_parked\": 2,\n  \"warnings\": [\n    \"1 attachment record(s) dropped — the files were not in the archive\",\n    \"2 task(s) moved to triage — their workspace was a directory or git worktree on the exporting machine and needs to be pointed somewhere on this one\"\n  ],\n  \"activated\": false\n}\n",
+    "files": {
+     "kanban/current": null,
+     "kanban/boards": [
+      "proj",
+      "proj-2"
+     ],
+     "kanban/boards/proj-2": [
+      "attachments",
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock"
+     ],
+     "kanban/boards/proj-2/attachments/t_aaaa0001": [
+      "spec.txt"
+     ],
+     "kanban/boards/proj-2/logs": null,
+     "kanban/boards/other": null,
+     "kanban/boards/other/logs": null,
+     "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "spec.txt",
+       "/kanban/boards/proj-2/attachments/t_aaaa0001/spec.txt"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": null,
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments": null,
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links": null,
+     "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "running",
+       "worktree",
+       "/old/wt/a",
+       "wt/a",
+       "p_1",
+       "host:1",
+       1700009999,
+       4242,
+       1,
+       1700000500,
+       "s_old",
+       2,
+       "boom"
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "todo",
+       "dir",
+       "/old/dir/c",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       "/old/wt/d",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "running",
+       null,
+       "host:1",
+       4242,
+       1700000500,
+       1
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       99,
+       null,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/out/proj-noatt.tar.gz",
+     "--as",
+     "other",
+     "--switch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Imported board 'other' (Project X).\n  Path:  <HOME>/.hermes/kanban/boards/other\n  Tasks: 4\n  Note:  2 attachment record(s) dropped — the files were not in the archive\n  Note:  2 task(s) moved to triage — their workspace was a directory or git worktree on the exporting machine and needs to be pointed somewhere on this one\n  Active board is now 'other'.\n",
+    "files": {
+     "kanban/current": {
+      "text": "other\n",
+      "mode": "0o644"
+     },
+     "kanban/boards": [
+      "other",
+      "proj",
+      "proj-2"
+     ],
+     "kanban/boards/proj-2": [
+      "attachments",
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock"
+     ],
+     "kanban/boards/proj-2/attachments/t_aaaa0001": [
+      "spec.txt"
+     ],
+     "kanban/boards/proj-2/logs": null,
+     "kanban/boards/other": [
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock",
+      "logs"
+     ],
+     "kanban/boards/other/logs": [
+      "t_aaaa0001.log"
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "spec.txt",
+       "/kanban/boards/proj-2/attachments/t_aaaa0001/spec.txt"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"other\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"other\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"other\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"other\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "running",
+       "worktree",
+       "/old/wt/a",
+       "wt/a",
+       "p_1",
+       "host:1",
+       1700009999,
+       4242,
+       1,
+       1700000500,
+       "s_old",
+       2,
+       "boom"
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "todo",
+       "dir",
+       "/old/dir/c",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       "/old/wt/d",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "running",
+       null,
+       "host:1",
+       4242,
+       1700000500,
+       1
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       99,
+       null,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "    SLUG                      NAME                          COUNTS\n    default                   Default                       (empty)\n●   other                     Project X                     blocked=1, done=1, triage=2\n    proj                      Project X                     blocked=1, done=1, running=1, todo=1\n    proj-2                    Project X                     blocked=1, done=1, triage=2\n\nCurrent board: other\nSwitch boards with `hermes kanban boards switch <slug>`.\n",
+    "files": {
+     "kanban/current": {
+      "text": "other\n",
+      "mode": "0o644"
+     },
+     "kanban/boards": [
+      "other",
+      "proj",
+      "proj-2"
+     ],
+     "kanban/boards/proj-2": [
+      "attachments",
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock"
+     ],
+     "kanban/boards/proj-2/attachments/t_aaaa0001": [
+      "spec.txt"
+     ],
+     "kanban/boards/proj-2/logs": null,
+     "kanban/boards/other": [
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock",
+      "logs"
+     ],
+     "kanban/boards/other/logs": [
+      "t_aaaa0001.log"
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "spec.txt",
+       "/kanban/boards/proj-2/attachments/t_aaaa0001/spec.txt"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"other\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"other\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"other\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"other\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "running",
+       "worktree",
+       "/old/wt/a",
+       "wt/a",
+       "p_1",
+       "host:1",
+       1700009999,
+       4242,
+       1,
+       1700000500,
+       "s_old",
+       2,
+       "boom"
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "todo",
+       "dir",
+       "/old/dir/c",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       "/old/wt/d",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "running",
+       null,
+       "host:1",
+       4242,
+       1700000500,
+       1
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       99,
+       null,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/out/proj.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Imported board 'proj-3' (Project X).\n  Renamed from 'proj' — that slug was taken.\n  Path:  <HOME>/.hermes/kanban/boards/proj-3\n  Tasks: 4\n  Note:  1 attachment record(s) dropped — the files were not in the archive\n  Note:  2 task(s) moved to triage — their workspace was a directory or git worktree on the exporting machine and needs to be pointed somewhere on this one\n  Switch to it with `hermes kanban boards switch proj-3`.\n",
+    "files": {
+     "kanban/current": {
+      "text": "other\n",
+      "mode": "0o644"
+     },
+     "kanban/boards": [
+      "other",
+      "proj",
+      "proj-2",
+      "proj-3"
+     ],
+     "kanban/boards/proj-2": [
+      "attachments",
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock"
+     ],
+     "kanban/boards/proj-2/attachments/t_aaaa0001": [
+      "spec.txt"
+     ],
+     "kanban/boards/proj-2/logs": null,
+     "kanban/boards/other": [
+      "board.json",
+      "kanban.db",
+      "kanban.db.init.lock",
+      "logs"
+     ],
+     "kanban/boards/other/logs": [
+      "t_aaaa0001.log"
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "spec.txt",
+       "/kanban/boards/proj-2/attachments/t_aaaa0001/spec.txt"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"proj-2\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj-2/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "triage",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "triage",
+       "dir",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "released",
+       "reclaimed",
+       null,
+       null,
+       null,
+       0
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       null,
+       null,
+       0
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,filename,substr(stored_path,instr(stored_path,'/kanban/')) FROM task_attachments ORDER BY id": [],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM kanban_notify_subs": [
+      [
+       0
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT task_id,kind,payload FROM task_events ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "created",
+       "{}"
+      ],
+      [
+       "t_aaaa0001",
+       "imported",
+       "{\"board\": \"other\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0002",
+       "imported",
+       "{\"board\": \"other\", \"parked\": false}"
+      ],
+      [
+       "t_aaaa0003",
+       "imported",
+       "{\"board\": \"other\", \"parked\": true}"
+      ],
+      [
+       "t_aaaa0004",
+       "imported",
+       "{\"board\": \"other\", \"parked\": false}"
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_comments": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/other/kanban.db|SELECT COUNT(*) FROM task_links": [
+      [
+       1
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT id,title,status,workspace_kind,workspace_path,branch_name,project_id,claim_lock,claim_expires,worker_pid,current_run_id,last_heartbeat_at,session_id,consecutive_failures,last_failure_error FROM tasks ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "Task A",
+       "running",
+       "worktree",
+       "/old/wt/a",
+       "wt/a",
+       "p_1",
+       "host:1",
+       1700009999,
+       4242,
+       1,
+       1700000500,
+       "s_old",
+       2,
+       "boom"
+      ],
+      [
+       "t_aaaa0002",
+       "Task B",
+       "done",
+       "scratch",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0003",
+       "Task C",
+       "todo",
+       "dir",
+       "/old/dir/c",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       "t_aaaa0004",
+       "Task D",
+       "blocked",
+       "worktree",
+       "/old/wt/d",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban/boards/proj/kanban.db|SELECT task_id,status,outcome,claim_lock,worker_pid,last_heartbeat_at,ended_at IS NULL FROM task_runs ORDER BY id": [
+      [
+       "t_aaaa0001",
+       "running",
+       null,
+       "host:1",
+       4242,
+       1700000500,
+       1
+      ],
+      [
+       "t_aaaa0002",
+       "done",
+       "completed",
+       null,
+       99,
+       null,
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "export_errors",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "export",
+     "nope",
+     "-o",
+     "<TMP>/x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban boards export: board 'nope' does not exist\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "export",
+     "-o",
+     "<TMP>/x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban boards export: board 'default' has no database at <HOME>/.hermes/kanban.db\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "export",
+     "Bad Slug",
+     "-o",
+     "<TMP>/x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban boards export: invalid board slug 'Bad Slug': must be 1-64 chars, lowercase alphanumerics / hyphens / underscores, not starting with '-' or '_'\n"
+   }
+  ]
+ },
+ {
+  "name": "default_export_lands_as_default_2",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\"size\": \\d+",
+   "Size: +[0-9.]+ [KMGT]?B",
+   "\"exported_at\": \\d+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "kanban/boards",
+   "kanban/current"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "create",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Board 'default' created.\n  Display name: Default\n  DB path:      <HOME>/.hermes/kanban.db\n  Use `hermes kanban boards switch default` to make it current.\n",
+    "files": {
+     "kanban/boards": [
+      "default"
+     ],
+     "kanban/current": null
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "export",
+     "-o",
+     "<TMP>/d.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Exported board 'default' → <TMP>/d.tar.gz\n  <SCRUB>\n  Tasks:       0\n  Comments:    0\n  Attachments: 0\nImport it with `hermes kanban boards import <archive>`.\n",
+    "files": {
+     "kanban/boards": [
+      "default"
+     ],
+     "kanban/current": null
+    }
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/d.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Imported board 'default-2' (Default).\n  Renamed from 'default' — that slug was taken.\n  Path:  <HOME>/.hermes/kanban/boards/default-2\n  Tasks: 0\n  Switch to it with `hermes kanban boards switch default-2`.\n",
+    "files": {
+     "kanban/boards": [
+      "default",
+      "default-2"
+     ],
+     "kanban/current": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "import_errors",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p x/sub && echo hi > x/sub/f.txt && tar czf <TMP>/nomanifest.tar.gz -C x sub",
+   "mkdir -p y/a y/b && echo 1 > y/a/f && echo 2 > y/b/f && tar czf <TMP>/tworoots.tar.gz -C y a b",
+   "mkdir -p z/r && printf '{\"format\": \"hermes-kanban-board\", \"format_version\": 9}' > z/r/manifest.json && tar czf <TMP>/newer.tar.gz -C z r",
+   "mkdir -p w/r && printf '{\"format\": \"hermes-kanban-board\", \"format_version\": 1}' > w/r/manifest.json && tar czf <TMP>/nodb.tar.gz -C w r",
+   "mkdir -p v/r && printf 'not json' > v/r/manifest.json && tar czf <TMP>/badjson.tar.gz -C v r",
+   "mkdir -p q/r && printf '{\"format\": \"other\"}' > q/r/manifest.json && tar czf <TMP>/otherfmt.tar.gz -C q r",
+   "rm -rf x y z w v q"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "kanban"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/missing.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: archive not found: <TMP>/missing.tar.gz\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/nomanifest.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: archive is not a Hermes kanban board export (no manifest.json)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/tworoots.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: a kanban board archive must contain exactly one top-level directory\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/newer.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: archive format version 9 is newer than this Hermes understands (max 1) — update Hermes and retry\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/nodb.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: archive is missing kanban.db\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/badjson.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: archive manifest is not valid JSON: Expecting value: line 1 column 1 (char 0)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "boards",
+     "import",
+     "<TMP>/otherfmt.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "kanban": null
+    },
+    "stderr": "kanban boards import: archive is not a Hermes kanban board export (format='other')\n"
+   }
+  ]
+ }
+]

@@ -22,11 +22,19 @@ func InitDB(slug string) (string, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return "", err
 	}
+	// Official _cross_process_init_lock leaves <db>.init.lock beside the DB.
+	if lf, err := os.OpenFile(path+".init.lock", os.O_CREATE|os.O_APPEND|os.O_RDWR, 0o644); err == nil {
+		lf.Close()
+	}
 	db, err := sql.Open("sqlite", path)
 	if err != nil {
 		return "", err
 	}
 	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if _, err := db.Exec(`PRAGMA journal_mode=WAL`); err != nil {
+		return "", err
+	}
 	if _, err := db.Exec(SchemaSQL); err != nil {
 		return "", fmt.Errorf("init kanban schema: %w", err)
 	}

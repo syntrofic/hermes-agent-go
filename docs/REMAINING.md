@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
-| G1 | 149 | 56 | 205 |
-| G2 | 84 | 30 | 114 |
+| G1 | 130 | 75 | 205 |
+| G2 | 82 | 32 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **544** | **111** | **655** |
+| **All** | **523** | **132** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **139**. CLI leaves that still exit 70: **306**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **160**. CLI leaves that still exit 70: **285**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -157,58 +157,58 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (44 left of 49)
+### `hermes kanban` (25 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes kanban`
-- [ ] `hermes kanban archive`
-- [ ] `hermes kanban assign`
 - [ ] `hermes kanban assignees`
 - [ ] `hermes kanban attach`
 - [ ] `hermes kanban attach-rm`
 - [ ] `hermes kanban attachments`
-- [ ] `hermes kanban block`
-- [ ] `hermes kanban boards export`
-- [ ] `hermes kanban boards import`
-- [ ] `hermes kanban claim`
-- [ ] `hermes kanban comment`
-- [ ] `hermes kanban complete`
 - [ ] `hermes kanban context`
-- [ ] `hermes kanban create`
 - [ ] `hermes kanban daemon`
 - [ ] `hermes kanban decompose`
 - [ ] `hermes kanban dispatch`
-- [ ] `hermes kanban edit`
 - [ ] `hermes kanban gc`
-- [ ] `hermes kanban heartbeat`
-- [ ] `hermes kanban init`
-- [ ] `hermes kanban link`
 - [ ] `hermes kanban log`
 - [ ] `hermes kanban notify-list`
 - [ ] `hermes kanban notify-subscribe`
 - [ ] `hermes kanban notify-unsubscribe`
-- [ ] `hermes kanban promote`
-- [ ] `hermes kanban reassign`
-- [ ] `hermes kanban reclaim`
 - [ ] `hermes kanban reopen-review`
 - [ ] `hermes kanban repair`
 - [ ] `hermes kanban request-changes`
 - [ ] `hermes kanban request-review`
 - [ ] `hermes kanban runs`
-- [ ] `hermes kanban schedule`
 - [ ] `hermes kanban set-model`
 - [ ] `hermes kanban specify`
 - [ ] `hermes kanban stats`
 - [ ] `hermes kanban swarm`
 - [ ] `hermes kanban tail`
-- [ ] `hermes kanban unblock`
-- [ ] `hermes kanban unlink`
 - [ ] `hermes kanban watch`
 - [x] `hermes kanban boards create` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rename` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards rm` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards set-default-workdir` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 - [x] `hermes kanban boards switch` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban init` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban create` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban assign` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban edit` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban comment` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban link` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban unlink` — D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+- [x] `hermes kanban boards export` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+- [x] `hermes kanban boards import` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+- [x] `hermes kanban claim` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban heartbeat` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban complete` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban block` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban unblock` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban schedule` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban promote` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban reclaim` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban reassign` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban archive` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -521,13 +521,11 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 
-### `hermes skills` (10 left of 27)
+### `hermes skills` (8 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes skills audit`
 - [ ] `hermes skills browse`
 - [ ] `hermes skills check`
-- [ ] `hermes skills config`
 - [ ] `hermes skills inspect`
 - [ ] `hermes skills install`
 - [ ] `hermes skills publish`
@@ -551,6 +549,8 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 - [x] `hermes skills opt-in` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
 - [x] `hermes skills repair-official` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
 - [x] `hermes skills uninstall` — D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
+- [x] `hermes skills audit` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial)
+- [x] `hermes skills config` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial; non-TTY gate; interactive curses UI still stub on TTY)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 
