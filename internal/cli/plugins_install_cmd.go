@@ -170,10 +170,21 @@ func cmdPluginsUpdate(c *Ctx) int {
 		}
 		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
 	}
-	richOut(c.Stdout, "[dim]Updating "+name+"...[/dim]")
+	catalog := plugins.CatalogInstallRecordForDir(h, dir) != nil
+	if catalog {
+		richOut(c.Stdout, "[dim]"+plugins.CatalogRepinCheckingLine(name)+"[/dim]")
+	} else {
+		richOut(c.Stdout, "[dim]Updating "+name+"...[/dim]")
+	}
 	out, moved, err := plugins.UpdatePlugin(context.Background(), h, name, dir, boolArg(c, "force"))
 	if err != nil {
 		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
+	}
+	if catalog {
+		// out is CatalogAlreadyAtPinLine / CatalogUpdatedToPinLine ("✓ Plugin …").
+		rest := strings.TrimPrefix(out, "✓ ")
+		richOut(c.Stdout, "[green]✓[/green] "+rest)
+		return 0
 	}
 	if !moved || strings.Contains(out, "Already up to date") {
 		richOut(c.Stdout, fmt.Sprintf("[green]✓[/green] Plugin [bold]%s[/bold] is already up to date.", name))
