@@ -288,6 +288,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D278 | P16q (informal long-tail) ports checkout-exact refuse typography + --ref SHA normalize (no clone / fetch / write). |
 | D279 | P16r (informal long-tail) ports hermes update_contract refuse typography + update CLI exit-70 (no stamp read / no receipt write / no apply). |
 | D280 | P16s (informal long-tail) ports subdirectory checkout refuse + install-metadata lock timeout + sparse pattern (no clone / lock / write). |
+| D281 | P16t (informal long-tail) ports clone argv / autostash message fixtures + top-level mutator exit-70 (no clone / stash / install). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1119,3 +1120,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestSubdirCheckoutAndMetadataLockTypography`, `TestSparseCheckoutPatternAndPlan`,
   `TestPlanClonePluginSubdirEarly`.
 - Next informal continues as **P16t** (not a formal PLAN stage).
+
+### D281 — P16t: clone argv / autostash message + top-level mutator exit-70 (2026-12-06)
+- Ported ClonePluginRepoArgs / PlanClonePluginRepoArgs (depth/blobless/no-checkout argv;
+  no PATH probe / no clone), PluginUpdateAutostashMessage + AutostashPushArgs (no stash).
+- Automated top-level `skills update|install|uninstall|trust`, `uninstall`, `proxy`, `doctor`
+  stay exit 70.
+- Evidence: `TestClonePluginRepoArgsAndAutostash`, `TestPlanClonePluginRepoArgs`,
+  `TestTopLevelMutatorsStayExit70`.
+- Next informal continues as **P16u** (not a formal PLAN stage).
