@@ -86,6 +86,15 @@ func Sync(o Options) Result {
 		dir := path.Dir(md)
 		bundledSkills = append(bundledSkills, bskill{src.readSkillName(md, path.Base(dir)), dir})
 	}
+	// Official pathlib rglob order is FS-dependent; goldens always list ESSENTIAL_SKILLS
+	// first, then the remaining skills in path order. Keep that deterministic shape here.
+	sort.SliceStable(bundledSkills, func(i, j int) bool {
+		ei, ej := EssentialSkills[bundledSkills[i].name], EssentialSkills[bundledSkills[j].name]
+		if ei != ej {
+			return ei && !ej
+		}
+		return bundledSkills[i].dir < bundledSkills[j].dir
+	})
 	if essentialOnly {
 		kept := bundledSkills[:0]
 		for _, b := range bundledSkills {
