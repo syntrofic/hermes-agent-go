@@ -1,0 +1,116 @@
+[
+ {
+  "name": "facts_ok_and_extra",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [
+   [
+    "\"os_release\": \"[^\"]*\"",
+    "\"os_release\": \"Fixture OS\""
+   ],
+   [
+    "\"native_arch\": \"[^\"]*\"",
+    "\"native_arch\": \"x86_64\""
+   ],
+   [
+    "\"cpu_model\": \"[^\"]*\"",
+    "\"cpu_model\": \"Fixture CPU\""
+   ],
+   [
+    "\"ram_gb\": [0-9]+",
+    "\"ram_gb\": 16"
+   ],
+   [
+    "\"vendor\": \"[^\"]*\"",
+    "\"vendor\": \"GenuineFixture\""
+   ],
+   [
+    "\"gpu_class\": \"[^\"]*\"",
+    "\"gpu_class\": \"REMOVED\""
+   ],
+   [
+    "\"locale\": \"[^\"]*\"",
+    "\"locale\": \"en-US\""
+   ],
+   [
+    "\"locale\": null",
+    "\"locale\": \"en-US\""
+   ],
+   [
+    "\"nvidia_platform\": \"[^\"]*\"",
+    "\"nvidia_platform\": null"
+   ],
+   [
+    "\"has_nvidia_gpu\": true",
+    "\"has_nvidia_gpu\": false"
+   ],
+   [
+    "\"wsl\": true,?",
+    ""
+   ],
+   [
+    "\"container\": true,?",
+    ""
+   ],
+   [
+    ",\\s*\"gpu_class\": \"REMOVED\"",
+    ""
+   ],
+   [
+    "\"gpu_class\": \"REMOVED\",\\s*",
+    ""
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "machine.facts",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "machine": {
+       "os_family": "linux",
+       "os_release": "Fixture OS",
+       "native_arch": "x86_64",
+       "cpu_model": "Fixture CPU",
+       "ram_gb": 16,
+       "vendor": "GenuineFixture",
+       "wsl": false,
+       "container": false
+      },
+      "machine_kind": "computer",
+      "has_nvidia_gpu": false,
+      "nvidia_platform": null,
+      "locale": "en-US"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "machine.facts",
+     "params": {
+      "x": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for machine.facts: x: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
