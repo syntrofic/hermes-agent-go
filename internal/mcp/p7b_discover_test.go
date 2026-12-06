@@ -19,14 +19,14 @@ func buildEchoFixture(t *testing.T) string {
 	return bin
 }
 
-func TestDiscoverStartsStdioAndSkipsHTTP(t *testing.T) {
+func TestDiscoverStartsStdioSkipsDisabledAndInvalidHTTP(t *testing.T) {
 	bin := buildEchoFixture(t)
 	res := Discover(context.Background(), DiscoverOpts{
 		SingleQuery: true,
 		Timeout:     DefaultSingleQueryDiscoveryTimeout,
 		Servers: []Server{
 			{Name: "echo", Command: bin},
-			{Name: "docs", HasURL: true, URL: "https://mcp.example.test/v1"},
+			{Name: "docs", HasURL: true, URL: "ftp://mcp.example.test/v1"},
 			{Name: "off", Command: bin, Enabled: false},
 		},
 	})
@@ -42,20 +42,19 @@ func TestDiscoverStartsStdioAndSkipsHTTP(t *testing.T) {
 	if !ok || !strings.Contains(got, "hello-fixture") {
 		t.Fatalf("call: ok=%v %s", ok, got)
 	}
-	var sawHTTP, sawOff bool
+	var sawHTTPFail, sawOff bool
 	for _, s := range res.Skipped {
-		if s.Name == "docs" {
-			sawHTTP = true
-			if !strings.Contains(s.Reason, "HTTP/SSE MCP transport is not implemented yet") {
-				t.Fatalf("http skip typography: %#v", s)
-			}
-		}
 		if s.Name == "off" && s.Reason == "disabled" {
 			sawOff = true
 		}
 	}
-	if !sawHTTP || !sawOff {
-		t.Fatalf("skips: %#v", res.Skipped)
+	for _, f := range res.Failed {
+		if f.Name == "docs" && strings.Contains(f.Reason, "scheme must be http or https") {
+			sawHTTPFail = true
+		}
+	}
+	if !sawHTTPFail || !sawOff {
+		t.Fatalf("skips: %#v failed: %#v", res.Skipped, res.Failed)
 	}
 	if !strings.Contains(res.Summary(), "MCP: registered 1 tool(s) from 1 server(s)") {
 		t.Fatalf("summary: %s", res.Summary())
