@@ -267,6 +267,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D257 | P15v (informal long-tail) ports **AdmitRedactionPatterns** + dashboard/scoped-provider/aux-inherit admit typography (no register write / no matcher rebuild). |
 | D258 | P15w (informal long-tail) ports **PlatformActions** gate/envelope + pinned-update/adopt refuse + state-quota typography (no adapter invoke / no pull / no write). |
 | D259 | P15x (informal long-tail) ports **PlanTrustUpdateURL** + **PlanCatalogRepinGate** refuse/success typography (no sidecar write / no clone / no pull / no consent UI). |
+| D260 | P15y (informal long-tail) ports **PlanUpdateAll** skip/movable reason typography + update-all CLI refuse/summary lines (no apply / no pull / no TTY). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -877,3 +878,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestTrustUpdateURLRefuseTypography`, `TestPlanTrustUpdateURL`,
   `TestCatalogRepinRefuseTypography`, `TestPlanCatalogRepinGate`.
 - Next informal continues as **P15y** (not a formal PLAN stage).
+
+### D260 — P15y: PlanUpdateAll skip/movable typography (2026-12-06)
+- Ported UpdateKindLabel / IsUpdateMovableKlass, PlanUpdateAll over CheckResult fixtures
+  (needs_trusting / held-Hermes / held-with-ref / movable catalog|git / pip distribution /
+  unknown / pinned-reason / current), plus skip-line / checking / none-to-apply / no-TTY /
+  cancelled / confirm / movable-row / _short / summary marks (no apply / no pull / no TTY input).
+- Evidence: `TestUpdateKindLabel`, `TestPlanUpdateAllSkipReasonTypography`, `TestPlanUpdateAllBranches`,
+  `TestPlanUpdateAllSatisfiedMinHermesIsMovable`, `TestUpdateAllCLITypography`,
+  `TestShortUpdateFailureAndSummary`.
+- Next informal continues as **P15z** (not a formal PLAN stage).
