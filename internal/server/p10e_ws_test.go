@@ -171,7 +171,8 @@ func TestAPIWSHandshakeAndCapabilities(t *testing.T) {
 
 	writeJSONLine(t, c, map[string]any{"jsonrpc": "2.0", "id": 9, "method": "prompt.submit", "params": map[string]any{"session_id": "s", "text": "hi"}})
 	prompt := readJSON(t, c)
-	if prompt["error"].(map[string]any)["code"].(float64) != -32601 {
+	errPrompt := prompt["error"].(map[string]any)
+	if errPrompt["code"].(float64) != 4001 || errPrompt["message"] != "session not found" {
 		t.Fatalf("prompt.submit %#v", prompt)
 	}
 }

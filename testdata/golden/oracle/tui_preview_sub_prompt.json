@@ -1,0 +1,241 @@
+[
+ {
+  "name": "preview_no_session",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "preview.restart"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "preview.restart",
+     "params": {
+      "url": "http://127.0.0.1:9/"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "preview.restart",
+     "params": {
+      "session_id": "nope",
+      "url": "http://127.0.0.1:9/"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "subscription_preview_invalid",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "subscription.preview"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "subscription_type_id is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subscription.preview",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "subscription_type_id is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subscription.preview",
+     "params": {
+      "subscription_type_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "subscription_type_id is required"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "prompt_no_session",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "prompt.submit"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "prompt.submit",
+     "params": {
+      "text": "hi"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "prompt.submit",
+     "params": {
+      "session_id": "nope",
+      "text": "hi"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "prompt.btw"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "prompt.btw",
+     "params": {
+      "session_id": "nope",
+      "text": "hi"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "prompt.background"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "prompt.background",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

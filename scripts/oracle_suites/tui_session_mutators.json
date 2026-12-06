@@ -1,0 +1,40 @@
+{"cases": [
+ {"name": "delete_guards",
+  "requests": [
+    {"method": "session.delete"},
+    {"method": "session.delete", "params": {"session_id": ""}},
+    {"method": "session.delete", "params": {"session_id": "nope"}}
+  ]},
+ {"name": "archive_guards",
+  "requests": [
+    {"method": "session.archive"},
+    {"method": "session.archive", "params": {"session_id": ""}},
+    {"method": "session.archive", "params": {"session_id": "nope"}},
+    {"method": "session.archive", "params": {"session_id": "nope", "archived": false}}
+  ]},
+ {"name": "set_hidden_guards",
+  "requests": [
+    {"method": "session.set_hidden"},
+    {"method": "session.set_hidden", "params": {"session_id": "nope"}},
+    {"method": "session.set_hidden", "params": {"session_id": "nope", "hidden": true}},
+    {"method": "session.set_hidden", "params": {"hidden": true}}
+  ]},
+ {"name": "workspace_move_guards",
+  "requests": [
+    {"method": "session.workspace.move"},
+    {"method": "session.workspace.move", "params": {"session_key": ""}},
+    {"method": "session.workspace.move", "params": {"session_key": "nope"}},
+    {"method": "session.workspace.move", "params": {"session_key": "nope", "cwd": ""}},
+    {"method": "session.workspace.move", "params": {"session_key": "nope", "cwd": "/nonexistent/TESTONLY/path"}}
+  ]},
+ {"name": "compress_no_session",
+  "requests": [
+    {"method": "session.compress"},
+    {"method": "session.compress", "params": {"session_id": "nope"}}
+  ]},
+ {"name": "title_no_session",
+  "requests": [
+    {"method": "session.title"},
+    {"method": "session.title", "params": {"session_id": "nope", "title": "x"}}
+  ]}
+]}

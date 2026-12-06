@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "status_default",
+      "requests": [
+        {
+          "method": "wake.status"
+        },
+        {
+          "method": "wake.status",
+          "params": {
+            "surface": "tui"
+          }
+        },
+        {
+          "method": "wake.status",
+          "params": {
+            "surface": "gui"
+          }
+        }
+      ],
+      "scrub": [
+        "No module named '[^']+'"
+      ]
+    },
+    {
+      "name": "status_extra",
+      "requests": [
+        {
+          "method": "wake.status",
+          "params": {
+            "x": 1
+          }
+        }
+      ],
+      "scrub": [
+        "No module named '[^']+'"
+      ]
+    },
+    {
+      "name": "stop_pause_resume",
+      "requests": [
+        {
+          "method": "wake.stop"
+        },
+        {
+          "method": "wake.pause"
+        },
+        {
+          "method": "wake.resume"
+        }
+      ],
+      "scrub": [
+        "No module named '[^']+'"
+      ]
+    },
+    {
+      "name": "start_unavailable",
+      "requests": [
+        {
+          "method": "wake.start",
+          "params": {
+            "surface": "tui"
+          }
+        },
+        {
+          "method": "wake.start",
+          "params": {
+            "surface": "tui",
+            "persist": true
+          }
+        }
+      ],
+      "scrub": [
+        "No module named '[^']+'"
+      ]
+    },
+    {
+      "name": "feed_bad",
+      "requests": [
+        {
+          "method": "wake.feed",
+          "params": {}
+        },
+        {
+          "method": "wake.feed",
+          "params": {
+            "pcm": "!!!not-b64!!!"
+          }
+        }
+      ],
+      "scrub": [
+        "No module named '[^']+'"
+      ]
+    }
+  ]
+}

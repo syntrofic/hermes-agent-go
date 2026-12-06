@@ -1,0 +1,40 @@
+{"cases": [
+ {"name": "toggle_status_default",
+  "scrub": [
+    "Audio capture: MISSING \\([^\\n]*\\)",
+    "Environment: Audio libraries not installed \\([^\\n]*\\)",
+    "this process is not running from the install's dependency environment \\([^)]*\\)",
+    "venv: not installed and lazy installs are disabled: \\[[^\\]]*\\][^\\n\\\"]*"
+  ],
+  "requests": [
+    {"method": "voice.toggle"},
+    {"method": "voice.toggle", "params": {"action": "status"}},
+    {"method": "voice.toggle", "params": {"action": "bogus"}}
+  ]},
+ {"name": "toggle_on_off",
+  "scrub": [
+    "Audio capture: MISSING \\([^\\n]*\\)",
+    "Environment: Audio libraries not installed \\([^\\n]*\\)",
+    "venv: not installed and lazy installs are disabled: \\[[^\\]]*\\][^\\n\\\"]*"
+  ],
+  "requests": [
+    {"method": "voice.toggle", "params": {"action": "on"}},
+    {"method": "voice.toggle", "params": {"action": "status"}},
+    {"method": "voice.toggle", "params": {"action": "tts"}},
+    {"method": "voice.toggle", "params": {"action": "off"}},
+    {"method": "voice.toggle", "params": {"action": "tts"}}
+  ]},
+ {"name": "record_off",
+  "requests": [
+    {"method": "voice.record"},
+    {"method": "voice.record", "params": {"action": "start"}},
+    {"method": "voice.record", "params": {"action": "stop"}},
+    {"method": "voice.record", "params": {"action": "bogus"}}
+  ]},
+ {"name": "tts_empty",
+  "requests": [
+    {"method": "voice.tts"},
+    {"method": "voice.tts", "params": {"text": ""}},
+    {"method": "voice.tts", "params": {"text": "hi from TESTONLY oracle"}}
+  ]}
+]}
