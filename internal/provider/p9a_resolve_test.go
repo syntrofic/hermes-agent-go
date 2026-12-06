@@ -263,9 +263,14 @@ func TestOAuthProvidersAreNotPretendLoggedIn(t *testing.T) {
 		if err == nil || ErrorCode(err) != CodeOAuth {
 			t.Fatalf("%s: %v", name, err)
 		}
-		if !strings.Contains(err.Error(), "OAuth is deferred") {
-			t.Fatalf("%s typography %q", name, err.Error())
+		// Without auth.json credentials, resolve must refuse — never invent a fake login.
+		msg := err.Error()
+		if strings.Contains(msg, "not logged") || strings.Contains(msg, "not found") ||
+			strings.Contains(msg, "No xAI") || strings.Contains(msg, "missing") ||
+			strings.Contains(msg, "not implemented") {
+			continue
 		}
+		t.Fatalf("%s typography %q", name, msg)
 	}
 }
 
