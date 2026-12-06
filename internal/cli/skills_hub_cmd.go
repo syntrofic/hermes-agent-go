@@ -228,20 +228,31 @@ func skillMDPreview(b *skills.SkillBundle) string {
 }
 
 func cmdSkillsInstall(c *Ctx) int {
+	return installSkill(c, strArg(c, "identifier"), strArg(c, "category"), boolArg(c, "force"), boolArg(c, "yes"), strArg(c, "name"))
+}
+
+// installSkill is do_install for CLI (skip_confirm when yes). Returns 0/1 like official router.
+func installSkill(c *Ctx, identifier, category string, force, yes bool, nameOverride string) int {
 	w := c.Stdout
-	identifier := strArg(c, "identifier")
-	category := strArg(c, "category")
-	force := boolArg(c, "force")
-	yes := boolArg(c, "yes")
-	_ = strArg(c, "name")
+	_ = nameOverride
 	skills.EnsureHubDirs()
 	id, _, bundle, src := skills.ResolveIdentifier(identifier, skills.DefaultSources())
-	if id == "" || bundle == nil {
+	if id == "" && bundle == nil {
 		hubPrint(w, "\n[bold]Fetching:[/] "+identifier)
 		hubPrintError(w, fmt.Sprintf("Could not find '%s' in any source.", identifier))
 		return 1
 	}
 	hubPrint(w, "\n[bold]Fetching:[/] "+id)
+	if bundle == nil {
+		// Error soft-wrap (no trailing blank) then tip at console width — official adjacency.
+		fmt.Fprint(w, rich.Print("[bold red]Error:[/] "+fmt.Sprintf("Could not download '%s'.", id), 1<<20))
+		slug := id
+		if i := strings.LastIndex(id, "/"); i >= 0 {
+			slug = id[i+1:]
+		}
+		hubPrint(w, fmt.Sprintf("Check the name with [bold]hermes skills search %s[/] and check your internet connection. If it keeps failing, run [bold]hermes doctor[/].\n", slug))
+		return 1
+	}
 	existing, ok := skills.NewLockFile().Get(bundle.Name)
 	if ok && len(existing.M.Keys) > 0 {
 		hubPrint(w, fmt.Sprintf("[yellow]Warning:[/] '%s' is already installed at %s", bundle.Name, existing.Str("install_path")))
@@ -267,7 +278,6 @@ func cmdSkillsInstall(c *Ctx) int {
 			skills.DiscardQuarantine(qPath)
 		}
 	}()
-	// official: q_path.relative_to(q_path.parents[3]) == relative to SkillsDir()
 	relQ := qPath
 	if r, err := filepath.Rel(skills.SkillsDir(), qPath); err == nil {
 		relQ = filepath.ToSlash(r)
@@ -276,13 +286,16 @@ func cmdSkillsInstall(c *Ctx) int {
 	hubPrint(w, "[bold]Running security scan...[/]")
 	scanSrc := "community"
 	scanTrust := ""
-	if src != nil && src.SourceID() == "official" && bundle.TrustLevel == "builtin" {
+	switch {
+	case src != nil && src.SourceID() == "official" && bundle.TrustLevel == "builtin":
 		scanSrc = "official"
+	case src != nil && src.SourceID() == "url":
+		scanSrc = bundle.Identifier
 	}
+	_ = yes
 	result := skills.ScanSkill(qPath, scanSrc, scanTrust)
 	hubPrint(w, skills.FormatScanReport(result))
 	allowed, _ := skills.ShouldAllowInstall(result, force)
-	// provenance uses full digest (sha256:<64 hex>), not the short content_hash
 	bundleHash := "sha256:" + skills.ContentDigest(qPath)
 	prov := skills.BuildScanProvenance(result, bundleHash, skills.SourceURLForBundle(bundle), true)
 	hubPrint(w, fmt.Sprintf("[dim]Scan provenance: fresh; scanner %s; hash %s[/]",
@@ -293,7 +306,6 @@ func cmdSkillsInstall(c *Ctx) int {
 		hubPrint(w, "\n[bold red]Not installed:[/] blocked by security scan")
 		return 1
 	}
-	_ = yes
 	installDir, err := skills.InstallFromQuarantine(qPath, bundle.Name, category, bundle, result, prov)
 	if err != nil {
 		hubPrintError(w, err.Error())
@@ -356,25 +368,91 @@ func cmdSkillsUpdate(c *Ctx) int {
 
 func cmdSkillsPublish(c *Ctx) int {
 	w := c.Stdout
-	path := strArg(c, "skill_path")
+	skillPath := strArg(c, "skill_path")
+	target := strArg(c, "to")
+	if target == "" {
+		target = "github"
+	}
+	repo := strArg(c, "repo")
+	path := skillPath
+	if !filepath.IsAbs(path) {
+		path = filepath.Join(skills.SkillsDir(), path)
+	}
 	md := filepath.Join(path, "SKILL.md")
-	if !existsPath(md) && !existsPath(path) {
+	if !existsPath(md) {
 		hubPrintError(w, "No SKILL.md found at "+path)
 		return 0
 	}
-	st, err := os.Stat(path)
-	if err != nil || !st.IsDir() || !existsPath(md) {
+	b, err := os.ReadFile(md)
+	if err != nil {
 		hubPrintError(w, "No SKILL.md found at "+path)
 		return 0
 	}
-	hubPrintError(w, "skills publish is not fully implemented yet in hermes-agent-go")
-	return 70
+	content := string(b)
+	if strings.HasPrefix(content, "\ufeff") {
+		content = content[len("\ufeff"):]
+	}
+	fm, _ := skills.ParseFrontmatter(content)
+	name, _ := fm["name"].(string)
+	if name == "" {
+		name = filepath.Base(path)
+	}
+	desc, _ := fm["description"].(string)
+	if strings.TrimSpace(desc) == "" {
+		hubPrintError(w, "SKILL.md must have a 'description' in frontmatter.")
+		return 0
+	}
+	hubPrint(w, fmt.Sprintf("[bold]Scanning '%s' before publish...[/]", name))
+	result := skills.ScanSkill(path, "self", "")
+	hubPrint(w, skills.FormatScanReport(result))
+	if result.Verdict == "dangerous" {
+		hubPrint(w, "[bold red]Cannot publish a skill with DANGEROUS verdict.[/]\n")
+		return 0
+	}
+	switch target {
+	case "github":
+		if repo == "" {
+			hubPrintError(w, "--repo required for GitHub publish.\nUsage: hermes skills publish <path> --to github --repo owner/repo")
+			return 0
+		}
+		tok := strings.TrimSpace(os.Getenv("GITHUB_TOKEN"))
+		if tok == "" {
+			tok = strings.TrimSpace(os.Getenv("GH_TOKEN"))
+		}
+		if tok == "" {
+			hubPrintError(w, "GitHub authentication required.\nSet GITHUB_TOKEN in "+displayHermesHome()+"/.env or run 'gh auth login'.")
+			return 0
+		}
+		hubPrint(w, fmt.Sprintf("[bold]Publishing '%s' to %s...[/]", name, repo))
+		hubPrintError(w, "skills publish GitHub PR flow is not fully wired in hermes-agent-go yet")
+		return 70
+	case "clawhub":
+		hubPrint(w, "[yellow]ClawHub publishing is not yet supported. Submit manually at https://clawhub.ai/submit[/]\n")
+		return 0
+	default:
+		hubPrint(w, fmt.Sprintf("[bold red]Unknown target:[/] %s. Use 'github' or 'clawhub'.\n", target))
+		return 0
+	}
+}
+
+func displayHermesHome() string {
+	hh := os.Getenv("HERMES_HOME")
+	if hh == "" {
+		return "~/.hermes"
+	}
+	home := os.Getenv("HOME")
+	if home != "" {
+		if rel, err := filepath.Rel(home, hh); err == nil && !strings.HasPrefix(rel, "..") {
+			return "~/" + filepath.ToSlash(rel)
+		}
+	}
+	return filepath.ToSlash(hh)
 }
 
 func cmdSkillsSnapshotImport(c *Ctx) int {
 	w := c.Stdout
 	input := strArg(c, "input")
-	_ = boolArg(c, "force")
+	force := boolArg(c, "force")
 	if _, err := os.Stat(input); err != nil {
 		hubPrintError(w, "File not found: "+input)
 		return 1
@@ -409,6 +487,38 @@ func cmdSkillsSnapshotImport(c *Ctx) int {
 		hubPrint(w, "[dim]No skills in snapshot to install.[/]\n")
 		return 0
 	}
-	hubPrint(w, fmt.Sprintf("[bold]Importing %d skill(s) from snapshot...[/]", len(skillsList)))
+	hubPrint(w, fmt.Sprintf("[bold]Importing %d skill(s) from snapshot...[/]\n", len(skillsList)))
+	var failed []string
+	for _, entry := range skillsList {
+		m, _ := entry.(map[string]any)
+		identifier, _ := m["identifier"].(string)
+		name, _ := m["name"].(string)
+		category, _ := m["category"].(string)
+		if identifier == "" {
+			label := name
+			if label == "" {
+				label = "?"
+			}
+			hubPrint(w, fmt.Sprintf("[yellow]Skipping entry with no identifier: %s[/]", label))
+			continue
+		}
+		label := name
+		if label == "" {
+			label = identifier
+		}
+		hubPrint(w, fmt.Sprintf("[bold]--- %s ---[/]", label))
+		code := installSkill(c, identifier, category, force, true, "")
+		if code != 0 {
+			if name == "" {
+				name = identifier
+			}
+			failed = append(failed, name)
+		}
+	}
+	if len(failed) > 0 {
+		hubPrint(w, fmt.Sprintf("[bold red]Snapshot import incomplete.[/] Not installed: %s (see the messages above).\n", strings.Join(failed, ", ")))
+		return 1
+	}
+	hubPrint(w, "[bold green]Snapshot import complete.[/]\n")
 	return 0
 }
