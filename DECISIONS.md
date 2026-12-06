@@ -265,6 +265,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D255 | P15t (informal long-tail) ports **AdmitRegisterCommand** / tool-override + MCP allowlist admit & **NormalizeMCPEnvelope** (no register write / no MCP call). |
 | D256 | P15u (informal long-tail) ports **PlanGetConfig** / **HasPluginEnabled** + locale/platform/slack handler admit typography (no register write / no config write). |
 | D257 | P15v (informal long-tail) ports **AdmitRedactionPatterns** + dashboard/scoped-provider/aux-inherit admit typography (no register write / no matcher rebuild). |
+| D258 | P15w (informal long-tail) ports **PlatformActions** gate/envelope + pinned-update/adopt refuse + state-quota typography (no adapter invoke / no pull / no write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -848,3 +849,19 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   AuxInheritFromIgnoredWarning. No register write / no dispose / no live manager.
 - Evidence: `TestDashboardScopedAndAuxInheritTypography`, `TestAdmitRedactionPatterns`.
 - Next informal continues as **P15w** (not a formal PLAN stage).
+
+### D258 — P15w: PlatformActions gate + update/adopt refuse typography (2026-12-06)
+- Ported PlatformActionErr/OK, capability_not_granted / invalid_argument / gateway_unavailable /
+  unknown_platform / adapter_not_registered / adapter_disconnected / unsupported_platform_action
+  envelopes; PlanPlatformActionsGate / PlanPlatformActionsVerb over fixtures (no adapter invoke /
+  no gateway / no audit I/O).
+- Ported PlanPluginsUpdateFlags, PluginsUpdatePinnedRefuse / NotGitRefuse, adopt refuse + success
+  typography, PluginStateQuotaExceededError / WouldExceedPluginStateQuota (no git pull / no write /
+  no adopt metadata write).
+- Evidence: `TestPlatformActionsContractConstants`, `TestPlatformActionErrOKShapes`,
+  `TestPlatformActionsCapabilityNotGrantedTypography`, `TestPlanPlatformActionsGate`,
+  `TestPlanPlatformActionsVerbFixtureChain`, `TestPlatformActionRequiredAndSupported`,
+  `TestPlatformActionAuditLine`, `TestPlanPluginsUpdateFlags`,
+  `TestPluginsUpdatePinnedAndNotGitRefuse`, `TestPluginsAdoptRefuseAndSuccessTypography`,
+  `TestPluginStateQuotaExceededTypography`.
+- Next informal continues as **P15x** (not a formal PLAN stage).
