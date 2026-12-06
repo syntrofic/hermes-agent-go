@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 129 | 19 | 148 |
+| G4 | 128 | 20 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **475** | **180** | **655** |
+| **All** | **474** | **181** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
@@ -762,7 +762,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (125 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (124 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -776,7 +776,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `bot_relay.reply`
 - [ ] tui `bot_relay.roster.sync`
 - [ ] tui `browser.manage`
-- [ ] tui `clarify.lock`
+- [x] tui `clarify.lock` — D-07-005: oracle/tui_clarify.json (TestOracleTUIClarify); LockAnswer batch remaining/expire/unknown-qid
 - [ ] tui `cli.exec`
 - [ ] tui `clipboard.paste`
 - [ ] tui `command.dispatch`
