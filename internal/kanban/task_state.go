@@ -195,7 +195,7 @@ func CompleteTask(db *sql.DB, taskID string, opts CompleteTaskOpts) (bool, error
 			synthSummary = &note
 			synthMeta = map[string]any{"source_status": "review", "approval": "manual"}
 		}
-		id, err := synthesizeEndedRun(tx, taskID, "completed", synthSummary, nil, synthMeta)
+		id, err := synthesizeEndedRun(tx, taskID, "completed", synthSummary, nil, synthMeta, nil)
 		if err != nil {
 			return false, err
 		}
@@ -783,10 +783,14 @@ func endRun(db execQuerier, taskID, outcome, status string, summary *string, met
 	return runID, nil
 }
 
-func synthesizeEndedRun(db execQuerier, taskID, outcome string, summary *string, errMsg *string, metadata map[string]any) (int64, error) {
+func synthesizeEndedRun(db execQuerier, taskID, outcome string, summary *string, errMsg *string, metadata map[string]any, profileOverride *string) (int64, error) {
 	now := nowUnix()
 	var assignee, stepKey sql.NullString
 	_ = db.QueryRow(`SELECT assignee, current_step_key FROM tasks WHERE id = ?`, taskID).Scan(&assignee, &stepKey)
+	profile := scanNullString(assignee)
+	if profileOverride != nil {
+		profile = profileOverride
+	}
 	var meta any
 	if len(metadata) > 0 {
 		b, err := jsonMarshalNoHTML(metadata)
@@ -797,7 +801,7 @@ func synthesizeEndedRun(db execQuerier, taskID, outcome string, summary *string,
 	}
 	r, err := db.Exec(`INSERT INTO task_runs (task_id, profile, step_key, status, outcome, summary, error, metadata, started_at, ended_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		taskID, ptrStr(scanNullString(assignee)), ptrStr(scanNullString(stepKey)),
+		taskID, ptrStr(profile), ptrStr(scanNullString(stepKey)),
 		outcome, outcome, ptrStr(summary), ptrStr(errMsg), meta, now, now)
 	if err != nil {
 		return 0, err
@@ -806,12 +810,16 @@ func synthesizeEndedRun(db execQuerier, taskID, outcome string, summary *string,
 }
 
 func endOrSynthesizeRun(db execQuerier, taskID, outcome, status string, summary *string, metadata map[string]any, synthesize bool) (*int64, error) {
+	return endOrSynthesizeRunProfile(db, taskID, outcome, status, summary, metadata, synthesize, nil)
+}
+
+func endOrSynthesizeRunProfile(db execQuerier, taskID, outcome, status string, summary *string, metadata map[string]any, synthesize bool, profile *string) (*int64, error) {
 	runID, err := endRun(db, taskID, outcome, status, summary, metadata, nil)
 	if err != nil {
 		return nil, err
 	}
 	if runID == nil && synthesize {
-		id, err := synthesizeEndedRun(db, taskID, outcome, summary, nil, metadata)
+		id, err := synthesizeEndedRun(db, taskID, outcome, summary, nil, metadata, profile)
 		if err != nil {
 			return nil, err
 		}
