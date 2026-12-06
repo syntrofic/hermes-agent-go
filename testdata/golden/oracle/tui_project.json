@@ -1,0 +1,957 @@
+[
+ {
+  "name": "no_cwd_empty_launch_dir",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": null,
+      "profile": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "facts": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "full_js_python_make",
+  "files": {
+   "<TMP>/w/p/package.json": "{\"name\":\"x\",\"scripts\":{\"build\":\"b\",\"test\":\"t\",\"lint\":\"l\",\"dev\":\"d\",\"fmt\":\"f\"}}",
+   "<TMP>/w/p/pnpm-lock.yaml": "",
+   "<TMP>/w/p/uv.lock": "",
+   "<TMP>/w/p/pyproject.toml": "[tool.pytest.ini_options]\n",
+   "<TMP>/w/p/Makefile": "test:\n\tgo test\nlint :\n\techo\nbuild::\n\techo\n  check:\n",
+   "<TMP>/w/p/AGENTS.md": "a",
+   "<TMP>/w/p/.cursorrules": "c",
+   "<TMP>/w/p/scripts/run_tests.sh": "",
+   "<TMP>/w/p/go.mod": "module x\n",
+   "<TMP>/w/p/Dockerfile": ""
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/p"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/p",
+       "manifests": [
+        "pyproject.toml",
+        "package.json",
+        "go.mod",
+        "Makefile",
+        "Dockerfile"
+       ],
+       "packageManagers": [
+        "uv",
+        "pnpm"
+       ],
+       "verifyCommands": [
+        "scripts/run_tests.sh",
+        "pnpm run test",
+        "pnpm run lint",
+        "pnpm run build",
+        "pnpm run fmt",
+        "pytest",
+        "make test",
+        "make lint"
+       ],
+       "contextFiles": [
+        "AGENTS.md",
+        ".cursorrules"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/p/scripts"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/p",
+       "manifests": [
+        "pyproject.toml",
+        "package.json",
+        "go.mod",
+        "Makefile",
+        "Dockerfile"
+       ],
+       "packageManagers": [
+        "uv",
+        "pnpm"
+       ],
+       "verifyCommands": [
+        "scripts/run_tests.sh",
+        "pnpm run test",
+        "pnpm run lint",
+        "pnpm run build",
+        "pnpm run fmt",
+        "pytest",
+        "make test",
+        "make lint"
+       ],
+       "contextFiles": [
+        "AGENTS.md",
+        ".cursorrules"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/p/scripts/../scripts/"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/p",
+       "manifests": [
+        "pyproject.toml",
+        "package.json",
+        "go.mod",
+        "Makefile",
+        "Dockerfile"
+       ],
+       "packageManagers": [
+        "uv",
+        "pnpm"
+       ],
+       "verifyCommands": [
+        "scripts/run_tests.sh",
+        "pnpm run test",
+        "pnpm run lint",
+        "pnpm run build",
+        "pnpm run fmt",
+        "pytest",
+        "make test",
+        "make lint"
+       ],
+       "contextFiles": [
+        "AGENTS.md",
+        ".cursorrules"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "verify_truncation_and_dedupe",
+  "files": {
+   "<TMP>/w/q/package.json": "{\"scripts\":{\"test\":1,\"tests\":1,\"lint\":1,\"typecheck\":1,\"check\":1,\"build\":1,\"fmt\":1,\"format\":1}}",
+   "<TMP>/w/q/bun.lockb": "",
+   "<TMP>/w/q/bun.lock": "",
+   "<TMP>/w/q/yarn.lock": "",
+   "<TMP>/w/q/pytest.ini": "",
+   "<TMP>/w/q/scripts/run_tests.sh": ""
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/q"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/q",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [
+        "bun",
+        "yarn"
+       ],
+       "verifyCommands": [
+        "scripts/run_tests.sh",
+        "bun run test",
+        "bun run tests",
+        "bun run lint",
+        "bun run typecheck",
+        "bun run check",
+        "bun run build",
+        "bun run fmt"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "package_json_odd_scripts",
+  "files": {
+   "<TMP>/w/s1/package.json": "{\"scripts\":\"test lint\"}",
+   "<TMP>/w/s2/package.json": "{\"scripts\":[\"build\",\"x\"]}",
+   "<TMP>/w/s3/package.json": "{\"scripts\":5}",
+   "<TMP>/w/s4/package.json": "not json",
+   "<TMP>/w/s5/package.json": "[1,2]",
+   "<TMP>/w/s6/package.json": "﻿{\"scripts\":{\"check\":\"c\"}}",
+   "<TMP>/w/s7/package.json": "{\"scripts\":null}",
+   "<TMP>/w/s8/package.json": "{\"scripts\":0}"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s1"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s1",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [
+        "npm run test",
+        "npm run lint"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s2"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s2",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [
+        "npm run build"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s3"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "facts": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s4"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s4",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s5"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s5",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s6"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s6",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [
+        "npm run check"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s7"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s7",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/s8"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/s8",
+       "manifests": [
+        "package.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "git_root_without_markers",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p <TMP>/w/g/sub/deep && git -C <TMP>/w/g init -q"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/g/sub/deep"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/g",
+       "manifests": [],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/g/missing/dir"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/g",
+       "manifests": [],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "git_root_beats_marker",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p <TMP>/w/r/inner && git -C <TMP>/w/r init -q && touch <TMP>/w/r/inner/Cargo.toml <TMP>/w/r/CLAUDE.md"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/r/inner"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/r",
+       "manifests": [],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": [
+        "CLAUDE.md"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "marker_depth_limit",
+  "files": {
+   "<TMP>/w/m/Makefile": "x\n"
+  },
+  "sql": {},
+  "setup": [
+   "mkdir -p <TMP>/w/m/1/2/3/4/5/6 <TMP>/w/m/1/2/3/4/5/6/7"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/m/1/2/3/4/5/6"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/m",
+       "manifests": [
+        "Makefile"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/m/1/2/3/4/5/6/7"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "home_and_tmp_skipped",
+  "files": {
+   "<TMP>/u/Makefile": "test:\n",
+   "<TMP>/Makefile": "test:\n"
+  },
+  "sql": {},
+  "setup": [
+   "mkdir -p <TMP>/u/proj"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/u"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>",
+       "manifests": [
+        "Makefile"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [
+        "make test"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/u/proj"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": {
+       "root": "<TMP>",
+       "manifests": [
+        "Makefile"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [
+        "make test"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "facts": {
+       "root": "<TMP>",
+       "manifests": [
+        "Makefile"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [
+        "make test"
+       ],
+       "contextFiles": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "terminal_cwd_env",
+  "files": {
+   "<TMP>/w/t/requirements.txt": ""
+  },
+  "sql": {},
+  "setup": [],
+  "env": {
+   "TERMINAL_CWD": "<TMP>/w/t"
+  },
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/t",
+       "manifests": [
+        "requirements.txt"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "terminal_cwd_missing",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {
+   "TERMINAL_CWD": "<TMP>/nope"
+  },
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "symlinked_project",
+  "files": {
+   "<TMP>/w/real/setup.py": ""
+  },
+  "sql": {},
+  "setup": [
+   "ln -s <TMP>/w/real <TMP>/w/link"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "<TMP>/w/link"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<TMP>/w/real",
+       "manifests": [
+        "setup.py"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "bad_params",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": 5
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": [
+       "a"
+      ]
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "facts": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "facts": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for project.facts: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "tilde_cwd",
+  "files": {
+   "<TMP>/u/code/x/composer.json": "{}"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "project.facts",
+     "params": {
+      "cwd": "~/code/x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "facts": {
+       "root": "<HOME>/code/x",
+       "manifests": [
+        "composer.json"
+       ],
+       "packageManagers": [],
+       "verifyCommands": [],
+       "contextFiles": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
