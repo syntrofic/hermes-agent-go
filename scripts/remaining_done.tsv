@@ -61,3 +61,4 @@ acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAnd
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
 gateway attach	D-06-004: internal/gatewayattach Attach/Bootstrap + TestGatewayAttach* / TestAttach*
+partial profile export (full force-redaction pipeline)	D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
