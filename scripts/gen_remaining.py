@@ -26,7 +26,8 @@ GROUPS = [
 ]
 PARTIAL_FLAGS = ["sessions browse", "sessions export --format html", "sessions export --format trace",
     "insights (non-empty)", "logs -f", "cron resume --at", "cron resume --run-now", "status --deep",
-    "gateway status --deep", "gateway status --full", "gateway status --system", "acp --setup", "acp --setup-browser", "profile describe --auto"]
+    "gateway status --deep", "gateway status --full", "gateway status --system", "acp --setup", "acp --setup-browser", "profile describe --auto",
+    "profile export (full force-redaction pipeline)"]
 def group_of(top):
     for g, _, tops in GROUPS:
         if top in tops: return g

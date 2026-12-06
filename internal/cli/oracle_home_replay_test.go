@@ -1,7 +1,9 @@
 package cli
 
 import (
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math/rand"
@@ -14,6 +16,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"gopkg.in/yaml.v3"
@@ -40,7 +43,69 @@ type oracleHomeCase struct {
 	} `json:"steps"`
 }
 
+func oracleContent(b []byte) string {
+	if utf8.Valid(b) {
+		return string(b)
+	}
+	sum := sha256.Sum256(b)
+	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
 func oracleWatched(t *testing.T, hh, rel string) any {
+	if strings.HasPrefix(rel, "tar:") {
+		hits, _ := filepath.Glob(filepath.Join(hh, rel[4:]))
+		if len(hits) != 1 {
+			if len(hits) == 0 {
+				return nil
+			}
+			return len(hits)
+		}
+		ms, err := readTarGz(hits[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := []any{}
+		for _, m := range ms {
+			name := strings.TrimSuffix(m.hdr.Name, "/")
+			var content any
+			if isTarFile(m.hdr) {
+				content = oracleContent(m.data)
+			}
+			out = append(out, []any{name, string(rune(m.hdr.Typeflag)), fmt.Sprintf("0o%o", m.hdr.Mode&0o7777), m.hdr.Linkname, content})
+		}
+		return out
+	}
+	if strings.HasPrefix(rel, "tree:") {
+		root := filepath.Join(hh, rel[5:])
+		if !lexists(root) {
+			return nil
+		}
+		var rows [][]any
+		filepath.WalkDir(root, func(p string, d os.DirEntry, err error) error {
+			if err != nil || p == root {
+				return nil
+			}
+			r, _ := filepath.Rel(root, p)
+			li, _ := os.Lstat(p)
+			switch {
+			case li.Mode()&os.ModeSymlink != 0:
+				l, _ := os.Readlink(p)
+				rows = append(rows, []any{r, "l", nil, l})
+			case li.IsDir():
+				rows = append(rows, []any{r, "d", fmt.Sprintf("0o%o", li.Mode().Perm()), nil})
+			default:
+				b, _ := os.ReadFile(p)
+				rows = append(rows, []any{r, "f", fmt.Sprintf("0o%o", li.Mode().Perm()), oracleContent(b)})
+			}
+			return nil
+		})
+		sort.Slice(rows, func(i, j int) bool { return rows[i][0].(string) < rows[j][0].(string) })
+		out := []any{}
+		for _, r := range rows {
+			out = append(out, r)
+		}
+		return out
+	}
 	if strings.HasPrefix(rel, "sql:") {
 		path, query, _ := strings.Cut(rel[4:], "|")
 		if _, err := os.Stat(filepath.Join(hh, path)); err != nil {
@@ -163,7 +228,7 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				db.Close()
 			}
 			for _, line := range tc.Setup {
-				cmd := exec.Command("sh", "-c", line)
+				cmd := exec.Command("sh", "-c", strings.ReplaceAll(line, "<TMP>", tmp))
 				cmd.Dir = hh
 				cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + h, "HERMES_HOME=" + hh, "TZ=UTC", "LANG=C.UTF-8"}
 				if out, err := cmd.CombinedOutput(); err != nil {
@@ -177,14 +242,18 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				}
 				prev := runStdin
 				runStdin = strings.NewReader(st.Stdin)
-				code, so, se := run(st.Argv...)
+				argv := make([]string, len(st.Argv))
+				for k, a := range st.Argv {
+					argv[k] = strings.ReplaceAll(a, "<TMP>", tmp)
+				}
+				code, so, se := run(argv...)
 				runStdin = prev
-				so = strings.ReplaceAll(so, h, "<HOME>")
+				so = strings.ReplaceAll(strings.ReplaceAll(so, h, "<HOME>"), tmp, "<TMP>")
 				for _, pat := range tc.Scrub {
 					so = regexp.MustCompile(pat).ReplaceAllString(so, "<SCRUB>")
 				}
 				if tc.Err {
-					se = strings.ReplaceAll(se, h, "<HOME>")
+					se = strings.ReplaceAll(strings.ReplaceAll(se, h, "<HOME>"), tmp, "<TMP>")
 					for _, pat := range tc.Scrub {
 						se = regexp.MustCompile(pat).ReplaceAllString(se, "<SCRUB>")
 					}
@@ -249,3 +318,6 @@ func TestProfileDescribeRenameIdentityMatchOfficial(t *testing.T) {
 	replayOracleHomeSuite(t, "profile_rename.json")
 }
 func TestProfileDeleteMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "profile_delete.json") }
+func TestProfileExportImportMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "profile_archive.json")
+}

@@ -28,7 +28,10 @@ func EnsureSkeletonAt(h string) error {
 	}
 	soul := filepath.Join(h, "SOUL.md")
 	if _, err := os.Lstat(soul); os.IsNotExist(err) {
-		return os.WriteFile(soul, []byte(defaultSoulMD), 0o644)
+		if err := os.WriteFile(soul, []byte(defaultSoulMD), 0o644); err != nil {
+			return err
+		}
+		SecureFile(soul)
 	}
 	return nil
 }

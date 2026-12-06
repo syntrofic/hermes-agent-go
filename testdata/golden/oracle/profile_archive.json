@@ -1,0 +1,2455 @@
+[
+ {
+  "name": "export_named_roundtrip",
+  "files": {
+   "profiles/coder/config.yaml": "model:\n  default: x/y\n  note: sk-TESTONLYabcdefghijklmnopqrstuvwxyz0123\n",
+   "profiles/coder/.env": "OPENAI_API_KEY=TESTONLY-env\n",
+   "profiles/coder/auth.json": "{}\n",
+   "profiles/coder/auth.json.bak": "{}\n",
+   "profiles/coder/SOUL.md": "I am coder. token ghp_TESTONLYabcdefghijklmnopqrstuvwxyz0123\n",
+   "profiles/coder/memories/MEMORY.md": "remember\n",
+   "profiles/coder/skills/s/.ssh/id_rsa": "PRIVATE\n",
+   "profiles/coder/skills/s/SKILL.md": "---\nname: s\n---\nbody\n",
+   "profiles/coder/skills/s/run.pyc": "x",
+   "profiles/coder/skills/s/__pycache__/a.py": "x",
+   "profiles/coder/cache/blob.txt": "cached\n",
+   "profiles/coder/installs/x.txt": "inst\n",
+   "profiles/coder/notes.tmp": "tmp\n",
+   "profiles/coder/sessions/s1.json": "{\"id\": \"s1\", \"cred\": {\"encoding\": \"plain\", \"value\": \"TESTONLY-secret\"}, \"n\": \"\\u00e9\"}",
+   "profiles/coder/data/bin.dat": "",
+   "profiles/coder/platforms/pairing/x.json": "{}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "ln -s $HERMES_HOME/profiles/coder/memories/MEMORY.md profiles/coder/abs_link",
+   "ln -s memories/MEMORY.md profiles/coder/rel_link",
+   "ln -s skills/s profiles/coder/dir_link",
+   "printf '\\377\\376bin' > profiles/coder/data/bin.dat",
+   "chmod 666 profiles/coder/config.yaml",
+   "chmod 600 profiles/coder/SOUL.md"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "tar:../../out.tar.gz",
+   "tree:profiles/coder2",
+   "profiles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "export",
+     "coder",
+     "-o",
+     "<TMP>/out.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Exported 'coder' to <TMP>/out.tar.gz\n",
+    "files": {
+     "tar:../../out.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "coder/abs_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/config.yaml",
+       "0",
+       "0o666",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "coder/data",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/data/bin.dat",
+       "0",
+       "0o644",
+       "",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "coder/dir_link",
+       "2",
+       "0o777",
+       "skills/s",
+       null
+      ],
+      [
+       "coder/memories",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/memories/MEMORY.md",
+       "0",
+       "0o644",
+       "",
+       "remember\n"
+      ],
+      [
+       "coder/platforms",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/rel_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/sessions",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/sessions/s1.json",
+       "0",
+       "0o644",
+       "",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "coder/skills",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "tree:profiles/coder2": null,
+     "profiles": [
+      "coder"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/out.tar.gz",
+     "--name",
+     "coder2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Imported profile 'coder2' at <HOME>/.hermes/profiles/coder2\n  Wrapper created: <HOME>/.local/bin/coder2\n\n",
+    "files": {
+     "tar:../../out.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "coder/abs_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/config.yaml",
+       "0",
+       "0o666",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "coder/data",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/data/bin.dat",
+       "0",
+       "0o644",
+       "",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "coder/dir_link",
+       "2",
+       "0o777",
+       "skills/s",
+       null
+      ],
+      [
+       "coder/memories",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/memories/MEMORY.md",
+       "0",
+       "0o644",
+       "",
+       "remember\n"
+      ],
+      [
+       "coder/platforms",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/rel_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/sessions",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/sessions/s1.json",
+       "0",
+       "0o644",
+       "",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "coder/skills",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "tree:profiles/coder2": [
+      [
+       "SOUL.md",
+       "f",
+       "0o600",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "abs_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "config.yaml",
+       "f",
+       "0o660",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "data",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "data/bin.dat",
+       "f",
+       "0o644",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "dir_link",
+       "l",
+       null,
+       "skills/s"
+      ],
+      [
+       "memories",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "memories/MEMORY.md",
+       "f",
+       "0o644",
+       "remember\n"
+      ],
+      [
+       "platforms",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "rel_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "sessions",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "sessions/s1.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "skills",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "profiles": [
+      "coder",
+      "coder2"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/out.tar.gz",
+     "--name",
+     "coder2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: A profile named 'coder2' already exists. Switch to it with `hermes profile use coder2`, see all profiles with `hermes profile list`, or choose a different name.\n",
+    "files": {
+     "tar:../../out.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "coder/abs_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/config.yaml",
+       "0",
+       "0o666",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "coder/data",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/data/bin.dat",
+       "0",
+       "0o644",
+       "",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "coder/dir_link",
+       "2",
+       "0o777",
+       "skills/s",
+       null
+      ],
+      [
+       "coder/memories",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/memories/MEMORY.md",
+       "0",
+       "0o644",
+       "",
+       "remember\n"
+      ],
+      [
+       "coder/platforms",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/rel_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/sessions",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/sessions/s1.json",
+       "0",
+       "0o644",
+       "",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "coder/skills",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "tree:profiles/coder2": [
+      [
+       "SOUL.md",
+       "f",
+       "0o600",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "abs_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "config.yaml",
+       "f",
+       "0o660",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "data",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "data/bin.dat",
+       "f",
+       "0o644",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "dir_link",
+       "l",
+       null,
+       "skills/s"
+      ],
+      [
+       "memories",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "memories/MEMORY.md",
+       "f",
+       "0o644",
+       "remember\n"
+      ],
+      [
+       "platforms",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "rel_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "sessions",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "sessions/s1.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "skills",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "profiles": [
+      "coder",
+      "coder2"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/out.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: A profile named 'coder' already exists. Switch to it with `hermes profile use coder`, see all profiles with `hermes profile list`, or choose a different name.\n",
+    "files": {
+     "tar:../../out.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "coder/abs_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/config.yaml",
+       "0",
+       "0o666",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "coder/data",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/data/bin.dat",
+       "0",
+       "0o644",
+       "",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "coder/dir_link",
+       "2",
+       "0o777",
+       "skills/s",
+       null
+      ],
+      [
+       "coder/memories",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/memories/MEMORY.md",
+       "0",
+       "0o644",
+       "",
+       "remember\n"
+      ],
+      [
+       "coder/platforms",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/rel_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/sessions",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/sessions/s1.json",
+       "0",
+       "0o644",
+       "",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "coder/skills",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "tree:profiles/coder2": [
+      [
+       "SOUL.md",
+       "f",
+       "0o600",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "abs_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "config.yaml",
+       "f",
+       "0o660",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "data",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "data/bin.dat",
+       "f",
+       "0o644",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "dir_link",
+       "l",
+       null,
+       "skills/s"
+      ],
+      [
+       "memories",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "memories/MEMORY.md",
+       "f",
+       "0o644",
+       "remember\n"
+      ],
+      [
+       "platforms",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "rel_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "sessions",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "sessions/s1.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "skills",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "profiles": [
+      "coder",
+      "coder2"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/out.tar.gz",
+     "--name",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot import as 'default' — that is the built-in root profile (~/.hermes). Specify a different name: hermes profile import <archive> --name <name>\n",
+    "files": {
+     "tar:../../out.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "coder/abs_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/config.yaml",
+       "0",
+       "0o666",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "coder/data",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/data/bin.dat",
+       "0",
+       "0o644",
+       "",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "coder/dir_link",
+       "2",
+       "0o777",
+       "skills/s",
+       null
+      ],
+      [
+       "coder/memories",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/memories/MEMORY.md",
+       "0",
+       "0o644",
+       "",
+       "remember\n"
+      ],
+      [
+       "coder/platforms",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/rel_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/sessions",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/sessions/s1.json",
+       "0",
+       "0o644",
+       "",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "coder/skills",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "tree:profiles/coder2": [
+      [
+       "SOUL.md",
+       "f",
+       "0o600",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "abs_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "config.yaml",
+       "f",
+       "0o660",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "data",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "data/bin.dat",
+       "f",
+       "0o644",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "dir_link",
+       "l",
+       null,
+       "skills/s"
+      ],
+      [
+       "memories",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "memories/MEMORY.md",
+       "f",
+       "0o644",
+       "remember\n"
+      ],
+      [
+       "platforms",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "rel_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "sessions",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "sessions/s1.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "skills",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "profiles": [
+      "coder",
+      "coder2"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/out.tar.gz",
+     "--name",
+     "Bad Name!"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'bad name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "tar:../../out.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "coder/abs_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/config.yaml",
+       "0",
+       "0o666",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "coder/data",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/data/bin.dat",
+       "0",
+       "0o644",
+       "",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "coder/dir_link",
+       "2",
+       "0o777",
+       "skills/s",
+       null
+      ],
+      [
+       "coder/memories",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/memories/MEMORY.md",
+       "0",
+       "0o644",
+       "",
+       "remember\n"
+      ],
+      [
+       "coder/platforms",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/rel_link",
+       "2",
+       "0o777",
+       "memories/MEMORY.md",
+       null
+      ],
+      [
+       "coder/sessions",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/sessions/s1.json",
+       "0",
+       "0o644",
+       "",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "coder/skills",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/skills/s/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "tree:profiles/coder2": [
+      [
+       "SOUL.md",
+       "f",
+       "0o600",
+       "I am coder. token ghp_TE...0123\n"
+      ],
+      [
+       "abs_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "config.yaml",
+       "f",
+       "0o660",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "data",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "data/bin.dat",
+       "f",
+       "0o644",
+       "sha256:b8c292267993a333fb39caf30dd895752886c1eda05bca3f25809128188cc414"
+      ],
+      [
+       "dir_link",
+       "l",
+       null,
+       "skills/s"
+      ],
+      [
+       "memories",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "memories/MEMORY.md",
+       "f",
+       "0o644",
+       "remember\n"
+      ],
+      [
+       "platforms",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "rel_link",
+       "l",
+       null,
+       "memories/MEMORY.md"
+      ],
+      [
+       "sessions",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "sessions/s1.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"s1\",\n  \"cred\": {\n    \"encoding\": \"plain\",\n    \"value\": \"***\"\n  },\n  \"n\": \"\\u00e9\"\n}"
+      ],
+      [
+       "skills",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/s/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: s\n---\nbody\n"
+      ]
+     ],
+     "profiles": [
+      "coder",
+      "coder2"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "export_outside_link_refused_on_import",
+  "files": {
+   "profiles/coder/SOUL.md": "x\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "ln -s /etc/hostname profiles/coder/out_link"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "tar:../../o.tar.gz",
+   "profiles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "export",
+     "coder",
+     "-o",
+     "<TMP>/o.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Exported 'coder' to <TMP>/o.tar.gz\n",
+    "files": {
+     "tar:../../o.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "x\n"
+      ],
+      [
+       "coder/out_link",
+       "2",
+       "0o777",
+       "/etc/hostname",
+       null
+      ]
+     ],
+     "profiles": [
+      "coder"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/o.tar.gz",
+     "--name",
+     "c3"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Archive symlink escapes the destination: coder/out_link\n",
+    "files": {
+     "tar:../../o.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "x\n"
+      ],
+      [
+       "coder/out_link",
+       "2",
+       "0o777",
+       "/etc/hostname",
+       null
+      ]
+     ],
+     "profiles": [
+      "coder"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "export_default_allowlist",
+  "files": {
+   "config.yaml": "model:\n  default: x/y\n  note: sk-TESTONLYabcdefghijklmnopqrstuvwxyz0123\n",
+   ".env": "K=TESTONLY\n",
+   "SOUL.md": "soul\n",
+   "auth.json": "{}\n",
+   "memories/USER.md": "user\n",
+   "x11-dev/junk": "j\n",
+   "package.json": "{}\n",
+   "skills/a/SKILL.md": "---\nname: a\n---\n",
+   "skills/a/package-lock.json": "{}\n",
+   "skills/a/.aws/credentials": "c\n",
+   "cron/jobs.json": "{\"jobs\": []}\n",
+   "state.db": ""
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "tar:../../def.tar.gz",
+   "tree:profiles/restored",
+   "profiles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "export",
+     "default",
+     "-o",
+     "<TMP>/def"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Exported 'default' to <TMP>/def.tar.gz\n",
+    "files": {
+     "tar:../../def.tar.gz": [
+      [
+       "default",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "soul\n"
+      ],
+      [
+       "default/config.yaml",
+       "0",
+       "0o644",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "default/cron",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/cron/jobs.json",
+       "0",
+       "0o644",
+       "",
+       "{\"jobs\": []}\n"
+      ],
+      [
+       "default/memories",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/memories/USER.md",
+       "0",
+       "0o644",
+       "",
+       "user\n"
+      ],
+      [
+       "default/sessions",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills/a",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "default/skills/a/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: a\n---\n"
+      ]
+     ],
+     "tree:profiles/restored": null,
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/def.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot import as 'default' — that is the built-in root profile (~/.hermes). Specify a different name: hermes profile import <archive> --name <name>\n",
+    "files": {
+     "tar:../../def.tar.gz": [
+      [
+       "default",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "soul\n"
+      ],
+      [
+       "default/config.yaml",
+       "0",
+       "0o644",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "default/cron",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/cron/jobs.json",
+       "0",
+       "0o644",
+       "",
+       "{\"jobs\": []}\n"
+      ],
+      [
+       "default/memories",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/memories/USER.md",
+       "0",
+       "0o644",
+       "",
+       "user\n"
+      ],
+      [
+       "default/sessions",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills/a",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "default/skills/a/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: a\n---\n"
+      ]
+     ],
+     "tree:profiles/restored": null,
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/def.tar.gz",
+     "--name",
+     "restored"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Imported profile 'restored' at <HOME>/.hermes/profiles/restored\n  Wrapper created: <HOME>/.local/bin/restored\n\n",
+    "files": {
+     "tar:../../def.tar.gz": [
+      [
+       "default",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "soul\n"
+      ],
+      [
+       "default/config.yaml",
+       "0",
+       "0o644",
+       "",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "default/cron",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/cron/jobs.json",
+       "0",
+       "0o644",
+       "",
+       "{\"jobs\": []}\n"
+      ],
+      [
+       "default/memories",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/memories/USER.md",
+       "0",
+       "0o644",
+       "",
+       "user\n"
+      ],
+      [
+       "default/sessions",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills/a",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "default/skills/a/SKILL.md",
+       "0",
+       "0o644",
+       "",
+       "---\nname: a\n---\n"
+      ]
+     ],
+     "tree:profiles/restored": [
+      [
+       "SOUL.md",
+       "f",
+       "0o644",
+       "soul\n"
+      ],
+      [
+       "config.yaml",
+       "f",
+       "0o640",
+       "model:\n  default: x/y\n  note: sk-TES...0123\n"
+      ],
+      [
+       "cron",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "cron/jobs.json",
+       "f",
+       "0o644",
+       "{\"jobs\": []}\n"
+      ],
+      [
+       "memories",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "memories/USER.md",
+       "f",
+       "0o644",
+       "user\n"
+      ],
+      [
+       "sessions",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/a",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "skills/a/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: a\n---\n"
+      ]
+     ],
+     "profiles": [
+      "restored"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "export_managed_path",
+  "files": {
+   "profiles/coder/SOUL.md": "hi\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{8}-\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "tar:profile-exports/coder-*.tar.gz",
+   "tar:profile-exports/default-*.tar.gz"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "export",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Exported 'coder' to <HOME>/.hermes/profile-exports/coder-<SCRUB>.tar.gz\n",
+    "files": {
+     "tar:profile-exports/coder-*.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "hi\n"
+      ]
+     ],
+     "tar:profile-exports/default-*.tar.gz": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "export",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Exported 'default' to <HOME>/.hermes/profile-exports/default-<SCRUB>.tar.gz\n",
+    "files": {
+     "tar:profile-exports/coder-*.tar.gz": [
+      [
+       "coder",
+       "5",
+       "0o755",
+       "",
+       null
+      ],
+      [
+       "coder/SOUL.md",
+       "0",
+       "0o644",
+       "",
+       "hi\n"
+      ]
+     ],
+     "tar:profile-exports/default-*.tar.gz": [
+      [
+       "default",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/SOUL.md",
+       "0",
+       "0o600",
+       "",
+       "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default."
+      ],
+      [
+       "default/cron",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/memories",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/sessions",
+       "5",
+       "0o700",
+       "",
+       null
+      ],
+      [
+       "default/skills",
+       "5",
+       "0o700",
+       "",
+       null
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "export_errors",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "export",
+     "ghost",
+     "-o",
+     "<TMP>/g.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: No profile named 'ghost'. See your profiles with: hermes profile list\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "export",
+     "Bad Name!",
+     "-o",
+     "<TMP>/g.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'bad name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/missing.tar.gz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Archive not found: <TMP>/missing.tar.gz\n",
+    "files": {
+     "profiles": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "import_malformed",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/two.tgz a/=d= a/x=644=1 b/y=644=2",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/flat.tgz x=644=1",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/dotdot.tgz p/=d= ../evil=644=1",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/abs.tgz /etc/evil=644=1",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/esc.tgz p/=d= p/evil=l=../../etc",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/abslink.tgz p/=d= p/evil=l=/etc/hostname",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/hard.tgz p/=d= p/a=644=1 p/h=h=p/a",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/thru.tgz p/=d= p/d=l=sub p/sub/=d= p/d/x=l=y",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/rt.tgz p/=d= p/.env=644=K=1 p/config.yaml=666=a:_1 p/cache/=d= p/cache/z=644=z p/tools=644=t p/link=l=config.yaml p/sub/=d= p/sub/up=l=../.env",
+   "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/envlink.tgz q/=d= q/real=644=K=2 q/.env=l=real"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "tree:profiles",
+   ".local/bin"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/two.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot determine profile name from archive. Specify it explicitly: hermes profile import <archive> --name <name>\n",
+    "files": {
+     "tree:profiles": null,
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/two.tgz",
+     "--name",
+     "zz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile archive must contain exactly one top-level directory.\n",
+    "files": {
+     "tree:profiles": null,
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/flat.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot determine profile name from archive. Specify it explicitly: hermes profile import <archive> --name <name>\n",
+    "files": {
+     "tree:profiles": null,
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/flat.tgz",
+     "--name",
+     "zz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile archive must contain exactly one top-level directory.\n",
+    "files": {
+     "tree:profiles": null,
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/dotdot.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Unsafe archive member path: ../evil\n",
+    "files": {
+     "tree:profiles": null,
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/abs.tgz",
+     "--name",
+     "zz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Unsafe archive member path: /etc/evil\n",
+    "files": {
+     "tree:profiles": null,
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/esc.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Archive symlink escapes the destination: p/evil\n",
+    "files": {
+     "tree:profiles": [],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/abslink.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Archive symlink escapes the destination: p/evil\n",
+    "files": {
+     "tree:profiles": [],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/hard.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Unsupported archive member type: p/h\n",
+    "files": {
+     "tree:profiles": [],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/thru.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Archive symlink escapes the destination: p/d/x\n",
+    "files": {
+     "tree:profiles": [],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/rt.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Imported profile 'p' at <HOME>/.hermes/profiles/p\n  Wrapper created: <HOME>/.local/bin/p\n\n",
+    "files": {
+     "tree:profiles": [
+      [
+       "p",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/.env",
+       "f",
+       "0o600",
+       "K=1"
+      ],
+      [
+       "p/config.yaml",
+       "f",
+       "0o660",
+       "a:_1"
+      ],
+      [
+       "p/link",
+       "l",
+       null,
+       "config.yaml"
+      ],
+      [
+       "p/sub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/sub/up",
+       "l",
+       null,
+       "../.env"
+      ]
+     ],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/envlink.tgz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Imported profile 'q' at <HOME>/.hermes/profiles/q\n  Wrapper created: <HOME>/.local/bin/q\n\n",
+    "files": {
+     "tree:profiles": [
+      [
+       "p",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/.env",
+       "f",
+       "0o600",
+       "K=1"
+      ],
+      [
+       "p/config.yaml",
+       "f",
+       "0o660",
+       "a:_1"
+      ],
+      [
+       "p/link",
+       "l",
+       null,
+       "config.yaml"
+      ],
+      [
+       "p/sub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/sub/up",
+       "l",
+       null,
+       "../.env"
+      ],
+      [
+       "q",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "q/.env",
+       "f",
+       "0o600",
+       "K=2"
+      ],
+      [
+       "q/real",
+       "f",
+       "0o644",
+       "K=2"
+      ]
+     ],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/envlink.tgz",
+     "--name",
+     "hermes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile name 'hermes' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n",
+    "files": {
+     "tree:profiles": [
+      [
+       "p",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/.env",
+       "f",
+       "0o600",
+       "K=1"
+      ],
+      [
+       "p/config.yaml",
+       "f",
+       "0o660",
+       "a:_1"
+      ],
+      [
+       "p/link",
+       "l",
+       null,
+       "config.yaml"
+      ],
+      [
+       "p/sub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/sub/up",
+       "l",
+       null,
+       "../.env"
+      ],
+      [
+       "q",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "q/.env",
+       "f",
+       "0o600",
+       "K=2"
+      ],
+      [
+       "q/real",
+       "f",
+       "0o644",
+       "K=2"
+      ]
+     ],
+     ".local/bin": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "import",
+     "<TMP>/envlink.tgz",
+     "--name",
+     "Q2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Imported profile 'q2' at <HOME>/.hermes/profiles/q2\n  Wrapper created: <HOME>/.local/bin/q2\n\n",
+    "files": {
+     "tree:profiles": [
+      [
+       "p",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/.env",
+       "f",
+       "0o600",
+       "K=1"
+      ],
+      [
+       "p/config.yaml",
+       "f",
+       "0o660",
+       "a:_1"
+      ],
+      [
+       "p/link",
+       "l",
+       null,
+       "config.yaml"
+      ],
+      [
+       "p/sub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "p/sub/up",
+       "l",
+       null,
+       "../.env"
+      ],
+      [
+       "q",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "q/.env",
+       "f",
+       "0o600",
+       "K=2"
+      ],
+      [
+       "q/real",
+       "f",
+       "0o644",
+       "K=2"
+      ],
+      [
+       "q2",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "q2/.env",
+       "f",
+       "0o600",
+       "K=2"
+      ],
+      [
+       "q2/real",
+       "f",
+       "0o644",
+       "K=2"
+      ]
+     ],
+     ".local/bin": null
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

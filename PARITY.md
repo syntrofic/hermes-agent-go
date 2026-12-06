@@ -1211,3 +1211,4 @@
 - [x] `profile alias|info` — D303，`TestProfileInfoAliasMatchOfficial`（1 例 24 步，含包装脚本原文与权限）
 - [x] `profile describe|rename|migrate-identity|purge-identity` — D306，`TestProfileDescribeRenameIdentityMatchOfficial`（3 例 41 步，含 stderr 与 state.db 身份重键/清除），`TestProfileRenameRekeysCheckpointProjects`、`TestProfileRenameRemovesOwnedUserUnit`（`describe --auto` 待 G0 辅助模型客户端）
 - [x] `profile delete` — D307，`TestProfileDeleteMatchOfficial`（12 步），`TestProfileDeleteStopsBoundBackends`（真实进程）
+- [x] `profile export|import` — D309，`TestProfileExportImportMatchOfficial`（6 例 30 步，逐个比对 tar 成员与导入后的目录树；完整的强制脱敏流水线待移植，官方用例已录）

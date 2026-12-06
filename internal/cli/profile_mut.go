@@ -14,7 +14,6 @@ import (
 	"strings"
 	"syscall"
 	"time"
-	"unicode/utf16"
 
 	"github.com/syntrofic/hermes-agent-go/internal/gateway"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
@@ -1037,20 +1036,7 @@ func ckptProjectHash(workdir string) string {
 }
 
 // jsonDumpsASCII is json.dumps(v) (ensure_ascii=True).
-func jsonDumpsASCII(v any) string {
-	s := pyval.JSONDumps(v)
-	var b strings.Builder
-	for _, r := range s {
-		if r < 0x80 {
-			b.WriteRune(r)
-			continue
-		}
-		for _, u := range utf16.Encode([]rune{r}) {
-			fmt.Fprintf(&b, "\\u%04x", u)
-		}
-	}
-	return b.String()
-}
+func jsonDumpsASCII(v any) string { return asciiEscape(pyval.JSONDumps(v)) }
 
 func relUnder(p, root string) (string, bool) {
 	rel, err := filepath.Rel(root, p)

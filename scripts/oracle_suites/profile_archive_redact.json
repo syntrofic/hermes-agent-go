@@ -1,0 +1,27 @@
+{
+ "cases": [
+  {
+   "name": "export_assignment_redaction",
+   "stderr": true,
+   "files": {
+    "profiles/coder/config.yaml": "model:\n  default: x/y\n  api_key: sk-TESTONLYabcdefghijklmnopqrstuvwxyz0123\n  password: hunter2TESTONLY\n",
+    "profiles/coder/notes.md": "DB_PASSWORD=TESTONLYpw123\nexport API_TOKEN=TESTONLYabcdef\n",
+    "profiles/coder/x.json": "{\"token\": \"TESTONLY-abcdefghijkl\", \"name\": \"n\"}"
+   },
+   "watch": [
+    "tar:../../r.tar.gz"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "export",
+      "coder",
+      "-o",
+      "<TMP>/r.tar.gz"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "cases": [
+  {
+   "name": "export_named_roundtrip",
+   "files": {
+    "profiles/coder/config.yaml": "model:\n  default: x/y\n  note: sk-TESTONLYabcdefghijklmnopqrstuvwxyz0123\n",
+    "profiles/coder/.env": "OPENAI_API_KEY=TESTONLY-env\n",
+    "profiles/coder/auth.json": "{}\n",
+    "profiles/coder/auth.json.bak": "{}\n",
+    "profiles/coder/SOUL.md": "I am coder. token ghp_TESTONLYabcdefghijklmnopqrstuvwxyz0123\n",
+    "profiles/coder/memories/MEMORY.md": "remember\n",
+    "profiles/coder/skills/s/.ssh/id_rsa": "PRIVATE\n",
+    "profiles/coder/skills/s/SKILL.md": "---\nname: s\n---\nbody\n",
+    "profiles/coder/skills/s/run.pyc": "x",
+    "profiles/coder/skills/s/__pycache__/a.py": "x",
+    "profiles/coder/cache/blob.txt": "cached\n",
+    "profiles/coder/installs/x.txt": "inst\n",
+    "profiles/coder/notes.tmp": "tmp\n",
+    "profiles/coder/sessions/s1.json": "{\"id\": \"s1\", \"cred\": {\"encoding\": \"plain\", \"value\": \"TESTONLY-secret\"}, \"n\": \"\\u00e9\"}",
+    "profiles/coder/data/bin.dat": "",
+    "profiles/coder/platforms/pairing/x.json": "{}\n"
+   },
+   "setup": [
+    "ln -s $HERMES_HOME/profiles/coder/memories/MEMORY.md profiles/coder/abs_link",
+    "ln -s memories/MEMORY.md profiles/coder/rel_link",
+    "ln -s skills/s profiles/coder/dir_link",
+    "printf '\\377\\376bin' > profiles/coder/data/bin.dat",
+    "chmod 666 profiles/coder/config.yaml",
+    "chmod 600 profiles/coder/SOUL.md"
+   ],
+   "watch": [
+    "tar:../../out.tar.gz",
+    "tree:profiles/coder2",
+    "profiles"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "export",
+      "coder",
+      "-o",
+      "<TMP>/out.tar.gz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/out.tar.gz",
+      "--name",
+      "coder2"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/out.tar.gz",
+      "--name",
+      "coder2"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/out.tar.gz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/out.tar.gz",
+      "--name",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/out.tar.gz",
+      "--name",
+      "Bad Name!"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "export_outside_link_refused_on_import",
+   "files": {
+    "profiles/coder/SOUL.md": "x\n"
+   },
+   "setup": [
+    "ln -s /etc/hostname profiles/coder/out_link"
+   ],
+   "watch": [
+    "tar:../../o.tar.gz",
+    "profiles"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "export",
+      "coder",
+      "-o",
+      "<TMP>/o.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/o.tar.gz",
+      "--name",
+      "c3"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "export_default_allowlist",
+   "files": {
+    "config.yaml": "model:\n  default: x/y\n  note: sk-TESTONLYabcdefghijklmnopqrstuvwxyz0123\n",
+    ".env": "K=TESTONLY\n",
+    "SOUL.md": "soul\n",
+    "auth.json": "{}\n",
+    "memories/USER.md": "user\n",
+    "x11-dev/junk": "j\n",
+    "package.json": "{}\n",
+    "skills/a/SKILL.md": "---\nname: a\n---\n",
+    "skills/a/package-lock.json": "{}\n",
+    "skills/a/.aws/credentials": "c\n",
+    "cron/jobs.json": "{\"jobs\": []}\n",
+    "state.db": ""
+   },
+   "watch": [
+    "tar:../../def.tar.gz",
+    "tree:profiles/restored",
+    "profiles"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "export",
+      "default",
+      "-o",
+      "<TMP>/def"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/def.tar.gz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/def.tar.gz",
+      "--name",
+      "restored"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "export_managed_path",
+   "files": {
+    "profiles/coder/SOUL.md": "hi\n"
+   },
+   "scrub": [
+    "\\d{8}-\\d{6}"
+   ],
+   "watch": [
+    "tar:profile-exports/coder-*.tar.gz",
+    "tar:profile-exports/default-*.tar.gz"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "export",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "export",
+      "default"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "export_errors",
+   "files": {},
+   "watch": [
+    "profiles"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "export",
+      "ghost",
+      "-o",
+      "<TMP>/g.tar.gz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "export",
+      "Bad Name!",
+      "-o",
+      "<TMP>/g.tar.gz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/missing.tar.gz"
+     ]
+    }
+   ],
+   "stderr": true
+  },
+  {
+   "name": "import_malformed",
+   "files": {},
+   "setup": [
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/two.tgz a/=d= a/x=644=1 b/y=644=2",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/flat.tgz x=644=1",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/dotdot.tgz p/=d= ../evil=644=1",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/abs.tgz /etc/evil=644=1",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/esc.tgz p/=d= p/evil=l=../../etc",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/abslink.tgz p/=d= p/evil=l=/etc/hostname",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/hard.tgz p/=d= p/a=644=1 p/h=h=p/a",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/thru.tgz p/=d= p/d=l=sub p/sub/=d= p/d/x=l=y",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/rt.tgz p/=d= p/.env=644=K=1 p/config.yaml=666=a:_1 p/cache/=d= p/cache/z=644=z p/tools=644=t p/link=l=config.yaml p/sub/=d= p/sub/up=l=../.env",
+    "python3 -c \"import tarfile,io,sys\nt=tarfile.open(sys.argv[1],'w:gz')\nfor spec in sys.argv[2:]:\n n,k,v=spec.split('=',2)\n i=tarfile.TarInfo(n)\n if k=='d': i.type=tarfile.DIRTYPE; i.mode=0o755; t.addfile(i)\n elif k=='l': i.type=tarfile.SYMTYPE; i.linkname=v; t.addfile(i)\n elif k=='h': i.type=tarfile.LNKTYPE; i.linkname=v; t.addfile(i)\n else: b=v.encode(); i.size=len(b); i.mode=int(k,8); t.addfile(i, io.BytesIO(b))\nt.close()\" <TMP>/envlink.tgz q/=d= q/real=644=K=2 q/.env=l=real"
+   ],
+   "watch": [
+    "tree:profiles",
+    ".local/bin"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/two.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/two.tgz",
+      "--name",
+      "zz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/flat.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/flat.tgz",
+      "--name",
+      "zz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/dotdot.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/abs.tgz",
+      "--name",
+      "zz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/esc.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/abslink.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/hard.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/thru.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/rt.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/envlink.tgz"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/envlink.tgz",
+      "--name",
+      "hermes"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "import",
+      "<TMP>/envlink.tgz",
+      "--name",
+      "Q2"
+     ]
+    }
+   ],
+   "stderr": true
+  }
+ ]
+}

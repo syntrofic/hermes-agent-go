@@ -7,7 +7,7 @@ A suite is a JSON file: {"cases": [{"name", "files": {relpath: text}, "steps": [
 replaced by <HOME>), exit code, and the watched files after each step (YAML parsed to data;
 missing = null). Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
 """
-import json, os, re, shutil, sqlite3, subprocess, sys, tempfile
+import glob, hashlib, json, os, re, shutil, sqlite3, subprocess, sys, tarfile, tempfile
 from ruamel.yaml import YAML
 _Y = YAML(typ="safe", pure=True)
 
@@ -16,7 +16,38 @@ HERMES = os.path.join(os.path.dirname(sys.executable), "hermes")
 suite = json.load(open(SUITE))
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+def _content(b):
+    try:
+        return b.decode("utf-8")
+    except UnicodeDecodeError:
+        return "sha256:" + hashlib.sha256(b).hexdigest()
+
 def watched(hh, rel):
+    if rel.startswith("tar:"):  # "tar:<glob>": members [name, type, mode, linkname, content] of the one match
+        hits = sorted(glob.glob(os.path.join(hh, rel[4:])))
+        if len(hits) != 1:
+            return len(hits) or None
+        with tarfile.open(hits[0], "r:gz") as tf:
+            return [[m.name, m.type.decode(), oct(m.mode), m.linkname,
+                     _content(tf.extractfile(m).read()) if m.isfile() else None] for m in tf.getmembers()]
+    if rel.startswith("tree:"):  # "tree:<relpath>": recursive [path, kind, mode, content|linkname]
+        root = os.path.join(hh, rel[5:])
+        if not os.path.lexists(root):
+            return None
+        rows = []
+        for dp, dns, fns in os.walk(root):
+            dns.sort()
+            for n in sorted(dns + fns):
+                p = os.path.join(dp, n)
+                r = os.path.relpath(p, root)
+                st = os.lstat(p)
+                if os.path.islink(p):
+                    rows.append([r, "l", None, os.readlink(p)])
+                elif os.path.isdir(p):
+                    rows.append([r, "d", oct(st.st_mode & 0o777), None])
+                else:
+                    rows.append([r, "f", oct(st.st_mode & 0o777), _content(open(p, "rb").read())])
+        return sorted(rows)
     if rel.startswith("sql:"):  # "sql:<relpath>|<query>": rows as lists, null when the file is missing
         path, query = rel[4:].split("|", 1)
         if not os.path.exists(os.path.join(hh, path)):
@@ -64,7 +95,7 @@ for case in suite["cases"]:
             c.commit()
             c.close()
         for cmd in case.get("setup", []):  # shell lines run in HERMES_HOME before the steps
-            subprocess.run(["sh", "-c", cmd], cwd=hh, check=True, env={"PATH": os.environ["PATH"], "HOME": home,
+            subprocess.run(["sh", "-c", cmd.replace("<TMP>", tmp)], cwd=hh, check=True, env={"PATH": os.environ["PATH"], "HOME": home,
                            "HERMES_HOME": hh, "TZ": "UTC", "LANG": "C.UTF-8"})
         scrub = case.get("scrub", [])
         steps = []
@@ -72,13 +103,14 @@ for case in suite["cases"]:
             env = {"PATH": os.environ["PATH"], "HOME": home, "HERMES_HOME": hh, "TZ": "UTC",
                    "LANG": "C.UTF-8", "NO_COLOR": "1", "TERM": "dumb", "COLUMNS": "100"}
             env.update(st.get("env", {}))
-            p = subprocess.run([HERMES, *st["argv"]], input=st.get("stdin", ""), capture_output=True,
+            argv = [a.replace("<TMP>", tmp) for a in st["argv"]]
+            p = subprocess.run([HERMES, *argv], input=st.get("stdin", ""), capture_output=True,
                                text=True, env=env, cwd=tmp, timeout=120)
             rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
-                   "stdout": scrubbed(p.stdout.replace(home, "<HOME>"), scrub),
+                   "stdout": scrubbed(p.stdout.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub),
                    "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}}
             if case.get("stderr"):  # opt-in: compare stderr too
-                rec["stderr"] = scrubbed(p.stderr.replace(home, "<HOME>"), scrub)
+                rec["stderr"] = scrubbed(p.stderr.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub)
             steps.append(rec)
             if p.stderr.strip():
                 print(f"[{case['name']}] stderr: {p.stderr.strip()[:200]}", file=sys.stderr)

@@ -45,3 +45,5 @@ profile rename	D306: testdata/golden/oracle/profile_rename.json (TestProfileDesc
 profile migrate-identity	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
 profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
 profile delete	D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
+profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
+profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
