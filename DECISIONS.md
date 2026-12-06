@@ -238,6 +238,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D228 | P14s (informal long-tail) ports **`ResolvePluginKey`** variants + unload-all **preledger tool-name** / persistent carryover selection (no registry deregister / no container clear). |
 | D229 | P14t (informal long-tail) ports hook-timeout skip selection + skill-name / inject_message warning typography (fixture state only; no worker threads / no register / no inject). |
 | D230 | P14u (informal long-tail) ports **`HookCallIdentity`** / timeout-use gate + hook-failure dedupe key/warnings + automation-blueprint reject typography (no workers / no register). |
+| D231 | P14v (informal long-tail) ports system-prompt section id/format/budget selection + **`StreamHoldingHook`** / HoldsStreamFromRegistrations (fixture only; no register / no manager). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -574,3 +575,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   warnings. No worker threads / no register / no inject.
 - Evidence: `TestHookCallIdentityAndTimeoutUse`,
   `TestHookFailureDedupeAndBlueprintWarnings`.
+
+### D231 — P14v: system-prompt section framing + stream-holding hook (2026-12-06)
+- Ported IsValidSystemPromptSectionID / FormatSystemPromptSection(s),
+  budget constants, SelectPromptSectionsWithinBudget + skip warnings.
+- Ported StreamHoldingHook / IsStreamHoldingHook /
+  HoldsStreamFromRegistrations over fixture registrations.
+- No section register, no live manager, no prompt injection into sessions.
+- Evidence: `TestSystemPromptSectionIDAndFormat`,
+  `TestSelectPromptSectionsBudgetAndStreamHold`.
