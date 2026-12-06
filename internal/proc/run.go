@@ -147,6 +147,9 @@ type Process struct {
 	waitErr   error
 	exited    chan struct{}
 	ptySlave  *os.File
+	// ptyCopied is closed when the captured-PTY copier hits EOF/EIO (all slave fds closed).
+	ptyCopied chan struct{}
+	drain     time.Duration
 }
 
 // Start launches c and returns immediately. Stdout/Stderr pipes are exposed unless the
@@ -187,7 +190,7 @@ func start(c Cmd, stdout, stderr io.Writer) (*Process, error) {
 		drain = defaultDrain
 	}
 	cmd.WaitDelay = drain
-	p := &Process{cmd: cmd, grace: c.Grace, exited: make(chan struct{})}
+	p := &Process{cmd: cmd, grace: c.Grace, exited: make(chan struct{}), drain: drain}
 	if p.grace <= 0 {
 		p.grace = defaultGrace
 	}
@@ -201,7 +204,11 @@ func start(c Cmd, stdout, stderr io.Writer) (*Process, error) {
 		attr.Ctty = 0
 		p.PTY, p.ptySlave = master, slave
 		if stdout != nil {
-			go func() { _, _ = io.Copy(stdout, master) }()
+			p.ptyCopied = make(chan struct{})
+			go func() {
+				defer close(p.ptyCopied)
+				_, _ = io.Copy(stdout, master)
+			}()
 		} else {
 			p.Stdout = master
 		}
@@ -250,7 +257,13 @@ func (p *Process) Wait() (int, error) {
 	p.waitOnce.Do(func() {
 		err := p.cmd.Wait()
 		p.waitCode, p.waitErr = exitCode(p.cmd, err)
-		if p.PTY != nil && p.Stdout == nil {
+		if p.ptyCopied != nil {
+			// Drain what the child wrote before exiting; a descendant still holding the
+			// slave open gets the same Drain allowance as pipe-backed output (WaitDelay).
+			select {
+			case <-p.ptyCopied:
+			case <-time.After(p.drain):
+			}
 			_ = p.PTY.Close()
 		}
 		close(p.exited)
