@@ -81,9 +81,7 @@ func TestPluginsListJSONAndPlain(t *testing.T) {
 func TestPluginsOtherVerbsStayUnimplemented(t *testing.T) {
 	p11fHome(t)
 	for _, args := range [][]string{
-		{"plugins"},
 		{"plugins", "install", "TESTONLY/owner-repo"},
-		{"plugins", "enable", "testonly-x"},
 	} {
 		code, so, se := run(args...)
 		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {

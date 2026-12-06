@@ -1,21 +1,23 @@
 package cli
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
 
-func TestPluginsBareAndInfoStaySafe(t *testing.T) {
-	oneshotHome(t)
-	// bare `plugins` may toggle (unimplemented) or argparse — must not succeed mutating
+func TestPluginsBareWithoutTerminalIsReadOnly(t *testing.T) {
+	h := oneshotHome(t)
+	old := runStdin
+	runStdin = strings.NewReader("")
+	t.Cleanup(func() { runStdin = old })
+	before, _ := os.ReadFile(filepath.Join(h, "config.yaml"))
 	code, so, se := run("plugins")
-	if code == 0 {
-		t.Fatalf("bare plugins must not succeed silently: out=%q", so)
+	if code != 0 || so != "Interactive mode requires a terminal.\n" || se != "" {
+		t.Fatalf("exit %d out=%q err=%q", code, so, se)
 	}
-	if code == 70 && !strings.Contains(se, "not implemented yet in hermes-agent-go") && so == "" {
-		t.Fatalf("exit70 typography: %q", se)
-	}
-	if code != 70 && code != 2 && code != 1 {
-		t.Fatalf("unexpected exit %d out=%q err=%q", code, so, se)
+	if after, _ := os.ReadFile(filepath.Join(h, "config.yaml")); string(after) != string(before) {
+		t.Fatalf("bare plugins must not write config.yaml: %q", after)
 	}
 }

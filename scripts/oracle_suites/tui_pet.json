@@ -1,0 +1,15 @@
+{"cases": [
+ {"name": "cancel_token_and_empty",
+  "requests": [
+    {"method": "pet.cancel", "params": {"token": "abc"}},
+    {"method": "pet.cancel", "params": {"token": "abc"}},
+    {"method": "pet.cancel"},
+    {"method": "pet.cancel", "params": {"token": ""}},
+    {"method": "pet.cancel", "params": {"token": null}},
+    {"method": "pet.cancel", "params": {"token": 0}},
+    {"method": "pet.cancel", "params": {"token": "  x  "}},
+    {"method": "pet.cancel", "params": {"token": "a", "profile": "default"}},
+    {"method": "pet.cancel", "params": {"token": ["t"]}},
+    {"method": "pet.cancel", "params": {"extra": 1}}
+  ]}
+]}
