@@ -220,6 +220,48 @@
    "watch": [
     "config.yaml"
    ]
+  },
+  {
+   "name": "clear_preserves_comments",
+   "files": {
+    "config.yaml": "# TESTONLY comment\nfallback_providers:\n  - provider: nous   # inline\n    model: TESTONLY-n\nagent:\n  max_turns: 7  # keep\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ],
+     "stdin": "y\n"
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "clear_legacy_list_model",
+   "files": {
+    "config.yaml": "fallback_model:\n  - provider: nous\n    model: TESTONLY-a\n  - provider: openrouter\n    model: TESTONLY-b\nsecurity:\n  redact_secrets: false\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ],
+     "stdin": "Y\n"
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
   }
  ]
 }

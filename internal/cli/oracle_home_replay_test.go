@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -47,14 +48,15 @@ func oracleWatched(t *testing.T, hh, rel string) any {
 		return names
 	}
 	b, _ := os.ReadFile(p)
+	mode := fmt.Sprintf("0o%o", st.Mode().Perm())
 	if strings.HasSuffix(rel, ".yaml") || strings.HasSuffix(rel, ".yml") {
 		var v any
 		if err := yaml.Unmarshal(b, &v); err != nil {
 			t.Fatalf("%s: %v", rel, err)
 		}
-		return map[string]any{"yaml": v}
+		return map[string]any{"yaml": v, "raw": string(b), "mode": mode}
 	}
-	return map[string]any{"text": string(b)}
+	return map[string]any{"text": string(b), "mode": mode}
 }
 
 func normJSON(v any) any {

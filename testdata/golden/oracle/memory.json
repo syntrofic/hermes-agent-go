@@ -18,7 +18,9 @@
      "config.yaml": {
       "yaml": {
        "_config_version": 56
-      }
+      },
+      "raw": "_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
      }
     }
    }
@@ -52,7 +54,9 @@
         "default": "TESTONLY-model"
        },
        "_config_version": 56
-      }
+      },
+      "raw": "memory:\n  provider: ''\n  memory_enabled: false\nmodel:\n  default: TESTONLY-model\n_config_version: 56\n",
+      "mode": "0o600"
      }
     }
    }
@@ -82,7 +86,9 @@
         "provider": ""
        },
        "_config_version": 56
-      }
+      },
+      "raw": "memory:\n  provider: ''\n_config_version: 56\n",
+      "mode": "0o600"
      }
     }
    }

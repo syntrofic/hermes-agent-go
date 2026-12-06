@@ -22,9 +22,10 @@ def watched(hh, rel):
     if not os.path.exists(p):
         return None
     text = open(p, encoding="utf-8").read()
+    mode = oct(os.stat(p).st_mode & 0o777)
     if rel.endswith((".yaml", ".yml")):
-        return {"yaml": _Y.load(text)}
-    return {"text": text}
+        return {"yaml": _Y.load(text), "raw": text, "mode": mode}
+    return {"text": text, "mode": mode}
 
 out = []
 for case in suite["cases"]:

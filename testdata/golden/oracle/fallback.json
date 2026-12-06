@@ -80,7 +80,9 @@
         },
         "not-a-dict"
        ]
-      }
+      },
+      "raw": "model:\n  provider: anthropic\n  default: TESTONLY-primary\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n",
+      "mode": "0o644"
      }
     }
    }
@@ -122,7 +124,9 @@
         },
         "not-a-dict"
        ]
-      }
+      },
+      "raw": "model: TESTONLY-str\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n",
+      "mode": "0o644"
      }
     }
    }
@@ -162,7 +166,9 @@
          "model": "TESTONLY-z"
         }
        ]
-      }
+      },
+      "raw": "fallback_model:\n  provider: or\n  model: TESTONLY/model-a\nfallback_providers:\n  - provider: openrouter\n    model: testonly/MODEL-A\n  - provider: zen\n    model: TESTONLY-z\n",
+      "mode": "0o644"
      }
     }
    }
@@ -192,7 +198,9 @@
         "provider": "nous",
         "model": "TESTONLY-n"
        }
-      }
+      },
+      "raw": "fallback_model:\n  provider: nous\n  model: TESTONLY-n\n",
+      "mode": "0o644"
      }
     }
    }
@@ -244,7 +252,9 @@
        },
        "fallback_providers": [],
        "_config_version": 56
-      }
+      },
+      "raw": "model:\n  default: TESTONLY-p\nfallback_providers: []\n_config_version: 56\n",
+      "mode": "0o600"
      }
     }
    },
@@ -264,7 +274,9 @@
        },
        "fallback_providers": [],
        "_config_version": 56
-      }
+      },
+      "raw": "model:\n  default: TESTONLY-p\nfallback_providers: []\n_config_version: 56\n",
+      "mode": "0o600"
      }
     }
    }
@@ -294,7 +306,9 @@
         "max_turns": 7
        },
        "_config_version": 56
-      }
+      },
+      "raw": "agent:\n  max_turns: 7\n_config_version: 56\n",
+      "mode": "0o600"
      }
     }
    }
@@ -336,7 +350,9 @@
         },
         "not-a-dict"
        ]
-      }
+      },
+      "raw": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n",
+      "mode": "0o644"
      }
     }
    }
@@ -378,7 +394,9 @@
         },
         "not-a-dict"
        ]
-      }
+      },
+      "raw": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n",
+      "mode": "0o644"
      }
     }
    }
@@ -441,7 +459,104 @@
         },
         "not-a-dict"
        ]
-      }
+      },
+      "raw": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_preserves_comments",
+  "files": {
+   "config.yaml": "# TESTONLY comment\nfallback_providers:\n  - provider: nous   # inline\n    model: TESTONLY-n\nagent:\n  max_turns: 7  # keep\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "y\n",
+    "exit": 0,
+    "stdout": "\n  Current fallback chain (1 entry):\n    1. TESTONLY-n  (via nous)\n\n  Clear all entries? [y/N]: \n  Fallback chain cleared.\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_providers": [],
+       "agent": {
+        "max_turns": 7
+       },
+       "_config_version": 56
+      },
+      "raw": "# TESTONLY comment\nfallback_providers: []\nagent:\n  max_turns: 7  # keep\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_legacy_list_model",
+  "files": {
+   "config.yaml": "fallback_model:\n  - provider: nous\n    model: TESTONLY-a\n  - provider: openrouter\n    model: TESTONLY-b\nsecurity:\n  redact_secrets: false\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  Fallback chain (2 entries):\n    1. TESTONLY-a  (via nous)\n    2. TESTONLY-b  (via openrouter)\n\n  Tried in order when the primary fails (rate-limit, 5xx, connection errors).\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_model": [
+        {
+         "provider": "nous",
+         "model": "TESTONLY-a"
+        },
+        {
+         "provider": "openrouter",
+         "model": "TESTONLY-b"
+        }
+       ],
+       "security": {
+        "redact_secrets": false
+       }
+      },
+      "raw": "fallback_model:\n  - provider: nous\n    model: TESTONLY-a\n  - provider: openrouter\n    model: TESTONLY-b\nsecurity:\n  redact_secrets: false\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "Y\n",
+    "exit": 0,
+    "stdout": "\n  Current fallback chain (2 entries):\n    1. TESTONLY-a  (via nous)\n    2. TESTONLY-b  (via openrouter)\n\n  Clear all entries? [y/N]: \n  Fallback chain cleared.\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "security": {
+        "redact_secrets": false
+       },
+       "_config_version": 56
+      },
+      "raw": "security:\n  redact_secrets: false\n_config_version: 56\n",
+      "mode": "0o600"
      }
     }
    }

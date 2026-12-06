@@ -1,6 +1,8 @@
 package config
 
 import (
+	_ "embed"
+	"encoding/json"
 	"os"
 
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
@@ -14,6 +16,7 @@ func UpdateUserConfig(path string, edits ...KV) error {
 	if err != nil && !os.IsNotExist(err) {
 		return err
 	}
+	created := os.IsNotExist(err)
 	before, _ := loadUserBytes(src)
 	for _, e := range edits {
 		if e.Delete {
@@ -38,7 +41,65 @@ func UpdateUserConfig(path string, edits ...KV) error {
 			return err
 		}
 	}
+	if created {
+		src = append(src, []byte(commentedSectionsForSave(user))...)
+	}
 	return WriteUserConfig(path, src)
+}
+
+//go:embed save_comments.json
+var saveCommentsJSON []byte
+
+// commentedSectionsForSave is official _commented_sections_for_save: example blocks appended
+// when save_config creates config.yaml, for features that are off/unconfigured.
+func commentedSectionsForSave(user *pyval.Map) string {
+	var c struct{ Security, Fallback string }
+	_ = json.Unmarshal(saveCommentsJSON, &c)
+	var out string
+	if user == nil {
+		user = pyval.NewMap()
+	}
+	sec, _ := user.M["security"].(*pyval.Map)
+	if sec == nil || sec.M["redact_secrets"] == nil {
+		out += c.Security
+	}
+	var entries []any
+	switch fb := user.M["fallback_model"].(type) {
+	case []any:
+		entries = fb
+	default:
+		entries = []any{fb}
+	}
+	valid := false
+	for _, e := range entries {
+		if m, ok := e.(*pyval.Map); ok && pyTruthy(m.M["provider"]) && pyTruthy(m.M["model"]) {
+			valid = true
+		}
+	}
+	if !valid {
+		out += c.Fallback
+	}
+	return out
+}
+
+func pyTruthy(v any) bool {
+	switch x := v.(type) {
+	case nil:
+		return false
+	case bool:
+		return x
+	case string:
+		return x != ""
+	case int64:
+		return x != 0
+	case float64:
+		return x != 0
+	case []any:
+		return len(x) > 0
+	case *pyval.Map:
+		return len(x.Keys) > 0
+	}
+	return true
 }
 
 // KV is one dotted-key edit.
