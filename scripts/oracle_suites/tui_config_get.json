@@ -1,0 +1,37 @@
+{"cases": [
+ {"name": "unknown_and_defaults",
+  "requests": [
+    {"method": "config.get", "params": {"key": "nope"}},
+    {"method": "config.get", "params": {"key": "skin"}},
+    {"method": "config.get", "params": {"key": "indicator"}},
+    {"method": "config.get", "params": {"key": "personality"}},
+    {"method": "config.get", "params": {"key": "reasoning"}},
+    {"method": "config.get", "params": {"key": "fast"}},
+    {"method": "config.get", "params": {"key": "daybreak"}},
+    {"method": "config.get", "params": {"key": "busy"}},
+    {"method": "config.get", "params": {"key": "details_mode"}},
+    {"method": "config.get", "params": {"key": "thinking_mode"}},
+    {"method": "config.get", "params": {"key": "density"}},
+    {"method": "config.get", "params": {"key": "theme"}},
+    {"method": "config.get", "params": {"key": "statusbar"}},
+    {"method": "config.get", "params": {"key": "focus"}},
+    {"method": "config.get", "params": {"key": "mouse"}},
+    {"method": "config.get", "params": {"key": "prompt"}},
+    {"method": "config.get", "params": {"key": "approval_mode"}},
+    {"method": "config.get", "params": {"key": "approvals.mode"}}
+  ]},
+ {"name": "seeded_display",
+  "files": {"config.yaml": "display:\n  skin: noir\n  tui_theme: dark\n  tui_compact: true\n  focus_view: true\n  show_reasoning: false\n  details_mode: expanded\n  thinking_mode: full\n  tui_statusbar: bottom\nagent:\n  reasoning_effort: high\n  daybreak: true\ncustom_prompt: hello-world\n"},
+  "requests": [
+    {"method": "config.get", "params": {"key": "skin"}},
+    {"method": "config.get", "params": {"key": "theme"}},
+    {"method": "config.get", "params": {"key": "density"}},
+    {"method": "config.get", "params": {"key": "focus"}},
+    {"method": "config.get", "params": {"key": "reasoning"}},
+    {"method": "config.get", "params": {"key": "daybreak"}},
+    {"method": "config.get", "params": {"key": "details_mode"}},
+    {"method": "config.get", "params": {"key": "thinking_mode"}},
+    {"method": "config.get", "params": {"key": "statusbar"}},
+    {"method": "config.get", "params": {"key": "prompt"}}
+  ]}
+]}
