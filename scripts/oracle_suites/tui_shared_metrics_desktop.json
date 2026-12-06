@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "name": "fire_and_forget_off",
+   "requests": [
+    {
+     "method": "shared_metrics.slash_command",
+     "params": {}
+    },
+    {
+     "method": "shared_metrics.slash_command",
+     "params": {
+      "command": "/help"
+     }
+    },
+    {
+     "method": "shared_metrics.startup_latency",
+     "params": {}
+    },
+    {
+     "method": "shared_metrics.startup_latency",
+     "params": {
+      "elapsed_ms": 12,
+      "launch_id": "L1",
+      "surface": "desktop"
+     }
+    },
+    {
+     "method": "shared_metrics.update_run",
+     "params": {}
+    },
+    {
+     "method": "shared_metrics.update_run",
+     "params": {
+      "outcome": "success"
+     }
+    },
+    {
+     "method": "shared_metrics.desktop_feature_use",
+     "params": {}
+    },
+    {
+     "method": "shared_metrics.desktop_feature_use",
+     "params": {
+      "area": "settings"
+     }
+    },
+    {
+     "method": "shared_metrics.desktop_friction",
+     "params": {
+      "kind": "toast"
+     }
+    },
+    {
+     "method": "shared_metrics.desktop_onboarding",
+     "params": {
+      "step": "welcome",
+      "event": "shown"
+     }
+    },
+    {
+     "method": "shared_metrics.desktop_dislike",
+     "params": {
+      "signal": "undo"
+     }
+    },
+    {
+     "method": "shared_metrics.desktop_daily",
+     "params": {}
+    },
+    {
+     "method": "shared_metrics.desktop_daily",
+     "params": {
+      "day": "2026-01-01"
+     }
+    },
+    {
+     "method": "shared_metrics.desktop_long_frames",
+     "params": {}
+    },
+    {
+     "method": "shared_metrics.desktop_long_frames",
+     "params": {
+      "day": "2026-01-01",
+      "frames": [],
+      "visible_ms": 1
+     }
+    }
+   ]
+  }
+ ]
+}
