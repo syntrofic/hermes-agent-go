@@ -12,6 +12,9 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 var stdioInheritEnv = []string{
@@ -57,7 +60,7 @@ func resolveArgv(command string, args []string) ([]string, error) {
 }
 
 type stdioConn struct {
-	cmd    *exec.Cmd
+	proc   *proc.Process
 	stdin  io.WriteCloser
 	stdout *bufio.Reader
 	mu     sync.Mutex
@@ -70,26 +73,20 @@ func connectStdio(ctx context.Context, s Server) (*Session, error) {
 	if err != nil {
 		return nil, err
 	}
-	cmd := exec.Command(argv[0], argv[1:]...)
-	cmd.Env = stdioChildEnv(s.Env)
-	cmd.Stderr = io.Discard
-	stdin, err := cmd.StdinPipe()
+	// Process lifetime is independent of the connect RPC ctx (matches prior exec.Command).
+	p, err := proc.Start(context.Background(), proc.Cmd{
+		Argv: argv, Env: stdioChildEnv(s.Env), KeepStdin: true, Grace: time.Second, Drain: time.Second,
+	})
 	if err != nil {
-		return nil, err
-	}
-	stdout, err := cmd.StdoutPipe()
-	if err != nil {
-		_ = stdin.Close()
-		return nil, err
-	}
-	if err := cmd.Start(); err != nil {
-		_ = stdin.Close()
 		if os.IsNotExist(err) {
 			return nil, fmt.Errorf("%s", MissingExecutableError(argv[0]))
 		}
 		return nil, err
 	}
-	c := &stdioConn{cmd: cmd, stdin: stdin, stdout: bufio.NewReader(stdout)}
+	if p.Stderr != nil {
+		go func() { _, _ = io.Copy(io.Discard, p.Stderr) }()
+	}
+	c := &stdioConn{proc: p, stdin: p.Stdin, stdout: bufio.NewReader(p.Stdout)}
 	sess := &Session{
 		Name: s.Name,
 		list: func(ctx context.Context) ([]Tool, error) {
@@ -116,10 +113,14 @@ func connectStdio(ctx context.Context, s Server) (*Session, error) {
 func (c *stdioConn) Close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	_ = c.stdin.Close()
-	if c.cmd != nil && c.cmd.Process != nil {
-		_ = c.cmd.Process.Kill()
-		_ = c.cmd.Wait()
+	if c.stdin != nil {
+		_ = c.stdin.Close()
+		c.stdin = nil
+	}
+	if c.proc != nil {
+		c.proc.KillTree()
+		_, _ = c.proc.Wait()
+		c.proc = nil
 	}
 	return nil
 }
