@@ -259,6 +259,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D249 | P15n (informal long-tail) ports **execution-middleware next_call single-use gate** + failure-report surface typography (Middleware/Event/Hook) over fixtures (no invoke / no workers). |
 | D250 | P15o (informal long-tail) ports **has_middleware / has_hook** + middleware compose / **PlanDispatchEvent** empty-chain & event-bus drop gates over fixtures (no invoke / no queue worker). |
 | D251 | P15p (informal long-tail) ports **PlanEmitEvent** / **AdmitSubscribeEvent** + **PlanDeliverEvent** / idle-predicate empty-chain helpers over fixtures (no enqueue / no invoke / no worker). |
+| D252 | P15q (informal long-tail) ports **ComposeHookCallbackOutcomes** / **PlanInvokeHook** + **RemoveCallbackFromBag** / **RestoreValue** / **PlanUnloadScoped** empty-chain helpers (no invoke / no dispose write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -782,3 +783,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   EventQueueMaxsize. No enqueue / no invoke / no event worker.
 - Evidence: `TestPlanEmitEventAndAdmitSubscribe`, `TestPlanDeliverEventAndIdlePredicate`.
 - Next informal continues as **P15q** (not a formal PLAN stage).
+
+### D252 — P15q: hook-invoke compose + unload/callback empty-chain (2026-12-06)
+- Ported ComposeHookCallbackOutcomes / PlanInvokeHook / IterHookCallbackIDs /
+  SafeWorkerInvokeHookReturnsEmpty (skip/raise fail-closed block directives; no spawn).
+- Ported RemoveCallbackFromBag, RestoreValue, PlanUnloadScoped (found/keys/regs
+  selection only). No invoke / no dispose side effects beyond prior Dispose stubs /
+  no enqueue / no write.
+- Evidence: `TestComposeHookInvokeAndIter`, `TestRemoveCallbackRestoreAndPlanUnload`.
+- Next informal continues as **P15r** (not a formal PLAN stage).
