@@ -9,14 +9,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 33 | 9 | 42 |
+| G0 | 32 | 10 | 42 |
 | G1 | 108 | 97 | 205 |
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **489** | **166** | **655** |
+| **All** | **488** | **167** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **191**. CLI leaves that still exit 70: **254**.
 
@@ -24,7 +24,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (8 left of 17)
+### Infrastructure items (7 left of 17)
 
 - [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
@@ -35,7 +35,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 - [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up; verify: `tests/hermes_cli/test_auth*.py`
 - [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
-- [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
+- [x] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred); verify: `tests/tools/test_delegate*.py`
 - [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
 - [x] **Cron tick execution (fire jobs, advance schedule)** — official: `cron/scheduler.py`; Go: done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only); verify: `tests/cron/*`

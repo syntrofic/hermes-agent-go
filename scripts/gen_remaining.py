@@ -80,7 +80,7 @@ for item in [
  ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate()", "tests/agent/test_*transport*.py"),
  ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "resolve+refresh + device login for xai/nous (D-01-015/016); codex/qwen/minimax/anthropic login UI still follow-up", "tests/hermes_cli/test_auth*.py"),
  ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`)", "tests/tools/test_mcp*.py"),
- ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
+ ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "done (D-01-019, `DelegateTask` joins children via injectable `SubagentRunner` / `agent.MakeSubagentRunner`; background dispatch deferred)", "tests/tools/test_delegate*.py"),
  ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
  ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only)", "tests/cron/*"),
