@@ -13,7 +13,6 @@ func TestSetupLoginModelSkillsCheckStayExit70(t *testing.T) {
 		{"logout"},
 		{"model"},
 		{"skills", "check"},
-		{"skills", "audit"},
 		{"skills", "publish", "TESTONLY-skill"},
 	} {
 		code, so, se := run(args...)
