@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""TESTONLY stand-in for the iron-proxy daemon (hermes egress parity tests).
+
+--version prints a fixed line. -config <proxy.yaml> binds proxy.tunnel_listen (TCP accept/close)
+and serves management.listen: POST /v1/reload answers 200 when the bearer equals
+$HERMES_IRON_PROXY_MGMT_KEY, else 401. SIGTERM exits 0. Loopback only.
+"""
+import http.server, os, re, signal, socket, sys, threading
+
+if "--version" in sys.argv:
+    print("iron-proxy 0.39.0-TESTONLY")
+    sys.exit(0)
+cfg = open(sys.argv[sys.argv.index("-config") + 1], encoding="utf-8").read()
+def listen(section, key):
+    block = re.search(r"^%s:\n((?:[ \t]+.*\n?)*)" % section, cfg, re.M)
+    m = re.search(r"^\s+%s:\s*'?([^'\s]+)'?" % key, block.group(1), re.M) if block else None
+    host, _, port = m.group(1).rpartition(":")
+    return host or "127.0.0.1", int(port)
+signal.signal(signal.SIGTERM, lambda *a: os._exit(0))
+th, tp = listen("proxy", "tunnel_listen")
+tunnel = socket.socket()
+tunnel.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+tunnel.bind((th, tp))
+tunnel.listen(16)
+def accept():
+    while True:
+        c, _ = tunnel.accept()
+        c.close()
+threading.Thread(target=accept, daemon=True).start()
+key = os.environ.get("HERMES_IRON_PROXY_MGMT_KEY", "")
+class H(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        ok = self.path == "/v1/reload" and key and self.headers.get("Authorization") == "Bearer " + key
+        self.send_response(200 if ok else 401)
+        self.end_headers()
+        self.wfile.write(b"ok" if ok else b"unauthorized")
+    def log_message(self, *a):
+        pass
+print("fake iron-proxy listening", flush=True)
+http.server.HTTPServer(listen("management", "listen"), H).serve_forever()
