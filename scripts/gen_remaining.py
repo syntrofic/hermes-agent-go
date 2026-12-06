@@ -71,13 +71,13 @@ w("Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behav
 w("## G0 — Infrastructure (do first)\n")
 w("### Infrastructure items\n")
 for item in [
- ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "internal/tools/terminal.go (foreground + tracked background, no PTY)", "tests/tools/test_terminal*.py"),
+ ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet)", "tests/tools/test_terminal*.py"),
  ("terminal `pty=true`, timeout promotion to background, detached background", "tools/terminal_tool.py", "refused (`internal/tools/terminal.go:52,60,228`)", "tests/tools/test_terminal*.py"),
  ("process_manage leftover actions (write/submit/close/…)", "tools/process_registry.py", "`internal/tools/process_manage.go:180` not implemented", "tests/tools/test_process*.py"),
  ("V4A `patch` mode", "tools/patch_parser.py", "`internal/tools/patch.go:22` not implemented", "tests/tools/test_patch*.py"),
  ("HTTP client with configurable endpoint and mock-server tests", "agent/*, tools/web_tools.py", "provider clients exist; web/vision use mock backends", "tests/tools/test_web*.py"),
  ("Agent loop and model call: chat_completions", "run_agent.py, agent/", "done for oneshot and sequential tool loop (P4)", "tests/agent/*"),
- ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "`internal/provider/resolve.go:411` not implemented", "tests/agent/test_*transport*.py"),
+ ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate()", "tests/agent/test_*transport*.py"),
  ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "`internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred", "tests/hermes_cli/test_auth*.py"),
  ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`)", "tests/tools/test_mcp*.py"),
  ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
@@ -119,7 +119,7 @@ for g, desc, _ in GROUPS:
             # remaining_done.tsv keys match the checkbox body after the mark:
             # "partial `hermes acp --setup`" uses key "acp --setup" via PARTIAL_FLAGS
             # plus prefix "partial hermes " in REMAINING; accept "acp --setup" or "partial hermes acp --setup".
-            ev = done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
+            ev = done_ev.get(key) or done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
             if ev:
                 w(f"- [x] partial `hermes {pf}` — {ev}")
             else:
