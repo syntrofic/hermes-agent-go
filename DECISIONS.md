@@ -247,6 +247,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D237 | P15b (informal long-tail) ports **pre_tool_call** approve/modify dialects + directive resolve (block>approve, modify merge) + **transform_api_error_classification** FailoverReason sanitize / message cap / skipped-valid warning (fixtures only; no invoke). |
 | D238 | P15c (informal long-tail) ports **shell hooks** config parse / response route / `_evaluate_result` over fixture diags + **ResolveBlockFromDirective** approval-fail typography (fixtures only; no spawn / no live gate). |
 | D239 | P15d (informal long-tail) ports shell-hook **payload field shaping** / serialize + **matcher compile/fullmatch** + consent-key helpers (ApprovedPairs / allowlist parse / effective accept) over fixtures (no spawn / no allowlist write / no prompt). |
+| D240 | P15e (informal long-tail) ports **outbound webhook** target parse / event filter / matcher share + payload/HMAC header helpers over fixtures (no HTTP send / no live env / secret asserted set-or-not only). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -659,3 +660,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   No allowlist write / no consent prompt / no flock.
 - Evidence: `TestShellPayloadFieldsAndSerialize`, `TestMatchesToolAndConsentKeys`.
 - Next informal continues as **P15e** (not a formal PLAN stage).
+
+### D240 — P15e: outbound webhook target parse + HMAC header helpers (2026-12-06)
+- Ported ParseOutboundWebhookTarget(s): http(s) URL gate, plain-http warning,
+  VALID_HOOKS event filter, matcher ignore unless tool-scoped, timeout clamp [1,60],
+  secret_env/secret resolution via fixture Env (HasSecret only in assertions).
+- Ported SerializeOutboundWebhookPayload, BuildOutboundDeliveryHeaders,
+  OutboundHMACSignatureHeader, OutboundTargetShouldFire (shared CompileToolMatcher),
+  OutboundRegistrationKey. No queue/worker/HTTP send.
+- Evidence: `TestParseOutboundWebhookTargets`, `TestOutboundPayloadHeadersAndMatcher`.
+- Next informal continues as **P15f** (not a formal PLAN stage).
