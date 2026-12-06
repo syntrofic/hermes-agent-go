@@ -244,6 +244,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D234 | P14y (informal long-tail) ports pre_tool_call fail-closed **block directives** + held-stream transform selection / rewrite pick (fixtures only; no invoke). |
 | D235 | P14z (informal long-tail) ports **VALID_HOOKS** / unknown-hook warning + **pre_llm_call** context/block result-shape helpers (no invoke / no spill). |
 | D236 | P15a (informal long-tail; letter rollover) ports **pre_gateway_dispatch** skip/rewrite/allow shapes + **pre_verify** continue/block dialects (fixtures only; no invoke / no event mutation). |
+| D237 | P15b (informal long-tail) ports **pre_tool_call** approve/modify dialects + directive resolve (block>approve, modify merge) + **transform_api_error_classification** FailoverReason sanitize / message cap / skipped-valid warning (fixtures only; no invoke). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -626,3 +627,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported ParsePreVerifyContinue / FirstPreVerifyContinueMessage /
   ParsePreVerifyShellShape (Hermes continue + Claude decision:block → continue).
 - Evidence: `TestPreGatewayDispatchShapes`, `TestPreVerifyContinueDialects`.
+
+### D237 — P15b: pre_tool_call approve/modify + API error classification sanitize (2026-12-06)
+- Ported ParsePreToolCallShellShape (action/decision block+modify dialects; approve
+  message/rule_key; Claude decision:approve ignored) and ResolvePreToolCallDirective
+  (modify merge accumulate; block > first approve; empty-message block ignored).
+- Ported FailoverReasonNames / ParseFailoverReasonName, SanitizeApiErrorClassification
+  (first valid wins; hint bools; message[:500]; error_context passthrough) and
+  SkippedApiErrorClassificationsWarning. No invoke_hook / no manager / no live API.
+- Evidence: `TestParsePreToolCallDialectsAndResolve`, `TestSanitizeApiErrorClassification`.
+- Next informal continues as **P15c** (not a formal PLAN stage).
