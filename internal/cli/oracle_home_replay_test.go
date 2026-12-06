@@ -1,12 +1,15 @@
 package cli
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"math/rand"
+	_ "modernc.org/sqlite"
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"sort"
 	"strings"
 	"testing"
@@ -17,9 +20,11 @@ import (
 
 // oracleHomeCase is one case recorded by scripts/oracle_home_cases.py from official v0.23.6.
 type oracleHomeCase struct {
-	Name  string            `json:"name"`
-	Files map[string]string `json:"files"`
-	Watch []string          `json:"watch"`
+	Name  string              `json:"name"`
+	Files map[string]string   `json:"files"`
+	SQL   map[string][]string `json:"sql"`
+	Scrub []string            `json:"scrub"`
+	Watch []string            `json:"watch"`
 	Steps []struct {
 		Argv   []string          `json:"argv"`
 		Stdin  string            `json:"stdin"`
@@ -31,6 +36,39 @@ type oracleHomeCase struct {
 }
 
 func oracleWatched(t *testing.T, hh, rel string) any {
+	if strings.HasPrefix(rel, "sql:") {
+		path, query, _ := strings.Cut(rel[4:], "|")
+		if _, err := os.Stat(filepath.Join(hh, path)); err != nil {
+			return nil
+		}
+		db, err := sql.Open("sqlite", filepath.Join(hh, path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer db.Close()
+		rows, err := db.Query(query)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		cols, _ := rows.Columns()
+		out := []any{}
+		for rows.Next() {
+			vals := make([]any, len(cols))
+			ptrs := make([]any, len(cols))
+			for i := range vals {
+				ptrs[i] = &vals[i]
+			}
+			rows.Scan(ptrs...)
+			for i, v := range vals {
+				if b, ok := v.([]byte); ok {
+					vals[i] = string(b)
+				}
+			}
+			out = append(out, vals)
+		}
+		return out
+	}
 	p := filepath.Join(hh, rel)
 	st, err := os.Stat(p)
 	if err != nil {
@@ -96,6 +134,20 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				os.MkdirAll(filepath.Dir(p), 0o755)
 				os.WriteFile(p, []byte(text), 0o644)
 			}
+			for rel, stmts := range tc.SQL {
+				p := filepath.Join(hh, rel)
+				os.MkdirAll(filepath.Dir(p), 0o755)
+				db, err := sql.Open("sqlite", p)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, q := range stmts {
+					if _, err := db.Exec(q); err != nil {
+						t.Fatal(err)
+					}
+				}
+				db.Close()
+			}
 			for i, st := range tc.Steps {
 				for k, v := range st.Env {
 					t.Setenv(k, v)
@@ -105,6 +157,9 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				code, so, se := run(st.Argv...)
 				runStdin = prev
 				so = strings.ReplaceAll(so, h, "<HOME>")
+				for _, pat := range tc.Scrub {
+					so = regexp.MustCompile(pat).ReplaceAllString(so, "<SCRUB>")
+				}
 				if code != st.Exit {
 					t.Errorf("step %d %v: exit %d, want %d (stderr %q)", i, st.Argv, code, st.Exit, se)
 				}
@@ -149,3 +204,4 @@ func pyTempDir(t *testing.T) string {
 		}
 	}
 }
+func TestCronLedgerMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "cron_ledger.json") }

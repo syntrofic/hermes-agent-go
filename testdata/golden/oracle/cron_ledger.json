@@ -1,0 +1,876 @@
+[
+ {
+  "name": "runs_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "watch": [
+   "sql:cron/executions.db|SELECT name FROM pragma_table_info('executions')"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "runs"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No cron execution attempts recorded.\n",
+    "files": {
+     "sql:cron/executions.db|SELECT name FROM pragma_table_info('executions')": [
+      [
+       "id"
+      ],
+      [
+       "job_id"
+      ],
+      [
+       "source"
+      ],
+      [
+       "process_id"
+      ],
+      [
+       "pid"
+      ],
+      [
+       "process_started_at"
+      ],
+      [
+       "status"
+      ],
+      [
+       "handoff_pending"
+      ],
+      [
+       "handoff_started_at"
+      ],
+      [
+       "claimed_at"
+      ],
+      [
+       "started_at"
+      ],
+      [
+       "finished_at"
+      ],
+      [
+       "error"
+      ],
+      [
+       "delivery_outcome"
+      ],
+      [
+       "scheduled_instant"
+      ],
+      [
+       "progress_at"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "runs_seeded",
+  "files": {},
+  "sql": {
+   "cron/executions.db": [
+    "CREATE TABLE IF NOT EXISTS executions (\n             id TEXT PRIMARY KEY, job_id TEXT NOT NULL, source TEXT NOT NULL, process_id TEXT NOT NULL,\n             pid INTEGER NOT NULL, process_started_at INTEGER,\n             status TEXT NOT NULL CHECK(status IN ('claimed','running','completed','failed','unknown','cancelled','missed')),\n             handoff_pending INTEGER NOT NULL DEFAULT 0, handoff_started_at REAL, claimed_at TEXT NOT NULL,\n             started_at TEXT, finished_at TEXT, error TEXT, delivery_outcome TEXT, scheduled_instant TEXT, progress_at TEXT)",
+    "INSERT INTO executions(id,job_id,source,process_id,pid,status,claimed_at,error) VALUES('ex1','job_a','scheduler','p',1,'completed','2026-01-02T10:00:00+09:00',NULL)",
+    "INSERT INTO executions(id,job_id,source,process_id,pid,status,claimed_at,error) VALUES('ex2','job_b','scheduler','p',1,'failed','2026-01-02T02:00:00+00:00','boom: provider returned 500')",
+    "INSERT INTO executions(id,job_id,source,process_id,pid,status,claimed_at,error) VALUES('ex3','job_a','manual','p',1,'running','2026-01-01T23:30:00-05:00',NULL)"
+   ]
+  },
+  "scrub": [],
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "runs"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "ex3  running    job=job_a  source=manual  2026-01-01T23:30:00-05:00\nex2  failed     job=job_b  source=scheduler  2026-01-02T02:00:00+00:00\n    boom: provider returned 500\nex1  completed  job=job_a  source=scheduler  2026-01-02T10:00:00+09:00\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "runs",
+     "job_a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "ex3  running    job=job_a  source=manual  2026-01-01T23:30:00-05:00\nex1  completed  job=job_a  source=scheduler  2026-01-02T10:00:00+09:00\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "history",
+     "--limit",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "ex3  running    job=job_a  source=manual  2026-01-01T23:30:00-05:00\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "runs",
+     "--limit",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "ex3  running    job=job_a  source=manual  2026-01-01T23:30:00-05:00\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "runs",
+     "nojob"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No cron execution attempts recorded.\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "incidents_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "watch": [
+   "sql:cron/executions.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "incidents"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No cron failure incidents recorded.\n",
+    "files": {
+     "sql:cron/executions.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "cron_incidents"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "--state",
+     "closed"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No cron failure incidents recorded.\n  (filtered by state 'closed')\n",
+    "files": {
+     "sql:cron/executions.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "cron_incidents"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "ack"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "✗ Incident ID required: hermes cron incidents ack <incident_id>\n",
+    "files": {
+     "sql:cron/executions.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "cron_incidents"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "ack",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Incident nope not found or already closed.\n",
+    "files": {
+     "sql:cron/executions.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1": [
+      [
+       "cron_incidents"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "incidents_seeded",
+  "files": {},
+  "sql": {
+   "cron/executions.db": [
+    "CREATE TABLE IF NOT EXISTS cron_incidents (id TEXT PRIMARY KEY, job_id TEXT NOT NULL, error_sig TEXT NOT NULL,\n             state TEXT NOT NULL, failure_type TEXT NOT NULL DEFAULT 'unknown', first_seen_at TEXT NOT NULL,\n             last_seen_at TEXT NOT NULL, acked_at TEXT, alerted_at TEXT, closed_at TEXT, error TEXT NOT NULL, output_file TEXT)",
+    "INSERT INTO cron_incidents(id,job_id,error_sig,state,failure_type,first_seen_at,last_seen_at,error,output_file) VALUES('inc1','job_a','sig','detected','agent','2026-01-01T00:00:00+00:00','2026-01-03T00:00:00+00:00','Provider   error:\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ','/tmp/out.md')",
+    "INSERT INTO cron_incidents(id,job_id,error_sig,state,failure_type,first_seen_at,last_seen_at,error,output_file) VALUES('inc2','job_b','sig','alerted','delivery','2026-01-01T00:00:00+00:00','2026-01-04T00:00:00+00:00','short error',NULL)",
+    "INSERT INTO cron_incidents(id,job_id,error_sig,state,failure_type,first_seen_at,last_seen_at,error,output_file) VALUES('inc3','job_c','sig','closed','agent','2026-01-01T00:00:00+00:00','2026-01-02T00:00:00+00:00','old',NULL)"
+   ]
+  },
+  "scrub": [],
+  "watch": [
+   "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "incidents"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n┌─────────────────────────────────────────────────────────────────────────┐\n│                         Cron Failure Incidents                          │\n└─────────────────────────────────────────────────────────────────────────┘\n\n  inc2  alerted\n    Job:        job_b\n    Type:       delivery\n    First seen: 2026-01-01T00:00:00+00:00\n    Last seen:  2026-01-04T00:00:00+00:00\n    Error:      short error\n\n  inc1  detected\n    Job:        job_a\n    Type:       agent\n    First seen: 2026-01-01T00:00:00+00:00\n    Last seen:  2026-01-03T00:00:00+00:00\n    Error:      Provider error: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word word word word word word word word word word word word word word word word word word word word...\n    Output:     /tmp/out.md\n\n  inc3  closed\n    Job:        job_c\n    Type:       agent\n    First seen: 2026-01-01T00:00:00+00:00\n    Last seen:  2026-01-02T00:00:00+00:00\n    Error:      old\n\n  3 incident(s)  |  ack one with: hermes cron incidents ack <id>\n",
+    "files": {
+     "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1": [
+      [
+       "inc1",
+       "detected",
+       0,
+       0
+      ],
+      [
+       "inc2",
+       "alerted",
+       0,
+       0
+      ],
+      [
+       "inc3",
+       "closed",
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "--state",
+     "alerted"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n┌─────────────────────────────────────────────────────────────────────────┐\n│                         Cron Failure Incidents                          │\n└─────────────────────────────────────────────────────────────────────────┘\n\n  inc2  alerted\n    Job:        job_b\n    Type:       delivery\n    First seen: 2026-01-01T00:00:00+00:00\n    Last seen:  2026-01-04T00:00:00+00:00\n    Error:      short error\n\n  1 incident(s)  |  ack one with: hermes cron incidents ack <id>\n",
+    "files": {
+     "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1": [
+      [
+       "inc1",
+       "detected",
+       0,
+       0
+      ],
+      [
+       "inc2",
+       "alerted",
+       0,
+       0
+      ],
+      [
+       "inc3",
+       "closed",
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "ack",
+     "inc2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Incident inc2 acknowledged (closed).\n",
+    "files": {
+     "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1": [
+      [
+       "inc1",
+       "detected",
+       0,
+       0
+      ],
+      [
+       "inc2",
+       "closed",
+       1,
+       1
+      ],
+      [
+       "inc3",
+       "closed",
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "ack",
+     "inc2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Incident inc2 not found or already closed.\n",
+    "files": {
+     "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1": [
+      [
+       "inc1",
+       "detected",
+       0,
+       0
+      ],
+      [
+       "inc2",
+       "closed",
+       1,
+       1
+      ],
+      [
+       "inc3",
+       "closed",
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "ack",
+     "inc3"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Incident inc3 not found or already closed.\n",
+    "files": {
+     "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1": [
+      [
+       "inc1",
+       "detected",
+       0,
+       0
+      ],
+      [
+       "inc2",
+       "closed",
+       1,
+       1
+      ],
+      [
+       "inc3",
+       "closed",
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "incidents",
+     "list",
+     "--state",
+     "closed"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n┌─────────────────────────────────────────────────────────────────────────┐\n│                         Cron Failure Incidents                          │\n└─────────────────────────────────────────────────────────────────────────┘\n\n  inc2  closed\n    Job:        job_b\n    Type:       delivery\n    First seen: 2026-01-01T00:00:00+00:00\n    Last seen:  2026-01-04T00:00:00+00:00\n    Error:      short error\n\n  inc3  closed\n    Job:        job_c\n    Type:       agent\n    First seen: 2026-01-01T00:00:00+00:00\n    Last seen:  2026-01-02T00:00:00+00:00\n    Error:      old\n\n  2 incident(s)  |  ack one with: hermes cron incidents ack <id>\n",
+    "files": {
+     "sql:cron/executions.db|SELECT id,state,acked_at IS NOT NULL,closed_at IS NOT NULL FROM cron_incidents ORDER BY 1": [
+      [
+       "inc1",
+       "detected",
+       0,
+       0
+      ],
+      [
+       "inc2",
+       "closed",
+       1,
+       1
+      ],
+      [
+       "inc3",
+       "closed",
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "notepad",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "updated: \\S+"
+  ],
+  "watch": [
+   "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Notepad for job job1 is empty.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": []
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "set",
+     "a",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Set notepad key 'a' for job job1.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "1"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "set",
+     "b",
+     "two words"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Set notepad key 'b' for job job1.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "1"
+      ],
+      [
+       "job1",
+       "b",
+       "two words"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "get",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "1\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "1"
+      ],
+      [
+       "job1",
+       "b",
+       "two words"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "get",
+     "zz"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No notepad key 'zz' for job job1.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "1"
+      ],
+      [
+       "job1",
+       "b",
+       "two words"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  a = 1\n    <SCRUB>\n  b = two words\n    <SCRUB>\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "1"
+      ],
+      [
+       "job1",
+       "b",
+       "two words"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "set",
+     "a",
+     "one"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Set notepad key 'a' for job job1.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ],
+      [
+       "job1",
+       "b",
+       "two words"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "delete",
+     "b"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Deleted notepad key 'b' for job job1.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "delete",
+     "b"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No notepad key 'b' for job job1.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "set",
+     "k"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Usage: hermes cron notepad <job_id> set <key> <value>\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "get"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Usage: hermes cron notepad <job_id> get <key>\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "delete"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Usage: hermes cron notepad <job_id> delete <key>\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "set",
+     "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+     "v"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Notepad error: key too long (max 128 characters)\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job1",
+     "set",
+     "big",
+     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Notepad error: value too large (max 16384 bytes per key)\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job2",
+     "set",
+     "ü",
+     ""
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Set notepad key 'ü' for job job2.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ],
+      [
+       "job2",
+       "ü",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "job2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  ü = \n    <SCRUB>\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ],
+      [
+       "job2",
+       "ü",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "notepad",
+     "",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "A job ID is required.\n",
+    "files": {
+     "sql:cron/notepad.db|SELECT job_id,key,value FROM cron_notepad ORDER BY 1,2": [
+      [
+       "job1",
+       "a",
+       "one"
+      ],
+      [
+       "job2",
+       "ü",
+       ""
+      ]
+     ]
+    }
+   }
+  ]
+ }
+]

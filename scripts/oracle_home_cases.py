@@ -7,7 +7,7 @@ A suite is a JSON file: {"cases": [{"name", "files": {relpath: text}, "steps": [
 replaced by <HOME>), exit code, and the watched files after each step (YAML parsed to data;
 missing = null). Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, sqlite3, subprocess, sys, tempfile
 from ruamel.yaml import YAML
 _Y = YAML(typ="safe", pure=True)
 
@@ -16,6 +16,14 @@ HERMES = os.path.join(os.path.dirname(sys.executable), "hermes")
 suite = json.load(open(SUITE))
 
 def watched(hh, rel):
+    if rel.startswith("sql:"):  # "sql:<relpath>|<query>": rows as lists, null when the file is missing
+        path, query = rel[4:].split("|", 1)
+        if not os.path.exists(os.path.join(hh, path)):
+            return None
+        c = sqlite3.connect(os.path.join(hh, path))
+        rows = [list(r) for r in c.execute(query)]
+        c.close()
+        return rows
     p = os.path.join(hh, rel)
     if os.path.isdir(p):
         return sorted(os.listdir(p))
@@ -27,6 +35,11 @@ def watched(hh, rel):
         return {"yaml": _Y.load(text), "raw": text, "mode": mode}
     return {"text": text, "mode": mode}
 
+def scrubbed(text, patterns):
+    for pat in patterns:
+        text = re.sub(pat, "<SCRUB>", text)
+    return text
+
 out = []
 for case in suite["cases"]:
     with tempfile.TemporaryDirectory() as tmp:
@@ -37,6 +50,15 @@ for case in suite["cases"]:
             p = os.path.join(hh, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "w", encoding="utf-8").write(text)
+        for rel, stmts in case.get("sql", {}).items():
+            p = os.path.join(hh, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            c = sqlite3.connect(p)
+            for q in stmts:
+                c.execute(q)
+            c.commit()
+            c.close()
+        scrub = case.get("scrub", [])
         steps = []
         for st in case["steps"]:
             env = {"PATH": os.environ["PATH"], "HOME": home, "HERMES_HOME": hh, "TZ": "UTC",
@@ -45,10 +67,11 @@ for case in suite["cases"]:
             p = subprocess.run([HERMES, *st["argv"]], input=st.get("stdin", ""), capture_output=True,
                                text=True, env=env, cwd=tmp, timeout=120)
             steps.append({"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
-                          "stdout": p.stdout.replace(home, "<HOME>"),
+                          "stdout": scrubbed(p.stdout.replace(home, "<HOME>"), scrub),
                           "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}})
             if p.stderr.strip():
                 print(f"[{case['name']}] stderr: {p.stderr.strip()[:200]}", file=sys.stderr)
-        out.append({"name": case["name"], "files": case.get("files", {}), "watch": case.get("watch", []), "steps": steps})
+        out.append({"name": case["name"], "files": case.get("files", {}), "sql": case.get("sql", {}),
+                    "scrub": case.get("scrub", []), "watch": case.get("watch", []), "steps": steps})
 json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(out), "cases ->", OUT)

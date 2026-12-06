@@ -547,6 +547,7 @@ func (s *Store) Remove(ref string) (Job, error) {
 	if err := s.Save(f); err != nil {
 		return Job{}, err
 	}
+	s.ClearNotepad(job.ID)
 	return job, nil
 }
 
