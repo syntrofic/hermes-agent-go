@@ -272,6 +272,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D262 | P16a (informal long-tail) ports **MapUnattendedApplyResult** / **ScanBlockedResult** + fixture **BuildPluginActivationSummary** / **FindActivation** (no apply / no live load). |
 | D263 | P16b (informal long-tail) ports **PlanGoLiveAttach/Outcome** + dashboard_update response field shaping (no MCP connect / no discover / no pull). |
 | D264 | P16c (informal long-tail) ports **PlanPluginUpdateLockAdmit** / **PlanUnattendedGate** + python_dependency_summary / serve-backend fail-closed codes (no lock write / no install). |
+| D265 | P16d (informal long-tail) ports **PlanClearPluginBytecode** + clone-timeout warning typography + missing-env prompt skip/save lines (no delete / no .env write / no TTY). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -935,3 +936,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPluginUpdateLockBusyTypography`, `TestPlanUnattendedGate`,
   `TestPlanPythonDependencySummary`, `TestPlanServeBackendNotify`.
 - Next informal continues as **P16d** (not a formal PLAN stage).
+
+### D265 — P16d: bytecode clear count + clone-timeout warnings + missing-env prompt lines (2026-12-06)
+- Ported PlanClearPluginBytecode / FilterBytecodeCachePaths (count only; no delete),
+  ResolveCloneTimeoutSeconds / FromAny + invalid/clamp warning typography,
+  MissingEnv prompt header/spec/url/label/interrupt-skip/empty-skip/saved lines /
+  PlanMissingEnvPromptStep / MissingEnvNames (no TTY / no .env write). Reuses existing
+  CloneFailureMessage for clone-fail typography coverage.
+- Evidence: `TestPlanClearPluginBytecode`, `TestResolveCloneTimeoutWarnings`,
+  `TestMissingEnvPromptTypography`, `TestCloneFailureMessageTypography`.
+- Next informal continues as **P16e** (not a formal PLAN stage).
