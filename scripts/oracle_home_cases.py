@@ -56,6 +56,22 @@ def watched(hh, rel):
         rows = [list(r) for r in c.execute(query)]
         c.close()
         return rows
+    if rel.startswith("jsonmask:"):  # "jsonmask:<relpath>|<key-regex>": JSON with matching keys' values masked
+        path, keyre = rel[9:].split("|", 1)
+        p = os.path.join(hh, path)
+        if not os.path.exists(p):
+            return None
+        def mask(v):
+            if isinstance(v, dict):
+                return {k: ("<MASK>" if re.fullmatch(keyre, k) else mask(x)) for k, x in v.items()}
+            if isinstance(v, list):
+                return [mask(x) for x in v]
+            return v
+        try:
+            data = mask(json.load(open(p, encoding="utf-8")))
+        except ValueError:
+            data = open(p, encoding="utf-8").read()
+        return {"json": data, "mode": oct(os.stat(p).st_mode & 0o777)}
     p = os.path.join(hh, rel)
     if os.path.isdir(p):
         return sorted(os.listdir(p))
@@ -66,6 +82,16 @@ def watched(hh, rel):
     if rel.endswith((".yaml", ".yml")):
         return {"yaml": _Y.load(text), "raw": text, "mode": mode}
     return {"text": text, "mode": mode}
+
+def _tmp_masked(v, tmp):
+    """Watched values with the case temp dir spelled <TMP> (files that record absolute paths)."""
+    if isinstance(v, str):
+        return v.replace(tmp, "<TMP>")
+    if isinstance(v, list):
+        return [_tmp_masked(x, tmp) for x in v]
+    if isinstance(v, dict):
+        return {_tmp_masked(k, tmp): _tmp_masked(x, tmp) for k, x in v.items()}
+    return v
 
 def scrubbed(text, patterns):
     for pat in patterns:
@@ -108,7 +134,7 @@ for case in suite["cases"]:
                                text=True, env=env, cwd=tmp, timeout=120)
             rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
                    "stdout": scrubbed(p.stdout.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub),
-                   "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}}
+                   "files": _tmp_masked({rel: watched(hh, rel) for rel in case.get("watch", [])}, tmp)}
             if case.get("stderr"):  # opt-in: compare stderr too
                 rec["stderr"] = scrubbed(p.stderr.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub)
             steps.append(rec)

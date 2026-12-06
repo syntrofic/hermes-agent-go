@@ -1,0 +1,2045 @@
+[
+ {
+  "name": "bare",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Usage: hermes pairing {list|approve|revoke|clear-pending}\nRun 'hermes pairing --help' for details.\n",
+    "files": {
+     "platforms/pairing": [],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No pairing data found. No one has tried to pair yet~\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_pending_and_approved",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"fedcba9876543210\\\": {\\\"hash\\\": \\\"dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"u-9\\\", \\\"user_name\\\": \\\"bob the builder with a long name\\\", \\\"age\\\": 0}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/discord-pending.json','w'))\"",
+   "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/slack-approved.json') or '.',exist_ok=True);json.dump({\\\"U01\\\": {\\\"user_name\\\": \\\"carol\\\", \\\"approved_at\\\": 1.0}, \\\"U02\\\": {\\\"approved_at\\\": 2.0}},open('platforms/pairing/slack-approved.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/slack-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/slack-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pending Pairing Requests (3):\n  Platform     Request ID         User ID              Name                 Age\n  --------     ----------         -------              ----                 ---\n  discord      fedcba9876543210   u-9                  bob the builder with a long name 0m ago\n  telegram     a1b2c3d4e5f60718   111                  alice                3m ago\n  telegram     0123456789abcdef   222                                       12m ago\n\n  Approve with: hermes pairing approve <platform> <request-id>\n  The code the bot DM'd the user also works if they relay it.\n\n  Approved Users (2):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  slack        U01                  carol               \n  slack        U02                                      \n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "discord-pending.json",
+      "slack-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "fedcba9876543210": {
+        "hash": "dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "u-9",
+        "user_name": "bob the builder with a long name",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/slack-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/slack-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "U01": {
+        "user_name": "carol",
+        "approved_at": "<MASK>"
+       },
+       "U02": {
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_only_approved",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"42\\\": {\\\"user_name\\\": \\\"zed\\\", \\\"approved_at\\\": 1.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  No pending pairing requests.\n\n  Approved Users (1):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  telegram     42                   zed                 \n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "42": {
+        "user_name": "zed",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_legacy_and_expired",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"plain\\\": {\\\"user_id\\\": \\\"7\\\", \\\"user_name\\\": \\\"old\\\", \\\"age\\\": 5}, \\\"aaaaaaaaaaaaaaaa\\\": {\\\"hash\\\": \\\"933ee0cc1b9dbb4719bf4d77d051cb3632406cadc859f3f5c53506b58a7317c9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"8\\\", \\\"user_name\\\": \\\"late\\\", \\\"age\\\": 61}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pending Pairing Requests (1):\n  Platform     Request ID         User ID              Name                 Age\n  --------     ----------         -------              ----                 ---\n  telegram     -                  7                    old                  5m ago\n\n  Approve with: hermes pairing approve <platform> <request-id>\n  The code the bot DM'd the user also works if they relay it.\n\n  No approved users.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "plain": {
+        "user_id": "7",
+        "user_name": "old",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_request_id",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "Telegram",
+     "A1B2C3D4E5F60718"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pending Pairing Requests (1):\n  Platform     Request ID         User ID              Name                 Age\n  --------     ----------         -------              ----                 ---\n  telegram     0123456789abcdef   222                                       12m ago\n\n  Approve with: hermes pairing approve <platform> <request-id>\n  The code the bot DM'd the user also works if they relay it.\n\n  Approved Users (1):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  telegram     111                  alice               \n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_code_spaced_lower",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "zxcv6789"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User 222 on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "222": {
+        "user_name": "",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pending Pairing Requests (1):\n  Platform     Request ID         User ID              Name                 Age\n  --------     ----------         -------              ----                 ---\n  telegram     a1b2c3d4e5f60718   111                  alice                3m ago\n\n  Approve with: hermes pairing approve <platform> <request-id>\n  The code the bot DM'd the user also works if they relay it.\n\n  Approved Users (1):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  telegram     222                                      \n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "222": {
+        "user_name": "",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_code_named",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"fedcba9876543210\\\": {\\\"hash\\\": \\\"dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"u-9\\\", \\\"user_name\\\": \\\"bob the builder with a long name\\\", \\\"age\\\": 0}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/discord-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "discord",
+     " QWER2345 "
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User bob the builder with a long name (u-9) on discord can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "discord-approved.json",
+      "discord-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "u-9": {
+        "user_name": "bob the builder with a long name",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_not_found",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "NOPE2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'NOPE2345' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 1
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_missing_request_id",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ffffffffffffffff"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'ffffffffffffffff' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_lockout",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'BAD00001' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 1
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'BAD00001' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 2
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'BAD00001' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 3
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'BAD00001' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 4
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "[pairing] Platform telegram locked out for 3600s after 5 failed attempts\n\n  Platform 'telegram' is locked out after too many failed approval attempts.\n  Lockout clears in ~59 minute(s).\n  To reset sooner, delete the '_lockout:telegram' entry from ~/.hermes/platforms/pairing/_rate_limits.json\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 0,
+       "_lockout:telegram": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Platform 'telegram' is locked out after too many failed approval attempts.\n  Lockout clears in ~59 minute(s).\n  To reset sooner, delete the '_lockout:telegram' entry from ~/.hermes/platforms/pairing/_rate_limits.json\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 0,
+       "_lockout:telegram": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_failures_reset",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "BAD00001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pairing request or code 'BAD00001' not found or expired for platform 'telegram'.\n  Run 'hermes pairing list' to see pending requests.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 1
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ABCD2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_failures:telegram": 0
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_locked_request_id_ok",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+   "python3 -c \"import json,time;json.dump({'_lockout:telegram':time.time()+1800},open('platforms/pairing/_rate_limits.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "a1b2c3d4e5f60718"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_lockout:telegram": "<MASK>"
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_locked_code",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+   "python3 -c \"import json,time;json.dump({'_lockout:telegram':time.time()+1800},open('platforms/pairing/_rate_limits.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ABCD2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Platform 'telegram' is locked out after too many failed approval attempts.\n  Lockout clears in ~29 minute(s).\n  To reset sooner, delete the '_lockout:telegram' entry from ~/.hermes/platforms/pairing/_rate_limits.json\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "_rate_limits.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "_lockout:telegram": "<MASK>"
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_allowlist_sync",
+  "files": {
+   ".env": "TELEGRAM_ALLOWED_USERS=999,888\nOTHER=1\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ABCD2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "TELEGRAM_ALLOWED_USERS=999,888,111\nOTHER=1\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "revoke",
+     "telegram",
+     "111"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Revoked access for user 111 on telegram.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "TELEGRAM_ALLOWED_USERS=999,888\nOTHER=1\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_allowlist_star",
+  "files": {
+   ".env": "TELEGRAM_ALLOWED_USERS=*\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ABCD2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "TELEGRAM_ALLOWED_USERS=*\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "approve_no_allowlist",
+  "files": {
+   ".env": "OTHER=1\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ABCD2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "OTHER=1\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "whatsapp_normalize",
+  "files": {
+   ".env": "WHATSAPP_ALLOWED_USERS=777\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"1111222233334444\\\": {\\\"hash\\\": \\\"25e89165a9057369fe8b98ef928d0b404a288fa16fde17cb0e74a12b242d2163\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"+6012:47@s.whatsapp.net\\\", \\\"user_name\\\": \\\"wa\\\", \\\"age\\\": 1}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/whatsapp-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/whatsapp-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/whatsapp-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "whatsapp",
+     "WHAT2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User wa (+6012:47@s.whatsapp.net) on whatsapp can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "whatsapp-approved.json",
+      "whatsapp-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/whatsapp-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/whatsapp-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "6012": {
+        "user_name": "wa",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "WHATSAPP_ALLOWED_USERS=777,6012\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  No pending pairing requests.\n\n  Approved Users (1):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  whatsapp     6012                 wa                  \n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "whatsapp-approved.json",
+      "whatsapp-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/whatsapp-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/whatsapp-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "6012": {
+        "user_name": "wa",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "WHATSAPP_ALLOWED_USERS=777,6012\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "revoke",
+     "whatsapp",
+     "6012:47@s.whatsapp.net"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Revoked access for user 6012:47@s.whatsapp.net on whatsapp.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "whatsapp-approved.json",
+      "whatsapp-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/whatsapp-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/whatsapp-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     ".env": {
+      "text": "WHATSAPP_ALLOWED_USERS=777\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "revoke_found_with_pending",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+   "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"111\\\": {\\\"user_name\\\": \\\"alice\\\", \\\"approved_at\\\": 1.0}, \\\"5\\\": {\\\"user_name\\\": \\\"\\\", \\\"approved_at\\\": 1.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "revoke",
+     "TELEGRAM",
+     "111"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Revoked access for user 111 on telegram.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "5": {
+        "user_name": "",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pending Pairing Requests (1):\n  Platform     Request ID         User ID              Name                 Age\n  --------     ----------         -------              ----                 ---\n  telegram     0123456789abcdef   222                                       12m ago\n\n  Approve with: hermes pairing approve <platform> <request-id>\n  The code the bot DM'd the user also works if they relay it.\n\n  Approved Users (1):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  telegram     5                                        \n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "5": {
+        "user_name": "",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "revoke_unreadable_pending",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p platforms/pairing && printf 'not json' > platforms/pairing/telegram-pending.json",
+   "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"5\\\": {\\\"user_name\\\": \\\"\\\", \\\"approved_at\\\": 1.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "revoke",
+     "telegram",
+     "5"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Revoked access for user 5 on telegram.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "revoke_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "revoke",
+     "telegram",
+     "404"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  User 404 not found in approved list for telegram.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_pending",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/telegram-pending.json','w'))\"",
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"fedcba9876543210\\\": {\\\"hash\\\": \\\"dca87d86d861e7aaaad521ca5e5003b19d24db90bd323930789222c6841d0ae9\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"u-9\\\", \\\"user_name\\\": \\\"bob the builder with a long name\\\", \\\"age\\\": 0}}');os.makedirs('platforms/pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('platforms/pairing/discord-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "clear-pending"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Cleared 3 pending pairing request(s).\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "discord-pending.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "clear-pending"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  No pending requests to clear.\n\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "discord-pending.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No pairing data found. No one has tried to pair yet~\n",
+    "files": {
+     "platforms/pairing": [
+      ".lock",
+      "discord-pending.json",
+      "telegram-pending.json"
+     ],
+     "pairing": [],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/discord-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {},
+      "mode": "0o600"
+     },
+     "jsonmask:platforms/pairing/discord-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "legacy_dir_in_use",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,time,os;d=json.loads('{\\\"a1b2c3d4e5f60718\\\": {\\\"hash\\\": \\\"4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"111\\\", \\\"user_name\\\": \\\"alice\\\", \\\"age\\\": 3}, \\\"0123456789abcdef\\\": {\\\"hash\\\": \\\"3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875\\\", \\\"salt\\\": \\\"00112233445566778899aabbccddeeff\\\", \\\"user_id\\\": \\\"222\\\", \\\"user_name\\\": \\\"\\\", \\\"age\\\": 12}}');os.makedirs('pairing',exist_ok=True);[v.__setitem__('created_at',time.time()-v.pop('age')*60-5) for v in d.values()];json.dump(d,open('pairing/telegram-pending.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:pairing/telegram-pending.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Pending Pairing Requests (2):\n  Platform     Request ID         User ID              Name                 Age\n  --------     ----------         -------              ----                 ---\n  telegram     a1b2c3d4e5f60718   111                  alice                3m ago\n  telegram     0123456789abcdef   222                                       12m ago\n\n  Approve with: hermes pairing approve <platform> <request-id>\n  The code the bot DM'd the user also works if they relay it.\n\n  No approved users.\n\n",
+    "files": {
+     "platforms/pairing": null,
+     "pairing": [
+      ".lock",
+      "telegram-pending.json"
+     ],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "a1b2c3d4e5f60718": {
+        "hash": "4c5e9f48b74339260bec5c6b22bf8bb73fd2d25801843c85c535554724b8c4eb",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "111",
+        "user_name": "alice",
+        "created_at": "<MASK>"
+       },
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "pairing",
+     "approve",
+     "telegram",
+     "ABCD2345"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Approved! User alice (111) on telegram can now use the bot~\n  They'll be recognized automatically on their next message.\n\n",
+    "files": {
+     "platforms/pairing": null,
+     "pairing": [
+      ".lock",
+      "telegram-approved.json",
+      "telegram-pending.json"
+     ],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "111": {
+        "user_name": "alice",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     },
+     "jsonmask:pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "0123456789abcdef": {
+        "hash": "3f089d4e3379da4ab8144017cf28b4fc9dbef167041effc9dc9b757a16b61875",
+        "salt": "00112233445566778899aabbccddeeff",
+        "user_id": "222",
+        "user_name": "",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "split_dirs_merge",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 -c \"import json,os;os.makedirs(os.path.dirname('pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"1\\\": {\\\"user_name\\\": \\\"legacy\\\", \\\"approved_at\\\": 1.0}},open('pairing/telegram-approved.json','w'))\"",
+   "python3 -c \"import json,os;os.makedirs(os.path.dirname('platforms/pairing/telegram-approved.json') or '.',exist_ok=True);json.dump({\\\"2\\\": {\\\"user_name\\\": \\\"new\\\", \\\"approved_at\\\": 2.0}},open('platforms/pairing/telegram-approved.json','w'))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "platforms/pairing",
+   "pairing",
+   "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*",
+   "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pairing",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  No pending pairing requests.\n\n  Approved Users (2):\n  Platform     User ID              Name                \n  --------     -------              ----                \n  telegram     2                    new                 \n  telegram     1                    legacy              \n\n",
+    "files": {
+     "platforms/pairing": [
+      "telegram-approved.json"
+     ],
+     "pairing": [
+      ".lock",
+      "telegram-approved.json"
+     ],
+     "jsonmask:platforms/pairing/telegram-pending.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:platforms/pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "2": {
+        "user_name": "new",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o644"
+     },
+     "jsonmask:platforms/pairing/_rate_limits.json|approved_at|created_at|_lockout:.*": null,
+     "jsonmask:pairing/telegram-approved.json|approved_at|created_at|_lockout:.*": {
+      "json": {
+       "2": {
+        "user_name": "new",
+        "approved_at": "<MASK>"
+       },
+       "1": {
+        "user_name": "legacy",
+        "approved_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ }
+]
