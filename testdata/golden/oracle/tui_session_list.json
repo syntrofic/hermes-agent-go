@@ -1,0 +1,305 @@
+[
+ {
+  "name": "list_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "sessions": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "limit": 5
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "sessions": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "include_hidden": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "sessions": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "title": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "sessions": []
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "most_recent_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.most_recent"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "session_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.most_recent",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "session_id": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "active_list_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.active_list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "sessions": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.active_list",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "sessions": []
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "list_seeded",
+  "files": {
+   "seed-sessions": "1\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "sessions": [
+       {
+        "id": "sess_alpha",
+        "title": "Alpha chat",
+        "preview": "",
+        "started_at": 1700000000.0,
+        "message_count": 2,
+        "source": "cli",
+        "_lineage_root_id": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "include_hidden": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "sessions": [
+       {
+        "id": "sess_hidden",
+        "title": "Hidden",
+        "preview": "",
+        "started_at": 1700000200.0,
+        "message_count": 1,
+        "source": "cli",
+        "_lineage_root_id": null
+       },
+       {
+        "id": "sess_alpha",
+        "title": "Alpha chat",
+        "preview": "",
+        "started_at": 1700000000.0,
+        "message_count": 2,
+        "source": "cli",
+        "_lineage_root_id": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "limit": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "sessions": [
+       {
+        "id": "sess_alpha",
+        "title": "Alpha chat",
+        "preview": "",
+        "started_at": 1700000000.0,
+        "message_count": 2,
+        "source": "cli",
+        "_lineage_root_id": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "title": "Alpha"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "sessions": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.list",
+     "params": {
+      "title": "Alpha chat"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "sessions": [
+       {
+        "id": "sess_alpha",
+        "resolved_id": "sess_alpha",
+        "title": "Alpha chat",
+        "preview": "",
+        "started_at": 1700000000.0,
+        "message_count": 2,
+        "source": "cli",
+        "_lineage_root_id": null,
+        "live_message_count": 0
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.most_recent"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "session_id": "sess_alpha",
+      "title": "Alpha chat",
+      "started_at": 1700000000.0,
+      "source": "cli"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

@@ -162,3 +162,6 @@ kanban dispatch	D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanba
 plugins pack consent/seed	D-04: InstallPackPlugins capability consent + SeedPluginConfig (unit: TestInstallPackPluginsSeedsAndConsentFailClosed)
 plugins update surface-widen	D-04: RepinCatalogPlugin preview surface delta + ErrRepinConsentRequired (TestRepinWideningRequiresConsent)
 Cron tick execution (fire jobs, advance schedule)	D-01-014: TickExec+WithJobsLock+advance/claim/mark+output (cron suites)
+tui onboarding.state	D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
+tui onboarding.set_run	D-08-009
+tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
