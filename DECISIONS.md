@@ -230,6 +230,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D220 | P14k (informal long-tail) wires **`fillSlashPlugins`** in CLI `buildSlashEnv`: `DiscoverAll` (same disk scan as `plugins list`) + `BindPluginRows` + auto_apply/check_hours from config; `CheckIntervalHours` accepts YAML `int64`. No manager / no apply. |
 | D221 | P14l (informal long-tail) ports **`BuildAuxiliaryTaskEntry`** read-only validation (invalid/alnum/builtin/taken/inherit degrade; no register) + exit-70 automation for bare `plugins` / `update` / `auto-update on|off` / `config`. |
 | D222 | P14m (informal long-tail) ports session-env name validation / clash typography + `HookSourceOf` shape (no register, no module import/exec, fixture held rows only). |
+| D223 | P14n (informal long-tail) ports **`PluginRegistration` Active/Dispose** idempotent stub + abandoned-load guard typography / registrar name filter (no live manager, no method wrapping). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -493,3 +494,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   ok=false; else (name, cleaned/abs path). No import/exec of plugin modules.
 - Evidence: `TestValidateSessionEnvNames`, `TestSessionEnvKeyAndClash`,
   `TestHookSourceOfShape`.
+
+### D223 — P14n: PluginRegistration dispose + abandoned-load guard (2026-12-06)
+- Ported PluginRegistration Active/Dispose (release once; onDispose after;
+  nil-safe). In-process only — no host registry / disk / manager.
+- Ported AbandonedLoadIgnoredWarning typography, ShouldIgnoreRegistrar gate,
+  IsRegistrarSurfaceName + RegistrarGuardNames (sorted unique register_*/
+  subscribe/on_unload from a fixture surface list). No live MRO wrap.
+- Evidence: `TestPluginRegistrationDisposeIdempotent`,
+  `TestAbandonedLoadGuardTypography`.
