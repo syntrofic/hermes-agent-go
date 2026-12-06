@@ -32,6 +32,7 @@ A lane that needs another lane's piece first does not write its own copy: it ask
 3. `internal/oauth` — credential sources and token store (official `hermes_cli/auth*.py` file formats); device-code / PKCE flows run against an httpxtest mock. 06 builds commands on top; 01 owns the core.
 4. Agent loop api_modes and an aux-model client (needed by `profile describe --auto`, curator, compress, etc.).
 5. Cron tick execution (02 needs it for `cron run/edit/cancel`; 02 and 01 agree on `internal/cron` API).
+6. Lane 08 owns the TUI gateway method registry (method→handler map, one file per group, `init()` registration), the shared session registry used by TUI `session.*` and ACP `session/*`, and the TUI JSON-RPC record/replay harness (`scripts/oracle_tui_cases.py`, `testdata/golden/oracle/tui_<namespace>.json`, `replayOracleTUISuite`). Lane 07 builds on them.
 
 Until a shared PR merges, other lanes may code against a declared interface but must not ship a private duplicate.
 
