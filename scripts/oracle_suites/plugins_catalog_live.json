@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "name": "catalog_bare_miss",
+      "stderr": false,
+      "steps": [
+        {
+          "argv": ["plugins", "install", "nosuch-catalog-plugin-xyz", "--no-enable"],
+          "env": {
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "ALL_PROXY": "http://127.0.0.1:1",
+            "NO_PROXY": "",
+            "no_proxy": ""
+          }
+        }
+      ],
+      "watch": ["config.yaml"]
+    }
+  ]
+}

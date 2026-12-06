@@ -15,6 +15,14 @@ import (
 
 // InstallOptions are the CLI flags of cmd_install (catalog pin / live catalog fetch
 // for bare names stay for a follow-up; this path covers Git URL and owner/repo).
+// CatalogInstallBlock is written into .install-metadata.json under "catalog".
+type CatalogInstallBlock struct {
+	Name string
+	Repo string
+	Tier string
+	Pin  string
+}
+
 type InstallOptions struct {
 	Force        bool
 	Enable       *bool // nil = prompt (non-TTY → false)
@@ -23,7 +31,13 @@ type InstallOptions struct {
 	NoDeps       bool
 	YesDeps      bool
 	Brief        bool
+	// Catalog, when set, records curated provenance on the install metadata + sidecar.
+	Catalog *CatalogInstallBlock
 }
+
+// rewriteGitURLForTest, when non-nil, rewrites the clone URL (tests map https→file://).
+var rewriteGitURLForTest func(string) string
+
 
 // InstallResult is what cmd_install prints after a successful publish.
 type InstallResult struct {
@@ -35,16 +49,25 @@ type InstallResult struct {
 	Enabled       bool
 }
 
-// InstallFromGit is the non-catalog half of official cmd_install + _install_plugin_core:
-// resolve the URL, shallow-clone, place under home/plugins/<name>, write the sidecar.
-// Threat-scan / PM dependency admission are not ported here (D10; clean trees from the
-// recorded suite publish without a visible scan). Bare catalog names need a live catalog.
+// InstallFromGit is official cmd_install + _install_plugin_core for Git URL / owner/repo
+// and bare catalog names (resolved through LoadCatalogLive). Threat-scan / PM dependency
+// admission are not ported here (D10).
 func InstallFromGit(ctx context.Context, home, identifier string, opts InstallOptions) (InstallResult, error) {
 	var out InstallResult
 	out.Identifier = identifier
 	if LooksLikeCatalogName(identifier) {
-		return out, fmt.Errorf("%s", CatalogNameNotFoundMessage(identifier))
+		entry := FindCatalogEntryForUser(home, identifier)
+		if entry == nil {
+			return out, fmt.Errorf("%s", CatalogNameNotFoundMessage(identifier))
+		}
+		return InstallCatalogEntry(ctx, home, *entry, opts)
 	}
+	return installFromGitResolved(ctx, home, identifier, opts)
+}
+
+func installFromGitResolved(ctx context.Context, home, identifier string, opts InstallOptions) (InstallResult, error) {
+	var out InstallResult
+	out.Identifier = identifier
 	gitURL, subdir, err := ResolveGitURL(identifier)
 	if err != nil {
 		return out, err
@@ -71,7 +94,11 @@ func InstallFromGit(ctx context.Context, home, identifier string, opts InstallOp
 	}
 	defer os.RemoveAll(tmp)
 	tmpClone := filepath.Join(tmp, "plugin")
-	rev, err := clonePluginRepo(ctx, gitExe, tmpClone, gitURL, opts.Ref, subdir)
+	cloneURL := gitURL
+	if rewriteGitURLForTest != nil {
+		cloneURL = rewriteGitURLForTest(gitURL)
+	}
+	rev, err := clonePluginRepo(ctx, gitExe, tmpClone, cloneURL, opts.Ref, subdir)
 	if err != nil {
 		return out, err
 	}
@@ -116,9 +143,29 @@ func InstallFromGit(ctx context.Context, home, identifier string, opts InstallOp
 	if opts.AllowRemoved {
 		record["allow_removed"] = true
 	}
+	if opts.Catalog != nil {
+		pin := opts.Catalog.Pin
+		if pin == "" {
+			pin = rev
+		}
+		tier := opts.Catalog.Tier
+		if tier == "" {
+			tier = "community"
+		}
+		record["catalog"] = map[string]any{
+			"name": opts.Catalog.Name,
+			"repo": opts.Catalog.Repo,
+			"tier": tier,
+			"pin":  pin,
+			"sha":  pin,
+		}
+	}
 	meta[pluginName] = record
 	if err := WriteInstallMetadata(home, meta); err != nil {
 		return out, err
+	}
+	if opts.Catalog != nil {
+		writeCatalogSidecar(target, *opts.Catalog, rev)
 	}
 	if opts.Enable != nil && *opts.Enable && !opts.NoDeps {
 		if _, err := Activate(home, pluginName, true); err == nil {

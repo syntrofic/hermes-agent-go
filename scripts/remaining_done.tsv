@@ -116,7 +116,7 @@ kanban promote	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanb
 kanban reclaim	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 kanban reassign	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 kanban archive	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
-plugins install	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git URL / owner-repo; catalog bare names deferred)
+plugins install	D-04-005: testdata/golden/oracle/plugins_install.json + plugins_catalog_live.json (TestPluginsInstallMatchOfficial / TestPluginsCatalogLiveMatchOfficial; live catalog + bare-name install)
 plugins update	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
 plugins remove	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 plugins adopt	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
