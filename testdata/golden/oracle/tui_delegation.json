@@ -1,0 +1,200 @@
+[
+ {
+  "name": "status_and_pause",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "delegation.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "active": [],
+      "paused": false,
+      "max_spawn_depth": 1,
+      "max_concurrent_children": 10
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.status",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "active": [],
+      "paused": false,
+      "max_spawn_depth": 1,
+      "max_concurrent_children": 10
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.pause",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "paused": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "active": [],
+      "paused": true,
+      "max_spawn_depth": 1,
+      "max_concurrent_children": 10
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.pause",
+     "params": {
+      "paused": false
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "paused": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "active": [],
+      "paused": false,
+      "max_spawn_depth": 1,
+      "max_concurrent_children": 10
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.pause",
+     "params": {
+      "paused": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "paused": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "delegation.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "active": [],
+      "paused": true,
+      "max_spawn_depth": 1,
+      "max_concurrent_children": 10
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subagent.steer",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "error": {
+      "code": 4000,
+      "message": "subagent_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subagent.steer",
+     "params": {
+      "subagent_id": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "error": {
+      "code": 4002,
+      "message": "text is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subagent.steer",
+     "params": {
+      "subagent_id": "x",
+      "text": "hi"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subagent.steer",
+     "params": {
+      "subagent_id": "x",
+      "text": "hi",
+      "session_id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
