@@ -256,6 +256,8 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return FocusPane(args, env)
 	case "read_window_below":
 		return ReadWindowBelow(args, env)
+	case "cronjob_manage":
+		return CronjobManage(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)
