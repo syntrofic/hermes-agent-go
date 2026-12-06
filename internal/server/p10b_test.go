@@ -74,12 +74,6 @@ func get(t *testing.T, url string, hdr map[string]string) (int, []byte) {
 	return resp.StatusCode, body
 }
 
-func TestRejectsNonLoopbackListen(t *testing.T) {
-	_, err := Listen(Options{Host: "0.0.0.0", Port: 0, Token: fixtureToken})
-	if err == nil {
-		t.Fatal("expected refusal")
-	}
-}
 
 func TestHealthPublicAndStatusPublic(t *testing.T) {
 	srv := startLoopback(t)

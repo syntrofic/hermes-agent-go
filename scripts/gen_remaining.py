@@ -87,7 +87,7 @@ for item in [
  ("Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)", "hermes_cli/config.py", "done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported)", "tests/hermes_cli/test_config*.py"),
  ("`save_config` default stripping + `_config_version` stamp", "hermes_cli/config.py", "done (D288/D291 full-tree save; D294 ruamel 2/4/2 re-indent, comment columns, number re-emission; YAML 1.1 non-string keys still a gap)", "tests/hermes_cli/test_config*.py"),
  ("Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)", "hermes_cli/tools_config.py, tools/toolsets.py", "done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported)", "tests/hermes_cli/test_tools_config*.py"),
- ("Non-loopback serve bind", "hermes_cli/serve*.py", "refused by design (`internal/server/listen.go:23`); stays loopback-only unless Yuchen decides otherwise", "tests/hermes_cli/test_serve*.py"),
+ ("Non-loopback serve bind", "hermes_cli/serve*.py", "done (D-01-017, `ShouldRequireAuth` + Listen refuses non-loopback without auth providers; default host 127.0.0.1; tests bind loopback only)", "tests/hermes_cli/test_serve*.py"),
 ]:
     mark = "x" if item[2].startswith("done") else " "
     w(f"- [{mark}] **{item[0]}** — official: `{item[1]}`; Go: {item[2]}; verify: `{item[3]}`")
