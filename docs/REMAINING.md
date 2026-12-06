@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 149 | 56 | 205 |
-| G2 | 114 | 0 | 114 |
+| G2 | 108 | 6 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 137 | 11 | 148 |
+| G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **579** | **76** | **655** |
+| **All** | **570** | **85** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **109**. CLI leaves that still exit 70: **336**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **115**. CLI leaves that still exit 70: **330**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -499,18 +499,13 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (18 left of 18)
+### `hermes plugins` (12 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes plugins`
 - [ ] `hermes plugins adopt`
-- [ ] `hermes plugins auto-update`
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
-- [ ] `hermes plugins config`
-- [ ] `hermes plugins disable`
 - [ ] `hermes plugins doctor`
-- [ ] `hermes plugins enable`
 - [ ] `hermes plugins idle-tasks`
 - [ ] `hermes plugins install`
 - [ ] `hermes plugins pack`
@@ -518,8 +513,13 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [ ] `hermes plugins pack install`
 - [ ] `hermes plugins pack show`
 - [ ] `hermes plugins remove`
-- [ ] `hermes plugins trust-update-url`
 - [ ] `hermes plugins update`
+- [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
+- [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins auto-update` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins config` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
+- [x] `hermes plugins trust-update-url` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
 
 ### `hermes skills` (27 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -762,7 +762,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (133 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (130 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -878,9 +878,9 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `shared_metrics.update_run`
 - [ ] tui `shell.exec`
 - [ ] tui `slash.exec`
-- [ ] tui `spawn_tree.list`
-- [ ] tui `spawn_tree.load`
-- [ ] tui `spawn_tree.save`
+- [x] tui `spawn_tree.list` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.load` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.save` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 - [ ] tui `subagent.interrupt`
 - [ ] tui `subagent.list`
 - [ ] tui `subagent.roster`

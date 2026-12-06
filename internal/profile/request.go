@@ -5,9 +5,9 @@ package profile
 
 import (
 	"context"
-	"os"
-	"strings"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 )
 
 // RPC codes for profiles.create (tui_gateway/methods_profiles.py).
@@ -16,7 +16,6 @@ const (
 	CodeRefusal     = 4062 // CREATE_REFUSALS: ValueError / FileExistsError / FileNotFoundError
 	CodePostFailure = 5062 // unexpected failure after/during create
 )
-
 // Request is official ProfileCreateRequest.
 type Request struct {
 	Name               string
@@ -74,7 +73,7 @@ type Receipt struct {
 	ServedNow           *bool          `json:"served_now"`
 }
 
-// EnsureOptions mirrors plugins.EnsureOptions (PR #21). Profile create calls EnsureDefaultsFn.
+// EnsureOptions mirrors plugins.EnsureOptions. Profile create calls EnsureDefaultsFn.
 type EnsureOptions struct {
 	Homes   []string
 	Timeout time.Duration
@@ -93,41 +92,25 @@ type EnsurePayload struct {
 
 // Exit codes of EnsureDefaults (official ENSURE_EXIT_*).
 const (
-	EnsureExitOK      = 0
-	EnsureExitOwed    = 2
-	EnsureExitTimeout = 3
-	EnsureExitSkipped = 4
+	EnsureExitOK      = plugins.EnsureExitOK
+	EnsureExitOwed    = plugins.EnsureExitOwed
+	EnsureExitTimeout = plugins.EnsureExitTimeout
+	EnsureExitSkipped = plugins.EnsureExitSkipped
 )
 
 // ProfileCreateEnsureTimeout is official PROFILE_CREATE_ENSURE_TIMEOUT.
-const ProfileCreateEnsureTimeout = 120 * time.Second
+const ProfileCreateEnsureTimeout = plugins.ProfileCreateEnsureTimeout
 
-// EnsureDefaultsFn is the default-plugin hook. Wired to plugins.EnsureDefaults once PR #21
-// merges; until then the stub never claims a successful install (pending → owed).
-var EnsureDefaultsFn = ensureDefaultsStub
+// EnsureDefaultsFn is the default-plugin hook, bound to plugins.EnsureDefaults (PR #21).
+// Pending defaults without an installer are owed (exit 2) — never reported as success.
+var EnsureDefaultsFn = ensureDefaultsViaPlugins
 
-func ensureDefaultsStub(ctx context.Context, opts EnsureOptions) (int, EnsurePayload) {
-	// Stand-in for plugins.EnsureDefaults until PR #21 merges. Empty catalog → nothing-pending (OK),
-	// matching oracle goldens. If a catalog is forced via HERMES_PLUGIN_CATALOG, return owed=2 —
-	// never pretend the installer succeeded while it is not ported.
-	start := time.Now()
-	if opts.Timeout <= 0 {
-		opts.Timeout = ProfileCreateEnsureTimeout
+func ensureDefaultsViaPlugins(ctx context.Context, opts EnsureOptions) (int, EnsurePayload) {
+	code, p := plugins.EnsureDefaults(ctx, plugins.EnsureOptions{
+		Homes: opts.Homes, Timeout: opts.Timeout, Say: opts.Say,
+	})
+	return code, EnsurePayload{
+		State: p.State, PendingBefore: p.PendingBefore, Installed: p.Installed,
+		Owed: p.Owed, Background: p.Background, ElapsedS: p.ElapsedS,
 	}
-	if ctx == nil {
-		ctx = context.Background()
-	}
-	p := EnsurePayload{PendingBefore: []string{}, Installed: []string{}, Owed: []string{}}
-	p.ElapsedS = time.Since(start).Seconds()
-	if ctx.Err() != nil {
-		p.State = "timeout"
-		return EnsureExitTimeout, p
-	}
-	if strings.TrimSpace(os.Getenv("HERMES_PLUGIN_CATALOG")) != "" {
-		p.Owed = []string{"default-plugins"}
-		p.State = "owed"
-		return EnsureExitOwed, p
-	}
-	p.State = "nothing-pending"
-	return EnsureExitOK, p
 }
