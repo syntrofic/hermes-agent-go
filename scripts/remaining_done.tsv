@@ -68,6 +68,13 @@ pairing approve	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchO
 pairing clear-pending	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing list	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+kanban init	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban create	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban assign	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban edit	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban comment	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban link	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
+kanban unlink	D-02-003: testdata/golden/oracle/kanban_task_write.json (TestKanbanTaskWriteMatchOfficial)
 acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
@@ -129,3 +136,4 @@ skills repair-official	D-04-105: testdata/golden/oracle/skills_bundled.json (Tes
 skills uninstall	D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
 kanban boards export	D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
 kanban boards import	D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+ Stashed changes

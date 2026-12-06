@@ -159,10 +159,7 @@ func sortKeys() []string {
 }
 
 func profileAuthor() string {
-	if v := strings.TrimSpace(os.Getenv("HERMES_PROFILE")); v != "" {
-		return v
-	}
-	return "user"
+	return ProfileAuthor()
 }
 
 func canonicalAssignee(a string) string {
