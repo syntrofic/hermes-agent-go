@@ -1,0 +1,149 @@
+[
+ {
+  "name": "name_and_asset_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.describe"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4063,
+      "message": "name required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.configure"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4063,
+      "message": "name required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.get_asset"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4063,
+      "message": "name required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.set_asset"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4063,
+      "message": "name required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.set_asset",
+     "params": {
+      "name": "default"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4067,
+      "message": "data required (data URL or base64)"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.describe",
+     "params": {
+      "name": "no-such-profile-zz"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4064,
+      "message": "profile 'no-such-profile-zz' not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.configure",
+     "params": {
+      "name": "no-such-profile-zz"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": 4064,
+      "message": "profile 'no-such-profile-zz' not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.get_asset",
+     "params": {
+      "name": "no-such-profile-zz",
+      "asset": "avatar"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "error": {
+      "code": 4064,
+      "message": "profile 'no-such-profile-zz' not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.get_asset",
+     "params": {
+      "name": "default",
+      "asset": "avatar"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "found": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
