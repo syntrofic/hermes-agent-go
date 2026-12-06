@@ -1,0 +1,848 @@
+[
+ {
+  "install_path": "autonomous-ai-agents/agent-merge-conflict-arbiter",
+  "folder": "agent-merge-conflict-arbiter",
+  "name": "agent-merge-conflict-arbiter",
+  "dir_hash": "4509cca8ff005b89f2a0b5bc67ca4ecb"
+ },
+ {
+  "install_path": "autonomous-ai-agents/antigravity-cli",
+  "folder": "antigravity-cli",
+  "name": "antigravity-cli",
+  "dir_hash": "b8313b707b4c395bdf98c60e7a405926"
+ },
+ {
+  "install_path": "autonomous-ai-agents/blackbox",
+  "folder": "blackbox",
+  "name": "blackbox",
+  "dir_hash": "09b8752fb61e9efd57520e2e8770a05f"
+ },
+ {
+  "install_path": "autonomous-ai-agents/dynamic-workflow",
+  "folder": "dynamic-workflow",
+  "name": "dynamic-workflow",
+  "dir_hash": "d7ea85e6d617d6cc0fd1bbc722009878"
+ },
+ {
+  "install_path": "autonomous-ai-agents/grok",
+  "folder": "grok",
+  "name": "grok",
+  "dir_hash": "eeaf57d238b64bad9efe94924c448d93"
+ },
+ {
+  "install_path": "autonomous-ai-agents/opencode",
+  "folder": "opencode",
+  "name": "opencode",
+  "dir_hash": "ae1e0ac2700d28fe31bc8ca38e5c00d2"
+ },
+ {
+  "install_path": "autonomous-ai-agents/openhands",
+  "folder": "openhands",
+  "name": "openhands",
+  "dir_hash": "8d7157f428202b2d2c637cc69491f0c5"
+ },
+ {
+  "install_path": "blockchain/evm",
+  "folder": "evm",
+  "name": "evm",
+  "dir_hash": "452d800bc0bf71450bc229abf8ffcef9"
+ },
+ {
+  "install_path": "blockchain/hyperliquid",
+  "folder": "hyperliquid",
+  "name": "hyperliquid",
+  "dir_hash": "e7d3451eef5f26bb3c1bd7bd9e93e083"
+ },
+ {
+  "install_path": "blockchain/solana",
+  "folder": "solana",
+  "name": "solana",
+  "dir_hash": "4d5b9459f0ada1fd5ecb1675aa88e26e"
+ },
+ {
+  "install_path": "communication/one-three-one-rule",
+  "folder": "one-three-one-rule",
+  "name": "one-three-one-rule",
+  "dir_hash": "79b9236b13c568bbfaccf62399227fd0"
+ },
+ {
+  "install_path": "creative/ai-presenter-video",
+  "folder": "ai-presenter-video",
+  "name": "ai-presenter-video",
+  "dir_hash": "e9a71b26521027c000bda2daa285c311"
+ },
+ {
+  "install_path": "creative/anatomy",
+  "folder": "anatomy",
+  "name": "anatomy",
+  "dir_hash": "25ecc99657bcc6935944b50b41450602"
+ },
+ {
+  "install_path": "creative/archify",
+  "folder": "archify",
+  "name": "archify",
+  "dir_hash": "fcb92f9b1d227c5691c4f991b5139125"
+ },
+ {
+  "install_path": "creative/ascii-art",
+  "folder": "ascii-art",
+  "name": "ascii-art",
+  "dir_hash": "a3ed56f226588f6c35f620cdaa224ca4"
+ },
+ {
+  "install_path": "creative/auteur",
+  "folder": "auteur",
+  "name": "auteur",
+  "dir_hash": "b8f1052bb55f8fb49e5267d7b7d34537"
+ },
+ {
+  "install_path": "creative/baoyu-article-illustrator",
+  "folder": "baoyu-article-illustrator",
+  "name": "baoyu-article-illustrator",
+  "dir_hash": "c6e6917ef90e69d26a223cf9904e6519"
+ },
+ {
+  "install_path": "creative/baoyu-comic",
+  "folder": "baoyu-comic",
+  "name": "baoyu-comic",
+  "dir_hash": "92c201b71acc05206236fd1395cb7145"
+ },
+ {
+  "install_path": "creative/brag",
+  "folder": "brag",
+  "name": "brag",
+  "dir_hash": "d6ecaafd1fc4eaacc42ef482f9299481"
+ },
+ {
+  "install_path": "creative/brag-slim",
+  "folder": "brag-slim",
+  "name": "brag-slim",
+  "dir_hash": "bdb580a42eb33c81301e826306a82f25"
+ },
+ {
+  "install_path": "creative/comfyui",
+  "folder": "comfyui",
+  "name": "comfyui",
+  "dir_hash": "173debef5826ad55f3acea280c80c203"
+ },
+ {
+  "install_path": "creative/concept-diagrams",
+  "folder": "concept-diagrams",
+  "name": "concept-diagrams",
+  "dir_hash": "91f9efae3faa30ad9c86b2301608efe0"
+ },
+ {
+  "install_path": "creative/creative-ideation",
+  "folder": "creative-ideation",
+  "name": "creative-ideation",
+  "dir_hash": "cf8f02e99579252898e44b9e1fccc146"
+ },
+ {
+  "install_path": "creative/design-md",
+  "folder": "design-md",
+  "name": "design-md",
+  "dir_hash": "91a8976ef5d37db2451721db9c2b93da"
+ },
+ {
+  "install_path": "creative/draw-your-font",
+  "folder": "draw-your-font",
+  "name": "draw-your-font",
+  "dir_hash": "4f589e3f63707df4c453f57b96a5c85d"
+ },
+ {
+  "install_path": "creative/dream-loop",
+  "folder": "dream-loop",
+  "name": "dream-loop",
+  "dir_hash": "ff46a0cdb57fc3846202312cb0c884ce"
+ },
+ {
+  "install_path": "creative/excalidraw",
+  "folder": "excalidraw",
+  "name": "excalidraw",
+  "dir_hash": "412a80482f69316fcc06015c006ddec5"
+ },
+ {
+  "install_path": "creative/heartmula",
+  "folder": "heartmula",
+  "name": "heartmula",
+  "dir_hash": "0bb3727d4aaf335cea7af748ef7e4611"
+ },
+ {
+  "install_path": "creative/hyperframes",
+  "folder": "hyperframes",
+  "name": "hyperframes",
+  "dir_hash": "676e394b94b9150a470c381386c4a8df"
+ },
+ {
+  "install_path": "creative/impeccable",
+  "folder": "impeccable",
+  "name": "impeccable",
+  "dir_hash": "6b092513d2287000a309e300ea6a828a"
+ },
+ {
+  "install_path": "creative/ip-as-logo",
+  "folder": "ip-as-logo",
+  "name": "ip-as-logo",
+  "dir_hash": "08903de7852cb3bd530b36ef8e45c73d"
+ },
+ {
+  "install_path": "creative/kanban-video-orchestrator",
+  "folder": "kanban-video-orchestrator",
+  "name": "kanban-video-orchestrator",
+  "dir_hash": "d5b52e34501465b6df4806463251740a"
+ },
+ {
+  "install_path": "creative/meme-generation",
+  "folder": "meme-generation",
+  "name": "meme-generation",
+  "dir_hash": "8e4901d75d098ab0a412ffd00a173563"
+ },
+ {
+  "install_path": "creative/mono-color",
+  "folder": "mono-color",
+  "name": "mono-color",
+  "dir_hash": "dcd0db22fc4bd7520a8950dcaf8f2cf5"
+ },
+ {
+  "install_path": "creative/pixel-art",
+  "folder": "pixel-art",
+  "name": "pixel-art",
+  "dir_hash": "2dc882de9ea41c9f82454468bd122663"
+ },
+ {
+  "install_path": "creative/pretext",
+  "folder": "pretext",
+  "name": "pretext",
+  "dir_hash": "aad94096b44e160be097fc6587357acf"
+ },
+ {
+  "install_path": "creative/simple-english",
+  "folder": "simple-english",
+  "name": "simple-english",
+  "dir_hash": "599694d9e6a23a46133362dddcfef288"
+ },
+ {
+  "install_path": "creative/sketch",
+  "folder": "sketch",
+  "name": "sketch",
+  "dir_hash": "493e1f2bad39358044a531e0c36f9865"
+ },
+ {
+  "install_path": "creative/social-media-content-calendar",
+  "folder": "social-media-content-calendar",
+  "name": "social-media-content-calendar",
+  "dir_hash": "9a20a88422e31ebc5b217b7d6a19d96a"
+ },
+ {
+  "install_path": "creative/system-atlas",
+  "folder": "system-atlas",
+  "name": "system-atlas",
+  "dir_hash": "0839bc2ad9872e0f63f08dad16da4031"
+ },
+ {
+  "install_path": "creative/tldraw-offline",
+  "folder": "tldraw-offline",
+  "name": "tldraw-offline",
+  "dir_hash": "e1845d038520d6c9cb7e08321525023d"
+ },
+ {
+  "install_path": "creative/unreal-mcp",
+  "folder": "unreal-mcp",
+  "name": "unreal-mcp",
+  "dir_hash": "cbeb5097f8e03d62856282413b76779b"
+ },
+ {
+  "install_path": "data-science/jupyter-notebook",
+  "folder": "jupyter-notebook",
+  "name": "jupyter-notebook",
+  "dir_hash": "01f6cc09817bf8c12dc6d14abcf211e7"
+ },
+ {
+  "install_path": "devops/actual-setup",
+  "folder": "actual-setup",
+  "name": "actual-setup",
+  "dir_hash": "4706fd6b87f238e1eac0034123276b63"
+ },
+ {
+  "install_path": "devops/docker-management",
+  "folder": "docker-management",
+  "name": "docker-management",
+  "dir_hash": "3bf42c4ba706839b55db8dcb8b1bdf48"
+ },
+ {
+  "install_path": "devops/hermes-s6-container-supervision",
+  "folder": "hermes-s6-container-supervision",
+  "name": "hermes-s6-container-supervision",
+  "dir_hash": "11bd0cd7a4658ce21057376a07b37f95"
+ },
+ {
+  "install_path": "devops/inference-sh-cli",
+  "folder": "inference-sh-cli",
+  "name": "inference-sh-cli",
+  "dir_hash": "4399094f0b2ca1a7716dfdcc176c21e5"
+ },
+ {
+  "install_path": "devops/pinggy-tunnel",
+  "folder": "pinggy-tunnel",
+  "name": "pinggy-tunnel",
+  "dir_hash": "b05760610c1ff9d14c9a1fa29a817297"
+ },
+ {
+  "install_path": "devops/setup-wizard-generator",
+  "folder": "setup-wizard-generator",
+  "name": "setup-wizard-generator",
+  "dir_hash": "f495fc7975ec30b4fa5f0b1fc96764af"
+ },
+ {
+  "install_path": "devops/watchers",
+  "folder": "watchers",
+  "name": "watchers",
+  "dir_hash": "75f6479c2de58be8daf64bc87c5e60a7"
+ },
+ {
+  "install_path": "dogfood/adversarial-ux-test",
+  "folder": "adversarial-ux-test",
+  "name": "adversarial-ux-test",
+  "dir_hash": "57696cd89b0807d25a954574e4097b45"
+ },
+ {
+  "install_path": "email/agentmail",
+  "folder": "agentmail",
+  "name": "agentmail",
+  "dir_hash": "bb2f0a37b70dd27b6c09fef9a9ec2b9d"
+ },
+ {
+  "install_path": "finance/3-statement-model",
+  "folder": "3-statement-model",
+  "name": "3-statement-model",
+  "dir_hash": "a76ca6a8b06087371b3a1e76e19600c7"
+ },
+ {
+  "install_path": "finance/comps-analysis",
+  "folder": "comps-analysis",
+  "name": "comps-analysis",
+  "dir_hash": "13bb18a1be3338c4bb4f26ce719032f8"
+ },
+ {
+  "install_path": "finance/dcf-model",
+  "folder": "dcf-model",
+  "name": "dcf-model",
+  "dir_hash": "e962383fd5e524189fe1ef204e4eb467"
+ },
+ {
+  "install_path": "finance/excel-author",
+  "folder": "excel-author",
+  "name": "excel-author",
+  "dir_hash": "4121c64e6161391af3140a0034a95071"
+ },
+ {
+  "install_path": "finance/lbo-model",
+  "folder": "lbo-model",
+  "name": "lbo-model",
+  "dir_hash": "73c812105906276ea149b336bc1521b9"
+ },
+ {
+  "install_path": "finance/merger-model",
+  "folder": "merger-model",
+  "name": "merger-model",
+  "dir_hash": "964a2eff67239f47761cf2bfa0386828"
+ },
+ {
+  "install_path": "finance/polymarket",
+  "folder": "polymarket",
+  "name": "polymarket",
+  "dir_hash": "5dde6004ced9280c6799c4d60df055e5"
+ },
+ {
+  "install_path": "finance/pptx-author",
+  "folder": "pptx-author",
+  "name": "pptx-author",
+  "dir_hash": "cf8e6b4a7a3d05fd9714ea50ce484e41"
+ },
+ {
+  "install_path": "finance/stocks",
+  "folder": "stocks",
+  "name": "stocks",
+  "dir_hash": "4e823918d3ea040653adc2b4106e5047"
+ },
+ {
+  "install_path": "gaming/minecraft-modpack-server",
+  "folder": "minecraft-modpack-server",
+  "name": "minecraft-modpack-server",
+  "dir_hash": "e9774b864658bb9c9391121f1d4a25f6"
+ },
+ {
+  "install_path": "gaming/pokemon-player",
+  "folder": "pokemon-player",
+  "name": "pokemon-player",
+  "dir_hash": "065cd816956c7f4a292ef931a41a0685"
+ },
+ {
+  "install_path": "health/fitness-nutrition",
+  "folder": "fitness-nutrition",
+  "name": "fitness-nutrition",
+  "dir_hash": "832cc35907fa484045554faaf3b988c4"
+ },
+ {
+  "install_path": "health/neuroskill-bci",
+  "folder": "neuroskill-bci",
+  "name": "neuroskill-bci",
+  "dir_hash": "36a827d40fcc7b49a14ca432ee4e48ca"
+ },
+ {
+  "install_path": "mcp/fastmcp",
+  "folder": "fastmcp",
+  "name": "fastmcp",
+  "dir_hash": "5d48b3bfc691ca0314fbb83944f1b947"
+ },
+ {
+  "install_path": "mcp/mcp-oauth-remote-gateway",
+  "folder": "mcp-oauth-remote-gateway",
+  "name": "mcp-oauth-remote-gateway",
+  "dir_hash": "976007595bfad1f15f5115c727317eb4"
+ },
+ {
+  "install_path": "mcp/mcporter",
+  "folder": "mcporter",
+  "name": "mcporter",
+  "dir_hash": "47893522f2e4adb10ddfd02552c46c76"
+ },
+ {
+  "install_path": "media/gif-search",
+  "folder": "gif-search",
+  "name": "gif-search",
+  "dir_hash": "12dbdb5d4a04f05aeb20bebcb7d3f60a"
+ },
+ {
+  "install_path": "media/songsee",
+  "folder": "songsee",
+  "name": "songsee",
+  "dir_hash": "644dc0f267b6661a3df6c76ce80d7f1f"
+ },
+ {
+  "install_path": "mlops/accelerate",
+  "folder": "accelerate",
+  "name": "accelerate",
+  "dir_hash": "119e30da4e57f9e3b33ed5ae50429795"
+ },
+ {
+  "install_path": "mlops/chroma",
+  "folder": "chroma",
+  "name": "chroma",
+  "dir_hash": "fc55edffdc1446f9f3999eba1f9ebfcf"
+ },
+ {
+  "install_path": "mlops/evaluation/evaluating-llms-harness",
+  "folder": "evaluating-llms-harness",
+  "name": "evaluating-llms-harness",
+  "dir_hash": "da6da6dcf80aa093f0ec7cb1ac881afd"
+ },
+ {
+  "install_path": "mlops/faiss",
+  "folder": "faiss",
+  "name": "faiss",
+  "dir_hash": "322c805713e2dcbee5a6006fcb135d33"
+ },
+ {
+  "install_path": "mlops/flash-attention",
+  "folder": "flash-attention",
+  "name": "flash-attention",
+  "dir_hash": "0e638d2d738628ccdd0278491ea1ecbc"
+ },
+ {
+  "install_path": "mlops/inference/llama-cpp",
+  "folder": "llama-cpp",
+  "name": "llama-cpp",
+  "dir_hash": "0991055ce47146735f0ed02d7658a254"
+ },
+ {
+  "install_path": "mlops/inference/serving-llms-vllm",
+  "folder": "serving-llms-vllm",
+  "name": "serving-llms-vllm",
+  "dir_hash": "c1d5d5909335d328ce192fd5722ed95d"
+ },
+ {
+  "install_path": "mlops/lambda-labs",
+  "folder": "lambda-labs",
+  "name": "lambda-labs",
+  "dir_hash": "9c96e11b5fdaaf450509103a9cda6f7c"
+ },
+ {
+  "install_path": "mlops/modal",
+  "folder": "modal",
+  "name": "modal",
+  "dir_hash": "6827608789fcbf0797cb75feb8b87703"
+ },
+ {
+  "install_path": "mlops/models/segment-anything-model",
+  "folder": "segment-anything-model",
+  "name": "segment-anything-model",
+  "dir_hash": "b86f4f8604576e0ef1277e69336e228d"
+ },
+ {
+  "install_path": "mlops/nemo-curator",
+  "folder": "nemo-curator",
+  "name": "nemo-curator",
+  "dir_hash": "c37d3d07269db5aa0992e391aa0e1f36"
+ },
+ {
+  "install_path": "mlops/obliteratus",
+  "folder": "obliteratus",
+  "name": "obliteratus",
+  "dir_hash": "6d849844966b9c19dbfca5a6c66096e5"
+ },
+ {
+  "install_path": "mlops/peft",
+  "folder": "peft",
+  "name": "peft",
+  "dir_hash": "ea1f00544d5b108829d6a88590f39bbf"
+ },
+ {
+  "install_path": "mlops/pytorch-fsdp",
+  "folder": "pytorch-fsdp",
+  "name": "pytorch-fsdp",
+  "dir_hash": "eb20621f8818f234480f362cd91ef545"
+ },
+ {
+  "install_path": "mlops/pytorch-lightning",
+  "folder": "pytorch-lightning",
+  "name": "pytorch-lightning",
+  "dir_hash": "a7765015172ff8d2051f842c28f66aac"
+ },
+ {
+  "install_path": "mlops/research/dspy",
+  "folder": "dspy",
+  "name": "dspy",
+  "dir_hash": "65bb0e4cd029632e2f75538dc4d1a50b"
+ },
+ {
+  "install_path": "mlops/saelens",
+  "folder": "saelens",
+  "name": "saelens",
+  "dir_hash": "3695d514658f9ac35686b98e38b1cb78"
+ },
+ {
+  "install_path": "mlops/simpo",
+  "folder": "simpo",
+  "name": "simpo",
+  "dir_hash": "c066ae667647eb78ad891caab5c992c2"
+ },
+ {
+  "install_path": "mlops/slime",
+  "folder": "slime",
+  "name": "slime",
+  "dir_hash": "2500c205bedbb0b58b58b1560781155a"
+ },
+ {
+  "install_path": "mlops/tensorrt-llm",
+  "folder": "tensorrt-llm",
+  "name": "tensorrt-llm",
+  "dir_hash": "5dac59c289282cae8358c4ba03172287"
+ },
+ {
+  "install_path": "mlops/torchtitan",
+  "folder": "torchtitan",
+  "name": "torchtitan",
+  "dir_hash": "692641596e8e98c4fb83c268f5dc7637"
+ },
+ {
+  "install_path": "mlops/training/axolotl",
+  "folder": "axolotl",
+  "name": "axolotl",
+  "dir_hash": "2cc319ec28a7a69a096272d7ca32e41d"
+ },
+ {
+  "install_path": "mlops/training/unsloth",
+  "folder": "unsloth",
+  "name": "unsloth",
+  "dir_hash": "44126ecb3a4fd674904e3ed0fb1e30de"
+ },
+ {
+  "install_path": "payments/stripe-link-cli",
+  "folder": "stripe-link-cli",
+  "name": "stripe-link-cli",
+  "dir_hash": "7b8c26bff9cdd80cb3ba7f363e192278"
+ },
+ {
+  "install_path": "payments/stripe-projects",
+  "folder": "stripe-projects",
+  "name": "stripe-projects",
+  "dir_hash": "984ef0ad77147cc9b2d3849a1a17f175"
+ },
+ {
+  "install_path": "productivity/box",
+  "folder": "box",
+  "name": "box",
+  "dir_hash": "86f0ac93593d7ae59448d92a4f3394e9"
+ },
+ {
+  "install_path": "productivity/canvas",
+  "folder": "canvas",
+  "name": "canvas",
+  "dir_hash": "7be17aaeda857d08c526b66849ef64f8"
+ },
+ {
+  "install_path": "productivity/decision-questionnaire",
+  "folder": "decision-questionnaire",
+  "name": "decision-questionnaire",
+  "dir_hash": "975633a6b0a502ee49fddf41102d808a"
+ },
+ {
+  "install_path": "productivity/here-now",
+  "folder": "here-now",
+  "name": "here-now",
+  "dir_hash": "63df6c72e37df761b83e50ec8b425af2"
+ },
+ {
+  "install_path": "productivity/live-dashboard",
+  "folder": "live-dashboard",
+  "name": "live-dashboard",
+  "dir_hash": "a40fc15824420a6b090e11701e950049"
+ },
+ {
+  "install_path": "productivity/memento-flashcards",
+  "folder": "memento-flashcards",
+  "name": "memento-flashcards",
+  "dir_hash": "40ec557576565551e0f1691236a7d5bc"
+ },
+ {
+  "install_path": "productivity/property-listings",
+  "folder": "property-listings",
+  "name": "property-listings",
+  "dir_hash": "f22e64f600a9dcb5eed1ffa4502a818d"
+ },
+ {
+  "install_path": "productivity/shop",
+  "folder": "shop",
+  "name": "shop",
+  "dir_hash": "75758812d4fee6ee47d28325997958ae"
+ },
+ {
+  "install_path": "productivity/siyuan",
+  "folder": "siyuan",
+  "name": "siyuan",
+  "dir_hash": "f84cc098c2b19fa0e8f1957c06c3d0e2"
+ },
+ {
+  "install_path": "productivity/telephony",
+  "folder": "telephony",
+  "name": "telephony",
+  "dir_hash": "430979c37738ed976cd7540a15423ece"
+ },
+ {
+  "install_path": "research/bioinformatics",
+  "folder": "bioinformatics",
+  "name": "bioinformatics",
+  "dir_hash": "7a6a024fec1914c36edcfd561b8f8935"
+ },
+ {
+  "install_path": "research/blogwatcher",
+  "folder": "blogwatcher",
+  "name": "blogwatcher",
+  "dir_hash": "e813fc0f0274b1167a0a9721cf4dee4b"
+ },
+ {
+  "install_path": "research/darwinian-evolver",
+  "folder": "darwinian-evolver",
+  "name": "darwinian-evolver",
+  "dir_hash": "22bd1c483db007482b8f71d86fe06bcb"
+ },
+ {
+  "install_path": "research/domain-intel",
+  "folder": "domain-intel",
+  "name": "domain-intel",
+  "dir_hash": "0346b979eb8db4328ed7d814133395ff"
+ },
+ {
+  "install_path": "research/drug-discovery",
+  "folder": "drug-discovery",
+  "name": "drug-discovery",
+  "dir_hash": "3c50b0e3883581ef7f32655ba0997b8a"
+ },
+ {
+  "install_path": "research/gitnexus-explorer",
+  "folder": "gitnexus-explorer",
+  "name": "gitnexus-explorer",
+  "dir_hash": "7b7c0233466804ecb495390056b6af1e"
+ },
+ {
+  "install_path": "research/llm-wiki",
+  "folder": "llm-wiki",
+  "name": "llm-wiki",
+  "dir_hash": "55876b050c0c7710d5ea1584668db958"
+ },
+ {
+  "install_path": "research/osint-investigation",
+  "folder": "osint-investigation",
+  "name": "osint-investigation",
+  "dir_hash": "f6ef83abcef2bca9e8620c0d1cc9b1f1"
+ },
+ {
+  "install_path": "research/parallel-cli",
+  "folder": "parallel-cli",
+  "name": "parallel-cli",
+  "dir_hash": "b22091dbaa61a53ce1fd5c121978daf7"
+ },
+ {
+  "install_path": "research/qmd",
+  "folder": "qmd",
+  "name": "qmd",
+  "dir_hash": "44ab04986f9e07377b2b4f12a9c27e46"
+ },
+ {
+  "install_path": "research/research-paper-writing",
+  "folder": "research-paper-writing",
+  "name": "research-paper-writing",
+  "dir_hash": "b24e213ee049d722653ba579e93d5f6a"
+ },
+ {
+  "install_path": "research/rss-feeds",
+  "folder": "rss-feeds",
+  "name": "rss-feeds",
+  "dir_hash": "eafa97ef2a8bfe83acf27b700c0eac78"
+ },
+ {
+  "install_path": "research/scrapling",
+  "folder": "scrapling",
+  "name": "scrapling",
+  "dir_hash": "a994a9358fa966f531455e39e9961cc9"
+ },
+ {
+  "install_path": "security/1password",
+  "folder": "1password",
+  "name": "1password",
+  "dir_hash": "17b022fd69a777673082942bdec888c9"
+ },
+ {
+  "install_path": "security/godmode",
+  "folder": "godmode",
+  "name": "godmode",
+  "dir_hash": "052710196b4e1d09ade3aba67995d20b"
+ },
+ {
+  "install_path": "security/oss-forensics",
+  "folder": "oss-forensics",
+  "name": "oss-forensics",
+  "dir_hash": "047f7bde0cca85ca54ae97c5a6a35dfc"
+ },
+ {
+  "install_path": "security/sherlock",
+  "folder": "sherlock",
+  "name": "sherlock",
+  "dir_hash": "dbe1f0d20b12d3485b33be872e8d6c60"
+ },
+ {
+  "install_path": "security/unbroker",
+  "folder": "unbroker",
+  "name": "unbroker",
+  "dir_hash": "8052321aaa2f9beb7e2f85512d21995e"
+ },
+ {
+  "install_path": "security/web-pentest",
+  "folder": "web-pentest",
+  "name": "web-pentest",
+  "dir_hash": "31a4737c747270e419062668c44caaf5"
+ },
+ {
+  "install_path": "smart-home/openhue",
+  "folder": "openhue",
+  "name": "openhue",
+  "dir_hash": "06e77a99c65c76a0c741be8cbca34372"
+ },
+ {
+  "install_path": "social-media/reddit-reading",
+  "folder": "reddit-reading",
+  "name": "reddit-reading",
+  "dir_hash": "53d55fa466702dd6b7d74c0d7300a2cf"
+ },
+ {
+  "install_path": "software-development/ast-grep",
+  "folder": "ast-grep",
+  "name": "ast-grep",
+  "dir_hash": "5d6371c9ba308642226f2cf4c97c37d0"
+ },
+ {
+  "install_path": "software-development/code-wiki",
+  "folder": "code-wiki",
+  "name": "code-wiki",
+  "dir_hash": "273251eb95187ed310a00fb1c4e0b95f"
+ },
+ {
+  "install_path": "software-development/grill-me",
+  "folder": "grill-me",
+  "name": "grill-me",
+  "dir_hash": "eb987f5c41686e9963f534023167b00a"
+ },
+ {
+  "install_path": "software-development/hermes-agent-skill-authoring",
+  "folder": "hermes-agent-skill-authoring",
+  "name": "hermes-agent-skill-authoring",
+  "dir_hash": "a5eb47d9cb17279ab9471994a7fe2c88"
+ },
+ {
+  "install_path": "software-development/inspecting-hermes-desktop-dom",
+  "folder": "inspecting-hermes-desktop-dom",
+  "name": "inspecting-hermes-desktop-dom",
+  "dir_hash": "e59f56995403cb18fc5168f40c75bef4"
+ },
+ {
+  "install_path": "software-development/node-inspect-debugger",
+  "folder": "node-inspect-debugger",
+  "name": "node-inspect-debugger",
+  "dir_hash": "38977ec793e8d608e461961cf93955f3"
+ },
+ {
+  "install_path": "software-development/pr-lens",
+  "folder": "pr-lens",
+  "name": "pr-lens",
+  "dir_hash": "bc28840af4b1e5ea30b682d635e5bebe"
+ },
+ {
+  "install_path": "software-development/python-debugpy",
+  "folder": "python-debugpy",
+  "name": "python-debugpy",
+  "dir_hash": "36d6e481d507bfed06e9a74b2bcfd02d"
+ },
+ {
+  "install_path": "software-development/rest-graphql-debug",
+  "folder": "rest-graphql-debug",
+  "name": "rest-graphql-debug",
+  "dir_hash": "138d21be1df08f41c8fa34cb923faef9"
+ },
+ {
+  "install_path": "software-development/subagent-driven-development",
+  "folder": "subagent-driven-development",
+  "name": "subagent-driven-development",
+  "dir_hash": "68001f5fdc32fc5f4add2cf8e3deecf0"
+ },
+ {
+  "install_path": "web-development/cloudflare-temporary-deploy",
+  "folder": "cloudflare-temporary-deploy",
+  "name": "cloudflare-temporary-deploy",
+  "dir_hash": "2fc2da38f89fb6de401eecda6b21df46"
+ },
+ {
+  "install_path": "web-development/har-derived-api-client",
+  "folder": "har-derived-api-client",
+  "name": "har-derived-api-client",
+  "dir_hash": "805fdeb12e6aa2f82b1ac26514a0b1ba"
+ },
+ {
+  "install_path": "web-development/page-agent",
+  "folder": "page-agent",
+  "name": "page-agent",
+  "dir_hash": "ae1cffd4a6b3171ccce5ae0e06c894bc"
+ },
+ {
+  "install_path": "web-development/publish-site",
+  "folder": "publish-site",
+  "name": "publish-site",
+  "dir_hash": "5d157d2e85a655a98354bfdbfb8e6958"
+ },
+ {
+  "install_path": "web-development/scrollcraft",
+  "folder": "scrollcraft",
+  "name": "scrollcraft",
+  "dir_hash": "34fad70f289d75f97feaa6e1bcf363bd"
+ }
+]
