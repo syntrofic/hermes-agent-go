@@ -207,3 +207,4 @@ func checkOracleSlashFinal(t *testing.T, c oracleSlashCase, hh, h, tmp string, s
 }
 
 func TestOracleSlashBatch1(t *testing.T) { replayOracleSlashSuite(t, "slash_batch1") }
+func TestOracleSlashBatch2(t *testing.T) { replayOracleSlashSuite(t, "slash_batch2") }

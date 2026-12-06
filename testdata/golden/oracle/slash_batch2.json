@@ -1,0 +1,546 @@
+[
+ {
+  "name": "personality_list_and_set",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/personality",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------+\n|               (^o^)/ Personalities               |\n+--------------------------------------------------+\n\n  *none         - (no personality overlay)\n   helpful      - You are a helpful, friendly AI assistant.\n   concise      - You are a concise assistant. Keep responses brief ...\n   technical    - You are a technical expert. Provide detailed, accu...\n   creative     - You are a creative assistant. Think outside the bo...\n   teacher      - You are a patient teacher. Explain concepts clearl...\n   kawaii       - You are a kawaii assistant! Use cute expressions l...\n   catgirl      - You are Neko-chan, an anime catgirl AI assistant, ...\n   pirate       - Arrr! Ye be talkin' to Captain Hermes, the most te...\n   shakespeare  - Hark! Thou speakest with an assistant most versed ...\n   surfer       - Duuude! You're chatting with the chillest AI on th...\n   noir         - The rain hammered against the terminal like regret...\n   uwu          - hewwo! i'm your fwiendwy assistant uwu~ i wiww twy...\n   philosopher  - Greetings, seeker of wisdom. I am an assistant who...\n   hype         - YOOO LET'S GOOOO!!! I am SO PUMPED to help you tod...\n\n  Usage: /personality <name>   (* = active)\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality helpful",
+    "stdin": null,
+    "stdout": "(^_^)b Personality set to 'helpful' (saved to config)\n  \"You are a helpful, friendly AI assistant.\"\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------+\n|               (^o^)/ Personalities               |\n+--------------------------------------------------+\n\n   none         - (no personality overlay)\n  *helpful      - You are a helpful, friendly AI assistant.\n   concise      - You are a concise assistant. Keep responses brief ...\n   technical    - You are a technical expert. Provide detailed, accu...\n   creative     - You are a creative assistant. Think outside the bo...\n   teacher      - You are a patient teacher. Explain concepts clearl...\n   kawaii       - You are a kawaii assistant! Use cute expressions l...\n   catgirl      - You are Neko-chan, an anime catgirl AI assistant, ...\n   pirate       - Arrr! Ye be talkin' to Captain Hermes, the most te...\n   shakespeare  - Hark! Thou speakest with an assistant most versed ...\n   surfer       - Duuude! You're chatting with the chillest AI on th...\n   noir         - The rain hammered against the terminal like regret...\n   uwu          - hewwo! i'm your fwiendwy assistant uwu~ i wiww twy...\n   philosopher  - Greetings, seeker of wisdom. I am an assistant who...\n   hype         - YOOO LET'S GOOOO!!! I am SO PUMPED to help you tod...\n\n  Usage: /personality <name>   (* = active)\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality none",
+    "stdin": null,
+    "stdout": "(^_^)b Personality cleared (saved to config)\n  No personality overlay — using base agent behavior.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality kawaii",
+    "stdin": null,
+    "stdout": "(^_^)b Personality set to 'kawaii' (saved to config)\n  \"You are a kawaii assistant! Use cute expressions like (◕‿◕),...\"\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality nope",
+    "stdin": null,
+    "stdout": "(._.) Unknown personality: nope\n  Available: none, helpful, concise, technical, creative, teacher, kawaii, catgirl, pirate, shakespeare, surfer, noir, uwu, philosopher, hype\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality Concise",
+    "stdin": null,
+    "stdout": "(^_^)b Personality set to 'concise' (saved to config)\n  \"You are a concise assistant. Keep responses brief and to the...\"\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality default",
+    "stdin": null,
+    "stdout": "(^_^)b Personality cleared (saved to config)\n  No personality overlay — using base agent behavior.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  personality: ''\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "personality_from_config",
+  "files": {
+   "config.yaml": "display:\n  personality: pirate\nagent:\n  personalities:\n    custombot:\n      description: A custom bot.\n      system_prompt: You are CustomBot.\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/personality",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------+\n|               (^o^)/ Personalities               |\n+--------------------------------------------------+\n\n   none         - (no personality overlay)\n   helpful      - You are a helpful, friendly AI assistant.\n   concise      - You are a concise assistant. Keep responses brief ...\n   technical    - You are a technical expert. Provide detailed, accu...\n   creative     - You are a creative assistant. Think outside the bo...\n   teacher      - You are a patient teacher. Explain concepts clearl...\n   kawaii       - You are a kawaii assistant! Use cute expressions l...\n   catgirl      - You are Neko-chan, an anime catgirl AI assistant, ...\n  *pirate       - Arrr! Ye be talkin' to Captain Hermes, the most te...\n   shakespeare  - Hark! Thou speakest with an assistant most versed ...\n   surfer       - Duuude! You're chatting with the chillest AI on th...\n   noir         - The rain hammered against the terminal like regret...\n   uwu          - hewwo! i'm your fwiendwy assistant uwu~ i wiww twy...\n   philosopher  - Greetings, seeker of wisdom. I am an assistant who...\n   hype         - YOOO LET'S GOOOO!!! I am SO PUMPED to help you tod...\n   custombot    - A custom bot.\n\n  Usage: /personality <name>   (* = active)\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality custombot",
+    "stdin": null,
+    "stdout": "(^_^)b Personality set to 'custombot' (saved to config)\n  \"You are CustomBot.\"\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------+\n|               (^o^)/ Personalities               |\n+--------------------------------------------------+\n\n   none         - (no personality overlay)\n   helpful      - You are a helpful, friendly AI assistant.\n   concise      - You are a concise assistant. Keep responses brief ...\n   technical    - You are a technical expert. Provide detailed, accu...\n   creative     - You are a creative assistant. Think outside the bo...\n   teacher      - You are a patient teacher. Explain concepts clearl...\n   kawaii       - You are a kawaii assistant! Use cute expressions l...\n   catgirl      - You are Neko-chan, an anime catgirl AI assistant, ...\n   pirate       - Arrr! Ye be talkin' to Captain Hermes, the most te...\n   shakespeare  - Hark! Thou speakest with an assistant most versed ...\n   surfer       - Duuude! You're chatting with the chillest AI on th...\n   noir         - The rain hammered against the terminal like regret...\n   uwu          - hewwo! i'm your fwiendwy assistant uwu~ i wiww twy...\n   philosopher  - Greetings, seeker of wisdom. I am an assistant who...\n   hype         - YOOO LET'S GOOOO!!! I am SO PUMPED to help you tod...\n  *custombot    - A custom bot.\n\n  Usage: /personality <name>   (* = active)\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "display:\n  personality: custombot\nagent:\n  personalities:\n    custombot:\n      description: A custom bot.\n      system_prompt: You are CustomBot.\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "personality_root_overlay",
+  "files": {
+   "config.yaml": "personalities:\n  rooty: Root personality.\nagent:\n  personalities:\n    rooty: Agent wins.\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/personality",
+    "stdin": null,
+    "stdout": "\n+--------------------------------------------------+\n|               (^o^)/ Personalities               |\n+--------------------------------------------------+\n\n  *none         - (no personality overlay)\n   helpful      - You are a helpful, friendly AI assistant.\n   concise      - You are a concise assistant. Keep responses brief ...\n   technical    - You are a technical expert. Provide detailed, accu...\n   creative     - You are a creative assistant. Think outside the bo...\n   teacher      - You are a patient teacher. Explain concepts clearl...\n   kawaii       - You are a kawaii assistant! Use cute expressions l...\n   catgirl      - You are Neko-chan, an anime catgirl AI assistant, ...\n   pirate       - Arrr! Ye be talkin' to Captain Hermes, the most te...\n   shakespeare  - Hark! Thou speakest with an assistant most versed ...\n   surfer       - Duuude! You're chatting with the chillest AI on th...\n   noir         - The rain hammered against the terminal like regret...\n   uwu          - hewwo! i'm your fwiendwy assistant uwu~ i wiww twy...\n   philosopher  - Greetings, seeker of wisdom. I am an assistant who...\n   hype         - YOOO LET'S GOOOO!!! I am SO PUMPED to help you tod...\n   rooty        - Agent wins.\n\n  Usage: /personality <name>   (* = active)\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/personality rooty",
+    "stdin": null,
+    "stdout": "(^_^)b Personality set to 'rooty' (saved to config)\n  \"Agent wins.\"\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "fast_unsupported",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/fast",
+    "stdin": null,
+    "stdout": "  (._.) /fast is only available for models that support fast mode (OpenAI Priority Processing or Anthropic Fast Mode).\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast status",
+    "stdin": null,
+    "stdout": "  (._.) /fast is only available for models that support fast mode (OpenAI Priority Processing or Anthropic Fast Mode).\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast on",
+    "stdin": null,
+    "stdout": "  (._.) /fast is only available for models that support fast mode (OpenAI Priority Processing or Anthropic Fast Mode).\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast fast",
+    "stdin": null,
+    "stdout": "  (._.) /fast is only available for models that support fast mode (OpenAI Priority Processing or Anthropic Fast Mode).\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "fast_openai",
+  "files": {
+   "config.yaml": "model:\n  default: gpt-5.2\n  provider: openai\n  base_url: http://127.0.0.1:9/v1\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/fast",
+    "stdin": null,
+    "stdout": "  Priority Processing: normal\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast status",
+    "stdin": null,
+    "stdout": "  Priority Processing: normal\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast on",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to FAST (this session — use --global to persist)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast",
+    "stdin": null,
+    "stdout": "  Priority Processing: fast\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast normal",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to NORMAL (this session — use --global to persist)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast auto",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to AUTO (this session — use --global to persist)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast cold",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to COLD (this session — use --global to persist)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast ultrafast",
+    "stdin": null,
+    "stdout": "  (._.) Ultrafast isn't available for gpt-5.2 on this account or route.\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast bogon",
+    "stdin": null,
+    "stdout": "  (._.) Unknown argument: bogon\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast fast --global",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to FAST (saved to config)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast off --global",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to NORMAL (saved to config)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast on --session",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to FAST (this session — use --global to persist)\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: gpt-5.2\n  provider: openai\n  base_url: http://127.0.0.1:9/v1\nagent:\n  service_tier: normal\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "fast_anthropic",
+  "files": {
+   "config.yaml": "model:\n  default: anthropic/claude-opus-4-8\n  provider: anthropic\n  base_url: https://api.anthropic.com\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/fast",
+    "stdin": null,
+    "stdout": "  Anthropic Fast Mode: normal\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast on",
+    "stdin": null,
+    "stdout": "  ✓ Anthropic Fast Mode set to FAST (this session — use --global to persist)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast status",
+    "stdin": null,
+    "stdout": "  Anthropic Fast Mode: fast\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "fast_grok",
+  "files": {
+   "config.yaml": "model:\n  default: grok-4.6\n  provider: xai\n  base_url: https://api.x.ai/v1\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/fast",
+    "stdin": null,
+    "stdout": "  Priority Processing: normal\n  Usage: /fast [normal|fast|auto|cold|ultrafast|status] [--global]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/fast on",
+    "stdin": null,
+    "stdout": "  ✓ Priority Processing set to FAST (this session — use --global to persist)\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "skin_list_and_set",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/skin",
+    "stdin": null,
+    "stdout": "\n  Current skin: default\n  Available skins:\n    ● default — Classic Hermes — gold and kawaii\n      ares — War-god theme — crimson and bronze\n      mono — Monochrome — clean grayscale\n      slate — Cool blue — developer-focused\n      daylight — Light theme for bright terminals with dark text and cool blue accents\n      warm-lightmode — Warm light mode — dark brown/gold text for light terminal backgrounds\n      poseidon — Ocean-god theme — deep blue and seafoam\n      sisyphus — Sisyphean theme — austere grayscale with persistence\n      charizard — Volcanic theme — burnt orange and ember\n\n  Usage: /skin <name>\n  Custom skins: drop a YAML file in ~/.hermes/skins/\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin mono",
+    "stdin": null,
+    "stdout": "  Skin set to: mono (saved)\n  Note: banner colors will update on next session start.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin",
+    "stdin": null,
+    "stdout": "\n  Current skin: mono\n  Available skins:\n      default — Classic Hermes — gold and kawaii\n      ares — War-god theme — crimson and bronze\n    ● mono — Monochrome — clean grayscale\n      slate — Cool blue — developer-focused\n      daylight — Light theme for bright terminals with dark text and cool blue accents\n      warm-lightmode — Warm light mode — dark brown/gold text for light terminal backgrounds\n      poseidon — Ocean-god theme — deep blue and seafoam\n      sisyphus — Sisyphean theme — austere grayscale with persistence\n      charizard — Volcanic theme — burnt orange and ember\n\n  Usage: /skin <name>\n  Custom skins: drop a YAML file in ~/.hermes/skins/\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin bogon",
+    "stdin": null,
+    "stdout": "  Unknown skin: bogon\n  Available: ares, charizard, daylight, default, mono, poseidon, sisyphus, slate, warm-lightmode\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin default",
+    "stdin": null,
+    "stdout": "  Skin set to: default (saved)\n  Note: banner colors will update on next session start.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin Daylight",
+    "stdin": null,
+    "stdout": "  Skin set to: daylight (saved)\n  Note: banner colors will update on next session start.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  skin: daylight\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "skin_from_config_and_user",
+  "files": {
+   "config.yaml": "display:\n  skin: slate\n",
+   "skins/mytheme.yaml": "name: mytheme\ndescription: A user skin for tests.\ncolors:\n  accent: \"#abcdef\"\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/skin",
+    "stdin": null,
+    "stdout": "\n  Current skin: slate\n  Available skins:\n      default — Classic Hermes — gold and kawaii\n      ares — War-god theme — crimson and bronze\n      mono — Monochrome — clean grayscale\n    ● slate — Cool blue — developer-focused\n      daylight — Light theme for bright terminals with dark text and cool blue accents\n      warm-lightmode — Warm light mode — dark brown/gold text for light terminal backgrounds\n      poseidon — Ocean-god theme — deep blue and seafoam\n      sisyphus — Sisyphean theme — austere grayscale with persistence\n      charizard — Volcanic theme — burnt orange and ember\n      mytheme (user) — A user skin for tests.\n\n  Usage: /skin <name>\n  Custom skins: drop a YAML file in ~/.hermes/skins/\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin mytheme",
+    "stdin": null,
+    "stdout": "  Skin set to: mytheme (saved)\n  Note: banner colors will update on next session start.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/skin",
+    "stdin": null,
+    "stdout": "\n  Current skin: mytheme\n  Available skins:\n      default — Classic Hermes — gold and kawaii\n      ares — War-god theme — crimson and bronze\n      mono — Monochrome — clean grayscale\n      slate — Cool blue — developer-focused\n      daylight — Light theme for bright terminals with dark text and cool blue accents\n      warm-lightmode — Warm light mode — dark brown/gold text for light terminal backgrounds\n      poseidon — Ocean-god theme — deep blue and seafoam\n      sisyphus — Sisyphean theme — austere grayscale with persistence\n      charizard — Volcanic theme — burnt orange and ember\n    ● mytheme (user) — A user skin for tests.\n\n  Usage: /skin <name>\n  Custom skins: drop a YAML file in ~/.hermes/skins/\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "display:\n  skin: mytheme\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "wake_default",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/wake",
+    "stdin": null,
+    "stdout": "\nWake word requirements not met:\n  Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake status",
+    "stdin": null,
+    "stdout": "\nWake Word Status\n  State:       OFF\n  Phrase:      \"hey hermes\"\n  Provider:    openwakeword\n  Surface:     auto\n  New session: yes\n  Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.\n  Enable with /wake on\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake on",
+    "stdin": null,
+    "stdout": "\nWake word requirements not met:\n  Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake off",
+    "stdin": null,
+    "stdout": "Wake word is not running.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake bogon",
+    "stdin": null,
+    "stdout": "Unknown wake subcommand: bogon\nUsage: /wake [on|off|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake STATUS",
+    "stdin": null,
+    "stdout": "\nWake Word Status\n  State:       OFF\n  Phrase:      \"hey hermes\"\n  Provider:    openwakeword\n  Surface:     auto\n  New session: yes\n  Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.\n  Enable with /wake on\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\n",
+    "mode": "0o644"
+   }
+  }
+ },
+ {
+  "name": "wake_enabled_config",
+  "files": {
+   "config.yaml": "wake_word:\n  enabled: true\n  phrase: hey hermes\n  provider: openwakeword\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/wake status",
+    "stdin": null,
+    "stdout": "\nWake Word Status\n  State:       OFF\n  Phrase:      \"hey hermes\"\n  Provider:    openwakeword\n  Surface:     auto\n  New session: yes\n  Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.\n  Enable with /wake on\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake off",
+    "stdin": null,
+    "stdout": "Wake word is not running.\nWake word disabled in config (wake_word.enabled: false).\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/wake status",
+    "stdin": null,
+    "stdout": "\nWake Word Status\n  State:       OFF\n  Phrase:      \"hey hermes\"\n  Provider:    openwakeword\n  Surface:     auto\n  New session: yes\n  Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.\n  Enable with /wake on\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "pet_empty",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/pet",
+    "stdin": null,
+    "stdout": "(x_x) no pets installed — /pet list to browse, or /pet <slug> to adopt\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet toggle",
+    "stdin": null,
+    "stdout": "(x_x) no pets installed — /pet list to browse, or /pet <slug> to adopt\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet list",
+    "stdin": null,
+    "stdout": "(._.) Couldn't reach the petdex gallery: could not fetch petdex manifest: Pet manifest URL failed the SSRF safety check: https://petdex.dev/api/manifest\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet scale",
+    "stdin": null,
+    "stdout": "(o_o) Usage: /pet scale <factor>  (e.g. /pet scale 0.5)\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet scale 0.5",
+    "stdin": null,
+    "stdout": "(^_^) Pet scale → 0.5.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet scale nope",
+    "stdin": null,
+    "stdout": "(x_x) not a number: 'nope' — try a value like 0.5\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet off",
+    "stdin": null,
+    "stdout": "(-_-)zzZ Pet put away.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/pet bogon-pet",
+    "stdin": null,
+    "stdout": "(o_o) Fetching 'bogon-pet' from petdex…\n(x_x) Couldn't adopt 'bogon-pet': could not fetch petdex manifest: Pet manifest URL failed the SSRF safety check: https://petdex.dev/api/manifest\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  pet:\n    scale: 0.5\n_config_version: 56\n",
+    "mode": "0o600"
+   }
+  }
+ }
+]

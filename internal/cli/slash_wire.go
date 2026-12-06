@@ -101,7 +101,19 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 	cfg, _ := config.Load(home.ConfigPath())
 	env.VoiceRecordKey = voice.RecordKeyFromConfig(cfg)
 	if env.Model == "" && cfg != nil {
-		env.Model = cfgScalar(cfg, "model")
+		if v, ok := config.GetNested(cfg, []string{"model", "default"}); ok {
+			env.Model = strings.TrimSpace(pyval.Str(v))
+		} else if v, ok := cfg.Get("model"); ok {
+			// Legacy root string model (pre-canonicalize).
+			if _, isMap := v.(*pyval.Map); !isMap {
+				env.Model = strings.TrimSpace(pyval.Str(v))
+			}
+		}
+	}
+	if env.Provider == "" && cfg != nil {
+		if v, ok := config.GetNested(cfg, []string{"model", "provider"}); ok {
+			env.Provider = strings.TrimSpace(pyval.Str(v))
+		}
 	}
 	if env.BaseURL == "" {
 		env.BaseURL = strings.TrimSpace(os.Getenv("OPENAI_BASE_URL"))
@@ -186,6 +198,52 @@ func fillSlashDisplay(env *slash.Env, cfg *pyval.Map) {
 	env.BusyInputMode = slash.BusyInputModeFromConfig(bim, ok)
 	if v, ok := display.Get("tui_status_indicator"); ok && v != nil {
 		env.IndicatorStyle = pyval.Str(v)
+	}
+	if v, ok := display.Get("skin"); ok && v != nil {
+		if s := strings.TrimSpace(pyval.Str(v)); s != "" {
+			env.ActiveSkin = s
+		}
+	}
+	if env.ActiveSkin == "" {
+		env.ActiveSkin = "default"
+	}
+	if v, ok := display.Get("personality"); ok {
+		env.Personality = strings.ToLower(strings.TrimSpace(pyval.Str(v)))
+		if env.Personality == "none" || env.Personality == "default" || env.Personality == "neutral" {
+			env.Personality = ""
+		}
+	}
+	if cfg != nil {
+		if a, ok := cfg.M["agent"].(*pyval.Map); ok {
+			if v, ok := a.Get("service_tier"); ok && v != nil {
+				s := strings.TrimSpace(pyval.Str(v))
+				switch strings.ToLower(s) {
+				case "", "normal", "none", "null":
+					env.ServiceTier = ""
+				case "fast":
+					env.ServiceTier = "priority"
+				default:
+					env.ServiceTier = s
+				}
+			}
+		}
+	}
+	if env.Model == "" && cfg != nil {
+		if m, ok := cfg.M["model"].(*pyval.Map); ok {
+			if v, ok := m.Get("default"); ok {
+				env.Model = strings.TrimSpace(pyval.Str(v))
+			}
+			if v, ok := m.Get("provider"); ok {
+				env.Provider = strings.TrimSpace(pyval.Str(v))
+			}
+			if env.BaseURL == "" {
+				if v, ok := m.Get("base_url"); ok {
+					env.BaseURL = strings.TrimSpace(pyval.Str(v))
+				}
+			}
+		} else if v, ok := cfg.Get("model"); ok {
+			env.Model = strings.TrimSpace(pyval.Str(v))
+		}
 	}
 }
 

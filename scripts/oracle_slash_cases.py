@@ -14,7 +14,17 @@ import json, os, re, subprocess, sys, tempfile
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\x1b[()][0-9A-B]")
 MARK = "\x1e@@STEP@@"
 # No network but loopback: official handlers such as /login would otherwise reach real services.
-NET_ISOLATE = ["unshare", "-rn", "sh", "-c", "ip link set lo up 2>/dev/null; exec \"$@\"", "netns"]
+def _net_isolate():
+    # Fail closed: every recording must run with only loopback, so a missing unshare
+    # (or a kernel that refuses user namespaces) aborts instead of calling real services.
+    try:
+        p = subprocess.run(["unshare", "-rn", "true"], capture_output=True, text=True, timeout=5)
+    except FileNotFoundError as e:
+        raise SystemExit("oracle_slash_cases: unshare not found — refuse to record without network isolation") from e
+    if p.returncode != 0:
+        raise SystemExit(f"oracle_slash_cases: unshare -rn failed (rc={p.returncode}): {p.stderr.strip() or p.stdout.strip()}")
+    return ["unshare", "-rn", "sh", "-c", "ip link set lo up 2>/dev/null; exec \"$@\"", "netns"]
+NET_ISOLATE = None  # filled in main() after the probe
 
 def driver(src, steps_json):
     sys.path.insert(0, src)
@@ -40,6 +50,8 @@ def main():
     if sys.argv[1] == "--driver":
         return driver(sys.argv[2], sys.argv[3])
     src, suite_path, out_path = sys.argv[1:4]
+    global NET_ISOLATE
+    NET_ISOLATE = _net_isolate()
     src = os.path.abspath(src)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     suite = json.load(open(suite_path))

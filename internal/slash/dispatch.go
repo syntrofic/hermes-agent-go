@@ -100,6 +100,24 @@ type Env struct {
 	IndicatorStyle  string         // display.tui_status_indicator; empty → kaomoji
 	ReadBattery     func() Battery // nil → ReadBattery (psutil.sensors_battery on Linux)
 	Redraw          func()         // REPL repaint hook for /redraw; nil on the line loop
+
+	// Batch 2 session/display state.
+	Personality        string // display.personality canonical name ("" = none)
+	EphemeralPrompt    string // resolved overlay text (slash layer only until shared: prompt wire)
+	ServiceTier        string // agent.service_tier / session; "" = normal
+	ActiveSkin         string // display.skin; empty → default
+	OnSkinChange       func(string)
+	WakeActive         bool
+	WakeOut            string // last wake announce buffer
+	StartWakeListener  func() bool
+	StopWakeListener   func()
+	STTReady, TTSReady bool
+	ProbeVoice         func() (stt, tts bool)
+	PetSlug            string
+	PetEnabled         bool
+	PetScale           float64
+	FetchPetManifest   func() string
+	ListInstalledPets  func() []installedPet
 }
 
 // HistoryMessage is one conversation row for /history typography.
@@ -137,51 +155,56 @@ const (
 )
 
 var implemented = map[string]func(args string, raw string, env *Env) Result{
-	"help":       cmdHelp,
-	"quit":       cmdQuit,
-	"version":    cmdVersion,
-	"profile":    cmdProfile,
-	"whoami":     cmdWhoami,
-	"yolo":       cmdYolo,
-	"compress":   cmdCompress,
-	"title":      cmdTitle,
-	"tools":      cmdTools,
-	"toolsets":   cmdToolsets,
-	"model":      cmdModel,
-	"memory":     cmdMemory,
-	"skills":     cmdSkills,
-	"status":     cmdStatus,
-	"config":     cmdConfig,
-	"history":    cmdHistory,
-	"new":        cmdNew,
-	"clear":      cmdClear,
-	"resume":     cmdResume,
-	"context":    cmdContext,
-	"usage":      cmdUsage,
-	"verbose":    cmdVerbose,
-	"timestamps": cmdTimestamps,
-	"footer":     cmdFooter,
-	"save":       cmdSave,
-	"retry":      cmdRetry,
-	"undo":       cmdUndo,
-	"stop":       cmdStop,
-	"agents":     cmdAgents,
-	"queue":      cmdQueue,
-	"steer":      cmdSteer,
-	"copy":       cmdCopy,
-	"insights":   cmdInsights,
-	"debug":      cmdDebug,
-	"approvals":  cmdApprovals,
-	"bg":         cmdBg,
-	"btw":        cmdBtw,
-	"reasoning":  cmdReasoning,
-	"backup":     cmdBackup,
-	"voice":      cmdVoice,
-	"plugins":    cmdPlugins,
-	"redraw":     cmdRedraw,
-	"statusbar":  cmdStatusbar,
-	"busy":       cmdBusy,
-	"autoprune":  cmdAutoprune,
+	"help":        cmdHelp,
+	"quit":        cmdQuit,
+	"version":     cmdVersion,
+	"profile":     cmdProfile,
+	"whoami":      cmdWhoami,
+	"yolo":        cmdYolo,
+	"compress":    cmdCompress,
+	"title":       cmdTitle,
+	"tools":       cmdTools,
+	"toolsets":    cmdToolsets,
+	"model":       cmdModel,
+	"memory":      cmdMemory,
+	"skills":      cmdSkills,
+	"status":      cmdStatus,
+	"config":      cmdConfig,
+	"history":     cmdHistory,
+	"new":         cmdNew,
+	"clear":       cmdClear,
+	"resume":      cmdResume,
+	"context":     cmdContext,
+	"usage":       cmdUsage,
+	"verbose":     cmdVerbose,
+	"timestamps":  cmdTimestamps,
+	"footer":      cmdFooter,
+	"save":        cmdSave,
+	"retry":       cmdRetry,
+	"undo":        cmdUndo,
+	"stop":        cmdStop,
+	"agents":      cmdAgents,
+	"queue":       cmdQueue,
+	"steer":       cmdSteer,
+	"copy":        cmdCopy,
+	"insights":    cmdInsights,
+	"debug":       cmdDebug,
+	"approvals":   cmdApprovals,
+	"bg":          cmdBg,
+	"btw":         cmdBtw,
+	"reasoning":   cmdReasoning,
+	"backup":      cmdBackup,
+	"voice":       cmdVoice,
+	"plugins":     cmdPlugins,
+	"redraw":      cmdRedraw,
+	"statusbar":   cmdStatusbar,
+	"busy":        cmdBusy,
+	"autoprune":   cmdAutoprune,
+	"personality": cmdPersonality,
+	"fast":        cmdFast,
+	"skin":        cmdSkin,
+	"wake":        cmdWake,
+	"pet":         cmdPet,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

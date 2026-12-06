@@ -15,8 +15,8 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
-| G5 | 53 | 0 | 53 |
-| **All** | **591** | **63** | **654** |
+| G5 | 44 | 10 | 54 |
+| **All** | **582** | **73** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -912,10 +912,10 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 
 - [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). Go has only a non-TTY stdin line loop.
 
-### Slash commands that print `/x is not implemented yet` (42 left of 42)
+### Slash commands that print `/x is not implemented yet` (33 left of 42)
 Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.
 
-- [ ] slash `/redraw`
+- [x] slash `/redraw` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1; Env.Redraw / actual UI repaint still partial)
 - [ ] slash `/prompt`
 - [ ] slash `/rewind`
 - [ ] slash `/handoff`
@@ -931,16 +931,16 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/loop`
 - [ ] slash `/plan`
 - [ ] slash `/moa`
-- [ ] slash `/personality`
-- [ ] slash `/statusbar`
+- [x] slash `/personality` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; ephemeral system-prompt injection deferred to shared: PR)
+- [x] slash `/statusbar` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1, TestReadBatteryPsutilParity)
 - [ ] slash `/diff`
-- [ ] slash `/fast`
-- [ ] slash `/skin`
-- [ ] slash `/wake`
-- [ ] slash `/busy`
-- [ ] slash `/autoprune`
+- [x] slash `/fast` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+- [x] slash `/skin` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+- [x] slash `/wake` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+- [x] slash `/busy` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+- [x] slash `/autoprune` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
 - [ ] slash `/bundles`
-- [ ] slash `/pet`
+- [x] slash `/pet` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; SSRF fail-closed, no public dial)
 - [ ] slash `/learn`
 - [ ] slash `/init`
 - [ ] slash `/cron`
@@ -958,6 +958,11 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/image`
 - [ ] slash `/update`
 
+### Slash command partials (1 left of 1)
+Go: the slash handler is registered and typography matches; the named branch still waits on the Full TUI REPL or another lane.
+
+- [ ] partial `slash /redraw (Env.Redraw / actual UI repaint)`
+
 ### Implemented slash commands with not-implemented branches (8 left of 8)
 
 - [ ] slash `/tools <sub>`
@@ -969,8 +974,8 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/voice on/off/tts`
 - [ ] slash `/plugins bare update`
 
-### Other G5 surfaces (2 left of 2)
+### Other G5 surfaces (1 left of 2)
 
-- [ ] Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`.
+- [x] Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`. — D-09-005: /skin slash + set_theme desktop-only tool_error (TestOracleSlashBatch2, TestSetThemeDesktopOnly); desktop renderer callback still absent
 - [ ] Browser tools with a live backend (`browser_exec` is mock-only; `browser_cdp`, `browser_dialog`, `browser_vault` missing). Official: `tools/browser_*.py`, `browser/`.
 

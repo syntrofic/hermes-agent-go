@@ -146,13 +146,34 @@ for c in "redraw prompt rewind handoff branch worktree rollback discard pause jo
     else:
         w(f"- [ ] slash `/{c}`")
 w("")
+# G5 slash partials: command is ticked but a named branch still waits on the Full TUI / another lane.
+g5_partials = [
+    ("slash /redraw (Env.Redraw / actual UI repaint)", "slash /redraw (Env.Redraw / actual UI repaint)"),
+]
+open_g5p = [label for key, label in g5_partials if key not in done_ev]
+w(f"### Slash command partials ({len(open_g5p)} left of {len(g5_partials)})")
+w("Go: the slash handler is registered and typography matches; the named branch still waits on the Full TUI REPL or another lane.\n")
+for key, label in g5_partials:
+    if key in done_ev:
+        w(f"- [x] partial `{label}` — {done_ev[key]}")
+    else:
+        w(f"- [ ] partial `{label}`")
+w("")
 w("### Implemented slash commands with not-implemented branches\n")
 for c in ["/tools <sub>", "/model switch", "/compress (real)", "/yolo loosening", "/approvals mode change", "/steer (live)", "/voice on/off/tts", "/plugins bare update"]:
     w(f"- [ ] slash `{c}`")
 w("")
 w("### Other G5 surfaces\n")
-w("- [ ] Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`.")
-w("- [ ] Browser tools with a live backend (`browser_exec` is mock-only; `browser_cdp`, `browser_dialog`, `browser_vault` missing). Official: `tools/browser_*.py`, `browser/`.")
+theme = "Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`."
+browser = "Browser tools with a live backend (`browser_exec` is mock-only; `browser_cdp`, `browser_dialog`, `browser_vault` missing). Official: `tools/browser_*.py`, `browser/`."
+if "theme switching at runtime" in done_ev:
+    w(f"- [x] {theme} — {done_ev['theme switching at runtime']}")
+else:
+    w(f"- [ ] {theme}")
+if "browser tools with a live backend" in done_ev:
+    w(f"- [x] {browser} — {done_ev['browser tools with a live backend']}")
+else:
+    w(f"- [ ] {browser}")
 w("")
 # --- counts: every `- [ ]` / `- [x]` line is one unit; section headers carry their own tallies.
 sec, counts, order_ = None, {}, []

@@ -47,7 +47,7 @@ profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestPro
 profile delete	D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
-slash /redraw	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+slash /redraw	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1; Env.Redraw / actual UI repaint still partial)
 slash /statusbar	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1, TestReadBatteryPsutilParity)
 slash /busy	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
 slash /autoprune	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
@@ -61,3 +61,9 @@ pairing approve	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchO
 pairing clear-pending	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing list	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+slash /personality	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; ephemeral system-prompt injection deferred to shared: PR)
+slash /fast	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+slash /skin	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+slash /wake	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+slash /pet	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; SSRF fail-closed, no public dial)
+theme switching at runtime	D-09-005: /skin slash + set_theme desktop-only tool_error (TestOracleSlashBatch2, TestSetThemeDesktopOnly); desktop renderer callback still absent
