@@ -1,7 +1,6 @@
 package tools
 
 import (
-	"bytes"
 	"context"
 	"fmt"
 	"os"
@@ -10,9 +9,10 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"syscall"
 	"time"
 	"unicode"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 const (
@@ -112,20 +112,16 @@ func Terminal(args map[string]any, env Env) string {
 			"cwd":        cwd,
 		})
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(timeout)*time.Second)
-	defer cancel()
 	script := command + "\nprintf '\\n" + cwdMarkerPrefix + "%s\\n' \"$PWD\"\nprintf '" + envMarkerPrefix + "\\n'\ndeclare -px 2>/dev/null || true"
 	shell, shellArgs := terminalShell(script)
-	c := exec.CommandContext(ctx, shell, shellArgs...)
-	c.Dir = cwd
-	c.Env = mergeTermEnv(extraEnv)
-	c.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	var stdout, stderr bytes.Buffer
-	c.Stdout = &stdout
-	c.Stderr = &stderr
-	runErr := runWithGroupKill(ctx, c)
-	if ctx.Err() == context.DeadlineExceeded {
-		out, truncated := capOutput(mergeOut(stdout.Bytes(), stderr.Bytes()))
+	r := proc.Run(context.Background(), proc.Cmd{
+		Argv:    append([]string{shell}, shellArgs...),
+		Dir:     cwd,
+		Env:     mergeTermEnv(extraEnv),
+		Timeout: time.Duration(timeout) * time.Second,
+	})
+	if r.TimedOut {
+		out, truncated := capOutput(mergeOut(r.Stdout, r.Stderr))
 		res := map[string]any{
 			"output":    out,
 			"exit_code": 124,
@@ -137,7 +133,7 @@ func Terminal(args map[string]any, env Env) string {
 		}
 		return officialJSON(res)
 	}
-	out := mergeOut(stdout.Bytes(), stderr.Bytes())
+	out := mergeOut(r.Stdout, r.Stderr)
 	observed := cwd
 	out, observedCWD, envBlock := splitTerminalTrailers(out)
 	if observedCWD != "" && filepath.IsAbs(observedCWD) {
@@ -147,15 +143,13 @@ func Terminal(args map[string]any, env Env) string {
 		env.state().setTermEnv(parseDeclareX(envBlock))
 	}
 	out, truncated := capOutput(out)
-	exitCode := 0
+	exitCode := toolExitCode(r.ExitCode)
 	var errStr any
-	if runErr != nil {
-		if ee, ok := runErr.(*exec.ExitError); ok {
-			exitCode = ee.ExitCode()
-		} else {
-			exitCode = 1
-			errStr = runErr.Error()
-		}
+	if r.Err != nil && exitCode == 0 {
+		exitCode = 1
+		errStr = r.Err.Error()
+	} else if r.Err != nil && exitCode != 0 {
+		// non-zero exit from the child — keep exitCode, no separate error string (parity with ExitError path)
 	}
 	if env.State != nil && observed != "" {
 		env.State.TermCWD = observed
@@ -170,22 +164,12 @@ func Terminal(args map[string]any, env Env) string {
 	return officialJSON(res)
 }
 
-func runWithGroupKill(ctx context.Context, c *exec.Cmd) error {
-	if err := c.Start(); err != nil {
-		return err
+// toolExitCode maps proc's Python-style code (-signal) to the Go ExitCode() shape tools used before (-1 on signal).
+func toolExitCode(code int) int {
+	if code < 0 {
+		return -1
 	}
-	done := make(chan error, 1)
-	go func() { done <- c.Wait() }()
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		if c.Process != nil {
-			_ = syscall.Kill(-c.Process.Pid, syscall.SIGKILL)
-			_ = c.Process.Kill()
-		}
-		return <-done
-	}
+	return code
 }
 
 func terminalShell(script string) (string, []string) {
@@ -292,7 +276,8 @@ func splitTerminalTrailers(out string) (body, cwd string, envBlock string) {
 }
 
 func mergeTermEnv(extra []string) []string {
-	base := os.Environ()
+	// Official terminal_backends.local.build_subprocess_env (zero BuildOptions).
+	base := proc.EnvList(proc.BuildSubprocessEnv(nil, proc.BuildOptions{}))
 	if len(extra) == 0 {
 		return base
 	}
