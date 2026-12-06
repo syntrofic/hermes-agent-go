@@ -237,6 +237,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D227 | P14r (informal long-tail) ports dual-kind **`DropFallbackHooks`** / ownership + targeted unload key/collect / reverse dispose (fixture maps only; no live manager). |
 | D228 | P14s (informal long-tail) ports **`ResolvePluginKey`** variants + unload-all **preledger tool-name** / persistent carryover selection (no registry deregister / no container clear). |
 | D229 | P14t (informal long-tail) ports hook-timeout skip selection + skill-name / inject_message warning typography (fixture state only; no worker threads / no register / no inject). |
+| D230 | P14u (informal long-tail) ports **`HookCallIdentity`** / timeout-use gate + hook-failure dedupe key/warnings + automation-blueprint reject typography (no workers / no register). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -564,3 +565,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   owners helpers; inject_message warning typography. No register / no inject.
 - Evidence: `TestShouldSkipHookCallbackSelection`,
   `TestValidateSkillNameAndInjectWarnings`.
+
+### D230 — P14u: hook call identity + failure dedupe + blueprint warnings (2026-12-06)
+- Ported HookCallIdentity, HookUsesCallbackTimeout, bounded/fail-closed/
+  caller-thread allowlists, PreToolCallTimeoutBlockMessage.
+- Ported MakeHookFailureKey / ShouldReportHookFailure + first/repeat
+  typography; PolicyErrorBlockMessage; AutomationBlueprint reject/duplicate
+  warnings. No worker threads / no register / no inject.
+- Evidence: `TestHookCallIdentityAndTimeoutUse`,
+  `TestHookFailureDedupeAndBlueprintWarnings`.
