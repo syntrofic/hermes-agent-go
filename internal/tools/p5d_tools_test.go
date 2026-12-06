@@ -389,8 +389,9 @@ func TestToolCallOfficialErrors(t *testing.T) {
 	}
 	// connector batch is not implemented (no fake success)
 	got = ToolCall(map[string]any{"name": "connectors__gmail__list"}, env)
-	if !strings.Contains(got, "not implemented yet") {
-		t.Fatalf("connector should stay unimplemented: %s", got)
+	err, _ = asMap(t, got)["error"].(string)
+	if !strings.Contains(err, "Connector tools are not available") {
+		t.Fatalf("connector unavailable typography: %s", got)
 	}
 }
 

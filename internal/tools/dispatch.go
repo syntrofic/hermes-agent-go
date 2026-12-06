@@ -31,6 +31,26 @@ type Env struct {
 	// quarantined). Tests inject a hook; production leaves this nil unless a
 	// scanner is later ported.
 	SkillQuarantine func(skillMD string) bool
+	// Plugin dispatches plugin__<plugin>__<tool> via tool_call (optional).
+	Plugin PluginCaller
+	// Connectors dispatches connectors__ batches via tool_call (optional).
+	Connectors ConnectorCaller
+}
+
+// PluginCaller is the optional plugin host hook for tool_call.
+type PluginCaller interface {
+	CallPlugin(name string, args map[string]any) (result string, handled bool)
+}
+
+// ConnectorCall is one entry in a connectors__ batch.
+type ConnectorCall struct {
+	Name string
+	Args map[string]any
+}
+
+// ConnectorCaller is the optional connector gateway hook for tool_call batches.
+type ConnectorCaller interface {
+	CallConnectors(calls []ConnectorCall) string
 }
 
 // MCPCaller is the optional MCP dispatch hook for tool_call.
