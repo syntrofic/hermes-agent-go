@@ -1,0 +1,17 @@
+{"cases": [
+ {"name": "guards",
+  "requests": [
+    {"method": "subagent.list"},
+    {"method": "subagent.list", "params": {}},
+    {"method": "subagent.list", "params": {"session_id": "missing"}},
+    {"method": "subagent.roster"},
+    {"method": "subagent.roster", "params": {}},
+    {"method": "subagent.roster", "params": {"profile": "nope"}},
+    {"method": "subagent.interrupt", "params": {}},
+    {"method": "subagent.interrupt", "params": {"subagent_id": "x"}},
+    {"method": "subagent.interrupt", "params": {"subagent_id": "x", "session_id": "missing"}},
+    {"method": "subagent.tail", "params": {}},
+    {"method": "subagent.tail", "params": {"subagent_id": "x"}},
+    {"method": "subagent.tail", "params": {"subagent_id": "x", "session_id": "missing"}}
+  ]}
+]}
