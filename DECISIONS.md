@@ -278,6 +278,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D268 | P16g (informal long-tail) ports **PlanConsentPythonDeps** refuse codes + inspect insecure payload shaping + **PlanOfferSettingsPanelLines** (no install / no clone / no editor). |
 | D269 | P16h (informal long-tail) ports inspected-sha / source-moved refuse + known-issue warnings + scan-decision typography (no clone / no TTY / no scan body). |
 | D270 | P16i (informal long-tail) ports install already-exists / enable-refused envelopes + InstallPhase IDs (no install / no admission write). |
+| D271 | P16j (informal long-tail) ports update-one console + reclone output + preserve-user refuse typography (no pull / no carry / no write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1003,3 +1004,15 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `TestEnableRefusedResult`, `TestDashboardInstallOKResult`,
   `TestDashboardUpdateScanBlockedAndConsentDeltaLines`.
 - Next informal continues as **P16j** (not a formal PLAN stage).
+
+### D271 — P16j: update-one console + reclone output + preserve-user refuses (2026-12-06)
+- Ported UpdateProgressLine / PluginAlreadyUpToDateLine / PluginUpdatedLine /
+  NewCapabilitiesReviewHint, PlanRecloneUpdateOutput / ReInstalledFromLine,
+  PlanUpdateOneConsoleOutcome, InspectLocalChangesGitUnavailable/Failed,
+  CouldNotPreserveUserFilesError / CannotPreserveUserFileError /
+  CannotPreserveSymlinkedUserFilesError, LocalEditsNotCarriedWarning /
+  PluginRenamedItselfWarning / CatalogUpdateAmbiguousRecordError.
+  No pull / re-clone / carry / write / TTY.
+- Evidence: `TestUpdateOneConsoleTypography`, `TestPlanRecloneAndUpdateOneOutcome`,
+  `TestInspectLocalChangesAndPreserveUser`, `TestRepinLocalEditsAndRenameWarnings`.
+- Next informal continues as **P16k** (not a formal PLAN stage).
