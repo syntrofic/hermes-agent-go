@@ -49,3 +49,8 @@ profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExp
 profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
 tui system.battery	D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 tui paste.collapse	D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
+kanban boards create	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards rename	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards rm	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards set-default-workdir	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+kanban boards switch	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)

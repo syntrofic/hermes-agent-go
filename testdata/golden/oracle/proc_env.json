@@ -1,0 +1,666 @@
+{
+ "cases": [
+  {
+   "name": "scrub_default",
+   "scratch_mode": "0o700",
+   "want": {
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MY_EXTRA": "e",
+    "MY_HARMLESS_VAR": "keep",
+    "OPENAI_API_KEY": "TESTONLY-forced",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "PYTHONPATH": "/user/lib::/other",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "scrub_supervised_child_pin",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_GATEWAY_PROFILE_PIN": "1",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HERMES_SUPERVISED_CHILD": "1",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "scrub_buzz_context",
+   "scratch_mode": "0o700",
+   "want": {
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "BUZZ_RELAY_URL": "ws://localhost:9",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "noscrub_inherit_home",
+   "scratch_mode": "0o700",
+   "want": {
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "CONDA_PREFIX": "/conda",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "MY_EXTRA": "e",
+    "MY_HARMLESS_VAR": "keep",
+    "OPENAI_API_KEY": "TESTONLY-extra",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONHOME": "/poison",
+    "PYTHONPATH": "/user/lib::/other",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch",
+    "VIRTUAL_ENV": "/venv",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "openai_api_key": "TESTONLY-lower"
+   }
+  },
+  {
+   "name": "noscrub_no_home",
+   "scratch_mode": null,
+   "want": {
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "CONDA_PREFIX": "/conda",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "MY_HARMLESS_VAR": "keep",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONHOME": "/poison",
+    "PYTHONPATH": "/user/lib::/other",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "VIRTUAL_ENV": "/venv",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "openai_api_key": "TESTONLY-lower"
+   }
+  },
+  {
+   "name": "noscrub_byte_preserving",
+   "scratch_mode": null,
+   "want": {
+    "HERMES_HOME": "/original",
+    "PATH": "/bin",
+    "PYTHONHOME": "/poison",
+    "SERVICE_TOKEN": "fake",
+    "VIRTUAL_ENV": "/venv"
+   }
+  },
+  {
+   "name": "scrub_config_declared_keys",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MCP_ONLY_KEY": "keep",
+    "MCP_ONLY_KEY2": "keep",
+    "NOT_ENV": "keep",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "hermes_config_declared_inherit",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MY_CUSTOM_KEY": "TESTONLY-a",
+    "OPENAI_API_KEY": "TESTONLY-o",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONUTF8": "1",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "scrub_user_platform_plugin",
+   "scratch_mode": "0o700",
+   "want": {
+    "DUNDER_TOKEN": "TESTONLY-6",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "NOTPLAT_TOKEN": "TESTONLY-5",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "hermes_platform_plugin_inherit",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "OPENAI_API_KEY": "TESTONLY-o",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONUTF8": "1",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "hermes_default",
+   "scratch_mode": "0o700",
+   "want": {
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MY_HARMLESS_VAR": "keep",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONPATH": "/user/lib::/other",
+    "PYTHONUTF8": "1",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "hermes_inherit",
+   "scratch_mode": "0o700",
+   "want": {
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "MY_HARMLESS_VAR": "keep",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONPATH": "/user/lib::/other",
+    "PYTHONUTF8": "1",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch",
+    "openai_api_key": "TESTONLY-lower"
+   }
+  },
+  {
+   "name": "hermes_pythonutf8_kept",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONUTF8": "0",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "tmpdir_user_set",
+   "scratch_mode": null,
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TMPDIR": "/var/folders/x"
+   }
+  },
+  {
+   "name": "tmpdir_ours_rederived",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "tmp_partial_user",
+   "scratch_mode": null,
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "/user/temp"
+   }
+  },
+  {
+   "name": "home_mode_profile",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u/.hermes/home",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TERMINAL_HOME_MODE": "profile",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "home_mode_profile_alias_isolated",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u/.hermes/home",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TERMINAL_HOME_MODE": "isolated",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "home_mode_profile_missing_dir",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TERMINAL_HOME_MODE": "profile",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "home_is_profile_home_repaired",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/real",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/real",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "home_is_profile_home_no_real",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "/home/pwuser",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "/home/pwuser",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "home_mode_real_repairs",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/real",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/real",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TERMINAL_HOME_MODE": "host",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "no_home_in_base",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "PATH": "/opt/hermes/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "path_has_bin_dir",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "path_missing",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "PATH": "/opt/hermes/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "process_env_snapshot",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "KEEP_ME": "1",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "kanban_task_scrub",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_DELEGATED_CHILD_CONTEXT": "<TMP>/u/.hermes",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_KANBAN_BOARD": "b",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/opt/hermes/bin:/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "kanban_task_noscrub",
+   "scratch_mode": "0o700",
+   "want": {
+    "HERMES_DELEGATED_CHILD_CONTEXT": "/fenced/root",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HERMES_REAL_HOME": "<TMP>/u",
+    "HERMES_SCRATCH_DIR": "<TMP>/u/.hermes/cache/scratch",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "TEMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMP": "<TMP>/u/.hermes/cache/scratch",
+    "TMPDIR": "<TMP>/u/.hermes/cache/scratch"
+   }
+  },
+  {
+   "name": "git_env_basic",
+   "scratch_mode": null,
+   "want": {
+    "GCM_INTERACTIVE": "Never",
+    "GIT_ASKPASS": "/a",
+    "GIT_CONFIG_COUNT": "10",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_KEY_0": "credential.helper",
+    "GIT_CONFIG_KEY_1": "core.askPass",
+    "GIT_CONFIG_KEY_2": "core.fsmonitor",
+    "GIT_CONFIG_KEY_3": "core.untrackedCache",
+    "GIT_CONFIG_KEY_4": "core.hooksPath",
+    "GIT_CONFIG_KEY_5": "core.pager",
+    "GIT_CONFIG_KEY_6": "core.editor",
+    "GIT_CONFIG_KEY_7": "sequence.editor",
+    "GIT_CONFIG_KEY_8": "diff.external",
+    "GIT_CONFIG_KEY_9": "core.sshCommand",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_VALUE_0": "",
+    "GIT_CONFIG_VALUE_1": "",
+    "GIT_CONFIG_VALUE_2": "false",
+    "GIT_CONFIG_VALUE_3": "false",
+    "GIT_CONFIG_VALUE_4": "/dev/null",
+    "GIT_CONFIG_VALUE_5": "cat",
+    "GIT_CONFIG_VALUE_6": "true",
+    "GIT_CONFIG_VALUE_7": "true",
+    "GIT_CONFIG_VALUE_8": "",
+    "GIT_CONFIG_VALUE_9": "ssh -o BatchMode=yes",
+    "GIT_EDITOR": "true",
+    "GIT_PAGER": "cat",
+    "GIT_SSH_COMMAND": "ssh -i k",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PAGER": "cat",
+    "PATH": "/usr/local/bin:/usr/bin:/bin"
+   }
+  },
+  {
+   "name": "git_env_safe_directories",
+   "scratch_mode": null,
+   "want": {
+    "GCM_INTERACTIVE": "Never",
+    "GIT_CONFIG_COUNT": "13",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_KEY_0": "credential.helper",
+    "GIT_CONFIG_KEY_1": "core.askPass",
+    "GIT_CONFIG_KEY_10": "safe.directory",
+    "GIT_CONFIG_KEY_11": "safe.directory",
+    "GIT_CONFIG_KEY_12": "safe.directory",
+    "GIT_CONFIG_KEY_2": "core.fsmonitor",
+    "GIT_CONFIG_KEY_3": "core.untrackedCache",
+    "GIT_CONFIG_KEY_4": "core.hooksPath",
+    "GIT_CONFIG_KEY_5": "core.pager",
+    "GIT_CONFIG_KEY_6": "core.editor",
+    "GIT_CONFIG_KEY_7": "sequence.editor",
+    "GIT_CONFIG_KEY_8": "diff.external",
+    "GIT_CONFIG_KEY_9": "core.sshCommand",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_VALUE_0": "",
+    "GIT_CONFIG_VALUE_1": "",
+    "GIT_CONFIG_VALUE_10": "*",
+    "GIT_CONFIG_VALUE_11": "",
+    "GIT_CONFIG_VALUE_12": "/srv/repo with space",
+    "GIT_CONFIG_VALUE_2": "false",
+    "GIT_CONFIG_VALUE_3": "false",
+    "GIT_CONFIG_VALUE_4": "/dev/null",
+    "GIT_CONFIG_VALUE_5": "cat",
+    "GIT_CONFIG_VALUE_6": "true",
+    "GIT_CONFIG_VALUE_7": "true",
+    "GIT_CONFIG_VALUE_8": "",
+    "GIT_CONFIG_VALUE_9": "ssh -o BatchMode=yes",
+    "GIT_EDITOR": "true",
+    "GIT_PAGER": "cat",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "HOME": "<TMP>/u",
+    "LANG": "C.UTF-8",
+    "PAGER": "cat",
+    "PATH": "/usr/local/bin:/usr/bin:/bin"
+   }
+  },
+  {
+   "name": "harden_0",
+   "scratch_mode": null,
+   "want": [
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "HEAD"
+   ]
+  },
+  {
+   "name": "harden_1",
+   "scratch_mode": null,
+   "want": [
+    "-C",
+    "diff",
+    "status"
+   ]
+  },
+  {
+   "name": "harden_2",
+   "scratch_mode": null,
+   "want": [
+    "-c",
+    "diff.x=y",
+    "log",
+    "--no-ext-diff",
+    "--no-textconv",
+    "-1"
+   ]
+  },
+  {
+   "name": "harden_3",
+   "scratch_mode": null,
+   "want": [
+    "--no-pager",
+    "show",
+    "--no-ext-diff",
+    "--no-textconv"
+   ]
+  },
+  {
+   "name": "harden_4",
+   "scratch_mode": null,
+   "want": [
+    "status"
+   ]
+  },
+  {
+   "name": "harden_5",
+   "scratch_mode": null,
+   "want": []
+  },
+  {
+   "name": "harden_6",
+   "scratch_mode": null,
+   "want": [
+    "--git-dir",
+    "/g",
+    "blame",
+    "--no-ext-diff",
+    "--no-textconv",
+    "f"
+   ]
+  },
+  {
+   "name": "harden_7",
+   "scratch_mode": null,
+   "want": [
+    "-p"
+   ]
+  }
+ ]
+}
