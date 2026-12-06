@@ -1,0 +1,150 @@
+[
+ {
+  "name": "no_supply_dir",
+  "files": null,
+  "available": false,
+  "percent": null,
+  "plugged": null,
+  "format": ""
+ },
+ {
+  "name": "empty",
+  "files": {},
+  "available": false,
+  "percent": null,
+  "plugged": null,
+  "format": ""
+ },
+ {
+  "name": "ac_only",
+  "files": {
+   "AC/online": "1\n"
+  },
+  "available": false,
+  "percent": null,
+  "plugged": null,
+  "format": ""
+ },
+ {
+  "name": "capacity_discharging",
+  "files": {
+   "BAT0/capacity": "82\n",
+   "BAT0/status": "Discharging\n"
+  },
+  "available": true,
+  "percent": 82,
+  "plugged": false,
+  "format": "🔋 82%"
+ },
+ {
+  "name": "capacity_charging",
+  "files": {
+   "BAT0/capacity": "40\n",
+   "BAT0/status": "Charging\n"
+  },
+  "available": true,
+  "percent": 40,
+  "plugged": true,
+  "format": "⚡ 40%"
+ },
+ {
+  "name": "capacity_full",
+  "files": {
+   "BAT0/capacity": "100\n",
+   "BAT0/status": "Full\n"
+  },
+  "available": true,
+  "percent": 100,
+  "plugged": true,
+  "format": "⚡ 100%"
+ },
+ {
+  "name": "capacity_unknown_status",
+  "files": {
+   "BAT0/capacity": "7\n",
+   "BAT0/status": "Unknown\n"
+  },
+  "available": true,
+  "percent": 7,
+  "plugged": null,
+  "format": "🔋 7%"
+ },
+ {
+  "name": "energy_ratio_half_even",
+  "files": {
+   "BAT0/energy_now": "125\n",
+   "BAT0/energy_full": "1000\n"
+  },
+  "available": true,
+  "percent": 12,
+  "plugged": null,
+  "format": "🔋 12%"
+ },
+ {
+  "name": "charge_ratio",
+  "files": {
+   "BAT1/charge_now": "333\n",
+   "BAT1/charge_full": "1000\n",
+   "AC0/online": "0\n"
+  },
+  "available": true,
+  "percent": 33,
+  "plugged": false,
+  "format": "🔋 33%"
+ },
+ {
+  "name": "energy_full_zero",
+  "files": {
+   "BAT0/energy_now": "5\n",
+   "BAT0/energy_full": "0\n",
+   "BAT0/capacity": "60\n"
+  },
+  "available": true,
+  "percent": 0,
+  "plugged": null,
+  "format": "🔋 0%"
+ },
+ {
+  "name": "first_sorted_battery",
+  "files": {
+   "BAT1/capacity": "10\n",
+   "BAT0/capacity": "90\n",
+   "AC/online": "1\n"
+  },
+  "available": true,
+  "percent": 90,
+  "plugged": true,
+  "format": "⚡ 90%"
+ },
+ {
+  "name": "named_battery",
+  "files": {
+   "hidpp_battery_0/capacity": "55\n"
+  },
+  "available": true,
+  "percent": 55,
+  "plugged": null,
+  "format": "🔋 55%"
+ },
+ {
+  "name": "no_capacity",
+  "files": {
+   "BAT0/status": "Charging\n"
+  },
+  "available": false,
+  "percent": null,
+  "plugged": null,
+  "format": ""
+ },
+ {
+  "name": "over_100",
+  "files": {
+   "BAT0/energy_now": "1200\n",
+   "BAT0/energy_full": "1000\n"
+  },
+  "available": true,
+  "percent": 100,
+  "plugged": null,
+  "format": "🔋 100%"
+ }
+]

@@ -1,0 +1,612 @@
+[
+ {
+  "name": "redraw",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/redraw",
+    "stdin": null,
+    "stdout": "  ✓ UI redrawn\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/REDRAW now",
+    "stdin": null,
+    "stdout": "  ✓ UI redrawn\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "statusbar_toggle_and_subcommands",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/statusbar",
+    "stdin": null,
+    "stdout": "  Status bar hidden\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/sb",
+    "stdin": null,
+    "stdout": "  Status bar visible\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar extra words",
+    "stdin": null,
+    "stdout": "  Status bar hidden\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery status",
+    "stdin": null,
+    "stdout": "  Battery indicator off — no battery detected on this machine\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery show",
+    "stdin": null,
+    "stdout": "  Battery indicator off — no battery detected on this machine\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery",
+    "stdin": null,
+    "stdout": "  Battery indicator on — no battery detected, so nothing will show here\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery status",
+    "stdin": null,
+    "stdout": "  Battery indicator on — no battery detected on this machine\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery off",
+    "stdin": null,
+    "stdout": "  Battery indicator off\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar BATTERY yes",
+    "stdin": null,
+    "stdout": "  Battery indicator on — no battery detected, so nothing will show here\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery toggle",
+    "stdin": null,
+    "stdout": "  Battery indicator off\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery maybe",
+    "stdin": null,
+    "stdout": "  Usage: /statusbar battery \n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator",
+    "stdin": null,
+    "stdout": "  Busy-indicator style: kaomoji\n  Usage: /statusbar indicator [ascii|emoji|kaomoji|unicode]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator status",
+    "stdin": null,
+    "stdout": "  Busy-indicator style: kaomoji\n  Usage: /statusbar indicator [ascii|emoji|kaomoji|unicode]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator emoji",
+    "stdin": null,
+    "stdout": "  ✓ Busy-indicator style set to 'emoji' (saved to config)\n  The TUI picks up the new style on its next render.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator",
+    "stdin": null,
+    "stdout": "  Busy-indicator style: emoji\n  Usage: /statusbar indicator [ascii|emoji|kaomoji|unicode]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator Unicode",
+    "stdin": null,
+    "stdout": "  ✓ Busy-indicator style set to 'unicode' (saved to config)\n  The TUI picks up the new style on its next render.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator zzz",
+    "stdin": null,
+    "stdout": "  (._.) Unknown indicator style: zzz\n  Usage: /statusbar indicator [ascii|emoji|kaomoji|unicode]\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  battery: false\n  tui_status_indicator: unicode\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "statusbar_from_config",
+  "files": {
+   "config.yaml": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  statusbar: hidden\n  battery: true\n  tui_status_indicator: ascii\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/statusbar",
+    "stdin": null,
+    "stdout": "  Status bar visible\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery status",
+    "stdin": null,
+    "stdout": "  Battery indicator on — no battery detected on this machine\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar indicator",
+    "stdin": null,
+    "stdout": "  Busy-indicator style: ascii\n  Usage: /statusbar indicator [ascii|emoji|kaomoji|unicode]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar battery",
+    "stdin": null,
+    "stdout": "  Battery indicator off\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  statusbar: hidden\n  battery: false\n  tui_status_indicator: ascii\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "statusbar_off_bool",
+  "files": {
+   "config.yaml": "display:\n  statusbar: false\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/statusbar",
+    "stdin": null,
+    "stdout": "  Status bar visible\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/statusbar",
+    "stdin": null,
+    "stdout": "  Status bar hidden\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "statusbar_tui_key",
+  "files": {
+   "config.yaml": "display:\n  tui_statusbar: 'off'\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/statusbar",
+    "stdin": null,
+    "stdout": "  Status bar visible\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "busy",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/busy",
+    "stdin": null,
+    "stdout": "  Busy input mode: interrupt\n  Enter while busy: redirects current run immediately\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy status",
+    "stdin": null,
+    "stdout": "  Busy input mode: interrupt\n  Enter while busy: redirects current run immediately\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy queue",
+    "stdin": null,
+    "stdout": "  ✓ Busy input mode set to 'queue' (saved to config)\n  Enter will queue follow-up input while Hermes is busy.\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy",
+    "stdin": null,
+    "stdout": "  Busy input mode: queue\n  Enter while busy: queues for next turn\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy STEER",
+    "stdin": null,
+    "stdout": "  ✓ Busy input mode set to 'steer' (saved to config)\n  Enter will steer your message into the current run (after the next tool call).\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy status",
+    "stdin": null,
+    "stdout": "  Busy input mode: steer\n  Enter while busy: steers into current run (after next tool call)\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy bogus",
+    "stdin": null,
+    "stdout": "  (._.) Unknown argument: bogus\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy queue now",
+    "stdin": null,
+    "stdout": "  (._.) Unknown argument: queue now\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/busy interrupt",
+    "stdin": null,
+    "stdout": "  ✓ Busy input mode set to 'interrupt' (saved to config)\n  Enter will redirect the current run while Hermes is busy; /stop still cancels it.\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  busy_input_mode: interrupt\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "busy_from_config",
+  "files": {
+   "config.yaml": "display:\n  busy_input_mode: Queue\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/busy",
+    "stdin": null,
+    "stdout": "  Busy input mode: queue\n  Enter while busy: queues for next turn\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "busy_from_config_unknown",
+  "files": {
+   "config.yaml": "display:\n  busy_input_mode: sideways\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/busy",
+    "stdin": null,
+    "stdout": "  Busy input mode: interrupt\n  Enter while busy: redirects current run immediately\n  Usage: /busy [queue|steer|interrupt|status]\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "busy_no_config",
+  "files": {
+   "config.yaml": null
+  },
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/busy steer",
+    "stdin": null,
+    "stdout": "  ✓ Busy input mode set to 'steer' (saved to config)\n  Enter will steer your message into the current run (after the next tool call).\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "display:\n  busy_input_mode: steer\n",
+    "mode": "0o600"
+   }
+  }
+ },
+ {
+  "name": "autoprune_no_db",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   "config.yaml",
+   ".auto_prune_prompt.json"
+  ],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (default), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune status",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (default), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune later",
+    "stdin": null,
+    "stdout": "\nOK, I'll ask again in a week if the disk is still low.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune on",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on: ended sessions inactive past retention_days are deleted once a day.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on (your setting), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune off",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off and you will not be asked again. `hermes sessions prune` still works any time.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune bogus",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (your setting), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune ENABLE",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on: ended sessions inactive past retention_days are deleted once a day.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune no",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off and you will not be asked again. `hermes sessions prune` still works any time.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune snooze",
+    "stdin": null,
+    "stdout": "\nOK, I'll ask again in a week if the disk is still low.\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\nsessions:\n  auto_prune: false\n",
+    "mode": "0o640"
+   },
+   ".auto_prune_prompt.json": {
+    "text": "{\n  <SCRUB>\n}",
+    "mode": "0o644"
+   }
+  }
+ },
+ {
+  "name": "autoprune_decide_clears_snooze",
+  "files": {},
+  "setup": [],
+  "env": {},
+  "watch": [
+   ".auto_prune_prompt.json",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/autoprune later",
+    "stdin": null,
+    "stdout": "\nOK, I'll ask again in a week if the disk is still low.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune yes",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on: ended sessions inactive past retention_days are deleted once a day.\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   ".auto_prune_prompt.json": null,
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\nsessions:\n  auto_prune: true\n",
+    "mode": "0o640"
+   }
+  }
+ },
+ {
+  "name": "autoprune_with_db",
+  "files": {
+   "config.yaml": "sessions:\n  retention_days: 30\n  auto_prune: true\n"
+  },
+  "setup": [
+   "head -c 4096 /dev/zero > ../u/.hermes/state.db"
+  ],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on (your setting), retention 30 days. state.db 0 MB<SCRUB> Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "autoprune_bad_retention",
+  "files": {
+   "config.yaml": "sessions:\n  retention_days: -5\n  auto_prune: false\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (your setting), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "autoprune_retention_str",
+  "files": {
+   "config.yaml": "sessions:\n  retention_days: soon\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (default), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "autoprune_env_expand",
+  "files": {
+   "config.yaml": "sessions:\n  retention_days: ${KEEP_DAYS}\n"
+  },
+  "setup": [],
+  "env": {
+   "KEEP_DAYS": "12"
+  },
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (default), retention 12 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ },
+ {
+  "name": "autoprune_managed",
+  "files": {},
+  "setup": [
+   "mkdir -p ../managed && printf 'sessions:\\n  auto_prune: true\\n' > ../managed/config.yaml"
+  ],
+  "env": {
+   "HERMES_MANAGED_DIR": "<TMP>/managed"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on (set by your administrator), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune off",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on, set by your administrator; it cannot be changed here.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune later",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on, set by your administrator; it cannot be changed here.\n\n",
+    "result": "ok"
+   },
+   {
+    "cmd": "/autoprune status",
+    "stdin": null,
+    "stdout": "\nAuto-prune is on (set by your administrator), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {
+   "config.yaml": {
+    "text": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\n",
+    "mode": "0o644"
+   }
+  }
+ },
+ {
+  "name": "autoprune_unreadable_config",
+  "files": {
+   "config.yaml": "sessions: [unclosed\n"
+  },
+  "setup": [],
+  "env": {},
+  "watch": [],
+  "steps": [
+   {
+    "cmd": "/autoprune",
+    "stdin": null,
+    "stdout": "\nAuto-prune is off (default), retention 90 days. Usage: /autoprune on | off | later\n\n",
+    "result": "ok"
+   }
+  ],
+  "final": {}
+ }
+]

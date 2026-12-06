@@ -159,7 +159,34 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 	}
 	fillSlashSessions(env)
 	fillSlashPlugins(env, cfg)
+	fillSlashDisplay(env, cfg)
 	return env
+}
+
+// fillSlashDisplay seeds the classic-REPL display state the way HermesCLI.__init__ does
+// from CLI_CONFIG["display"] (defaults merged).
+func fillSlashDisplay(env *slash.Env, cfg *pyval.Map) {
+	env.HermesHome = home.Dir()
+	var display *pyval.Map
+	if cfg != nil {
+		display, _ = cfg.M["display"].(*pyval.Map)
+	}
+	if display == nil {
+		display = pyval.NewMap()
+	}
+	sb, ok := display.Get("statusbar")
+	if !ok {
+		sb, ok = display.Get("tui_statusbar")
+	}
+	env.StatusBarHidden = !slash.StatusBarVisibleFromDisplay(sb, ok)
+	if v, ok := display.Get("battery"); ok {
+		env.BatteryVisible = slash.PyTruthy(v)
+	}
+	bim, ok := display.Get("busy_input_mode")
+	env.BusyInputMode = slash.BusyInputModeFromConfig(bim, ok)
+	if v, ok := display.Get("tui_status_indicator"); ok && v != nil {
+		env.IndicatorStyle = pyval.Str(v)
+	}
 }
 
 func yoloLockedFromEnv() bool {
@@ -275,7 +302,6 @@ func isExplicitFalse(v any) bool {
 		return s == "0" || s == "false" || s == "no" || s == "off"
 	}
 }
-
 
 // fillSlashPlugins binds /plugins glance rows from already-used DiscoverAll
 // (same disk scan as `hermes plugins list`). No plugin manager / no apply.
