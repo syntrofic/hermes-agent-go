@@ -7,8 +7,6 @@ import (
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/rich"
-
-	"github.com/syntrofic/hermes-agent-go/internal/rich"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"golang.org/x/term"
 )
