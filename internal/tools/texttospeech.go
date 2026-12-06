@@ -12,9 +12,14 @@ import (
 )
 
 var (
-	textToSpeechHook func(text, outputPath string, speed float64, instructions string) map[string]any
-	ttsOpenAIBase    string // injectable for httpxtest
-	ttsSynthesize    = tts.SynthesizeOpenAI
+	textToSpeechHook     func(text, outputPath string, speed float64, instructions string) map[string]any
+	ttsOpenAIBase        string // injectable for httpxtest
+	ttsElevenLabsBase    string
+	ttsElevenLabsVoiceID string
+	ttsElevenLabsModelID string
+	ttsProviderOverride  string // injectable provider name for tests
+	ttsSynthesize        = tts.SynthesizeOpenAI
+	ttsSynthesizeEleven  = tts.SynthesizeElevenLabs
 )
 
 func ttsErr(msg string) string {
@@ -130,25 +135,80 @@ func TextToSpeech(args map[string]any, env Env) string {
 		return officialJSON(res)
 	}
 
-	key := ttsAPIKey()
-	if key == "" {
-		return ttsErr("TTS is unavailable in this environment: no provider credentials configured " +
-			"(set OPENAI_API_KEY or VOICE_TOOLS_OPENAI_KEY for OpenAI-compatible TTS, or configure via `hermes tools` → TTS).")
-	}
-	base := ttsOpenAIBase
-	if base == "" {
-		base = tts.DefaultOpenAIBase
-	}
+	provider := resolveTTSProvider()
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	path, err := ttsSynthesize(ctx, text, outputPath, tts.OpenAIOpts{
-		BaseURL: base, APIKey: key, Speed: speed, Instructions: instructions,
-	})
-	if err != nil {
-		return ttsErr("TTS generation failed: " + err.Error())
+
+	switch provider {
+	case "elevenlabs":
+		key := elevenLabsAPIKey()
+		if key == "" {
+			return ttsErr("TTS is unavailable: ELEVENLABS_API_KEY is not set. Get one at https://elevenlabs.io/")
+		}
+		base := ttsElevenLabsBase
+		if base == "" {
+			base = strings.TrimSpace(os.Getenv("ELEVENLABS_BASE_URL"))
+		}
+		if base == "" {
+			base = tts.DefaultElevenLabsBase
+		}
+		voice := ttsElevenLabsVoiceID
+		if voice == "" {
+			voice = strings.TrimSpace(os.Getenv("ELEVENLABS_VOICE_ID"))
+		}
+		model := ttsElevenLabsModelID
+		if model == "" {
+			model = strings.TrimSpace(os.Getenv("ELEVENLABS_MODEL_ID"))
+		}
+		path, err := ttsSynthesizeEleven(ctx, text, outputPath, tts.ElevenLabsOpts{
+			BaseURL: base, APIKey: key, VoiceID: voice, ModelID: model,
+		})
+		if err != nil {
+			return ttsErr("TTS generation failed: " + err.Error())
+		}
+		return officialJSON(map[string]any{
+			"success": true, "file_path": path, "file_paths": []string{path},
+			"provider": "elevenlabs", "voice_compatible": true, "chunk_count": 1,
+		})
+	default: // openai-compatible
+		key := ttsAPIKey()
+		if key == "" {
+			return ttsErr("TTS is unavailable in this environment: no provider credentials configured " +
+				"(set OPENAI_API_KEY or VOICE_TOOLS_OPENAI_KEY for OpenAI-compatible TTS, or configure via `hermes tools` → TTS).")
+		}
+		base := ttsOpenAIBase
+		if base == "" {
+			base = tts.DefaultOpenAIBase
+		}
+		path, err := ttsSynthesize(ctx, text, outputPath, tts.OpenAIOpts{
+			BaseURL: base, APIKey: key, Speed: speed, Instructions: instructions,
+		})
+		if err != nil {
+			return ttsErr("TTS generation failed: " + err.Error())
+		}
+		return officialJSON(map[string]any{
+			"success": true, "file_path": path, "file_paths": []string{path},
+			"provider": "openai", "voice_compatible": true, "chunk_count": 1,
+		})
 	}
-	return officialJSON(map[string]any{
-		"success": true, "file_path": path, "file_paths": []string{path},
-		"provider": "openai", "voice_compatible": true, "chunk_count": 1,
-	})
+}
+
+func resolveTTSProvider() string {
+	if p := strings.TrimSpace(strings.ToLower(ttsProviderOverride)); p != "" {
+		return p
+	}
+	for _, k := range []string{"HERMES_TTS_PROVIDER", "TTS_PROVIDER"} {
+		if v := strings.TrimSpace(strings.ToLower(os.Getenv(k))); v != "" {
+			return v
+		}
+	}
+	// Prefer ElevenLabs when only that key is present (official default remains edge, leftover).
+	if elevenLabsAPIKey() != "" && ttsAPIKey() == "" {
+		return "elevenlabs"
+	}
+	return "openai"
+}
+
+func elevenLabsAPIKey() string {
+	return strings.TrimSpace(os.Getenv("ELEVENLABS_API_KEY"))
 }
