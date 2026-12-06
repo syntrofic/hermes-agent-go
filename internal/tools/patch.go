@@ -15,11 +15,16 @@ const alreadyAppliedNote = "File already contains the target text — the edit "
 	"appears to be already applied to %s. No write " +
 	"performed; do not re-send this patch."
 
-// Patch implements official find-and-replace patch (REPLACE mode). V4A is refused, not loosened.
+// Patch implements official find-and-replace patch (REPLACE) and V4A body mode.
 func Patch(args map[string]any, env Env) string {
 	switch patchShape(args) {
 	case "v4a":
-		return officialJSON(map[string]any{"error": "Error: V4A patch mode is not implemented yet in hermes-agent-go."})
+		body, _ := args["patch"].(string)
+		ops, perr := parseV4APatch(body)
+		if perr != "" {
+			return officialJSON(map[string]any{"success": false, "error": perr})
+		}
+		return officialJSON(applyV4APatch(ops, env))
 	case "":
 		return officialJSON(map[string]any{"error": patchShapeError})
 	}

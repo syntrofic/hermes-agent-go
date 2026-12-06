@@ -9,14 +9,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 34 | 8 | 42 |
+| G0 | 33 | 9 | 42 |
 | G1 | 108 | 97 | 205 |
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **490** | **165** | **655** |
+| **All** | **489** | **166** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **191**. CLI leaves that still exit 70: **254**.
 
@@ -24,12 +24,12 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (9 left of 17)
+### Infrastructure items (8 left of 17)
 
 - [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
 - [ ] **process_manage leftover actions (write/submit/close/…)** — official: `tools/process_registry.py`; Go: `internal/tools/process_manage.go:180` not implemented; verify: `tests/tools/test_process*.py`
-- [ ] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: `internal/tools/patch.go:22` not implemented; verify: `tests/tools/test_patch*.py`
+- [x] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: done (D-01-018, `parseV4APatch` + `applyV4APatch` wired in `Patch`; local FS validate/apply); verify: `tests/tools/test_patch*.py`
 - [ ] **HTTP client with configurable endpoint and mock-server tests** — official: `agent/*, tools/web_tools.py`; Go: provider clients exist; web/vision use mock backends; verify: `tests/tools/test_web*.py`
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
 - [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`

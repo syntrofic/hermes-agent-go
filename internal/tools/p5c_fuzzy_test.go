@@ -119,9 +119,10 @@ func TestPatchFuzzyStrategiesEndToEnd(t *testing.T) {
 	if m["strategy"] != "whitespace_normalized" {
 		t.Fatalf("strategy %v", m["strategy"])
 	}
-	// V4A still refused
+	// V4A Update without hunks is a parse error
 	got = Patch(map[string]any{"patch": "*** Begin Patch\n*** Update File: x\n*** End Patch\n"}, env)
-	if !strings.Contains(asMap(t, got)["error"].(string), "V4A patch mode is not implemented yet") {
+	err, _ := asMap(t, got)["error"].(string)
+	if !strings.Contains(err, "Parse error") {
 		t.Fatalf("v4a %s", got)
 	}
 }
