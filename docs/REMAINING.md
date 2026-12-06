@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 129 | 19 | 148 |
+| G4 | 128 | 20 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **475** | **180** | **655** |
+| **All** | **474** | **181** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
@@ -762,7 +762,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (125 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (124 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -780,7 +780,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `cli.exec`
 - [ ] tui `clipboard.paste`
 - [ ] tui `command.dispatch`
-- [ ] tui `complete.path`
+- [x] tui `complete.path` — D-07-007: oracle/tui_complete.json (TestOracleTUIComplete); local dir prefix listing (max 30)
 - [ ] tui `complete.slash`
 - [ ] tui `config.get`
 - [ ] tui `config.set`

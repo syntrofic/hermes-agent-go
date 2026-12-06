@@ -1,0 +1,161 @@
+[
+ {
+  "name": "path_empty_and_prefix",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p \"<TMP>/w/assets/nested\"",
+   "printf x > \"<TMP>/w/alpha.txt\"",
+   "printf y > \"<TMP>/w/apple.md\"",
+   "printf z > \"<TMP>/w/beta.txt\""
+  ],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "complete.path",
+     "params": {
+      "word": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "items": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "complete.path",
+     "params": {
+      "word": "a",
+      "cwd": "<TMP>/w"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "items": [
+       {
+        "text": "alpha.txt",
+        "display": "alpha.txt",
+        "meta": ""
+       },
+       {
+        "text": "apple.md",
+        "display": "apple.md",
+        "meta": ""
+       },
+       {
+        "text": "assets/",
+        "display": "assets/",
+        "meta": "dir"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "complete.path",
+     "params": {
+      "word": "al",
+      "cwd": "<TMP>/w"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "items": [
+       {
+        "text": "alpha.txt",
+        "display": "alpha.txt",
+        "meta": ""
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "complete.path",
+     "params": {
+      "word": "assets/",
+      "cwd": "<TMP>/w"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "items": [
+       {
+        "text": "assets/nested/",
+        "display": "nested/",
+        "meta": "dir"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "complete.path",
+     "params": {
+      "word": "nope",
+      "cwd": "<TMP>/w"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "items": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "complete.path",
+     "params": {
+      "word": "a",
+      "extra": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for complete.path: extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "complete.slash",
+     "params": {
+      "text": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "items": []
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
