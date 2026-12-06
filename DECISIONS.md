@@ -281,6 +281,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D271 | P16j (informal long-tail) ports update-one console + reclone output + preserve-user refuse typography (no pull / no carry / no write). |
 | D272 | P16k (informal long-tail) ports enable/disable/remove typography + legacy relay refuse (no enable / disable / remove write). |
 | D273 | P16l (informal long-tail) ports desktop install/remove refuse envelopes + auto-update state fixture (no clone / publish / delete / config write). |
+| D274 | P16m (informal long-tail) ports pack show/install CLI typography + toggle non-TTY admit (no pack install / no toggle write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1042,3 +1043,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPlanCheckedDesktopFolderName`, `TestDesktopInstallRefuseTypography`,
   `TestDesktopTreeAdmitAndRemove`, `TestAutoUpdateStateAndPlanSet`.
 - Next informal continues as **P16m** (not a formal PLAN stage).
+
+### D274 — P16m: pack show/install CLI typography + toggle non-TTY (2026-12-06)
+- Ported PackCLIUsageError, PackShowUnresolvedWarning / DryRunFooter /
+  PlanPackShowTrailingLines, PackInstallNeedsTTYError / ConfirmPrompt / Aborted /
+  PlanPackInstallAdmit, PackInstallSummaryLine / FailedRow / RestartHint /
+  PlanPackInstallResultLines, PackExportError/Warning lines, ToggleNeedsTerminalMessage /
+  PlanToggleAdmit, PluginToggleLabel / ProviderCategoryDefaultItem / NotFoundSuffix.
+  No load_pack HTTPS / pack install / toggle write / TTY UI.
+- Evidence: `TestPackShowTrailingLines`, `TestPlanPackInstallAdmit`,
+  `TestPlanPackInstallResultAndExport`, `TestToggleAdmitAndLabels`.
+- Next informal continues as **P16n** (not a formal PLAN stage).
