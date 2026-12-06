@@ -1,0 +1,481 @@
+[
+ {
+  "name": "events_since_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [
+   [
+    "\"epoch\":\\s*\"[0-9a-f]{32}\"",
+    "\"epoch\": \"<SCRUB>\""
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.events.since"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "events": [],
+      "latest_seq": 0,
+      "truncated": false,
+      "count": 0,
+      "epoch": "<SCRUB>",
+      "open_requests": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.events.since",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "events": [],
+      "latest_seq": 0,
+      "truncated": false,
+      "count": 0,
+      "epoch": "<SCRUB>",
+      "open_requests": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.events.since",
+     "params": {
+      "session_id": "nope",
+      "last_seen": 0
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "events": [],
+      "latest_seq": 0,
+      "truncated": false,
+      "count": 0,
+      "epoch": "<SCRUB>",
+      "open_requests": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.events.since",
+     "params": {
+      "session_id": "nope",
+      "last_seen": 3
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "events": [],
+      "latest_seq": 0,
+      "truncated": false,
+      "count": 0,
+      "epoch": "<SCRUB>",
+      "open_requests": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.events.since",
+     "params": {
+      "session_id": "nope",
+      "last_seen": "bad"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": -32602,
+      "message": "invalid params: last_seen must be an integer"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "events_stats",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.events.stats"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "sessions": 0,
+      "events": 0,
+      "bytes": 0,
+      "max_per_session": 512,
+      "max_bytes_per_session": 4194304,
+      "max_bytes_process": 67108864
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.events.stats",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "sessions": 0,
+      "events": 0,
+      "bytes": 0,
+      "max_per_session": 512,
+      "max_bytes_per_session": 4194304,
+      "max_bytes_process": 67108864
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "foreign_list",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [
+   [
+    "\"host\":\\s*\"[^\"]*\"",
+    "\"host\": \"<SCRUB>\""
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.foreign.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "sessions": [],
+      "next_offset": null,
+      "host": "<SCRUB>",
+      "unreadable": 0
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.foreign.list",
+     "params": {
+      "source": "bogus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": -32602,
+      "message": "Unknown session source"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.foreign.list",
+     "params": {
+      "offset": -1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": -32602,
+      "message": "Invalid session page"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.foreign.list",
+     "params": {
+      "limit": 0
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": -32602,
+      "message": "Invalid session page"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "foreign_preview_import",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.foreign.preview"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32602,
+      "message": "Unknown session. Refresh the list and try again"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.foreign.preview",
+     "params": {
+      "id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": -32602,
+      "message": "Unknown session. Refresh the list and try again"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.foreign.import"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": -32602,
+      "message": "Unknown session. Refresh the list and try again"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.foreign.import",
+     "params": {
+      "id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": -32602,
+      "message": "Unknown session. Refresh the list and try again"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "control_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.control.read"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control.read",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4004,
+      "message": "action is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control",
+     "params": {
+      "action": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4004,
+      "message": "action is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control",
+     "params": {
+      "action": "bogus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4004,
+      "message": "unknown action: bogus"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control",
+     "params": {
+      "action": "goal.gate.approve"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4004,
+      "message": "gate actions are not allowed through session.control"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control",
+     "params": {
+      "action": "subgoal.add",
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": 4004,
+      "message": "subgoal text is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control",
+     "params": {
+      "action": "subgoal.add",
+      "args": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "error": {
+      "code": 4004,
+      "message": "args must be an object"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.control",
+     "params": {
+      "session_id": "nope",
+      "action": "subgoal.add",
+      "args": {}
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "error": {
+      "code": 4004,
+      "message": "subgoal text is required"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
