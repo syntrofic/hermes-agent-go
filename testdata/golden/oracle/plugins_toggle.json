@@ -1,0 +1,738 @@
+[
+ {
+  "name": "bare_no_tty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Interactive mode requires a terminal.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "enable_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No plugin named 'nosuch'. Run `hermes plugins list` to see the exact names (nested plugins use their\nfull key, e.g. web/firecrawl). Bundled plugins can only be enabled or disabled. To add one: `hermes \nplugins install <owner/repo>`.\n",
+    "files": {
+     "config.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No plugin named 'nosuch'. Run `hermes plugins list` to see the exact names (nested plugins use their\nfull key, e.g. web/firecrawl). Bundled plugins can only be enabled or disabled. To add one: `hermes \nplugins install <owner/repo>`.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "bundled_toggle",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "disk-cleanup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "⊘ Plugin disk-cleanup disabled.\nNo running gateway answered. If one is running, restart it for this to take effect:\n  hermes gateway restart\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [],
+        "disabled": [
+         "disk-cleanup"
+        ]
+       }
+      },
+      "raw": "plugins:\n  enabled: []\n  disabled:\n    - disk-cleanup\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "disk-cleanup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Plugin disk-cleanup enabled.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "disk-cleanup"
+        ],
+        "disabled": []
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - disk-cleanup\n  disabled: []\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "disk-cleanup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin 'disk-cleanup' is already enabled.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "disk-cleanup"
+        ],
+        "disabled": []
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - disk-cleanup\n  disabled: []\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "disk-cleanup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "⊘ Plugin disk-cleanup disabled.\nNo running gateway answered. If one is running, restart it for this to take effect:\n  hermes gateway restart\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [],
+        "disabled": [
+         "disk-cleanup"
+        ]
+       }
+      },
+      "raw": "plugins:\n  enabled: []\n  disabled:\n    - disk-cleanup\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "disk-cleanup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin 'disk-cleanup' is already disabled.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [],
+        "disabled": [
+         "disk-cleanup"
+        ]
+       }
+      },
+      "raw": "plugins:\n  enabled: []\n  disabled:\n    - disk-cleanup\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "openrouter"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "⊘ Plugin image_gen/openrouter disabled.\nNo running gateway answered. If one is running, restart it for this to take effect:\n  hermes gateway restart\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [],
+        "disabled": [
+         "disk-cleanup",
+         "image_gen/openrouter"
+        ]
+       }
+      },
+      "raw": "plugins:\n  enabled: []\n  disabled:\n    - disk-cleanup\n    - image_gen/openrouter\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "user_toggle",
+  "files": {
+   "plugins/hello/plugin.yaml": "name: hello\nversion: 0.1.0\ndescription: TESTONLY hello\n",
+   "plugins/hello/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Plugin hello enabled.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "hello"
+        ],
+        "disabled": []
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - hello\n  disabled: []\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin 'hello' is already enabled.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "hello"
+        ],
+        "disabled": []
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - hello\n  disabled: []\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "⊘ Plugin hello disabled.\nNo running gateway answered. If one is running, restart it for this to take effect:\n  hermes gateway restart\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [],
+        "disabled": [
+         "hello"
+        ]
+       }
+      },
+      "raw": "plugins:\n  enabled: []\n  disabled:\n    - hello\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "hello",
+     "--no-allow-tool-override"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Plugin hello enabled.\nhello may not override built-in tools. Re-run `hermes plugins enable hello --allow-tool-override` to\ngrant this later.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "hello"
+        ],
+        "disabled": [],
+        "entries": {
+         "hello": {
+          "allow_tool_override": false
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "plugins:\n  enabled:\n    - hello\n  disabled: []\n  entries:\n    hello:\n      allow_tool_override: false\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "hello",
+     "--allow-tool-override"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin 'hello' is already enabled.\n✓ Granted hello permission to override built-in tools (plugins.entries.hello.allow_tool_override: \ntrue).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "hello"
+        ],
+        "disabled": [],
+        "entries": {
+         "hello": {
+          "allow_tool_override": true
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "plugins:\n  enabled:\n    - hello\n  disabled: []\n  entries:\n    hello:\n      allow_tool_override: true\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "auto_update",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "auto-update"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: off (checked every 24h by the gateway; updates load in new sessions)\n",
+    "files": {
+     "config.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "auto-update",
+     "on"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: on (checked every 24h by the gateway; updates load in new sessions)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "auto_apply": true
+       }
+      },
+      "raw": "plugins:\n  auto_apply: true\n",
+      "mode": "0o640"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "autoupdate"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: on (checked every 24h by the gateway; updates load in new sessions)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "auto_apply": true
+       }
+      },
+      "raw": "plugins:\n  auto_apply: true\n",
+      "mode": "0o640"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "auto-update",
+     "off"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: off (checked every 24h by the gateway; updates load in new sessions)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "auto_apply": false
+       }
+      },
+      "raw": "plugins:\n  auto_apply: false\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "auto_update_hours0",
+  "files": {
+   "config.yaml": "plugins:\n  auto_update_check_hours: 0\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "auto-update"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: off (the gateway's check is off: plugins.auto_update_check_hours is 0; updates \nload in new sessions)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "auto_update_check_hours": 0
+       }
+      },
+      "raw": "plugins:\n  auto_update_check_hours: 0\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "auto-update",
+     "on"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: on (the gateway's check is off: plugins.auto_update_check_hours is 0; updates \nload in new sessions)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "auto_update_check_hours": 0,
+        "auto_apply": true
+       }
+      },
+      "raw": "plugins:\n  auto_update_check_hours: 0\n  auto_apply: true\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "consent_non_tty",
+  "files": {
+   "plugins/capy/plugin.yaml": "name: capy\nversion: 0.1.0\ndescription: TESTONLY capy\ncapabilities:\n  - tools.override\n  - llm.model_override\n",
+   "plugins/capy/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "capy"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Plugin capy enabled.\n\n  Plugin capy now requests the following capabilities:\n    tools.override — Replace built-in tools (e.g. shell_exec, write_file) — an override can \nintercept everything routed through that tool\n    llm.model_override — Choose which model host-owned LLM calls use (spend follows the chosen \nmodel)\n  Granting trusts the plugin author with these host surfaces. This is consent, not a sandbox — \nplugins run as regular Python in-process.\n  Non-interactive session: capabilities NOT granted (fail closed). Run `hermes plugins capabilities \ncapy` to review and `hermes plugins enable capy` to grant interactively.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "capy"
+        ],
+        "disabled": []
+       }
+      },
+      "raw": "plugins:\n  enabled:\n    - capy\n  disabled: []\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "capy",
+     "--allow-tool-override"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin 'capy' is already enabled.\n\n  Plugin capy now requests the following capabilities:\n    tools.override — Replace built-in tools (e.g. shell_exec, write_file) — an override can \nintercept everything routed through that tool\n    llm.model_override — Choose which model host-owned LLM calls use (spend follows the chosen \nmodel)\n  Granting trusts the plugin author with these host surfaces. This is consent, not a sandbox — \nplugins run as regular Python in-process.\n  Non-interactive session: capabilities NOT granted (fail closed). Run `hermes plugins capabilities \ncapy` to review and `hermes plugins enable capy` to grant interactively.\n✓ Granted capy permission to override built-in tools (plugins.entries.capy.allow_tool_override: \ntrue).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "enabled": [
+         "capy"
+        ],
+        "disabled": [],
+        "entries": {
+         "capy": {
+          "allow_tool_override": true
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "plugins:\n  enabled:\n    - capy\n  disabled: []\n  entries:\n    capy:\n      allow_tool_override: true\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "legacy_relay",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "nemo_relay"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Plugin 'nemo_relay' was removed. Relay lifecycle is owned by Hermes core; configure a standard user \nor system Relay plugins.toml, or use HERMES_NEMO_RELAY_PLUGINS_TOML for an explicit user-file \noverride.\n",
+    "files": {
+     "config.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "enable",
+     "observability/nemo_relay"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Plugin 'observability/nemo_relay' was removed. Relay lifecycle is owned by Hermes core; configure a \nstandard user or system Relay plugins.toml, or use HERMES_NEMO_RELAY_PLUGINS_TOML for an explicit \nuser-file override.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "preserve_keys",
+  "files": {
+   "config.yaml": "# TESTONLY comment\nmodel:\n  default: x\nplugins:\n  enabled: [zeta, alpha]\n  auto_update_check_hours: 6\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "disable",
+     "disk-cleanup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "⊘ Plugin disk-cleanup disabled.\nNo running gateway answered. If one is running, restart it for this to take effect:\n  hermes gateway restart\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "x"
+       },
+       "plugins": {
+        "enabled": [
+         "alpha",
+         "zeta"
+        ],
+        "auto_update_check_hours": 6,
+        "disabled": [
+         "disk-cleanup"
+        ]
+       }
+      },
+      "raw": "# TESTONLY comment\nmodel:\n  default: x\nplugins:\n  enabled:\n    - alpha\n    - zeta\n  auto_update_check_hours: 6\n  disabled:\n    - disk-cleanup\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "plugins",
+     "auto-update"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin auto-update: off (checked every 6h by the gateway; updates load in new sessions)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "x"
+       },
+       "plugins": {
+        "enabled": [
+         "alpha",
+         "zeta"
+        ],
+        "auto_update_check_hours": 6,
+        "disabled": [
+         "disk-cleanup"
+        ]
+       }
+      },
+      "raw": "# TESTONLY comment\nmodel:\n  default: x\nplugins:\n  enabled:\n    - alpha\n    - zeta\n  auto_update_check_hours: 6\n  disabled:\n    - disk-cleanup\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ }
+]

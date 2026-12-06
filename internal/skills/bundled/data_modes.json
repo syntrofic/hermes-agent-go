@@ -1,0 +1,11 @@
+{
+ "executable": [
+  "creative/manim-video/scripts/setup.sh",
+  "creative/p5js/scripts/export-frames.js",
+  "creative/p5js/scripts/render.sh",
+  "creative/p5js/scripts/serve.sh",
+  "creative/p5js/scripts/setup.sh",
+  "productivity/google-workspace/scripts/gws_bridge.py",
+  "software-development/github/scripts/gh-env.sh"
+ ]
+}

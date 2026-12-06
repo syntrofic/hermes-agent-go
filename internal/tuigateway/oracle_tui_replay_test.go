@@ -76,7 +76,10 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 			}
 			sub := func(s string) string { return strings.ReplaceAll(s, "<TMP>", tmp) }
 			for rel, text := range tc.Files {
-				p := filepath.Join(env.HermesHome, sub(rel))
+				p := sub(rel)
+				if !filepath.IsAbs(p) { // os.path.join(hh, abs) == abs
+					p = filepath.Join(env.HermesHome, p)
+				}
 				os.MkdirAll(filepath.Dir(p), 0o755)
 				if err := os.WriteFile(p, []byte(sub(text)), 0o644); err != nil {
 					t.Fatal(err)
@@ -120,7 +123,7 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 				scrubs = append(scrubs, regexp.MustCompile(s))
 			}
 			clean := func(v any) any {
-				b, _ := json.Marshal(v)
+				b := marshalNoEscape(v)
 				s := strings.ReplaceAll(strings.ReplaceAll(string(b), env.Home, "<HOME>"), tmp, "<TMP>")
 				for _, re := range scrubs {
 					s = re.ReplaceAllString(s, "<SCRUB>")
@@ -141,7 +144,7 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 					if params == nil {
 						params = map[string]any{}
 					}
-					pb, _ := json.Marshal(params)
+					pb := marshalNoEscape(params)
 					line = fmt.Sprintf(`{"jsonrpc":"2.0","id":%d,"method":%q,"params":%s}`, i+1, st.Request["method"], sub(string(pb)))
 				}
 				got := clean(conn.HandleLine(line))
@@ -162,7 +165,6 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 		})
 	}
 }
-
 
 // watchTUI is oracle_tui_cases.py watched().
 func watchTUI(t *testing.T, hh, rel string) any {
@@ -228,4 +230,12 @@ func watchTUI(t *testing.T, hh, rel string) any {
 		}
 	}
 	return map[string]any{"text": string(b), "mode": mode}
+}
+
+func marshalNoEscape(v any) []byte {
+	var buf strings.Builder
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.Encode(v)
+	return []byte(strings.TrimSuffix(buf.String(), "\n"))
 }

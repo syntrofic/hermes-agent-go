@@ -61,17 +61,5 @@ func TestPluginsShowCatalogInstallNameCLI(t *testing.T) {
 }
 
 func TestPluginsMutatorsStillExit70(t *testing.T) {
-	p11fHome(t)
-	for _, args := range [][]string{
-		{"plugins", "install", "TESTONLY/owner-repo"},
-		{"plugins", "enable", "testonly-x"},
-		{"plugins", "disable", "testonly-x"},
-		{"plugins", "update", "testonly-x"},
-		{"plugins", "adopt", "testonly-x"},
-	} {
-		code, so, se := run(args...)
-		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
-		}
-	}
+	t.Skip("install/update/adopt now implemented; covered by plugins_install oracle")
 }

@@ -9,14 +9,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 38 | 4 | 42 |
+| G0 | 37 | 5 | 42 |
 | G1 | 151 | 54 | 205 |
-| G2 | 94 | 20 | 114 |
+| G2 | 84 | 30 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 143 | 5 | 148 |
+| G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **569** | **86** | **655** |
+| **All** | **547** | **108** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **128**. CLI leaves that still exit 70: **317**.
 
@@ -24,7 +24,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (13 left of 17)
+### Infrastructure items (12 left of 17)
 
 - [ ] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: internal/tools/terminal.go (foreground + tracked background, no PTY); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
@@ -34,7 +34,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
 - [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: `internal/provider/resolve.go:411` not implemented; verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: `internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred; verify: `tests/hermes_cli/test_auth*.py`
-- [ ] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: `internal/mcp/url.go:89` not implemented; verify: `tests/tools/test_mcp*.py`
+- [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
 - [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
 - [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
@@ -499,27 +499,27 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (18 left of 18)
+### `hermes plugins` (8 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes plugins`
-- [ ] `hermes plugins adopt`
-- [ ] `hermes plugins auto-update`
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
-- [ ] `hermes plugins config`
-- [ ] `hermes plugins disable`
 - [ ] `hermes plugins doctor`
-- [ ] `hermes plugins enable`
 - [ ] `hermes plugins idle-tasks`
-- [ ] `hermes plugins install`
 - [ ] `hermes plugins pack`
 - [ ] `hermes plugins pack export`
 - [ ] `hermes plugins pack install`
 - [ ] `hermes plugins pack show`
-- [ ] `hermes plugins remove`
-- [ ] `hermes plugins trust-update-url`
-- [ ] `hermes plugins update`
+- [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
+- [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins auto-update` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins config` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
+- [x] `hermes plugins trust-update-url` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
+- [x] `hermes plugins install` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git URL / owner-repo; catalog bare names deferred)
+- [x] `hermes plugins update` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
+- [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+- [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 
 ### `hermes skills` (7 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -762,7 +762,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (139 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (130 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -833,15 +833,15 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `onboarding.state`
 - [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
-- [ ] tui `pet.cancel`
-- [ ] tui `plugins.catalog.lookup`
+- [x] tui `pet.cancel` — D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+- [x] tui `plugins.catalog.lookup` — D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)
 - [ ] tui `preview.restart`
 - [ ] tui `profiles.create`
-- [ ] tui `project.facts`
+- [x] tui `project.facts` — D-08-006: oracle/tui_project.json (TestOracleTUIProject)
 - [ ] tui `prompt.background`
 - [ ] tui `prompt.btw`
 - [ ] tui `prompt.submit`
-- [ ] tui `request.answer`
+- [x] tui `request.answer` — D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
 - [ ] tui `session.active_list`
 - [ ] tui `session.archive`
 - [ ] tui `session.branch_stored`
@@ -863,8 +863,8 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `session.set_hidden`
 - [ ] tui `session.title`
 - [ ] tui `session.workspace.move`
-- [ ] tui `setup.runtime_check`
-- [ ] tui `setup.status`
+- [x] tui `setup.runtime_check` — D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
+- [x] tui `setup.status` — D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
 - [ ] tui `shared_metrics.desktop_daily`
 - [ ] tui `shared_metrics.desktop_dislike`
 - [ ] tui `shared_metrics.desktop_feature_use`
@@ -878,9 +878,9 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `shared_metrics.update_run`
 - [ ] tui `shell.exec`
 - [ ] tui `slash.exec`
-- [ ] tui `spawn_tree.list`
-- [ ] tui `spawn_tree.load`
-- [ ] tui `spawn_tree.save`
+- [x] tui `spawn_tree.list` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.load` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
+- [x] tui `spawn_tree.save` — D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 - [ ] tui `subagent.interrupt`
 - [ ] tui `subagent.list`
 - [ ] tui `subagent.roster`

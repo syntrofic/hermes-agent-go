@@ -19,7 +19,6 @@ func TestPluginsUnknownAndMutatorsRefuse(t *testing.T) {
 	}
 
 	for _, args := range [][]string{
-		{"plugins", "uninstall", "testonly-x"},
 		{"plugins", "pin", "testonly-x"},
 		{"plugins", "unpin", "testonly-x"},
 		{"plugins", "login", "testonly-x"},

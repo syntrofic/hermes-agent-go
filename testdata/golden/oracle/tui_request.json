@@ -1,0 +1,210 @@
+[
+ {
+  "name": "answer_shapes",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r1",
+      "result": {
+       "ok": true
+      }
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "status": "expired"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r1",
+      "result": {
+       "ok": true
+      }
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "status": "expired"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "",
+      "result": {
+       "ok": true
+      }
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4002,
+      "message": "id and an object result required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "result": {
+       "ok": true
+      }
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4002,
+      "message": "id and an object result required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r2",
+      "result": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4002,
+      "message": "id and an object result required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r2",
+      "result": null
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4002,
+      "message": "id and an object result required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r2",
+      "result": []
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": 4002,
+      "message": "id and an object result required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": 7,
+      "result": {
+       "a": 1
+      }
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "status": "expired"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r3",
+      "result": {
+       "a": 1
+      },
+      "profile": null
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "status": "expired"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer",
+     "params": {
+      "id": "r3",
+      "result": {
+       "a": 1
+      },
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for request.answer: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "request.answer"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "error": {
+      "code": 4002,
+      "message": "id and an object result required"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

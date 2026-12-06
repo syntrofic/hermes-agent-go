@@ -80,9 +80,9 @@ func (r *Result) Close() {
 	}
 }
 
-// Discover loads enabled, already-validated stdio MCP servers, connects them, and
-// registers tools/list into a Runtime. HTTP/SSE is never dialed. Suspicious or
-// unvalidated entries are skipped or recorded as official failures, never spawned.
+// Discover loads enabled MCP servers (stdio and HTTP/SSE), connects them, and
+// registers tools/list into a Runtime. Suspicious or unvalidated entries are
+// skipped or recorded as official failures, never spawned.
 func Discover(ctx context.Context, opts DiscoverOpts) *Result {
 	out := &Result{Runtime: NewRuntime()}
 	if ctx == nil {
@@ -140,7 +140,13 @@ func Discover(ctx context.Context, opts DiscoverOpts) *Result {
 				out.Failed = append(out.Failed, Fail{Name: s.Name, Reason: err.Error()})
 				continue
 			}
-			out.Skipped = append(out.Skipped, Skip{Name: s.Name, Reason: ErrHTTPTransport.Error()})
+			sess, err := Connect(ctx, rendered, getenv)
+			if err != nil {
+				out.Failed = append(out.Failed, Fail{Name: s.Name, Reason: SanitizeError(err.Error())})
+				continue
+			}
+			out.Runtime.Add(sess)
+			out.Started = append(out.Started, s.Name)
 			continue
 		}
 		if issues := SpawnIssues(s, getenv); len(issues) > 0 {
