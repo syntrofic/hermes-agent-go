@@ -80,14 +80,10 @@ func TestKanbanBoardsCreateSwitchRm(t *testing.T) {
 	}
 }
 
-func TestKanbanStillUnimplementedLeaves(t *testing.T) {
+func TestKanbanBarePrintsHelp(t *testing.T) {
 	p11jHome(t)
-	for _, args := range [][]string{
-		{"kanban"},
-	} {
-		code, so, se := run(args...)
-		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
-		}
+	code, so, se := run("kanban")
+	if code != 0 || se != "" || !strings.Contains(so, "usage:") {
+		t.Fatalf("bare kanban exit %d stderr=%q stdout=%q", code, se, so)
 	}
 }
