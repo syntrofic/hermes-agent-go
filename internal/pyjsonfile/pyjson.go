@@ -1,4 +1,4 @@
-package pairing
+package pyjsonfile
 
 import (
 	"strings"
@@ -6,8 +6,8 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// dumpIndent2 is json.dumps(v, indent=2, ensure_ascii=False) for pyval values.
-func dumpIndent2(v any) string {
+// DumpIndent2 is json.dumps(v, indent=2, ensure_ascii=False) for pyval values.
+func DumpIndent2(v any) string {
 	var b strings.Builder
 	writeIndent(&b, v, 0)
 	return b.String()
@@ -51,8 +51,8 @@ func writeIndent(b *strings.Builder, v any, depth int) {
 	}
 }
 
-// pyEqual is Python == over decoded JSON values (dict equality ignores key order).
-func pyEqual(a, b any) bool {
+// PyEqual is Python == over decoded JSON values (dict equality ignores key order).
+func PyEqual(a, b any) bool {
 	switch x := a.(type) {
 	case *pyval.Map:
 		y, ok := b.(*pyval.Map)
@@ -61,7 +61,7 @@ func pyEqual(a, b any) bool {
 		}
 		for k, v := range x.M {
 			w, ok := y.M[k]
-			if !ok || !pyEqual(v, w) {
+			if !ok || !PyEqual(v, w) {
 				return false
 			}
 		}
@@ -72,14 +72,14 @@ func pyEqual(a, b any) bool {
 			return false
 		}
 		for i := range x {
-			if !pyEqual(x[i], y[i]) {
+			if !PyEqual(x[i], y[i]) {
 				return false
 			}
 		}
 		return true
 	}
-	if fa, ok := num(a); ok {
-		if fb, ok2 := num(b); ok2 {
+	if fa, ok := Num(a); ok {
+		if fb, ok2 := Num(b); ok2 {
 			return fa == fb
 		}
 	}
@@ -100,8 +100,8 @@ func sameKind(a, b any) bool {
 	return true
 }
 
-// num returns the numeric value of an int/float JSON scalar (bool excluded, as JSON keeps them apart).
-func num(v any) (float64, bool) {
+// Num returns the numeric value of an int/float JSON scalar (bool excluded, as JSON keeps them apart).
+func Num(v any) (float64, bool) {
 	switch x := v.(type) {
 	case int64:
 		return float64(x), true

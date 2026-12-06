@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/syntrofic/hermes-agent-go/internal/pyjsonfile"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -69,7 +70,7 @@ func TestDumpIndent2MatchesPython(t *testing.T) {
 	m.Set("1", in)
 	m.Set("e", pyval.NewMap())
 	want := "{\n  \"1\": {\n    \"user_name\": \"é\",\n    \"approved_at\": 1.5\n  },\n  \"e\": {}\n}"
-	if got := dumpIndent2(m); got != want {
+	if got := pyjsonfile.DumpIndent2(m); got != want {
 		t.Fatalf("%q", got)
 	}
 }

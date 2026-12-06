@@ -52,3 +52,8 @@ pairing approve	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchO
 pairing clear-pending	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing list	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+webhook	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook list	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook remove	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook subscribe	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook test	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)

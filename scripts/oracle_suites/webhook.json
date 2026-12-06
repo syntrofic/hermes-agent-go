@@ -1,0 +1,949 @@
+{
+ "cases": [
+  {
+   "name": "bare",
+   "files": {},
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not_enabled",
+   "files": {},
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not_enabled_false",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: false\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "x"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list_empty",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "ls"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "subscribe_basic",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "github-push",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "subscribe_short_secret",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "add",
+      "Short Name",
+      "--secret",
+      "TESTONLY-s"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "subscribe_auto_secret",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [
+    "Secret: \\S+ "
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at|secret"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "auto"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "subscribe_full",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "full",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef",
+      "--prompt",
+      "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "--events",
+      "push, pull_request",
+      "--description",
+      "Full route",
+      "--skills",
+      "a, b",
+      "--deliver",
+      "telegram",
+      "--deliver-chat-id",
+      "-100123",
+      "--deliver-only",
+      "--mirror-to-session",
+      "--script",
+      "filter.py",
+      "--signature",
+      "github"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "subscribe_prompt_80",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "p80",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef",
+      "--prompt",
+      "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "--signature",
+      "linear"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update_keeps_secret_signature_disabled",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "webhook_subscriptions.json": "{\n  \"old\": {\n    \"description\": \"d\",\n    \"events\": [],\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"prompt\": \"\",\n    \"skills\": [],\n    \"deliver\": \"log\",\n    \"enabled\": false,\n    \"created_at\": \"2020-01-01T00:00:00Z\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "old",
+      "--deliver",
+      "discord"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update_keeps_pin",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "webhook_subscriptions.json": "{\n  \"pinned\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"gitlab\",\n    \"profile\": \"default\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "pinned",
+      "--prompt",
+      "hi"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "invalid_name",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "-bad"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "Bad!"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "unknown_target",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [
+    "Secret: \\S+ "
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at|secret"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "x",
+      "--deliver",
+      "telegram:123"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "x",
+      "--deliver",
+      "irc"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "y",
+      "--deliver",
+      "weixin"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "z",
+      "--deliver",
+      "github_comment"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "deliver_only_log",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "x",
+      "--deliver-only"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "deliver_only_cron",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "x",
+      "--deliver-only",
+      "--deliver",
+      "slack",
+      "--cron-job",
+      "j"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cron_job_found",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "cron/jobs.json": "{\"jobs\": [{\"id\": \"abc123def456\", \"name\": \"Nightly\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"0000aaaa1111\", \"name\": \"dup\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"2222bbbb3333\", \"name\": \"DUP\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}]}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "c1",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef",
+      "--cron-job",
+      "nightly"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "c2",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef",
+      "--cron-job",
+      "abc123def456"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cron_job_missing",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "cron/jobs.json": "{\"jobs\": [{\"id\": \"abc123def456\", \"name\": \"Nightly\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"0000aaaa1111\", \"name\": \"dup\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"2222bbbb3333\", \"name\": \"DUP\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}]}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "c",
+      "--cron-job",
+      "nope"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cron_job_ambiguous",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "cron/jobs.json": "{\"jobs\": [{\"id\": \"abc123def456\", \"name\": \"Nightly\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"0000aaaa1111\", \"name\": \"dup\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"2222bbbb3333\", \"name\": \"DUP\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}]}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "c",
+      "--cron-job",
+      "Dup"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "route_profile_missing",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "r",
+      "--route-profile",
+      "ghost"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "r",
+      "--route-profile",
+      "Bad Name!"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "route_profile_bind",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "profiles/work/config.yaml": "model:\n  default: x\n",
+    "profiles/work/SOUL.md": "x\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "r",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef",
+      "--route-profile",
+      "Work"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "r",
+      "--route-profile",
+      "default",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "route_profile_rotate",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "profiles/work/config.yaml": "model:\n  default: x\n",
+    "profiles/work/SOUL.md": "x\n",
+    "webhook_subscriptions.json": "{\n  \"r\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"profile\": \"default\",\n    \"signature\": \"generic\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [
+    "Secret: \\S+ "
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at|secret"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "r",
+      "--route-profile",
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list_mixed",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: '::'\n      port: 9001\n",
+    "webhook_subscriptions.json": "{\n  \"bad\": {\n    \"deliver\": \"bogus\",\n    \"events\": [\n      \"a\",\n      \"b c\"\n    ],\n    \"skills\": [\n      \"s1\"\n    ],\n    \"prompt\": \"it's {x}\",\n    \"description\": \"\",\n    \"deliver_only\": true,\n    \"mirror_to_session\": true,\n    \"script\": \"f.py\",\n    \"cron_job\": \"j1\"\n  },\n  \"noevents\": {\n    \"description\": \"no events\",\n    \"profile\": \"work\"\n  },\n  \"emptydeliver\": {\n    \"deliver\": \"\"\n  },\n  \"nonstr\": {\n    \"deliver\": 5,\n    \"events\": []\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "host_display",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: hooks.example\n      port: 7000\n",
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "host_zero",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: 0.0.0.0\n",
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "remove",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "webhook_subscriptions.json": "{\n  \"keep\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  },\n  \"other\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "remove",
+      "Gone"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "rm",
+      "keep"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "corrupt_store",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+    "webhook_subscriptions.json": "not json"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "webhook",
+      "subscribe",
+      "n",
+      "--secret",
+      "TESTONLY-secret-0123456789abcdef"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_missing",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "nope"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_refused",
+   "files": {
+    "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: localhost\n      port: 9\n",
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+   },
+   "setup": [],
+   "copy": {},
+   "scrub": [],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_send_generic",
+   "files": {
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"generic\"\n  }\n}"
+   },
+   "setup": [
+    "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+   ],
+   "copy": {
+    "mock.py": "scripts/g3/webhook_mock.py"
+   },
+   "scrub": [
+    "localhost:\\d+"
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_send_github",
+   "files": {
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"github\"\n  }\n}"
+   },
+   "setup": [
+    "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+   ],
+   "copy": {
+    "mock.py": "scripts/g3/webhook_mock.py"
+   },
+   "scrub": [
+    "localhost:\\d+"
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "a",
+      "--payload",
+      "{\"ref\": \"main\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_send_gitlab",
+   "files": {
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"gitlab\"\n  }\n}"
+   },
+   "setup": [
+    "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+   ],
+   "copy": {
+    "mock.py": "scripts/g3/webhook_mock.py"
+   },
+   "scrub": [
+    "localhost:\\d+"
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_send_linear",
+   "files": {
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"linear\"\n  }\n}"
+   },
+   "setup": [
+    "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+   ],
+   "copy": {
+    "mock.py": "scripts/g3/webhook_mock.py"
+   },
+   "scrub": [
+    "localhost:\\d+"
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_send_unpinned",
+   "files": {
+    "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+   },
+   "setup": [
+    "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+   ],
+   "copy": {
+    "mock.py": "scripts/g3/webhook_mock.py"
+   },
+   "scrub": [
+    "localhost:\\d+"
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_send_profile_500",
+   "files": {
+    "webhook_subscriptions.json": "{\n  \"w\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"profile\": \"work\"\n  }\n}"
+   },
+   "setup": [
+    "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml 500 >/dev/null 2>&1"
+   ],
+   "copy": {
+    "mock.py": "scripts/g3/webhook_mock.py"
+   },
+   "scrub": [
+    "localhost:\\d+"
+   ],
+   "watch": [
+    "jsonmask:webhook_subscriptions.json|created_at"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "webhook",
+      "test",
+      "w",
+      "--payload",
+      "not json"
+     ]
+    }
+   ]
+  }
+ ]
+}
