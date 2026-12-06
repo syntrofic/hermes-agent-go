@@ -107,10 +107,7 @@ func cmdServeStart(c *Ctx) int {
 	if host == "" {
 		host = "127.0.0.1"
 	}
-	if !server.IsLoopbackHost(host) {
-		fmt.Fprintln(c.Stderr, "hermes serve: non-loopback --host is not implemented yet in hermes-agent-go (see PARITY.md)")
-		return 70
-	}
+	// Non-loopback engages the auth gate inside server.Listen (refuses without providers).
 	if rec := liveListeningRecord(); rec != nil {
 		profile := gateway.ActiveProfileName()
 		if profile == "" {
