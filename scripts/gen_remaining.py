@@ -113,8 +113,11 @@ for g, desc, _ in GROUPS:
     if g == "G1":
         w("### Partial flags that still exit 70 on registered handlers")
         w("Go: the handler exists but the named mode returns exit 70.\n")
-        for pf in PARTIAL_FLAGS:
-            w(f"- [ ] partial `hermes {pf}`")
+        for pf in PARTIAL_FLAGS:  # done when remaining_done.tsv has "partial <flag>"
+            if "partial " + pf in done_ev:
+                w(f"- [x] partial `hermes {pf}` — {done_ev['partial ' + pf]}")
+            else:
+                w(f"- [ ] partial `hermes {pf}`")
         w("")
 w("## G4 — ACP and TUI gateway JSON-RPC\n")
 w("### ACP methods still `-32601`")

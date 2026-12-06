@@ -10,13 +10,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 155 | 49 | 204 |
+| G1 | 154 | 50 | 204 |
 | G2 | 114 | 0 | 114 |
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **601** | **53** | **654** |
+| **All** | **600** | **54** | **654** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **98**. CLI leaves that still exit 70: **347**.
 
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (15 left of 15)
+### Partial flags that still exit 70 on registered handlers (14 left of 15)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -397,7 +397,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes acp --setup`
 - [ ] partial `hermes acp --setup-browser`
 - [ ] partial `hermes profile describe --auto`
-- [ ] partial `hermes profile export (full force-redaction pipeline)`
+- [x] partial `hermes profile export (full force-redaction pipeline)` — D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 

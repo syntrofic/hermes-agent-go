@@ -1,0 +1,1528 @@
+{
+ "agent.redact": {
+  "_ENV_FILE_BASENAMES": {
+   "set": [
+    ".env",
+    ".env.development",
+    ".env.local",
+    ".env.production",
+    ".env.staging",
+    ".env.test",
+    ".envrc"
+   ]
+  },
+  "_CONNSTR_GATE": {
+   "re": "(?:AccountKey|SharedAccessKey|SharedAccessSignature)",
+   "flags": 2
+  },
+  "_CONNSTR_SECRET_KEY_RE": {
+   "re": "(?P<flag>(?<![^;,?&'\\\"\\s])(?:AccountKey|SharedAccessKey|(?P<sas>SharedAccessSignature))(?:=|[ \\t]*+=[ \\t]*+(?=[A-Za-z+/]*[0-9])(?=[A-Za-z0-9+/]{16,}={0,2}(?![\\w.(]))))(?P<value>(?(sas)(?:(?!sig=)[^;\\s'\\\"&),`|]++&)*+(?:sig=)?[^;\\s'\\\"&),`|]*+|[^;\\s'\\\"&]+))",
+   "flags": 2
+  },
+  "_KV_CONNSTR_GATE_RE": {
+   "re": "(?:password|pwd)\\s*=",
+   "flags": 2
+  },
+  "_DSN_PW_PLACEHOLDER_RE": {
+   "re": "<(?:[a-z][a-z_ -]*|[A-Z][A-Z_ -]*)>|\\$\\{?[A-Z_][A-Z0-9_]*\\}?|%[A-Z_][A-Z0-9_]*%",
+   "flags": 0
+  },
+  "_YAML_CFG_NAMES": {
+   "str": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|client[ _.\\-]?key[ _.\\-]?data|(?:private|signing|encryption|master|hmac)[ _.\\-]?key)"
+  },
+  "_LINE_NUMBER_GUTTER": {
+   "str": "(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?"
+  },
+  "_SECRET_CFG_NAMES": {
+   "str": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)"
+  },
+  "_COOKIE_HEADER_JSON_RE": {
+   "re": "(\"(?:Set-)?Cookie\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*)(\")",
+   "flags": 2
+  },
+  "_COOKIE_HEADER_JSON_UNTERMINATED_RE": {
+   "re": "(\"(?:Set-)?Cookie\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*(?:\\\\)?)(?=\\r?\\n|\\Z)",
+   "flags": 10
+  },
+  "_SECRET_HEADER_JSON_RE": {
+   "re": "(\"(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])+)(\")",
+   "flags": 2
+  },
+  "_SECRET_HEADER_JSON_UNTERMINATED_RE": {
+   "re": "(\"(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*(?:\\\\)?)(?=\\r?\\n|\\Z)",
+   "flags": 10
+  },
+  "_ZHIPU_API_KEY_RE": {
+   "re": "(?<![A-Za-z0-9_.-])([0-9a-f]{32}\\.[A-Za-z0-9]{16,})(?![A-Za-z0-9_.-])",
+   "flags": 0
+  },
+  "HOME_CREDENTIAL_FILES": {
+   "tuple": [
+    ".netrc",
+    "_netrc",
+    ".pgpass",
+    ".npmrc",
+    ".pypirc",
+    ".git-credentials"
+   ]
+  },
+  "REDACT_WALK_DEPTH_MARKER": {
+   "str": "[redacted: nesting limit]"
+  },
+  "_SENSITIVE_QUERY_PARAMS": {
+   "set": [
+    "access_token",
+    "api_key",
+    "apikey",
+    "auth",
+    "client_secret",
+    "code",
+    "id_token",
+    "jwt",
+    "key",
+    "password",
+    "refresh_token",
+    "secret",
+    "session",
+    "sig",
+    "signature",
+    "token",
+    "usertoken",
+    "x-amz-signature",
+    "x-goog-signature"
+   ]
+  },
+  "_SECRET_ENV_NAMES": {
+   "str": "(?:API_?KEY|KEY|TOKEN|SECRET|PASSWORD|PASSWD|PASS|PW|CREDENTIAL|AUTH)"
+  },
+  "_ENV_ASSIGN_RE": {
+   "re": "([A-Z0-9_]{0,50}(?:API_?KEY|KEY|TOKEN|SECRET|PASSWORD|PASSWD|PASS|PW|CREDENTIAL|AUTH)[A-Z0-9_]{0,50})\\s*=\\s*(['\\\"]?)(\\S+)\\2",
+   "flags": 0
+  },
+  "_QUOTED_FLAG_VALUE": {
+   "str": "\\\"(?:\\\\[\\s\\S]|[^\\\"\\\\]){1,512}+\\\"|'(?:'\\\\''|[^']){1,512}+'|[\\\"'][^\\n]*+|\\S+"
+  },
+  "_CLI_SECRET_FLAG_NAMES": {
+   "str": "(?:password|passwd|passphrase|pass|token|api[-_]?key|apikey|client[-_]?secret|access[-_]?key|account[-_]?key|auth[-_]?token|session[-_]?token|secret|bearer|credential)s?"
+  },
+  "_CLI_SECRET_FLAG_RE": {
+   "re": "(?P<flag>(?:(?<![\\w-])--|(?<![\\w\\-)}\\]])-)(?:password|passwd|passphrase|pass|token|api[-_]?key|apikey|client[-_]?secret|access[-_]?key|account[-_]?key|auth[-_]?token|session[-_]?token|secret|bearer|credential)s?)(?P<sep>\\s*=|\\s+)(?P<value>\\\"(?:\\\\[\\s\\S]|[^\\\"\\\\]){1,512}+\\\"|'(?:'\\\\''|[^']){1,512}+'|[\\\"'][^\\n]*+|\\S+)",
+   "flags": 2
+  },
+  "_CLI_LOGIN_P_RE": {
+   "re": "(?P<flag>\\b(?:docker|podman|nerdctl)\\s+login\\b[^\\n;|&]*?\\s-p\\s*)(?P<value>\\\"(?:\\\\[\\s\\S]|[^\\\"\\\\]){1,512}+\\\"|'(?:'\\\\''|[^']){1,512}+'|[\\\"'][^\\n]*+|\\S+)",
+   "flags": 0
+  },
+  "_ARGV_ITEM_VALUE": {
+   "str": "\\\"(?!-)(?:\\\\.|[^\\\"\\\\\\s]){1,512}+\\\"|'(?!-)(?:\\\\.|[^'\\\\\\s]){1,512}+'"
+  },
+  "_CLI_SECRET_ARGV_RE": {
+   "re": "(?P<flag>(?P<q>['\\\"])(?:--?(?:password|passwd|passphrase|pass|token|api[-_]?key|apikey|client[-_]?secret|access[-_]?key|account[-_]?key|auth[-_]?token|session[-_]?token|secret|bearer|credential)s?|(?:docker|podman|nerdctl)(?P=q)\\s*,\\s*(?P=q)login(?P=q)[^\\n\\])]*?(?P=q)-p)(?P=q))(?P<sep>\\s*,\\s*)(?P<value>\\\"(?!-)(?:\\\\.|[^\\\"\\\\\\s]){1,512}+\\\"|'(?!-)(?:\\\\.|[^'\\\\\\s]){1,512}+')(?!\\s*:)",
+   "flags": 2
+  },
+  "_CLI_SECRET_FLAG_GATE": {
+   "re": "-{1,2}[A-Za-z]",
+   "flags": 0
+  },
+  "_CLI_LOGIN_GATE": {
+   "re": "(?:docker|podman|nerdctl)\\s+login\\b",
+   "flags": 2
+  },
+  "_ENV_ASSIGN_LOWER_RE": {
+   "re": "(?<![a-z0-9_])([a-z0-9_]+(?:_|^)(?:key|pass|pw|token|secret|password|passwd|credential|auth)(?=[^a-z0-9_]|$))\\s*=\\s*(['\\\"]?)(\\S+)\\2",
+   "flags": 2
+  },
+  "_CFG_VALUE": {
+   "str": "(['\\\"]?)([^\\s&]+?)\\2(?=[\\s&]|$)"
+  },
+  "_CFG_SECRET_WORD_RE": {
+   "re": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)",
+   "flags": 2
+  },
+  "_ENV_LOOKUP_VALUE_RE": {
+   "re": "^(?:os\\.(?:getenv|environ)|process\\.env|\\$ENV\\{)",
+   "flags": 0
+  },
+  "_CFG_DOTTED_RE": {
+   "re": "(?<![A-Za-z0-9_.\\-])([A-Za-z0-9_\\-]++\\.[A-Za-z0-9_.\\-]*(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)[A-Za-z0-9_.\\-]*+|[A-Za-z0-9_.\\-]*(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)[A-Za-z0-9_.\\-]*\\.[A-Za-z0-9_.\\-]++)=(['\\\"]?)([^\\s&]+?)\\2(?=[\\s&]|$)",
+   "flags": 2
+  },
+  "_CFG_ANCHORED_RE": {
+   "re": "(^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?(?:export[ \\t]+)?[A-Za-z0-9_\\-]*(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)[A-Za-z0-9_\\-]*)=(['\\\"]?)([^\\s&]+?)\\2(?=[\\s&]|$)",
+   "flags": 10
+  },
+  "_YAML_ASSIGN_RE": {
+   "re": "(^[ \\t]*+(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?[A-Za-z0-9_.\\-]*(?:api[ _.\\-]?key|token|secret|passwd|password|credential|client[ _.\\-]?key[ _.\\-]?data|(?:private|signing|encryption|master|hmac)[ _.\\-]?key)[A-Za-z0-9_.\\-]*+)(:[ \\t]*+)(\\\"(?:\\\\[^\\r\\n]|[^\\\"\\\\\\r\\n])*\\\"|'(?:''|[^'\\r\\n])*'|['\\\"][^\\r\\n]*|[^\\s&]++)",
+   "flags": 10
+  },
+  "_YAML_CFG_WORD_RE": {
+   "re": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|client[ _.\\-]?key[ _.\\-]?data|(?:private|signing|encryption|master|hmac)[ _.\\-]?key)",
+   "flags": 2
+  },
+  "_KEY_KEYWORD_RE": {
+   "re": "(?:api|auth|access|refresh|session|secret)[ _.\\\\-]?(?:key|token)|token|secret|passwd|password|pass|pw|credential|auth|key",
+   "flags": 2
+  },
+  "_STRONG_KEY_KEYWORD_RE": {
+   "re": "(?:api|auth|access|refresh|session|id|bearer)[ _.\\\\-]?(?:key|token)|key[ _.\\\\-]?material|secret|passwd|password|pass|pw|credential|auth|bearer",
+   "flags": 2
+  },
+  "_PASSWORD_KEY_RE": {
+   "re": "passwd|password|pass|pw",
+   "flags": 2
+  },
+  "_SHELL_VAR_REF": {
+   "str": "\\$(?:\\{[A-Za-z_]\\w*[^}]*\\}|[A-Za-z_]\\w*)"
+  },
+  "_PATH_OR_VAR_VALUE_RE": {
+   "re": "^(?:\\$(?:\\{[A-Za-z_]\\w*[^}]*\\}|[A-Za-z_]\\w*)|\\$\\(|~|/)(?:[\\w./:-]|\\$(?:\\{[A-Za-z_]\\w*[^}]*\\}|[A-Za-z_]\\w*))*$",
+   "flags": 0
+  },
+  "_OPAQUE_PATH_SEGMENT_RE": {
+   "re": "(?=[^.]*[a-z])(?=[^.]*[A-Z])(?=[^.]*[0-9])[^.]{16,}",
+   "flags": 0
+  },
+  "_PASSWORD_WORD_RE": {
+   "re": "passwd|password",
+   "flags": 2
+  },
+  "_GLUED_CREDENTIAL_ENV_RE": {
+   "re": "PGPASSWORD|MYSQL_PWD|SSHPASS",
+   "flags": 2
+  },
+  "_CONFIG_LITERAL_VALUES": {
+   "set": [
+    "false",
+    "no",
+    "none",
+    "null",
+    "off",
+    "on",
+    "true",
+    "yes"
+   ]
+  },
+  "_KEY_QUALIFIED_NAME": {
+   "str": "[\\w.\\-]*(?:secret|private|signing|encryption|encrypt|master|hmac|symmetric|access)[_.\\-]?(?:key|Key|KEY)"
+  },
+  "_JSON_KEY_NAMES": {
+   "str": "(?:api_?[Kk]ey|token|secret|password|pgpassword|mysql_pwd|sshpass|access_token|refresh_token|auth_token|bearer|secret_value|raw_secret|secret_input|key_material|client[_.\\-]?key[_.\\-]?data|[\\w.\\-]*(?:secret|private|signing|encryption|encrypt|master|hmac|symmetric|access)[_.\\-]?(?:key|Key|KEY))"
+  },
+  "_JSON_FIELD_RE": {
+   "re": "(\"(?:api_?[Kk]ey|token|secret|password|pgpassword|mysql_pwd|sshpass|access_token|refresh_token|auth_token|bearer|secret_value|raw_secret|secret_input|key_material|client[_.\\-]?key[_.\\-]?data|[\\w.\\-]*(?:secret|private|signing|encryption|encrypt|master|hmac|symmetric|access)[_.\\-]?(?:key|Key|KEY))\")\\s*:\\s*\"([^\"]+)\"",
+   "flags": 2
+  },
+  "_JSON_FIELD_ESCAPED_RE": {
+   "re": "((\\\\+)\"(?:api_?[Kk]ey|token|secret|password|pgpassword|mysql_pwd|sshpass|access_token|refresh_token|auth_token|bearer|secret_value|raw_secret|secret_input|key_material|client[_.\\-]?key[_.\\-]?data|[\\w.\\-]*(?:secret|private|signing|encryption|encrypt|master|hmac|symmetric|access)[_.\\-]?(?:key|Key|KEY))\\2\")\\s*:\\s*\\2\"([^\"\\\\]+)\\2\"",
+   "flags": 2
+  },
+  "_JSON_ANY_KEY_FIELD_RE": {
+   "re": "(\"([A-Za-z0-9_.\\-]{1,128}+)\")\\s*+:\\s*+\"((?:[^\"\\\\\\n]|\\\\.)++)\"",
+   "flags": 0
+  },
+  "_JSON_ANY_KEY_FIELD_ESCAPED_RE": {
+   "re": "((\\\\++)\"([A-Za-z0-9_.\\-]{1,128}+)\\2\")\\s*+:\\s*+\\2\"([^\"\\\\\\n]++)\\2\"",
+   "flags": 0
+  },
+  "_JSON_KEY_NAMES_FULL_RE": {
+   "re": "(?:api_?[Kk]ey|token|secret|password|pgpassword|mysql_pwd|sshpass|access_token|refresh_token|auth_token|bearer|secret_value|raw_secret|secret_input|key_material|client[_.\\-]?key[_.\\-]?data|[\\w.\\-]*(?:secret|private|signing|encryption|encrypt|master|hmac|symmetric|access)[_.\\-]?(?:key|Key|KEY))",
+   "flags": 2
+  },
+  "_PYTHON_REPR_SECRET_KEYS": {
+   "set": [
+    "access_token",
+    "api_key",
+    "apikey",
+    "auth_token",
+    "authorization",
+    "bearer",
+    "client_secret",
+    "credential",
+    "credentials",
+    "id_token",
+    "key_material",
+    "passwd",
+    "password",
+    "private_key",
+    "raw_secret",
+    "refresh_token",
+    "secret",
+    "secret_input",
+    "secret_value",
+    "token"
+   ]
+  },
+  "_PYTHON_REPR_ENV_SUFFIXES": {
+   "tuple": [
+    "_API_KEY",
+    "_TOKEN",
+    "_SECRET",
+    "_PASSWORD",
+    "_PASSWD",
+    "_CREDENTIAL",
+    "_CREDENTIALS"
+   ]
+  },
+  "_PYTHON_REPR_CREDENTIAL_SUFFIXES": {
+   "tuple": [
+    "apikey",
+    "api_key",
+    "token",
+    "secret",
+    "password",
+    "passwd",
+    "credential",
+    "credentials"
+   ]
+  },
+  "_PYTHON_REPR_FIELD_RE": {
+   "re": "'(?P<key>[A-Za-z_][A-Za-z0-9_]*)'(?P<sep>\\s*:\\s*)(?:(?P<single_prefix>[bB]?)'(?P<single_value>(?:\\\\.|[^'\\\\])+)'|(?P<double_prefix>[bB]?)\\\"(?P<double_value>(?:\\\\.|[^\\\"\\\\])+)\\\")",
+   "flags": 0
+  },
+  "_PYTEST_DIAGNOSTIC_LINE_RE": {
+   "re": "^(?P<prefix>[ \\t]*E[ \\t]{2,})(?P<body>.*)$",
+   "flags": 0
+  },
+  "_PYTHON_EXCEPTION_LINE_RE": {
+   "re": "^(?P<prefix>(?:[A-Za-z_]\\w*\\.)*[A-Za-z_]\\w*(?:Error|Exception|Warning):[ \\t]*)(?P<body>.*)$",
+   "flags": 0
+  },
+  "_TELEGRAM_RE": {
+   "re": "(?P<boundary>\\\\[nrtbfv]|\\\\x[0-9a-fA-F]{2}|\\\\u[0-9a-fA-F]{4}|\\\\U[0-9a-fA-F]{8}|%[0-9a-fA-F]{2}|(?P<csi>(?:\\x1b|\\\\x1b|\\\\u001[bB]|\\\\033)\\[[0-?]*[ -/]*[@-~])|(?<![A-Za-z_\\d]))(?P<bot>bot)?(?P<id>\\d{8,}):(?P<body>[-A-Za-z0-9_]{30,})",
+   "flags": 0
+  },
+  "_PRIVATE_KEY_RE": {
+   "re": "-----BEGIN[A-Z ]*PRIVATE KEY-----[\\s\\S]*?-----END[A-Z ]*PRIVATE KEY-----",
+   "flags": 0
+  },
+  "_B64_PEM_RE": {
+   "re": "LS0tLS1CRUdJTi[A-Za-z0-9+/=]{60,}",
+   "flags": 0
+  },
+  "_PGP_PRIVATE_KEY_RE": {
+   "re": "-----BEGIN PGP PRIVATE KEY BLOCK-----[\\s\\S]*?-----END PGP PRIVATE KEY BLOCK-----",
+   "flags": 0
+  },
+  "_PPK_EOL": {
+   "str": "(?:\\r?\\n|\\\\r\\\\n|\\\\n)"
+  },
+  "_PPK_BODY_GUTTER": {
+   "str": "[ \\t]*+(?:[0-9]++(?:[|:]|\\t)[ \\t]*+)?"
+  },
+  "_PUTTY_PRIVATE_LINES_RE": {
+   "re": "(?<![\\w-])(Private-Lines:[ \\t]*+[0-9]++[ \\t]*+(?P<eol>(?:\\r?\\n|\\\\r\\\\n|\\\\n)))(?:[ \\t]*+(?:[0-9]++(?:[|:]|\\t)[ \\t]*+)?[A-Za-z0-9+/=]{16,}+[ \\t]*+(?:\\r?\\n|\\\\r\\\\n|\\\\n)?)++",
+   "flags": 0
+  },
+  "_AGE_SECRET_KEY_RE": {
+   "re": "AGE-SECRET-KEY-1[0-9A-Z]{20,}",
+   "flags": 0
+  },
+  "_DB_CONNSTR_RE": {
+   "re": "((?:postgres(?:ql)?|mysql|mongodb(?:\\+srv)?|rediss?|amqps?)://[^:\\s]*+:)((?:[^@\\s:]++|:(?!//))++)(@)",
+   "flags": 2
+  },
+  "_URL_BARE_TOKEN_RE": {
+   "re": "((?:https?|wss?|git|ssh|ftp|ftps|sftp)://)([^\\s:@/\\\"]{8,})(@[^\\s]+)",
+   "flags": 2
+  },
+  "_WEBHOOK_HOST_END": {
+   "str": "\\.?(?::\\d+)?/"
+  },
+  "_WEBHOOK_URL_RE": {
+   "re": "(https?://hooks\\.slack(?:-gov)?\\.com\\.?(?::\\d+)?/workflows/[A-Z0-9]+/[A-Z0-9]+/\\d+/)([A-Za-z0-9]{8,})|(https?://hooks\\.slack(?:-gov)?\\.com\\.?(?::\\d+)?/(?:services|workflows|triggers)/[A-Z0-9]+/[A-Z0-9]+/)(?!\\d+/)([A-Za-z0-9]{8,})|(https?://(?:canary\\.|ptb\\.|www\\.)?discord(?:app)?\\.com\\.?(?::\\d+)?/api/(?:v\\d+/)?webhooks/\\d+/)([\\w-]{8,})|(https?://[A-Za-z0-9.-]*\\.?(?:webhook\\.office\\.com\\.?(?::\\d+)?/webhookb2|outlook\\.office\\.com\\.?(?::\\d+)?/webhook)/)([\\w@/%+=-]{8,})|(https?://[A-Za-z0-9.-]+\\.(?:logic\\.azure\\.com|api\\.powerplatform\\.com)\\.?(?::\\d+)?/(?:[^\\s?#\\\"'<>/]{1,128}/){0,8}workflows/[^\\s?#\\\"'<>]{1,512}?\\?(?:[^\\s#\\\"'<>]{0,1024}?&)?sig=)([A-Za-z0-9_%-]{8,})",
+   "flags": 2
+  },
+  "_JWT_RE": {
+   "re": "eyJ[A-Za-z0-9_-]{10,}(?:\\.[A-Za-z0-9_=-]{4,}){0,2}",
+   "flags": 0
+  },
+  "_WEBAPP_LINK_CREDENTIAL_RE": {
+   "re": "((?<![A-Za-z0-9_-])hermes-session=|/webapp/launch#(?:[^\\s#]*?&)?ticket=)[A-Za-z0-9_-]{20,}",
+   "flags": 0
+  },
+  "_SIGNAL_PHONE_RE": {
+   "re": "(?<![0-9A-Za-z_.])(\\+[1-9]\\d{6,14})(?![A-Za-z0-9])",
+   "flags": 0
+  },
+  "_URL_WITH_QUERY_RE": {
+   "re": "(https?|wss?|ftp)://([^\\s/?#]+)([^\\s?#]*)\\?([^\\s#]+)(#\\S*)?",
+   "flags": 0
+  },
+  "_URL_USERINFO_RE": {
+   "re": "(https?|wss?|ftp)://([^/\\s:@]+):([^/\\s@]+)@",
+   "flags": 0
+  },
+  "_STRICT_URL_PARAM_RE": {
+   "re": "([?#&;])([A-Za-z0-9_.~+%\\-]+)=([^#&;\\s\\\"'<>]*(?:'[A-Za-z0-9_~+%\\-][^#&;\\s\\\"'<>]*)*)",
+   "flags": 0
+  },
+  "_STRICT_URL_USERINFO_RE": {
+   "re": "//[^/\\s?#@\\\"]+@",
+   "flags": 0
+  },
+  "_URL_USERINFO_PAIR_RE": {
+   "re": "(//)([^/\\s?#@\\\"]+)@",
+   "flags": 0
+  },
+  "_NETWORK_PATH_USERINFO_RE": {
+   "re": "(?<![^\\s\\\"'=(`,\\[])(//)([^/\\s?#@:\\\"]+):([^/\\s?#@\\\"]{8,})@",
+   "flags": 0
+  },
+  "_BASIC_PAIR_ASSIGN_RE": {
+   "re": "(?<![A-Za-z0-9_.\\-])([A-Za-z][A-Za-z0-9_.\\-]{0,63})=([\\\"']?)([A-Za-z0-9._~\\-]{2,})(?::(?!//)([^\\s'\\\"/:@]+))\\2(?![^\\s;,&|)\\]}\\\"'`])",
+   "flags": 0
+  },
+  "_VERSION_TAG_RE": {
+   "re": "^[vV]?\\d+(\\.\\d+)+",
+   "flags": 0
+  },
+  "_WORD_TAG_RE": {
+   "re": "[a-z]++(?:[.\\-][a-z]++)*+",
+   "flags": 0
+  },
+  "_HASH_ALGO_NAMES": {
+   "set": [
+    "blake2b",
+    "blake2s",
+    "crc32",
+    "crc32c",
+    "md5",
+    "ripemd160",
+    "sha1",
+    "sha224",
+    "sha256",
+    "sha3-224",
+    "sha3-256",
+    "sha3-384",
+    "sha3-512",
+    "sha384",
+    "sha512"
+   ]
+  },
+  "_BASIC_PAIR_NAME_RE": {
+   "re": "auth|basic|cred|login|proxy|userpass|userinfo",
+   "flags": 2
+  },
+  "_FORM_BODY_RE": {
+   "re": "^[A-Za-z_][A-Za-z0-9_.-]*=[^&\\s]*(?:&[A-Za-z_][A-Za-z0-9_.-]*=[^&\\s]*)+$",
+   "flags": 0
+  },
+  "_PREFIX_RE": {
+   "re": "(?<![A-Za-z0-9_-])((?:sk-[A-Za-z0-9_-](?:\\.?[A-Za-z0-9_-]){9,})(?![A-Za-z0-9_-])|(?:ctx7sk-[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:ghp_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:github_pat_[A-Za-z0-9_]{10,})(?![A-Za-z0-9_])|(?:gho_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:ghu_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:ghs_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:ghr_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:xapp-\\d+-[A-Za-z0-9-]{10,})(?![A-Za-z0-9-])|(?:xox[baprs]-[A-Za-z0-9-]{10,})(?![A-Za-z0-9-])|(?:AIza[A-Za-z0-9_-]{30,})(?![A-Za-z0-9_-])|(?:GOCSPX-[A-Za-z0-9_-]{8,})(?![A-Za-z0-9_-])|(?:ya29\\.(?:[a-z]\\.)?[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-])|(?:AQ\\.[A-Za-z0-9_-]{40,})(?![A-Za-z0-9_-])|(?:1//0[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-])|(?:pplx-[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:fal_[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:fc-[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:bb_live_[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:gAAAA[A-Za-z0-9_=-]{20,})(?![A-Za-z0-9_-])|(?:AKIA[A-Z0-9]{16})(?![A-Za-z0-9])|(?:sk_live_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:sk_test_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:rk_live_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:SG\\.(?:[A-Za-z0-9_-]{22,}\\.[A-Za-z0-9_-]{10,}|(?![a-z0-9_]{22,}(?![A-Za-z0-9_-]))(?![A-Z0-9_]{22,}(?![A-Za-z0-9_-]))[A-Za-z0-9_-]{22,}(?!\\()))(?![A-Za-z0-9_-])|(?:hf_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:r8_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:npm_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:pypi-[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:dop_v1_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:doo_v1_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:am_(?:org_)?[A-Za-z0-9]{20,})(?![A-Za-z0-9])|(?:sk_[A-Za-z0-9_]{10,})(?![A-Za-z0-9_])|(?:tvly-(?:[A-Za-z0-9]{1,8}-){0,3}[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:exa_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:gsk_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:syt_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:retaindb_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:hsk-[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:mem0_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:brv_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:xai-[A-Za-z0-9]{30,})(?![A-Za-z0-9])|(?:ntn_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:fw-[A-Za-z0-9]{30,})(?![A-Za-z0-9])|(?:fw_[A-Za-z0-9]{30,})(?![A-Za-z0-9])|(?:fpk_[A-Za-z0-9]{30,})(?![A-Za-z0-9])|(?:glpat-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:gloas-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:gldt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glrt-[A-Za-z0-9_.\\-]{10,})(?![A-Za-z0-9_-])|(?:glrtr-[A-Za-z0-9_.\\-]{10,})(?![A-Za-z0-9_-])|(?:glcbt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glptt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glft-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glimt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glagent-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glsoat-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glffct-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glwt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:GR1348941[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:glsa_[A-Za-z0-9]{10,}(?:_[A-Fa-f0-9]{8})?)(?![A-Za-z0-9])|(?:glc_eyJ[A-Za-z0-9+/]{29,}={0,3})(?![A-Za-z0-9])|(?:pk-lf-[A-Za-z0-9\\-]{8,})(?![A-Za-z0-9-]))",
+   "flags": 0
+  },
+  "_PREFIX_SUB_RE": {
+   "re": "(?<![A-Za-z0-9])(s(?:(?:k-[A-Za-z0-9_-](?:\\.?[A-Za-z0-9_-]){9,})(?![A-Za-z0-9_-])|(?:k_live_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:k_test_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:k_[A-Za-z0-9_]{10,})(?![A-Za-z0-9_])|(?:yt_[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|c(?:(?:tx7sk-[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-]))|g(?:(?:hp_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:ithub_pat_[A-Za-z0-9_]{10,})(?![A-Za-z0-9_])|(?:ho_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:hu_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:hs_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:hr_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:AAAA[A-Za-z0-9_=-]{20,})(?![A-Za-z0-9_-])|(?:sk_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:lpat-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:loas-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:ldt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lrt-[A-Za-z0-9_.\\-]{10,})(?![A-Za-z0-9_-])|(?:lrtr-[A-Za-z0-9_.\\-]{10,})(?![A-Za-z0-9_-])|(?:lcbt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lptt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lft-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:limt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lagent-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lsoat-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lffct-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lwt-[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-])|(?:lsa_[A-Za-z0-9]{10,}(?:_[A-Fa-f0-9]{8})?)(?![A-Za-z0-9])|(?:lc_eyJ[A-Za-z0-9+/]{29,}={0,3})(?![A-Za-z0-9]))|x(?:(?:app-\\d+-[A-Za-z0-9-]{10,})(?![A-Za-z0-9-])|(?:ox[baprs]-[A-Za-z0-9-]{10,})(?![A-Za-z0-9-])|(?:ai-[A-Za-z0-9]{30,})(?![A-Za-z0-9]))|A(?:(?:Iza[A-Za-z0-9_-]{30,})(?![A-Za-z0-9_-])|(?:Q\\.[A-Za-z0-9_-]{40,})(?![A-Za-z0-9_-])|(?:KIA[A-Z0-9]{16})(?![A-Za-z0-9]))|G(?:(?:OCSPX-[A-Za-z0-9_-]{8,})(?![A-Za-z0-9_-])|(?:R1348941[A-Za-z0-9_\\-]{10,})(?![A-Za-z0-9_-]))|y(?:(?:a29\\.(?:[a-z]\\.)?[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-]))|1(?:(?://0[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-]))|p(?:(?:plx-[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:ypi-[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:k-lf-[A-Za-z0-9\\-]{8,})(?![A-Za-z0-9-]))|f(?:(?:al_[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:c-[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:w-[A-Za-z0-9]{30,})(?![A-Za-z0-9])|(?:w_[A-Za-z0-9]{30,})(?![A-Za-z0-9])|(?:pk_[A-Za-z0-9]{30,})(?![A-Za-z0-9]))|b(?:(?:b_live_[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])|(?:rv_[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|r(?:(?:k_live_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:8_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:etaindb_[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|S(?:(?:G\\.(?:[A-Za-z0-9_-]{22,}\\.[A-Za-z0-9_-]{10,}|(?![a-z0-9_]{22,}(?![A-Za-z0-9_-]))(?![A-Z0-9_]{22,}(?![A-Za-z0-9_-]))[A-Za-z0-9_-]{22,}(?!\\()))(?![A-Za-z0-9_-]))|h(?:(?:f_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:sk-[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|n(?:(?:pm_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:tn_[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|d(?:(?:op_v1_[A-Za-z0-9]{10,})(?![A-Za-z0-9])|(?:oo_v1_[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|a(?:(?:m_(?:org_)?[A-Za-z0-9]{20,})(?![A-Za-z0-9]))|t(?:(?:vly-(?:[A-Za-z0-9]{1,8}-){0,3}[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|e(?:(?:xa_[A-Za-z0-9]{10,})(?![A-Za-z0-9]))|m(?:(?:em0_[A-Za-z0-9]{10,})(?![A-Za-z0-9])))",
+   "flags": 0
+  },
+  "_LONG_ALNUM_RUN_RE": {
+   "re": "[A-Za-z0-9]{16,}+",
+   "flags": 0
+  },
+  "_DISPLAY_CONTROL_RE": {
+   "re": "[\\x00-\\x1f\\x7f\\x80-\\x9f\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064]",
+   "flags": 0
+  },
+  "_REDACTION_MARKER_RE": {
+   "re": "\\*{3}|«redacted(?::[^»\\s]*|-secret)»|\\[REDACTED(?: PRIVATE KEY\\])?",
+   "flags": 0
+  },
+  "_FLAG_PLACEHOLDER_RE": {
+   "re": "(?:[A-Z][A-Z_]*|[a-z]{1,8}|[a-z]{1,8}_[a-z]{1,8}|[a-z]{1,8}[A-Z][a-z]{1,8})[\\]).,:;]*|[-\\[(<].*|[a-z][\\w-]*=.*|\\S*(?:xxx|XXX|\\.\\.\\.)",
+   "flags": 0
+  },
+  "_CONFIG_PLACEHOLDER_VALUE_RE": {
+   "re": "<[a-z]+(?:[ _-][a-z]+)+>|<(?:key|token|secret|password|value)>|true|false|yes|no|null|none|default",
+   "flags": 2
+  },
+  "_KEY_SECRET_QUALIFIERS": {
+   "set": [
+    "access",
+    "encrypt",
+    "encryption",
+    "hmac",
+    "master",
+    "private",
+    "secret",
+    "signing",
+    "symmetric"
+   ]
+  },
+  "_JSON_VALUE_SUFFIX_RE": {
+   "re": "[_.\\-]?(?:value|Value|VALUE)$",
+   "flags": 0
+  },
+  "_ENV_DUMP_COMMANDS": {
+   "set": [
+    "declare",
+    "env",
+    "export",
+    "printenv",
+    "set"
+   ]
+  },
+  "_FILE_READ_COMMANDS": {
+   "set": [
+    "awk",
+    "bat",
+    "batcat",
+    "cat",
+    "gc",
+    "get-content",
+    "grep",
+    "head",
+    "less",
+    "more",
+    "nl",
+    "sed",
+    "tac",
+    "tail",
+    "type",
+    "view",
+    "zcat"
+   ]
+  },
+  "_PS_COLON_PARAM_RE": {
+   "re": "-[A-Za-z]+:(.+)",
+   "flags": 0
+  },
+  "_SHELL_RC_BASENAMES": {
+   "set": [
+    ".bash_login",
+    ".bash_profile",
+    ".bashrc",
+    ".profile",
+    ".zlogin",
+    ".zprofile",
+    ".zshenv",
+    ".zshrc"
+   ]
+  },
+  "_PATTERN_FIRST_COMMANDS": {
+   "set": [
+    "awk",
+    "grep",
+    "sed"
+   ]
+  },
+  "_HERMES_HOME_PREFIXES": {
+   "tuple": [
+    "$HERMES_HOME/",
+    "${HERMES_HOME}/"
+   ]
+  },
+  "_HOME_PREFIXES": {
+   "tuple": [
+    "$HOME/",
+    "${HOME}/"
+   ]
+  },
+  "REDACTION_UNAVAILABLE": {
+   "str": "[redaction-unavailable]"
+  },
+  "_BEARER_RESIDUE_RE": {
+   "re": "(?<![A-Za-z0-9_])Bearer\\s+(?:\\[[^\\]]+\\]|[A-Za-z0-9._~+/-]{20,}=*)",
+   "flags": 2
+  },
+  "_ENV_DUMP_LINE_RE": {
+   "re": "^((?:export[ \\t]+)?)([A-Z][A-Z0-9_]*)=(\\S.*)$",
+   "flags": 8
+  },
+  "_PREFIX_SUBSTRINGS": {
+   "tuple": [
+    "sk-",
+    "ctx7sk-",
+    "ghp_",
+    "github_pat_",
+    "gho_",
+    "ghu_",
+    "ghs_",
+    "ghr_",
+    "xapp-",
+    "xox",
+    "AIza",
+    "GOCSPX-",
+    "ya29",
+    "AQ",
+    "1//0",
+    "pplx-",
+    "fal_",
+    "fc-",
+    "bb_live_",
+    "gAAAA",
+    "AKIA",
+    "sk_live_",
+    "sk_test_",
+    "rk_live_",
+    "SG",
+    "hf_",
+    "r8_",
+    "npm_",
+    "pypi-",
+    "dop_v1_",
+    "doo_v1_",
+    "am_",
+    "sk_",
+    "tvly-",
+    "exa_",
+    "gsk_",
+    "syt_",
+    "retaindb_",
+    "hsk-",
+    "mem0_",
+    "brv_",
+    "xai-",
+    "ntn_",
+    "fw-",
+    "fw_",
+    "fpk_",
+    "glpat-",
+    "gloas-",
+    "gldt-",
+    "glrt-",
+    "glrtr-",
+    "glcbt-",
+    "glptt-",
+    "glft-",
+    "glimt-",
+    "glagent-",
+    "glsoat-",
+    "glffct-",
+    "glwt-",
+    "GR1348941",
+    "glsa_",
+    "glc_eyJ",
+    "pk-lf-"
+   ]
+  },
+  "_LOG_UNSAFE_CHARS": {
+   "re": "[\\x00-\\x1f\\x7f\\x85\\u2028\\u2029]",
+   "flags": 0
+  },
+  "_EXC_UNSAFE_CHARS": {
+   "re": "[\\x00-\\x09\\x0b-\\x1f\\x7f\\x85\\u2028\\u2029]",
+   "flags": 0
+  },
+  "_LOG_LINE_STAMP": {
+   "re": "(?<=\\d{4}-\\d{2}-\\d{2})[T ](?=\\d{2}:\\d{2}:\\d{2})",
+   "flags": 0
+  }
+ },
+ "agent.redact_approval_display": {
+  "_APPROVAL_NON_ASCII_RE": {
+   "re": "[^\\x20-\\x7e\\t\\n]+",
+   "flags": 0
+  },
+  "_APPROVAL_BLANK_GLYPHS": {
+   "set": [
+    "͏",
+    "ᅟ",
+    "ᅠ",
+    "឴",
+    "឵",
+    "᠋",
+    "᠌",
+    "᠍",
+    "᠏",
+    "⠀",
+    "ㅤ",
+    "︀",
+    "︁",
+    "︂",
+    "︃",
+    "︄",
+    "︅",
+    "︆",
+    "︇",
+    "︈",
+    "︉",
+    "︊",
+    "︋",
+    "︌",
+    "︍",
+    "︎",
+    "️",
+    "ﾠ",
+    "󠄀",
+    "󠄁",
+    "󠄂",
+    "󠄃",
+    "󠄄",
+    "󠄅",
+    "󠄆",
+    "󠄇",
+    "󠄈",
+    "󠄉",
+    "󠄊",
+    "󠄋",
+    "󠄌",
+    "󠄍",
+    "󠄎",
+    "󠄏",
+    "󠄐",
+    "󠄑",
+    "󠄒",
+    "󠄓",
+    "󠄔",
+    "󠄕",
+    "󠄖",
+    "󠄗",
+    "󠄘",
+    "󠄙",
+    "󠄚",
+    "󠄛",
+    "󠄜",
+    "󠄝",
+    "󠄞",
+    "󠄟",
+    "󠄠",
+    "󠄡",
+    "󠄢",
+    "󠄣",
+    "󠄤",
+    "󠄥",
+    "󠄦",
+    "󠄧",
+    "󠄨",
+    "󠄩",
+    "󠄪",
+    "󠄫",
+    "󠄬",
+    "󠄭",
+    "󠄮",
+    "󠄯",
+    "󠄰",
+    "󠄱",
+    "󠄲",
+    "󠄳",
+    "󠄴",
+    "󠄵",
+    "󠄶",
+    "󠄷",
+    "󠄸",
+    "󠄹",
+    "󠄺",
+    "󠄻",
+    "󠄼",
+    "󠄽",
+    "󠄾",
+    "󠄿",
+    "󠅀",
+    "󠅁",
+    "󠅂",
+    "󠅃",
+    "󠅄",
+    "󠅅",
+    "󠅆",
+    "󠅇",
+    "󠅈",
+    "󠅉",
+    "󠅊",
+    "󠅋",
+    "󠅌",
+    "󠅍",
+    "󠅎",
+    "󠅏",
+    "󠅐",
+    "󠅑",
+    "󠅒",
+    "󠅓",
+    "󠅔",
+    "󠅕",
+    "󠅖",
+    "󠅗",
+    "󠅘",
+    "󠅙",
+    "󠅚",
+    "󠅛",
+    "󠅜",
+    "󠅝",
+    "󠅞",
+    "󠅟",
+    "󠅠",
+    "󠅡",
+    "󠅢",
+    "󠅣",
+    "󠅤",
+    "󠅥",
+    "󠅦",
+    "󠅧",
+    "󠅨",
+    "󠅩",
+    "󠅪",
+    "󠅫",
+    "󠅬",
+    "󠅭",
+    "󠅮",
+    "󠅯",
+    "󠅰",
+    "󠅱",
+    "󠅲",
+    "󠅳",
+    "󠅴",
+    "󠅵",
+    "󠅶",
+    "󠅷",
+    "󠅸",
+    "󠅹",
+    "󠅺",
+    "󠅻",
+    "󠅼",
+    "󠅽",
+    "󠅾",
+    "󠅿",
+    "󠆀",
+    "󠆁",
+    "󠆂",
+    "󠆃",
+    "󠆄",
+    "󠆅",
+    "󠆆",
+    "󠆇",
+    "󠆈",
+    "󠆉",
+    "󠆊",
+    "󠆋",
+    "󠆌",
+    "󠆍",
+    "󠆎",
+    "󠆏",
+    "󠆐",
+    "󠆑",
+    "󠆒",
+    "󠆓",
+    "󠆔",
+    "󠆕",
+    "󠆖",
+    "󠆗",
+    "󠆘",
+    "󠆙",
+    "󠆚",
+    "󠆛",
+    "󠆜",
+    "󠆝",
+    "󠆞",
+    "󠆟",
+    "󠆠",
+    "󠆡",
+    "󠆢",
+    "󠆣",
+    "󠆤",
+    "󠆥",
+    "󠆦",
+    "󠆧",
+    "󠆨",
+    "󠆩",
+    "󠆪",
+    "󠆫",
+    "󠆬",
+    "󠆭",
+    "󠆮",
+    "󠆯",
+    "󠆰",
+    "󠆱",
+    "󠆲",
+    "󠆳",
+    "󠆴",
+    "󠆵",
+    "󠆶",
+    "󠆷",
+    "󠆸",
+    "󠆹",
+    "󠆺",
+    "󠆻",
+    "󠆼",
+    "󠆽",
+    "󠆾",
+    "󠆿",
+    "󠇀",
+    "󠇁",
+    "󠇂",
+    "󠇃",
+    "󠇄",
+    "󠇅",
+    "󠇆",
+    "󠇇",
+    "󠇈",
+    "󠇉",
+    "󠇊",
+    "󠇋",
+    "󠇌",
+    "󠇍",
+    "󠇎",
+    "󠇏",
+    "󠇐",
+    "󠇑",
+    "󠇒",
+    "󠇓",
+    "󠇔",
+    "󠇕",
+    "󠇖",
+    "󠇗",
+    "󠇘",
+    "󠇙",
+    "󠇚",
+    "󠇛",
+    "󠇜",
+    "󠇝",
+    "󠇞",
+    "󠇟",
+    "󠇠",
+    "󠇡",
+    "󠇢",
+    "󠇣",
+    "󠇤",
+    "󠇥",
+    "󠇦",
+    "󠇧",
+    "󠇨",
+    "󠇩",
+    "󠇪",
+    "󠇫",
+    "󠇬",
+    "󠇭",
+    "󠇮",
+    "󠇯"
+   ]
+  },
+  "_APPROVAL_SPACE": {
+   "str": "[ \\t\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]"
+  },
+  "_APPROVAL_PAD_RE": {
+   "re": "(?<=\\S)[ \\t\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]{21,}|(?m:^)[ \\t\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]{65,}",
+   "flags": 0
+  },
+  "_APPROVAL_BLANK_RE": {
+   "re": "\\n(?:[ \\t\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*\\n){3,}",
+   "flags": 0
+  },
+  "_APPROVAL_SAME_CHAR_RUN_RE": {
+   "re": "(.)\\1*",
+   "flags": 16
+  },
+  "_PROSE_BIDI_CONTROLS": {
+   "set": [
+    "‪",
+    "‫",
+    "‬",
+    "‭",
+    "‮",
+    "⁦",
+    "⁧",
+    "⁨",
+    "⁩"
+   ]
+  }
+ },
+ "agent.redact_browser_input": {
+  "_TYPING_CALL_RE": {
+   "re": "\\b(?:fill_input|type_text)\\s*\\(|insertText",
+   "flags": 0
+  },
+  "_MASK": {
+   "str": "'***'"
+  },
+  "_VALUE_ASSIGN": {
+   "re": "\\.value\\s*=(?!=)\\s*",
+   "flags": 0
+  },
+  "_STR_PREFIX": {
+   "re": "[fFrRbBuU]{1,2}(?=[\\\"'`\\\\])",
+   "flags": 0
+  },
+  "_QUOTES": {
+   "tuple": [
+    "'''",
+    "\"\"\"",
+    "\\'",
+    "\\\"",
+    "\\`",
+    "'",
+    "\"",
+    "`"
+   ]
+  },
+  "_COMMENT": {
+   "re": "#[^\\r\\n]*",
+   "flags": 0
+  },
+  "_SOURCE_LINE": {
+   "re": "[^\\r\\n]*(?:\\r\\n|\\r|\\n)|[^\\r\\n]+",
+   "flags": 0
+  }
+ },
+ "agent.redact_command_segments": {},
+ "agent.redact_connstr": {
+  "_CONNSTR_SECRET_KEY_RE": {
+   "re": "(?P<flag>(?<![^;,?&'\\\"\\s])(?:AccountKey|SharedAccessKey|(?P<sas>SharedAccessSignature))(?:=|[ \\t]*+=[ \\t]*+(?=[A-Za-z+/]*[0-9])(?=[A-Za-z0-9+/]{16,}={0,2}(?![\\w.(]))))(?P<value>(?(sas)(?:(?!sig=)[^;\\s'\\\"&),`|]++&)*+(?:sig=)?[^;\\s'\\\"&),`|]*+|[^;\\s'\\\"&]+))",
+   "flags": 2
+  },
+  "_CONNSTR_GATE": {
+   "re": "(?:AccountKey|SharedAccessKey|SharedAccessSignature)",
+   "flags": 2
+  },
+  "_KV_KEY_BOUNDARY": {
+   "str": "(?<![^\\s;\\\"'])"
+  },
+  "_KV_CONNSTR_PW_RE": {
+   "re": "(?<![^\\s;\\\"'])(?:password|pwd)[ \\t]*=[ \\t]*",
+   "flags": 2
+  },
+  "_KV_CONNSTR_GATE_RE": {
+   "re": "(?:password|pwd)\\s*=",
+   "flags": 2
+  },
+  "_KV_CONNSTR_KEYS": {
+   "str": "host|server|data\\s+source|address|addr|network\\s+address|user\\s*id|uid|user(?:name)?|database|dbname|hostaddr|initial\\s+catalog|port"
+  },
+  "_KV_CONNSTR_COMPANION_RE": {
+   "re": "(?<![^\\s;\\\"'])(?:host|server|data\\s+source|address|addr|network\\s+address|user\\s*id|uid|user(?:name)?|database|dbname|hostaddr|initial\\s+catalog|port)[ \\t]*=",
+   "flags": 2
+  },
+  "_KV_SEMICOLON_FIELD_RE": {
+   "re": ";[ \\t]*(?:host|server|data\\s+source|address|addr|network\\s+address|user\\s*id|uid|user(?:name)?|database|dbname|hostaddr|initial\\s+catalog|port|password|pwd|driver|encrypt|pooling|integrated\\s+security|trusted_connection|trustservercertificate|sslmode|ssl\\s+mode|timeout|connect(?:ion)?\\s+timeout|application\\s+name|search\\s+path)[ \\t]*=",
+   "flags": 2
+  },
+  "_FORMAT_SLOT_RE": {
+   "re": "\\{\\s*+(?:[A-Za-z0-9_](?:[^;{}@$&#!]|![rsa](?=\\s*+[:}]))*+)?\\}",
+   "flags": 0
+  },
+  "_WRAPPER_CLOSE_FOLLOWERS": {
+   "set": [
+    "\t",
+    "\n",
+    "\r",
+    " ",
+    "&",
+    ")",
+    "+",
+    ",",
+    ".",
+    "/",
+    ";",
+    ">",
+    "]",
+    "|",
+    "}"
+   ]
+  }
+ },
+ "agent.redact_control_split": {
+  "_CONTROL_CHARS_RE": {
+   "re": "[\\x00-\\x1f\\x7f\\u200b-\\u200f\\u2028-\\u202f\\u2060\\ufeff]",
+   "flags": 0
+  },
+  "_CSI_SEQ_RE": {
+   "re": "(?:\\x1b\\[|\\x9b)[\\x30-\\x3f]*[\\x20-\\x2f]*[\\x40-\\x7e]|\\x1b(?:[\\x20-\\x2f]+[\\x30-\\x7e]|[NO][^\\x00-\\x1f\\x7f]|[78=>M])",
+   "flags": 0
+  },
+  "_TOKEN_BODY_CHARS": {
+   "set": [
+    "+",
+    "-",
+    ".",
+    "/",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "_",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+   ]
+  }
+ },
+ "agent.redact_credential_stores": {
+  "_SECRET_CFG_NAMES": {
+   "str": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)"
+  },
+  "_LINE_NUMBER_GUTTER": {
+   "str": "(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?"
+  },
+  "_INI_SECTION_RE": {
+   "re": "^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?\\[[^\\[\\]\\s][^\\[\\]\\r\\n]*\\][ \\t]*+$",
+   "flags": 8
+  },
+  "_AWS_CREDENTIAL_PROCESS_KEY_RE": {
+   "re": "^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?credential_process[ \\t]*+=[ \\t]*+",
+   "flags": 8
+  },
+  "_NETRC_LINE_RE": {
+   "re": "^([ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?)((?:machine|default|login|account|port|password)\\b[^\\r\\n]*)",
+   "flags": 8
+  },
+  "_NETRC_KEYWORDS": {
+   "tuple": [
+    "machine",
+    "login",
+    "password",
+    "account",
+    "port"
+   ]
+  },
+  "_NETRC_TOKEN_RE": {
+   "re": "\"(?:\\\\.|[^\"\\\\\\r\\n])*\"?|(?:\\\\.|\\S)+",
+   "flags": 0
+  },
+  "_CREDENTIAL_STORE_RES[0]": {
+   "re": "(^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?(?:[^:\\s=#]*:){2}(?:[^:\\s]*:){2})(\\S[^\\r\\n]*)",
+   "flags": 8
+  },
+  "_CREDENTIAL_STORE_RES[1]": {
+   "re": "(:_(?:authToken|auth|password)[ \\t]*=[ \\t]*)(?!\"?\\$\\{\\w+\\??\\}\"?[ \\t\\r]*$)(\\S(?:[^\\r\\n]*\\S)?)",
+   "flags": 8
+  },
+  "_INI_ASSIGN": {
+   "str": "(^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?([A-Za-z0-9_.\\-]*+(?:(?<=api) (?=key)[A-Za-z0-9_.\\-]*+)?+)(?:[ \\t]++D[ \\t]*+|D[ \\t]++|D(?=\\S+[ \\t]+[^\\s#])))(\\S(?:[^\\r\\n]*\\S)?)"
+  },
+  "_INI_SPACED_ASSIGN_RE": {
+   "re": "(^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?([A-Za-z0-9_.\\-]*+(?:(?<=api) (?=key)[A-Za-z0-9_.\\-]*+)?+)(?:[ \\t]++=[ \\t]*+|=[ \\t]++|=(?=\\S+[ \\t]+[^\\s#])))(\\S(?:[^\\r\\n]*\\S)?)",
+   "flags": 10
+  },
+  "_INI_COLON_ASSIGN_RE": {
+   "re": "(^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?([A-Za-z0-9_.\\-]*+(?:(?<=api) (?=key)[A-Za-z0-9_.\\-]*+)?+)(?:[ \\t]++[=:][ \\t]*+|[=:][ \\t]++|[=:](?=\\S+[ \\t]+[^\\s#])))(\\S(?:[^\\r\\n]*\\S)?)",
+   "flags": 10
+  },
+  "_CFG_SECRET_WORD_RE": {
+   "re": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|auth)",
+   "flags": 2
+  }
+ },
+ "agent.redact_db_url": {
+  "_DSN_PW_PLACEHOLDER_RE": {
+   "re": "<(?:[a-z][a-z_ -]*|[A-Z][A-Z_ -]*)>|\\$\\{?[A-Z_][A-Z0-9_]*\\}?|%[A-Z_][A-Z0-9_]*%",
+   "flags": 0
+  },
+  "_USERINFO_PLACEHOLDER_WORDS": {
+   "set": [
+    "pass",
+    "passwd",
+    "password",
+    "pw",
+    "pwd",
+    "secret",
+    "token"
+   ]
+  },
+  "_DB_URL_QUERY_RE": {
+   "re": "(?:postgres(?:ql)?|mysql|mariadb|mongodb|rediss?|amqps?)(?:\\+[a-z0-9]++)?://(?:[^\\s?#:]|:(?!//))*+\\?[^\\s#\\\"<>]+",
+   "flags": 2
+  },
+  "_QUERY_PW_KEY_RE": {
+   "re": "[?&;](?:(?:ssl)?password|passwd|pwd)=",
+   "flags": 2
+  },
+  "_QUERY_PW_HEAD_RE": {
+   "re": "[^;&#\\s\\\"'<>]*+",
+   "flags": 0
+  },
+  "_QUERY_PW_REST_RE": {
+   "re": "[^&#\\s\\\"'<>]*+",
+   "flags": 0
+  },
+  "_SIBLING_KEY_RE": {
+   "re": ";[A-Za-z_][A-Za-z0-9_.-]*=",
+   "flags": 0
+  }
+ },
+ "agent.redact_discord": {
+  "_TAIL": {
+   "str": "(?![A-Za-z0-9_-]|\\.[A-Za-z0-9_-])"
+  },
+  "_DISCORD_TOKEN_RE": {
+   "re": "(?=(mfa\\.[A-Za-z0-9_-]{84})(?![A-Za-z0-9_-]|\\.[A-Za-z0-9_-]))|(?=([MNO][A-Za-z0-9_-]{22,27}\\.[A-Za-z0-9_-]{6,7}\\.[A-Za-z0-9_-]{27,})(?![A-Za-z0-9_-]|\\.[A-Za-z0-9_-]))",
+   "flags": 0
+  },
+  "_ESCAPE_TAIL_RE": {
+   "re": "(?:\\\\[nrtbf]|\\\\x[0-9A-Fa-f]{2}|%[0-9A-Fa-f]{2}|\\\\u[0-9A-Fa-f]{4}|(?:\\x1b|\\\\x1b|\\\\033|\\\\e)\\[[0-9;]*m)\\Z",
+   "flags": 0
+  },
+  "_TOKEN_CHARS": {
+   "set": [
+    "-",
+    ".",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "_",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+   ]
+  }
+ },
+ "agent.redact_headers": {
+  "_NAME_PATH": {
+   "str": "[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*"
+  },
+  "_SECRET_READ_OPERATIONS": {
+   "tuple": [
+    "cat",
+    "printenv",
+    "op read",
+    "op item get",
+    "pass show",
+    "gopass show",
+    "gcloud secrets versions access",
+    "gcloud auth print-access-token",
+    "gcloud auth print-identity-token",
+    "gcloud auth application-default print-access-token",
+    "gh auth token",
+    "vault kv get",
+    "vault read",
+    "vault print token",
+    "security find-generic-password",
+    "security find-internet-password",
+    "secret-tool lookup"
+   ]
+  },
+  "_SECRET_READER": {
+   "str": "(?:cat|printenv|op[ \\t]+read|op[ \\t]+item[ \\t]+get|pass[ \\t]+show|gopass[ \\t]+show|gcloud[ \\t]+secrets[ \\t]+versions[ \\t]+access|gcloud[ \\t]+auth[ \\t]+print\\-access\\-token|gcloud[ \\t]+auth[ \\t]+print\\-identity\\-token|gcloud[ \\t]+auth[ \\t]+application\\-default[ \\t]+print\\-access\\-token|gh[ \\t]+auth[ \\t]+token|vault[ \\t]+kv[ \\t]+get|vault[ \\t]+read|vault[ \\t]+print[ \\t]+token|security[ \\t]+find\\-generic\\-password|security[ \\t]+find\\-internet\\-password|secret\\-tool[ \\t]+lookup)(?![\\w.-])"
+  },
+  "_READER_ARG_CHAR": {
+   "str": "(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))"
+  },
+  "_READER_ARGS": {
+   "str": "(?:[ \\t]+(?:-(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))*+(?:=(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))*+)?|(?!-)(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))++)){0,24}[ \\t]*"
+  },
+  "_TEMPLATE_PATH": {
+   "str": "\\.?[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*(?:\\[\\s*(?:'[\\w.-]+'|\\\"[\\w.-]+\\\"|\\d+)\\s*\\])*"
+  },
+  "_TEMPLATE_BODY": {
+   "str": "\\s*\\.?[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*(?:\\[\\s*(?:'[\\w.-]+'|\\\"[\\w.-]+\\\"|\\d+)\\s*\\])*(?:\\s*\\|\\s*[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*)*\\s*"
+  },
+  "_REFERENCE_VALUE_RE": {
+   "re": "(?:(?P<name>\\\\?\\$\\{(?:env:)?[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*\\}|\\$[A-Z_][A-Z0-9_]*|\\$env:[A-Za-z_]\\w*|\\{[A-Za-z_][\\w.]*\\}|%(?:\\([A-Za-z_]\\w*\\))?s|%[A-Z_][A-Z0-9_]*%|(?:\\$env|process\\.env|import\\.meta\\.env)\\.[A-Za-z_]\\w*)|\\$\\((?:cat|printenv|op[ \\t]+read|op[ \\t]+item[ \\t]+get|pass[ \\t]+show|gopass[ \\t]+show|gcloud[ \\t]+secrets[ \\t]+versions[ \\t]+access|gcloud[ \\t]+auth[ \\t]+print\\-access\\-token|gcloud[ \\t]+auth[ \\t]+print\\-identity\\-token|gcloud[ \\t]+auth[ \\t]+application\\-default[ \\t]+print\\-access\\-token|gh[ \\t]+auth[ \\t]+token|vault[ \\t]+kv[ \\t]+get|vault[ \\t]+read|vault[ \\t]+print[ \\t]+token|security[ \\t]+find\\-generic\\-password|security[ \\t]+find\\-internet\\-password|secret\\-tool[ \\t]+lookup)(?![\\w.-])(?:[ \\t]+(?:-(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))*+(?:=(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))*+)?|(?!-)(?:[^()<>|&;$`=\\s]|\\$(?:\\{[A-Za-z_]\\w*\\}|[A-Za-z_]\\w*+))++)){0,24}[ \\t]*\\)|\\{\\{(?:\\s*\\.?[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*(?:\\[\\s*(?:'[\\w.-]+'|\\\"[\\w.-]+\\\"|\\d+)\\s*\\])*(?:\\s*\\|\\s*[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*)*\\s*\\}\\}|\\.?(?:[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*)?)|<[A-Za-z][\\w.-]*>)[`)\\]},;]*",
+   "flags": 0
+  },
+  "_ALNUM_RUN_RE": {
+   "re": "[A-Za-z0-9]{8,}",
+   "flags": 0
+  },
+  "_AUTH_SCHEME_WORD": {
+   "str": "(?:bearer|basic|bot|token|digest|negotiate|ntlm|oauth)(?=[`)\\],.;:!?]*(?:[\\s\\\"']|$))"
+  },
+  "_AUTH_HEADER_RE": {
+   "re": "((?:Proxy-)?Authorization:\\s*)(?!\\\\s[*+?])(`?[A-Za-z][\\w.+-]*\\s+)?(?!(?:bearer|basic|bot|token|digest|negotiate|ntlm|oauth)(?=[`)\\],.;:!?]*(?:[\\s\\\"']|$)))([^\\s\\\"']+)",
+   "flags": 2
+  },
+  "_AUTH_GATE_RE": {
+   "re": "uthorization",
+   "flags": 2
+  },
+  "SECRET_HEADER_NAME_LIST": {
+   "tuple": [
+    "x-api-key",
+    "x-goog-api-key",
+    "api-key",
+    "apikey",
+    "x-api-token",
+    "x-auth-token",
+    "x-access-token"
+   ]
+  },
+  "_SECRET_HEADER_NAMES": {
+   "str": "(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)"
+  },
+  "_SECRET_HEADER_LINE_RE": {
+   "re": "(^[ \\t]*(?:[<>][ \\t]+)?(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)[ \\t]*:[ \\t]*)([^\\r\\n]+)",
+   "flags": 10
+  },
+  "_SECRET_HEADER_INLINE_RE": {
+   "re": "((?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)[ \\t]*:[ \\t]*)((?:[<(&;|]+(?![\\s;&|<>()]|$))?(?:[^\\s\\\"';&|<>()`\\\\]|[;&|](?![\\s;&|<>()]|$))+)",
+   "flags": 2
+  },
+  "_SECRET_HEADER_DOUBLE_QUOTED_RE": {
+   "re": "((?:^|[ \\t])(?:-H(?:(?:[ \\t]|\\\\\\r?\\n)*|=)|--header(?:(?:[ \\t]|\\\\\\r?\\n)+|=))\")((?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token):[ \\t]*)((?:\\\\\\r?\\n|\\\\.|[^\"\\\\\\r\\n])+)(\")",
+   "flags": 2
+  },
+  "_SECRET_HEADER_SINGLE_QUOTED_RE": {
+   "re": "((?:^|[ \\t])(?:-H(?:(?:[ \\t]|\\\\\\r?\\n)*|=)|--header(?:(?:[ \\t]|\\\\\\r?\\n)+|=))')((?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token):[ \\t]*)([^'\\r\\n]+)(')",
+   "flags": 2
+  },
+  "_SECRET_HEADER_UNQUOTED_CURL_RE": {
+   "re": "((?:^|[ \\t])(?:-H(?:(?:[ \\t]|\\\\\\r?\\n)*|=)|--header(?:(?:[ \\t]|\\\\\\r?\\n)+|=))(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token):)((?:\\\\[^\\r\\n]|[^ \\t\\r\\n;&|<>()$`\\\\])+)",
+   "flags": 10
+  },
+  "_SECRET_HEADER_JSON_RE": {
+   "re": "(\"(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])+)(\")",
+   "flags": 2
+  },
+  "_SECRET_HEADER_JSON_UNTERMINATED_RE": {
+   "re": "(\"(?:x-api-key|x-goog-api-key|api-key|apikey|x-api-token|x-auth-token|x-access-token)\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*(?:\\\\)?)(?=\\r?\\n|\\Z)",
+   "flags": 10
+  },
+  "_COOKIE_HEADER_LINE_RE": {
+   "re": "(^[ \\t]*(?:[<>][ \\t]+)?(?:Set-)?Cookie:[ \\t]*)([!#$%&'*+\\-.^_`|~0-9A-Za-z]+=[^\\r\\n]*)",
+   "flags": 10
+  },
+  "_COOKIE_HEADER_DOUBLE_QUOTED_RE": {
+   "re": "((?:^|[ \\t])(?:-H(?:(?:[ \\t]|\\\\\\r?\\n)*|=)|--header(?:(?:[ \\t]|\\\\\\r?\\n)+|=))\")((?:Set-)?Cookie:[ \\t]*)([!#$%&\\'*+\\-.^_`|~0-9A-Za-z]+=(?:\\\\\\r?\\n|\\\\.|[^\"\\\\\\r\\n])*)(\")",
+   "flags": 2
+  },
+  "_COOKIE_HEADER_SINGLE_QUOTED_RE": {
+   "re": "((?:^|[ \\t])(?:-H(?:(?:[ \\t]|\\\\\\r?\\n)*|=)|--header(?:(?:[ \\t]|\\\\\\r?\\n)+|=))')((?:Set-)?Cookie:[ \\t]*)([!#$%&'*+\\-.^_`|~0-9A-Za-z]+=[^'\\r\\n]*)(')",
+   "flags": 2
+  },
+  "_COOKIE_HEADER_UNQUOTED_CURL_RE": {
+   "re": "((?:^|[ \\t])(?:-H(?:(?:[ \\t]|\\\\\\r?\\n)*|=)|--header(?:(?:[ \\t]|\\\\\\r?\\n)+|=))(?:Set-)?Cookie:[ \\t]*)([!#$%&'*+\\-.^_`|~0-9A-Za-z]+=(?:\\\\[^\\r\\n]|[^ \\t\\r\\n;&|<>()$`\\\\])*)",
+   "flags": 10
+  },
+  "_COOKIE_HEADER_JSON_RE": {
+   "re": "(\"(?:Set-)?Cookie\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*)(\")",
+   "flags": 2
+  },
+  "_COOKIE_HEADER_JSON_UNTERMINATED_RE": {
+   "re": "(\"(?:Set-)?Cookie\"\\s*:\\s*\")((?:\\\\[^\\r\\n]|[^\"\\\\\\r\\n])*(?:\\\\)?)(?=\\r?\\n|\\Z)",
+   "flags": 10
+  },
+  "_COOKIE_PAIR": {
+   "str": "[!#$%&'*+\\-.^_`|~0-9A-Za-z]+=(?:\\\"[^\\\"\\r\\n]*\\\"|(?:[^\\s;\\\\\\\"'`]|'(?![\\s'\\\"`;&|<>()]|$))*)"
+  },
+  "_COOKIE_HEADER_INLINE_RE": {
+   "re": "(\\b(?P<set>Set-)?Cookie:[ \\t]*)(?:[!#$%&'*+\\-.^_`|~0-9A-Za-z]+=(?:\\\"[^\\\"\\r\\n]*\\\"|(?:[^\\s;\\\\\\\"'`]|'(?![\\s'\\\"`;&|<>()]|$))*)(?:;[ \\t]*[!#$%&'*+\\-.^_`|~0-9A-Za-z]+=(?:\\\"[^\\\"\\r\\n]*\\\"|(?:[^\\s;\\\\\\\"'`]|'(?![\\s'\\\"`;&|<>()]|$))*))*|(?(set)[^\\s\\\\\\\"';&|<>()$`*=]{16,}+(?![^\\s;])|(?!)))",
+   "flags": 2
+  },
+  "_MASKED_VALUE_RE": {
+   "re": "(?:\\*{3}|«redacted(?::[^»\\s]*|-secret)»|\\[REDACTED\\])(?:\\s|$)",
+   "flags": 0
+  },
+  "_COOKIE_ASSIGN_RE": {
+   "re": "(?<![\\w?&])((?:[A-Za-z0-9]+_)*+cookie\\s*=(?!=)\\s*)(?:(?P<q>[\\\"'])(?P<quoted>(?:(?!(?P=q))[^\\\\\\r\\n]|\\\\.)*)(?P=q)(?P<tail>(?:\\\\.|'[^'\\r\\n]*+'|\\\"[^\\\"\\s\\\\,:{}\\[\\]]*+\\\"|[^\\s\\\"'\\\\;&|<>(),]++)*+)|(?P<bare>(?:[^\\s\\\"'`\\\\;,&|<>()]|&(?![&\\s]|$)|;(?=[!#$%'*+\\-.^_|~0-9A-Za-z]+=))+))",
+   "flags": 2
+  }
+ },
+ "agent.redact_hermes_home": {},
+ "agent.redact_partial_keys": {
+  "_PRIVATE_KEY_ARMOR_RE": {
+   "re": "-----(BEGIN|END)[A-Z ]*PRIVATE KEY-----",
+   "flags": 0
+  },
+  "_PEM_BODY_LINE_RE": {
+   "re": "[ \\t]*(?![0-9A-Fa-f]+[ \\t]*$)[A-Za-z0-9+/=]{16,}[ \\t]*",
+   "flags": 0
+  },
+  "_PEM_TRAILER_RE": {
+   "re": "[ \\t]*(?:[A-Za-z0-9+/]{1,15}={0,2}|==?)[ \\t]*",
+   "flags": 0
+  }
+ },
+ "agent.redact_pattern_shape": {},
+ "agent.redact_phone_policy": {
+  "__conditional_annotations__": {
+   "set": []
+  },
+  "_WARNED": {
+   "set": []
+  }
+ },
+ "agent.redact_secret_sources": {
+  "__conditional_annotations__": {
+   "set": []
+  },
+  "REDACTED_SECRET_SOURCE_VALUE": {
+   "str": "«redacted:secret-source»"
+  },
+  "_PLAIN_WORD_OR_HOST_RE": {
+   "re": "[A-Za-z][a-z]*|[a-z0-9-]+(?:\\.[a-z0-9-]+)+",
+   "flags": 0
+  },
+  "_PEM_ARMOR": {
+   "str": "-----BEGIN "
+  },
+  "_SECRET_LINE_RE": {
+   "re": "[A-Za-z0-9+/=]{16,}",
+   "flags": 0
+  },
+  "SECRET_SOURCES_ORIGIN": {
+   "str": "secret-sources"
+  }
+ },
+ "agent.redact_spaced_cfg": {
+  "_SPACED_EQ_RE": {
+   "re": "[ \\t]=|=[ \\t]",
+   "flags": 0
+  },
+  "_SPACED_SEP": {
+   "str": "(?:[ \\t]++=(?![=>~])[ \\t]*+|=(?![=>~])[ \\t]++)"
+  },
+  "_QUOTED": {
+   "str": "(?P<q>['\\\"])(?P<qv>(?:\\\\.|(?!(?P=q))[^\\\\\\n])++)(?P=q)(?=[ \\t]*+(?:[;,#]|//|\\r?$))"
+  },
+  "_UNQUOTED": {
+   "str": "(?P<uv>[^\\s'\\\"]++)(?=(?:[ \\t]++[#;][^\\n]*+)?[ \\t]*+\\r?$)"
+  },
+  "_CODE_KEYWORDS": {
+   "set": [
+    "false",
+    "nil",
+    "none",
+    "null",
+    "true",
+    "undefined"
+   ]
+  },
+  "_IDENTIFIER_PATH_RE": {
+   "re": "[A-Za-z_$][\\w$]*+(?:\\.[A-Za-z_$][\\w$]*+)*+",
+   "flags": 0
+  },
+  "_patterns.dotted": {
+   "re": "(?<![A-Za-z0-9_.\\-])(?!(?<=[Aa][Pp][Ii] )[Kk][Ee][Yy])(?P<key>(?P<name>(?:[A-Za-z0-9_\\-]|(?<=[Aa][Pp][Ii]) (?=[Kk][Ee][Yy]))*+\\.(?:[A-Za-z0-9_.\\-]|(?<=[Aa][Pp][Ii]) (?=[Kk][Ee][Yy]))*+))(?:[ \\t]++=(?![=>~])[ \\t]*+|=(?![=>~])[ \\t]++)(?:(?P<q>['\\\"])(?P<qv>(?:\\\\.|(?!(?P=q))[^\\\\\\n])++)(?P=q)(?=[ \\t]*+(?:[;,#]|//|\\r?$))|(?P<uv>[^\\s'\\\"]++)(?=(?:[ \\t]++[#;][^\\n]*+)?[ \\t]*+\\r?$))",
+   "flags": 8
+  },
+  "_patterns.anchored": {
+   "re": "(?P<key>^[ \\t]*(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?(?:export[ \\t]+)?(?P<name>(?:[A-Za-z0-9_.\\-]|(?<=[Aa][Pp][Ii]) (?=[Kk][Ee][Yy]))++))(?:[ \\t]++=(?![=>~])[ \\t]*+|=(?![=>~])[ \\t]++)(?:(?P<q>['\\\"])(?P<qv>(?:\\\\.|(?!(?P=q))[^\\\\\\n])++)(?P=q)(?=[ \\t]*+(?:[;,#]|//|\\r?$))|(?P<uv>[^\\s'\\\"]++)(?=(?:[ \\t]++[#;][^\\n]*+)?[ \\t]*+\\r?$))",
+   "flags": 10
+  }
+ },
+ "agent.redact_structured": {
+  "_MASK": {
+   "str": "***"
+  },
+  "_SENTINEL": {
+   "str": "[redaction-unverified]"
+  }
+ },
+ "agent.redact_vault_values": {
+  "__conditional_annotations__": {
+   "set": []
+  },
+  "REDACTED_VAULT_VALUE": {
+   "str": "«redacted-vault-secret»"
+  }
+ },
+ "agent.redact_zhipu": {
+  "_ZHIPU_API_KEY_RE": {
+   "re": "(?<![A-Za-z0-9_.-])([0-9a-f]{32}\\.[A-Za-z0-9]{16,})(?![A-Za-z0-9_.-])",
+   "flags": 0
+  }
+ },
+ "agent.redaction.field_dumps": {
+  "_LINE_NUMBER_GUTTER": {
+   "str": "(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?"
+  },
+  "_DSN_PW_PLACEHOLDER_RE": {
+   "re": "<(?:[a-z][a-z_ -]*|[A-Z][A-Z_ -]*)>|\\$\\{?[A-Z_][A-Z0-9_]*\\}?|%[A-Z_][A-Z0-9_]*%",
+   "flags": 0
+  },
+  "_YAML_CFG_NAMES": {
+   "str": "(?:api[ _.\\-]?key|token|secret|passwd|password|credential|client[ _.\\-]?key[ _.\\-]?data|(?:private|signing|encryption|master|hmac)[ _.\\-]?key)"
+  },
+  "_LABELLED_FIELD_RE": {
+   "re": "(^[ \\t]{0,64}(?:[0-9]+(?:[|:\\-]|\\t)[ \\t]*)?(?:db[ \\t]{1,8})?field[ \\t]{1,8}[A-Za-z0-9_.\\-]{0,64}(?:api[ _.\\-]?key|token|secret|passwd|password|credential|client[ _.\\-]?key[ _.\\-]?data|(?:private|signing|encryption|master|hmac)[ _.\\-]?key)[A-Za-z0-9_.\\-]{0,64})(:[ \\t]{0,16}(?:[A-Za-z][A-Za-z0-9_\\[\\],.]{0,63}[ \\t]{0,16}=[ \\t]{0,16}|(?=['\\\"])))(\\\"(?:\\\\[^\\r\\n]|[^\\\"\\\\\\r\\n])*+\\\"|'(?:''|[^'\\r\\n])*+'|['\\\"][^\\r\\n]*+|<[^<>\\r\\n]{1,128}>|\\$\\{[^}\\r\\n]{1,128}\\}|[^\\s&]++)",
+   "flags": 10
+  }
+ }
+}
