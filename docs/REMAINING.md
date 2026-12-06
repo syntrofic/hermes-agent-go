@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 151 | 54 | 205 |
-| G2 | 95 | 19 | 114 |
+| G2 | 94 | 20 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **570** | **85** | **655** |
+| **All** | **569** | **86** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **127**. CLI leaves that still exit 70: **318**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **128**. CLI leaves that still exit 70: **317**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -521,11 +521,10 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [ ] `hermes plugins trust-update-url`
 - [ ] `hermes plugins update`
 
-### `hermes skills` (8 left of 27)
+### `hermes skills` (7 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes skills browse`
-- [ ] `hermes skills check`
 - [ ] `hermes skills inspect`
 - [ ] `hermes skills install`
 - [ ] `hermes skills publish`
@@ -551,6 +550,7 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 - [x] `hermes skills uninstall` — D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
 - [x] `hermes skills audit` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial)
 - [x] `hermes skills config` — D-04-107: testdata/golden/oracle/skills_audit_config.json (TestSkillsAuditConfigMatchOfficial; non-TTY gate; interactive curses UI still stub on TTY)
+- [x] `hermes skills check` — D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 

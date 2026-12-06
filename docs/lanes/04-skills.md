@@ -34,3 +34,7 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
   (RE2-safe THREAT_PATTERNS subset, format_scan_report / should_allow_install / trust resolve) and
   AST deep-scan empty report; `skills config` non-TTY refuse matches official `_require_tty`.
   Interactive curses checklist for config still stubbed on TTY. Oracle: `skills_audit_config.json`.
+
+- **D-04-108** (`skills check`): offline statuses (`orphaned`, `invalid_install`, empty) match
+  official; live hash compare uses optional `SkillFetcher` (nil → `unavailable`) until hub
+  source adapters are wired. Oracle: `skills_check.json`.
