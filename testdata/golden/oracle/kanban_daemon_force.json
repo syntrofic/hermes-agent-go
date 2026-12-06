@@ -1,0 +1,81 @@
+[
+ {
+  "name": "daemon_force_bounded",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid=[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "daemon",
+     "--force",
+     "--interval",
+     "0.2"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_KANBAN_MAX_POLL_TICKS": "2"
+    },
+    "interrupt_after": 0.45,
+    "interrupt_wait_for": "STANDALONE via --force",
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "(dispatcher stopped)\n",
+    "files": {},
+    "stderr": "Kanban dispatcher running STANDALONE via --force (interval=0.2s, <SCRUB>). Ctrl-C to stop. NOTE: if a gateway is also running with dispatch_in_gateway=true (default), you have two dispatchers racing for claims.\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "daemon",
+     "--force",
+     "--interval",
+     "0.2",
+     "--verbose"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_KANBAN_MAX_POLL_TICKS": "2"
+    },
+    "interrupt_after": 0.45,
+    "interrupt_wait_for": "STANDALONE via --force",
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "(dispatcher stopped)\n",
+    "files": {},
+    "stderr": "Kanban dispatcher running STANDALONE via --force (interval=0.2s, <SCRUB>). Ctrl-C to stop. NOTE: if a gateway is also running with dispatch_in_gateway=true (default), you have two dispatchers racing for claims.\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "daemon",
+     "--force",
+     "--interval",
+     "0.2",
+     "--pidfile",
+     "<TMP>/u/.hermes/daemon.pid"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_KANBAN_MAX_POLL_TICKS": "1"
+    },
+    "interrupt_after": 0.35,
+    "interrupt_wait_for": "STANDALONE via --force",
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "(dispatcher stopped)\n",
+    "files": {},
+    "stderr": "Kanban dispatcher running STANDALONE via --force (interval=0.2s, <SCRUB>). Ctrl-C to stop. NOTE: if a gateway is also running with dispatch_in_gateway=true (default), you have two dispatchers racing for claims.\n"
+   }
+  ]
+ }
+]

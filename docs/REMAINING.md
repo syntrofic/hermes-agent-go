@@ -201,7 +201,7 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [x] `hermes kanban` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; bare help)
 - [x] `hermes kanban assignees` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban set-model` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
-- [x] `hermes kanban daemon` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial; deprecation path; --force deferred)
+- [x] `hermes kanban daemon` — D-02-014: testdata/golden/oracle/kanban_daemon_force.json + kanban_leftover_a.json (TestKanbanDaemonForceMatchOfficial / TestKanbanLeftoverAMatchOfficial; --force loop + deprecation)
 - [x] `hermes kanban notify-list` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban notify-subscribe` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)
 - [x] `hermes kanban notify-unsubscribe` — D-02-010: testdata/golden/oracle/kanban_leftover_a.json (TestKanbanLeftoverAMatchOfficial)

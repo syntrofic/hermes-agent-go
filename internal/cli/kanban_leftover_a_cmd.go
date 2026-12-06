@@ -2,6 +2,8 @@ package cli
 
 import (
 	"fmt"
+	"os"
+	"strconv"
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/argparse"
@@ -133,9 +135,53 @@ func cmdKanbanDaemon(c *Ctx) int {
 		fmt.Fprintln(c.Stderr, kanbanDaemonDeprecated)
 		return 2
 	}
-	// --force standalone loop is long-running; not covered by oracle leftover-a.
-	fmt.Fprintln(c.Stderr, "hermes kanban daemon --force: standalone loop not ported in this PR (use gateway)")
-	return 70
+	// Init before "started" so DB path errors surface immediately (official).
+	if _, _, err := kanban.OpenRW(""); err != nil {
+		fmt.Fprintf(c.Stderr, "kanban: could not initialize database: %v\n", err)
+		return 1
+	}
+	pidfile := strArg(c, "pidfile")
+	if pidfile != "" {
+		if err := kanban.WritePidfile(pidfile); err != nil {
+			fmt.Fprintf(c.Stderr, "warning: could not write pidfile %s: %v\n", pidfile, err)
+		} else {
+			defer func() { _ = os.Remove(pidfile) }()
+		}
+	}
+	interval := floatArg(c, "interval", 60.0)
+	var maxSpawn *int
+	if v, ok := c.Args["max"]; ok && v != nil {
+		switch x := v.(type) {
+		case int:
+			maxSpawn = &x
+		case int64:
+			i := int(x)
+			maxSpawn = &i
+		case float64:
+			i := int(x)
+			maxSpawn = &i
+		}
+	}
+	fmt.Fprintf(c.Stderr,
+		"Kanban dispatcher running STANDALONE via --force (interval=%vs, pid=%d). Ctrl-C to stop. NOTE: if a gateway is also running with dispatch_in_gateway=true (default), you have two dispatchers racing for claims.\n",
+		formatDaemonInterval(interval), os.Getpid())
+	return kanban.RunDaemon(kanban.DaemonOpts{
+		Interval:     interval,
+		MaxSpawn:     maxSpawn,
+		FailureLimit: intArg(c, "failure_limit", kanban.DefaultFailureLimit),
+		Verbose:      boolArg(c, "verbose"),
+		Out:          c.Stdout,
+		Err:          c.Stderr,
+	})
+}
+
+func formatDaemonInterval(v float64) string {
+	// Python f"{interval}" for 5.0 → "5.0"
+	s := strconv.FormatFloat(v, 'f', -1, 64)
+	if !strings.Contains(s, ".") {
+		s += ".0"
+	}
+	return s
 }
 
 func cmdKanbanNotifyList(c *Ctx) int {
