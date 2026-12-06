@@ -1,0 +1,633 @@
+{
+ "cases": [
+  {
+   "name": "scrub_default",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "MY_HARMLESS_VAR": "keep",
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "VIRTUAL_ENV": "/venv",
+    "CONDA_PREFIX": "/conda",
+    "PYTHONHOME": "/poison",
+    "NOTIFY_SOCKET": "/run/notify",
+    "WATCHDOG_USEC": "1",
+    "HERMES_LAUNCHD_LABEL": "x",
+    "openai_api_key": "TESTONLY-lower",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "PYTHONPATH": "/user/lib::/other"
+   },
+   "kwargs": {
+    "extra": {
+     "_HERMES_FORCE_OPENAI_API_KEY": "TESTONLY-forced",
+     "_HERMES_FORCE_AUXILIARY_A_API_KEY": "TESTONLY-x",
+     "MY_EXTRA": "e"
+    }
+   }
+  },
+  {
+   "name": "scrub_supervised_child_pin",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "HERMES_SUPERVISED_CHILD": "1",
+    "HERMES_GATEWAY_EXTERNAL_SUPERVISOR": "yes"
+   }
+  },
+  {
+   "name": "scrub_buzz_context",
+   "fn": "build",
+   "process_env": {
+    "BUZZ_MANAGED_AGENT": "1"
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "BUZZ_RELAY_URL": "ws://localhost:9"
+   }
+  },
+  {
+   "name": "noscrub_inherit_home",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "MY_HARMLESS_VAR": "keep",
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "VIRTUAL_ENV": "/venv",
+    "CONDA_PREFIX": "/conda",
+    "PYTHONHOME": "/poison",
+    "NOTIFY_SOCKET": "/run/notify",
+    "WATCHDOG_USEC": "1",
+    "HERMES_LAUNCHD_LABEL": "x",
+    "openai_api_key": "TESTONLY-lower",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "PYTHONPATH": "/user/lib::/other"
+   },
+   "kwargs": {
+    "scrub_secrets": false,
+    "inherit_profile_home": true,
+    "extra": {
+     "MY_EXTRA": "e",
+     "OPENAI_API_KEY": "TESTONLY-extra"
+    }
+   }
+  },
+  {
+   "name": "noscrub_no_home",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "MY_HARMLESS_VAR": "keep",
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "VIRTUAL_ENV": "/venv",
+    "CONDA_PREFIX": "/conda",
+    "PYTHONHOME": "/poison",
+    "NOTIFY_SOCKET": "/run/notify",
+    "WATCHDOG_USEC": "1",
+    "HERMES_LAUNCHD_LABEL": "x",
+    "openai_api_key": "TESTONLY-lower",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "PYTHONPATH": "/user/lib::/other"
+   },
+   "kwargs": {
+    "scrub_secrets": false,
+    "inherit_profile_home": false
+   }
+  },
+  {
+   "name": "noscrub_byte_preserving",
+   "fn": "build",
+   "base": {
+    "PATH": "/bin",
+    "PYTHONHOME": "/poison",
+    "VIRTUAL_ENV": "/venv",
+    "SERVICE_TOKEN": "fake",
+    "HERMES_HOME": "/original"
+   },
+   "kwargs": {
+    "scrub_secrets": false,
+    "inherit_profile_home": false
+   }
+  },
+  {
+   "name": "scrub_config_declared_keys",
+   "fn": "build",
+   "files": {
+    "u/.hermes/config.yaml": "model:\n  provider: custom\n  api: ${MODEL_API_REF}\ncustom_providers:\n- name: x\n  key_env: MY_CUSTOM_KEY\n  apiKey: prefix-${EMBEDDED_SECRET}\nproviders:\n  foo:\n    keyEnv: CAMEL_KEY_HOLDER\n    api_key: ${env:ENV_FORM_KEY}\n    token: ${bitwarden:NOT_ENV}\nmcp_servers:\n  s:\n    env:\n      api_key: ${MCP_ONLY_KEY}\n    api_key: ${MCP_ONLY_KEY2}\n"
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "MY_CUSTOM_KEY": "TESTONLY-a",
+    "EMBEDDED_SECRET": "TESTONLY-b",
+    "CAMEL_KEY_HOLDER": "TESTONLY-c",
+    "ENV_FORM_KEY": "TESTONLY-d",
+    "NOT_ENV": "keep",
+    "MCP_ONLY_KEY": "keep",
+    "MCP_ONLY_KEY2": "keep",
+    "MODEL_API_REF": "TESTONLY-e",
+    "my_custom_key": "TESTONLY-lower"
+   }
+  },
+  {
+   "name": "hermes_config_declared_inherit",
+   "fn": "hermes",
+   "kwargs": {
+    "inherit_credentials": true
+   },
+   "files": {
+    "u/.hermes/config.yaml": "custom_providers:\n- name: x\n  key_env: MY_CUSTOM_KEY\n"
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "MY_CUSTOM_KEY": "TESTONLY-a",
+    "OPENAI_API_KEY": "TESTONLY-o",
+    "GH_TOKEN": "TESTONLY-gh"
+   }
+  },
+  {
+   "name": "scrub_user_platform_plugin",
+   "fn": "build",
+   "files": {
+    "u/.hermes/plugins/platforms/acme/plugin.yaml": "name: acme\nrequires_env:\n- ACME_BOT_TOKEN\n- name: ACME_HOOK_URL\n- name: ACME_PLAIN_KEY\n  password: false\noptional_env:\n- name: ACME_SECRET_THING\n  secret: true\n- name: ACME_TOOL_TOKEN\n  category: tool\n- OPENAI_API_KEY\n",
+    "u/.hermes/plugins/flat/plugin.yml": "kind: platform\nrequires_env: [FLAT_BOT_TOKEN]\n",
+    "u/.hermes/plugins/notplat/plugin.yaml": "kind: tool\nrequires_env: [NOTPLAT_TOKEN]\n",
+    "u/.hermes/plugins/__pycache__/plugin.yaml": "kind: platform\nrequires_env: [DUNDER_TOKEN]\n"
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "ACME_BOT_TOKEN": "TESTONLY-1",
+    "ACME_HOOK_URL": "http://localhost:2",
+    "ACME_PLAIN_KEY": "k",
+    "ACME_SECRET_THING": "TESTONLY-2",
+    "ACME_TOOL_TOKEN": "TESTONLY-3",
+    "FLAT_BOT_TOKEN": "TESTONLY-4",
+    "NOTPLAT_TOKEN": "TESTONLY-5",
+    "DUNDER_TOKEN": "TESTONLY-6"
+   }
+  },
+  {
+   "name": "hermes_platform_plugin_inherit",
+   "fn": "hermes",
+   "kwargs": {
+    "inherit_credentials": true
+   },
+   "files": {
+    "u/.hermes/plugins/platforms/acme/plugin.yaml": "requires_env: [ACME_BOT_TOKEN]\n"
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "ACME_BOT_TOKEN": "TESTONLY-1",
+    "OPENAI_API_KEY": "TESTONLY-o"
+   }
+  },
+  {
+   "name": "hermes_default",
+   "fn": "hermes",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "MY_HARMLESS_VAR": "keep",
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "VIRTUAL_ENV": "/venv",
+    "CONDA_PREFIX": "/conda",
+    "PYTHONHOME": "/poison",
+    "NOTIFY_SOCKET": "/run/notify",
+    "WATCHDOG_USEC": "1",
+    "HERMES_LAUNCHD_LABEL": "x",
+    "openai_api_key": "TESTONLY-lower",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "PYTHONPATH": "/user/lib::/other"
+   }
+  },
+  {
+   "name": "hermes_inherit",
+   "fn": "hermes",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "OPENAI_API_KEY": "TESTONLY-openai",
+    "GH_TOKEN": "TESTONLY-gh",
+    "GITHUB_TOKEN": "TESTONLY-ghub",
+    "MY_HARMLESS_VAR": "keep",
+    "AUXILIARY_VISION_API_KEY": "TESTONLY-aux",
+    "AUXILIARY_VISION_BASE_URL": "http://localhost:1/v1",
+    "GATEWAY_RELAY_FOO_TOKEN": "TESTONLY-relay",
+    "GATEWAY_RELAY_REGION": "eu",
+    "HERMES_MODEL_API_KEY": "TESTONLY-model",
+    "HERMES_CUSTOM_ABC_API_KEY": "TESTONLY-custom",
+    "HERMES_PROVIDER_ZED_API_KEY": "TESTONLY-prov",
+    "_HERMES_FORCE_ANTHROPIC_API_KEY": "TESTONLY-forced-in-base",
+    "VIRTUAL_ENV": "/venv",
+    "CONDA_PREFIX": "/conda",
+    "PYTHONHOME": "/poison",
+    "NOTIFY_SOCKET": "/run/notify",
+    "WATCHDOG_USEC": "1",
+    "HERMES_LAUNCHD_LABEL": "x",
+    "openai_api_key": "TESTONLY-lower",
+    "BUZZ_PRIVATE_KEY": "TESTONLY-buzz",
+    "CLAUDE_CODE_OAUTH_TOKEN": "TESTONLY-claude",
+    "TELEGRAM_BOT_TOKEN": "TESTONLY-tg",
+    "SLACK_SIGNING_SECRET": "TESTONLY-slack",
+    "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+    "AWS_BEARER_TOKEN_BEDROCK": "TESTONLY-bedrock",
+    "TENOR_API_KEY": "TESTONLY-tenor",
+    "MODAL_TOKEN_ID": "TESTONLY-modal",
+    "HERMES_BRIDGED_DISCORD_HOME_CHANNEL": "sha256:nomatch",
+    "PYTHONPATH": "/user/lib::/other"
+   },
+   "kwargs": {
+    "inherit_credentials": true
+   }
+  },
+  {
+   "name": "hermes_pythonutf8_kept",
+   "fn": "hermes",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "PYTHONUTF8": "0"
+   }
+  },
+  {
+   "name": "tmpdir_user_set",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TMPDIR": "/var/folders/x"
+   }
+  },
+  {
+   "name": "tmpdir_ours_rederived",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TMPDIR": "/old/scratch",
+    "TMP": "/old/scratch",
+    "HERMES_SCRATCH_DIR": "/old/scratch"
+   }
+  },
+  {
+   "name": "tmp_partial_user",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TEMP": "/user/temp"
+   }
+  },
+  {
+   "name": "home_mode_profile",
+   "fn": "build",
+   "files": {
+    "u/.hermes/home/.keep": ""
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TERMINAL_HOME_MODE": "profile"
+   }
+  },
+  {
+   "name": "home_mode_profile_alias_isolated",
+   "fn": "build",
+   "files": {
+    "u/.hermes/home/.keep": ""
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TERMINAL_HOME_MODE": "isolated"
+   }
+  },
+  {
+   "name": "home_mode_profile_missing_dir",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TERMINAL_HOME_MODE": "profile"
+   }
+  },
+  {
+   "name": "home_is_profile_home_repaired",
+   "fn": "build",
+   "files": {
+    "u/.hermes/home/.keep": ""
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u/.hermes/home",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "HERMES_REAL_HOME": "<TMP>/real"
+   }
+  },
+  {
+   "name": "home_is_profile_home_no_real",
+   "fn": "build",
+   "files": {
+    "u/.hermes/home/.keep": ""
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u/.hermes/home",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8"
+   }
+  },
+  {
+   "name": "home_mode_real_repairs",
+   "fn": "build",
+   "files": {
+    "u/.hermes/home/.keep": ""
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u/.hermes/home",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "TERMINAL_HOME_MODE": "host",
+    "HERMES_REAL_HOME": "<TMP>/real"
+   }
+  },
+  {
+   "name": "no_home_in_base",
+   "fn": "build",
+   "base": {
+    "PATH": "/bin",
+    "HERMES_HOME": "<TMP>/u/.hermes"
+   }
+  },
+  {
+   "name": "path_has_bin_dir",
+   "fn": "build",
+   "base": {
+    "PATH": "/opt/hermes/bin:/usr/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8"
+   }
+  },
+  {
+   "name": "path_missing",
+   "fn": "build",
+   "base": {
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes"
+   }
+  },
+  {
+   "name": "process_env_snapshot",
+   "fn": "build",
+   "process_env": {
+    "OPENAI_API_KEY": "TESTONLY-o",
+    "KEEP_ME": "1",
+    "LANG": "C.UTF-8"
+   },
+   "base": null
+  },
+  {
+   "name": "kanban_task_scrub",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "HERMES_KANBAN_TASK": "t1",
+    "HERMES_KANBAN_BOARD": "b",
+    "HERMES_SESSION_SOURCE": "kanban"
+   }
+  },
+  {
+   "name": "kanban_task_noscrub",
+   "fn": "build",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "HERMES_KANBAN_TASK": "t1",
+    "HERMES_DELEGATED_CHILD_CONTEXT": "/fenced/root"
+   },
+   "kwargs": {
+    "scrub_secrets": false
+   }
+  },
+  {
+   "name": "git_env_basic",
+   "fn": "git_env",
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "GIT_CONFIG_PARAMETERS": "'core.pager=less'",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "core.pager",
+    "GIT_CONFIG_VALUE_0": "less",
+    "GIT_DIR": "/x/.git",
+    "GIT_WORK_TREE": "/x",
+    "GIT_SSH_COMMAND": "ssh -i k",
+    "GIT_ASKPASS": "/a"
+   }
+  },
+  {
+   "name": "git_env_safe_directories",
+   "fn": "git_env",
+   "files": {
+    "u/.gitconfig": "[safe]\n\tdirectory = *\n\tdirectory =\n\tdirectory = /srv/repo with space\n"
+   },
+   "base": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "HOME": "<TMP>/u",
+    "HERMES_HOME": "<TMP>/u/.hermes",
+    "LANG": "C.UTF-8",
+    "GIT_CONFIG_NOSYSTEM": "1"
+   }
+  },
+  {
+   "name": "harden_0",
+   "fn": "harden",
+   "argv": [
+    "diff",
+    "HEAD"
+   ]
+  },
+  {
+   "name": "harden_1",
+   "fn": "harden",
+   "argv": [
+    "-C",
+    "diff",
+    "status"
+   ]
+  },
+  {
+   "name": "harden_2",
+   "fn": "harden",
+   "argv": [
+    "-c",
+    "diff.x=y",
+    "log",
+    "-1"
+   ]
+  },
+  {
+   "name": "harden_3",
+   "fn": "harden",
+   "argv": [
+    "--no-pager",
+    "show"
+   ]
+  },
+  {
+   "name": "harden_4",
+   "fn": "harden",
+   "argv": [
+    "status"
+   ]
+  },
+  {
+   "name": "harden_5",
+   "fn": "harden",
+   "argv": []
+  },
+  {
+   "name": "harden_6",
+   "fn": "harden",
+   "argv": [
+    "--git-dir",
+    "/g",
+    "blame",
+    "f"
+   ]
+  },
+  {
+   "name": "harden_7",
+   "fn": "harden",
+   "argv": [
+    "-p"
+   ]
+  }
+ ]
+}

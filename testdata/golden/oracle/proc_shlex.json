@@ -1,0 +1,182 @@
+[
+ {
+  "in": "echo hi",
+  "want": [
+   "echo",
+   "hi"
+  ],
+  "error": null
+ },
+ {
+  "in": "  a   b\tc\n d ",
+  "want": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "error": null
+ },
+ {
+  "in": "'single quoted' x",
+  "want": [
+   "single quoted",
+   "x"
+  ],
+  "error": null
+ },
+ {
+  "in": "\"double \\\" q\" y",
+  "want": [
+   "double \" q",
+   "y"
+  ],
+  "error": null
+ },
+ {
+  "in": "\"keep \\n backslash\"",
+  "want": [
+   "keep \\n backslash"
+  ],
+  "error": null
+ },
+ {
+  "in": "a\\ b c",
+  "want": [
+   "a b",
+   "c"
+  ],
+  "error": null
+ },
+ {
+  "in": "''",
+  "want": [
+   ""
+  ],
+  "error": null
+ },
+ {
+  "in": "\"\"",
+  "want": [
+   ""
+  ],
+  "error": null
+ },
+ {
+  "in": "a''b",
+  "want": [
+   "ab"
+  ],
+  "error": null
+ },
+ {
+  "in": "x 'a b'\"c d\"e",
+  "want": [
+   "x",
+   "a bc de"
+  ],
+  "error": null
+ },
+ {
+  "in": "\\'",
+  "want": [
+   "'"
+  ],
+  "error": null
+ },
+ {
+  "in": "back\\\\slash",
+  "want": [
+   "back\\slash"
+  ],
+  "error": null
+ },
+ {
+  "in": "'unterminated",
+  "want": null,
+  "error": "No closing quotation"
+ },
+ {
+  "in": "\"open",
+  "want": null,
+  "error": "No closing quotation"
+ },
+ {
+  "in": "trail\\",
+  "want": null,
+  "error": "No escaped character"
+ },
+ {
+  "in": "",
+  "want": [],
+  "error": null
+ },
+ {
+  "in": "   ",
+  "want": [],
+  "error": null
+ },
+ {
+  "in": "C:\\Users\\me\\out.txt",
+  "want": [
+   "C:Usersmeout.txt"
+  ],
+  "error": null
+ },
+ {
+  "in": "--flag=\"v w\" pos",
+  "want": [
+   "--flag=v w",
+   "pos"
+  ],
+  "error": null
+ },
+ {
+  "in": "a#b # not comment",
+  "want": [
+   "a#b",
+   "#",
+   "not",
+   "comment"
+  ],
+  "error": null
+ },
+ {
+  "in": "café 日本",
+  "want": [
+   "café",
+   "日本"
+  ],
+  "error": null
+ },
+ {
+  "in": "$HOME `cmd` ${X}",
+  "want": [
+   "$HOME",
+   "`cmd`",
+   "${X}"
+  ],
+  "error": null
+ },
+ {
+  "in": "a\\\nb",
+  "want": [
+   "a\nb"
+  ],
+  "error": null
+ },
+ {
+  "in": "\"\\\\\"",
+  "want": [
+   "\\"
+  ],
+  "error": null
+ },
+ {
+  "in": "'\\'",
+  "want": [
+   "\\"
+  ],
+  "error": null
+ }
+]

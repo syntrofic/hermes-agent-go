@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 155 | 49 | 204 |
+| G1 | 150 | 54 | 204 |
 | G2 | 114 | 0 | 114 |
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **598** | **56** | **654** |
+| **All** | **593** | **61** | **654** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **98**. CLI leaves that still exit 70: **347**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **103**. CLI leaves that still exit 70: **342**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -157,7 +157,7 @@ Official: `hermes_cli/subcommands/journey.py`, `hermes_cli/journey.py`. Verify: 
 - [ ] `hermes journey edit`
 - [ ] `hermes journey list`
 
-### `hermes kanban` (49 left of 49)
+### `hermes kanban` (44 left of 49)
 Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_kanban_block_classify.py`, `test_kanban_block_kinds.py`, `test_kanban_blocked_sticky.py` (+86). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes kanban`
@@ -168,13 +168,8 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [ ] `hermes kanban attach-rm`
 - [ ] `hermes kanban attachments`
 - [ ] `hermes kanban block`
-- [ ] `hermes kanban boards create`
 - [ ] `hermes kanban boards export`
 - [ ] `hermes kanban boards import`
-- [ ] `hermes kanban boards rename`
-- [ ] `hermes kanban boards rm`
-- [ ] `hermes kanban boards set-default-workdir`
-- [ ] `hermes kanban boards switch`
 - [ ] `hermes kanban claim`
 - [ ] `hermes kanban comment`
 - [ ] `hermes kanban complete`
@@ -209,6 +204,11 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [ ] `hermes kanban unblock`
 - [ ] `hermes kanban unlink`
 - [ ] `hermes kanban watch`
+- [x] `hermes kanban boards create` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban boards rename` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban boards rm` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban boards set-default-workdir` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+- [x] `hermes kanban boards switch` — D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
