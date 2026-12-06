@@ -224,6 +224,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D214 | P14e (informal long-tail) ports **IdleTaskFence** start/recording/close semantics as an in-process stub (no threads/writes), abandon/shutdown warning typography, claim-age abandoned fixture helper; automates plugins unknown-subcommand Did-you-mean + remaining mutator refuse (exit 70 or argparse 2). |
 | D215 | P14f (informal long-tail) ports **BuildIdleTaskSpec** / registry key / state+lock relpaths / IdleTaskRun + summary/error boundary helpers; plugins update `--yes`/`--force` refuse typography + auto-update CLI cadence line; slash `autoupdate` alias; exit-70/argparse refuse for check/rm/uninstall/autoupdate/configure/settings aliases. No register/exec/write. |
 | D216 | P14g (informal long-tail) ports idle **claim owner JSON** parse + injected `OwnerAlive` / abandon / release-unlink decisions (fixture only, no lock I/O); `PluginsSlashDispatch` mutates flag; doctor/pack refuse automation. No claim create/unlink. |
+| D217 | P14h (informal long-tail) ports **/plugins slash list** glance typography (`FormatSlashPluginsList` / none-installed / row glyphs / bundled summary) over fixture rows + `SlashPluginsRoute`; capabilities grant/revoke refuse automation. No live discover_plugins / no enable. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -433,3 +434,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported `PluginsSlashDispatch` to mark bare update / auto-update on|off as
   mutating leftovers. Automated doctor/pack refuse (exit 70 or argparse 2).
 - Evidence: `p14g_claim_owner_test.go` (3), `p14g_cli_test.go` (1).
+
+### D217 — P14h: /plugins slash list typography (2026-12-06)
+- Ported official `/plugins` glance strings from en.yaml (`none_installed`,
+  install/drop hints, user header, ✓/✗/○ rows, bundled more, enable hint,
+  system error) as `FormatSlashPluginsList` over fixture `SlashPluginRow`s.
+  `SlashPluginsRoute` lists when bare; update/auto-update still via
+  `PluginsSlashDispatch` (mutating leftover). No discover_plugins.
+- Automated capabilities / --grant/--revoke refuse (exit 70 or argparse 2).
+- Evidence: `p14h_slash_plugins_list_test.go` (4), `p14h_cli_test.go` (1).
