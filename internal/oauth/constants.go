@@ -49,3 +49,10 @@ var AnthropicOAuthTokenURLs = []string{
 const QwenOAuthDiscontinued = "Qwen OAuth was discontinued on 2026-04-15 and current Qwen CLI no longer creates " +
 	"~/.qwen/oauth_creds.json. Pick an API-key provider in `hermes model` instead: " +
 	"Alibaba Cloud (Token Plan), Alibaba Cloud (Coding Plan) or Qwen Cloud."
+
+// OpenRouter PKCE (https://openrouter.ai/docs/guides/overview/auth/oauth).
+const (
+	OpenRouterAuthURL      = "https://openrouter.ai/auth"
+	OpenRouterAuthKeysURL  = "https://openrouter.ai/api/v1/auth/keys"
+	OpenRouterOAuthDocsURL = "https://openrouter.ai/docs/guides/overview/auth/oauth"
+)
