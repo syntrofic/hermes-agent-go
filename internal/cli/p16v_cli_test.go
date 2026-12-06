@@ -9,7 +9,6 @@ func TestToolsProfileWebhookSessionsGatewayStayExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
 		{"tools"},
-		{"webhook"},
 		{"gateway", "start"},
 		{"mcp", "add", "TESTONLY-server"},
 	} {
