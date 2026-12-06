@@ -12,13 +12,17 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
-// UpdatePlugin is the git-tracked half of official update_one: refuse pinned /
-// non-git / recalled installs, git pull (or report already up to date). Catalog
-// re-pin stays for a follow-up (needs live catalog).
+// UpdatePlugin is official update_one: catalog installs re-pin to the reviewed
+// SHA (never git pull); other installs refuse pinned / non-git / recalled, then
+// git pull (or re-clone from recorded source).
 func UpdatePlugin(ctx context.Context, home, name, dir string, force bool) (output string, moved bool, err error) {
 	meta := ReadInstallMetadata(home)
 	key := filepath.Base(dir)
 	rec := meta[key]
+	if CatalogInstallRecordForDir(home, dir) != nil {
+		line, changed, err := UpdateCatalogPlugin(ctx, home, name, dir, RepinOptions{Interactive: false, Force: force})
+		return line, changed, err
+	}
 	if b, _ := rec["pinned"].(bool); b {
 		src := asString(rec["source"])
 		rev := asString(rec["revision"])
