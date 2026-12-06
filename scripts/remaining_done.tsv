@@ -162,3 +162,5 @@ kanban reopen-review	D-02-007: testdata/golden/oracle/kanban_review.json (TestKa
 kanban attach	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 kanban attachments	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
 kanban attach-rm	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+tui shared_metrics.status	D-08-006: oracle/tui_shared_metrics.json (TestOracleTUISharedMetrics)
+tui shared_metrics.set	D-08-006: oracle/tui_shared_metrics.json (TestOracleTUISharedMetrics)
