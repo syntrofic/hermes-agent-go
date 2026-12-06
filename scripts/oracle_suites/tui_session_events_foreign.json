@@ -1,0 +1,47 @@
+{"cases": [
+ {"name": "events_since_empty",
+  "scrub_map": [
+    ["\"epoch\":\\s*\"[0-9a-f]{32}\"", "\"epoch\": \"<SCRUB>\""]
+  ],
+  "requests": [
+    {"method": "session.events.since"},
+    {"method": "session.events.since", "params": {"session_id": "nope"}},
+    {"method": "session.events.since", "params": {"session_id": "nope", "last_seen": 0}},
+    {"method": "session.events.since", "params": {"session_id": "nope", "last_seen": 3}},
+    {"method": "session.events.since", "params": {"session_id": "nope", "last_seen": "bad"}}
+  ]},
+ {"name": "events_stats",
+  "requests": [
+    {"method": "session.events.stats"},
+    {"method": "session.events.stats", "params": {}}
+  ]},
+ {"name": "foreign_list",
+  "scrub_map": [
+    ["\"host\":\\s*\"[^\"]*\"", "\"host\": \"<SCRUB>\""]
+  ],
+  "requests": [
+    {"method": "session.foreign.list"},
+    {"method": "session.foreign.list", "params": {"source": "bogus"}},
+    {"method": "session.foreign.list", "params": {"offset": -1}},
+    {"method": "session.foreign.list", "params": {"limit": 0}}
+  ]},
+ {"name": "foreign_preview_import",
+  "requests": [
+    {"method": "session.foreign.preview"},
+    {"method": "session.foreign.preview", "params": {"id": "nope"}},
+    {"method": "session.foreign.import"},
+    {"method": "session.foreign.import", "params": {"id": "nope"}}
+  ]},
+ {"name": "control_guards",
+  "requests": [
+    {"method": "session.control.read"},
+    {"method": "session.control.read", "params": {"session_id": "nope"}},
+    {"method": "session.control"},
+    {"method": "session.control", "params": {"action": ""}},
+    {"method": "session.control", "params": {"action": "bogus"}},
+    {"method": "session.control", "params": {"action": "goal.gate.approve"}},
+    {"method": "session.control", "params": {"action": "subgoal.add", "session_id": "nope"}},
+    {"method": "session.control", "params": {"action": "subgoal.add", "args": "x"}},
+    {"method": "session.control", "params": {"session_id": "nope", "action": "subgoal.add", "args": {}}}
+  ]}
+]}
