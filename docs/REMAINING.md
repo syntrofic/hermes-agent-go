@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 114 | 0 | 114 |
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 146 | 2 | 148 |
+| G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **599** | **55** | **654** |
+| **All** | **598** | **56** | **654** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **98**. CLI leaves that still exit 70: **347**.
 
@@ -761,7 +761,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [ ] acp `session/set_mode`
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (139 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (138 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -836,7 +836,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `plugins.catalog.lookup`
 - [ ] tui `preview.restart`
 - [ ] tui `profiles.create`
-- [ ] tui `project.facts`
+- [x] tui `project.facts` — D-08-006: oracle/tui_project.json (TestOracleTUIProject)
 - [ ] tui `prompt.background`
 - [ ] tui `prompt.btw`
 - [ ] tui `prompt.submit`
