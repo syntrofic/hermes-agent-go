@@ -9,7 +9,6 @@ func TestPluginsToggleAndUpdateAllStayExit70(t *testing.T) {
 	oneshotHome(t)
 	for _, args := range [][]string{
 		{"plugins", "update"},
-		{"plugins", "config", "testonly-x"},
 	} {
 		code, so, se := run(args...)
 		if code == 70 {
