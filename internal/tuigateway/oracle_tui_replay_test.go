@@ -80,7 +80,6 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 				if !filepath.IsAbs(p) { // os.path.join(hh, abs) == abs
 					p = filepath.Join(env.HermesHome, p)
 				}
-				p := filepath.Join(env.HermesHome, sub(rel))
 				os.MkdirAll(filepath.Dir(p), 0o755)
 				if err := os.WriteFile(p, []byte(sub(text)), 0o644); err != nil {
 					t.Fatal(err)
@@ -125,7 +124,6 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 			}
 			clean := func(v any) any {
 				b := marshalNoEscape(v)
-				b, _ := json.Marshal(v)
 				s := strings.ReplaceAll(strings.ReplaceAll(string(b), env.Home, "<HOME>"), tmp, "<TMP>")
 				for _, re := range scrubs {
 					s = re.ReplaceAllString(s, "<SCRUB>")
@@ -147,7 +145,6 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 						params = map[string]any{}
 					}
 					pb := marshalNoEscape(params)
-					pb, _ := json.Marshal(params)
 					line = fmt.Sprintf(`{"jsonrpc":"2.0","id":%d,"method":%q,"params":%s}`, i+1, st.Request["method"], sub(string(pb)))
 				}
 				got := clean(conn.HandleLine(line))
