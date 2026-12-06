@@ -1,0 +1,297 @@
+[
+ {
+  "name": "set_fresh",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "set",
+     "agent.max_turns",
+     "12"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set agent.max_turns = 12 in <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 12
+       }
+      },
+      "raw": "agent:\n  max_turns: 12\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_keeps_comments",
+  "files": {
+   "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "set",
+     "agent.max_turns",
+     "9"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set agent.max_turns = 9 in <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 9
+       },
+       "display": {
+        "skin": "mono",
+        "compact": true
+       },
+       "model": "TESTONLY-model"
+      },
+      "raw": "# TESTONLY header\n\nagent:\n  max_turns: 9   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: true\nmodel: TESTONLY-model\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_new_nested",
+  "files": {
+   "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "set",
+     "display.streaming",
+     "false"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set display.streaming = False in <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 7
+       },
+       "display": {
+        "skin": "mono",
+        "compact": true,
+        "streaming": false
+       },
+       "model": "TESTONLY-model"
+      },
+      "raw": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: true\n  streaming: false\nmodel: TESTONLY-model\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_string_ambiguous",
+  "files": {
+   "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "set",
+     "display.skin",
+     "off"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set display.skin = off in <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 7
+       },
+       "display": {
+        "skin": "off",
+        "compact": true
+       },
+       "model": "TESTONLY-model"
+      },
+      "raw": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: \"off\" # c\n  compact: true\nmodel: TESTONLY-model\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_model_migrates_string",
+  "files": {
+   "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "set",
+     "model.provider",
+     "openrouter"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set model.provider = openrouter in <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 7
+       },
+       "display": {
+        "skin": "mono",
+        "compact": true
+       },
+       "model": {
+        "default": "TESTONLY-model",
+        "provider": "openrouter"
+       }
+      },
+      "raw": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: true\nmodel:\n  default: TESTONLY-model\n  provider: openrouter\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "unset_with_comments",
+  "files": {
+   "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "unset",
+     "display.skin"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Unset display.skin from <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 7
+       },
+       "display": {
+        "compact": true
+       },
+       "model": "TESTONLY-model"
+      },
+      "raw": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  compact: true\nmodel: TESTONLY-model\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "unset_last_in_section",
+  "files": {
+   "config.yaml": "a:\n  b: 1  # only\nz: 2\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "unset",
+     "a.b"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Unset a.b from <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "z": 2
+      },
+      "raw": "z: 2\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_list_value",
+  "files": {
+   "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "config",
+     "set",
+     "toolsets",
+     "[\"web\", \"terminal\"]"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set toolsets = ['web', 'terminal'] in <HOME>/.hermes/config.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 7
+       },
+       "display": {
+        "skin": "mono",
+        "compact": true
+       },
+       "model": "TESTONLY-model",
+       "toolsets": [
+        "web",
+        "terminal"
+       ]
+      },
+      "raw": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: true\nmodel: TESTONLY-model\ntoolsets:\n  - web\n  - terminal\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ }
+]

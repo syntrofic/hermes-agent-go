@@ -1,0 +1,200 @@
+{
+ "cases": [
+  {
+   "name": "list_fresh",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "skin"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_user_and_active",
+   "files": {
+    "config.yaml": "display:\n  skin: mine\n",
+    "skins/mine.yaml": "name: mine\ndescription: TESTONLY user skin\n",
+    "skins/aa.yaml": "name: ares\ndescription: shadow\n",
+    "skins/zz.yaml": "description: no name\n",
+    "skins/num.yaml": "name: 42\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "use_builtin",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "use",
+      "ares"
+     ]
+    },
+    {
+     "argv": [
+      "skin",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "use_existing_config",
+   "files": {
+    "config.yaml": "# keep\ndisplay:\n  skin: mono  # c\n  compact: true\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "use",
+      "slate"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_bad_hex",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "set",
+      "ui_tool",
+      "red"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_fork_default",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "set",
+      "ui_tool",
+      "#00FFFF"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml",
+    "skins/default-custom.yaml",
+    "skins"
+   ]
+  },
+  {
+   "name": "set_fork_unknown",
+   "files": {
+    "config.yaml": "display:\n  skin: nosuch\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "set",
+      "ui_accent",
+      "#112233"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml",
+    "skins/nosuch-custom.yaml"
+   ]
+  },
+  {
+   "name": "set_user_skin",
+   "files": {
+    "config.yaml": "display:\n  skin: mine\n",
+    "skins/mine.yaml": "name: mine\ncolors:\n  ui_tool: '#000000'\n  banner_title: '#FFFFFF'\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "set",
+      "ui_tool",
+      "#abcdef"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml",
+    "skins/mine.yaml"
+   ]
+  },
+  {
+   "name": "set_user_skin_flag_colors_not_dict",
+   "files": {
+    "skins/x.yaml": "name: x\ncolors: nope\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "set",
+      "bg",
+      "#010203",
+      "--skin",
+      "x"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml",
+    "skins/x.yaml"
+   ]
+  },
+  {
+   "name": "set_user_skin_no_name",
+   "files": {
+    "skins/y.yaml": "colors: {a: '#000000'}\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "skin",
+      "set",
+      "b",
+      "#010203",
+      "--skin",
+      "y"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml",
+    "skins/y.yaml"
+   ]
+  }
+ ]
+}

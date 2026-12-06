@@ -256,6 +256,8 @@ func Str(v any) string {
 		return x.String()
 	case float64:
 		return FloatRepr(x)
+	case *Map, []any:
+		return Repr(x) // str() of a container is its repr()
 	}
 	return fmt.Sprint(v)
 }

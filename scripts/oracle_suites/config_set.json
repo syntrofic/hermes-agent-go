@@ -1,0 +1,152 @@
+{
+ "cases": [
+  {
+   "name": "set_fresh",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "set",
+      "agent.max_turns",
+      "12"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_keeps_comments",
+   "files": {
+    "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "set",
+      "agent.max_turns",
+      "9"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_new_nested",
+   "files": {
+    "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "set",
+      "display.streaming",
+      "false"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_string_ambiguous",
+   "files": {
+    "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "set",
+      "display.skin",
+      "off"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_model_migrates_string",
+   "files": {
+    "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "set",
+      "model.provider",
+      "openrouter"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "unset_with_comments",
+   "files": {
+    "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "unset",
+      "display.skin"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "unset_last_in_section",
+   "files": {
+    "config.yaml": "a:\n  b: 1  # only\nz: 2\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "unset",
+      "a.b"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "set_list_value",
+   "files": {
+    "config.yaml": "# TESTONLY header\n\nagent:\n  max_turns: 7   # turns\n\n# display section\ndisplay:\n  skin: mono  # c\n  compact: yes\nmodel: TESTONLY-model\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "config",
+      "set",
+      "toolsets",
+      "[\"web\", \"terminal\"]"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  }
+ ]
+}

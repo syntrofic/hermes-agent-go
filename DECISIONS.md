@@ -1228,3 +1228,8 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Official quirk kept: argparse accepts the `rm` alias but `cmd_moa` has no handler for it, so `hermes moa rm X` exits 1 with `Unknown moa subcommand: rm`.
 - 13 official-recorded cases (`scripts/oracle_suites/moa.json`) replay in `TestMoaMatchOfficial`, raw config text included. `moa configure` stays open (needs the provider inventory model picker).
 - RoundTripMerge fix: insertions at one offset keep nested-before-parent order (pinned by the `nested_and_root_append_at_eof` writer case).
+
+## D293 — G1 skin list/use/set; config set/unset through the round-trip writer (2026-12-06)
+- Ports `hermes_cli/skin_engine.py` built-in skins (9, embedded from the official `_BUILTIN_SKINS`; `internal/skins`) and the `skin` command: `list`, `use`/`set` write `display.skin` via the config set path; unknown skin falls back to default with the official stderr notice. 10 official-recorded cases replay in `TestSkinMatchOfficial`.
+- `config set`/`config unset` now write like official `write_config_keys`: round-trip document merge (`RoundTripMerge`, `_rt_value` double quotes so `off` lands as `"off"`, inline comments kept) and `drop_other_access` (mode minus other bits; new file 0640). 8 official-recorded cases in `TestConfigSetUnsetWritesMatchOfficial` (raw text + mode).
+- `pyval.Str` of a list/dict is now its repr (`['web', 'terminal']`), matching Python `str()`; the set confirmation line uses it.

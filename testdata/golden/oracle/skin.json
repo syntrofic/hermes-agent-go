@@ -1,0 +1,451 @@
+[
+ {
+  "name": "list_fresh",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "* default          builtin  Classic Hermes — gold and kawaii\n  ares             builtin  War-god theme — crimson and bronze\n  mono             builtin  Monochrome — clean grayscale\n  slate            builtin  Cool blue — developer-focused\n  daylight         builtin  Light theme for bright terminals with dark text and cool blue accents\n  warm-lightmode   builtin  Warm light mode — dark brown/gold text for light terminal backgrounds\n  poseidon         builtin  Ocean-god theme — deep blue and seafoam\n  sisyphus         builtin  Sisyphean theme — austere grayscale with persistence\n  charizard        builtin  Volcanic theme — burnt orange and ember\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_user_and_active",
+  "files": {
+   "config.yaml": "display:\n  skin: mine\n",
+   "skins/mine.yaml": "name: mine\ndescription: TESTONLY user skin\n",
+   "skins/aa.yaml": "name: ares\ndescription: shadow\n",
+   "skins/zz.yaml": "description: no name\n",
+   "skins/num.yaml": "name: 42\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "  default          builtin  Classic Hermes — gold and kawaii\n  ares             builtin  War-god theme — crimson and bronze\n  mono             builtin  Monochrome — clean grayscale\n  slate            builtin  Cool blue — developer-focused\n  daylight         builtin  Light theme for bright terminals with dark text and cool blue accents\n  warm-lightmode   builtin  Warm light mode — dark brown/gold text for light terminal backgrounds\n  poseidon         builtin  Ocean-god theme — deep blue and seafoam\n  sisyphus         builtin  Sisyphean theme — austere grayscale with persistence\n  charizard        builtin  Volcanic theme — burnt orange and ember\n* mine             user     TESTONLY user skin\n  42               user     \n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "mine"
+       }
+      },
+      "raw": "display:\n  skin: mine\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "use_builtin",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "use",
+     "ares"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set display.skin = ares in <HOME>/.hermes/config.yaml\n✓ active skin → ares (live within ~1s)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "ares"
+       }
+      },
+      "raw": "display:\n  skin: ares\n",
+      "mode": "0o640"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skin",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "  default          builtin  Classic Hermes — gold and kawaii\n* ares             builtin  War-god theme — crimson and bronze\n  mono             builtin  Monochrome — clean grayscale\n  slate            builtin  Cool blue — developer-focused\n  daylight         builtin  Light theme for bright terminals with dark text and cool blue accents\n  warm-lightmode   builtin  Warm light mode — dark brown/gold text for light terminal backgrounds\n  poseidon         builtin  Ocean-god theme — deep blue and seafoam\n  sisyphus         builtin  Sisyphean theme — austere grayscale with persistence\n  charizard        builtin  Volcanic theme — burnt orange and ember\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "ares"
+       }
+      },
+      "raw": "display:\n  skin: ares\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "use_existing_config",
+  "files": {
+   "config.yaml": "# keep\ndisplay:\n  skin: mono  # c\n  compact: true\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "use",
+     "slate"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set display.skin = slate in <HOME>/.hermes/config.yaml\n✓ active skin → slate (live within ~1s)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "slate",
+        "compact": true
+       }
+      },
+      "raw": "# keep\ndisplay:\n  skin: slate # c\n  compact: true\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_bad_hex",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "set",
+     "ui_tool",
+     "red"
+    ],
+    "stdin": "",
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_fork_default",
+  "files": {},
+  "watch": [
+   "config.yaml",
+   "skins/default-custom.yaml",
+   "skins"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "set",
+     "ui_tool",
+     "#00FFFF"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set display.skin = default-custom in <HOME>/.hermes/config.yaml\n✓ ui_tool = #00FFFF in ~/.hermes/skins/default-custom.yaml (live within ~1s)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "default-custom"
+       }
+      },
+      "raw": "display:\n  skin: default-custom\n",
+      "mode": "0o640"
+     },
+     "skins/default-custom.yaml": {
+      "yaml": {
+       "name": "default-custom",
+       "description": "default + custom ui_tool",
+       "colors": {
+        "banner_border": "#CD7F32",
+        "banner_title": "#FFD700",
+        "banner_accent": "#FFBF00",
+        "banner_dim": "#B8860B",
+        "banner_text": "#FFF8DC",
+        "ui_accent": "#FFBF00",
+        "ui_label": "#DAA520",
+        "ui_ok": "#4caf50",
+        "ui_error": "#ef5350",
+        "ui_warn": "#ffa726",
+        "prompt": "#FFF8DC",
+        "input_rule": "#CD7F32",
+        "response_border": "#FFD700",
+        "status_bar_bg": "#1a1a2e",
+        "status_bar_text": "#C0C0C0",
+        "status_bar_strong": "#FFD700",
+        "status_bar_dim": "#8A7A4A",
+        "status_bar_good": "#8FBC8F",
+        "status_bar_warn": "#FFD700",
+        "status_bar_bad": "#FF8C00",
+        "status_bar_critical": "#FF6B6B",
+        "session_label": "#DAA520",
+        "session_border": "#8B8682",
+        "completion_menu_bg": "#1a1a2e",
+        "completion_menu_current_bg": "#333355",
+        "selection_bg": "#3a3a55",
+        "shell_dollar": "#4dabf7",
+        "voice_status_bg": "#1a1a2e",
+        "ui_tool": "#00FFFF"
+       },
+       "branding": {
+        "agent_name": "Hermes Agent",
+        "welcome": "Welcome to Hermes Agent! Type your message or /help for commands.",
+        "goodbye": "Goodbye! ☤",
+        "response_label": " ☤ Hermes ",
+        "prompt_symbol": "❯",
+        "help_header": "(^_^)? Available Commands"
+       },
+       "tool_prefix": "┊"
+      },
+      "raw": "name: default-custom\ndescription: default + custom ui_tool\ncolors:\n  banner_border: '#CD7F32'\n  banner_title: '#FFD700'\n  banner_accent: '#FFBF00'\n  banner_dim: '#B8860B'\n  banner_text: '#FFF8DC'\n  ui_accent: '#FFBF00'\n  ui_label: '#DAA520'\n  ui_ok: '#4caf50'\n  ui_error: '#ef5350'\n  ui_warn: '#ffa726'\n  prompt: '#FFF8DC'\n  input_rule: '#CD7F32'\n  response_border: '#FFD700'\n  status_bar_bg: '#1a1a2e'\n  status_bar_text: '#C0C0C0'\n  status_bar_strong: '#FFD700'\n  status_bar_dim: '#8A7A4A'\n  status_bar_good: '#8FBC8F'\n  status_bar_warn: '#FFD700'\n  status_bar_bad: '#FF8C00'\n  status_bar_critical: '#FF6B6B'\n  session_label: '#DAA520'\n  session_border: '#8B8682'\n  completion_menu_bg: '#1a1a2e'\n  completion_menu_current_bg: '#333355'\n  selection_bg: '#3a3a55'\n  shell_dollar: '#4dabf7'\n  voice_status_bg: '#1a1a2e'\n  ui_tool: '#00FFFF'\nbranding:\n  agent_name: Hermes Agent\n  welcome: Welcome to Hermes Agent! Type your message or /help for commands.\n  goodbye: Goodbye! ☤\n  response_label: ' ☤ Hermes '\n  prompt_symbol: ❯\n  help_header: (^_^)? Available Commands\ntool_prefix: ┊\n",
+      "mode": "0o644"
+     },
+     "skins": [
+      "default-custom.yaml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_fork_unknown",
+  "files": {
+   "config.yaml": "display:\n  skin: nosuch\n"
+  },
+  "watch": [
+   "config.yaml",
+   "skins/nosuch-custom.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "set",
+     "ui_accent",
+     "#112233"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Set display.skin = nosuch-custom in <HOME>/.hermes/config.yaml\n✓ ui_accent = #112233 in ~/.hermes/skins/nosuch-custom.yaml (live within ~1s)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "nosuch-custom"
+       }
+      },
+      "raw": "display:\n  skin: nosuch-custom\n",
+      "mode": "0o640"
+     },
+     "skins/nosuch-custom.yaml": {
+      "yaml": {
+       "name": "nosuch-custom",
+       "description": "nosuch + custom ui_accent",
+       "colors": {
+        "banner_border": "#CD7F32",
+        "banner_title": "#FFD700",
+        "banner_accent": "#FFBF00",
+        "banner_dim": "#B8860B",
+        "banner_text": "#FFF8DC",
+        "ui_accent": "#112233",
+        "ui_label": "#DAA520",
+        "ui_ok": "#4caf50",
+        "ui_error": "#ef5350",
+        "ui_warn": "#ffa726",
+        "prompt": "#FFF8DC",
+        "input_rule": "#CD7F32",
+        "response_border": "#FFD700",
+        "status_bar_bg": "#1a1a2e",
+        "status_bar_text": "#C0C0C0",
+        "status_bar_strong": "#FFD700",
+        "status_bar_dim": "#8A7A4A",
+        "status_bar_good": "#8FBC8F",
+        "status_bar_warn": "#FFD700",
+        "status_bar_bad": "#FF8C00",
+        "status_bar_critical": "#FF6B6B",
+        "session_label": "#DAA520",
+        "session_border": "#8B8682",
+        "completion_menu_bg": "#1a1a2e",
+        "completion_menu_current_bg": "#333355",
+        "selection_bg": "#3a3a55",
+        "shell_dollar": "#4dabf7",
+        "voice_status_bg": "#1a1a2e"
+       },
+       "branding": {
+        "agent_name": "Hermes Agent",
+        "welcome": "Welcome to Hermes Agent! Type your message or /help for commands.",
+        "goodbye": "Goodbye! ☤",
+        "response_label": " ☤ Hermes ",
+        "prompt_symbol": "❯",
+        "help_header": "(^_^)? Available Commands"
+       },
+       "tool_prefix": "┊"
+      },
+      "raw": "name: nosuch-custom\ndescription: nosuch + custom ui_accent\ncolors:\n  banner_border: '#CD7F32'\n  banner_title: '#FFD700'\n  banner_accent: '#FFBF00'\n  banner_dim: '#B8860B'\n  banner_text: '#FFF8DC'\n  ui_accent: '#112233'\n  ui_label: '#DAA520'\n  ui_ok: '#4caf50'\n  ui_error: '#ef5350'\n  ui_warn: '#ffa726'\n  prompt: '#FFF8DC'\n  input_rule: '#CD7F32'\n  response_border: '#FFD700'\n  status_bar_bg: '#1a1a2e'\n  status_bar_text: '#C0C0C0'\n  status_bar_strong: '#FFD700'\n  status_bar_dim: '#8A7A4A'\n  status_bar_good: '#8FBC8F'\n  status_bar_warn: '#FFD700'\n  status_bar_bad: '#FF8C00'\n  status_bar_critical: '#FF6B6B'\n  session_label: '#DAA520'\n  session_border: '#8B8682'\n  completion_menu_bg: '#1a1a2e'\n  completion_menu_current_bg: '#333355'\n  selection_bg: '#3a3a55'\n  shell_dollar: '#4dabf7'\n  voice_status_bg: '#1a1a2e'\nbranding:\n  agent_name: Hermes Agent\n  welcome: Welcome to Hermes Agent! Type your message or /help for commands.\n  goodbye: Goodbye! ☤\n  response_label: ' ☤ Hermes '\n  prompt_symbol: ❯\n  help_header: (^_^)? Available Commands\ntool_prefix: ┊\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_user_skin",
+  "files": {
+   "config.yaml": "display:\n  skin: mine\n",
+   "skins/mine.yaml": "name: mine\ncolors:\n  ui_tool: '#000000'\n  banner_title: '#FFFFFF'\n"
+  },
+  "watch": [
+   "config.yaml",
+   "skins/mine.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "set",
+     "ui_tool",
+     "#abcdef"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ ui_tool = #abcdef in ~/.hermes/skins/mine.yaml (live within ~1s)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "skin": "mine"
+       }
+      },
+      "raw": "display:\n  skin: mine\n",
+      "mode": "0o644"
+     },
+     "skins/mine.yaml": {
+      "yaml": {
+       "name": "mine",
+       "colors": {
+        "ui_tool": "#abcdef",
+        "banner_title": "#FFFFFF"
+       }
+      },
+      "raw": "name: mine\ncolors:\n  ui_tool: '#abcdef'\n  banner_title: '#FFFFFF'\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_user_skin_flag_colors_not_dict",
+  "files": {
+   "skins/x.yaml": "name: x\ncolors: nope\n"
+  },
+  "watch": [
+   "config.yaml",
+   "skins/x.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "set",
+     "bg",
+     "#010203",
+     "--skin",
+     "x"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ bg = #010203 in ~/.hermes/skins/x.yaml (live within ~1s)\n",
+    "files": {
+     "config.yaml": null,
+     "skins/x.yaml": {
+      "yaml": {
+       "name": "x",
+       "colors": {
+        "bg": "#010203"
+       }
+      },
+      "raw": "name: x\ncolors:\n  bg: '#010203'\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_user_skin_no_name",
+  "files": {
+   "skins/y.yaml": "colors: {a: '#000000'}\n"
+  },
+  "watch": [
+   "config.yaml",
+   "skins/y.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skin",
+     "set",
+     "b",
+     "#010203",
+     "--skin",
+     "y"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ b = #010203 in ~/.hermes/skins/y.yaml (live within ~1s)\n",
+    "files": {
+     "config.yaml": null,
+     "skins/y.yaml": {
+      "yaml": {
+       "colors": {
+        "a": "#000000",
+        "b": "#010203"
+       },
+       "name": "y"
+      },
+      "raw": "colors:\n  a: '#000000'\n  b: '#010203'\nname: 'y'\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

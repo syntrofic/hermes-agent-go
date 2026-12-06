@@ -288,6 +288,7 @@ func Set(key, rawValue string, force bool) (*SetResult, error) {
 	if err != nil {
 		return nil, invalid("✗ " + err.Error())
 	}
+	origSrc := src
 	user, err := LoadUser(path)
 	if err != nil {
 		return nil, invalid("✗ " + err.Error())
@@ -350,11 +351,7 @@ func Set(key, rawValue string, force bool) (*SetResult, error) {
 	if err := SetNested(user, key, value); err != nil {
 		return nil, invalid("✗ " + err.Error())
 	}
-	src, err = YAMLSet(src, key, value)
-	if err != nil {
-		return nil, err
-	}
-	if err := WriteUserConfig(path, src); err != nil {
+	if err := writeConfigUpdate(path, origSrc, user); err != nil {
 		return nil, err
 	}
 	if ev := terminalEnvVarForKey(key); ev != "" && key != "terminal.cwd" {
@@ -441,12 +438,7 @@ func Unset(key string) (string, error) {
 	if !removed {
 		return "", invalid("Config key not set: " + key)
 	}
-	src, ok, err := YAMLUnset(src, key)
-	if err != nil {
-		return "", err
-	}
-	_ = ok
-	if err := WriteUserConfig(path, src); err != nil {
+	if err := writeConfigUpdate(path, src, user); err != nil {
 		return "", err
 	}
 	return fmt.Sprintf("✓ Unset %s from %s\n", key, path), nil
@@ -459,4 +451,22 @@ func RequireReadable(path string) error {
 	}
 	_, err := LoadUser(path)
 	return err
+}
+
+// writeConfigUpdate is the file backend's keyed write (write_config_keys → write_path):
+// the ruamel round-trip dump of the edited document (values via _rt_value, so \"off\" is double-quoted), then drop_other_access
+// (the file keeps its mode minus the "other" bits; a new file is 0644 → 0640).
+func writeConfigUpdate(path string, src []byte, state *pyval.Map) error {
+	out, err := RoundTripMerge(src, state)
+	if err != nil {
+		return err
+	}
+	mode := os.FileMode(0o644)
+	if st, err := os.Stat(path); err == nil {
+		mode = st.Mode().Perm()
+	}
+	if err := WriteUserConfig(path, out); err != nil {
+		return err
+	}
+	return os.Chmod(path, mode&^0o007)
 }

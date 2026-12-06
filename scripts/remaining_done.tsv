@@ -11,3 +11,6 @@ fallback remove	D289: testdata/golden/oracle/fallback.json (non-TTY cancel path 
 fallback clear	D289: testdata/golden/oracle/fallback.json (TestFallbackMatchOfficial)
 moa list	D292: testdata/golden/oracle/moa.json (TestMoaMatchOfficial)
 moa delete	D292: testdata/golden/oracle/moa.json (TestMoaMatchOfficial)
+skin list	D293: testdata/golden/oracle/skin.json (TestSkinMatchOfficial)
+skin use	D293: testdata/golden/oracle/skin.json (TestSkinMatchOfficial)
+skin set	D293: testdata/golden/oracle/skin.json (TestSkinMatchOfficial)
