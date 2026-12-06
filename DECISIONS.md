@@ -263,6 +263,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D253 | P15r (informal long-tail) ports **PlanTrackRegistration** / **PlanTrackCallback** / **ContextReferenceShouldReclaim** + registrar typography / **PlanEvictStalePersistent** (no dispose write / no invoke). |
 | D254 | P15s (informal long-tail) ports **PlanTrackMappingEntry** / **ApplyMappingEntryRestore** + system-prompt/approval/context-engine admit & clash typography (no register write / no dispose). |
 | D255 | P15t (informal long-tail) ports **AdmitRegisterCommand** / tool-override + MCP allowlist admit & **NormalizeMCPEnvelope** (no register write / no MCP call). |
+| D256 | P15u (informal long-tail) ports **PlanGetConfig** / **HasPluginEnabled** + locale/platform/slack handler admit typography (no register write / no config write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -825,3 +826,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   NormalizeMCPEnvelope. No register write / no MCP call / no dispose / no live manager.
 - Evidence: `TestAdmitRegisterCommandAndModes`, `TestToolOverrideMCPAdmitAndEnvelope`.
 - Next informal continues as **P15u** (not a formal PLAN stage).
+
+### D256 — P15u: get_config plan + locale/platform/slack admit (2026-12-06)
+- Ported RejectedConfigPathWarning / PlanGetConfig (settings→legacy fallback) /
+  HasPluginEnabled over fixtures.
+- Ported CoreShipsPlatform / ShouldRefuseTrustedInbound / TrustedInboundRefuseError;
+  AdmitSlackActionHandler / AdmitPlatformHandlerFactory; NormalizeLanguageID /
+  IsLanguageID / AdmitRegisterLocale / LocaleFileSkippedWarning; redaction /
+  context-reference / dashboard-auth failure typography. No register write /
+  no config write / no dispose / no live manager.
+- Evidence: `TestPlanGetConfigAndHasPlugin`, `TestLocalePlatformSlackAdmitTypography`.
+- Next informal continues as **P15v** (not a formal PLAN stage).
