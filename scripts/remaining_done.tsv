@@ -158,6 +158,7 @@ skills update	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkil
 kanban swarm	D-02-011: testdata/golden/oracle/kanban_swarm.json (TestKanbanSwarmMatchOfficial)
 kanban tail	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
 kanban watch	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
+kanban dispatch	D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanbanDispatchMatchOfficial; empty/dry-run/skip/promote/default_assignee; real spawn deferred)
 plugins pack consent/seed	D-04: InstallPackPlugins capability consent + SeedPluginConfig (unit: TestInstallPackPluginsSeedsAndConsentFailClosed)
 plugins update surface-widen	D-04: RepinCatalogPlugin preview surface delta + ErrRepinConsentRequired (TestRepinWideningRequiresConsent)
 Cron tick execution (fire jobs, advance schedule)	D-01-014: TickExec+WithJobsLock+advance/claim/mark+output (cron suites)

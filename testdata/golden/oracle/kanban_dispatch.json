@@ -1,0 +1,369 @@
+[
+ {
+  "name": "empty_dispatch",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "dispatch"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reclaimed:    0\nCrashed:      0\nTimed out:    0\nStale:        0\nAuto-blocked: 0\nPromoted:     0\nSpawned:      0\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reclaimed:    0\nCrashed:      0\nTimed out:    0\nStale:        0\nAuto-blocked: 0\nPromoted:     0\nSpawned:      0\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "skip_promote_dry_spawn",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nfor idx in (\n 'CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)',\n 'CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)',\n 'CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)',\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n ('t_disp_unassigned', 'Unassigned Ready', None, None, 'ready', 0, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_disp_ghost', 'Ghost Assignee', None, 'ghost-profile', 'ready', 5, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_disp_ready', 'Spawnable Ready', None, 'default', 'ready', 10, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_disp_todo', 'Promote Me', None, None, 'todo', 0, 'user', now, 'scratch', None, None, 'local-only'),\n]\nfor r in rows:\n    c.execute(\n        'INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,'\n        'workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', r)\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run",
+     "--max",
+     "10"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reclaimed:    0\nCrashed:      0\nTimed out:    0\nStale:        0\nAuto-blocked: 0\nPromoted:     1\nSpawned:      1\n  - t_disp_ready  ->  default  @ - (dry)\nSkipped (unassigned): t_disp_unassigned, t_disp_todo\nSkipped (non-spawnable assignee — terminal lane, OK): t_disp_ghost\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id": [
+      [
+       "t_disp_ghost",
+       "ready",
+       "ghost-profile"
+      ],
+      [
+       "t_disp_ready",
+       "ready",
+       "default"
+      ],
+      [
+       "t_disp_todo",
+       "ready",
+       null
+      ],
+      [
+       "t_disp_unassigned",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id": [
+      [
+       "t_disp_todo",
+       "promoted",
+       null
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run",
+     "--json",
+     "--max",
+     "10"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [\n    {\n      \"task_id\": \"t_disp_ready\",\n      \"assignee\": \"default\",\n      \"workspace\": \"\"\n    }\n  ],\n  \"skipped_unassigned\": [\n    \"t_disp_unassigned\",\n    \"t_disp_todo\"\n  ],\n  \"skipped_nonspawnable\": [\n    \"t_disp_ghost\"\n  ],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id": [
+      [
+       "t_disp_ghost",
+       "ready",
+       "ghost-profile"
+      ],
+      [
+       "t_disp_ready",
+       "ready",
+       "default"
+      ],
+      [
+       "t_disp_todo",
+       "ready",
+       null
+      ],
+      [
+       "t_disp_unassigned",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id": [
+      [
+       "t_disp_todo",
+       "promoted",
+       null
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--max",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reclaimed:    0\nCrashed:      0\nTimed out:    0\nStale:        0\nAuto-blocked: 0\nPromoted:     0\nSpawned:      0\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id": [
+      [
+       "t_disp_ghost",
+       "ready",
+       "ghost-profile"
+      ],
+      [
+       "t_disp_ready",
+       "ready",
+       "default"
+      ],
+      [
+       "t_disp_todo",
+       "ready",
+       null
+      ],
+      [
+       "t_disp_unassigned",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id": [
+      [
+       "t_disp_todo",
+       "promoted",
+       null
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--json",
+     "--max",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id": [
+      [
+       "t_disp_ghost",
+       "ready",
+       "ghost-profile"
+      ],
+      [
+       "t_disp_ready",
+       "ready",
+       "default"
+      ],
+      [
+       "t_disp_todo",
+       "ready",
+       null
+      ],
+      [
+       "t_disp_unassigned",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id": [
+      [
+       "t_disp_todo",
+       "promoted",
+       null
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "default_assignee_dry",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\nkanban:\n  max_in_progress: 8\n  default_assignee: default\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    'INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,'\n    'workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',\n    ('t_disp_fill', 'Fill Default', None, None, 'ready', 0, 'user', now, 'scratch', None, None, 'local-only'))\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run",
+     "--max",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reclaimed:    0\nCrashed:      0\nTimed out:    0\nStale:        0\nAuto-blocked: 0\nPromoted:     0\nSpawned:      1\n  - t_disp_fill  ->  default  @ - (dry)\nAuto-assigned to kanban.default_assignee='default': t_disp_fill\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id": [
+      [
+       "t_disp_fill",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--dry-run",
+     "--json",
+     "--max",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [\n    {\n      \"task_id\": \"t_disp_fill\",\n      \"assignee\": \"default\",\n      \"workspace\": \"\"\n    }\n  ],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [\n    \"t_disp_fill\"\n  ],\n  \"respawn_guarded\": [],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee FROM tasks ORDER BY id": [
+      [
+       "t_disp_fill",
+       "ready",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind, payload FROM task_events ORDER BY id": []
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]
