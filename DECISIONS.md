@@ -221,6 +221,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D211 | P14b (informal long-tail) ports **check_pip_plugins** (injected entry points / versions / PyPI), cadence read helpers (`InstallFingerprint`, `CheckIntervalHours`, `CheckDue`, `CachedGitUpdates`), and unattended hold/summary typography (`HeldWithRef`, `HeldWithRefReason`, `UnattendedSummaryLines`, slash usage/state lines). No pull, no sidecar/results write, no live PyPI. |
 | D212 | P14c (informal long-tail) ports **catalog_pins_behind** + report lines (fixture rows + pin map), idle-task read-only name/state/`next_due`/list typography, and `/plugins` slash read-only routing stubs. No marker clear, no idle execute/write, no slash update apply. |
 | D213 | P14d (informal long-tail) ports idle **`_due` / `interval_due` / min_idle / run-gate** as read-only helpers with injected `now` (WouldSeed instead of writing), detail list line, idle-tasks CLI variant exit-70 automation. No seed, no execute, no claim. |
+| D214 | P14e (informal long-tail) ports **IdleTaskFence** start/recording/close semantics as an in-process stub (no threads/writes), abandon/shutdown warning typography, claim-age abandoned fixture helper; automates plugins unknown-subcommand Did-you-mean + remaining mutator refuse (exit 70 or argparse 2). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -403,3 +404,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Ported `FormatIdleTaskDetailLine` and automated exit 70 for idle-tasks
   list/pause/resume CLI variants.
 - Evidence: `p14d_idle_due_test.go` (3), `p14d_cli_test.go` (1).
+
+### D214 — P14e: IdleTaskFence stub + plugins unknown/mutator refuse (2026-12-06)
+- Ported official IdleTaskFence start/recording/close/stop semantics as
+  `IdleTaskFence` without spawning workers or writing state. Recording after
+  close yields abandon status `abandoned at shutdown, not recorded`.
+- Ported shutdown warning typography and fixture-only claim abandoned-by-age
+  (no lock files). CLI: unknown `plugins upgrade` Did-you-mean + other
+  mutators stay refuse (exit 70 or argparse exit 2).
+- Evidence: `p14e_idle_fence_test.go` (3), `p14e_cli_test.go` (1).
