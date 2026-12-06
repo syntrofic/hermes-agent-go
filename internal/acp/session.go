@@ -40,17 +40,25 @@ type memory struct {
 
 // memSession is official SessionState without an AIAgent (no model dial).
 type memSession struct {
-	ID               string
-	CWD              string
-	Title            string
-	History          int
-	Messages         []store.Message
-	Persisted        bool
-	ParentID         string
-	RootID           string
-	SessionKind      string
-	CompressionDepth int
-	UpdatedAt        float64
+	ID                string
+	CWD               string
+	Title             string
+	History           int
+	Messages          []store.Message
+	Persisted         bool
+	ParentID          string
+	RootID            string
+	SessionKind       string
+	CompressionDepth  int
+	UpdatedAt         float64
+	Mode              string
+	Model             string
+	Provider          string
+	Running           bool
+	CommandOp         bool
+	CancelRequested   bool
+	CurrentPrompt     string
+	InterruptedPrompt string
 }
 
 type newParams struct {
@@ -81,8 +89,8 @@ func (m *memory) newSession(cwd string) NewSessionResult {
 	}
 	// Official _persist returns without create() when history is empty:
 	// "Empty editor probes stay ephemeral." No state.db write.
-	m.sessions[id] = memSession{ID: id, CWD: cwd}
-	return NewSessionResult{SessionID: id, Modes: DefaultSessionModes()}
+	m.sessions[id] = memSession{ID: id, CWD: cwd, Mode: "default"}
+	return NewSessionResult{SessionID: id, Modes: SessionModes("default")}
 }
 
 // DefaultSessionModes is official acp_adapter.modes (DEFAULT_MODE + MODES).

@@ -61,7 +61,7 @@ func (m *memory) loadSession(sessionID, cwd string) (LoadSessionResult, []sessio
 		persistLoadCWD(sessionID, cwd)
 	}
 
-	res := LoadSessionResult{Modes: DefaultSessionModes()}
+	res := LoadSessionResult{Modes: SessionModes(state.Mode)}
 	if persisted {
 		res.Meta = provenanceMeta(sessionID, sessionID, root, parent, kind, depth)
 	}
