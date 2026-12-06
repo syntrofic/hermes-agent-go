@@ -212,6 +212,8 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return BrowserExec(args, env)
 	case "vision_analyze":
 		return VisionAnalyze(args, env)
+	case "session_search":
+		return SessionSearch(args, env)
 	case "delegate_task":
 		return DelegateTask(args, env)
 	default:

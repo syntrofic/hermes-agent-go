@@ -1,0 +1,65 @@
+{
+  "name": "session_search",
+  "description": "Search or read past Hermes conversations (FTS5), or scroll inside one. Five shapes, picked by args: `query` = discovery (top-N matching sessions, top result fully hydrated); `session_id` + `around_message_id` = scroll (window of messages around an anchor); `query` + `session_id` = search inside that session's compression lineage (matching messages, with ids to scroll around); `session_id` alone = read a whole session \u2014 how you resolve an `@session:<profile>/<id>` link (split on '/' into profile + id); no args = browse recent sessions. Results are actual DB messages, no LLM. Searches conversation history ONLY \u2014 when the user gave a direct source (URL, file, contact, live system), inspect that first; never conclude 'not found' from history alone. Use for questions about past conversations: 'what did we do about X', 'where did we leave Y'. When referring the user to a session, write its `link` value verbatim inline (it renders as a titled link).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Search query (discovery shape)."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Max sessions to return.",
+        "maximum": 10
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "newest",
+          "oldest"
+        ]
+      },
+      "detail": {
+        "type": "string",
+        "enum": [
+          "adaptive",
+          "full"
+        ],
+        "default": "adaptive"
+      },
+      "after": {
+        "type": "string"
+      },
+      "before": {
+        "type": "string"
+      },
+      "exclude_session_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20
+      },
+      "session_id": {
+        "type": "string"
+      },
+      "around_message_id": {
+        "type": "integer"
+      },
+      "window": {
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 20
+      },
+      "role_filter": {
+        "type": "string"
+      },
+      "profile": {
+        "type": "string"
+      }
+    },
+    "required": []
+  }
+}

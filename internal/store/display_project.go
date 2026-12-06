@@ -6,7 +6,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
-	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	secretreact "github.com/syntrofic/hermes-agent-go/internal/redact"
 )
 
 // DisplayProjectOpts is official _project_for_display typography.
@@ -648,7 +648,7 @@ func uniqueLongestFirst(in []string) []string {
 func visibleCommentary(text string, redact bool) string {
 	visible := fenceRecalledContext(strings.TrimSpace(stripThinkBlocks(text)))
 	if visible != "" && redact {
-		visible = tools.RedactSensitiveTextForce(visible)
+		visible = secretreact.Force(visible)
 	}
 	return visible
 }
