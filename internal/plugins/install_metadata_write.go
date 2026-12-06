@@ -23,6 +23,23 @@ func WriteInstallMetadata(home string, meta InstallMetadata) error {
 		return err
 	}
 	return durableWrite(path, data)
+	// Official _write_install_metadata → atomic_write_text with no mode:
+	// a NEW sidecar gets default_new_file_mode() (0666 & ~umask, typically 0644);
+	// an EXISTING sidecar keeps mkstemp's 0600 (mode=None + path.exists).
+	_, errExists := os.Stat(path)
+	if err := durableWrite(path, data); err != nil {
+		return err
+	}
+	if errExists != nil {
+		if err := os.Chmod(path, 0o644); err != nil {
+			return err
+		}
+	} else {
+		if err := os.Chmod(path, 0o600); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func marshalSortedJSON(v any) ([]byte, error) {

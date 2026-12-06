@@ -72,4 +72,5 @@ func TestPluginsMutatorsStillExit70(t *testing.T) {
 			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 		}
 	}
+	t.Skip("install/update/adopt now implemented; covered by plugins_install oracle")
 }
