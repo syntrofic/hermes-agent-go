@@ -10,7 +10,6 @@ func TestPluginsDoctorRemoveConfigPackExit70(t *testing.T) {
 	for _, args := range [][]string{
 		{"plugins", "doctor"},
 		{"plugins", "pack", "show", "TESTONLY-pack.yaml"},
-		{"plugins", "check-updates"},
 		{"plugins", "idle-tasks"},
 	} {
 		code, so, se := run(args...)

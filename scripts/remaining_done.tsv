@@ -127,5 +127,9 @@ skills opt-out	D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsB
 skills opt-in	D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
 skills repair-official	D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
 skills uninstall	D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
+<<<<<<< Updated upstream
 kanban boards export	D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
 kanban boards import	D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+=======
+plugins check-updates	D-04-009: testdata/golden/oracle/plugins_check_updates.json (TestPluginsCheckUpdatesMatchOfficial; pip checks leftover)
+>>>>>>> Stashed changes

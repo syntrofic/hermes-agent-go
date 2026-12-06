@@ -1,0 +1,145 @@
+[
+ {
+  "name": "check_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "check-updates"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n               Plugin updates               \n┏━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓\n┃ Name ┃ Class ┃ Current ┃ Latest ┃ Status ┃\n┡━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━┩\n└──────┴───────┴─────────┴────────┴────────┘\n\nCheck-only. Apply with: hermes plugins update <name>, or hermes plugins update to update them all\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "check_json_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "check-updates",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "[]\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "check_manual",
+  "files": {
+   "plugins/manualplug/plugin.yaml": "name: manualplug\nversion: 0.1.0\ndescription: TESTONLY manual\n",
+   "plugins/manualplug/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "check-updates"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n                                Plugin updates                                \n┏━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Name       ┃ Class  ┃ Current ┃ Latest ┃ Status                            ┃\n┡━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ manualplug │ manual │ -       │ -      │ unknown                           │\n│            │        │         │        │ no provenance; not auto-updatable │\n└────────────┴────────┴─────────┴────────┴───────────────────────────────────┘\n\nCheck-only. Apply with: hermes plugins update <name>, or hermes plugins update to update them all\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "check_manual_json",
+  "files": {
+   "plugins/manualplug/plugin.yaml": "name: manualplug\nversion: 0.1.0\ndescription: TESTONLY manual\n",
+   "plugins/manualplug/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "check-updates",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "[\n  {\n    \"name\": \"manualplug\",\n    \"class\": \"manual\",\n    \"current\": null,\n    \"latest\": null,\n    \"update_available\": null,\n    \"needs_fixing\": null,\n    \"min_hermes\": null,\n    \"reason\": \"no provenance; not auto-updatable\"\n  }\n]\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "check_alias",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "check"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n               Plugin updates               \n┏━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓\n┃ Name ┃ Class ┃ Current ┃ Latest ┃ Status ┃\n┡━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━┩\n└──────┴───────┴─────────┴────────┴────────┘\n\nCheck-only. Apply with: hermes plugins update <name>, or hermes plugins update to update them all\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]

@@ -26,7 +26,7 @@ func (r CheckResult) ToJSON() map[string]any {
 		"current":          nullIfEmptyStr(r.Current),
 		"latest":           nullIfEmptyStr(r.Latest),
 		"update_available": nil,
-		"needs_trusting":   nullIfEmptyStr(r.NeedsTrusting),
+		"needs_fixing":   nullIfEmptyStr(r.NeedsTrusting),
 		"min_hermes":       nullIfEmptyStr(r.MinHermes),
 		"reason":           r.Reason,
 	}
