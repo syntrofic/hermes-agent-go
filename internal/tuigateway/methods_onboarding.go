@@ -29,3 +29,10 @@ func init() {
 		return Err(rid, 4001, "session not found")
 	})
 }
+
+func init() {
+	Register("onboarding.start", func(c Conn, rid any, params map[string]any) any {
+		// Official _claim_before_run: non-desktop backends raise 5080.
+		return Err(rid, 5080, "First-run onboarding starts only in the Desktop app on this machine.")
+	})
+}

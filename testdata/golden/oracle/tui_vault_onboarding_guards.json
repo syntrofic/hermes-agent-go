@@ -1,0 +1,88 @@
+[
+ {
+  "name": "vault_and_onboarding_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.preview.fill"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 5095,
+      "message": "handle and target are required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.preview.fill",
+     "params": {
+      "handle": "h"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 5095,
+      "message": "handle and target are required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.preview.fill",
+     "params": {
+      "handle": "h",
+      "target": "t"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 5095,
+      "message": "no saved login with this handle"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.add"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 5095,
+      "message": "secret payload is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.start"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 5080,
+      "message": "First-run onboarding starts only in the Desktop app on this machine."
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
