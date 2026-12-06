@@ -287,6 +287,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D277 | P16p (informal long-tail) ports capability consent typography + ScrubGitURL (no grant write / no TTY). |
 | D278 | P16q (informal long-tail) ports checkout-exact refuse typography + --ref SHA normalize (no clone / fetch / write). |
 | D279 | P16r (informal long-tail) ports hermes update_contract refuse typography + update CLI exit-70 (no stamp read / no receipt write / no apply). |
+| D280 | P16s (informal long-tail) ports subdirectory checkout refuse + install-metadata lock timeout + sparse pattern (no clone / lock / write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1110,3 +1111,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestUpdateContractTypography`, `TestPlanUpdateAdmission`,
   `TestHermesUpdateMutatorsStayExit70`.
 - Next informal continues as **P16s** (not a formal PLAN stage).
+
+### D280 — P16s: subdirectory checkout refuse + metadata lock timeout + sparse pattern (2026-12-06)
+- Ported GitSubdirCheckoutFailedPrefix, InstallMetadataLockTimeoutError / Seconds / lock
+  basename, SparseCheckoutPattern + PlanRestrictCheckoutToSubdir (no mkdir / write),
+  PlanClonePluginSubdirEarly git-missing admit (no PATH probe / no clone).
+- Evidence: `TestSubdirCheckoutAndMetadataLockTypography`, `TestSparseCheckoutPatternAndPlan`,
+  `TestPlanClonePluginSubdirEarly`.
+- Next informal continues as **P16t** (not a formal PLAN stage).
