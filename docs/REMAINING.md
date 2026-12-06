@@ -16,11 +16,7 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G6 | 15 | 0 | 15 |
 | G4 | 137 | 11 | 148 |
 | G5 | 53 | 0 | 53 |
-<<<<<<< HEAD
-| **All** | **588** | **67** | **655** |
-=======
-| **All** | **581** | **74** | **655** |
->>>>>>> origin/main
+| **All** | **580** | **75** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
