@@ -229,6 +229,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D219 | P14j (informal long-tail) ports **`SlashPluginRowsFromEntries`** + **`Env.BindPluginRows`**: fill `/plugins` glance from already-discovered `Entry` slices + status sets + optional loaded-info map. No live manager; conversion only (callers may use existing DiscoverUser/All in tests). |
 | D220 | P14k (informal long-tail) wires **`fillSlashPlugins`** in CLI `buildSlashEnv`: `DiscoverAll` (same disk scan as `plugins list`) + `BindPluginRows` + auto_apply/check_hours from config; `CheckIntervalHours` accepts YAML `int64`. No manager / no apply. |
 | D221 | P14l (informal long-tail) ports **`BuildAuxiliaryTaskEntry`** read-only validation (invalid/alnum/builtin/taken/inherit degrade; no register) + exit-70 automation for bare `plugins` / `update` / `auto-update on|off` / `config`. |
+| D222 | P14m (informal long-tail) ports session-env name validation / clash typography + `HookSourceOf` shape (no register, no module import/exec, fixture held rows only). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -483,3 +484,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `auto-update on|off`, `plugins config` (exit 70 or argparse 2).
 - Evidence: `TestBuildAuxiliaryTaskEntryValidation`,
   `TestPluginsToggleAndUpdateAllStayExit70`.
+
+### D222 — P14m: session-env validation + hook-source shape (2026-12-06)
+- Ported `ValidateSessionEnvNames`, `SessionEnvKey`, `SessionEnvClashReason`,
+  `FindSessionEnvClash` from plugins_session_env (admission + clash only;
+  no resolver call, no lock, no registration).
+- Ported `HookSourceOf` from plugins_ledger._hook_source_of: empty source →
+  ok=false; else (name, cleaned/abs path). No import/exec of plugin modules.
+- Evidence: `TestValidateSessionEnvNames`, `TestSessionEnvKeyAndClash`,
+  `TestHookSourceOfShape`.
