@@ -15,7 +15,7 @@ import (
 const defaultIndicatorStyle = "kaomoji"
 
 var (
-	indicatorStyles = map[string]struct{}{"kaomoji": {}, "spinner": {}, "dots": {}, "none": {}}
+	indicatorStyles = map[string]struct{}{"ascii": {}, "emoji": {}, "kaomoji": {}, "unicode": {}}
 	detailModes     = map[string]struct{}{"collapsed": {}, "expanded": {}}
 	thinkingModes   = map[string]struct{}{"collapsed": {}, "truncated": {}, "full": {}}
 	themeModes      = map[string]struct{}{"auto": {}, "light": {}, "dark": {}}
