@@ -164,7 +164,7 @@ func HooksRevokeRemovedMessage(removed int, command string) string {
 func HooksRevokeNoteMessage() string {
 	return "Note: a running gateway stops running it within about 30 seconds (unless " +
 		"--accept-hooks / HERMES_ACCEPT_HOOKS / hooks_auto_accept approves every hook there); " +
-		"other live processes keep it until restart."
+		"other running processes keep it until they restart."
 }
 
 // HooksTestUnknownEventLines is hooks test unknown-event banner.
