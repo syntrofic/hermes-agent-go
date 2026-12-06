@@ -271,6 +271,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D261 | P15z (informal long-tail) ports **PlanUpdateOneOutcome** old..new / not-applied refuse + PlatformActions audit edges (no apply / no adapter invoke). |
 | D262 | P16a (informal long-tail) ports **MapUnattendedApplyResult** / **ScanBlockedResult** + fixture **BuildPluginActivationSummary** / **FindActivation** (no apply / no live load). |
 | D263 | P16b (informal long-tail) ports **PlanGoLiveAttach/Outcome** + dashboard_update response field shaping (no MCP connect / no discover / no pull). |
+| D264 | P16c (informal long-tail) ports **PlanPluginUpdateLockAdmit** / **PlanUnattendedGate** + python_dependency_summary / serve-backend fail-closed codes (no lock write / no install). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -924,3 +925,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPlanGoLiveAttachAndOutcome`, `TestActivatePluginNowResultAndGaps`,
   `TestDashboardUpdateResponseShapes`, `TestActivationHintLiveAndDeferredBranches`.
 - Next informal continues as **P16c** (not a formal PLAN stage).
+
+### D264 — P16c: update-lock busy + unattended_gate + deps summary (2026-12-06)
+- Ported PluginUpdateLockBusyError / PlanPluginUpdateLockAdmit / lock path naming,
+  PlanUnattendedGate / PlanUnattendedSurfaceGate / PlanUnattendedGateFull,
+  PlanPythonDependencySummary / PythonDependencyReadWarning, DashboardUpdateBusyResult,
+  PlanServeBackendNotify (HTTP code / exception type name only; no bodies). No lock file
+  write / no wait / no package install / no HTTP / no discover.
+- Evidence: `TestPluginUpdateLockBusyTypography`, `TestPlanUnattendedGate`,
+  `TestPlanPythonDependencySummary`, `TestPlanServeBackendNotify`.
+- Next informal continues as **P16d** (not a formal PLAN stage).
