@@ -226,6 +226,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D216 | P14g (informal long-tail) ports idle **claim owner JSON** parse + injected `OwnerAlive` / abandon / release-unlink decisions (fixture only, no lock I/O); `PluginsSlashDispatch` mutates flag; doctor/pack refuse automation. No claim create/unlink. |
 | D217 | P14h (informal long-tail) ports **/plugins slash list** glance typography (`FormatSlashPluginsList` / none-installed / row glyphs / bundled summary) over fixture rows + `SlashPluginsRoute`; capabilities grant/revoke refuse automation. No live discover_plugins / no enable. |
 | D218 | P14i (informal long-tail) wires **`SlashPluginsRoute` into slash `Dispatch`** as `/plugins` (`cmdPlugins`) over `Env.PluginRows` fixtures; update/auto-update on|off stay unimplemented leftover; auto-update status read works. No discover_plugins / no manager / no apply. |
+| D219 | P14j (informal long-tail) ports **`SlashPluginRowsFromEntries`** + **`Env.BindPluginRows`**: fill `/plugins` glance from already-discovered `Entry` slices + status sets + optional loaded-info map. No live manager; conversion only (callers may use existing DiscoverUser/All in tests). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -453,3 +454,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   typography; auto-update status (no args) prints the cadence line.
 - No discover_plugins, no plugin manager, no enable/disable/apply.
 - Evidence: `p14i_plugins_slash_test.go` (2), `p14i_cli_test.go` (1).
+
+### D219 — P14j: SlashPluginRowsFromEntries + BindPluginRows (2026-12-06)
+- Ported conversion from already-discovered `[]Entry` into `SlashPluginRow`
+  via official `Status()` and user/bundled split; optional injected
+  `LoadedPluginInfo` for tools/hooks/commands/error bits (no manager).
+- `Env.BindPluginRows` fills slash Env for `/plugins` Dispatch. Does not
+  scan disk itself; tests supply entries from existing DiscoverUser.
+- Evidence: `p14j_slash_rows_from_entries_test.go` (1),
+  `p14j_bind_plugin_rows_test.go` (1).

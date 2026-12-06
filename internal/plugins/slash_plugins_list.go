@@ -135,3 +135,46 @@ func FilterUserSlashPluginRows(rows []SlashPluginRow) (user []SlashPluginRow, bu
 	}
 	return user, bundledCount
 }
+
+// LoadedPluginInfo is optional loaded-plugin detail for /plugins row bits
+// (tools/hooks/commands/error). Fixture/injected only — no plugin manager.
+type LoadedPluginInfo struct {
+	Tools    int
+	Hooks    int
+	Commands int
+	Error    string
+}
+
+// SlashPluginRowsFromEntries converts already-discovered Entry rows into
+// /plugins glance rows: status via Status(), user vs bundled split.
+// Does not call DiscoverAll / discover_plugins / plugin manager.
+func SlashPluginRowsFromEntries(
+	entries []Entry,
+	enabled, disabled, active map[string]struct{},
+	pluginsRoot string,
+	loaded map[string]LoadedPluginInfo,
+) (user []SlashPluginRow, bundledCount int) {
+	var all []SlashPluginRow
+	for _, e := range entries {
+		row := SlashPluginRow{
+			Name:    e.Name,
+			Version: e.Version,
+			Source:  e.Source,
+			Key:     e.Key,
+			Status:  Status(e, enabled, disabled, active, pluginsRoot),
+		}
+		if info, ok := loaded[e.Name]; ok {
+			row.Tools = info.Tools
+			row.Hooks = info.Hooks
+			row.Commands = info.Commands
+			row.Error = info.Error
+		} else if info, ok := loaded[e.Key]; ok {
+			row.Tools = info.Tools
+			row.Hooks = info.Hooks
+			row.Commands = info.Commands
+			row.Error = info.Error
+		}
+		all = append(all, row)
+	}
+	return FilterUserSlashPluginRows(all)
+}
