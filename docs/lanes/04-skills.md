@@ -10,3 +10,6 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
   the same cwd `scripts/oracle_home_cases.py` gives the official CLI (`cwd=tmp`). Before this the Go
   replay ran in the package dir, so cwd-sensitive commands (`skills trust` project-root discovery,
   relative output paths) could not match their recordings. All existing suites stay green.
+- **D-04-102** (shared, harness): watched values spell the case temp dir `<TMP>` in both the recorder
+  (`_tmp_masked`) and the replay (`tmpMasked`), as stdout already does. Needed for files that store
+  absolute paths (`skills.trusted_project_dirs`). No existing golden contains a temp path, so none change.

@@ -67,6 +67,16 @@ def watched(hh, rel):
         return {"yaml": _Y.load(text), "raw": text, "mode": mode}
     return {"text": text, "mode": mode}
 
+def _tmp_masked(v, tmp):
+    """Watched values with the case temp dir spelled <TMP> (files that record absolute paths)."""
+    if isinstance(v, str):
+        return v.replace(tmp, "<TMP>")
+    if isinstance(v, list):
+        return [_tmp_masked(x, tmp) for x in v]
+    if isinstance(v, dict):
+        return {_tmp_masked(k, tmp): _tmp_masked(x, tmp) for k, x in v.items()}
+    return v
+
 def scrubbed(text, patterns):
     for pat in patterns:
         text = re.sub(pat, "<SCRUB>", text)
@@ -108,7 +118,7 @@ for case in suite["cases"]:
                                text=True, env=env, cwd=tmp, timeout=120)
             rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
                    "stdout": scrubbed(p.stdout.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub),
-                   "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}}
+                   "files": _tmp_masked({rel: watched(hh, rel) for rel in case.get("watch", [])}, tmp)}
             if case.get("stderr"):  # opt-in: compare stderr too
                 rec["stderr"] = scrubbed(p.stderr.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub)
             steps.append(rec)
