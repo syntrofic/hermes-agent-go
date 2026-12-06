@@ -279,6 +279,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D269 | P16h (informal long-tail) ports inspected-sha / source-moved refuse + known-issue warnings + scan-decision typography (no clone / no TTY / no scan body). |
 | D270 | P16i (informal long-tail) ports install already-exists / enable-refused envelopes + InstallPhase IDs (no install / no admission write). |
 | D271 | P16j (informal long-tail) ports update-one console + reclone output + preserve-user refuse typography (no pull / no carry / no write). |
+| D272 | P16k (informal long-tail) ports enable/disable/remove typography + legacy relay refuse (no enable / disable / remove write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1016,3 +1017,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestUpdateOneConsoleTypography`, `TestPlanRecloneAndUpdateOneOutcome`,
   `TestInspectLocalChangesAndPreserveUser`, `TestRepinLocalEditsAndRenameWarnings`.
 - Next informal continues as **P16k** (not a formal PLAN stage).
+
+### D272 — P16k: enable/disable/remove typography + legacy relay refuse (2026-12-06)
+- Ported LegacyRelayRemovedRefuse / IsLegacyRelayPluginKey / LegacyRelayPluginKeysFromValues /
+  LegacyRelayExportEnvVarNames / ConfiguredLegacyRelayEnvVarNames (key names only),
+  PluginEnabled/AlreadyEnabled/Disabled/AlreadyDisabled lines + PlanEnable/DisableConsoleOutcome,
+  PluginRemovedCLILine / MemoryProviderResetHint / PlanRemoveCLILines,
+  DashboardRemoveBundledRefuse / NotFound / Error / OK envelopes.
+  No enable / disable / remove / admission write / gateway reload.
+- Evidence: `TestLegacyRelayRefuseAndKeys`, `TestEnableDisableConsoleTypography`,
+  `TestRemoveCLIAndDashboardEnvelopes`.
+- Next informal continues as **P16l** (not a formal PLAN stage).
