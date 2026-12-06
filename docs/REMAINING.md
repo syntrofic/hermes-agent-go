@@ -32,7 +32,7 @@ Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior
 - [ ] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: `internal/tools/patch.go:22` not implemented; verify: `tests/tools/test_patch*.py`
 - [ ] **HTTP client with configurable endpoint and mock-server tests** — official: `agent/*, tools/web_tools.py`; Go: provider clients exist; web/vision use mock backends; verify: `tests/tools/test_web*.py`
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
-- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: `internal/provider/resolve.go:411` not implemented; verify: `tests/agent/test_*transport*.py`
+- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: `internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred; verify: `tests/hermes_cli/test_auth*.py`
 - [ ] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: `internal/mcp/url.go:89` not implemented; verify: `tests/tools/test_mcp*.py`
 - [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`

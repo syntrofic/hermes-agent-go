@@ -77,7 +77,7 @@ for item in [
  ("V4A `patch` mode", "tools/patch_parser.py", "`internal/tools/patch.go:22` not implemented", "tests/tools/test_patch*.py"),
  ("HTTP client with configurable endpoint and mock-server tests", "agent/*, tools/web_tools.py", "provider clients exist; web/vision use mock backends", "tests/tools/test_web*.py"),
  ("Agent loop and model call: chat_completions", "run_agent.py, agent/", "done for oneshot and sequential tool loop (P4)", "tests/agent/*"),
- ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "`internal/provider/resolve.go:411` not implemented", "tests/agent/test_*transport*.py"),
+ ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate()", "tests/agent/test_*transport*.py"),
  ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "`internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred", "tests/hermes_cli/test_auth*.py"),
  ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "`internal/mcp/url.go:89` not implemented", "tests/tools/test_mcp*.py"),
  ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
