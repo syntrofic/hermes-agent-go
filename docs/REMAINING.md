@@ -10,13 +10,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 150 | 54 | 204 |
+| G1 | 151 | 54 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 144 | 4 | 148 |
+| G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **587** | **67** | **654** |
+| **All** | **589** | **66** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (15 left of 15)
+### Partial flags that still exit 70 on registered handlers (16 left of 16)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -398,6 +398,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes acp --setup-browser`
 - [ ] partial `hermes profile describe --auto`
 - [ ] partial `hermes profile export (full force-redaction pipeline)`
+- [ ] partial `hermes acp session/set_model live model catalog`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 
@@ -750,7 +751,7 @@ Official: `hermes_cli/subcommands/update.py`, `hermes_cli/update_cmd.py`. Verify
 
 ## G4 — ACP and TUI gateway JSON-RPC
 
-### ACP methods still `-32601` (3 left of 7)
+### ACP methods still `-32601` (4 left of 7)
 Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_adapter/`. Needs the G0 agent loop.
 
 - [ ] acp `session/prompt`
@@ -759,7 +760,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `authenticate` — D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
 - [x] acp `session/cancel` — D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
-- [x] acp `session/set_model` — D-07-003: TestSetModelConfiguredAndRejectsUnknown, TestSetModelBusyAndMissingSession (official busy -32603 and listing typography; no live /v1/models fetch)
+- [ ] acp `session/set_model`
 
 ### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.
