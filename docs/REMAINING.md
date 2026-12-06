@@ -12,13 +12,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G0 | 38 | 4 | 42 |
 | G1 | 150 | 54 | 204 |
 | G2 | 114 | 0 | 114 |
-| G3 | 78 | 0 | 78 |
+| G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
-| G5 | 49 | 4 | 53 |
-| **All** | **592** | **62** | **654** |
+| G5 | 53 | 0 | 53 |
+| **All** | **591** | **63** | **654** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **103**. CLI leaves that still exit 70: **342**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -633,14 +633,14 @@ Official: `hermes_cli/subcommands/monitoring.py`. Verify: —. Go: paths without
 - [ ] `hermes monitoring`
 - [ ] `hermes monitoring status`
 
-### `hermes pairing` (5 left of 5)
+### `hermes pairing` (0 left of 5)
 Official: `hermes_cli/subcommands/pairing.py`, `hermes_cli/pairing.py`. Verify: `test_pairing.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes pairing`
-- [ ] `hermes pairing approve`
-- [ ] `hermes pairing clear-pending`
-- [ ] `hermes pairing list`
-- [ ] `hermes pairing revoke`
+- [x] `hermes pairing` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing approve` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing clear-pending` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing list` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing revoke` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 
 ### `hermes peer` (8 left of 8)
 Official: `hermes_cli/subcommands/peer.py`. Verify: `test_peer_cmd.py`, `test_peer_dm_reporting.py`, `test_peer_unknown_profile_verdict.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -912,10 +912,10 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 
 - [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). Go has only a non-TTY stdin line loop.
 
-### Slash commands that print `/x is not implemented yet` (38 left of 42)
+### Slash commands that print `/x is not implemented yet` (42 left of 42)
 Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.
 
-- [x] slash `/redraw` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+- [ ] slash `/redraw`
 - [ ] slash `/prompt`
 - [ ] slash `/rewind`
 - [ ] slash `/handoff`
@@ -932,13 +932,13 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/plan`
 - [ ] slash `/moa`
 - [ ] slash `/personality`
-- [x] slash `/statusbar` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1, TestReadBatteryPsutilParity)
+- [ ] slash `/statusbar`
 - [ ] slash `/diff`
 - [ ] slash `/fast`
 - [ ] slash `/skin`
 - [ ] slash `/wake`
-- [x] slash `/busy` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
-- [x] slash `/autoprune` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+- [ ] slash `/busy`
+- [ ] slash `/autoprune`
 - [ ] slash `/bundles`
 - [ ] slash `/pet`
 - [ ] slash `/learn`
