@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 155 | 49 | 204 |
-| G2 | 114 | 0 | 114 |
+| G2 | 105 | 9 | 114 |
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **601** | **53** | **654** |
+| **All** | **592** | **62** | **654** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **98**. CLI leaves that still exit 70: **347**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **107**. CLI leaves that still exit 70: **338**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -485,18 +485,18 @@ Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_
 - [ ] `hermes mcp remove`
 - [ ] `hermes mcp test`
 
-### `hermes pets` (9 left of 9)
+### `hermes pets` (0 left of 9)
 Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes pets`
-- [ ] `hermes pets doctor`
-- [ ] `hermes pets install`
-- [ ] `hermes pets list`
-- [ ] `hermes pets off`
-- [ ] `hermes pets remove`
-- [ ] `hermes pets scale`
-- [ ] `hermes pets select`
-- [ ] `hermes pets show`
+- [x] `hermes pets` — D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+- [x] `hermes pets doctor` — D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestPetsQuotedFalseDisablesAndToggleEnables
+- [x] `hermes pets install` — D-05-002: testdata/golden/oracle/pets.json + pets_net.json (TestPetsMatchOfficial, TestPetsNetMatchOfficial)
+- [x] `hermes pets list` — D-05-002: testdata/golden/oracle/pets.json + pets_net.json (TestPetsMatchOfficial, TestPetsNetMatchOfficial)
+- [x] `hermes pets off` — D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+- [x] `hermes pets remove` — D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+- [x] `hermes pets scale` — D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestSetPetScaleWritesClampedValue
+- [x] `hermes pets select` — D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+- [x] `hermes pets show` — D-05-003: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); testdata/golden/pets_render.json (TestRendererMatchesOfficial)
 
 ### `hermes plugins` (18 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
