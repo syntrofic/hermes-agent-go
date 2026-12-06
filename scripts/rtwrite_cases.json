@@ -738,5 +738,249 @@
    },
    "_config_version": 56
   }
+ },
+ {
+  "name": "reindent_zi_untouched",
+  "src": "a:\n- x\n- y\nb: 1\n",
+  "state": {
+   "a": [
+    "x",
+    "y"
+   ],
+   "b": 2
+  }
+ },
+ {
+  "name": "reindent_zi_removed",
+  "src": "a:\n- x\n- y\nb: 1\n",
+  "state": {
+   "a": [
+    "y"
+   ],
+   "b": 1
+  }
+ },
+ {
+  "name": "reindent_zi_append",
+  "src": "a:\n- x\n- y\nb: 1\n",
+  "state": {
+   "a": [
+    "x",
+    "y",
+    "z"
+   ],
+   "b": 1
+  }
+ },
+ {
+  "name": "reindent_four_untouched",
+  "src": "a:\n    b: 1\n    c: 2\nd: 1\n",
+  "state": {
+   "a": {
+    "b": 1,
+    "c": 2
+   },
+   "d": 2
+  }
+ },
+ {
+  "name": "reindent_four_seq",
+  "src": "a:\n    - x\n    - y\nd: 1\n",
+  "state": {
+   "a": [
+    "x",
+    "y"
+   ],
+   "d": 2
+  }
+ },
+ {
+  "name": "reindent_mixed",
+  "src": "a:\n- x\n- y\nb:\n  - p\n  - q\nc: 1\n",
+  "state": {
+   "a": [
+    "x",
+    "y"
+   ],
+   "b": [
+    "p",
+    "q"
+   ],
+   "c": 2
+  }
+ },
+ {
+  "name": "reindent_nested_zi",
+  "src": "top:\n  a:\n  - x\n  - y\n  c: 1\n",
+  "state": {
+   "top": {
+    "a": [
+     "x"
+    ],
+    "c": 1
+   }
+  }
+ },
+ {
+  "name": "reindent_int_formats",
+  "src": "a: 0x1F\nb: 1_000\nc: 010\nd: 0o17\ne: +5\nf: 1\n",
+  "state": {
+   "a": 31,
+   "b": 1000,
+   "c": 8,
+   "d": 15,
+   "e": 5,
+   "f": 2
+  }
+ },
+ {
+  "name": "reindent_c1",
+  "src": "a:\n    # lead comment\n    b: 1   # trailing\n    # between\n    c:\n    - x  # item c\n    # after item\n    - y\n    lit: |\n        line1\n          line2\n    fold: >-\n        f1\n        f2\n    flow: {p: 1,\n           q: 2}\n    multi: this is\n        a plain multi\n# root comment\nd: 1\n",
+  "state": {
+   "a": {
+    "b": 1,
+    "c": [
+     "x",
+     "y"
+    ],
+    "lit": "line1\n  line2\n",
+    "fold": "f1 f2",
+    "flow": {
+     "p": 1,
+     "q": 2
+    },
+    "multi": "this is a plain multi"
+   },
+   "d": 2
+  }
+ },
+ {
+  "name": "reindent_c2",
+  "src": "s:\n- a: 1\n  b: 2\n- - n1\n  - n2\n-   c: 3\n    d: 4\n",
+  "state": {
+   "s": [
+    {
+     "a": 1,
+     "b": 2
+    },
+    [
+     "n1",
+     "n2"
+    ],
+    {
+     "c": 3,
+     "d": 4
+    }
+   ],
+   "z": 1
+  }
+ },
+ {
+  "name": "reindent_c3",
+  "src": "k:\n   x: 1\n   y:\n         z: 2\n",
+  "state": {
+   "k": {
+    "x": 1,
+    "y": {
+     "z": 2
+    }
+   }
+  }
+ },
+ {
+  "name": "reindent_keys_ambiguous",
+  "src": "y: 1\nn: 2\n'on': 4\nok: 5\nNull: 6\n",
+  "state": {
+   "y": 1,
+   "n": 2,
+   "on": 4,
+   "ok": 6,
+   "Null": 6
+  }
+ },
+ {
+  "name": "reindent_comment_col_shift",
+  "src": "a:\n      b: 1        # c1\n      cc: [1, 2]  # c2\n",
+  "state": {
+   "a": {
+    "b": 1,
+    "cc": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ {
+  "name": "reindent_zi_list_in_hermes_cfg",
+  "src": "agent:\n  disabled_toolsets:\n  - search\n  - memory\nplatform_toolsets:\n  cli:\n  - web\n",
+  "state": {
+   "agent": {
+    "disabled_toolsets": [
+     "memory"
+    ]
+   },
+   "platform_toolsets": {
+    "cli": [
+     "web",
+     "file"
+    ]
+   }
+  }
+ },
+ {
+  "name": "reindent_ints_ruamel",
+  "src": "a: 0b101\nb: -0x1F\nc: +0x1F\nd: 1_0\ne: 0_10\nf: 1:30\ng: 0777\nh: -010\ni: -5\nj: 00\nk: 0\nl: +0\nm: -0b101\nnn: +010\no: -1_000\np: 1__0\nq: 0x_1F\nz: 1\n",
+  "state": {
+   "a": 5,
+   "b": -31,
+   "c": 31,
+   "d": 10,
+   "e": 8,
+   "f": 90,
+   "g": 511,
+   "h": -8,
+   "i": -5,
+   "j": 0,
+   "k": 0,
+   "l": 0,
+   "m": -5,
+   "nn": 8,
+   "o": -1000,
+   "p": 10,
+   "q": 31,
+   "z": 2
+  }
+ },
+ {
+  "name": "reindent_floats_ruamel",
+  "src": "a: 1.0e3\nb: .5\nc: +1.5\nd: 1_000.5\nf: 1.50\nh: 1.\nl: 6.8523015e+5\nm: 10_000.25\nnn: -1_0.5\nz: 1\n",
+  "state": {
+   "a": 1000.0,
+   "b": 0.5,
+   "c": 1.5,
+   "d": 1000.5,
+   "f": 1.5,
+   "h": 1.0,
+   "l": 685230.15,
+   "m": 10000.25,
+   "nn": -10.5,
+   "z": 2
+  }
+ },
+ {
+  "name": "flow_grow_keeps_comment_col",
+  "src": "p:\n  cli: [web]   # mine\n  x: [a, b, c, d]  # short\n",
+  "state": {
+   "p": {
+    "cli": [
+     "memory",
+     "web"
+    ],
+    "x": [
+     "a"
+    ]
+   }
+  }
  }
 ]

@@ -8,10 +8,12 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// Known divergences from ruamel's full re-emission (D291): Go keeps the author's indentation.
+// Known divergences from ruamel's full re-emission (D291, D294).
 var rtKnownGaps = map[string]bool{
-	"indented_4":            true, // ruamel re-indents untouched blocks to 2/4/2
-	"int_formats_unchanged": true, // ruamel re-emits a YAML 1.1 octal 010 as !!int '0o10'
+	// YAML 1.1 non-string mapping keys (y/n/on/off/null load as bool/None in official and are
+	// re-emitted as true/false or quoted strings); pyval.Map keys are strings.
+	"reindent_c3":             true,
+	"reindent_keys_ambiguous": true,
 }
 
 func TestRoundTripMergeMatchesOfficial(t *testing.T) {

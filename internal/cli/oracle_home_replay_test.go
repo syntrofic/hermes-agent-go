@@ -117,8 +117,10 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 	}
 }
 
-func TestMemoryOffResetMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "memory.json") }
-func TestFallbackMatchOfficial(t *testing.T)       { replayOracleHomeSuite(t, "fallback.json") }
-func TestMoaMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "moa.json") }
-func TestSkinMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skin.json") }
-func TestConfigSetUnsetWritesMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "config_set.json") }
+func TestMemoryOffResetMatchOfficial(t *testing.T)         { replayOracleHomeSuite(t, "memory.json") }
+func TestFallbackMatchOfficial(t *testing.T)               { replayOracleHomeSuite(t, "fallback.json") }
+func TestMoaMatchOfficial(t *testing.T)                    { replayOracleHomeSuite(t, "moa.json") }
+func TestSkinMatchOfficial(t *testing.T)                   { replayOracleHomeSuite(t, "skin.json") }
+func TestConfigSetUnsetWritesMatchOfficial(t *testing.T)   { replayOracleHomeSuite(t, "config_set.json") }
+func TestToolsListEnableDisableMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "tools.json") }
+func TestMemoryStatusMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "memory_status.json") }

@@ -1,0 +1,659 @@
+{
+ "cases": [
+  {
+   "name": "list_fresh",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_discord",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "discord"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_telegram",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "telegram"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_plugin_platform",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "a2a"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_webhook_cron_acp",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "webhook"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "cron"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "api_server"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "unknown_platform",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "bogus"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "disable",
+      "web",
+      "--platform",
+      "bogus"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "disable_web",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "disable",
+      "web"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "enable_kanban_and_video",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "kanban",
+      "video"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "unknown_and_restricted",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "nope",
+      "discord",
+      "web"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "all_rejected_creates_config",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "disable",
+      "nope"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "discord_enable_on_discord",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "discord",
+      "--platform",
+      "discord"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "discord"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "mcp_tools",
+   "files": {
+    "config.yaml": "mcp_servers:\n  gh:\n    command: npx\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "disable",
+      "gh:create_issue",
+      "gh:delete_repo",
+      "missing:x"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "gh:create_issue"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "disabled_toolsets_partial",
+   "files": {
+    "config.yaml": "agent:\n  disabled_toolsets:\n  - search\n  - memory\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "web"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "disabled_toolsets_string",
+   "files": {
+    "config.yaml": "agent:\n  disabled_toolsets: \"['terminal_tools', 'debugging']\"\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "disabled_bundle",
+   "files": {
+    "config.yaml": "agent:\n  disabled_toolsets: [hermes-telegram, coding]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "telegram"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "explicit_list",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  cli: [web, terminal, mymcp, no_mcp]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "file"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "disable",
+      "web"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "explicit_composite_mixed",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  discord: [hermes-discord, kanban]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "discord"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "explicit_composite_only",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  discord: [hermes-discord]\n  telegram: [hermes-telegram]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "discord"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list",
+      "--platform",
+      "telegram"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_literal_string",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  cli: '[\"browser\", \"terminal\"]'\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "web"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "legacy_hermes_alias",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  cli: [hermes]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "empty_explicit",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  cli: []\ncontext:\n  engine: lcm\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "context_engine_active",
+   "files": {
+    "config.yaml": "context:\n  engine: lcm\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "legacy_kanban_toolsets",
+   "files": {
+    "config.yaml": "toolsets: [hermes-cli, kanban]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "retired_bundle",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  cli: [hermes-weixin]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "plugin_a2a_disabled",
+   "files": {
+    "config.yaml": "plugins:\n  disabled: [a2a-platform]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "a2a"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "plugin_a2a_enable",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "a2a"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "tools",
+      "disable",
+      "a2a"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "known_plugin_toolsets",
+   "files": {
+    "config.yaml": "known_plugin_toolsets:\n  cli: [a2a]\nplatform_toolsets:\n  cli: [web, a2a]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "xai_key_env_file",
+   "files": {
+    ".env": "XAI_API_KEY=TESTONLY-xai\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "comments_preserved",
+   "files": {
+    "config.yaml": "# my config\nmodel:\n  default: x  # keep\nplatform_toolsets:\n  cli: [web]   # mine\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "enable",
+      "memory"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "mcp_prefix_alias",
+   "files": {
+    "config.yaml": "mcp_servers:\n  gh:\n    command: npx\n  other:\n    command: y\nplatform_toolsets:\n  cli: [web, mcp-gh]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "tools",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  }
+ ]
+}

@@ -1191,3 +1191,14 @@
 - [ ] i18n locales（35 个文件） — `locales/`、`agent/i18n*.py`
 - [ ] 部署：Dockerfile、docker-compose.yml、nix flake、systemd 单元（gateway） — `Dockerfile`、`docker/`、`nix/`、`hermes_cli/gateway*.py`
 - [ ] 原版测试套件（tests/ ~190 万行）里的行为契约 — `tests/`
+
+## J. 真实行为对照（D286 起；用例由官方 v0.23.6 CLI 在临时 TESTONLY home 上录制，Go 逐字回放 stdout / exit / 文件原文与权限）
+
+- [x] `sessions rename|pin|unpin|pinned|stats|delete` 写 state.db — D287，`TestSessionsMutatorsMatchOfficial`（28 例）
+- [x] `memory off|reset` — D288，`TestMemoryOffResetMatchOfficial`（11 例）
+- [x] `fallback list|remove|clear` — D289，`TestFallbackMatchOfficial`（15 例）
+- [x] `save_config` / ruamel 往返写入器 — D290/D291/D294，`TestRoundTripMergeMatchesOfficial`（72 例，2 例为已记录的非字符串键缺口）
+- [x] `moa list|delete` — D292，`TestMoaMatchOfficial`（13 例）
+- [x] `skin list|use|set`、`config set|unset` 写入 — D293，`TestSkinMatchOfficial`（10 例）、`TestConfigSetUnsetWritesMatchOfficial`（8 例）
+- [x] 平台工具集解析 `_get_platform_tools` + `tools list|enable|disable` — D294，`TestToolsListEnableDisableMatchOfficial`（30 例）
+- [x] `memory status` — D294，`TestMemoryStatusMatchOfficial`（7 例；已安装的 Python 记忆插件不加载）

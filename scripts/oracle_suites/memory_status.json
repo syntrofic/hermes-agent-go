@@ -1,0 +1,121 @@
+{
+ "cases": [
+  {
+   "name": "fresh",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "catalog_provider_not_installed",
+   "files": {
+    "config.yaml": "memory:\n  provider: honcho\n  honcho:\n    workspace: w\n    peers: [a, b]\n    limit: 3\n    ratio: 0.5\n    on_flag: true\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "unknown_provider_flags",
+   "files": {
+    "config.yaml": "memory:\n  provider: zzz\n  memory_enabled: false\n  user_profile_enabled: \"no\"\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "tool_disabled_by_platform",
+   "files": {
+    "config.yaml": "platform_toolsets:\n  cli: [web, terminal]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "tool_disabled_by_agent",
+   "files": {
+    "config.yaml": "agent:\n  disabled_toolsets: [memory]\nmemory:\n  user_profile_enabled: false\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "provider_empty_config",
+   "files": {
+    "config.yaml": "memory:\n  provider: mem0\n  mem0: {}\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "provider_blank",
+   "files": {
+    "config.yaml": "memory:\n  provider: ''\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "memory",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  }
+ ]
+}

@@ -114,3 +114,77 @@ func parse11Float(s string) any {
 	}
 	return f
 }
+
+// RuamelNumberText is the text ruamel's round-trip emitter writes back for an untouched plain
+// scalar s that YAML 1.1 resolves to an int or float (hermes' YAML instance, v0.23.6 quirks
+// recorded in testdata/golden/rtwrite): a leading '+' is dropped, sexagesimal becomes decimal,
+// a 1.1 octal (0-prefixed) becomes `!!int '0o…'`, a negative hex/binary moves its sign after the
+// prefix inside `!!int '…'`, underscore runs collapse, float underscores turn into leading zeros
+// (width kept), and .Inf/.NaN spellings are lowercased. ok=false: not a number, leave as is.
+func RuamelNumberText(s string) (string, bool) {
+	if !re11Int.MatchString(s) {
+		if !re11Float.MatchString(s) {
+			return "", false
+		}
+		low := strings.ToLower(s)
+		switch {
+		case strings.HasSuffix(low, ".inf"):
+			if strings.HasPrefix(low, "-") {
+				return "-.inf", true
+			}
+			return ".inf", true
+		case low == ".nan":
+			return ".nan", true
+		case strings.Contains(s, ":"):
+			return FloatRepr(parse11Float(s).(float64)), true
+		}
+		if n := strings.Count(s, "_"); n > 0 {
+			sign := ""
+			t := s
+			if t[0] == '-' || t[0] == '+' {
+				sign, t = t[:1], t[1:]
+			}
+			return sign + strings.Repeat("0", n) + strings.ReplaceAll(t, "_", ""), true
+		}
+		return s, true
+	}
+	t := s
+	neg := false
+	if t[0] == '-' || t[0] == '+' {
+		neg, t = t[0] == '-', t[1:]
+	}
+	switch {
+	case strings.Contains(t, ":"):
+		return Str(parse11Int(s)), true
+	case strings.HasPrefix(t, "0b") || strings.HasPrefix(t, "0x"):
+		if neg {
+			return "!!int '" + t[:2] + "-" + strings.ReplaceAll(t[2:], "_", "") + "'", true
+		}
+		return t, true
+	case len(t) > 1 && t[0] == '0':
+		v := parse11Int(t)
+		var oct string
+		switch x := v.(type) {
+		case int64:
+			oct = strconv.FormatInt(x, 8)
+		case *big.Int:
+			oct = x.Text(8)
+		default:
+			return s, true
+		}
+		if neg {
+			return "!!int '0o-" + oct + "'", true
+		}
+		return "!!int '0o" + oct + "'", true
+	}
+	for strings.Contains(t, "__") {
+		t = strings.ReplaceAll(t, "__", "_")
+	}
+	if strings.Trim(t, "0_") == "" {
+		return "0", true
+	}
+	if neg {
+		return "-" + t, true
+	}
+	return t, true
+}

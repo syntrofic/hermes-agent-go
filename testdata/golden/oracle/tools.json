@@ -1,0 +1,2274 @@
+[
+ {
+  "name": "list_fresh",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_discord",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "discord"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (discord):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  discord  💬 Discord (read/participate)\n  ✗ disabled  discord_admin  🛡️  Discord Server Admin\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (discord):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_telegram",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "telegram"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (telegram):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (telegram):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_plugin_platform",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "a2a"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (a2a):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (a2a):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_webhook_cron_acp",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "webhook"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (webhook):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✗ disabled  browser  🌐 Browser Automation\n  ✗ disabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✗ disabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✗ disabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✗ disabled  skills  📚 Skills\n  ✗ disabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✗ disabled  session_search  🔎 Session Search\n  ✗ disabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✗ disabled  delegation  👥 Task Delegation\n  ✗ disabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (webhook):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "cron"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cron):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cron):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "api_server"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (api_server):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✗ disabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (api_server):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "unknown_platform",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "bogus"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✗ Unknown platform 'bogus'. Valid: a2a, api_server, bluebubbles, buzz, cli, cron, discord, email, google_chat, irc, line, matrix, mattermost, ntfy, photon, raft, signal, simplex, slack, sms, teams, telegram, webhook, whatsapp, whatsapp_cloud\n",
+    "files": {
+     "config.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "disable",
+     "web",
+     "--platform",
+     "bogus"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✗ Unknown platform 'bogus'. Valid: a2a, api_server, bluebubbles, buzz, cli, cron, discord, email, google_chat, irc, line, matrix, mattermost, ntfy, photon, raft, signal, simplex, slack, sms, teams, telegram, webhook, whatsapp, whatsapp_cloud\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "disable_web",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "disable",
+     "web"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Disabled: web\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✗ disabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "enable_kanban_and_video",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "kanban",
+     "video"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: kanban, video\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - video\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✓ enabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✓ enabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - video\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "unknown_and_restricted",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "nope",
+     "discord",
+     "web"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✗ Unknown toolset 'nope'\n✗ Toolset 'discord' is not available on platform 'cli' (only: discord)\n✓ Enabled: web\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "all_rejected_creates_config",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "disable",
+     "nope"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✗ Unknown toolset 'nope'\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56
+      },
+      "raw": "_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "discord_enable_on_discord",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "discord",
+     "--platform",
+     "discord"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: discord\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "discord": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "discord",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "discord": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "discord": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  discord:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - discord\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  discord:\n    - a2a\nknown_builtin_toolsets:\n  discord:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "discord"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (discord):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  discord  💬 Discord (read/participate)\n  ✗ disabled  discord_admin  🛡️  Discord Server Admin\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (discord):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "discord": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "discord",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "discord": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "discord": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  discord:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - discord\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  discord:\n    - a2a\nknown_builtin_toolsets:\n  discord:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "mcp_tools",
+  "files": {
+   "config.yaml": "mcp_servers:\n  gh:\n    command: npx\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n\nMCP servers:\n  gh  all tools enabled\n  offsrv  all tools enabled\n  inc  [include only: a, b]\n  none  [include only: (none)]\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gh": {
+         "command": "npx"
+        },
+        "offsrv": {
+         "command": "x",
+         "enabled": false
+        },
+        "inc": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": [
+           "a",
+           "b"
+          ]
+         }
+        },
+        "none": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": []
+         }
+        }
+       }
+      },
+      "raw": "mcp_servers:\n  gh:\n    command: npx\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "disable",
+     "gh:create_issue",
+     "gh:delete_repo",
+     "missing:x"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✗ MCP server 'missing' not found in config\n✓ Disabled: gh:create_issue, gh:delete_repo\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gh": {
+         "command": "npx",
+         "tools": {
+          "exclude": [
+           "create_issue",
+           "delete_repo"
+          ]
+         }
+        },
+        "offsrv": {
+         "command": "x",
+         "enabled": false
+        },
+        "inc": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": [
+           "a",
+           "b"
+          ]
+         }
+        },
+        "none": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": []
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "mcp_servers:\n  gh:\n    command: npx\n    tools:\n      exclude:\n        - create_issue\n        - delete_repo\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n\nMCP servers:\n  gh  [excluded: create_issue, delete_repo]\n  offsrv  all tools enabled\n  inc  [include only: a, b]\n  none  [include only: (none)]\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gh": {
+         "command": "npx",
+         "tools": {
+          "exclude": [
+           "create_issue",
+           "delete_repo"
+          ]
+         }
+        },
+        "offsrv": {
+         "command": "x",
+         "enabled": false
+        },
+        "inc": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": [
+           "a",
+           "b"
+          ]
+         }
+        },
+        "none": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": []
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "mcp_servers:\n  gh:\n    command: npx\n    tools:\n      exclude:\n        - create_issue\n        - delete_repo\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "gh:create_issue"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: gh:create_issue\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gh": {
+         "command": "npx",
+         "tools": {
+          "exclude": [
+           "delete_repo"
+          ]
+         }
+        },
+        "offsrv": {
+         "command": "x",
+         "enabled": false
+        },
+        "inc": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": [
+           "a",
+           "b"
+          ]
+         }
+        },
+        "none": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": []
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "mcp_servers:\n  gh:\n    command: npx\n    tools:\n      exclude:\n        - delete_repo\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n\nMCP servers:\n  gh  [excluded: delete_repo]\n  offsrv  all tools enabled\n  inc  [include only: a, b]\n  none  [include only: (none)]\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gh": {
+         "command": "npx",
+         "tools": {
+          "exclude": [
+           "delete_repo"
+          ]
+         }
+        },
+        "offsrv": {
+         "command": "x",
+         "enabled": false
+        },
+        "inc": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": [
+           "a",
+           "b"
+          ]
+         }
+        },
+        "none": {
+         "url": "http://127.0.0.1:9/mcp",
+         "tools": {
+          "include": []
+         }
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "mcp_servers:\n  gh:\n    command: npx\n    tools:\n      exclude:\n        - delete_repo\n  offsrv:\n    command: x\n    enabled: false\n  inc:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: [a, b]\n  none:\n    url: http://127.0.0.1:9/mcp\n    tools:\n      include: []\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "disabled_toolsets_partial",
+  "files": {
+   "config.yaml": "agent:\n  disabled_toolsets:\n  - search\n  - memory\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n      ⚠ web_search removed by agent.disabled_toolsets: search (run `hermes tools enable web` to restore)\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "disabled_toolsets": [
+         "search",
+         "memory"
+        ]
+       }
+      },
+      "raw": "agent:\n  disabled_toolsets:\n  - search\n  - memory\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "web"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: web\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "disabled_toolsets": [
+         "memory"
+        ]
+       },
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "agent:\n  disabled_toolsets:\n    - memory\n_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "disabled_toolsets": [
+         "memory"
+        ]
+       },
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "agent:\n  disabled_toolsets:\n    - memory\n_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "disabled_toolsets_string",
+  "files": {
+   "config.yaml": "agent:\n  disabled_toolsets: \"['terminal_tools', 'debugging']\"\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✗ disabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✗ disabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "disabled_toolsets": "['terminal_tools', 'debugging']"
+       }
+      },
+      "raw": "agent:\n  disabled_toolsets: \"['terminal_tools', 'debugging']\"\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "disabled_bundle",
+  "files": {
+   "config.yaml": "agent:\n  disabled_toolsets: [hermes-telegram, coding]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "disabled_toolsets": [
+         "hermes-telegram",
+         "coding"
+        ]
+       }
+      },
+      "raw": "agent:\n  disabled_toolsets: [hermes-telegram, coding]\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "telegram"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (telegram):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (telegram):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "disabled_toolsets": [
+         "hermes-telegram",
+         "coding"
+        ]
+       }
+      },
+      "raw": "agent:\n  disabled_toolsets: [hermes-telegram, coding]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "explicit_list",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  cli: [web, terminal, mymcp, no_mcp]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✗ disabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✗ disabled  code_execution  ⚡ Code Execution\n  ✗ disabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✗ disabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✗ disabled  skills  📚 Skills\n  ✗ disabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✗ disabled  session_search  🔎 Session Search\n  ✗ disabled  connections  🔌 Connections\n  ✗ disabled  clarify  ❓ Clarifying Questions\n  ✗ disabled  delegation  👥 Task Delegation\n  ✗ disabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": [
+         "web",
+         "terminal",
+         "mymcp",
+         "no_mcp"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: [web, terminal, mymcp, no_mcp]\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "file"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: file\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": [
+         "file",
+         "mymcp",
+         "terminal",
+         "web"
+        ]
+       },
+       "_config_version": 56,
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: [file, mymcp, terminal, web]\n_config_version: 56\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "disable",
+     "web"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Disabled: web\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": [
+         "file",
+         "mymcp",
+         "terminal"
+        ]
+       },
+       "_config_version": 56,
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: [file, mymcp, terminal]\n_config_version: 56\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "explicit_composite_mixed",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  discord: [hermes-discord, kanban]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "discord"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (discord):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✓ enabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  discord  💬 Discord (read/participate)\n  ✓ enabled  discord_admin  🛡️  Discord Server Admin\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (discord):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "discord": [
+         "hermes-discord",
+         "kanban"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  discord: [hermes-discord, kanban]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "explicit_composite_only",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  discord: [hermes-discord]\n  telegram: [hermes-telegram]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "discord"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (discord):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  discord  💬 Discord (read/participate)\n  ✓ enabled  discord_admin  🛡️  Discord Server Admin\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (discord):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "discord": [
+         "hermes-discord"
+        ],
+        "telegram": [
+         "hermes-telegram"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  discord: [hermes-discord]\n  telegram: [hermes-telegram]\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list",
+     "--platform",
+     "telegram"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (telegram):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (telegram):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "discord": [
+         "hermes-discord"
+        ],
+        "telegram": [
+         "hermes-telegram"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  discord: [hermes-discord]\n  telegram: [hermes-telegram]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_literal_string",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  cli: '[\"browser\", \"terminal\"]'\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✗ disabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✗ disabled  code_execution  ⚡ Code Execution\n  ✗ disabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✗ disabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✗ disabled  skills  📚 Skills\n  ✗ disabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✗ disabled  session_search  🔎 Session Search\n  ✗ disabled  connections  🔌 Connections\n  ✗ disabled  clarify  ❓ Clarifying Questions\n  ✗ disabled  delegation  👥 Task Delegation\n  ✗ disabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": "[\"browser\", \"terminal\"]"
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: '[\"browser\", \"terminal\"]'\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "web"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: web\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "terminal",
+         "web"
+        ]
+       },
+       "_config_version": 56,
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  cli:\n    - browser\n    - terminal\n    - web\n_config_version: 56\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "legacy_hermes_alias",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  cli: [hermes]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": [
+         "hermes"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: [hermes]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "empty_explicit",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  cli: []\ncontext:\n  engine: lcm\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✗ disabled  web  🔍 Web Search & Scraping\n  ✗ disabled  browser  🌐 Browser Automation\n  ✗ disabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✗ disabled  code_execution  ⚡ Code Execution\n  ✗ disabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✗ disabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✗ disabled  skills  📚 Skills\n  ✗ disabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✗ disabled  session_search  🔎 Session Search\n  ✗ disabled  connections  🔌 Connections\n  ✗ disabled  clarify  ❓ Clarifying Questions\n  ✗ disabled  delegation  👥 Task Delegation\n  ✗ disabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": []
+       },
+       "context": {
+        "engine": "lcm"
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: []\ncontext:\n  engine: lcm\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "context_engine_active",
+  "files": {
+   "config.yaml": "context:\n  engine: lcm\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✓ enabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "context": {
+        "engine": "lcm"
+       }
+      },
+      "raw": "context:\n  engine: lcm\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "legacy_kanban_toolsets",
+  "files": {
+   "config.yaml": "toolsets: [hermes-cli, kanban]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✓ enabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "toolsets": [
+        "hermes-cli",
+        "kanban"
+       ]
+      },
+      "raw": "toolsets: [hermes-cli, kanban]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "retired_bundle",
+  "files": {
+   "config.yaml": "platform_toolsets:\n  cli: [hermes-weixin]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "platform_toolsets": {
+        "cli": [
+         "hermes-weixin"
+        ]
+       }
+      },
+      "raw": "platform_toolsets:\n  cli: [hermes-weixin]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "plugin_a2a_disabled",
+  "files": {
+   "config.yaml": "plugins:\n  disabled: [a2a-platform]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "disabled": [
+         "a2a-platform"
+        ]
+       }
+      },
+      "raw": "plugins:\n  disabled: [a2a-platform]\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "a2a"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✗ Unknown toolset 'a2a'\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "disabled": [
+         "a2a-platform"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "plugins:\n  disabled: [a2a-platform]\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "plugin_a2a_enable",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "a2a"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: a2a\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "a2a",
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - a2a\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✓ enabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "a2a",
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - a2a\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "tools",
+     "disable",
+     "a2a"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Disabled: a2a\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "platform_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "cronjob",
+         "delegation",
+         "file",
+         "image_gen",
+         "memory",
+         "session_search",
+         "skills",
+         "terminal",
+         "todo",
+         "tts",
+         "vision",
+         "web"
+        ]
+       },
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "_config_version: 56\nplatform_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - cronjob\n    - delegation\n    - file\n    - image_gen\n    - memory\n    - session_search\n    - skills\n    - terminal\n    - todo\n    - tts\n    - vision\n    - web\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "known_plugin_toolsets",
+  "files": {
+   "config.yaml": "known_plugin_toolsets:\n  cli: [a2a]\nplatform_toolsets:\n  cli: [web, a2a]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✗ disabled  browser  🌐 Browser Automation\n  ✗ disabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✗ disabled  code_execution  ⚡ Code Execution\n  ✗ disabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✗ disabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✗ disabled  skills  📚 Skills\n  ✗ disabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✗ disabled  session_search  🔎 Session Search\n  ✗ disabled  connections  🔌 Connections\n  ✗ disabled  clarify  ❓ Clarifying Questions\n  ✗ disabled  delegation  👥 Task Delegation\n  ✗ disabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✓ enabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "platform_toolsets": {
+        "cli": [
+         "web",
+         "a2a"
+        ]
+       }
+      },
+      "raw": "known_plugin_toolsets:\n  cli: [a2a]\nplatform_toolsets:\n  cli: [web, a2a]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "xai_key_env_file",
+  "files": {
+   ".env": "XAI_API_KEY=TESTONLY-xai\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✓ enabled  browser  🌐 Browser Automation\n  ✓ enabled  terminal  💻 Terminal & Processes\n  ✓ enabled  file  📁 File Operations\n  ✓ enabled  code_execution  ⚡ Code Execution\n  ✓ enabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✓ enabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✓ enabled  x_search  🐦 X (Twitter) Search\n  ✓ enabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✓ enabled  skills  📚 Skills\n  ✓ enabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✓ enabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✓ enabled  session_search  🔎 Session Search\n  ✓ enabled  connections  🔌 Connections\n  ✓ enabled  clarify  ❓ Clarifying Questions\n  ✓ enabled  delegation  👥 Task Delegation\n  ✓ enabled  cronjob  ⏰ Cron Jobs\n  ✓ enabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "comments_preserved",
+  "files": {
+   "config.yaml": "# my config\nmodel:\n  default: x  # keep\nplatform_toolsets:\n  cli: [web]   # mine\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "enable",
+     "memory"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "✓ Enabled: memory\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "x"
+       },
+       "platform_toolsets": {
+        "cli": [
+         "memory",
+         "web"
+        ]
+       },
+       "_config_version": 56,
+       "known_plugin_toolsets": {
+        "cli": [
+         "a2a"
+        ]
+       },
+       "known_builtin_toolsets": {
+        "cli": [
+         "browser",
+         "clarify",
+         "code_execution",
+         "computer_use",
+         "connections",
+         "context_engine",
+         "cronjob",
+         "delegation",
+         "discord",
+         "discord_admin",
+         "file",
+         "image_gen",
+         "kanban",
+         "memory",
+         "session_search",
+         "skills",
+         "stt",
+         "terminal",
+         "todo",
+         "tts",
+         "video",
+         "video_gen",
+         "vision",
+         "web",
+         "x_search"
+        ]
+       }
+      },
+      "raw": "# my config\nmodel:\n  default: x  # keep\nplatform_toolsets:\n  cli: [memory, web] # mine\n_config_version: 56\nknown_plugin_toolsets:\n  cli:\n    - a2a\nknown_builtin_toolsets:\n  cli:\n    - browser\n    - clarify\n    - code_execution\n    - computer_use\n    - connections\n    - context_engine\n    - cronjob\n    - delegation\n    - discord\n    - discord_admin\n    - file\n    - image_gen\n    - kanban\n    - memory\n    - session_search\n    - skills\n    - stt\n    - terminal\n    - todo\n    - tts\n    - video\n    - video_gen\n    - vision\n    - web\n    - x_search\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "mcp_prefix_alias",
+  "files": {
+   "config.yaml": "mcp_servers:\n  gh:\n    command: npx\n  other:\n    command: y\nplatform_toolsets:\n  cli: [web, mcp-gh]\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "tools",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "Built-in toolsets (cli):\n  ✓ enabled  web  🔍 Web Search & Scraping\n  ✗ disabled  browser  🌐 Browser Automation\n  ✗ disabled  terminal  💻 Terminal & Processes\n  ✗ disabled  file  📁 File Operations\n  ✗ disabled  code_execution  ⚡ Code Execution\n  ✗ disabled  vision  👁️  Vision / Image Analysis\n  ✗ disabled  video  🎬 Video Analysis\n  ✗ disabled  image_gen  🎨 Image Generation\n  ✗ disabled  video_gen  🎬 Video Generation\n  ✗ disabled  x_search  🐦 X (Twitter) Search\n  ✗ disabled  tts  🔊 Text-to-Speech\n  ✗ disabled  stt  🎙️ Speech-to-Text\n  ✗ disabled  skills  📚 Skills\n  ✗ disabled  todo  📋 Task Planning\n  ✗ disabled  kanban  📌 Kanban\n  ✗ disabled  memory  💾 Memory\n  ✗ disabled  context_engine  🧩 Context Engine\n  ✗ disabled  session_search  🔎 Session Search\n  ✗ disabled  connections  🔌 Connections\n  ✗ disabled  clarify  ❓ Clarifying Questions\n  ✗ disabled  delegation  👥 Task Delegation\n  ✗ disabled  cronjob  ⏰ Cron Jobs\n  ✗ disabled  computer_use  🖱️  Computer Use (macOS/Windows/Linux)\n\nPlugin toolsets (cli):\n  ✗ disabled  a2a  🔌 A2A\n\nMCP servers:\n  gh  all tools enabled\n  other  all tools enabled\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "mcp_servers": {
+        "gh": {
+         "command": "npx"
+        },
+        "other": {
+         "command": "y"
+        }
+       },
+       "platform_toolsets": {
+        "cli": [
+         "web",
+         "mcp-gh"
+        ]
+       }
+      },
+      "raw": "mcp_servers:\n  gh:\n    command: npx\n  other:\n    command: y\nplatform_toolsets:\n  cli: [web, mcp-gh]\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

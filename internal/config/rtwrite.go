@@ -59,7 +59,7 @@ func RoundTripMerge(src []byte, state *pyval.Map) ([]byte, error) {
 	if err := w.mergeMap(root, cur, state, len(w.lines)+1, false); err != nil {
 		return []byte(rtRenderDoc(state)), nil
 	}
-	return []byte(w.apply()), nil
+	return []byte(rtReindent(w.apply())), nil
 }
 
 func rtRenderDoc(state *pyval.Map) string {
@@ -522,7 +522,7 @@ func (w *rtw) mergeItem(k, v *yaml.Node, cur, want any, entryEnd, keyIndent int)
 		return w.mergeSeq(v, cl, wl, entryEnd)
 	case (wantMap || wantList) && isFlow(v) && len(v.Content) > 0 && ((wantMap && v.Kind == yaml.MappingNode) || (wantList && v.Kind == yaml.SequenceNode)):
 		if !pyEqual(cur, want) {
-			w.edit(w.nodeOff(v), w.tokenEnd(v, entryEnd), rtFlow(want))
+			w.editKeepComment(w.nodeOff(v), w.tokenEnd(v, entryEnd), rtFlow(want))
 		}
 		return nil
 	case !wantMap && !wantList && pyUnchanged(cur, want):
@@ -670,7 +670,7 @@ func (w *rtw) mergeSeq(n *yaml.Node, cur, want []any, regionEnd int) error {
 			err = w.mergeMap(it, cm, wm, itemEnd(i), it.Line == items[i].Line)
 		case (isMap || isList) && isFlow(it) && len(it.Content) > 0 && ((isMap && it.Kind == yaml.MappingNode) || (isList && it.Kind == yaml.SequenceNode)):
 			if !pyEqual(cv, nv) {
-				w.edit(w.nodeOff(it), w.tokenEnd(it, itemEnd(i)), rtFlow(nv))
+				w.editKeepComment(w.nodeOff(it), w.tokenEnd(it, itemEnd(i)), rtFlow(nv))
 			}
 		case !isMap && !isList && it.Kind == yaml.ScalarNode && pyUnchanged(cv, nv):
 		case !isMap && !isList && it.Kind == yaml.ScalarNode && !isEmptyNull(it) && it.Style&(yaml.LiteralStyle|yaml.FoldedStyle) == 0:

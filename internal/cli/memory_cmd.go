@@ -9,7 +9,9 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
+	"github.com/syntrofic/hermes-agent-go/internal/toolsets"
 )
 
 // Official hermes_cli/main_agent_cmds.py _cmd_memory_off / _cmd_memory_reset.
@@ -119,3 +121,97 @@ func cmdMemoryReset(c *Ctx) int {
 }
 
 func isPyMap(v any) bool { _, ok := v.(*pyval.Map); return ok }
+
+func init() { Register("memory status", cmdMemoryStatus) }
+
+func memMark(enabled bool) string {
+	if enabled {
+		return "enabled ✓"
+	}
+	return "disabled ✗"
+}
+
+// cmdMemoryStatus is hermes_cli/memory_setup.py cmd_status. Memory providers are Python plugins;
+// Go reports a configured provider that has no plugin directory as not installed (official copy),
+// and lists no installed provider plugins (loading provider code is G2 plugin execution).
+func cmdMemoryStatus(c *Ctx) int {
+	cfg, err := config.LoadForSave(home.ConfigPath())
+	if err != nil {
+		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		return 1
+	}
+	mem, _ := cfg.M["memory"].(*pyval.Map)
+	if mem == nil {
+		mem = pyval.NewMap()
+	}
+	get := func(k string, def any) any {
+		if v, ok := mem.M[k]; ok {
+			return v
+		}
+		return def
+	}
+	providerName := ""
+	if pv := get("provider", ""); pyTruthyStr(pv) != "" {
+		providerName = pyval.Str(pv)
+	}
+	v := toolsets.NewView(cfg)
+	cliTools := v.PlatformTools(cfg, "cli", false)
+	flags := [2]bool{}
+	for i, k := range []string{"memory_enabled", "user_profile_enabled"} {
+		flags[i] = plugins.IsTruthyValue(mem.M[k], true)
+	}
+	toolOn := cliTools["memory"] && (flags[0] || flags[1])
+	w := c.Stdout
+	fmt.Fprintln(w, "\nMemory status\n"+strings.Repeat("─", 40))
+	fmt.Fprintln(w, "  Built-in (MEMORY.md / USER.md):")
+	fmt.Fprintf(w, "    Memory injection:   %s\n", memMark(pyTruthy(get("memory_enabled", true))))
+	fmt.Fprintf(w, "    User profile:       %s\n", memMark(pyTruthy(get("user_profile_enabled", true))))
+	fmt.Fprintf(w, "    Memory tool:        %s\n", memMark(toolOn))
+	if providerName != "" {
+		fmt.Fprintf(w, "  Provider:  %s\n", providerName)
+	} else {
+		fmt.Fprintln(w, "  Provider:  (none — built-in only)")
+	}
+	if providerName != "" {
+		pc, _ := mem.M[providerName].(*pyval.Map)
+		if pc != nil && len(pc.Keys) > 0 {
+			fmt.Fprintf(w, "\n  %s config:\n", providerName)
+			for _, k := range pc.Keys {
+				fmt.Fprintf(w, "    %s: %s\n", k, pyval.Str(pc.M[k]))
+			}
+		}
+		fmt.Fprintln(w, "\n  Plugin:    NOT installed ✗")
+		if memoryPlugins[providerName] && !memoryProviderDirExists(providerName) {
+			fmt.Fprintf(w, "  Install it with: %s\n", installCommand(providerName))
+		} else {
+			fmt.Fprintf(w, "  Install the '%s' memory plugin to ~/.hermes/plugins/\n", providerName)
+		}
+	}
+	fmt.Fprintln(w)
+	return 0
+}
+
+func memoryProviderDirExists(name string) bool {
+	st, err := os.Stat(filepath.Join(home.Dir(), "plugins", name))
+	return err == nil && st.IsDir()
+}
+
+func pyTruthy(v any) bool {
+	switch x := v.(type) {
+	case nil:
+		return false
+	case bool:
+		return x
+	case string:
+		return x != ""
+	case int64:
+		return x != 0
+	case float64:
+		return x != 0
+	case []any:
+		return len(x) > 0
+	case *pyval.Map:
+		return len(x.Keys) > 0
+	}
+	return true
+}
