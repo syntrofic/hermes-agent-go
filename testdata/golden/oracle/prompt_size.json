@@ -1,0 +1,152 @@
+[
+ {
+  "name": "fresh_cli",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9]{1,3}(?:,[0-9]{3})+",
+   "[0-9]+\\.[0-9]+ KB",
+   "[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "prompt-size"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Prompt-size breakdown (platform=cli, model=unset)\n\n  System prompt total :    <SCRUB> B  (<SCRUB>, <SCRUB> chars)\n\n  Major blocks:\n    skills index       :        <SCRUB> B  (<SCRUB>)\n    memory             :        <SCRUB> B  (<SCRUB>)\n    user profile       :        <SCRUB> B  (<SCRUB>)\n\n  Prompt tiers:\n    stable (identity/guidance/skills)   :    <SCRUB> B  (<SCRUB>)\n    context (AGENTS.md/cwd files)       :        <SCRUB> B  (<SCRUB>)\n    volatile (memory/profile/timestamp) :      <SCRUB> B  (<SCRUB>)\n\n  Tool schemas         :   <SCRUB> B  (<SCRUB>, <SCRUB> tools)\n\n  Toolsets by size (tool-schema JSON, largest first):\n    toolset                tools      schema\n    file                       <SCRUB>     <SCRUB> B  (<SCRUB>)\n    skills                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    delegation                 <SCRUB>     <SCRUB> B  (<SCRUB>)\n    browser-use                <SCRUB>     <SCRUB> B  (<SCRUB>)\n    code_execution             <SCRUB>     <SCRUB> B  (<SCRUB>)\n    (unknown)                  <SCRUB>     <SCRUB> B  (<SCRUB>)\n    terminal                   <SCRUB>     <SCRUB> B  (<SCRUB>)\n    memory                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    web                        <SCRUB>     <SCRUB> B  (<SCRUB>)\n    clarify                    <SCRUB>     <SCRUB> B  (<SCRUB>)\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "fresh_json",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9]{1,3}(?:,[0-9]{3})+",
+   "[0-9]+\\.[0-9]+ KB",
+   "[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "prompt-size",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"platform\": \"cli\",\n  \"model\": \"\",\n  \"system_prompt\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"skills_index\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"memory\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"user_profile\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"tools\": {\n    \"count\": <SCRUB>,\n    \"json_bytes\": <SCRUB>\n  },\n  \"sections\": [\n    [\n      \"stable (identity/guidance/skills)\",\n      <SCRUB>,\n      <SCRUB>\n    ],\n    [\n      \"context (AGENTS.md/cwd files)\",\n      <SCRUB>,\n      <SCRUB>\n    ],\n    [\n      \"volatile (memory/profile/timestamp)\",\n      <SCRUB>,\n      <SCRUB>\n    ]\n  ],\n  \"skills_breakdown\": [],\n  \"toolsets_breakdown\": [\n    {\n      \"toolset\": \"file\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"skills\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"delegation\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"browser-use\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"code_execution\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"(unknown)\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"terminal\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"memory\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"web\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"clarify\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    }\n  ]\n}\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "platform_telegram",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9]{1,3}(?:,[0-9]{3})+",
+   "[0-9]+\\.[0-9]+ KB",
+   "[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "prompt-size",
+     "--platform",
+     "telegram"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Prompt-size breakdown (platform=telegram, model=unset)\n\n  System prompt total :    <SCRUB> B  (<SCRUB>, <SCRUB> chars)\n\n  Major blocks:\n    skills index       :        <SCRUB> B  (<SCRUB>)\n    memory             :        <SCRUB> B  (<SCRUB>)\n    user profile       :        <SCRUB> B  (<SCRUB>)\n\n  Prompt tiers:\n    stable (identity/guidance/skills)   :    <SCRUB> B  (<SCRUB>)\n    context (AGENTS.md/cwd files)       :        <SCRUB> B  (<SCRUB>)\n    volatile (memory/profile/timestamp) :      <SCRUB> B  (<SCRUB>)\n\n  Tool schemas         :   <SCRUB> B  (<SCRUB>, <SCRUB> tools)\n\n  Toolsets by size (tool-schema JSON, largest first):\n    toolset                tools      schema\n    file                       <SCRUB>     <SCRUB> B  (<SCRUB>)\n    skills                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    delegation                 <SCRUB>     <SCRUB> B  (<SCRUB>)\n    browser-use                <SCRUB>     <SCRUB> B  (<SCRUB>)\n    code_execution             <SCRUB>     <SCRUB> B  (<SCRUB>)\n    (unknown)                  <SCRUB>     <SCRUB> B  (<SCRUB>)\n    terminal                   <SCRUB>     <SCRUB> B  (<SCRUB>)\n    memory                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    web                        <SCRUB>     <SCRUB> B  (<SCRUB>)\n    clarify                    <SCRUB>     <SCRUB> B  (<SCRUB>)\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "seeded_skills",
+  "files": {
+   "skills/demo/small-skill/SKILL.md": "---\nname: small-skill\ndescription: short desc\n---\n# small-skill\nbody\n",
+   "skills/demo/big-skill/SKILL.md": "---\nname: big-skill\ndescription: a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description \n---\n# big-skill\nbody\n"
+  },
+  "sql": {},
+  "scrub": [
+   "[0-9]{1,3}(?:,[0-9]{3})+",
+   "[0-9]+\\.[0-9]+ KB",
+   "[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "prompt-size"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Prompt-size breakdown (platform=cli, model=unset)\n\n  System prompt total :    <SCRUB> B  (<SCRUB>, <SCRUB> chars)\n\n  Major blocks:\n    skills index       :      <SCRUB> B  (<SCRUB>)\n    memory             :        <SCRUB> B  (<SCRUB>)\n    user profile       :        <SCRUB> B  (<SCRUB>)\n\n  Prompt tiers:\n    stable (identity/guidance/skills)   :    <SCRUB> B  (<SCRUB>)\n    context (AGENTS.md/cwd files)       :        <SCRUB> B  (<SCRUB>)\n    volatile (memory/profile/timestamp) :    <SCRUB> B  (<SCRUB>)\n\n  Tool schemas         :   <SCRUB> B  (<SCRUB>, <SCRUB> tools)\n\n  Toolsets by size (tool-schema JSON, largest first):\n    toolset                tools      schema\n    file                       <SCRUB>     <SCRUB> B  (<SCRUB>)\n    skills                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    delegation                 <SCRUB>     <SCRUB> B  (<SCRUB>)\n    browser-use                <SCRUB>     <SCRUB> B  (<SCRUB>)\n    code_execution             <SCRUB>     <SCRUB> B  (<SCRUB>)\n    (unknown)                  <SCRUB>     <SCRUB> B  (<SCRUB>)\n    terminal                   <SCRUB>     <SCRUB> B  (<SCRUB>)\n    memory                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    web                        <SCRUB>     <SCRUB> B  (<SCRUB>)\n    clarify                    <SCRUB>     <SCRUB> B  (<SCRUB>)\n\n  Skills by size (SKILL.md on-disk = read cost; index cost = attributed always-on bytes, largest first):\n    skill                          SKILL.md  index cost\n    big-skill                         <SCRUB> B        <SCRUB> B\n    small-skill                        <SCRUB> B        <SCRUB> B\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "prompt-size",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"platform\": \"cli\",\n  \"model\": \"\",\n  \"system_prompt\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"skills_index\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"memory\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"user_profile\": {\n    \"chars\": <SCRUB>,\n    \"bytes\": <SCRUB>\n  },\n  \"tools\": {\n    \"count\": <SCRUB>,\n    \"json_bytes\": <SCRUB>\n  },\n  \"sections\": [\n    [\n      \"stable (identity/guidance/skills)\",\n      <SCRUB>,\n      <SCRUB>\n    ],\n    [\n      \"context (AGENTS.md/cwd files)\",\n      <SCRUB>,\n      <SCRUB>\n    ],\n    [\n      \"volatile (memory/profile/timestamp)\",\n      <SCRUB>,\n      <SCRUB>\n    ]\n  ],\n  \"skills_breakdown\": [\n    {\n      \"name\": \"big-skill\",\n      \"index_line_bytes\": <SCRUB>,\n      \"index_line_total_bytes\": <SCRUB>,\n      \"index_line_shared_bytes\": <SCRUB>,\n      \"index_line_skill_count\": <SCRUB>,\n      \"skill_md_bytes\": <SCRUB>,\n      \"path\": \"<HOME>/.hermes/skills/demo/big-skill/SKILL.md\"\n    },\n    {\n      \"name\": \"small-skill\",\n      \"index_line_bytes\": <SCRUB>,\n      \"index_line_total_bytes\": <SCRUB>,\n      \"index_line_shared_bytes\": <SCRUB>,\n      \"index_line_skill_count\": <SCRUB>,\n      \"skill_md_bytes\": <SCRUB>,\n      \"path\": \"<HOME>/.hermes/skills/demo/small-skill/SKILL.md\"\n    }\n  ],\n  \"toolsets_breakdown\": [\n    {\n      \"toolset\": \"file\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"skills\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"delegation\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"browser-use\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"code_execution\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"(unknown)\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"terminal\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"memory\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"web\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    },\n    {\n      \"toolset\": \"clarify\",\n      \"tool_count\": <SCRUB>,\n      \"json_bytes\": <SCRUB>\n    }\n  ]\n}\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "seeded_memory",
+  "files": {
+   "memories/MEMORY.md": "remember the red notebook",
+   "memories/USER.md": "the user prefers short answers"
+  },
+  "sql": {},
+  "scrub": [
+   "[0-9]{1,3}(?:,[0-9]{3})+",
+   "[0-9]+\\.[0-9]+ KB",
+   "[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "prompt-size"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Prompt-size breakdown (platform=cli, model=unset)\n\n  System prompt total :    <SCRUB> B  (<SCRUB>, <SCRUB> chars)\n\n  Major blocks:\n    skills index       :        <SCRUB> B  (<SCRUB>)\n    memory             :      <SCRUB> B  (<SCRUB>)\n    user profile       :      <SCRUB> B  (<SCRUB>)\n\n  Prompt tiers:\n    stable (identity/guidance/skills)   :    <SCRUB> B  (<SCRUB>)\n    context (AGENTS.md/cwd files)       :        <SCRUB> B  (<SCRUB>)\n    volatile (memory/profile/timestamp) :    <SCRUB> B  (<SCRUB>)\n\n  Tool schemas         :   <SCRUB> B  (<SCRUB>, <SCRUB> tools)\n\n  Toolsets by size (tool-schema JSON, largest first):\n    toolset                tools      schema\n    file                       <SCRUB>     <SCRUB> B  (<SCRUB>)\n    skills                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    delegation                 <SCRUB>     <SCRUB> B  (<SCRUB>)\n    browser-use                <SCRUB>     <SCRUB> B  (<SCRUB>)\n    code_execution             <SCRUB>     <SCRUB> B  (<SCRUB>)\n    (unknown)                  <SCRUB>     <SCRUB> B  (<SCRUB>)\n    terminal                   <SCRUB>     <SCRUB> B  (<SCRUB>)\n    memory                     <SCRUB>     <SCRUB> B  (<SCRUB>)\n    web                        <SCRUB>     <SCRUB> B  (<SCRUB>)\n    clarify                    <SCRUB>     <SCRUB> B  (<SCRUB>)\n",
+    "files": {}
+   }
+  ]
+ }
+]

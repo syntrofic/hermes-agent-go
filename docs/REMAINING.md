@@ -10,7 +10,7 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 151 | 54 | 205 |
+| G1 | 150 | 55 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
@@ -18,7 +18,7 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G5 | 53 | 0 | 53 |
 | **All** | **587** | **68** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **109**. CLI leaves that still exit 70: **336**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -272,10 +272,10 @@ Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, 
 - [ ] `hermes project show`
 - [ ] `hermes project use`
 
-### `hermes prompt-size` (1 left of 1)
+### `hermes prompt-size` (0 left of 1)
 Official: `hermes_cli/subcommands/prompt_size.py`, `hermes_cli/prompt_size.py`. Verify: `test_prompt_size.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes prompt-size`
+- [x] `hermes prompt-size` — D-03-001: testdata/golden/oracle/prompt_size.json (TestPromptSizeMatchOfficial)
 
 ### `hermes resume` (1 left of 1)
 Official: `hermes_cli/_parser.py`. Verify: `test_resume_alias_model.py`, `test_resume_alias_remote_config.py`, `test_resume_compressed_gateway_id.py`, `test_resume_display.py` (+3). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
