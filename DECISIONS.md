@@ -275,6 +275,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D265 | P16d (informal long-tail) ports **PlanClearPluginBytecode** + clone-timeout warning typography + missing-env prompt skip/save lines (no delete / no .env write / no TTY). |
 | D266 | P16e (informal long-tail) ports **PlanCopyExampleFiles** / **PlanDisplayAfterInstall** + provider-folder / outside-link refuse typography (no copy / no panel I/O). |
 | D267 | P16f (informal long-tail) ports **ManifestVersionError** / insecure clone warnings + **PlanOfferSettingsAfterInstall** brief skip (no editor / no clone). |
+| D268 | P16g (informal long-tail) ports **PlanConsentPythonDeps** refuse codes + inspect insecure payload shaping + **PlanOfferSettingsPanelLines** (no install / no clone / no editor). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -966,3 +967,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   PlanOfferSettingsAnswer (no editor). No clone / no TTY editor / no settings write.
 - Evidence: `TestManifestVersionError`, `TestInsecureCloneWarnings`, `TestPlanOfferSettingsAfterInstall`.
 - Next informal continues as **P16g** (not a formal PLAN stage).
+
+### D268 — P16g: consent_python_deps refuse + inspect insecure payload + settings panel lines (2026-12-06)
+- Ported ConsentRefusal codes (manifest_invalid / non_interactive / deps_declined),
+  PlanConsentPythonDeps (+ header/bullets/assume_yes/non-TTY/declined typography; no install),
+  NodeDepsHeader/Prompt/Skipped/Warning (no npm), InspectFailurePayload / InspectSuccessPayload /
+  PlanInspectSourceEarly (catalog-missing / resolve / removed / no-artifacts / insecure warnings;
+  no clone), PlanOfferSettingsPanelLines (SettingsFieldRow + Still needed; secrets set/not set only;
+  no editor).
+- Evidence: `TestConsentRefusalCodes`, `TestPlanConsentPythonDeps`, `TestNodeDepsTypography`,
+  `TestInspectPayloadShaping`, `TestPlanInspectSourceEarly`, `TestPlanOfferSettingsPanelLines`.
+- Next informal continues as **P16h** (not a formal PLAN stage).
