@@ -31,6 +31,10 @@ type Env struct {
 	// quarantined). Tests inject a hook; production leaves this nil unless a
 	// scanner is later ported.
 	SkillQuarantine func(skillMD string) bool
+	// Clarify presents interactive questions (CLI/TUI/gateway).
+	Clarify ClarifyCallback
+	// Desktop bridges desktop_ui pane/terminal tools.
+	Desktop DesktopUI
 }
 
 // MCPCaller is the optional MCP dispatch hook for tool_call.
@@ -214,6 +218,18 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return VisionAnalyze(args, env)
 	case "delegate_task":
 		return DelegateTask(args, env)
+	case "todo_list":
+		return TodoList(args, env)
+	case "clarify":
+		return Clarify(args, env)
+	case "close_terminal":
+		return CloseTerminal(args, env)
+	case "read_terminal":
+		return ReadTerminal(args, env)
+	case "focus_pane":
+		return FocusPane(args, env)
+	case "read_window_below":
+		return ReadWindowBelow(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)
