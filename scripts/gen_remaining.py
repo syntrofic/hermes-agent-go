@@ -71,7 +71,7 @@ w("Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behav
 w("## G0 — Infrastructure (do first)\n")
 w("### Infrastructure items\n")
 for item in [
- ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "internal/tools/terminal.go (foreground + tracked background, no PTY)", "tests/tools/test_terminal*.py"),
+ ("Subprocess runner with timeout, env scrub, process-group kill", "tools/environments/local.py, hermes_cli/_subprocess_compat.py", "done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet)", "tests/tools/test_terminal*.py"),
  ("terminal `pty=true`, timeout promotion to background, detached background", "tools/terminal_tool.py", "refused (`internal/tools/terminal.go:52,60,228`)", "tests/tools/test_terminal*.py"),
  ("process_manage leftover actions (write/submit/close/…)", "tools/process_registry.py", "`internal/tools/process_manage.go:180` not implemented", "tests/tools/test_process*.py"),
  ("V4A `patch` mode", "tools/patch_parser.py", "`internal/tools/patch.go:22` not implemented", "tests/tools/test_patch*.py"),
