@@ -1,0 +1,26 @@
+{
+  "name": "text_to_speech",
+  "description": "Convert text to speech audio.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string"
+      },
+      "output_path": {
+        "type": "string"
+      },
+      "speed": {
+        "type": "number",
+        "minimum": 0.25,
+        "maximum": 4.0
+      },
+      "instructions": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  }
+}
