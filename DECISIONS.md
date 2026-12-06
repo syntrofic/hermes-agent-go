@@ -264,6 +264,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D254 | P15s (informal long-tail) ports **PlanTrackMappingEntry** / **ApplyMappingEntryRestore** + system-prompt/approval/context-engine admit & clash typography (no register write / no dispose). |
 | D255 | P15t (informal long-tail) ports **AdmitRegisterCommand** / tool-override + MCP allowlist admit & **NormalizeMCPEnvelope** (no register write / no MCP call). |
 | D256 | P15u (informal long-tail) ports **PlanGetConfig** / **HasPluginEnabled** + locale/platform/slack handler admit typography (no register write / no config write). |
+| D257 | P15v (informal long-tail) ports **AdmitRedactionPatterns** + dashboard/scoped-provider/aux-inherit admit typography (no register write / no matcher rebuild). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -837,3 +838,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   no config write / no dispose / no live manager.
 - Evidence: `TestPlanGetConfigAndHasPlugin`, `TestLocalePlatformSlackAdmitTypography`.
 - Next informal continues as **P15v** (not a formal PLAN stage).
+
+### D257 — P15v: redaction admit + dashboard/scoped typography (2026-12-06)
+- Ported AdmitRedactionPatterns / RedactionPatternStructure / ExtractRedactionLiteralPrefix
+  and skip/duplicate/success typography (no matcher rebuild / no register).
+- Ported DashboardAuthWrongScopeWarning / RegisteredDashboardAuthInfo /
+  RegisteredMemoryProviderDebug / RegisteredContextReferenceInfo;
+  ScopedProviderRejectWarning / NormalizeScopedProviderName / PlanScopedProviderAdmit;
+  AuxInheritFromIgnoredWarning. No register write / no dispose / no live manager.
+- Evidence: `TestDashboardScopedAndAuxInheritTypography`, `TestAdmitRedactionPatterns`.
+- Next informal continues as **P15w** (not a formal PLAN stage).
