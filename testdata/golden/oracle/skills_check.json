@@ -1,0 +1,127 @@
+[
+ {
+  "name": "empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "check"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No hub-installed skills to check.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "missing_name",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "check",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No hub-installed skills to check.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "orphaned",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"ghost\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"ghost\",\n      \"identifier\": \"TESTONLY/ghost\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "check"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "        Skill Updates        \n┏━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┓\n┃ Name  ┃ Source ┃ Status   ┃\n┡━━━━━━━╇━━━━━━━━╇━━━━━━━━━━┩\n│ ghost │ github │ orphaned │\n└───────┴────────┴──────────┘\n0 update(s) available across 1 checked skill(s)\n\nOrphaned: ghost — lock-file entries whose local directory is missing or replaced by a non-directory.\nFor missing directories, remove the stale entry with: hermes skills uninstall <name>\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "invalid_install",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"evil\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"../evil\",\n      \"identifier\": \"TESTONLY/evil\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "check"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "           Skill Updates           \n┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━┓\n┃ Name ┃ Source ┃ Status          ┃\n┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━┩\n│ evil │ github │ invalid_install │\n└──────┴────────┴─────────────────┘\n0 update(s) available across 1 checked skill(s)\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "orphaned_named",
+  "files": {
+   "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"ghost\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"ghost\",\n      \"identifier\": \"TESTONLY/ghost\",\n      \"content_hash\": \"abcd\"\n    },\n    \"other\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"other\",\n      \"identifier\": \"TESTONLY/other\",\n      \"content_hash\": \"abcd\"\n    }\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "check",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "        Skill Updates        \n┏━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┓\n┃ Name  ┃ Source ┃ Status   ┃\n┡━━━━━━━╇━━━━━━━━╇━━━━━━━━━━┩\n│ ghost │ github │ orphaned │\n└───────┴────────┴──────────┘\n0 update(s) available across 1 checked skill(s)\n\nOrphaned: ghost — lock-file entries whose local directory is missing or replaced by a non-directory.\nFor missing directories, remove the stale entry with: hermes skills uninstall <name>\n\n",
+    "files": {}
+   }
+  ]
+ }
+]
