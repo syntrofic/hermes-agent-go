@@ -10,26 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
-<<<<<<< Updated upstream
 | G1 | 147 | 58 | 205 |
-| G2 | 85 | 29 | 114 |
-=======
-| G1 | 149 | 56 | 205 |
 | G2 | 84 | 30 | 114 |
->>>>>>> Stashed changes
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-<<<<<<< Updated upstream
-| **All** | **543** | **112** | **655** |
+| **All** | **542** | **113** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **140**. CLI leaves that still exit 70: **305**.
-=======
-| **All** | **544** | **111** | **655** |
-
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **139**. CLI leaves that still exit 70: **306**.
->>>>>>> Stashed changes
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **141**. CLI leaves that still exit 70: **304**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
