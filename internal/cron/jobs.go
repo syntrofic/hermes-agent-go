@@ -63,6 +63,14 @@ type Job struct {
 	Workdir         any      `json:"workdir"`
 	Timezone        any      `json:"timezone,omitempty"`
 	GraceMinutes    any      `json:"grace_minutes,omitempty"`
+	// At-most-once / manual-run fields (official jobs.json). Unknown extras are
+	// not yet round-tripped; lane 02 may widen typed Load/Save.
+	FireClaim              any `json:"fire_claim,omitempty"`
+	RunClaim               any `json:"run_claim,omitempty"`
+	ManualRunAt            any `json:"manual_run_at,omitempty"`
+	ManualRunRestoreAt     any `json:"manual_run_restore_at,omitempty"`
+	ManualRunPrompt        any `json:"manual_run_prompt,omitempty"`
+	CanonicalCompletions   any `json:"canonical_completions,omitempty"`
 }
 
 // Repeat is official {"times": N|null, "completed": 0}. times null = forever.
