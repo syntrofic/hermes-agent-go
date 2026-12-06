@@ -1,0 +1,166 @@
+{
+ "cases": [
+  {
+   "name": "missing",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "nope",
+      "--yes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cancel",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "demo"
+     ],
+     "stdin": "n\n"
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n"
+   },
+   "setup": [
+    "mkdir -p skills/demo",
+    "printf -- '---\\nname: demo\\ndescription: D\\n---\\n' > skills/demo/SKILL.md"
+   ],
+   "watch": [
+    "skills/.hub/lock.json",
+    "tree:skills/demo"
+   ]
+  },
+  {
+   "name": "ok_yes",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "demo",
+      "--yes"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n"
+   },
+   "setup": [
+    "mkdir -p skills/demo/refs",
+    "printf -- '---\\nname: demo\\ndescription: D\\n---\\n' > skills/demo/SKILL.md",
+    "printf x > skills/demo/refs/a.txt"
+   ],
+   "watch": [
+    "skills/.hub/lock.json",
+    "tree:skills/demo"
+   ]
+  },
+  {
+   "name": "nested_ok",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "nested",
+      "--yes"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"nested\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"mlops/nested\",\n      \"identifier\": \"TESTONLY/nested\"\n    }\n  }\n}\n"
+   },
+   "setup": [
+    "mkdir -p skills/mlops/nested",
+    "printf -- '---\\nname: nested\\n---\\n' > skills/mlops/nested/SKILL.md"
+   ],
+   "watch": [
+    "skills/.hub/lock.json",
+    "tree:skills/mlops/nested",
+    "tree:skills/mlops"
+   ]
+  },
+  {
+   "name": "unsafe_escape",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "evil",
+      "--yes"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"evil\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"../evil\",\n      \"identifier\": \"TESTONLY/evil\"\n    }\n  }\n}\n"
+   }
+  },
+  {
+   "name": "unsafe_mismatch",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "a",
+      "--yes"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"a\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"b\",\n      \"identifier\": \"TESTONLY/a\"\n    }\n  }\n}\n"
+   }
+  },
+  {
+   "name": "already_gone_dir",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "ghost",
+      "--yes"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"ghost\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"ghost\",\n      \"identifier\": \"TESTONLY/ghost\"\n    }\n  }\n}\n"
+   },
+   "watch": [
+    "skills/.hub/lock.json"
+   ]
+  },
+  {
+   "name": "confirm_yes",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "uninstall",
+      "demo"
+     ],
+     "stdin": "y\n"
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\n  \"version\": 1,\n  \"installed\": {\n    \"demo\": {\n      \"source\": \"github\",\n      \"trust_level\": \"community\",\n      \"install_path\": \"demo\",\n      \"identifier\": \"TESTONLY/demo\"\n    }\n  }\n}\n"
+   },
+   "setup": [
+    "mkdir -p skills/demo",
+    "printf -- '---\\nname: demo\\n---\\n' > skills/demo/SKILL.md"
+   ],
+   "watch": [
+    "skills/.hub/lock.json",
+    "tree:skills/demo"
+   ]
+  }
+ ]
+}

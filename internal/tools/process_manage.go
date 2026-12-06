@@ -6,11 +6,12 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
-	"os/exec"
+	"io"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 type bgProc struct {
@@ -18,7 +19,7 @@ type bgProc struct {
 	ID      string
 	Command string
 	Cwd     string
-	cmd     *exec.Cmd
+	proc    *proc.Process
 	stdout  *bytes.Buffer
 	stderr  *bytes.Buffer
 	readOff int
@@ -99,11 +100,10 @@ func (p *bgProc) snapshot(consume bool) (output string, exit any, status string)
 
 func (p *bgProc) kill() {
 	p.mu.Lock()
-	cmd := p.cmd
+	pr := p.proc
 	p.mu.Unlock()
-	if cmd != nil && cmd.Process != nil {
-		_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-		_ = cmd.Process.Kill()
+	if pr != nil {
+		pr.KillTree()
 	}
 	select {
 	case <-p.done:
@@ -114,33 +114,34 @@ func (p *bgProc) kill() {
 func startBackground(command, cwd string, env Env, extraEnv []string) (*bgProc, error) {
 	script := command
 	shell, args := terminalShell(script)
-	c := exec.Command(shell, args...)
-	c.Dir = cwd
-	c.Env = mergeTermEnv(extraEnv)
-	c.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	p := &bgProc{
 		ID:      newProcID(),
 		Command: command,
 		Cwd:     cwd,
-		cmd:     c,
 		stdout:  &bytes.Buffer{},
 		stderr:  &bytes.Buffer{},
 		done:    make(chan struct{}),
 	}
-	c.Stdout = p.stdout
-	c.Stderr = p.stderr
-	if err := c.Start(); err != nil {
+	pr, err := proc.Start(context.Background(), proc.Cmd{
+		Argv: append([]string{shell}, args...),
+		Dir:  cwd,
+		Env:  mergeTermEnv(extraEnv),
+	})
+	if err != nil {
 		return nil, err
 	}
+	p.proc = pr
+	go func() { _, _ = io.Copy(p.stdout, pr.Stdout) }()
 	go func() {
-		err := c.Wait()
-		code := 0
-		if err != nil {
-			if ee, ok := err.(*exec.ExitError); ok {
-				code = ee.ExitCode()
-			} else {
-				code = 1
-			}
+		if pr.Stderr != nil {
+			_, _ = io.Copy(p.stderr, pr.Stderr)
+		}
+	}()
+	go func() {
+		code, err := pr.Wait()
+		code = toolExitCode(code)
+		if err != nil && code == 0 {
+			code = 1
 		}
 		p.mu.Lock()
 		p.exit = &code

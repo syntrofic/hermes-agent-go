@@ -9,32 +9,32 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 38 | 4 | 42 |
-| G1 | 151 | 54 | 205 |
-| G2 | 104 | 10 | 114 |
+| G0 | 36 | 6 | 42 |
+| G1 | 149 | 56 | 205 |
+| G2 | 87 | 27 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **568** | **87** | **655** |
+| **All** | **547** | **108** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **118**. CLI leaves that still exit 70: **327**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **136**. CLI leaves that still exit 70: **309**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (13 left of 17)
+### Infrastructure items (11 left of 17)
 
-- [ ] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: internal/tools/terminal.go (foreground + tracked background, no PTY); verify: `tests/tools/test_terminal*.py`
+- [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
 - [ ] **process_manage leftover actions (write/submit/close/…)** — official: `tools/process_registry.py`; Go: `internal/tools/process_manage.go:180` not implemented; verify: `tests/tools/test_process*.py`
 - [ ] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: `internal/tools/patch.go:22` not implemented; verify: `tests/tools/test_patch*.py`
 - [ ] **HTTP client with configurable endpoint and mock-server tests** — official: `agent/*, tools/web_tools.py`; Go: provider clients exist; web/vision use mock backends; verify: `tests/tools/test_web*.py`
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
-- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: `internal/provider/resolve.go:411` not implemented; verify: `tests/agent/test_*transport*.py`
+- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: `internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred; verify: `tests/hermes_cli/test_auth*.py`
-- [ ] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: `internal/mcp/url.go:89` not implemented; verify: `tests/tools/test_mcp*.py`
+- [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
 - [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
 - [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
@@ -236,10 +236,9 @@ Official: `hermes_cli/subcommands/pause.py`. Verify: —. Go: paths without a ha
 
 - [ ] `hermes pause`
 
-### `hermes profile` (3 left of 16)
+### `hermes profile` (2 left of 16)
 Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Verify: `test_profile_alias_orphan_removal.py`, `test_profile_cleanup_foreign_unit.py`, `test_profile_clone_channels.py`, `test_profile_credential_collisions.py` (+47). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes profile create`
 - [ ] `hermes profile install`
 - [ ] `hermes profile update`
 - [x] `hermes profile` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
@@ -255,6 +254,7 @@ Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Veri
 - [x] `hermes profile delete` — D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 - [x] `hermes profile export` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 - [x] `hermes profile import` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
+- [x] `hermes profile create` — D-00-003: testdata/golden/oracle/profile_create.json (TestProfileCreateMatchOfficial)
 
 ### `hermes project` (12 left of 12)
 Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, `test_projects_cli.py`, `test_projects_db.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (16 left of 16)
+### Partial flags that still exit 70 on registered handlers (15 left of 16)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -397,7 +397,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes acp --setup`
 - [ ] partial `hermes acp --setup-browser`
 - [ ] partial `hermes profile describe --auto`
-- [ ] partial `hermes profile export (full force-redaction pipeline)`
+- [x] partial `hermes profile export (full force-redaction pipeline)` — D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
 - [ ] partial `hermes acp session/set_model live model catalog`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
@@ -521,36 +521,36 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 
-### `hermes skills` (27 left of 27)
+### `hermes skills` (10 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes skills`
 - [ ] `hermes skills audit`
 - [ ] `hermes skills browse`
 - [ ] `hermes skills check`
 - [ ] `hermes skills config`
-- [ ] `hermes skills diff`
 - [ ] `hermes skills inspect`
 - [ ] `hermes skills install`
-- [ ] `hermes skills list`
-- [ ] `hermes skills list-modified`
-- [ ] `hermes skills opt-in`
-- [ ] `hermes skills opt-out`
 - [ ] `hermes skills publish`
-- [ ] `hermes skills repair-official`
-- [ ] `hermes skills reset`
 - [ ] `hermes skills search`
-- [ ] `hermes skills snapshot`
-- [ ] `hermes skills snapshot export`
 - [ ] `hermes skills snapshot import`
-- [ ] `hermes skills tap`
-- [ ] `hermes skills tap add`
-- [ ] `hermes skills tap list`
-- [ ] `hermes skills tap remove`
-- [ ] `hermes skills trust`
-- [ ] `hermes skills uninstall`
-- [ ] `hermes skills untrust`
 - [ ] `hermes skills update`
+- [x] `hermes skills` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills trust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills untrust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap add` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap list` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap remove` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills snapshot` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills snapshot export` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills list` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills list-modified` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills diff` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills reset` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills opt-out` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills opt-in` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills repair-official` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills uninstall` — D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 
