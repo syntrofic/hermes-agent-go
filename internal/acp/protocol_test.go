@@ -10,6 +10,7 @@ import (
 )
 
 func TestInitializeResultTypography(t *testing.T) {
+	p10cHome(t)
 	got := NewInitializeResult()
 	if got.ProtocolVersion != ProtocolVersion || ProtocolVersion != 1 {
 		t.Fatalf("protocolVersion %d", got.ProtocolVersion)
@@ -59,6 +60,7 @@ func TestInitializeResultTypography(t *testing.T) {
 }
 
 func TestServeInitializeHandshake(t *testing.T) {
+	p10cHome(t)
 	req := `{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":1,"clientInfo":{"name":"p10a-test","version":"0"}}}` + "\n"
 	var out bytes.Buffer
 	if err := Serve(strings.NewReader(req), &out); err != nil {
