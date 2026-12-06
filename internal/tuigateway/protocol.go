@@ -171,8 +171,12 @@ func (c Conn) SessionAuthority() bool { return false }
 func HandleLine(line string) any { return (Conn{}).HandleLine(line) }
 
 func (c Conn) HandleLine(line string) any {
+	// UseNumber keeps int vs float (Python json.loads) so handlers can mirror
+	// Python type behavior, and ids echo with their original spelling.
 	var raw any
-	if err := json.Unmarshal([]byte(line), &raw); err != nil {
+	dec := json.NewDecoder(strings.NewReader(line))
+	dec.UseNumber()
+	if err := dec.Decode(&raw); err != nil || dec.More() {
 		return rpcResponse{
 			JSONRPC: "2.0",
 			ID:      nil,
