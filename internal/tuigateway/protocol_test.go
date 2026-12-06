@@ -117,14 +117,14 @@ func TestUnknownMethodTypography(t *testing.T) {
 	}
 }
 
-func TestPromptSubmitStaysUnknown(t *testing.T) {
+func TestPromptSubmitMissingSession(t *testing.T) {
 	req := `{"jsonrpc":"2.0","id":3,"method":"prompt.submit","params":{"session_id":"s","text":"hi"}}` + "\n"
 	frames := serveLines(t, "e", req)
 	errObj := frames[1]["error"].(map[string]any)
-	if errObj["code"].(float64) != -32601 {
+	if errObj["code"].(float64) != 4001 {
 		t.Fatalf("code %#v", errObj)
 	}
-	if !strings.HasPrefix(errObj["message"].(string), "unknown method: prompt.submit") {
+	if errObj["message"] != "session not found" {
 		t.Fatalf("message %q", errObj["message"])
 	}
 }

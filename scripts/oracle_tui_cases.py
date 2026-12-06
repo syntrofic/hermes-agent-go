@@ -3,7 +3,7 @@
 
 A suite is a JSON file: {"cases": [{"name", "files": {relpath: text}, "sql": {relpath: [stmt]},
 "setup": [sh], "env": {k: v}, "requests": [{"method", "params"} | {"raw": "<line>"}], "watch": [rel],
-"scrub": [regex], "events": bool}]}. Each case gets HOME=<tmp>/u, HERMES_HOME=<tmp>/u/.hermes and
+"scrub": [regex], "scrub_map": [[pat, repl]], "events": bool}]}. Each case gets HOME=<tmp>/u, HERMES_HOME=<tmp>/u/.hermes and
 cwd=<tmp>/w, spawns `python -m tui_gateway.entry` (stdio transport) and sends the requests one at a
 time with ids 1..n, waiting for each response (async pool handlers included). It records each
 response frame (tmp paths -> <HOME>/<TMP>, scrub regexes -> <SCRUB>), the event frames seen while
@@ -46,10 +46,13 @@ def watched(hh, rel):
     return {"text": text, "mode": mode}
 
 
-def clean(obj, home, tmp, scrub):
+def clean(obj, home, tmp, scrub, scrub_map=None):
     text = json.dumps(obj, ensure_ascii=False).replace(home, "<HOME>").replace(tmp, "<TMP>")
-    for pat in scrub:
+    for pat in scrub or []:
         text = re.sub(pat, "<SCRUB>", text)
+    for item in scrub_map or []:
+        if isinstance(item, (list, tuple)) and len(item) == 2:
+            text = re.sub(item[0], item[1], text)
     return json.loads(text)
 
 
@@ -135,17 +138,19 @@ for case in suite["cases"]:
                     resp = f
                     break
                 events.append(f)  # server->client request
-            rec = {"request": req, "response": clean(resp, home, tmp, scrub)}
+            scrub_map = case.get("scrub_map")
+            rec = {"request": req, "response": clean(resp, home, tmp, scrub, scrub_map)}
             if case.get("events"):
-                rec["events"] = clean(events, home, tmp, scrub)
+                rec["events"] = clean(events, home, tmp, scrub, scrub_map)
             steps.append(rec)
         err = gw.close()
         if err.strip():
             print(f"[{case['name']}] stderr: {err.strip()[-300:]}", file=sys.stderr)
         out.append({"name": case["name"], "files": case.get("files", {}), "sql": case.get("sql", {}),
                     "setup": case.get("setup", []), "env": case.get("env", {}), "scrub": scrub,
+                    "scrub_map": case.get("scrub_map") or [],
                     "events": bool(case.get("events")), "watch": case.get("watch", []),
                     "ready": ready is not None and ready.get("params", {}).get("type") == "gateway.ready",
-                    "steps": steps, "files_after": clean({rel: watched(hh, rel) for rel in case.get("watch", [])}, home, tmp, scrub)})
+                    "steps": steps, "files_after": clean({rel: watched(hh, rel) for rel in case.get("watch", [])}, home, tmp, scrub, case.get("scrub_map"))})
 json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(out), "cases ->", OUT)

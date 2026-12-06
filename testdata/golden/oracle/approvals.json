@@ -146,6 +146,261 @@
     "stdout": "{\n  \"command\": \"rm -rf /\",\n  \"env_type\": \"local\",\n  \"verdict\": \"hardline-deny\",\n  \"exit_code\": 3,\n  \"rule\": \"recursive delete of root filesystem\",\n  \"detail\": \"matches the hardline blocklist (never bypassable, blocked even under --yolo / approvals.mode=off)\",\n  \"normalized_variants\": [\n    \"rm -rf /\"\n  ]\n}\n",
     "files": {},
     "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test",
+     "--",
+     "sudo",
+     "-S",
+     "id"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 3,
+    "stdout": "command : sudo -S id\nenv-type: local\nverdict : hardline-deny  (exit 3)\nrule    : sudo password guessing via stdin (sudo -S/--stdin)\ndetail  : sudo stdin guard (unconditional block)\nnormalized trace (variants the detectors evaluated):\n  - sudo -S id\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test",
+     "--json",
+     "--",
+     "sudo",
+     "-S",
+     "id"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 3,
+    "stdout": "{\n  \"command\": \"sudo -S id\",\n  \"env_type\": \"local\",\n  \"verdict\": \"hardline-deny\",\n  \"exit_code\": 3,\n  \"rule\": \"sudo password guessing via stdin (sudo -S/--stdin)\",\n  \"detail\": \"sudo stdin guard (unconditional block)\",\n  \"normalized_variants\": [\n    \"sudo -S id\"\n  ]\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "approvals_suggest_empty_db",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3\nfrom pathlib import Path\nc = sqlite3.connect(\"state.db\")\nc.execute(\"CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, role TEXT, content TEXT, tool_call_id TEXT, tool_calls TEXT, timestamp REAL)\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--days",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No allowlist candidates found in approval history (all history).\nEither nothing dangerous was approved often enough (see --min-count/--days), or the approved classes are excluded for safety.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--json",
+     "--days",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"db\": \"<HOME>/.hermes/state.db\",\n  \"days\": 0,\n  \"proposals\": []\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--apply",
+     "1",
+     "--days",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "--apply error: selection 1 out of range (1..0)\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "approvals_suggest_mine_and_apply",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport json, sqlite3, time\nfrom pathlib import Path\nhh = Path(\".\").resolve()  # HERMES_HOME cwd for setup\ndb = hh / \"state.db\"\nc = sqlite3.connect(db)\nc.executescript(\"\"\"\nCREATE TABLE IF NOT EXISTS sessions (\n  id TEXT PRIMARY KEY,\n  source TEXT NOT NULL,\n  started_at REAL NOT NULL\n);\nCREATE TABLE IF NOT EXISTS messages (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  session_id TEXT,\n  role TEXT NOT NULL,\n  content TEXT,\n  tool_call_id TEXT,\n  tool_calls TEXT,\n  timestamp REAL NOT NULL\n);\n\"\"\")\nc.execute(\"INSERT OR IGNORE INTO sessions (id, source, started_at) VALUES ('s1','cli',1700000000)\")\ncmd = \"git push --force origin main\"\nfor i in range(3):\n    call_id = f\"call_{i+1}\"\n    tool_calls = json.dumps([{\n        \"id\": call_id,\n        \"type\": \"function\",\n        \"function\": {\n            \"name\": \"terminal\",\n            \"arguments\": json.dumps({\"command\": cmd}),\n        },\n    }])\n    ts = 1700000100 + i * 10\n    c.execute(\n        \"INSERT INTO messages (session_id, role, content, tool_calls, timestamp) VALUES (?,?,?,?,?)\",\n        (\"s1\", \"assistant\", \"\", tool_calls, ts),\n    )\n    c.execute(\n        \"INSERT INTO messages (session_id, role, content, tool_call_id, timestamp) VALUES (?,?,?,?,?)\",\n        (\"s1\", \"tool\", \"ok: done\", call_id, ts + 1),\n    )\n# one blocked dangerous call must not be mined\nblocked_id = \"call_blocked\"\ntool_calls = json.dumps([{\n    \"id\": blocked_id,\n    \"type\": \"function\",\n    \"function\": {\"name\": \"terminal\", \"arguments\": json.dumps({\"command\": \"docker restart web\"})},\n}])\nc.execute(\n    \"INSERT INTO messages (session_id, role, content, tool_calls, timestamp) VALUES (?,?,?,?,?)\",\n    (\"s1\", \"assistant\", \"\", tool_calls, 1700000500),\n)\nc.execute(\n    \"INSERT INTO messages (session_id, role, content, tool_call_id, timestamp) VALUES (?,?,?,?,?)\",\n    (\"s1\", \"tool\", \"BLOCKED: User denied\", blocked_id, 1700000501),\n)\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--days",
+     "0",
+     "--min-count",
+     "2"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Proposed command_allowlist additions (from approval history, all history):\n\n  1. git push *    — approved 3x\n       class: git force push (rewrites remote history)\n       e.g. git push --force origin main\n\nNothing has been changed. Apply selected entries with:\n  hermes approvals suggest --apply 1,3\nEntries are merged into command_allowlist in ~/.hermes/config.yaml.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "TESTONLY"
+       }
+      },
+      "raw": "model:\n  default: TESTONLY\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--json",
+     "--days",
+     "0",
+     "--min-count",
+     "2"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"db\": \"<HOME>/.hermes/state.db\",\n  \"days\": 0,\n  \"proposals\": [\n    {\n      \"n\": 1,\n      \"pattern\": \"git push *\",\n      \"kind\": \"glob\",\n      \"count\": 3,\n      \"classes\": [\n        \"git force push (rewrites remote history)\"\n      ],\n      \"examples\": [\n        \"git push --force origin main\"\n      ]\n    }\n  ]\n}\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "TESTONLY"
+       }
+      },
+      "raw": "model:\n  default: TESTONLY\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--apply",
+     "1",
+     "--days",
+     "0",
+     "--min-count",
+     "2"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Added to command_allowlist:\n  + git push *\n\ncommand_allowlist now has 1 entries (~/.hermes/config.yaml).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "TESTONLY"
+       },
+       "command_allowlist": [
+        "git push *"
+       ],
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: TESTONLY\ncommand_allowlist:\n  - git push *\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--json",
+     "--days",
+     "0",
+     "--min-count",
+     "2"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"db\": \"<HOME>/.hermes/state.db\",\n  \"days\": 0,\n  \"proposals\": []\n}\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "TESTONLY"
+       },
+       "command_allowlist": [
+        "git push *"
+       ],
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: TESTONLY\ncommand_allowlist:\n  - git push *\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
    }
   ]
  }

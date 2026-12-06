@@ -1,0 +1,9 @@
+{"cases": [
+ {"name": "branch_stored_guards",
+  "requests": [
+    {"method": "session.branch_stored"},
+    {"method": "session.branch_stored", "params": {}},
+    {"method": "session.branch_stored", "params": {"parent_session_id": ""}},
+    {"method": "session.branch_stored", "params": {"parent_session_id": "nope"}}
+  ]}
+]}

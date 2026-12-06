@@ -1,0 +1,20 @@
+{"cases": [
+ {"name": "approval_missing_session",
+  "requests": [
+    {"method": "approval.pending"},
+    {"method": "approval.pending", "params": {}},
+    {"method": "approval.pending", "params": {"session_id": "missing"}},
+    {"method": "approval.received", "params": {"session_id": "missing"}},
+    {"method": "approval.received", "params": {"session_id": "missing", "request_id": "r1"}},
+    {"method": "approval.respond", "params": {"session_id": "missing"}},
+    {"method": "approval.respond", "params": {"session_id": "missing", "choice": "allow"}}
+  ]},
+ {"name": "complete_empty_word",
+  "requests": [
+    {"method": "complete.path"},
+    {"method": "complete.path", "params": {}},
+    {"method": "complete.path", "params": {"word": ""}},
+    {"method": "complete.slash", "params": {}},
+    {"method": "complete.slash", "params": {"text": ""}}
+  ]}
+]}

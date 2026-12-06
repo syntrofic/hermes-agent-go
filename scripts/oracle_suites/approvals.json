@@ -8,14 +8,190 @@
       "stderr": true,
       "watch": [],
       "steps": [
-        { "argv": ["approvals"] },
-        { "argv": ["approvals", "suggest"] },
-        { "argv": ["approvals", "suggest", "--json"] },
-        { "argv": ["approvals", "test"] },
-        { "argv": ["approvals", "test", "--", "echo", "hello"] },
-        { "argv": ["approvals", "test", "--json", "--", "echo", "hello"] },
-        { "argv": ["approvals", "test", "--", "rm", "-rf", "/"] },
-        { "argv": ["approvals", "test", "--json", "--", "rm", "-rf", "/"] }
+        {
+          "argv": [
+            "approvals"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--json"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test",
+            "--",
+            "echo",
+            "hello"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test",
+            "--json",
+            "--",
+            "echo",
+            "hello"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test",
+            "--",
+            "rm",
+            "-rf",
+            "/"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test",
+            "--json",
+            "--",
+            "rm",
+            "-rf",
+            "/"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test",
+            "--",
+            "sudo",
+            "-S",
+            "id"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "test",
+            "--json",
+            "--",
+            "sudo",
+            "-S",
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "approvals_suggest_empty_db",
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\n"
+      },
+      "setup": [
+        "python3 - <<'PY'\nimport sqlite3\nfrom pathlib import Path\nc = sqlite3.connect(\"state.db\")\nc.execute(\"CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, role TEXT, content TEXT, tool_call_id TEXT, tool_calls TEXT, timestamp REAL)\")\nc.commit(); c.close()\nPY"
+      ],
+      "stderr": true,
+      "watch": [],
+      "steps": [
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--days",
+            "0"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--json",
+            "--days",
+            "0"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--apply",
+            "1",
+            "--days",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "approvals_suggest_mine_and_apply",
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\n"
+      },
+      "setup": [
+        "python3 - <<'PY'\nimport json, sqlite3, time\nfrom pathlib import Path\nhh = Path(\".\").resolve()  # HERMES_HOME cwd for setup\ndb = hh / \"state.db\"\nc = sqlite3.connect(db)\nc.executescript(\"\"\"\nCREATE TABLE IF NOT EXISTS sessions (\n  id TEXT PRIMARY KEY,\n  source TEXT NOT NULL,\n  started_at REAL NOT NULL\n);\nCREATE TABLE IF NOT EXISTS messages (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  session_id TEXT,\n  role TEXT NOT NULL,\n  content TEXT,\n  tool_call_id TEXT,\n  tool_calls TEXT,\n  timestamp REAL NOT NULL\n);\n\"\"\")\nc.execute(\"INSERT OR IGNORE INTO sessions (id, source, started_at) VALUES ('s1','cli',1700000000)\")\ncmd = \"git push --force origin main\"\nfor i in range(3):\n    call_id = f\"call_{i+1}\"\n    tool_calls = json.dumps([{\n        \"id\": call_id,\n        \"type\": \"function\",\n        \"function\": {\n            \"name\": \"terminal\",\n            \"arguments\": json.dumps({\"command\": cmd}),\n        },\n    }])\n    ts = 1700000100 + i * 10\n    c.execute(\n        \"INSERT INTO messages (session_id, role, content, tool_calls, timestamp) VALUES (?,?,?,?,?)\",\n        (\"s1\", \"assistant\", \"\", tool_calls, ts),\n    )\n    c.execute(\n        \"INSERT INTO messages (session_id, role, content, tool_call_id, timestamp) VALUES (?,?,?,?,?)\",\n        (\"s1\", \"tool\", \"ok: done\", call_id, ts + 1),\n    )\n# one blocked dangerous call must not be mined\nblocked_id = \"call_blocked\"\ntool_calls = json.dumps([{\n    \"id\": blocked_id,\n    \"type\": \"function\",\n    \"function\": {\"name\": \"terminal\", \"arguments\": json.dumps({\"command\": \"docker restart web\"})},\n}])\nc.execute(\n    \"INSERT INTO messages (session_id, role, content, tool_calls, timestamp) VALUES (?,?,?,?,?)\",\n    (\"s1\", \"assistant\", \"\", tool_calls, 1700000500),\n)\nc.execute(\n    \"INSERT INTO messages (session_id, role, content, tool_call_id, timestamp) VALUES (?,?,?,?,?)\",\n    (\"s1\", \"tool\", \"BLOCKED: User denied\", blocked_id, 1700000501),\n)\nc.commit(); c.close()\nPY"
+      ],
+      "stderr": true,
+      "watch": [
+        "config.yaml"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--days",
+            "0",
+            "--min-count",
+            "2"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--json",
+            "--days",
+            "0",
+            "--min-count",
+            "2"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--apply",
+            "1",
+            "--days",
+            "0",
+            "--min-count",
+            "2"
+          ]
+        },
+        {
+          "argv": [
+            "approvals",
+            "suggest",
+            "--json",
+            "--days",
+            "0",
+            "--min-count",
+            "2"
+          ]
+        }
       ]
     }
   ]

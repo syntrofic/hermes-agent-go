@@ -1,0 +1,120 @@
+[
+ {
+  "name": "close_missing",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.close"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "closed": false,
+      "messages": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.close",
+     "params": {
+      "session_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "closed": false,
+      "messages": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.close",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "closed": false,
+      "messages": []
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "interrupt_missing",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.interrupt"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.interrupt",
+     "params": {
+      "session_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.interrupt",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

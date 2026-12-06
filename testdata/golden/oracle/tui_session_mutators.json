@@ -1,0 +1,393 @@
+[
+ {
+  "name": "delete_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.delete"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4006,
+      "message": "session_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.delete",
+     "params": {
+      "session_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4006,
+      "message": "session_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.delete",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4007,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "archive_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.archive"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4006,
+      "message": "session_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.archive",
+     "params": {
+      "session_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4006,
+      "message": "session_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.archive",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.archive",
+     "params": {
+      "session_id": "nope",
+      "archived": false
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "set_hidden_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.set_hidden"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4021,
+      "message": "hidden required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.set_hidden",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4021,
+      "message": "hidden required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.set_hidden",
+     "params": {
+      "session_id": "nope",
+      "hidden": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.set_hidden",
+     "params": {
+      "hidden": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "workspace_move_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.workspace.move"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4007,
+      "message": "session_key required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.workspace.move",
+     "params": {
+      "session_key": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4007,
+      "message": "session_key required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.workspace.move",
+     "params": {
+      "session_key": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4016,
+      "message": "cwd required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.workspace.move",
+     "params": {
+      "session_key": "nope",
+      "cwd": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4016,
+      "message": "cwd required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.workspace.move",
+     "params": {
+      "session_key": "nope",
+      "cwd": "/nonexistent/TESTONLY/path"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4017,
+      "message": "working directory does not exist: /nonexistent/TESTONLY/path"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "compress_no_session",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.compress"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.compress",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "title_no_session",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.title"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.title",
+     "params": {
+      "session_id": "nope",
+      "title": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

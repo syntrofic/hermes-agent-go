@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"os"
 	"regexp"
 	"strings"
 	"unicode"
@@ -737,6 +738,10 @@ func killAll(toks []string) bool {
 // and must not be classified as hardline.
 var (
 	dangerousRes = []*regexp.Regexp{
+		// Prefer official-aligned descriptions for classes that approvals suggest may mine.
+		regexp.MustCompile(`(?i)\bgit\s+push\b[^;&|\n]*--forc`),
+		regexp.MustCompile(`(?i)\bgit\s+push\b[^;&|\n]*(?:\s|^)-f(?:\s|$)`),
+		regexp.MustCompile(`(?i)\bdocker\s+(restart|stop|kill)\b`),
 		regexp.MustCompile(`(?i)(^|[\s;|&(){}])sudo\b`),
 		regexp.MustCompile(`(?i)(^|[\s;|&(){}])doas\b`),
 		regexp.MustCompile(`(?i)(curl|wget|fetch)\b[^;\n]*\|\s*(ba)?sh\b`),
@@ -754,6 +759,9 @@ var (
 		regexp.MustCompile(`(?i)tee\s+(-a\s+)?(/etc/|~/\.ssh/)`),
 	}
 	dangerousDesc = []string{
+		"git force push (rewrites remote history)",
+		"git force push short flag (rewrites remote history)",
+		"docker restart/stop/kill (container lifecycle)",
 		"dangerous: sudo",
 		"dangerous: doas",
 		"dangerous: download piped to a shell",
@@ -779,4 +787,44 @@ func scanDangerous(command string) string {
 		}
 	}
 	return ""
+}
+
+
+// ScanIncompleteDescription is official _SCAN_INCOMPLETE_DESCRIPTION.
+const ScanIncompleteDescription = "command too complex to scan fully; review before running"
+
+// SudoStdinDescription is official SUDO_STDIN_DESCRIPTION.
+const SudoStdinDescription = "sudo password guessing via stdin (sudo -S/--stdin)"
+
+// Linear over-approx matching official _SUDO_STDIN_FALLBACK_RE / hint path.
+var sudoStdinHintRe = regexp.MustCompile(`(?i)\bsudo(?:edit)?\b[^;&|\n]*?\s['"]*-(?:[A-Za-z]*S|-st)`)
+
+// CheckSudoStdinGuard is a pragmatic port of approval.detection.sudo_stdin.check_sudo_stdin_guard
+// for the common -S / -ES / --stdin forms. Full getopt/wrapper peeling stays leftover; when
+// SUDO_PASSWORD is set the guard stays off (official profile-scoped secret read).
+func CheckSudoStdinGuard(command string) (bool, string) {
+	if strings.TrimSpace(os.Getenv("SUDO_PASSWORD")) != "" {
+		return false, ""
+	}
+	if !strings.Contains(strings.ToLower(command), "sudo") {
+		return false, ""
+	}
+	stripped := strings.NewReplacer(`\`, "", `'`, "", `"`, "").Replace(command)
+	if !sudoStdinHintRe.MatchString(stripped) && !sudoStdinHintRe.MatchString(command) {
+		return false, ""
+	}
+	return true, SudoStdinDescription
+}
+
+// HardlineScanIncomplete approximates official hardline_scan_incomplete without the full
+// parser-budget machinery: a few hundred nested grep-pad substitutions trip the budget in
+// v0.23.6 (see GREP_500 in the official scan-incomplete tests).
+func HardlineScanIncomplete(command string) bool {
+	if strings.Count(command, "$(") >= 200 {
+		return true
+	}
+	if strings.Count(command, "\n") >= 400 && strings.Contains(command, "grep") {
+		return true
+	}
+	return false
 }

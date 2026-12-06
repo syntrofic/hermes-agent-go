@@ -1,0 +1,275 @@
+[
+ {
+  "name": "disabled_and_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "pet.info"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.info.meta"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.gallery"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "enabled": false,
+      "active": "",
+      "pets": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cells"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "enabled": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.disable"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.generate.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "available": false,
+      "providers": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.select"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": 4004,
+      "message": "missing slug"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.select",
+     "params": {
+      "slug": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "error": {
+      "code": 4004,
+      "message": "missing slug"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.remove"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "error": {
+      "code": 4004,
+      "message": "missing slug"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.rename"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "error": {
+      "code": 4004,
+      "message": "missing slug"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.rename",
+     "params": {
+      "slug": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "error": {
+      "code": 4004,
+      "message": "missing name"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.export"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "error": {
+      "code": 4004,
+      "message": "missing slug"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.thumb"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "error": {
+      "code": 4004,
+      "message": "missing slug"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.scale"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "error": {
+      "code": 4004,
+      "message": "not a number: None — try a value like 0.5"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.scale",
+     "params": {
+      "scale": "abc"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "error": {
+      "code": 4004,
+      "message": "not a number: 'abc' — try a value like 0.5"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.generate"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 16,
+     "error": {
+      "code": 4004,
+      "message": "missing prompt"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.generate",
+     "params": {
+      "prompt": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 17,
+     "error": {
+      "code": 4004,
+      "message": "missing prompt"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.hatch"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 18,
+     "error": {
+      "code": 4004,
+      "message": "missing token"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.hatch",
+     "params": {
+      "token": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 19,
+     "error": {
+      "code": 4004,
+      "message": "missing token"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
