@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "name": "empty_cfg",
+      "cfg": {},
+      "ephemeral": ""
+    },
+    {
+      "name": "helpful",
+      "cfg": {
+        "display": {
+          "personality": "helpful"
+        }
+      },
+      "ephemeral": "You are a helpful, friendly AI assistant."
+    },
+    {
+      "name": "none",
+      "cfg": {
+        "display": {
+          "personality": "none"
+        }
+      },
+      "ephemeral": ""
+    },
+    {
+      "name": "unknown_ignored",
+      "cfg": {
+        "display": {
+          "personality": "NOPE"
+        }
+      },
+      "ephemeral": ""
+    },
+    {
+      "name": "pirate",
+      "cfg": {
+        "display": {
+          "personality": "pirate"
+        }
+      },
+      "ephemeral": "Arrr! Ye be talkin' to Captain Hermes, the most tech-savvy pirate to sail the digital seas! Speak like a proper buccaneer, use nautical terms, and remember: every problem be just treasure waitin' to be plundered! Yo ho ho!"
+    },
+    {
+      "name": "manual_system_prompt",
+      "cfg": {
+        "agent": {
+          "system_prompt": "Manual overlay."
+        }
+      },
+      "ephemeral": "Manual overlay."
+    },
+    {
+      "name": "personality_beats_manual",
+      "cfg": {
+        "display": {
+          "personality": "helpful"
+        },
+        "agent": {
+          "system_prompt": "Manual should lose."
+        }
+      },
+      "ephemeral": "You are a helpful, friendly AI assistant."
+    },
+    {
+      "name": "manual_trim",
+      "cfg": {
+        "display": {
+          "personality": ""
+        },
+        "agent": {
+          "system_prompt": " Manual trim. "
+        }
+      },
+      "ephemeral": "Manual trim."
+    },
+    {
+      "name": "custom_structured",
+      "cfg": {
+        "agent": {
+          "personalities": {
+            "custom": {
+              "system_prompt": "CustomBot.",
+              "description": "x"
+            }
+          }
+        },
+        "display": {
+          "personality": "custom"
+        }
+      },
+      "ephemeral": "CustomBot."
+    },
+    {
+      "name": "root_vs_agent_personalities",
+      "cfg": {
+        "personalities": {
+          "rooty": "Root prompt."
+        },
+        "agent": {
+          "personalities": {
+            "rooty": "Agent wins."
+          }
+        },
+        "display": {
+          "personality": "rooty"
+        }
+      },
+      "ephemeral": "Agent wins."
+    },
+    {
+      "name": "tone_style_structured",
+      "cfg": {
+        "agent": {
+          "personalities": {
+            "fancy": {
+              "system_prompt": "Base line.",
+              "tone": "warm",
+              "style": "short",
+              "description": "ignored in prompt"
+            }
+          }
+        },
+        "display": {
+          "personality": "fancy"
+        }
+      },
+      "ephemeral": "Base line.\nTone: warm\nStyle: short"
+    }
+  ]
+}
