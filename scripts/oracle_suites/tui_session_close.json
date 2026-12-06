@@ -1,0 +1,14 @@
+{"cases": [
+ {"name": "close_missing",
+  "requests": [
+    {"method": "session.close"},
+    {"method": "session.close", "params": {"session_id": ""}},
+    {"method": "session.close", "params": {"session_id": "nope"}}
+  ]},
+ {"name": "interrupt_missing",
+  "requests": [
+    {"method": "session.interrupt"},
+    {"method": "session.interrupt", "params": {"session_id": ""}},
+    {"method": "session.interrupt", "params": {"session_id": "nope"}}
+  ]}
+]}
