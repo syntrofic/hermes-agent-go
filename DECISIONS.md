@@ -277,6 +277,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D267 | P16f (informal long-tail) ports **ManifestVersionError** / insecure clone warnings + **PlanOfferSettingsAfterInstall** brief skip (no editor / no clone). |
 | D268 | P16g (informal long-tail) ports **PlanConsentPythonDeps** refuse codes + inspect insecure payload shaping + **PlanOfferSettingsPanelLines** (no install / no clone / no editor). |
 | D269 | P16h (informal long-tail) ports inspected-sha / source-moved refuse + known-issue warnings + scan-decision typography (no clone / no TTY / no scan body). |
+| D270 | P16i (informal long-tail) ports install already-exists / enable-refused envelopes + InstallPhase IDs (no install / no admission write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -991,3 +992,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `TestOutsideCatalogLinkAndForeignCheckout`, `TestScanDecisionTypography`,
   `TestCatalogMissingInstallError`.
 - Next informal continues as **P16i** (not a formal PLAN stage).
+
+### D270 — P16i: install already-exists / enable-refused envelopes + InstallPhase (2026-12-06)
+- Ported InstallPhase IDs, AlreadyExistsPluginError / AlreadyPinnedPluginError /
+  NoDepsActiveReplaceError, EnableRefusedResult / EnablePlacedOKResult,
+  DashboardInstallOKResult (missing_env names only; TESTONLY after path; kept_disabled),
+  DashboardUpdateScanBlockedResult (pattern_id only), ConsentRequiredWithDeltaLines.
+  No install / enable / admission write / clone / scan body.
+- Evidence: `TestInstallPhaseIDs`, `TestAlreadyExistsAndPinnedRefuse`,
+  `TestEnableRefusedResult`, `TestDashboardInstallOKResult`,
+  `TestDashboardUpdateScanBlockedAndConsentDeltaLines`.
+- Next informal continues as **P16j** (not a formal PLAN stage).
