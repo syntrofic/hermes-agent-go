@@ -1,0 +1,9 @@
+{"cases": [
+ {"name": "list_and_action_guards",
+  "requests": [
+    {"method": "plugins.list"},
+    {"method": "plugins.manage", "params": {"action": "bogus"}},
+    {"method": "plugins.manage", "params": {"action": "enable"}},
+    {"method": "plugins.manage", "params": {"action": "disable", "name": ""}}
+  ]}
+]}

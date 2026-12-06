@@ -1,0 +1,77 @@
+[
+ {
+  "name": "list_and_action_guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "plugins.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "plugins": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.manage",
+     "params": {
+      "action": "bogus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4017,
+      "message": "unknown plugins action: bogus"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.manage",
+     "params": {
+      "action": "enable"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4017,
+      "message": "unknown plugins action: enable"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "plugins.manage",
+     "params": {
+      "action": "disable",
+      "name": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4017,
+      "message": "unknown plugins action: disable"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
