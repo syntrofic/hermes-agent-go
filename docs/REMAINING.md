@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 152 | 35 | 187 |
+| G1 | 151 | 36 | 187 |
 | G2 | 100 | 0 | 100 |
 | G3 | 67 | 0 | 67 |
 | G6 | 13 | 0 | 13 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **571** | **39** | **610** |
+| **All** | **570** | **40** | **610** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **84**. CLI leaves that still exit 70: **319**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **85**. CLI leaves that still exit 70: **318**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -96,14 +96,14 @@ Official: `hermes_cli/subcommands/bundles.py`, `hermes_cli/bundles.py`. Verify: 
 - [x] `hermes bundles delete` — D295: testdata/golden/oracle/bundles.json (TestBundlesMatchOfficial)
 - [x] `hermes bundles reload` — D295: testdata/golden/oracle/bundles.json (TestBundlesMatchOfficial)
 
-### `hermes checkpoints` (1 left of 5)
+### `hermes checkpoints` (0 left of 5)
 Official: `hermes_cli/subcommands/checkpoints.py`, `hermes_cli/checkpoints.py`. Verify: `test_checkpoints_clear_legacy.py`, `test_checkpoints_clear_profile.py`, `test_checkpoints_prune.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes checkpoints prune`
 - [x] `hermes checkpoints status` — D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 - [x] `hermes checkpoints list` — D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 - [x] `hermes checkpoints clear` — D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 - [x] `hermes checkpoints clear-legacy` — D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
+- [x] `hermes checkpoints prune` — D300: testdata/golden/oracle/checkpoints_prune.json (TestCheckpointsPruneMatchOfficial)
 
 ### `hermes clipboard` (1 left of 1)
 Official: `hermes_cli/subcommands/clipboard.py`, `hermes_cli/clipboard_cmd.py`, `hermes_cli/clipboard.py`. Verify: `test_clipboard_cmd.py`, `test_clipboard_text_write.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

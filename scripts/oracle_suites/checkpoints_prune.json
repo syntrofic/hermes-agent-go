@@ -1,0 +1,239 @@
+{
+ "cases": [
+  {
+   "name": "prune_no_base",
+   "steps": [
+    {
+     "argv": [
+      "checkpoints",
+      "prune"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "--keep-orphans",
+      "--retention-days",
+      "3",
+      "--max-size-mb",
+      "0"
+     ]
+    }
+   ],
+   "watch": [
+    "checkpoints",
+    ".checkpoints.lock"
+   ]
+  },
+  {
+   "name": "prune_empty_base",
+   "files": {
+    "checkpoints/.keep": ""
+   },
+   "steps": [
+    {
+     "argv": [
+      "checkpoints",
+      "prune"
+     ]
+    }
+   ],
+   "watch": [
+    "checkpoints",
+    ".checkpoints.lock"
+   ]
+  },
+  {
+   "name": "prune_v2_orphans_and_stale",
+   "setup": [
+    "mkdir -p checkpoints/store work/live work/sib",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; git init -q --bare --template= checkpoints/store && cd checkpoints/store && git config user.email hermes@local && git config user.name 'Hermes Checkpoint' && git config commit.gpgsign false && git config gc.auto 0 && mkdir -p projects indexes refs/heads branches",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && t=$(printf '100644 blob %s\\tf0\\n' $(echo live10 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && t=$(printf '100644 blob %s\\tf1\\n' $(echo live11 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 1' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/live1 $p",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && t=$(printf '100644 blob %s\\tf0\\n' $(echo old10 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/old1 $p",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && t=$(printf '100644 blob %s\\tf0\\n' $(echo orph10 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && t=$(printf '100644 blob %s\\tf1\\n' $(echo orph11 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 1' | git commit-tree $t ${p:+-p $p}) && p=$c && t=$(printf '100644 blob %s\\tf2\\n' $(echo orph12 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 2' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/orph1 $p",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && t=$(printf '100644 blob %s\\tf0\\n' $(echo noid10 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/noid1 $p",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && t=$(printf '100644 blob %s\\tf0\\n' $(echo wrong10 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && t=$(printf '100644 blob %s\\tf1\\n' $(echo wrong11 | git hash-object -w --stdin) | git mktree) && c=$(echo 'snap 1' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/wrong1 $p",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/live1.json",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": 1000.5}\" > checkpoints/store/projects/old1.json",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/gone\\\", \\\"last_touch\\\": $(date +%s), \\\"workdir_parent_dev\\\": $(stat -c %d work), \\\"workdir_parent_ino\\\": $(stat -c %i work)}\" > checkpoints/store/projects/orph1.json",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/gone2\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/noid1.json",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/gone3\\\", \\\"last_touch\\\": $(date +%s), \\\"workdir_parent_dev\\\": 1, \\\"workdir_parent_ino\\\": 1}\" > checkpoints/store/projects/wrong1.json",
+    "echo '{\"workdir\": \"\"}' > checkpoints/store/projects/empty1.json",
+    "echo x > checkpoints/store/indexes/orph1 && echo y > checkpoints/store/indexes/old1",
+    "printf 'not json' > checkpoints/store/projects/bad.json && echo '{}' > checkpoints/store/projects/.hidden.json"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "checkpoints",
+      "prune"
+     ],
+     "stdin": "n\n"
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "--keep-orphans"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune"
+     ],
+     "stdin": "y\n"
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "-f"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "status"
+     ]
+    }
+   ],
+   "scrub": [
+    "\\d+[smhd] ago"
+   ],
+   "watch": [
+    "checkpoints",
+    "checkpoints/store/projects",
+    "checkpoints/store/indexes",
+    "checkpoints/store/refs/hermes",
+    "checkpoints/store/packed-refs",
+    "checkpoints/store/.gc-pending",
+    ".checkpoints.lock"
+   ]
+  },
+  {
+   "name": "prune_pre_v2_and_legacy",
+   "setup": [
+    "mkdir -p checkpoints/aaaa1111 checkpoints/bbbb2222/objects checkpoints/cccc3333 checkpoints/dddd4444 checkpoints/eeee5555 checkpoints/plain checkpoints/legacy-old/x checkpoints/legacy-new work/live work/sib",
+    "for d in aaaa1111 bbbb2222 cccc3333 dddd4444 eeee5555; do echo 'ref: refs/heads/master' > checkpoints/$d/HEAD; done",
+    "printf \"%s/work/gone\\n\" \"$HERMES_HOME\" > checkpoints/aaaa1111/HERMES_WORKDIR",
+    "printf \"%s/work/live\" \"$HERMES_HOME\" > checkpoints/bbbb2222/HERMES_WORKDIR && echo data > checkpoints/bbbb2222/objects/o",
+    "printf '\\377\\376bad' > checkpoints/dddd4444/HERMES_WORKDIR",
+    "printf '/nonexistent/TESTONLY/x' > checkpoints/eeee5555/HERMES_WORKDIR",
+    "echo old > checkpoints/legacy-old/x/f && echo new > checkpoints/legacy-new/f",
+    "find checkpoints/bbbb2222 -mindepth 1 -exec touch -d 2020-01-01 {} + && touch -d 2020-01-01 checkpoints/legacy-old"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "--keep-orphans",
+      "--retention-days",
+      "0"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune"
+     ],
+     "stdin": "yes\n"
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "--force"
+     ]
+    }
+   ],
+   "watch": [
+    "checkpoints"
+   ]
+  },
+  {
+   "name": "prune_size_cap",
+   "setup": [
+    "mkdir -p checkpoints/store work/live work/sib",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; git init -q --bare --template= checkpoints/store && cd checkpoints/store && git config user.email hermes@local && git config user.name 'Hermes Checkpoint' && git config commit.gpgsign false && git config gc.auto 0 && mkdir -p projects indexes refs/heads branches",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && b=$(awk 'BEGIN{srand(10);for(i=0;i<450000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && b=$(awk 'BEGIN{srand(11);for(i=0;i<450000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 1' | git commit-tree $t ${p:+-p $p}) && p=$c && b=$(awk 'BEGIN{srand(12);for(i=0;i<450000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 2' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/big1 $p",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && b=$(awk 'BEGIN{srand(70);for(i=0;i<200000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/small1 $p",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/big1.json",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/small1.json",
+    "touch checkpoints/store/.gc-pending"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "-f"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "-f",
+      "--max-size-mb",
+      "1"
+     ]
+    },
+    {
+     "argv": [
+      "checkpoints",
+      "status"
+     ]
+    }
+   ],
+   "scrub": [
+    "\\d+[smhd] ago"
+   ],
+   "watch": [
+    "checkpoints",
+    "checkpoints/store/projects",
+    "checkpoints/store/indexes",
+    "checkpoints/store/refs/hermes",
+    "checkpoints/store/packed-refs",
+    "checkpoints/store/.gc-pending",
+    ".checkpoints.lock"
+   ]
+  },
+  {
+   "name": "prune_cap_unreachable",
+   "setup": [
+    "mkdir -p checkpoints/store work/live work/sib",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; git init -q --bare --template= checkpoints/store && cd checkpoints/store && git config user.email hermes@local && git config user.name 'Hermes Checkpoint' && git config commit.gpgsign false && git config gc.auto 0 && mkdir -p projects indexes refs/heads branches",
+    "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && b=$(awk 'BEGIN{srand(30);for(i=0;i<1300000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/one1 $p",
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/one1.json"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "checkpoints",
+      "prune",
+      "--max-size-mb",
+      "1"
+     ]
+    }
+   ],
+   "watch": [
+    "checkpoints",
+    "checkpoints/store/projects",
+    "checkpoints/store/indexes",
+    "checkpoints/store/refs/hermes",
+    "checkpoints/store/packed-refs",
+    "checkpoints/store/.gc-pending",
+    ".checkpoints.lock"
+   ]
+  }
+ ]
+}

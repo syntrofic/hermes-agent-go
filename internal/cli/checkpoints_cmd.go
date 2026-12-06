@@ -2,11 +2,9 @@ package cli
 
 import (
 	"bufio"
-	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -103,30 +101,17 @@ type ckptStatus struct {
 	StoreSize, LegacySize, Total int64
 	Projects                     []ckptProject
 	Legacy                       []ckptArchive
+	PreV2                        []ckptPreV2
 }
 
 func checkpointBase() string { return filepath.Join(home.Dir(), "checkpoints") }
 
 func ckptGitCount(store, ref string) int {
-	cmd := exec.Command("git", "rev-list", "--count", ref)
-	env := []string{}
-	for _, kv := range os.Environ() {
-		k, _, _ := strings.Cut(kv, "=")
-		switch k {
-		case "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_NAMESPACE", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-			"GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM":
-			continue
-		}
-		env = append(env, kv)
-	}
-	cmd.Env = append(env, "GIT_DIR="+store, "GIT_WORK_TREE="+filepath.Dir(store), "GIT_CONFIG_GLOBAL="+os.DevNull,
-		"GIT_CONFIG_SYSTEM="+os.DevNull, "GIT_CONFIG_NOSYSTEM=1")
-	cmd.Dir = filepath.Dir(store)
-	out, err := cmd.Output()
-	if err != nil {
+	ok, out, _ := ckptRunGit([]string{"rev-list", "--count", ref}, store, filepath.Dir(store), ckptGitTimeout(), nil)
+	if !ok {
 		return 0
 	}
-	n, err := strconv.Atoi(strings.TrimSpace(string(out)))
+	n, err := strconv.Atoi(out)
 	if err != nil {
 		return 0
 	}
@@ -144,39 +129,29 @@ func checkpointStoreStatus() ckptStatus {
 	if _, err := os.Stat(store); err == nil {
 		out.StoreSize = dirSizeBytes(store)
 		if _, err := os.Stat(filepath.Join(store, "HEAD")); err == nil {
-			metas, _ := filepath.Glob(filepath.Join(store, "projects", "*.json"))
-			for _, mp := range metas {
-				raw, err := os.ReadFile(mp)
-				if err != nil {
-					continue
-				}
-				var meta map[string]any
-				if json.Unmarshal([]byte(strings.TrimPrefix(string(raw), "\ufeff")), &meta) != nil || meta == nil {
-					continue
-				}
-				h := strings.TrimSuffix(filepath.Base(mp), ".json")
-				wd, _ := meta["workdir"].(string)
+			for _, m := range listCkptProjects(store) {
+				wd, _ := m.Meta["workdir"].(string)
 				exists := false
 				if wd != "" {
 					_, err := os.Stat(wd)
 					exists = err == nil
 				}
-				out.Projects = append(out.Projects, ckptProject{Hash: h, Workdir: wd, Exists: exists,
-					LastTouch: meta["last_touch"], Commits: ckptGitCount(store, "refs/hermes/"+h)})
+				out.Projects = append(out.Projects, ckptProject{Hash: m.Hash, Workdir: wd, Exists: exists,
+					LastTouch: m.Meta["last_touch"], Commits: ckptGitCount(store, "refs/hermes/"+m.Hash)})
 			}
 		}
 	}
-	ents, _ := os.ReadDir(base)
-	for _, e := range ents {
-		if e.IsDir() && strings.HasPrefix(e.Name(), "legacy-") {
-			p := filepath.Join(base, e.Name())
+	out.PreV2 = preV2ShadowRepos(base)
+	for _, name := range listdirRaw(base) {
+		p := filepath.Join(base, name)
+		if st, err := os.Stat(p); err == nil && st.IsDir() && strings.HasPrefix(name, "legacy-") {
 			size := dirSizeBytes(p)
 			out.LegacySize += size
 			var mt float64
 			if st, err := os.Stat(p); err == nil {
 				mt = float64(st.ModTime().UnixNano()) / 1e9
 			}
-			out.Legacy = append(out.Legacy, ckptArchive{e.Name(), size, mt})
+			out.Legacy = append(out.Legacy, ckptArchive{name, size, mt})
 		}
 	}
 	out.Total = dirSizeBytes(base)
@@ -246,15 +221,21 @@ func cmdCheckpointsStatus(c *Ctx) int {
 	return 0
 }
 
-func ckptConfirmed(c *Ctx, prompt string) bool {
-	if boolArg(c, "force") {
-		return true
-	}
+// ckptAsk is checkpoints._confirm.
+func ckptAsk(c *Ctx, prompt string) bool {
 	fmt.Fprintf(c.Stdout, "%s [y/N]: ", prompt)
 	line, err := bufio.NewReader(c.Stdin).ReadString('\n')
 	if err != nil && line == "" {
 		fmt.Fprintln(c.Stdout)
-	} else if a := strings.ToLower(strings.TrimSpace(line)); a == "y" || a == "yes" {
+		return false
+	}
+	a := strings.ToLower(strings.TrimSpace(line))
+	return a == "y" || a == "yes"
+}
+
+// ckptConfirmed is checkpoints._confirmed.
+func ckptConfirmed(c *Ctx, prompt string) bool {
+	if boolArg(c, "force") || ckptAsk(c, prompt) {
 		return true
 	}
 	fmt.Fprintln(c.Stdout, "Aborted.")

@@ -216,3 +216,4 @@ func pyTempDir(t *testing.T) string {
 }
 func TestCronLedgerMatchOfficial(t *testing.T)  { replayOracleHomeSuite(t, "cron_ledger.json") }
 func TestCheckpointsMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "checkpoints.json") }
+func TestCheckpointsPruneMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "checkpoints_prune.json") }

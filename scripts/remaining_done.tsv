@@ -33,3 +33,4 @@ checkpoints status	D298: testdata/golden/oracle/checkpoints.json (TestCheckpoint
 checkpoints list	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 checkpoints clear	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 checkpoints clear-legacy	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
+checkpoints prune	D300: testdata/golden/oracle/checkpoints_prune.json (TestCheckpointsPruneMatchOfficial)
