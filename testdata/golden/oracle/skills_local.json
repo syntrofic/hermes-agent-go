@@ -1,0 +1,1116 @@
+[
+ {
+  "name": "bare",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Usage: hermes skills \n\nRun 'hermes skills <command> --help' for details.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "trust_no_git",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Not inside a git checkout. Run from a project directory or pass the project root path explicitly.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "untrust_no_git",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "untrust"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Not inside a git checkout. Run from a project directory or pass the project root path explicitly.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_not_dir",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Not a directory: <TMP>/missing\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_file_not_dir",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "touch <TMP>/f"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/f"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Not a directory: <TMP>/f\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_path_cycle",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+   "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+   "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+   "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Trusted: <TMP>/proj\n2 project skill(s) will load in sessions started inside this repo (they take precedence over same-named profile skills).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": [
+         "<TMP>/proj"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs:\n    - <TMP>/proj\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/proj/"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Already trusted: <TMP>/proj\n2 project skill(s) will load in sessions started inside this repo (they take precedence over same-named profile skills).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": [
+         "<TMP>/proj"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs:\n    - <TMP>/proj\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "untrust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Untrusted: <TMP>/proj\nProject skills from this repo will no longer load.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": []
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs: []\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "untrust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "<TMP>/proj was not trusted.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": []
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs: []\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_empty_project",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Trusted: <TMP>\nNo project skills found yet — add them under .hermes/skills or .agents/skills.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": [
+         "<TMP>"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs:\n    - <TMP>\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_default_git_root",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p .git sub",
+   "mkdir -p .agents/skills/z && printf -- '---\\nname: z\\n---\\n' > .agents/skills/z/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Not inside a git checkout. Run from a project directory or pass the project root path explicitly.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_existing_scalar",
+  "files": {
+   "config.yaml": "skills:\n  trusted_project_dirs: /somewhere/else\nmodel:\n  default: TESTONLY-model\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+   "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+   "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+   "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Trusted: <TMP>/proj\n2 project skill(s) will load in sessions started inside this repo (they take precedence over same-named profile skills).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": [
+         "/somewhere/else",
+         "<TMP>/proj"
+        ]
+       },
+       "model": {
+        "default": "TESTONLY-model"
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs:\n    - /somewhere/else\n    - <TMP>/proj\nmodel:\n  default: TESTONLY-model\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_existing_list_keeps",
+  "files": {
+   "config.yaml": "# keep me\nskills:\n  disabled: [x]\n  trusted_project_dirs:\n  - /a\n  - /b\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+   "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+   "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+   "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Trusted: <TMP>/proj\n2 project skill(s) will load in sessions started inside this repo (they take precedence over same-named profile skills).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "disabled": [
+         "x"
+        ],
+        "trusted_project_dirs": [
+         "/a",
+         "/b",
+         "<TMP>/proj"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "# keep me\nskills:\n  disabled: [x]\n  trusted_project_dirs:\n    - /a\n    - /b\n    - <TMP>/proj\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "untrust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Untrusted: <TMP>/proj\nProject skills from this repo will no longer load.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "disabled": [
+         "x"
+        ],
+        "trusted_project_dirs": [
+         "/a",
+         "/b"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "# keep me\nskills:\n  disabled: [x]\n  trusted_project_dirs:\n    - /a\n    - /b\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_symlink_resolves",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+   "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+   "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+   "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md",
+   "ln -s <TMP>/proj <TMP>/link"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "trust",
+     "<TMP>/link"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Trusted: <TMP>/proj\n2 project skill(s) will load in sessions started inside this repo (they take precedence over same-named profile skills).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": [
+         "<TMP>/proj"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs:\n    - <TMP>/proj\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "untrust",
+     "<TMP>/proj"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Untrusted: <TMP>/proj\nProject skills from this repo will no longer load.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "skills": {
+        "trusted_project_dirs": []
+       },
+       "_config_version": 56
+      },
+      "raw": "skills:\n  trusted_project_dirs: []\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "tap_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Usage: hermes skills tap \n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "tap_list_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No custom taps configured. Using default sources only.\n\n",
+    "files": {
+     "skills": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "tap_cycle",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "tree:skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "add",
+     "foo/bar"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Added tap: foo/bar\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"foo/bar\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "add",
+     "foo/bar"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Tap already exists: foo/bar\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"foo/bar\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "add",
+     "a/b"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Added tap: a/b\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"foo/bar\",\n      \"path\": \"skills/\"\n    },\n    {\n      \"repo\": \"a/b\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "   Configured Taps   \n┏━━━━━━━━━┳━━━━━━━━━┓\n┃ Repo    ┃ Path    ┃\n┡━━━━━━━━━╇━━━━━━━━━┩\n│ foo/bar │ skills/ │\n│ a/b     │ skills/ │\n└─────────┴─────────┘\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"foo/bar\",\n      \"path\": \"skills/\"\n    },\n    {\n      \"repo\": \"a/b\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "remove",
+     "x/y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Error: Tap not found: x/y\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"foo/bar\",\n      \"path\": \"skills/\"\n    },\n    {\n      \"repo\": \"a/b\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "remove",
+     "foo/bar"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Removed tap: foo/bar\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"a/b\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": " Configured Taps  \n┏━━━━━━┳━━━━━━━━━┓\n┃ Repo ┃ Path    ┃\n┡━━━━━━╇━━━━━━━━━┩\n│ a/b  │ skills/ │\n└──────┴─────────┘\n\n",
+    "files": {
+     "tree:skills": [
+      [
+       ".hub",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       ".hub/taps.json",
+       "f",
+       "0o644",
+       "{\n  \"taps\": [\n    {\n      \"repo\": \"a/b\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n"
+      ],
+      [
+       ".hub/taps.json.lock",
+       "f",
+       "0o644",
+       ""
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "tap_add_unicode",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/taps.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "add",
+     "ünï/cødé"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Added tap: ünï/cødé\n\n",
+    "files": {
+     "skills/.hub/taps.json": {
+      "text": "{\n  \"taps\": [\n    {\n      \"repo\": \"\\u00fcn\\u00ef/c\\u00f8d\\u00e9\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "   Configured Taps    \n┏━━━━━━━━━━┳━━━━━━━━━┓\n┃ Repo     ┃ Path    ┃\n┡━━━━━━━━━━╇━━━━━━━━━┩\n│ ünï/cødé │ skills/ │\n└──────────┴─────────┘\n\n",
+    "files": {
+     "skills/.hub/taps.json": {
+      "text": "{\n  \"taps\": [\n    {\n      \"repo\": \"\\u00fcn\\u00ef/c\\u00f8d\\u00e9\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "tap_list_odd_rows",
+  "files": {
+   "skills/.hub/taps.json": "{\"taps\": [{\"name\": \"named\"}, {\"path\": \"only/path\"}, {\"repo\": \"\", \"path\": \"p\"}, {\"repo\": \"[bold]x[/]\", \"path\": \"skills/\"}]}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "     Configured Taps     \n┏━━━━━━━━━━━┳━━━━━━━━━━━┓\n┃ Repo      ┃ Path      ┃\n┡━━━━━━━━━━━╇━━━━━━━━━━━┩\n│ named     │ skills/   │\n│ only/path │ only/path │\n│ p         │ p         │\n│ x         │ skills/   │\n└───────────┴───────────┘\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "tap_corrupt",
+  "files": {
+   "skills/.hub/taps.json": "{not json"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.hub/taps.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No custom taps configured. Using default sources only.\n\n",
+    "files": {
+     "skills/.hub/taps.json": {
+      "text": "{not json",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "add",
+     "o/r"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Added tap: o/r\n\n",
+    "files": {
+     "skills/.hub/taps.json": {
+      "text": "{\n  \"taps\": [\n    {\n      \"repo\": \"o/r\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "tap_add_empty_repo",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "tap",
+     "add",
+     ""
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Error: Repo required. Usage: hermes skills tap add owner/repo\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Usage: hermes skills snapshot \n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_export_stdout_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "export",
+     "-"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"hermes_version\": \"0.1.0\",\n  \"exported_at\": \"<SCRUB>\",\n  \"skills\": [],\n  \"taps\": []\n}\n",
+    "files": {
+     "skills": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "snapshot_export_stdout_lock",
+  "files": {
+   "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"alpha\": {\"source\": \"github\", \"identifier\": \"o/r/alpha\", \"trust_level\": \"community\", \"install_path\": \"tools/alpha\"}, \"b\\u00e9ta\": {\"source\": \"official\", \"identifier\": \"official/x/b\\u00e9ta\", \"install_path\": \"b\\u00e9ta\"}}}",
+   "skills/.hub/taps.json": "{\"taps\": [{\"repo\": \"o/r\", \"path\": \"skills/\"}]}"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "export",
+     "-"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "{\n  \"hermes_version\": \"0.1.0\",\n  \"exported_at\": \"<SCRUB>\",\n  \"skills\": [\n    {\n      \"name\": \"alpha\",\n      \"source\": \"github\",\n      \"identifier\": \"o/r/alpha\",\n      \"category\": \"tools\"\n    },\n    {\n      \"name\": \"béta\",\n      \"source\": \"official\",\n      \"identifier\": \"official/x/béta\",\n      \"category\": \"\"\n    }\n  ],\n  \"taps\": [\n    {\n      \"repo\": \"o/r\",\n      \"path\": \"skills/\"\n    }\n  ]\n}\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_export_file",
+  "files": {
+   "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"alpha\": {\"source\": \"github\", \"identifier\": \"o/r/alpha\", \"trust_level\": \"community\", \"install_path\": \"tools/alpha\"}, \"b\\u00e9ta\": {\"source\": \"official\", \"identifier\": \"official/x/b\\u00e9ta\", \"install_path\": \"b\\u00e9ta\"}}}"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "export",
+     "<TMP>/snap.json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Snapshot exported: <TMP>/snap.json\n2 skill(s), 0 tap(s)\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "snapshot_export_relative",
+  "files": {
+   "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"alpha\": {\"source\": \"github\", \"identifier\": \"o/r/alpha\", \"trust_level\": \"community\", \"install_path\": \"tools/alpha\"}, \"b\\u00e9ta\": {\"source\": \"official\", \"identifier\": \"official/x/b\\u00e9ta\", \"install_path\": \"b\\u00e9ta\"}}}"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "snap.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "skills",
+     "snapshot",
+     "export",
+     "./out/../snap.json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "snap.json": null
+    }
+   }
+  ]
+ }
+]

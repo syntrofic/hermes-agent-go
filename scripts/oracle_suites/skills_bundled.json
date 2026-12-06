@@ -1,0 +1,932 @@
+{
+ "cases": [
+  {
+   "name": "list_fresh",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "list"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "list_mixed",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "list"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list",
+      "--source",
+      "hub"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list",
+      "--source",
+      "builtin"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list",
+      "--source",
+      "local"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list",
+      "--enabled-only"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/references/notes.md": "notes\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\ngamma:58112abcabb27e2eda8030465d744ea7\n",
+    "skills/tools/help/SKILL.md": "---\nname: help\ndescription: d\n---\n\n# help\n\nBody line one.\nBody line two.\n",
+    "skills/zeta/SKILL.md": "---\nname: zeta\ndescription: d\n---\n\n# zeta\n\nBody line one.\nBody line two.\n",
+    "skills/a/b/c/deep/SKILL.md": "---\nname: deep-one\ndescription: d\n---\n\n# deep-one\n\nBody line one.\nBody line two.\n",
+    "skills/win/onlywin/SKILL.md": "---\nname: onlywin\ndescription: d\nplatforms: [windows]\n---\n\n# onlywin\n\nBody line one.\nBody line two.\n",
+    "skills/general/hubby/SKILL.md": "---\nname: hubby\ndescription: d\n---\n\n# hubby\n\nBody line one.\nBody line two.\n",
+    "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"hubby\": {\"source\": \"official\", \"identifier\": \"official/general/hubby\", \"trust_level\": \"builtin\", \"install_path\": \"general/hubby\"}, \"gamma\": {\"source\": \"github\", \"identifier\": \"o/r/gamma\", \"install_path\": \"gamma\"}}}",
+    "config.yaml": "skills:\n  disabled: [zeta, hermes-agent]\n"
+   },
+   "watch": [
+    "tree:skills/.hub"
+   ]
+  },
+  {
+   "name": "list_platform_disabled",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "list"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list"
+     ],
+     "env": {
+      "HERMES_PLATFORM": "telegram",
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "skills/x/one/SKILL.md": "---\nname: one\ndescription: d\n---\n\n# one\n\nBody line one.\nBody line two.\n",
+    "skills/x/two/SKILL.md": "---\nname: two\ndescription: d\n---\n\n# two\n\nBody line one.\nBody line two.\n",
+    "config.yaml": "skills:\n  disabled: one\n  platform_disabled:\n    telegram: [two]\n"
+   }
+  },
+  {
+   "name": "list_modified_none",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "list-modified"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list-modified",
+      "--json"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n"
+   }
+  },
+  {
+   "name": "list_modified_some",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "list-modified"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list-modified",
+      "--json"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('changed')\n\u0000bin",
+    "skills/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\nbeta:f71732268caab94dd83f749fe565dc08\ngamma:58112abcabb27e2eda8030465d744ea7\nhermes-agent:12d2e41a74cbffa2644f2d79031183cf\n"
+   }
+  },
+  {
+   "name": "list_modified_no_bundled_env",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "list-modified"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('hi')\n",
+    "skills/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\nbeta:f71732268caab94dd83f749fe565dc08\ngamma:58112abcabb27e2eda8030465d744ea7\nhermes-agent:12d2e41a74cbffa2644f2d79031183cf\n"
+   }
+  },
+  {
+   "name": "diff_cases",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "diff",
+      "nope"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "diff",
+      "gamma"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "diff",
+      "alpha"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "diff",
+      "beta"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "diff",
+      "hermes-agent"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('changed')\n\u0000bin",
+    "skills/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\nbeta:f71732268caab94dd83f749fe565dc08\nhermes-agent:12d2e41a74cbffa2644f2d79031183cf\n"
+   }
+  },
+  {
+   "name": "diff_long",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "diff",
+      "alpha"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\nline 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\nline 0\nline 1\nline 2\nLINE [bold]3[/] changed\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nLINE [bold]30[/] changed\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\ntail\n",
+    "skills/general/alpha/references/notes.md": "notes\n"
+   }
+  },
+  {
+   "name": "reset_not_tracked",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "nope"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "reset_manifest_cleared",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "alpha"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('hi')\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\nbeta:f71732268caab94dd83f749fe565dc08\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "reset_restore_yes",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "alpha",
+      "--restore",
+      "--yes"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "reset_restore_prompt_no",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "alpha",
+      "--restore"
+     ],
+     "stdin": "n\n",
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "reset_restore_prompt_yes_no_copy",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "alpha",
+      "--restore"
+     ],
+     "stdin": "yes\n",
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "reset_bundled_missing",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "ghost",
+      "--restore",
+      "-y"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "reset",
+      "ghost"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/.bundled_manifest": "ghost:abc\nalpha:423a7ccd9355655347d5e6e2187608e7\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/references/notes.md": "notes\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "opt_out_cycle",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-out"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "opt-out"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "opt-in"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "opt-in"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "watch": [
+    ".no-bundled-skills"
+   ]
+  },
+  {
+   "name": "opt_out_remove_yes",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-out",
+      "--remove",
+      "--yes"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('hi')\n",
+    "skills/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\nbeta:f71732268caab94dd83f749fe565dc08\ngamma:58112abcabb27e2eda8030465d744ea7\nhermes-agent:12d2e41a74cbffa2644f2d79031183cf\nghost:abc\n"
+   },
+   "watch": [
+    "tree:skills",
+    ".no-bundled-skills"
+   ]
+  },
+  {
+   "name": "opt_out_remove_prompt_no",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-out",
+      "--remove"
+     ],
+     "stdin": "no\n",
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('hi')\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/.bundled_manifest": "beta:f71732268caab94dd83f749fe565dc08\ngamma:58112abcabb27e2eda8030465d744ea7\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "opt_out_remove_nothing",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-out",
+      "--remove"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "opt_in_sync_seed",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-in",
+      "--sync"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "list"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "opt_in_sync_opted_out_essential",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-out"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "opt-in",
+      "--sync"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "opt-out"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "opt_in_sync_updates",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "opt-in",
+      "--sync"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ],
+   "files": {
+    "../bundled/general/alpha/SKILL.md": "---\nname: alpha\ndescription: d\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "../bundled/general/alpha/references/notes.md": "notes\n",
+    "../bundled/general/DESCRIPTION.md": "General skills\n",
+    "../bundled/tools/beta/SKILL.md": "---\nname: beta\ndescription: new upstream\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "../bundled/tools/beta/scripts/run.py": "print('hi')\n",
+    "../bundled/hermes-agent/SKILL.md": "---\nname: hermes-agent\ndescription: essential\n---\n\n# hermes-agent\n\nBody line one.\nBody line two.\n",
+    "../bundled/gamma/SKILL.md": "---\nname: gamma\ndescription: d\n---\n\n# gamma\n\nBody line one.\nBody line two.\n",
+    "skills/general/alpha/SKILL.md": "---\nname: alpha\ndescription: edited by me\n---\n\n# alpha\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/SKILL.md": "---\nname: beta\ndescription: d\n---\n\n# beta\n\nBody line one.\nBody line two.\n",
+    "skills/tools/beta/scripts/run.py": "print('hi')\n",
+    "skills/general/alpha/extra.txt": "mine\n",
+    "skills/.bundled_manifest": "alpha:423a7ccd9355655347d5e6e2187608e7\nbeta:f71732268caab94dd83f749fe565dc08\nremoved-upstream:zzz\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: user own\n---\n\n# gamma\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "repair_no_optional",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "x"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
+     }
+    }
+   ]
+  },
+  {
+   "name": "repair_cases",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "nope"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "opt1"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "Opt Two Name",
+      "--restore",
+      "--yes"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/optional"
+     }
+    },
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "all",
+      "--restore",
+      "-y"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/optional"
+     }
+    }
+   ],
+   "files": {
+    "../optional/cat/opt1/SKILL.md": "---\nname: opt1\ndescription: d\n---\n\n# opt1\n\nBody line one.\nBody line two.\n",
+    "../optional/cat/opt2/SKILL.md": "---\nname: Opt Two Name\ndescription: d\n---\n\n# Opt Two Name\n\nBody line one.\nBody line two.\n",
+    "../optional/cat/opt2/data.txt": "d\n",
+    "skills/cat/opt1/SKILL.md": "---\nname: opt1\ndescription: d\n---\n\n# opt1\n\nBody line one.\nBody line two.\n",
+    "skills/other/opt2/SKILL.md": "---\nname: Opt Two Name\ndescription: edited\n---\n\n# Opt Two Name\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills/cat",
+    "tree:skills/other"
+   ],
+   "scrub": [
+    "official-optional-\\d{8}-\\d{6}"
+   ]
+  },
+  {
+   "name": "repair_restore_prompt_no",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "opt1",
+      "--restore"
+     ],
+     "stdin": "\n",
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/optional"
+     }
+    }
+   ],
+   "files": {
+    "../optional/cat/opt1/SKILL.md": "---\nname: opt1\ndescription: d\n---\n\n# opt1\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "repair_relocated_backfill",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "repair-official",
+      "opt1"
+     ],
+     "env": {
+      "HERMES_BUNDLED_SKILLS": "u/no-bundled",
+      "HERMES_OPTIONAL_SKILLS": "u/optional"
+     }
+    }
+   ],
+   "files": {
+    "../optional/cat/opt1/SKILL.md": "---\nname: opt1\ndescription: d\n---\n\n# opt1\n\nBody line one.\nBody line two.\n",
+    "skills/moved/opt1/SKILL.md": "---\nname: opt1\ndescription: d\n---\n\n# opt1\n\nBody line one.\nBody line two.\n"
+   },
+   "watch": [
+    "tree:skills/moved"
+   ]
+  }
+ ]
+}
