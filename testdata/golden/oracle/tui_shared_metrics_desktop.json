@@ -1,0 +1,234 @@
+[
+ {
+  "name": "fire_and_forget_off",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.slash_command",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.slash_command",
+     "params": {
+      "command": "/help"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.startup_latency",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.startup_latency",
+     "params": {
+      "elapsed_ms": 12,
+      "launch_id": "L1",
+      "surface": "desktop"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.update_run",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.update_run",
+     "params": {
+      "outcome": "success"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_feature_use",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_feature_use",
+     "params": {
+      "area": "settings"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_friction",
+     "params": {
+      "kind": "toast"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_onboarding",
+     "params": {
+      "step": "welcome",
+      "event": "shown"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_dislike",
+     "params": {
+      "signal": "undo"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_daily",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "result": {
+      "recorded": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_daily",
+     "params": {
+      "day": "2026-01-01"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "result": {
+      "recorded": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_long_frames",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "result": {
+      "recorded": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.desktop_long_frames",
+     "params": {
+      "day": "2026-01-01",
+      "frames": [],
+      "visible_ms": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "result": {
+      "recorded": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
