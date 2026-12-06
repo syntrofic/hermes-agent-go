@@ -1,0 +1,339 @@
+[
+ {
+  "name": "state_default",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "run": true,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.state",
+     "params": {
+      "assume_fresh": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "run": true,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.state",
+     "params": {
+      "assume_fresh": false
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "run": true,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "state_run_true",
+  "files": {
+   "config.yaml": "onboarding:\n  run: true\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "run": true,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "state_run_false",
+  "files": {
+   "config.yaml": "onboarding:\n  run: false\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "run": false,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "set_run_toggle",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.set_run",
+     "params": {
+      "run": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "run": true,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "run": true,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.set_run",
+     "params": {
+      "run": false
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "run": false,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "run": false,
+      "eligible": false,
+      "session_id": null,
+      "run_id": null
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "config.yaml": {
+    "yaml": {
+     "onboarding": {
+      "run": false
+     }
+    },
+    "raw": "onboarding:\n  run: false\n",
+    "mode": "0o640"
+   }
+  }
+ },
+ {
+  "name": "set_run_bad",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.set_run",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4002,
+      "message": "onboarding.set_run requires a boolean 'run'"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.set_run",
+     "params": {
+      "run": "yes"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4002,
+      "message": "onboarding.set_run requires a boolean 'run'"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "state_extra",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.state",
+     "params": {
+      "x": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for onboarding.state: x: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "skip_no_session",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "onboarding.skip",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "onboarding.skip",
+     "params": {
+      "session_id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

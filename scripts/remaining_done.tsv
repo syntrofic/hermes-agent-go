@@ -155,3 +155,6 @@ skills publish	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSki
 skills search	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
 skills snapshot import	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; taps-only / empty skills)
 skills update	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
+tui onboarding.state	D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
+tui onboarding.set_run	D-08-009
+tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
