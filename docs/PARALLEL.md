@@ -32,12 +32,13 @@ A lane that needs another lane's piece first does not write its own copy: it ask
 3. `internal/oauth` — credential sources and token store (official `hermes_cli/auth*.py` file formats); device-code / PKCE flows run against an httpxtest mock. 06 builds commands on top; 01 owns the core.
 4. Agent loop api_modes and an aux-model client (needed by `profile describe --auto`, curator, compress, etc.).
 5. Cron tick execution (02 needs it for `cron run/edit/cancel`; 02 and 01 agree on `internal/cron` API).
+6. Lane 08 owns the TUI gateway method registry (method→handler map, one file per group, `init()` registration), the shared session registry used by TUI `session.*` and ACP `session/*`, and the TUI JSON-RPC record/replay harness (`scripts/oracle_tui_cases.py`, `testdata/golden/oracle/tui_<namespace>.json`, `replayOracleTUISuite`). Lane 07 builds on them.
 
 Until a shared PR merges, other lanes may code against a declared interface but must not ship a private duplicate.
 
 ## Workspace and branches
 
-- Own clone: `/workspace/hermes-go-engineer/par/NN/hermes-agent-go` (`git clone https://github.com/syntrofic/hermes-agent-go`), plus symlink `/workspace/hermes-go-engineer/par/NN/src-hermes -> /workspace/hermes-go-engineer/src-hermes` so scripts using `../src-hermes` work. Temp files in `/workspace/hermes-go-engineer/par/NN/tmp/`. Never edit `src-hermes` or `oracle/venv` (shared, read-only; ask the coordinator if a pip install is needed).
+- Own clone: `/workspace/hermes-go-engineer/par/NN/hermes-agent-go` (`git clone https://github.com/syntrofic/hermes-agent-go`), plus symlink `/workspace/hermes-go-engineer/par/NN/src-hermes -> /workspace/hermes-go-engineer/src-hermes` so scripts using `../src-hermes` work. Temp files in `/workspace/hermes-go-engineer/par/NN/tmp/`. Never edit `src-hermes` or `oracle/venv` (shared, read-only, pinned at v0.23.6; ask the coordinator if a pip install is needed). Anything that builds, deletes or regenerates upstream files (dist/, scripts/build/, npm installs) runs in your own copy: `git clone /workspace/hermes-go-engineer/src-hermes par/NN/tmp/src-copy`. `scripts/regen_remaining.sh` honours `HERMES_SRC=/workspace/hermes-go-engineer/src-hermes` when your clone is elsewhere; any clone path is fine.
 - Branch `par/NN-<slug>` per PR (e.g. `par/02-kanban-boards`). One command family (or one shared component) per PR; keep PRs small and frequent.
 - Stay current with `git merge origin/main` (not rebase: no force-push anywhere, including your own branch).
 - Register commands from your own files (`cli.Register` in `init()`), not by editing shared tables. Changes to shared files (`internal/cli/run.go`, the oracle replay harness, `internal/home`, config writer, `internal/rich`, `internal/redact`) go in a separate `shared:` PR, kept minimal.
