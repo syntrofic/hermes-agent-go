@@ -255,6 +255,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D245 | P15j (informal long-tail) ports **accept_for_launch / launch-consent keys** + **sync_from_config selection** (wanted / new-wire / stale / suspend-removal) over fixtures (no register / no allowlist write / no TTY). |
 | D246 | P15k (informal long-tail) ports **outbound register idempotence** key selection + delivery-record / queue-full / HTTP-class log shapes over fixtures (no manager wire / no HTTP send / no worker). |
 | D247 | P15l (informal long-tail) ports **hook_callback_timeout** resolve/clamp + **VALID_MIDDLEWARE** / track-callback admit + suppression deadline helpers over fixtures (no invoke / no register / no workers). |
+| D248 | P15m (informal long-tail) ports **request-middleware result/trace shaping** over fixture returns + timeout bookkeeping edges (running/timeout/suppress/clear/cap warnings) without invoke_middleware / workers. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -743,3 +744,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   No invoke_hook / no callback append / no workers.
 - Evidence: `TestResolveHookCallbackTimeoutClamp`, `TestMiddlewareValidAndTrackAdmit`.
 - Next informal continues as **P15m** (not a formal PLAN stage).
+
+### D248 — P15m: request-middleware trace shaping + timeout bookkeeping (2026-12-06)
+- Ported SafeCopyMap / MiddlewareTraceEntry / ApplyRequestChainOverResults /
+  ApplyLLMRequestMiddlewareFixture / ApplyToolRequestMiddlewareFixture (relay
+  rewrite as fixture source=nemo_relay). No invoke_middleware / no live relay.
+- Ported MarkHookRunning / OnHookTimeout / ClearExpiredSuppressions /
+  AbandonedCount / SelectSkipWarning; MiddlewareNextCallTwiceError typography.
+- Evidence: `TestApplyRequestMiddlewareTraceShaping`, `TestHookTimeoutBookkeepingEdges`.
+- Next informal continues as **P15n** (not a formal PLAN stage).
