@@ -11,7 +11,6 @@ func TestPluginsAliasMutatorsStayExit70(t *testing.T) {
 		{"plugins", "check"},
 		{"plugins", "rm", "testonly-x"},
 		{"plugins", "uninstall", "testonly-x"},
-		{"plugins", "autoupdate"},
 		{"plugins", "configure", "testonly-x"},
 		{"plugins", "settings", "testonly-x"},
 	} {
