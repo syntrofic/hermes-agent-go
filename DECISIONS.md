@@ -269,6 +269,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D259 | P15x (informal long-tail) ports **PlanTrustUpdateURL** + **PlanCatalogRepinGate** refuse/success typography (no sidecar write / no clone / no pull / no consent UI). |
 | D260 | P15y (informal long-tail) ports **PlanUpdateAll** skip/movable reason typography + update-all CLI refuse/summary lines (no apply / no pull / no TTY). |
 | D261 | P15z (informal long-tail) ports **PlanUpdateOneOutcome** old..new / not-applied refuse + PlatformActions audit edges (no apply / no adapter invoke). |
+| D262 | P16a (informal long-tail) ports **MapUnattendedApplyResult** / **ScanBlockedResult** + fixture **BuildPluginActivationSummary** / **FindActivation** (no apply / no live load). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -901,3 +902,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `TestPlanUpdateOneOutcome`, `TestFormatUpdateAllOutcomesSummaryAndAnyFailed`,
   `TestPlatformActionsAuditEdges`.
 - P15 letter sequence ends; next informal continues as **P16a** (not a formal PLAN stage).
+
+### D262 — P16a: unattended needs_review mapping + fixture activation summary (2026-12-06)
+- Ported ScanBlockedResult / ConsentRequiredResult / MapUnattendedApplyResult (held /
+  needs_review / failed / updated / current), PluginNoLongerInstalledError /
+  ManagedAutoUpdateRefuse, GatewayTransformHooks / BuildPluginActivationSummary /
+  FindActivation / DependencyBlockedSummary over fixtures. No apply / no live manager /
+  no import probe / no scan re-run / no config write. Threat findings asserted by pattern_id.
+- Evidence: `TestScanBlockedResultShape`, `TestConsentRequiredResult`,
+  `TestMapUnattendedApplyResult`, `TestUnattendedApplyTypographyExtras`,
+  `TestBuildPluginActivationSummaryAndFind`, `TestNeedsReviewFeedsUnattendedSummary`.
+- Next informal continues as **P16b** (not a formal PLAN stage).
