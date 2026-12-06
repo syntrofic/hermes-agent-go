@@ -1,40 +1,144 @@
-{"cases": [
- {"name": "pack_usage", "stderr": false,
-  "steps": [{"argv": ["plugins", "pack"]}],
-  "watch": ["config.yaml"]},
- {"name": "pack_show_missing", "stderr": false,
-  "steps": [{"argv": ["plugins", "pack", "show", "<TMP>/missing-pack.yaml"]}],
-  "watch": ["config.yaml"]},
- {"name": "pack_show_http_refuse", "stderr": false,
-  "steps": [{"argv": ["plugins", "pack", "show", "http://example.invalid/pack.yaml"]}],
-  "watch": ["config.yaml"]},
- {"name": "pack_show_ok", "stderr": false,
-  "setup": [
+{
+ "cases": [
+  {
+   "name": "pack_usage",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "pack_show_missing",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "show",
+      "<TMP>/missing-pack.yaml"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "pack_show_http_refuse",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "show",
+      "http://example.invalid/pack.yaml"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "pack_show_ok",
+   "stderr": false,
+   "setup": [
     "printf '%s\\n' 'name: testpack' 'version: 1.0.0' 'description: TESTONLY pack' 'author: TESTONLY' 'plugins:' '  - repo: TESTONLY/owner-repo' '    ref: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' 'config:' '  owner-repo:' '    endpoint: https://example.invalid/v1' > <TMP>/test.pack.yaml"
-  ],
-  "steps": [{"argv": ["plugins", "pack", "show", "<TMP>/test.pack.yaml"]}],
-  "watch": ["config.yaml"]},
- {"name": "pack_export_empty", "stderr": false,
-  "steps": [{"argv": ["plugins", "pack", "export"]}],
-  "watch": ["config.yaml"]},
- {"name": "pack_export_with_provenance", "stderr": false,
-  "files": {
+   ],
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "show",
+      "<TMP>/test.pack.yaml"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "pack_export_empty",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "export"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "pack_export_with_provenance",
+   "stderr": false,
+   "files": {
     "plugins/bareplug/plugin.yaml": "name: bareplug\nversion: 0.1.0\ndescription: TESTONLY\n",
     "plugins/bareplug/__init__.py": "def register(ctx):\n    pass\n",
     "plugins/localonly/plugin.yaml": "name: localonly\nversion: 0.1.0\ndescription: TESTONLY local\n",
     "plugins/localonly/__init__.py": "def register(ctx):\n    pass\n",
     "plugins/.install-metadata.json": "{\n  \"bareplug\": {\n    \"source\": \"https://github.com/TESTONLY/bareplug.git\",\n    \"revision\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n    \"pinned\": false\n  }\n}\n",
     "config.yaml": "plugins:\n  enabled:\n    - bareplug\n  entries:\n    bareplug:\n      endpoint: https://example.invalid/api\n      api_key: SECRET\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "export"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "export",
+      "--enabled-only",
+      "--name",
+      "enabled-pack"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
   },
-  "steps": [
-    {"argv": ["plugins", "pack", "export"]},
-    {"argv": ["plugins", "pack", "export", "--enabled-only", "--name", "enabled-pack"]}
-  ],
-  "watch": ["config.yaml"]},
- {"name": "pack_install_nontty", "stderr": false,
-  "setup": [
+  {
+   "name": "pack_install_nontty",
+   "stderr": false,
+   "setup": [
     "printf '%s\\n' 'name: testpack' 'version: 1.0.0' 'description: TESTONLY' 'plugins:' '  - repo: TESTONLY/owner-repo' '    ref: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' > <TMP>/test.pack.yaml"
-  ],
-  "steps": [{"argv": ["plugins", "pack", "install", "<TMP>/test.pack.yaml"]}],
-  "watch": ["config.yaml", "plugins/.install-metadata.json"]}
-]}
+   ],
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "pack",
+      "install",
+      "<TMP>/test.pack.yaml"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml",
+    "plugins/.install-metadata.json"
+   ]
+  }
+ ]
+}

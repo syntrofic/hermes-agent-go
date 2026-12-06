@@ -40,17 +40,44 @@ func cmdPluginsInstall(c *Ctx) int {
 		NoDeps:       boolArg(c, "no_deps"),
 		YesDeps:      boolArg(c, "yes_deps"),
 	}
-	if !plugins.LooksLikeCatalogName(id) {
+	var catalogEntry *plugins.CatalogEntry
+	if plugins.LooksLikeCatalogName(id) {
+		catalogEntry = plugins.FindCatalogEntryForUser(h, id)
+		if catalogEntry == nil {
+			return pluginsFail(c, "[red]Error:[/red] "+plugins.CatalogNameNotFoundMessage(id))
+		}
+		richOut(c.Stdout, plugins.CatalogAnnounceLine(*catalogEntry))
+		if !boolArg(c, "brief") {
+			fmt.Fprintln(c.Stdout, plugins.EntryCapabilitySummary(*catalogEntry))
+		}
+		id = catalogEntry.InstallIdentifier()
+		if opts.Ref == "" {
+			opts.Ref = catalogEntry.SHA
+		}
+		opts.Catalog = &plugins.CatalogInstallBlock{
+			Name: catalogEntry.Name, Repo: catalogEntry.Repo, Tier: catalogEntry.Tier, Pin: catalogEntry.SHA,
+		}
+	} else {
 		richOut(c.Stdout, "[yellow]Warning:[/yellow] custom (unreviewed) source — not from the Hermes catalog.")
 	}
-	gitURL, _, err := plugins.ResolveGitURL(id)
+	gitURL, subdir, err := plugins.ResolveGitURL(id)
 	if err == nil && (strings.HasPrefix(gitURL, "http://") || strings.HasPrefix(gitURL, "file://")) {
 		richOut(c.Stdout, "[yellow]Warning:[/yellow] Using insecure/local URL scheme. Consider using https:// or git@ for production installs.")
 	}
 	if err == nil {
-		richOut(c.Stdout, "[dim]Cloning "+gitURL+"...[/dim]")
+		msg := "[dim]Cloning " + gitURL
+		if subdir != "" {
+			msg += " (subdir: " + subdir + ")"
+		}
+		msg += "...[/dim]"
+		richOut(c.Stdout, msg)
 	}
-	res, err := plugins.InstallFromGit(context.Background(), h, id, opts)
+	var res plugins.InstallResult
+	if catalogEntry != nil {
+		res, err = plugins.InstallCatalogEntry(context.Background(), h, *catalogEntry, opts)
+	} else {
+		res, err = plugins.InstallFromGit(context.Background(), h, id, opts)
+	}
 	if err != nil {
 		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
 	}
