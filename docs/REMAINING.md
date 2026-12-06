@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 145 | 3 | 148 |
+| G4 | 142 | 6 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| **All** | **586** | **69** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -762,8 +762,8 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
-Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.
+### TUI gateway methods beyond the handshake (141 of 145) (138 left of 141)
+Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
 - [ ] tui `approval.received`
@@ -833,7 +833,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `onboarding.state`
 - [ ] tui `paste.collapse`
 - [ ] tui `pdf.attach`
-- [ ] tui `pet.cancel`
+- [x] tui `pet.cancel` — D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
 - [ ] tui `plugins.catalog.lookup`
 - [ ] tui `preview.restart`
 - [ ] tui `profiles.create`
@@ -841,7 +841,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `prompt.background`
 - [ ] tui `prompt.btw`
 - [ ] tui `prompt.submit`
-- [ ] tui `request.answer`
+- [x] tui `request.answer` — D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
 - [ ] tui `session.active_list`
 - [ ] tui `session.archive`
 - [ ] tui `session.branch_stored`
@@ -887,7 +887,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `subagent.steer`
 - [ ] tui `subagent.tail`
 - [ ] tui `subscription.preview`
-- [ ] tui `system.battery`
+- [x] tui `system.battery` — D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 - [ ] tui `vault.add`
 - [ ] tui `vault.list`
 - [ ] tui `vault.lock`

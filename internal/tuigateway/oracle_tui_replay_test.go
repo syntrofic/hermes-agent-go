@@ -163,7 +163,6 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 	}
 }
 
-
 // watchTUI is oracle_tui_cases.py watched().
 func watchTUI(t *testing.T, hh, rel string) any {
 	if strings.HasPrefix(rel, "sql:") {

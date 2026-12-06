@@ -61,3 +61,5 @@ pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOf
 acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
+tui pet.cancel	D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
