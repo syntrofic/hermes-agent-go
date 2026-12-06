@@ -246,6 +246,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D236 | P15a (informal long-tail; letter rollover) ports **pre_gateway_dispatch** skip/rewrite/allow shapes + **pre_verify** continue/block dialects (fixtures only; no invoke / no event mutation). |
 | D237 | P15b (informal long-tail) ports **pre_tool_call** approve/modify dialects + directive resolve (block>approve, modify merge) + **transform_api_error_classification** FailoverReason sanitize / message cap / skipped-valid warning (fixtures only; no invoke). |
 | D238 | P15c (informal long-tail) ports **shell hooks** config parse / response route / `_evaluate_result` over fixture diags + **ResolveBlockFromDirective** approval-fail typography (fixtures only; no spawn / no live gate). |
+| D239 | P15d (informal long-tail) ports shell-hook **payload field shaping** / serialize + **matcher compile/fullmatch** + consent-key helpers (ApprovedPairs / allowlist parse / effective accept) over fixtures (no spawn / no allowlist write / no prompt). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -648,3 +649,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   with fixture ApprovalGateResult (no request_tool_approval / no UI).
 - Evidence: `TestParseShellHooksConfigAndEntry`, `TestEvaluateShellHookResultAndResolveBlock`.
 - Next informal continues as **P15d** (not a formal PLAN stage).
+
+### D239 — P15d: shell-hook payload + matcher + consent-key helpers (2026-12-06)
+- Ported ShellPayloadFields / SerializeShellPayload (fixture cwd/profile/kanban;
+  top-level vs extra key split). No Path.cwd / profile lookup / spawn.
+- Ported CompileToolMatcher + MatchesTool (fullmatch; invalid → literal warning).
+- Ported ShellHookRegistrationKey, ShellHookEntryMatches, ApprovedPairs,
+  IsAllowlistedConsented, ResolveEffectiveAccept, ParseAllowlistFixture.
+  No allowlist write / no consent prompt / no flock.
+- Evidence: `TestShellPayloadFieldsAndSerialize`, `TestMatchesToolAndConsentKeys`.
+- Next informal continues as **P15e** (not a formal PLAN stage).
