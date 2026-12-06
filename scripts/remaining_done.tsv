@@ -165,3 +165,6 @@ Cron tick execution (fire jobs, advance schedule)	D-01-014: TickExec+WithJobsLoc
 tui onboarding.state	D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
 tui onboarding.set_run	D-08-009
 tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
+approvals	D-02-019: testdata/golden/oracle/approvals.json (TestApprovalsMatchOfficial; bare usage)
+approvals suggest	D-02-019: testdata/golden/oracle/approvals.json (missing DB + empty proposals path)
+approvals test	D-02-019: testdata/golden/oracle/approvals.json (allow/hardline-deny via DetectCommand; deny/allowlist/yolo gates)

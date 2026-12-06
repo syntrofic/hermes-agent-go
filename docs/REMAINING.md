@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 25 | 17 | 42 |
-| G1 | 107 | 98 | 205 |
+| G1 | 104 | 101 | 205 |
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 131 | 17 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **477** | **178** | **655** |
+| **All** | **474** | **181** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **195**. CLI leaves that still exit 70: **250**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -75,12 +75,12 @@ Official: `tools/*.py`. Verify: `tests/tools/`.
 
 ## G1 — Local state and config (needs: atomic config/file write, state.db writer, profile dirs)
 
-### `hermes approvals` (3 left of 3)
+### `hermes approvals` (0 left of 3)
 Official: `hermes_cli/subcommands/approvals.py`. Verify: `test_approvals_command.py`, `test_approvals_suggest.py`, `test_approvals_test.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes approvals`
-- [ ] `hermes approvals suggest`
-- [ ] `hermes approvals test`
+- [x] `hermes approvals` — D-02-019: testdata/golden/oracle/approvals.json (TestApprovalsMatchOfficial; bare usage)
+- [x] `hermes approvals suggest` — D-02-019: testdata/golden/oracle/approvals.json (missing DB + empty proposals path)
+- [x] `hermes approvals test` — D-02-019: testdata/golden/oracle/approvals.json (allow/hardline-deny via DetectCommand; deny/allowlist/yolo gates)
 
 ### `hermes backup` (1 left of 1)
 Official: `hermes_cli/subcommands/backup.py`, `hermes_cli/backup.py`. Verify: `test_backup.py`, `test_backup_all_profiles.py`, `test_backup_archive_perms.py`, `test_backup_cron_prompts_lock.py` (+11). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
