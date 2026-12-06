@@ -1,0 +1,472 @@
+[
+ {
+  "name": "state_logged_out_fixture",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {
+   "HERMES_DEV_BILLING_FIXTURE": "logged-out"
+  },
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "billing.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "logged_in": false,
+      "free_tier_account": false,
+      "free_tier_model": null,
+      "org_name": null,
+      "org_slug": null,
+      "role": null,
+      "is_admin": false,
+      "can_change_plan": false,
+      "can_charge": false,
+      "balance_usd": null,
+      "balance_display": "—",
+      "cli_billing_enabled": false,
+      "charge_presets": [],
+      "charge_presets_display": [],
+      "min_usd": null,
+      "max_usd": null,
+      "card": null,
+      "payment_method": null,
+      "monthly_cap": null,
+      "auto_reload": null,
+      "keep_going_on_credits": null,
+      "portal_url": null,
+      "error": null,
+      "usage": {
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "billing.state",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": true,
+      "logged_in": false,
+      "free_tier_account": false,
+      "free_tier_model": null,
+      "org_name": null,
+      "org_slug": null,
+      "role": null,
+      "is_admin": false,
+      "can_change_plan": false,
+      "can_charge": false,
+      "balance_usd": null,
+      "balance_display": "—",
+      "cli_billing_enabled": false,
+      "charge_presets": [],
+      "charge_presets_display": [],
+      "min_usd": null,
+      "max_usd": null,
+      "card": null,
+      "payment_method": null,
+      "monthly_cap": null,
+      "auto_reload": null,
+      "keep_going_on_credits": null,
+      "portal_url": null,
+      "error": null,
+      "usage": {
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "usage.bars"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": true,
+      "available": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subscription.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "ok": true,
+      "logged_in": false,
+      "is_admin": false,
+      "can_change_plan": false,
+      "org_name": null,
+      "org_id": null,
+      "role": null,
+      "context": "personal",
+      "current": null,
+      "tiers": [],
+      "portal_url": null,
+      "error": null,
+      "usage": {
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "state_card_fixture",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {
+   "HERMES_DEV_BILLING_FIXTURE": "card"
+  },
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "billing.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "logged_in": true,
+      "free_tier_account": false,
+      "free_tier_model": null,
+      "org_name": "Acme Inc",
+      "org_slug": "acme",
+      "role": "OWNER",
+      "is_admin": true,
+      "can_change_plan": true,
+      "can_charge": true,
+      "balance_usd": "3.40",
+      "balance_display": "$3.40",
+      "cli_billing_enabled": true,
+      "charge_presets": [
+       "10",
+       "25",
+       "50"
+      ],
+      "charge_presets_display": [
+       "$10",
+       "$25",
+       "$50"
+      ],
+      "min_usd": "5",
+      "max_usd": "500",
+      "card": {
+       "brand": "Visa",
+       "last4": "4242",
+       "masked": "Visa ····4242",
+       "display": "Visa ····4242",
+       "resolved_via": null
+      },
+      "payment_method": null,
+      "monthly_cap": null,
+      "auto_reload": null,
+      "keep_going_on_credits": null,
+      "portal_url": "https://portal.nousresearch.com/billing?topup=open",
+      "error": null,
+      "usage": {
+       "ok": true,
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "state_nocard_fixture",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {
+   "HERMES_DEV_BILLING_FIXTURE": "nocard"
+  },
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "billing.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "logged_in": true,
+      "free_tier_account": false,
+      "free_tier_model": null,
+      "org_name": "Acme Inc",
+      "org_slug": "acme",
+      "role": "OWNER",
+      "is_admin": true,
+      "can_change_plan": true,
+      "can_charge": true,
+      "balance_usd": "3.40",
+      "balance_display": "$3.40",
+      "cli_billing_enabled": true,
+      "charge_presets": [
+       "10",
+       "25",
+       "50"
+      ],
+      "charge_presets_display": [
+       "$10",
+       "$25",
+       "$50"
+      ],
+      "min_usd": "5",
+      "max_usd": "500",
+      "card": null,
+      "payment_method": null,
+      "monthly_cap": null,
+      "auto_reload": null,
+      "keep_going_on_credits": null,
+      "portal_url": "https://portal.nousresearch.com/billing?topup=open",
+      "error": null,
+      "usage": {
+       "ok": true,
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "state_empty_home_nofixture",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "billing.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "logged_in": false,
+      "free_tier_account": false,
+      "free_tier_model": null,
+      "org_name": null,
+      "org_slug": null,
+      "role": null,
+      "is_admin": false,
+      "can_change_plan": false,
+      "can_charge": false,
+      "balance_usd": null,
+      "balance_display": "—",
+      "cli_billing_enabled": false,
+      "charge_presets": [],
+      "charge_presets_display": [],
+      "min_usd": null,
+      "max_usd": null,
+      "card": null,
+      "payment_method": null,
+      "monthly_cap": null,
+      "auto_reload": null,
+      "keep_going_on_credits": null,
+      "portal_url": null,
+      "error": null,
+      "usage": {
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "usage.bars"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": true,
+      "available": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subscription.state"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": true,
+      "logged_in": false,
+      "is_admin": false,
+      "can_change_plan": false,
+      "org_name": null,
+      "org_id": null,
+      "role": null,
+      "context": "personal",
+      "current": null,
+      "tiers": [],
+      "portal_url": null,
+      "error": null,
+      "usage": {
+       "available": false
+      },
+      "plan_usage": null
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "invalid_writes",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {
+   "HERMES_DEV_BILLING_FIXTURE": "logged-out"
+  },
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "subscription.change",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "subscription_type_id or cancel is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "subscription.upgrade",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "subscription_type_id is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "billing.charge",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "amount_usd is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "billing.charge_status",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "ok": false,
+      "error": "invalid_charge_id",
+      "message": "charge_id is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "billing.auto_reload",
+     "params": {
+      "enabled": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "threshold and top_up_amount are required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "billing.keep_going_on_credits",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "ok": false,
+      "error": "invalid_request",
+      "message": "enabled (bool) is required"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
