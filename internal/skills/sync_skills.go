@@ -38,11 +38,13 @@ func SyncSkills(say func(string)) SyncResult {
 		quiet = false
 		out = sayWriter{say: say}
 	}
+	h := home.Dir()
 	r := bundled.Sync(bundled.Options{
-		Home:   home.Dir(),
-		Source: bundledSource(),
-		Quiet:  quiet,
-		Out:    out,
+		Home:          h,
+		Source:        bundledSource(),
+		Quiet:         quiet,
+		Out:           out,
+		ExternalIndex: buildExternalSkillIndex(h),
 	})
 	return SyncResult{
 		Copied:                       r.Copied,
@@ -160,3 +162,27 @@ func materializeEmbedded(name string, fsys fs.FS) string {
 
 // NoBundledSkillsMarker re-exports the profile opt-out marker for callers outside bundled.
 const NoBundledSkillsMarker = bundled.NoBundledSkillsMarker
+
+func buildExternalSkillIndex(hermesHome string) map[string]bool {
+	opts := LoadOptsFromConfig(ScanOpts{HermesHome: hermesHome})
+	out := map[string]bool{}
+	for _, r := range SearchRoots(opts) {
+		if r.Tier != TierExternal {
+			continue
+		}
+		_ = filepath.WalkDir(r.Dir, func(p string, d os.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return nil
+			}
+			if d.Name() != "SKILL.md" {
+				return nil
+			}
+			dir := filepath.Dir(p)
+			out[filepath.Base(dir)] = true
+			out[bundled.ReadSkillName(p, "")] = true
+			return nil
+		})
+	}
+	delete(out, "")
+	return out
+}
