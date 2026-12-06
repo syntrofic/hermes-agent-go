@@ -242,6 +242,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D232 | P14w (informal long-tail) ports **`AdmitPromptSectionText`** skip typography + event emit admission / depth+pending drop warnings (no callable exec / no dispatch). |
 | D233 | P14x (informal long-tail) ports **`HookCallbackKwargs`** signature narrowing + subscribe/remove fixture helpers / telemetry setdefault / emit qualify (no live callables / no dispatch). |
 | D234 | P14y (informal long-tail) ports pre_tool_call fail-closed **block directives** + held-stream transform selection / rewrite pick (fixtures only; no invoke). |
+| D235 | P14z (informal long-tail) ports **VALID_HOOKS** / unknown-hook warning + **pre_llm_call** context/block result-shape helpers (no invoke / no spill). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -609,3 +610,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   ShouldApplyHoldStream; SelectHeldTransformIDs; FirstHeldTransformRewrite;
   AsyncHookTimedOutWarning. No live hook invoke / no manager.
 - Evidence: `TestFailClosedBlockDirectives`, `TestHeldStreamSelectionAndRewrite`.
+
+### D235 — P14z: VALID_HOOKS + pre_llm_call result shapes (2026-12-06)
+- Ported ValidHooks (50), IsValidHookName, UnknownHookWarning,
+  PluginRegisteredDebug.
+- Ported InterpretPreLlmCallResult / CollectPreLlmCallEffects,
+  ParsePreLlmCallShellShape / ShellBlockMessage. No hook invoke, no spill.
+- Evidence: `TestValidHooksUnknownWarning`, `TestPreLlmCallResultShapes`.
+- Next informal continues as **P15a** (letter rollover; not a formal PLAN stage).
