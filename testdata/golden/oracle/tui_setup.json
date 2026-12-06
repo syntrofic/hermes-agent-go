@@ -1,0 +1,299 @@
+[
+ {
+  "name": "status_empty_home",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "setup.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "provider_configured": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.status",
+     "params": {
+      "profile": null
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "provider_configured": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.status",
+     "params": {
+      "profile": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "provider_configured": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.status",
+     "params": {
+      "profile": "missing-profile-xyz"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "ok": false,
+      "profile": "missing-profile-xyz",
+      "error": "Profile 'missing-profile-xyz' does not exist on this backend."
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.status",
+     "params": {
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for setup.status: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "status_with_key",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-key-for-setup\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "setup.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "provider_configured": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.status",
+     "params": {
+      "profile": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": false,
+      "profile": "missing",
+      "error": "Profile 'missing' does not exist on this backend."
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "runtime_check_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "setup.runtime_check"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": false,
+      "error": "Hermes is not connected to any AI provider yet. Run `hermes model` to pick one, type `/login` in chat, or add a key with `hermes auth add <provider>`. (Advanced: put an API key such as OPENROUTER_API_KEY in ~/.hermes/.env.)"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.runtime_check",
+     "params": {
+      "provider": "openai"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": true,
+      "provider": "custom",
+      "model": "z-ai/glm-5.3",
+      "source": "direct-alias",
+      "free_tier_route": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.runtime_check",
+     "params": {
+      "provider": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": false,
+      "error": "Hermes is not connected to any AI provider yet. Run `hermes model` to pick one, type `/login` in chat, or add a key with `hermes auth add <provider>`. (Advanced: put an API key such as OPENROUTER_API_KEY in ~/.hermes/.env.)"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.runtime_check",
+     "params": {
+      "profile": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "ok": false,
+      "profile": "nope",
+      "error": "Profile 'nope' does not exist on this backend."
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.runtime_check",
+     "params": {
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for setup.runtime_check: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "runtime_check_with_key",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-key-for-setup\n",
+   "config.yaml": "model:\n  provider: openai\n  default: gpt-4o-mini\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "setup.runtime_check"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "provider": "custom",
+      "model": "gpt-4o-mini",
+      "source": "direct-alias",
+      "free_tier_route": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.runtime_check",
+     "params": {
+      "provider": "openai"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": true,
+      "provider": "custom",
+      "model": "gpt-4o-mini",
+      "source": "direct-alias",
+      "free_tier_route": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "setup.runtime_check",
+     "params": {
+      "provider": "anthropic"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": false,
+      "error": "No Anthropic credentials found. Run 'hermes auth add anthropic' to sign in, or set ANTHROPIC_TOKEN / ANTHROPIC_API_KEY."
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
