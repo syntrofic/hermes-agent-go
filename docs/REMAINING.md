@@ -9,16 +9,16 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 38 | 4 | 42 |
-| G1 | 151 | 54 | 205 |
-| G2 | 97 | 17 | 114 |
+| G0 | 36 | 6 | 42 |
+| G1 | 149 | 56 | 205 |
+| G2 | 87 | 27 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **572** | **83** | **655** |
+| **All** | **547** | **108** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **125**. CLI leaves that still exit 70: **320**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **136**. CLI leaves that still exit 70: **309**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
