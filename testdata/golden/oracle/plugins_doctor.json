@@ -1,0 +1,177 @@
+[
+ {
+  "name": "doctor_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "doctor",
+     "<TMP>/nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin Doctor: <TMP>/nope\n  ERROR: Plugin '<TMP>/nope' was not found as a path or installed plugin id\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "doctor_ci_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "doctor",
+     "<TMP>/nope",
+     "--ci"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Plugin Doctor: <TMP>/nope\n  ERROR: Plugin '<TMP>/nope' was not found as a path or installed plugin id\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "doctor_cwd_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin Doctor: .\n  ERROR: <TMP> holds no plugin manifest (plugin.yaml, plugin.yml, plugin.json), and '.' \nis not an installed plugin id. Point Doctor at a plugin directory.\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "doctor_unknown_id",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "doctor",
+     "nosuchplug"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin Doctor: nosuchplug\n  ERROR: Plugin 'nosuchplug' was not found as a path or installed plugin id\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "doctor_yaml_only",
+  "files": {
+   "plugins/yamlonly/plugin.yaml": "name: yamlonly\nversion: 0.1.0\ndescription: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [
+   "hermes-plugin-doctor-[A-Za-z0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "doctor",
+     "yamlonly"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin Doctor: <HOME>/.hermes/plugins/yamlonly\n  ERROR: Plugin registration failed: No __init__.py in \n<HOME>/.hermes/cache/scratch/<SCRUB>/plugins/yamlonly\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "doctor_with_init",
+  "files": {
+   "plugins/docdemo/plugin.yaml": "name: docdemo\nversion: 0.1.0\ndescription: TESTONLY doctor\n",
+   "plugins/docdemo/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "doctor",
+     "docdemo"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Plugin Doctor: <HOME>/.hermes/plugins/docdemo\n  manifest: docdemo 0.1.0 (standalone)\n  OK: runtime discovery, manifest parsing, import, and registration passed\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]

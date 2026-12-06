@@ -148,3 +148,4 @@ kanban promote	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanb
 kanban reclaim	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 kanban reassign	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 kanban archive	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+plugins doctor	D-04-010: testdata/golden/oracle/plugins_doctor.json (TestPluginsDoctorMatchOfficial; static subset, no Python import)
