@@ -16,10 +16,10 @@ func TestOneshotOfficialOpenAIMissingKeyTypography(t *testing.T) {
 	}
 }
 
-func TestOneshotOpenAICodexOAuthStaysUnimplemented(t *testing.T) {
+func TestOneshotOpenAICodexRequiresLogin(t *testing.T) {
 	p9aHome(t)
 	code, so, se := run("--provider", "openai-codex", "-m", "gpt-5", "-z", "hi")
-	if code != 70 || !strings.Contains(se, "OAuth is deferred") {
+	if code != 70 || !strings.Contains(se, "Hermes is not logged into openai-codex.") {
 		t.Fatalf("exit %d stderr=%q stdout=%q", code, se, so)
 	}
 	if so != "" {
