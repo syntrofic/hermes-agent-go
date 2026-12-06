@@ -286,6 +286,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D276 | P16o (informal long-tail) ports deps-refresh refuses + autostash/publish decline typography (no install / stash / sync_venv). |
 | D277 | P16p (informal long-tail) ports capability consent typography + ScrubGitURL (no grant write / no TTY). |
 | D278 | P16q (informal long-tail) ports checkout-exact refuse typography + --ref SHA normalize (no clone / fetch / write). |
+| D279 | P16r (informal long-tail) ports hermes update_contract refuse typography + update CLI exit-70 (no stamp read / no receipt write / no apply). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1099,3 +1100,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestNormalizeExactRevision`, `TestCheckoutExactRefuseTypography`,
   `TestCloneFailureAndMetadataRefuse`, `TestPlanCheckoutExactVerify`.
 - Next informal continues as **P16r** (not a formal PLAN stage).
+
+### D279 — P16r: update_contract refuse typography + update CLI exit-70 (2026-12-06)
+- Ported UpdateRefusal shaping for commit-build / image-marker(-invalid) / steward /
+  Termux-source / detect-method refuses, RecommendedUpdateCommandForMethod,
+  StewardUpdateMessage, RefusalReceiptDetail, PlanUpdateAdmission (fixture-only;
+  no install-stamp read, no sealed-tree probe, no refusal receipt write, no apply).
+- Automated `hermes update` / `--check` / `--plan` / `--yes` / `--force` stay exit 70.
+- Evidence: `TestUpdateContractTypography`, `TestPlanUpdateAdmission`,
+  `TestHermesUpdateMutatorsStayExit70`.
+- Next informal continues as **P16s** (not a formal PLAN stage).
