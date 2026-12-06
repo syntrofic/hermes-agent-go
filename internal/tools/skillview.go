@@ -1,11 +1,14 @@
 package tools
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"unicode"
 
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
 
@@ -90,8 +93,9 @@ func skillFailLocate(err *skills.LocateError) string {
 }
 
 // SkillView loads a skill's SKILL.md or a contained linked file from the official
-// search roots (trusted project, local, create_dir, external_dirs). Plugin namespaces,
-// preprocess, and deps install stay deferred.
+// search roots (trusted project, local, create_dir, external_dirs). Qualified
+// "plugin:skill" names resolve via plugins.FindPluginSkillMD; unknown plugins fall
+// through to the category/skill tree. Preprocess and deps install stay deferred.
 func SkillView(args map[string]any, env Env) string {
 	name := strings.TrimSpace(argString(args, "name", ""))
 	if name == "" {
@@ -100,12 +104,25 @@ func SkillView(args map[string]any, env Env) string {
 	if err := skillLookupPathError(name); err != "" {
 		return skillFail(err, map[string]any{"hint": skillLookupHint})
 	}
+	localCategory := ""
 	if strings.Contains(name, ":") {
-		return skillFail("Plugin-qualified skill names (plugin:skill) are not implemented yet in hermes-agent-go.",
-			map[string]any{"hint": skillLookupHint})
+		served, fallthroughName := resolvePluginSkill(name, strings.TrimSpace(argString(args, "file_path", "")), env)
+		if served != "" {
+			return served
+		}
+		localCategory = fallthroughName
+		if localCategory != "" {
+			if err := skillLookupPathError(localCategory); err != "" {
+				return skillFail(err, map[string]any{"hint": skillLookupHint})
+			}
+		}
 	}
 	opts := scanOptsFromEnv(env)
-	loc, lerr := skills.Locate(opts, name, true)
+	locateName := name
+	if localCategory != "" {
+		locateName = localCategory
+	}
+	loc, lerr := skills.Locate(opts, locateName, true)
 	if lerr != nil {
 		return skillFailLocate(lerr)
 	}
@@ -433,4 +450,124 @@ func strOr(v, fallback string) string {
 		return fallback
 	}
 	return v
+}
+
+// resolvePluginSkill mirrors tools.skills_tool._resolve_plugin_skill.
+// Returns (json, "") when answered; ("", "ns/bare") to fall through; ("", "") on hard fail already encoded...
+// Actually hard fails return (json, "").
+func resolvePluginSkill(name, filePath string, env Env) (served string, localCategory string) {
+	namespace, bare := plugins.ParseQualifiedName(name)
+	if namespace == "plugin" && strings.Contains(bare, ":") {
+		name = bare
+		namespace, bare = plugins.ParseQualifiedName(name)
+	}
+	if !plugins.IsValidNamespace(namespace) {
+		return skillFail(fmt.Sprintf("Invalid namespace '%s' in '%s'. Namespaces must match [a-zA-Z0-9_-]+.", namespace, name), nil), ""
+	}
+	homeDir := env.HermesHome
+	if homeDir == "" {
+		homeDir = strings.TrimSpace(os.Getenv("HERMES_HOME"))
+	}
+	qualified := namespace + ":" + bare
+	md := plugins.FindPluginSkillMD(qualified, homeDir)
+	if md != "" {
+		return servePluginSkill(md, namespace, bare, filePath, env), ""
+	}
+	if plugins.PluginNamespaceExists(namespace, homeDir) {
+		avail := plugins.ListPluginSkillBares(namespace, homeDir)
+		availQ := make([]any, 0, len(avail))
+		for _, s := range avail {
+			availQ = append(availQ, namespace+":"+s)
+		}
+		return skillFail(fmt.Sprintf("Skill '%s' not found in plugin '%s'.", bare, namespace), map[string]any{
+			"available_skills": availQ,
+			"hint":             fmt.Sprintf("The '%s' plugin provides %d skill(s).", namespace, len(avail)),
+		}), ""
+	}
+	if bare != "" {
+		return "", namespace + "/" + bare
+	}
+	return "", ""
+}
+
+func servePluginSkill(skillMD, namespace, bare, filePath string, env Env) string {
+	qualified := namespace + ":" + bare
+	skillDir := filepath.Dir(skillMD)
+	content, err := os.ReadFile(skillMD)
+	if err != nil {
+		return skillFail(fmt.Sprintf("Failed to read skill '%s': %s", qualified, err.Error()), nil)
+	}
+	text := strings.TrimPrefix(string(content), "\ufeff")
+	front, _ := skills.ParseFrontmatter(text)
+	opts := scanOptsFromEnv(env)
+	if !skills.MatchesPlatform(skills.SkillPlatforms(front), opts.Platform) {
+		return skillFail(fmt.Sprintf("Skill '%s' is not supported on this platform.", qualified),
+			map[string]any{"readiness_status": skills.PlatformUnsupported})
+	}
+	if skills.IsDisabledName(opts, qualified) {
+		return skillFail(fmt.Sprintf("Skill '%s' is disabled.", qualified), nil)
+	}
+	if filePath != "" {
+		return serveSkillFile(skillDir, filePath, qualified)
+	}
+	desc := ""
+	if v, ok := front["description"]; ok && v != nil {
+		desc = strings.TrimSpace(fmt.Sprint(v))
+	}
+	if len(desc) > 1024 {
+		desc = desc[:1021] + "..."
+	}
+	siblings := plugins.ListPluginSkillBares(namespace, env.HermesHome)
+	banner := ""
+	var sibNames []string
+	for _, s := range siblings {
+		if s != bare {
+			sibNames = append(sibNames, s)
+		}
+	}
+	if len(sibNames) > 0 {
+		banner = fmt.Sprintf("[Bundle context: This skill is part of the '%s' plugin.\nSibling skills: %s.\nUse qualified form to invoke siblings (e.g. %s:%s).]\n\n",
+			namespace, strings.Join(sibNames, ", "), namespace, sibNames[0])
+	} else {
+		banner = fmt.Sprintf("[Bundle context: This skill is part of the '%s' plugin.]\n\n", namespace)
+	}
+	linked := pluginSkillLinkedFiles(skillDir)
+	res := map[string]any{
+		"success":          true,
+		"name":             qualified,
+		"content":          banner + text,
+		"description":      desc,
+		"linked_files":     linked,
+		"readiness_status": "available",
+		"skill_dir":        skillDir,
+	}
+	return officialJSON(res)
+}
+
+func pluginSkillLinkedFiles(skillRoot string) any {
+	groups := []string{"references", "templates", "assets", "scripts"}
+	linked := map[string][]string{}
+	for _, cat := range groups {
+		base := filepath.Join(skillRoot, cat)
+		var files []string
+		_ = filepath.Walk(base, func(p string, info os.FileInfo, err error) error {
+			if err != nil || info == nil || info.IsDir() {
+				return nil
+			}
+			rel, err := filepath.Rel(skillRoot, p)
+			if err != nil {
+				return nil
+			}
+			files = append(files, filepath.ToSlash(rel))
+			return nil
+		})
+		if len(files) > 0 {
+			sort.Strings(files)
+			linked[cat] = files
+		}
+	}
+	if len(linked) == 0 {
+		return nil
+	}
+	return linked
 }

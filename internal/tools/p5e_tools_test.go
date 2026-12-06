@@ -224,14 +224,15 @@ func TestSkillManageAtomicBatchAndDeleteSole(t *testing.T) {
 	}
 }
 
-func TestSkillManagePluginNameUnimplemented(t *testing.T) {
+func TestSkillManagePluginNameRejected(t *testing.T) {
 	env := p5env(t)
 	got := SkillManage(map[string]any{
 		"action": "create", "name": "demo:skill",
 		"content": validSkillMD("demo-skill", "Use when testing.", "Body."),
 	}, env)
-	if !strings.Contains(asMap(t, got)["error"].(string), "Plugin-qualified skill names") {
-		t.Fatalf("plugin typography: %s", got)
+	err, _ := asMap(t, got)["error"].(string)
+	if !strings.Contains(err, "Invalid skill name") {
+		t.Fatalf("colon name should fail validateSkillName: %s", got)
 	}
 }
 

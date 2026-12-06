@@ -506,9 +506,6 @@ func jsonUnmarshalLoose(s string, dest *map[string]any) error {
 
 func skillManageOne(action string, args map[string]any, env Env) string {
 	name := strings.TrimSpace(argString(args, "name", ""))
-	if strings.Contains(name, ":") {
-		return skillManageErr("Plugin-qualified skill names (plugin:skill) are not implemented yet in hermes-agent-go.", nil)
-	}
 	if err := opShapeError(action, args); err != "" {
 		return skillShapeErr(err)
 	}
