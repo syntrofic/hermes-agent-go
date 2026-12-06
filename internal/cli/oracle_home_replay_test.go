@@ -172,6 +172,27 @@ func oracleWatched(t *testing.T, hh, rel string) any {
 	return map[string]any{"text": string(b), "mode": mode}
 }
 
+// tmpMasked spells the case temp dir <TMP> inside watched values, as the recorder does.
+func tmpMasked(v any, tmp string) any {
+	switch x := v.(type) {
+	case string:
+		return strings.ReplaceAll(x, tmp, "<TMP>")
+	case []any:
+		out := make([]any, len(x))
+		for i, e := range x {
+			out[i] = tmpMasked(e, tmp)
+		}
+		return out
+	case map[string]any:
+		out := map[string]any{}
+		for k, e := range x {
+			out[strings.ReplaceAll(k, tmp, "<TMP>")] = tmpMasked(e, tmp)
+		}
+		return out
+	}
+	return v
+}
+
 func normJSON(v any) any {
 	b, _ := json.Marshal(v)
 	var out any
@@ -249,7 +270,12 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				for k, a := range st.Argv {
 					argv[k] = strings.ReplaceAll(a, "<TMP>", tmp)
 				}
+				// The recorder runs each official step with cwd=<TMP> (scripts/oracle_home_cases.py);
+				// cwd-sensitive commands (project-root discovery, relative output paths) need the same.
+				prevWD, _ := os.Getwd()
+				os.Chdir(tmp)
 				code, so, se := run(argv...)
+				os.Chdir(prevWD)
 				runStdin = prev
 				so = strings.ReplaceAll(strings.ReplaceAll(so, h, "<HOME>"), tmp, "<TMP>")
 				for _, pat := range tc.Scrub {
@@ -274,7 +300,7 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				for _, rel := range tc.Watch {
 					got[rel] = oracleWatched(t, hh, rel)
 				}
-				if g, w := normJSON(got), normJSON(st.Files); !reflect.DeepEqual(g, w) {
+				if g, w := tmpMasked(normJSON(got), tmp), normJSON(st.Files); !reflect.DeepEqual(g, w) {
 					t.Errorf("step %d %v files\n got: %v\nwant: %v", i, st.Argv, g, w)
 				}
 			}
