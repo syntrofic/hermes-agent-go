@@ -15,6 +15,11 @@ const DefaultClaimTTLSeconds = 15 * 60
 // ClaimTask is official claim_task: ready -> running. Returns the claimed task
 // or ok=false when the CAS lost / parents unfinished / missing.
 func ClaimTask(db *sql.DB, taskID string, ttlSeconds int, claimer string) (Task, bool, error) {
+	return ClaimTaskExpect(db, taskID, ttlSeconds, claimer, nil)
+}
+
+// ClaimTaskExpect is claim_task with optional expect_assignee CAS.
+func ClaimTaskExpect(db *sql.DB, taskID string, ttlSeconds int, claimer string, expectAssignee *string) (Task, bool, error) {
 	if ttlSeconds <= 0 {
 		ttlSeconds = resolveClaimTTL(0)
 	} else {
@@ -44,7 +49,7 @@ func ClaimTask(db *sql.DB, taskID string, ttlSeconds int, claimer string) (Task,
 	if err := reclaimDanglingRun(tx, taskID, []string{"ready"}, now, "invariant recovery on re-claim"); err != nil {
 		return Task{}, false, err
 	}
-	runID, err := claimAndOpenRun(tx, taskID, "ready", lock, expires, now, nil)
+	runID, err := claimAndOpenRun(tx, taskID, "ready", lock, expires, now, nil, expectAssignee)
 	if err != nil {
 		return Task{}, false, err
 	}
@@ -52,6 +57,42 @@ func ClaimTask(db *sql.DB, taskID string, ttlSeconds int, claimer string) (Task,
 		if err := tx.Commit(); err != nil {
 			return Task{}, false, err
 		}
+		return Task{}, false, nil
+	}
+	if err := tx.Commit(); err != nil {
+		return Task{}, false, err
+	}
+	t, ok := GetTask(db, taskID)
+	return t, ok, nil
+}
+
+// ClaimReviewTask is official claim_review_task.
+func ClaimReviewTask(db *sql.DB, taskID string, ttlSeconds int, claimer string, expectAssignee *string) (Task, bool, error) {
+	if ttlSeconds <= 0 {
+		ttlSeconds = resolveClaimTTL(0)
+	} else {
+		ttlSeconds = resolveClaimTTL(ttlSeconds)
+	}
+	now := nowUnix()
+	lock := claimer
+	if lock == "" {
+		lock = claimerID()
+	}
+	expires := now + int64(ttlSeconds)
+	tx, err := db.Begin()
+	if err != nil {
+		return Task{}, false, err
+	}
+	defer tx.Rollback()
+	if err := reclaimDanglingRun(tx, taskID, []string{"review"}, now, "invariant recovery on re-claim"); err != nil {
+		return Task{}, false, err
+	}
+	runID, err := claimAndOpenRun(tx, taskID, "review", lock, expires, now, nil, expectAssignee)
+	if err != nil {
+		return Task{}, false, err
+	}
+	if runID == nil {
+		_ = tx.Commit()
 		return Task{}, false, nil
 	}
 	if err := tx.Commit(); err != nil {
@@ -706,11 +747,16 @@ func parentsSatisfied(db execQuerier, taskID string) bool {
 	return err == sql.ErrNoRows
 }
 
-func claimAndOpenRun(tx *sql.Tx, taskID, sourceStatus, lock string, expires, now int64, eventExtra map[string]any) (*int64, error) {
-	res, err := tx.Exec(fmt.Sprintf(`UPDATE tasks SET status = 'running', claim_lock = ?, claim_expires = ?,
+func claimAndOpenRun(tx *sql.Tx, taskID, sourceStatus, lock string, expires, now int64, eventExtra map[string]any, expectAssignee *string) (*int64, error) {
+	q := fmt.Sprintf(`UPDATE tasks SET status = 'running', claim_lock = ?, claim_expires = ?,
 		started_at = COALESCE(started_at, ?)
-		WHERE id = ? AND status = '%s' AND claim_lock IS NULL`, sourceStatus),
-		lock, expires, now, taskID)
+		WHERE id = ? AND status = '%s' AND claim_lock IS NULL`, sourceStatus)
+	args := []any{lock, expires, now, taskID}
+	if expectAssignee != nil {
+		q += ` AND assignee IS NOT NULL AND assignee = ?`
+		args = append(args, *expectAssignee)
+	}
+	res, err := tx.Exec(q, args...)
 	if err != nil {
 		return nil, err
 	}
