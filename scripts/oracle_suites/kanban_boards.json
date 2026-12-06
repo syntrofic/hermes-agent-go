@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "name": "create_basic",
+      "watch": ["kanban/current", "kanban/boards", "sql:kanban/boards/alpha/kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "alpha"]},
+        {"argv": ["kanban", "boards", "list"]}
+      ]
+    },
+    {
+      "name": "create_flags_and_switch",
+      "watch": ["kanban/current", "kanban/boards"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "atm10-server", "--name", "ATM10", "--description", "prod board", "--icon", "A", "--color", "#8b5cf6", "--default-workdir", "/tmp/testonly-atm", "--switch"]},
+        {"argv": ["kanban", "boards", "show"]}
+      ]
+    },
+    {
+      "name": "create_already_exists",
+      "watch": ["kanban/boards"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "dup", "--name", "First"]},
+        {"argv": ["kanban", "boards", "create", "dup", "--name", "Second"]}
+      ]
+    },
+    {
+      "name": "create_default",
+      "watch": ["kanban/boards/default", "sql:kanban.db|SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "default"]}
+      ]
+    },
+    {
+      "name": "create_invalid_slug",
+      "stderr": true,
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "-nope"]}
+      ]
+    },
+    {
+      "name": "switch_missing",
+      "stderr": true,
+      "steps": [
+        {"argv": ["kanban", "boards", "switch", "missing"]}
+      ]
+    },
+    {
+      "name": "switch_use_alias_and_current",
+      "watch": ["kanban/current"],
+      "steps": [
+        {"argv": ["kanban", "boards", "new", "beta"]},
+        {"argv": ["kanban", "boards", "use", "beta"]},
+        {"argv": ["kanban", "boards", "current"]}
+      ]
+    },
+    {
+      "name": "rename_and_missing",
+      "stderr": true,
+      "watch": ["kanban/boards"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "gamma"]},
+        {"argv": ["kanban", "boards", "rename", "gamma", "Gamma Board"]},
+        {"argv": ["kanban", "boards", "list"]},
+        {"argv": ["kanban", "boards", "rename", "nope", "X"]}
+      ]
+    },
+    {
+      "name": "set_default_workdir",
+      "stderr": true,
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "delta"]},
+        {"argv": ["kanban", "boards", "set-default-workdir", "delta", "/tmp/testonly-delta"]},
+        {"argv": ["kanban", "boards", "set-default-workdir", "delta"]},
+        {"argv": ["kanban", "boards", "set-default-workdir", "delta", "/tmp/testonly-delta2"]},
+        {"argv": ["kanban", "boards", "set-default-workdir", "nope", "/tmp/x"]}
+      ]
+    },
+    {
+      "name": "rm_archive_and_switch_archived",
+      "stderr": true,
+      "scrub": ["boards/_archived/[a-z0-9_-]+-[0-9]+(?:-[0-9]+)?"],
+      "watch": ["kanban/current", "kanban/boards"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "gone", "--name", "My Board", "--switch"]},
+        {"argv": ["kanban", "boards", "rm", "gone"]},
+        {"argv": ["kanban", "boards", "list"]},
+        {"argv": ["kanban", "boards", "list", "--all"]},
+        {"argv": ["kanban", "boards", "switch", "gone"]}
+      ]
+    },
+    {
+      "name": "rm_delete_and_default_rejected",
+      "stderr": true,
+      "watch": ["kanban/boards"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "nuked"]},
+        {"argv": ["kanban", "boards", "delete", "nuked"]},
+        {"argv": ["kanban", "boards", "list", "--all"]},
+        {"argv": ["kanban", "boards", "rm", "default"]}
+      ]
+    },
+    {
+      "name": "create_after_archive",
+      "scrub": ["boards/_archived/[a-z0-9_-]+-[0-9]+(?:-[0-9]+)?"],
+      "watch": ["kanban/boards"],
+      "steps": [
+        {"argv": ["kanban", "boards", "create", "recycle"]},
+        {"argv": ["kanban", "boards", "rm", "recycle"]},
+        {"argv": ["kanban", "boards", "create", "recycle"]}
+      ]
+    }
+  ]
+}

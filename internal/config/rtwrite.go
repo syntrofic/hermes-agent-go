@@ -20,6 +20,18 @@ import (
 // author's indentation for untouched blocks. ok=false from the caller's view never happens;
 // unrecoverable shapes fall back to a fresh render of the affected subtree.
 func RoundTripMerge(src []byte, state *pyval.Map) ([]byte, error) {
+	return roundTripMerge(src, state, nil)
+}
+
+// RoundTripMergeFresh is RoundTripMerge where the values at the dotted *fresh* paths are new
+// Python objects rather than the loaded CommentedSeq/CommentedMap mutated in place: ruamel emits
+// a freshly assigned list or dict in block style, so a flow-style value there is re-rendered
+// (official PluginSelection._render assigns sorted() lists to plugins.enabled / plugins.disabled).
+func RoundTripMergeFresh(src []byte, state *pyval.Map, fresh ...string) ([]byte, error) {
+	return roundTripMerge(src, state, fresh)
+}
+
+func roundTripMerge(src []byte, state *pyval.Map, fresh []string) ([]byte, error) {
 	if strings.TrimSpace(string(src)) == "" {
 		return []byte(rtRenderDoc(state)), nil
 	}
@@ -49,6 +61,14 @@ func RoundTripMerge(src []byte, state *pyval.Map) ([]byte, error) {
 			w.edit(w.lineOff[i], w.lineOff[i+1], "")
 		}
 		break
+	}
+	for _, path := range fresh {
+		if v := rtLookup(root, strings.Split(path, ".")); v != nil {
+			if w.fresh == nil {
+				w.fresh = map[*yaml.Node]bool{}
+			}
+			w.fresh[v] = true
+		}
 	}
 	cur, _ := pyvalOf(root).(*pyval.Map)
 	if len(state.Keys) == 0 {
@@ -129,6 +149,24 @@ type rtw struct {
 	lines   []string
 	lineOff []int
 	edits   []rtEdit
+	fresh   map[*yaml.Node]bool // value nodes re-rendered in block style (RoundTripMergeFresh)
+}
+
+// rtLookup is the value node at *path* under mapping *n* (nil when absent).
+func rtLookup(n *yaml.Node, path []string) *yaml.Node {
+	for _, part := range path {
+		if n == nil || n.Kind != yaml.MappingNode {
+			return nil
+		}
+		var next *yaml.Node
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			if n.Content[i].Value == part {
+				next = n.Content[i+1]
+			}
+		}
+		n = next
+	}
+	return n
 }
 
 func newRTW(src string) *rtw {
@@ -513,6 +551,10 @@ func pyNum(v any) (float64, bool) {
 func (w *rtw) mergeItem(k, v *yaml.Node, cur, want any, entryEnd, keyIndent int) error {
 	wm, wantMap := want.(*pyval.Map)
 	wl, wantList := want.([]any)
+	if w.fresh[v] && isFlow(v) && (wantMap || wantList) && len(v.Content) > 0 && ((wantList && len(wl) > 0) || (wantMap && len(wm.Keys) > 0)) {
+		w.replaceValue(k, v, want, entryEnd, keyIndent)
+		return nil
+	}
 	switch {
 	case wantMap && v.Kind == yaml.MappingNode && len(v.Content) > 0 && !isFlow(v) && len(wm.Keys) > 0:
 		cm, _ := cur.(*pyval.Map)
