@@ -1,0 +1,199 @@
+[
+ {
+  "name": "finite_under",
+  "content_type": "application/json",
+  "content_length": null,
+  "limit": 10,
+  "chunks": [
+   "12345",
+   "678"
+  ],
+  "body": "12345678",
+  "error": null
+ },
+ {
+  "name": "finite_exact",
+  "content_type": "application/json",
+  "content_length": null,
+  "limit": 8,
+  "chunks": [
+   "1234",
+   "5678"
+  ],
+  "body": "12345678",
+  "error": null
+ },
+ {
+  "name": "finite_over",
+  "content_type": "application/json",
+  "content_length": null,
+  "limit": 8,
+  "chunks": [
+   "1234",
+   "56789"
+  ],
+  "body": "1234",
+  "error": "MCP HTTP response exceeds 8 bytes (from http://mcp.test/stream)"
+ },
+ {
+  "name": "declared_over",
+  "content_type": "application/json",
+  "content_length": "11",
+  "limit": 10,
+  "chunks": [
+   "0123456789A"
+  ],
+  "body": "",
+  "error": "MCP HTTP response declares Content-Length 11 > 10 bytes cap (from http://mcp.test/stream)"
+ },
+ {
+  "name": "declared_bad",
+  "content_type": "application/json",
+  "content_length": "abc",
+  "limit": 5,
+  "chunks": [
+   "123"
+  ],
+  "body": "123",
+  "error": null
+ },
+ {
+  "name": "sse_events_reset",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 12,
+  "chunks": [
+   "data: aaaa\n\n",
+   "data: bbbb\n\n",
+   "data: cccc\n\n"
+  ],
+  "body": "data: aaaa\n\ndata: bbbb\n\ndata: cccc\n\n",
+  "error": null
+ },
+ {
+  "name": "sse_event_over",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 12,
+  "chunks": [
+   "data: aaaaaaaaaaaa\n\n"
+  ],
+  "body": "",
+  "error": "MCP SSE event exceeds 12 bytes (from http://mcp.test/stream)"
+ },
+ {
+  "name": "sse_split_boundary",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 12,
+  "chunks": [
+   "data: aaaa\n",
+   "\ndata: bb",
+   "bb\n\n"
+  ],
+  "body": "data: aaaa\n\ndata: bbbb\n\n",
+  "error": null
+ },
+ {
+  "name": "sse_crlf",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 14,
+  "chunks": [
+   "data: aaaa\r\n\r\n",
+   "data: bbbb\r\n\r\n"
+  ],
+  "body": "data: aaaa\r\n\r\ndata: bbbb\r\n\r\n",
+  "error": null
+ },
+ {
+  "name": "sse_cr_only",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 12,
+  "chunks": [
+   "data: aaaa\r\r",
+   "data: bbbb\r\r"
+  ],
+  "body": "data: aaaa\r\rdata: bbbb\r\r",
+  "error": null
+ },
+ {
+  "name": "sse_crlf_not_boundary",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 10,
+  "chunks": [
+   "data: a\r\ndata: b\r\n"
+  ],
+  "body": "",
+  "error": "MCP SSE event exceeds 10 bytes (from http://mcp.test/stream)"
+ },
+ {
+  "name": "sse_mixed",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 12,
+  "chunks": [
+   "data: aa\n\r",
+   "data: bb\r\n\n"
+  ],
+  "body": "data: aa\n\rdata: bb\r\n\n",
+  "error": null
+ },
+ {
+  "name": "sse_long_partial",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 10,
+  "chunks": [
+   "data: 1234",
+   "5"
+  ],
+  "body": "data: 1234",
+  "error": "MCP SSE event exceeds 10 bytes (from http://mcp.test/stream)"
+ },
+ {
+  "name": "sse_keepalives",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 6,
+  "chunks": [
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n",
+   ":k\n\n"
+  ],
+  "body": ":k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n:k\n\n",
+  "error": null
+ },
+ {
+  "name": "sse_tail_straddle",
+  "content_type": "text/event-stream",
+  "content_length": null,
+  "limit": 9,
+  "chunks": [
+   "data: x\r",
+   "\n",
+   "\r\ndata: y\n\n"
+  ],
+  "body": "data: x\r\n",
+  "error": "MCP SSE event exceeds 9 bytes (from http://mcp.test/stream)"
+ }
+]

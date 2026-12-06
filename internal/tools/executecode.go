@@ -2,6 +2,7 @@ package tools
 
 import (
 	"bytes"
+	"github.com/syntrofic/hermes-agent-go/internal/redact"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -190,7 +191,7 @@ func ExecuteCode(args map[string]any, env Env) string {
 		}
 		outText += stderr.String()
 	}
-	outText = redactSensitiveText(outText, false)
+	outText = redact.CodeOutput(outText, false)
 	clipped, meta := truncateExecuteStdout(outText)
 	_ = reset
 
@@ -234,7 +235,7 @@ func ExecuteCode(args map[string]any, env Env) string {
 		"kernel":           map[string]any{"mode": "ephemeral", "reused": false, "execution_count": 1, "state_reset": reset},
 	}
 	if errMsg != "" && status == "error" {
-		body["error"] = redactSensitiveText(errMsg, false)
+		body["error"] = redact.CodeOutput(errMsg, false)
 	}
 	for k, v := range meta {
 		body[k] = v

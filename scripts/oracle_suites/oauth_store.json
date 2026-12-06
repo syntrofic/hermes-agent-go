@@ -1,0 +1,91 @@
+[
+ {"name": "empty_then_save", "ops": [
+   {"op": "load"},
+   {"op": "save_active_provider_state", "provider": "nous", "state": {"access_token": "TESTONLY-at", "refresh_token": "TESTONLY-rt", "expires_at": "2030-01-01T00:00:00Z", "ünïcode": "é"}},
+   {"op": "load"},
+   {"op": "provider_state", "provider": "nous"},
+   {"op": "provider_state", "provider": "xai-oauth"}]},
+ {"name": "corrupt_preserved", "files": {".hermes/auth.json": "{not json"}, "ops": [
+   {"op": "load"}, {"op": "mark_active_if_unset", "provider": "anthropic"}, {"op": "mark_active_if_unset", "provider": "nous"}, {"op": "load"}]},
+ {"name": "bom_and_floats", "files": {".hermes/auth.json": "\ufeff{\"version\": 1, \"providers\": {\"x\": {\"n\": 1.5, \"big\": 12345678901234567890, \"e\": 1e-07, \"nul\": null, \"t\": true}}, \"active_provider\": \"x\"}"}, "ops": [
+   {"op": "load"}, {"op": "deactivate"}, {"op": "load"}]},
+ {"name": "legacy_systems", "files": {".hermes/auth.json": {"systems": {"nous_portal": {"access_token": "TESTONLY-legacy"}}}}, "ops": [{"op": "load"}, {"op": "mark_active_if_unset", "provider": "anthropic"}]},
+ {"name": "legacy_systems_empty", "files": {".hermes/auth.json": {"systems": {"other": {}}}}, "ops": [{"op": "load"}]},
+ {"name": "not_a_store", "files": {".hermes/auth.json": {"foo": 1}}, "ops": [{"op": "load"}]},
+ {"name": "pool_only_store", "files": {".hermes/auth.json": {"credential_pool": {"openrouter": []}, "providers": "bad"}}, "ops": [{"op": "load"}, {"op": "mark_active_if_unset", "provider": "openrouter"}]},
+ {"name": "list_top_level", "files": {".hermes/auth.json": "[1, 2]"}, "ops": [{"op": "load"}]},
+ {"name": "stale_nous_portal", "files": {".hermes/auth.json": {"version": 1, "providers": {"nous": {"portal_base_url": "https://api.nousresearch.com/", "access_token": "TESTONLY-n"}}}}, "ops": [
+   {"op": "load"}, {"op": "provider_state", "provider": "nous"}, {"op": "mark_active_if_unset", "provider": "nous"}]},
+ {"name": "pool_concurrent_merge_back", "files": {".hermes/auth.json": {"version": 1, "providers": {}, "credential_pool": {"openrouter": [
+     {"id": "aaa111", "label": "one", "source": "manual", "access_token": "TESTONLY-1", "priority": 0},
+     {"id": "bbb222", "label": "two", "source": "manual", "access_token": "TESTONLY-2", "priority": 1},
+     {"label": "noid", "source": "manual"}]}}}, "ops": [
+   {"op": "write_pool", "provider": "openrouter", "entries": [{"id": "aaa111", "label": "one-renamed", "source": "manual", "access_token": "TESTONLY-1", "priority": 0}]},
+   {"op": "read_pool", "provider": "openrouter"},
+   {"op": "write_pool", "provider": "openrouter", "entries": [{"id": "ccc333", "source": "manual:x", "access_token": "TESTONLY-3"}, "junk"], "removed_ids": ["bbb222", "aaa111"]},
+   {"op": "read_pool"}]},
+ {"name": "pool_borrowed_sanitized", "ops": [
+   {"op": "write_pool", "provider": "openrouter", "entries": [
+     {"id": "e1", "source": "env:OPENROUTER_API_KEY", "access_token": "TESTONLY-envkey", "api_key": "TESTONLY-envkey", "label": "env", "secret_fingerprint": "sha256:old", "token_type": "bearer", "fooApiKey": "TESTONLY-camel", "x.refresh-token": "TESTONLY-dot", "meta_key": "TESTONLY-k", "keyring": "keep"},
+     {"id": "e2", "source": "", "access_token": "TESTONLY-blank"},
+     {"id": "e3", "source": "claude_code", "refresh_token": "", "token": "", "secret_fingerprint": "sha256:keepme"}]},
+   {"op": "write_pool", "provider": "nous", "entries": [{"id": "n1", "source": "device_code", "access_token": "TESTONLY-owned", "agent_key": "TESTONLY-ak"}]},
+   {"op": "write_pool", "provider": "anthropic", "entries": [{"id": "a1", "source": "hermes_pkce", "access_token": "TESTONLY-owned"}, {"id": "a2", "source": "claude_code", "access_token": "TESTONLY-borrowed", "expires_at_ms": 1}]}]},
+ {"name": "pool_generation_merge", "files": {".hermes/auth.json": {"version": 1, "providers": {}, "credential_pool": {"nous": [
+     {"id": "g1", "source": "device_code", "access_token": "TESTONLY-A2", "refresh_token": "TESTONLY-R2", "expires_at": "2031-01-01T00:00:00+00:00", "scope": "new", "last_status": "ok", "last_status_at": null},
+     {"id": "g2", "source": "device_code", "access_token": "TESTONLY-B2", "refresh_token": "TESTONLY-S2", "last_status": "exhausted", "last_status_at": 1000, "last_error_code": 429},
+     {"id": "g3", "source": "device_code", "access_token": "TESTONLY-C2", "refresh_token": "TESTONLY-T2"}]}}}, "ops": [
+   {"op": "write_pool", "provider": "nous", "entries": [
+     {"id": "g1", "source": "device_code", "access_token": "TESTONLY-A1", "refresh_token": "TESTONLY-R1", "expires_in": 5, "last_status": "dead", "last_status_at": 2000, "failure_reason": "auth", "last_error_code": 401, "label": "mem"},
+     {"id": "g2", "source": "device_code", "access_token": "TESTONLY-B1", "refresh_token": "TESTONLY-S1", "last_status": "dead", "last_status_at": 3000},
+     {"id": "g3", "source": "device_code", "access_token": "TESTONLY-C1", "refresh_token": "TESTONLY-T1", "obtained_at": "x"}],
+    "token_bases": {"g1": ["TESTONLY-A1", "TESTONLY-R1"], "g2": ["TESTONLY-B1", "TESTONLY-S1"], "g3": ["TESTONLY-C2", "TESTONLY-T2"]},
+    "status_cleared_ids": ["g2"]}]},
+ {"name": "pool_cooldown_merge", "files": {".hermes/auth.json": {"version": 1, "providers": {}, "credential_pool": {"openrouter": [
+     {"id": "c1", "source": "manual", "access_token": "TESTONLY-k1", "last_status": "exhausted", "last_status_at": "2030-01-01T00:00:00+00:00", "last_error_code": 429, "last_error_reset_at": 4102444800, "model_cooldowns": {"m1": 4102444800, "m2": 10}},
+     {"id": "c2", "source": "manual", "access_token": "TESTONLY-k2", "last_status": "exhausted", "last_status_at": 1500, "last_error_code": 429},
+     {"id": "c3", "source": "manual", "access_token": "TESTONLY-k3", "last_status": "dead", "last_status_at": 5000},
+     {"id": "c4", "source": "manual", "access_token": "TESTONLY-k4old", "last_status": "dead", "last_status_at": 5000},
+     {"id": "c5", "source": "manual", "access_token": "TESTONLY-k5", "status_cleared_at": 9999999999, "last_status": "ok"},
+     {"id": "c6", "source": "manual", "access_token": "TESTONLY-k6", "last_status": "exhausted", "last_status_at": 4102444000, "last_error_code": 402, "failure_reason": "billing"}]}}}, "ops": [
+   {"op": "write_pool", "provider": "openrouter", "entries": [
+     {"id": "c1", "source": "manual", "access_token": "TESTONLY-k1", "last_status": "ok", "model_cooldowns": {"m2": 20, "m3": 30, "bad": "x"}},
+     {"id": "c2", "source": "manual", "access_token": "TESTONLY-k2", "last_status": "ok", "last_status_at": 1000},
+     {"id": "c3", "source": "manual", "access_token": "TESTONLY-k3", "last_status": "ok", "last_status_at": 6000},
+     {"id": "c4", "source": "manual", "access_token": "TESTONLY-k4new", "last_status": "ok"},
+     {"id": "c5", "source": "manual", "access_token": "TESTONLY-k5", "last_status": "exhausted", "last_status_at": 100, "last_error_code": 429},
+     {"id": "c6", "source": "manual", "access_token": "TESTONLY-k6", "last_status": "ok", "last_status_at": "2001-01-01T00:00:00"}]},
+   {"op": "write_pool", "provider": "openrouter", "entries": [
+     {"id": "c1", "source": "manual", "access_token": "TESTONLY-k1", "last_status": "ok"}], "status_cleared_ids": ["c1"], "removed_ids": ["c2", "c3", "c4", "c5", "c6"]}]},
+ {"name": "suppression", "files": {".hermes/auth.json": {"version": 1, "providers": {}, "suppressed_sources": {"legacy": {"env:A": true, "env:B": 1}}}}, "ops": [
+   {"op": "suppress", "provider": "openrouter", "source": "env:OPENROUTER_API_KEY"},
+   {"op": "suppress", "provider": "openrouter", "source": "env:OPENROUTER_API_KEY"},
+   {"op": "suppress", "provider": "legacy", "source": "env:C"},
+   {"op": "is_suppressed", "provider": "openrouter", "source": "env:OPENROUTER_API_KEY"},
+   {"op": "is_suppressed", "provider": "x", "source": "y"},
+   {"op": "suppressed", "provider": "legacy"},
+   {"op": "unsuppress", "provider": "openrouter", "source": "nope"},
+   {"op": "unsuppress", "provider": "openrouter", "source": "env:OPENROUTER_API_KEY"},
+   {"op": "unsuppress", "provider": "legacy", "source": "env:A"},
+   {"op": "unsuppress", "provider": "legacy", "source": "env:B"},
+   {"op": "unsuppress", "provider": "legacy", "source": "env:C"},
+   {"op": "load"}]},
+ {"name": "clear_and_deactivate", "files": {".hermes/auth.json": {"version": 1, "active_provider": "nous", "providers": {"nous": {"access_token": "TESTONLY-n"}, "anthropic": {"a": 1}}, "credential_pool": {"nous": [{"id": "x"}]}}}, "ops": [
+   {"op": "clear", "provider": "missing"}, {"op": "clear"}, {"op": "clear"}, {"op": "clear", "provider": "anthropic"}, {"op": "load"}]},
+ {"name": "profile_global_fallback", "profile": "work", "files": {
+   ".hermes/auth.json": {"version": 1, "active_provider": "nous", "providers": {"nous": {"access_token": "TESTONLY-g", "refresh_token": "TESTONLY-gr"}}, "credential_pool": {"openrouter": [{"id": "go1", "source": "manual", "access_token": "TESTONLY-go"}], "anthropic": [{"id": "ga1"}], "empty": []}},
+   ".hermes/profiles/work/auth.json": {"version": 1, "providers": {}, "credential_pool": {"anthropic": [{"id": "pa1", "source": "manual"}], "zai": []}}}, "ops": [
+   {"op": "provider_state", "provider": "nous"},
+   {"op": "read_pool", "provider": "openrouter"},
+   {"op": "read_pool", "provider": "anthropic"},
+   {"op": "read_pool", "provider": "zai"},
+   {"op": "read_pool"},
+   {"op": "refresh_write", "provider": "nous", "update": {"access_token": "TESTONLY-g2", "refresh_token": "TESTONLY-gr2"}},
+   {"op": "provider_state", "provider": "nous"},
+   {"op": "refresh_write", "provider": "anthropic", "update": {"access_token": "TESTONLY-new"}},
+   {"op": "save_active_provider_state", "provider": "nous", "state": {"access_token": "TESTONLY-own"}},
+   {"op": "refresh_write", "provider": "nous", "update": {"refresh_token": "TESTONLY-own-r"}},
+   {"op": "provider_state", "provider": "nous"}]},
+ {"name": "profile_corrupt_global_ignored", "profile": "p2", "files": {".hermes/auth.json": "{{{"}, "ops": [
+   {"op": "provider_state", "provider": "nous"}, {"op": "read_pool"}, {"op": "load"}]}
+]
