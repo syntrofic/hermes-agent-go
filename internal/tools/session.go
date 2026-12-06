@@ -16,6 +16,7 @@ type SessionState struct {
 	dedup        map[dedupKey]dedupRec
 	searchCounts map[string]int
 	procs        map[string]*bgProc
+	Todos        *TodoStore
 }
 
 type fileBaseline struct {

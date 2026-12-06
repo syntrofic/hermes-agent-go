@@ -781,7 +781,7 @@ func claimAndOpenRun(tx *sql.Tx, taskID, sourceStatus, lock string, expires, now
 	if _, err := tx.Exec(`UPDATE tasks SET current_run_id = ? WHERE id = ?`, id, taskID); err != nil {
 		return nil, err
 	}
-	payload := map[string]any{"lock": lock, "expires": expires, "run_id": id}
+	payload := map[string]any{"lock": lock, "expires": expires, "run_id": id, "source_status": sourceStatus}
 	for k, v := range eventExtra {
 		payload[k] = v
 	}

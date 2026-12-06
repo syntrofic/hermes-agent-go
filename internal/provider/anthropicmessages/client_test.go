@@ -167,10 +167,26 @@ func TestMissingKeyIsNotSentAsOAuth(t *testing.T) {
 	if !IsOAuthToken("sk-ant-oat-TESTONLY") || IsOAuthToken("sk-ant-api-TESTONLY") {
 		t.Fatal("oauth detector mismatch")
 	}
-	c := &Client{BaseURL: "http://127.0.0.1:1", APIKey: "sk-ant-oat-TESTONLY"}
-	_, err := c.Complete(context.Background(), chatcompletions.NewOneshotRequest("claude-haiku-4-5", "S", "u", "medium", nil))
-	if err == nil || !strings.Contains(err.Error(), "OAuth is deferred") {
-		t.Fatalf("err %v", err)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer sk-ant-oat-TESTONLY" {
+			t.Errorf("auth=%q", r.Header.Get("Authorization"))
+		}
+		if r.Header.Get("x-api-key") != "" {
+			t.Errorf("x-api-key must not be set for OAuth")
+		}
+		w.Header().Set("Content-Type", "text/event-stream")
+		_, _ = io.WriteString(w, "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"role\":\"assistant\",\"content\":[]}}\n\n")
+		_, _ = io.WriteString(w, "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n")
+		_, _ = io.WriteString(w, "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"OAUTH_OK\"}}\n\n")
+		_, _ = io.WriteString(w, "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n")
+		_, _ = io.WriteString(w, "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"}}\n\n")
+		_, _ = io.WriteString(w, "event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n")
+	}))
+	defer srv.Close()
+	c := &Client{BaseURL: srv.URL, APIKey: "sk-ant-oat-TESTONLY"}
+	got, err := c.Complete(context.Background(), chatcompletions.NewOneshotRequest("claude-haiku-4-5", "S", "u", "medium", nil))
+	if err != nil || got.Content != "OAUTH_OK" {
+		t.Fatalf("got %+v err %v", got, err)
 	}
 }
 

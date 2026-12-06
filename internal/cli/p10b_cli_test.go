@@ -217,7 +217,10 @@ func TestServeCLILoopbackHealthIdentityStatus(t *testing.T) {
 func TestNonLoopbackServeRefusedDoesNotListen(t *testing.T) {
 	p9aHome(t)
 	code, so, se := run("serve", "--host", "0.0.0.0", "--port", "0")
-	if code != 70 || so != "" || !strings.Contains(se, "non-loopback --host is not implemented yet") {
+	if code != 1 || so != "" {
 		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
+	}
+	if !strings.Contains(se, "non-loopback") || !strings.Contains(se, "auth provider") {
+		t.Fatalf("stderr %q", se)
 	}
 }
