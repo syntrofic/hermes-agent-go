@@ -1,0 +1,122 @@
+[
+ {
+  "name": "catalog_repin_already_at_pin",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9a-f]{40}",
+   "[0-9a-f]{8}"
+  ],
+  "setup": [
+   "set -e\nrm -rf <TMP>/psrc <TMP>/repinplug.git\nmkdir -p <TMP>/psrc\nprintf '%s\\n' 'name: repinplug' 'version: 0.1.0' 'description: TESTONLY' > <TMP>/psrc/plugin.yaml\nprintf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py\ngit -C <TMP>/psrc init -q\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c1\ngit clone -q --bare <TMP>/psrc <TMP>/repinplug.git\nSHA=$(git -C <TMP>/psrc rev-parse HEAD)\nmkdir -p plugins cache\ngit clone -q <TMP>/repinplug.git plugins/repinplug\ngit -C plugins/repinplug checkout -q \"$SHA\"\nhermes plugins list >/dev/null 2>&1 || true\npython3 - <<'PY'\nimport json, os, subprocess\nsha=subprocess.check_output(['git','-C','plugins/repinplug','rev-parse','HEAD'], text=True).strip()\nmeta={'repinplug':{'pinned':True,'revision':sha,'source':'https://github.com/TESTONLY/repinplug.git','catalog':{'name':'repinplug','repo':'https://github.com/TESTONLY/repinplug.git','tier':'community','pin':sha,'sha':sha}}}\nopen('plugins/.install-metadata.json','w').write(json.dumps(meta)+'\\n')\nopen('cache/plugin-catalog.json','w').write(json.dumps({'entries':[{'name':'repinplug','repo':'https://github.com/TESTONLY/repinplug.git','sha':sha,'tier':'community','category':'tools','description':'T','maintainer':'T'}],'removed':[],'generated_at':'2026-01-01T00:00:00+00:00'})+'\\n')\nPY"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "update",
+     "repinplug"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 0,
+    "stdout": "Checking catalog pin for repinplug...\n✓ Plugin repinplug is already at catalog pin <SCRUB>.\n",
+    "files": {
+     "plugins/.install-metadata.json": {
+      "text": "{\"repinplug\": {\"pinned\": true, \"revision\": \"819869b2f8da6c4e577f4b17d81d4f5b7bb98c0a\", \"source\": \"https://github.com/TESTONLY/repinplug.git\", \"catalog\": {\"name\": \"repinplug\", \"repo\": \"https://github.com/TESTONLY/repinplug.git\", \"tier\": \"community\", \"pin\": \"819869b2f8da6c4e577f4b17d81d4f5b7bb98c0a\", \"sha\": \"819869b2f8da6c4e577f4b17d81d4f5b7bb98c0a\"}}}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "catalog_repin_missing_entry",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9a-f]{40}",
+   "[0-9a-f]{8}"
+  ],
+  "setup": [
+   "set -e\nrm -rf <TMP>/psrc <TMP>/repinplug.git\nmkdir -p <TMP>/psrc\nprintf '%s\\n' 'name: repinplug' 'version: 0.1.0' 'description: TESTONLY' > <TMP>/psrc/plugin.yaml\nprintf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py\ngit -C <TMP>/psrc init -q\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c1\ngit clone -q --bare <TMP>/psrc <TMP>/repinplug.git\nmkdir -p plugins cache\ngit clone -q <TMP>/repinplug.git plugins/repinplug\nhermes plugins list >/dev/null 2>&1 || true\npython3 - <<'PY'\nimport json, subprocess\nsha=subprocess.check_output(['git','-C','plugins/repinplug','rev-parse','HEAD'], text=True).strip()\nmeta={'repinplug':{'pinned':True,'revision':sha,'source':'https://github.com/TESTONLY/repinplug.git','catalog':{'name':'repinplug','repo':'https://github.com/TESTONLY/repinplug.git','tier':'community','pin':sha,'sha':sha}}}\nopen('plugins/.install-metadata.json','w').write(json.dumps(meta)+'\\n')\nopen('cache/plugin-catalog.json','w').write(json.dumps({'entries':[{'name':'otherplug','repo':'https://github.com/TESTONLY/other.git','sha':'a'*40,'tier':'community','category':'tools','description':'x','maintainer':'T'}],'removed':[],'generated_at':'2026-01-01T00:00:00+00:00'})+'\\n')\nPY"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "update",
+     "repinplug"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 1,
+    "stdout": "Checking catalog pin for repinplug...\nError: Plugin 'repinplug' is no longer in the catalog — it may have been removed. See `hermes \nplugins info` and the removed blocklist.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "catalog_repin_held_hermes",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[0-9a-f]{40}",
+   "[0-9a-f]{8}"
+  ],
+  "setup": [
+   "set -e\nrm -rf <TMP>/psrc <TMP>/repinplug.git\nmkdir -p <TMP>/psrc\nprintf '%s\\n' 'name: repinplug' 'version: 0.1.0' 'description: TESTONLY' > <TMP>/psrc/plugin.yaml\nprintf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py\ngit -C <TMP>/psrc init -q\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c1\nOLD=$(git -C <TMP>/psrc rev-parse HEAD)\nprintf '%s\\n' 'name: repinplug' 'version: 0.2.0' 'description: TESTONLY v2' > <TMP>/psrc/plugin.yaml\ngit -C <TMP>/psrc add -A\nGIT_AUTHOR_DATE=2020-01-02T00:00:00Z GIT_COMMITTER_DATE=2020-01-02T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=t@example.invalid git -C <TMP>/psrc commit -q -m c2\nNEW=$(git -C <TMP>/psrc rev-parse HEAD)\ngit clone -q --bare <TMP>/psrc <TMP>/repinplug.git\nmkdir -p plugins cache\ngit clone -q <TMP>/repinplug.git plugins/repinplug\ngit -C plugins/repinplug checkout -q \"$OLD\"\nhermes plugins list >/dev/null 2>&1 || true\npython3 -c \"import json; old='$OLD'; new='$NEW'; meta={'repinplug':{'pinned':True,'revision':old,'source':'https://github.com/TESTONLY/repinplug.git','catalog':{'name':'repinplug','repo':'https://github.com/TESTONLY/repinplug.git','tier':'community','pin':old,'sha':old}}}; open('plugins/.install-metadata.json','w').write(json.dumps(meta)+chr(10)); open('cache/plugin-catalog.json','w').write(json.dumps({'entries':[{'name':'repinplug','repo':'https://github.com/TESTONLY/repinplug.git','sha':new,'tier':'community','category':'tools','description':'T','maintainer':'T','requires_hermes':'>=99.0.0'}],'removed':[],'generated_at':'2026-01-01T00:00:00+00:00'})+chr(10))\""
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "update",
+     "repinplug"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "NO_PROXY": "",
+     "no_proxy": ""
+    },
+    "exit": 1,
+    "stdout": "Checking catalog pin for repinplug...\nError: Update of repinplug to <SCRUB> not applied: repinplug needs Hermes >=99.0.0; this is 0.23.6.\nrepinplug stays at <SCRUB>; the update is available after you update Hermes (`hermes update`).\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]
