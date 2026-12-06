@@ -22,7 +22,6 @@ func WriteInstallMetadata(home string, meta InstallMetadata) error {
 	if err != nil {
 		return err
 	}
-	return durableWrite(path, data)
 	// Official _write_install_metadata → atomic_write_text with no mode:
 	// a NEW sidecar gets default_new_file_mode() (0666 & ~umask, typically 0644);
 	// an EXISTING sidecar keeps mkstemp's 0600 (mode=None + path.exists).
