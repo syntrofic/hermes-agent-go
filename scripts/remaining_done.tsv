@@ -165,3 +165,5 @@ Cron tick execution (fire jobs, advance schedule)	D-01-014: TickExec+WithJobsLoc
 tui onboarding.state	D-08-009: oracle/tui_onboarding.json (TestOracleTUIOnboarding)
 tui onboarding.set_run	D-08-009
 tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
+acp session/set_model	D-07-003: TestSetModelConfiguredAndRejectsUnknown, TestSetModelBusyAndMissingSession, TestSetModelLiveCatalogHTTPTest, TestSetModelLiveCatalogInjectedFetch (live /v1/models via httpx + httpxtest)
+acp session/set_model live model catalog	D-07-003: TestSetModelLiveCatalogHTTPTest, TestFetchProviderModelsHTTPParsesListing (httpx GET /models)
