@@ -89,8 +89,8 @@ func TestCallMockChatCompletions(t *testing.T) {
 	client := &chatcompletions.Client{BaseURL: srv.URL, APIKey: "TESTONLY-aux-key"}
 	got, err := auxclient.Call(context.Background(), auxclient.CallOpts{
 		ResolveOpts: auxclient.ResolveOpts{
-			Task: "profile_describer",
-			Main: &main,
+			Task:      "profile_describer",
+			Main:      &main,
 			TaskBlock: &auxclient.TaskBlock{Provider: "auto", Model: "mock-aux", TimeoutSec: 5},
 		},
 		User:   "describe this profile in one sentence",
@@ -120,6 +120,9 @@ func TestDialAPIModes(t *testing.T) {
 		}
 	}
 	if auxclient.Dial(provider.Runtime{APIMode: "bedrock"}) != nil {
-		t.Fatal("bedrock should not dial yet")
+		t.Fatal("short name bedrock should not dial")
+	}
+	if auxclient.Dial(provider.Runtime{APIMode: provider.APIModeBedrock}) == nil {
+		t.Fatal("bedrock_converse should dial")
 	}
 }
