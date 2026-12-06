@@ -57,3 +57,4 @@ pairing approve	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchO
 pairing clear-pending	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing list	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+acp --setup-browser	D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp

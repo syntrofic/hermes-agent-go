@@ -10,13 +10,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 150 | 54 | 204 |
+| G1 | 150 | 55 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **591** | **63** | **654** |
+| **All** | **591** | **64** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (15 left of 15)
+### Partial flags that still exit 70 on registered handlers (15 left of 16)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -395,9 +395,10 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes gateway status --full`
 - [ ] partial `hermes gateway status --system`
 - [ ] partial `hermes acp --setup`
-- [ ] partial `hermes acp --setup-browser`
+- [x] partial `hermes acp --setup-browser`
 - [ ] partial `hermes profile describe --auto`
 - [ ] partial `hermes profile export (full force-redaction pipeline)`
+- [ ] partial `acp session/set_model live model catalog`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 
