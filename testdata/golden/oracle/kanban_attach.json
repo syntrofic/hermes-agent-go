@@ -1,0 +1,384 @@
+[
+ {
+  "name": "attach_list_rm",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "/workspace/[^\\\"'\\s]+/kanban/attachments/",
+   "[A-Za-z0-9._-]+:\\d+"
+  ],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,\"\n    \"workspace_kind,completion_contract) VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n    (\"t_att0001\", \"Has Attach\", \"default\", \"ready\", now, \"local-only\"),\n)\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,\"\n    \"workspace_kind,completion_contract) VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n    (\"t_att0002\", \"Empty\", \"default\", \"ready\", now, \"local-only\"),\n)\n# steps run with cwd=<TMP>; HOME=<TMP>/u — drop files next to home\nroot = pathlib.Path(os.environ[\"HOME\"]).parent\n(root / \"TESTONLY_note.txt\").write_text(\"TESTONLY hello attach\\n\", encoding=\"utf-8\")\n(root / \"TESTONLY_note2.txt\").write_text(\"TESTONLY second\\n\", encoding=\"utf-8\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id",
+   "kanban/attachments"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "attach",
+     "t_att0001",
+     "TESTONLY_note.txt"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Attached TESTONLY_note.txt to t_att0001 (attachment 1, 22 bytes)\n",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "TESTONLY_note.txt",
+       22,
+       "default"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "attach",
+     "t_att0001",
+     "TESTONLY_note2.txt",
+     "--name",
+     "renamed.txt",
+     "--author",
+     "alice"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Attached renamed.txt to t_att0001 (attachment 2, 16 bytes)\n",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "TESTONLY_note.txt",
+       22,
+       "default"
+      ],
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "attachments",
+     "t_att0001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Attachments on t_att0001:\n  [1] TESTONLY_note.txt  (22 bytes, text/plain, by default)\n        <HOME>/.hermes/kanban/attachments/t_att0001/TESTONLY_note.txt\n  [2] renamed.txt  (16 bytes, text/plain, by alice)\n        <HOME>/.hermes/kanban/attachments/t_att0001/renamed.txt\n",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "TESTONLY_note.txt",
+       22,
+       "default"
+      ],
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "attachments",
+     "t_att0002"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No attachments on t_att0002\n",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "TESTONLY_note.txt",
+       22,
+       "default"
+      ],
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "attach-rm",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Deleted attachment 1 (TESTONLY_note.txt) from t_att0001\n",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attachment_removed"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "attachments",
+     "t_att0001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Attachments on t_att0001:\n  [2] renamed.txt  (16 bytes, text/plain, by alice)\n        <HOME>/.hermes/kanban/attachments/t_att0001/renamed.txt\n",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attachment_removed"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "attach",
+     "t_nope",
+     "TESTONLY_note.txt"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attachment_removed"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001",
+      "t_nope"
+     ]
+    },
+    "stderr": "kanban: unknown task t_nope\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "attach-rm",
+     "999"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attachment_removed"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001",
+      "t_nope"
+     ]
+    },
+    "stderr": "no such attachment: 999\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "attachments",
+     "t_nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT task_id, filename, size, uploaded_by FROM task_attachments ORDER BY id": [
+      [
+       "t_att0001",
+       "renamed.txt",
+       16,
+       "alice"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE kind IN ('attached','attachment_removed') ORDER BY id": [
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attached"
+      ],
+      [
+       "t_att0001",
+       "attachment_removed"
+      ]
+     ],
+     "kanban/attachments": [
+      "t_att0001",
+      "t_nope"
+     ]
+    },
+    "stderr": "no such task: t_nope\n"
+   }
+  ]
+ }
+]

@@ -123,3 +123,6 @@ skills uninstall	D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSki
 kanban request-review	D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 kanban request-changes	D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 kanban reopen-review	D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
+kanban attach	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+kanban attachments	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
+kanban attach-rm	D-02-008: testdata/golden/oracle/kanban_attach.json (TestKanbanAttachMatchOfficial)
