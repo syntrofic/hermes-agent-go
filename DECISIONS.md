@@ -260,6 +260,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D250 | P15o (informal long-tail) ports **has_middleware / has_hook** + middleware compose / **PlanDispatchEvent** empty-chain & event-bus drop gates over fixtures (no invoke / no queue worker). |
 | D251 | P15p (informal long-tail) ports **PlanEmitEvent** / **AdmitSubscribeEvent** + **PlanDeliverEvent** / idle-predicate empty-chain helpers over fixtures (no enqueue / no invoke / no worker). |
 | D252 | P15q (informal long-tail) ports **ComposeHookCallbackOutcomes** / **PlanInvokeHook** + **RemoveCallbackFromBag** / **RestoreValue** / **PlanUnloadScoped** empty-chain helpers (no invoke / no dispose write). |
+| D253 | P15r (informal long-tail) ports **PlanTrackRegistration** / **PlanTrackCallback** / **ContextReferenceShouldReclaim** + registrar typography / **PlanEvictStalePersistent** (no dispose write / no invoke). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -792,3 +793,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   no enqueue / no write.
 - Evidence: `TestComposeHookInvokeAndIter`, `TestRemoveCallbackRestoreAndPlanUnload`.
 - Next informal continues as **P15r** (not a formal PLAN stage).
+
+### D253 — P15r: track registration + evict plan empty-chain (2026-12-06)
+- Ported PlanTrackRegistration (ownership/order append; persistent skips order),
+  PlanTrackCallback (admit + fixture bag append), ContextReferenceShouldReclaim /
+  NormalizeContextReferencePrefix.
+- Ported WrongTypeRegisterWarning / RefuseRegisterError / OnUnloadMustBeCallableError /
+  SpawnTaskExpectsCoroutineError; PlanEvictStalePersistent (select + info lines only).
+  No dispose write / no invoke / no enqueue / no live manager.
+- Evidence: `TestPlanTrackRegistrationAndCallback`, `TestRegistrarTypographyAndPlanEvict`.
+- Next informal continues as **P15s** (not a formal PLAN stage).
