@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 150 | 54 | 204 |
+| G1 | 151 | 54 | 205 |
 | G2 | 110 | 4 | 114 |
-| G3 | 78 | 0 | 78 |
+| G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 148 | 0 | 148 |
+| G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **592** | **62** | **654** |
+| **All** | **585** | **70** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **107**. CLI leaves that still exit 70: **338**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **112**. CLI leaves that still exit 70: **333**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (15 left of 15)
+### Partial flags that still exit 70 on registered handlers (16 left of 16)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -398,6 +398,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes acp --setup-browser`
 - [ ] partial `hermes profile describe --auto`
 - [ ] partial `hermes profile export (full force-redaction pipeline)`
+- [ ] partial `hermes acp session/set_model live model catalog`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 
@@ -633,14 +634,14 @@ Official: `hermes_cli/subcommands/monitoring.py`. Verify: —. Go: paths without
 - [ ] `hermes monitoring`
 - [ ] `hermes monitoring status`
 
-### `hermes pairing` (5 left of 5)
+### `hermes pairing` (0 left of 5)
 Official: `hermes_cli/subcommands/pairing.py`, `hermes_cli/pairing.py`. Verify: `test_pairing.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes pairing`
-- [ ] `hermes pairing approve`
-- [ ] `hermes pairing clear-pending`
-- [ ] `hermes pairing list`
-- [ ] `hermes pairing revoke`
+- [x] `hermes pairing` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing approve` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing clear-pending` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing list` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+- [x] `hermes pairing revoke` — D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
 
 ### `hermes peer` (8 left of 8)
 Official: `hermes_cli/subcommands/peer.py`. Verify: `test_peer_cmd.py`, `test_peer_dm_reporting.py`, `test_peer_unknown_profile_verdict.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -750,15 +751,15 @@ Official: `hermes_cli/subcommands/update.py`, `hermes_cli/update_cmd.py`. Verify
 
 ## G4 — ACP and TUI gateway JSON-RPC
 
-### ACP methods still `-32601` (7 left of 7)
+### ACP methods still `-32601` (4 left of 7)
 Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_adapter/`. Needs the G0 agent loop.
 
 - [ ] acp `session/prompt`
 - [ ] acp `session/resume`
 - [ ] acp `session/fork`
-- [ ] acp `authenticate`
-- [ ] acp `session/cancel`
-- [ ] acp `session/set_mode`
+- [x] acp `authenticate` — D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
+- [x] acp `session/cancel` — D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
+- [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
 ### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
