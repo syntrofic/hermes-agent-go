@@ -232,6 +232,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D222 | P14m (informal long-tail) ports session-env name validation / clash typography + `HookSourceOf` shape (no register, no module import/exec, fixture held rows only). |
 | D223 | P14n (informal long-tail) ports **`PluginRegistration` Active/Dispose** idempotent stub + abandoned-load guard typography / registrar name filter (no live manager, no method wrapping). |
 | D224 | P14o (informal long-tail) ports **`HermesHomeKey`** / ledger **`ForgetRegistrations`** / evict-stale / `LoadErrorText` / `DistName` over fixtures (no live manager, no dispose side effects from forget). |
+| D225 | P14p (informal long-tail) ports **`RestoreMapping`** / **`RemoveNameIfUnowned`** + bare-module scope digest / `DirectoryModuleName` / `PolicyModuleName` (fixture claims only; no import/exec). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -514,3 +515,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - ManifestKey already existed (P13m); thin ManifestKeyFromParts alias only.
 - Evidence: `TestHermesHomeKeyResolveAndCache`, `TestForgetRegistrationsAndEvict`,
   `TestLoadErrorTextAndDistName`.
+
+### D225 — P14p: restore-mapping + bare-module scope digest (2026-12-06)
+- Ported _restore_mapping / _remove_name_if_unowned over fixture maps/slices.
+- Ported directory module naming: ManifestSlug, BarePluginModuleName,
+  ScopeKeyDigest, DirectoryModuleName (claim map), PolicyModuleName,
+  AgentPluginDisabledWarning. No sys.modules / import / exec.
+- Evidence: `TestRestoreMappingAndRemoveNameIfUnowned`,
+  `TestDirectoryModuleNameScopeDigest`.
