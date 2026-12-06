@@ -529,8 +529,8 @@ Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `
 
 - [x] `hermes skills browse` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
 - [x] `hermes skills inspect` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
-- [x] `hermes skills install` — D-04-109: skills_hub_offline.json + skills_hub_net.json (TestSkillsHubOfflineMatchOfficial / TestSkillsHubNetMatchOfficial; URL loopback via HERMES_ALLOW_PRIVATE_URLS; GitHub unresolved download-failure)
-- [x] `hermes skills publish` — D-04-109: skills_hub_offline.json + skills_hub_net.json (missing-path / no-description / missing-repo / clawhub stub / no-auth; GitHub PR flow still exit-70 when token present)
+- [x] `hermes skills install` — D-04-109: offline/net + GitHub Contents/Trees fetch (HERMES_GITHUB_API_BASE; TestGitHubSourceFetchContentsAPI); unresolved still download-failure
+- [x] `hermes skills publish` — D-04-109: skills_hub_offline/net + GitHub PR flow via Contents API mock (HERMES_GITHUB_API_BASE; TestSkillsPublishGitHubPRFlowMock / TestGitHubPublish*)
 - [x] `hermes skills search` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
 - [x] `hermes skills snapshot import` — D-04-109: skills_hub_offline.json + skills_hub_net.json (taps-only / empty skills / import with skills via installSkill)
 - [x] `hermes skills update` — D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
