@@ -143,7 +143,7 @@ kanban context	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanO
 kanban gc	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 kanban repair	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 plugins pack	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; usage refuse)
-plugins pack show	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file; HTTPS deferred)
+plugins pack show	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file + HTTPS LoadPack via httpx)
 plugins pack export	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial)
 plugins pack install	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
 skills check	D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
