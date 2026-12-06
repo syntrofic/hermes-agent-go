@@ -69,3 +69,8 @@ tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, Test
 tui pet.cancel	D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
 tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
 tui plugins.catalog.lookup	D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)
+tui pet.cancel	D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)
+tui plugins.catalog.lookup	D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)
+tui setup.status	D-08-010: oracle/tui_setup.json (TestOracleTUISetup)
+tui setup.runtime_check	D-08-010: oracle/tui_setup.json (TestOracleTUISetup)

@@ -1,0 +1,28 @@
+{"cases": [
+ {"name": "status_empty_home",
+  "requests": [
+    {"method": "setup.status"},
+    {"method": "setup.status", "params": {"profile": null}},
+    {"method": "setup.status", "params": {"profile": ""}},
+    {"method": "setup.status", "params": {"profile": "missing-profile-xyz"}},
+    {"method": "setup.status", "params": {"zz": 1}}
+  ]},
+ {"name": "status_with_key",
+  "files": {".env": "OPENAI_API_KEY=TESTONLY-openai-key-for-setup\n"},
+  "requests": [{"method": "setup.status"}, {"method": "setup.status", "params": {"profile": "missing"}}]},
+ {"name": "runtime_check_empty",
+  "requests": [
+    {"method": "setup.runtime_check"},
+    {"method": "setup.runtime_check", "params": {"provider": "openai"}},
+    {"method": "setup.runtime_check", "params": {"provider": ""}},
+    {"method": "setup.runtime_check", "params": {"profile": "nope"}},
+    {"method": "setup.runtime_check", "params": {"zz": 1}}
+  ]},
+ {"name": "runtime_check_with_key",
+  "files": {".env": "OPENAI_API_KEY=TESTONLY-openai-key-for-setup\n", "config.yaml": "model:\n  provider: openai\n  default: gpt-4o-mini\n"},
+  "requests": [
+    {"method": "setup.runtime_check"},
+    {"method": "setup.runtime_check", "params": {"provider": "openai"}},
+    {"method": "setup.runtime_check", "params": {"provider": "anthropic"}}
+  ]}
+]}
