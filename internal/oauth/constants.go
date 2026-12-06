@@ -17,16 +17,23 @@ const (
 	QwenAccessTokenRefreshSkewSeconds = 120
 	DefaultQwenBaseURL                = "https://portal.qwen.ai/v1"
 
-	XaioAuthClientID      = "b1a00492-073a-47ea-816f-4c329264a828"
-	XaioAuthScope         = "openid profile email offline_access grok-cli:access api:access"
-	XaioAuthIssuer        = "https://auth.x.ai"
-	XaioAuthDeviceCodeURL = XaioAuthIssuer + "/oauth2/device/code"
+	XaioAuthClientID       = "b1a00492-073a-47ea-816f-4c329264a828"
+	XaioAuthScope          = "openid profile email offline_access grok-cli:access api:access"
+	XaioAuthIssuer         = "https://auth.x.ai"
+	XaioAuthDeviceCodeURL  = XaioAuthIssuer + "/oauth2/device/code"
 	DefaultXaiOAuthBaseURL = "https://api.x.ai/v1"
 
-	MinimaxOAuthClientID            = "78257093-7e40-4613-99e0-527b14b39113"
-	MinimaxOAuthGlobalInference     = "https://api.minimax.io/anthropic"
-	MinimaxOAuthCNInference         = "https://api.minimaxi.com/anthropic"
-	MinimaxOAuthRefreshSkewSeconds  = 60
+	MinimaxOAuthClientID           = "78257093-7e40-4613-99e0-527b14b39113"
+	MinimaxOAuthScope              = "group_id profile model.completion"
+	MinimaxOAuthGrantType          = "urn:ietf:params:oauth:grant-type:user_code"
+	MinimaxOAuthGlobalPortal       = "https://api.minimax.io"
+	MinimaxOAuthCNPortal           = "https://api.minimaxi.com"
+	MinimaxOAuthGlobalInference    = "https://api.minimax.io/anthropic"
+	MinimaxOAuthCNInference        = "https://api.minimaxi.com/anthropic"
+	MinimaxOAuthRefreshSkewSeconds = 60
+
+	CodexOAuthIssuer    = "https://auth.openai.com"
+	DefaultCodexBaseURL = "https://chatgpt.com/backend-api/codex"
 
 	DefaultNousInferenceURL = "https://inference-api.nousresearch.com/v1"
 	DefaultNousClientID     = "hermes-cli"
@@ -38,3 +45,7 @@ var AnthropicOAuthTokenURLs = []string{
 	"https://console.anthropic.com/v1/oauth/token",
 }
 
+// QwenOAuthDiscontinued is official QWEN_OAUTH_DISCONTINUED (interactive login message).
+const QwenOAuthDiscontinued = "Qwen OAuth was discontinued on 2026-04-15 and current Qwen CLI no longer creates " +
+	"~/.qwen/oauth_creds.json. Pick an API-key provider in `hermes model` instead: " +
+	"Alibaba Cloud (Token Plan), Alibaba Cloud (Coding Plan) or Qwen Cloud."

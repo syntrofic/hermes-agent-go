@@ -5,6 +5,8 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -108,6 +110,133 @@ func TestRequestDeviceCodeMissingFields(t *testing.T) {
 		URL: srv.URL + "/device", ClientID: "cid",
 	})
 	if err == nil || !strings.Contains(err.Error(), "missing fields") {
+		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestLoginMinimaxUserCode(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	srv := httpxtest.New(t)
+	pending := 1
+	srv.Handle("POST", "/oauth/code", httpxtest.JSON(http.StatusOK, map[string]any{
+		"user_code": "MM-CODE", "verification_uri": "https://minimax.test/verify",
+		"expired_in": 600, "interval": 2000, "state": "TESTONLY-state",
+	}))
+	srv.Handle("POST", "/oauth/token", httpxtest.Func(func(w http.ResponseWriter, r *http.Request, rec httpxtest.Request) {
+		body := string(rec.Body)
+		if !strings.Contains(body, "user_code=MM-CODE") {
+			t.Errorf("body=%q", body)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		if pending > 0 {
+			pending--
+			_ = json.NewEncoder(w).Encode(map[string]any{"status": "pending"})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"status": "success", "access_token": "TESTONLY-mm-at", "refresh_token": "TESTONLY-mm-rt",
+			"expired_in": 3600, "token_type": "Bearer",
+		})
+	}))
+	clock := &oauth.FakeClock{}
+	var out bytes.Buffer
+	res, err := oauth.LoginMinimax(context.Background(), oauth.LoginMinimaxOpts{
+		Store: store, PortalBaseURL: srv.URL, InferenceBaseURL: srv.URL + "/anthropic",
+		FixedVerifier: "TESTONLY-verifier", FixedChallenge: "TESTONLY-challenge", FixedState: "TESTONLY-state",
+		Clock: clock, Out: &out, Now: time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Provider != "minimax-oauth" || !strings.Contains(out.String(), "MM-CODE") {
+		t.Fatalf("res=%+v out=%s", res, out.String())
+	}
+	creds, err := oauth.ResolveRuntimeCredentials("minimax-oauth", oauth.RuntimeOpts{
+		Store: store, Now: time.Date(2026, 6, 1, 0, 5, 0, 0, time.UTC),
+	})
+	if err != nil || creds.APIKey != "TESTONLY-mm-at" {
+		t.Fatalf("creds=%+v err=%v", creds, err)
+	}
+}
+
+func TestLoginCodexDeviceCode(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	srv := httpxtest.New(t)
+	pending := 1
+	srv.Handle("POST", "/api/accounts/deviceauth/usercode", httpxtest.JSON(http.StatusOK, map[string]any{
+		"user_code": "CODEX1", "device_auth_id": "TESTONLY-daid", "interval": 1,
+	}))
+	srv.Handle("POST", "/api/accounts/deviceauth/token", httpxtest.Func(func(w http.ResponseWriter, r *http.Request, rec httpxtest.Request) {
+		if pending > 0 {
+			pending--
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"authorization_code": "TESTONLY-ac", "code_verifier": "TESTONLY-cv",
+		})
+	}))
+	srv.Handle("POST", "/oauth/token", httpxtest.JSON(http.StatusOK, map[string]any{
+		"access_token": "TESTONLY-codex-at", "refresh_token": "TESTONLY-codex-rt",
+	}))
+	clock := &oauth.FakeClock{}
+	var out bytes.Buffer
+	res, err := oauth.LoginCodex(context.Background(), oauth.LoginCodexOpts{
+		Store: store, Issuer: srv.URL, TokenURL: srv.URL + "/oauth/token",
+		Clock: clock, Out: &out, Now: time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Provider != "openai-codex" || !strings.Contains(out.String(), "CODEX1") {
+		t.Fatalf("res=%+v out=%s", res, out.String())
+	}
+	creds, err := oauth.ResolveRuntimeCredentials("openai-codex", oauth.RuntimeOpts{
+		Store: store, Now: time.Date(2026, 6, 1, 0, 5, 0, 0, time.UTC),
+	})
+	if err != nil || creds.APIKey != "TESTONLY-codex-at" {
+		t.Fatalf("creds=%+v err=%v", creds, err)
+	}
+}
+
+func TestLoginQwenFromCLIFile(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	qdir := filepath.Join(home, ".qwen")
+	if err := os.MkdirAll(qdir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	credsPath := filepath.Join(qdir, "oauth_creds.json")
+	raw, _ := json.Marshal(map[string]any{
+		"access_token": "TESTONLY-qwen-at", "refresh_token": "TESTONLY-qwen-rt",
+		"resource_url": "portal.qwen.ai", "expiry_date": time.Date(2026, 7, 1, 0, 0, 0, 0, time.UTC).UnixMilli(),
+	})
+	if err := os.WriteFile(credsPath, raw, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	res, err := oauth.LoginQwen(oauth.LoginQwenOpts{Store: store, Home: home, Out: &out})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Provider != "qwen-oauth" {
+		t.Fatalf("%+v", res)
+	}
+	creds, err := oauth.ResolveRuntimeCredentials("qwen-oauth", oauth.RuntimeOpts{
+		Store: store, Now: time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil || creds.APIKey != "TESTONLY-qwen-at" {
+		t.Fatalf("creds=%+v err=%v", creds, err)
+	}
+}
+
+func TestLoginQwenMissingCLIFile(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	_, err := oauth.LoginQwen(oauth.LoginQwenOpts{Store: store, Home: home})
+	if err == nil || !strings.Contains(err.Error(), "discontinued") {
 		t.Fatalf("err=%v", err)
 	}
 }

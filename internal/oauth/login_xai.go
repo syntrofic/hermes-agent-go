@@ -15,8 +15,8 @@ import (
 
 // LoginXAIOpts configures the xAI device-code login (official _xai_oauth_device_code_login).
 type LoginXAIOpts struct {
-	Store   *Store
-	HTTP    *http.Client
+	Store *Store
+	HTTP  *http.Client
 	// DeviceCodeURL overrides XaioAuthDeviceCodeURL (tests).
 	DeviceCodeURL string
 	// TokenURL overrides discovery token_endpoint (tests). When empty, DiscoveryURL is fetched.
@@ -29,8 +29,8 @@ type LoginXAIOpts struct {
 	// Clock for PollDeviceToken tests.
 	Clock DeviceClock
 	// Cancelled ends the poll early.
-	Cancelled func() bool
-	Now       time.Time
+	Cancelled   func() bool
+	Now         time.Time
 	OpenBrowser bool // recorded only; this port never opens a browser in tests
 }
 

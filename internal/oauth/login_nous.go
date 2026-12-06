@@ -14,19 +14,19 @@ import (
 
 // LoginNousOpts configures Nous Portal device-code login.
 type LoginNousOpts struct {
-	Store           *Store
-	HTTP            *http.Client
-	PortalBaseURL   string // default DefaultNousPortalURL
+	Store            *Store
+	HTTP             *http.Client
+	PortalBaseURL    string // default DefaultNousPortalURL
 	InferenceBaseURL string
-	ClientID        string // default DefaultNousClientID
-	Scope           string
-	DeviceCodeURL   string // override portal+/api/oauth/device/code (tests)
-	TokenURL        string // override portal+/api/oauth/token (tests)
-	Timeout         time.Duration
-	Out             io.Writer
-	Clock           DeviceClock
-	Cancelled       func() bool
-	Now             time.Time
+	ClientID         string // default DefaultNousClientID
+	Scope            string
+	DeviceCodeURL    string // override portal+/api/oauth/device/code (tests)
+	TokenURL         string // override portal+/api/oauth/token (tests)
+	Timeout          time.Duration
+	Out              io.Writer
+	Clock            DeviceClock
+	Cancelled        func() bool
+	Now              time.Time
 }
 
 // LoginNous runs the Nous device-code flow and saves auth.json providers.nous.

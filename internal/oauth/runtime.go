@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -33,7 +34,7 @@ type RuntimeOpts struct {
 	// TokenURL overrides the provider's refresh URL (tests).
 	TokenURL string
 	// Now overrides the clock.
-	Now time.Time
+	Now     time.Time
 	Context context.Context
 }
 
@@ -279,6 +280,12 @@ func int64Field(v any) int64 {
 		return x
 	case int:
 		return int64(x)
+	case string:
+		n, err := strconv.ParseInt(strings.TrimSpace(x), 10, 64)
+		if err != nil {
+			return 0
+		}
+		return n
 	default:
 		return 0
 	}

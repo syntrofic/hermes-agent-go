@@ -13,10 +13,10 @@ import (
 
 // FormRefreshOpts is a shared refresh_token grant (form-urlencoded).
 type FormRefreshOpts struct {
-	TokenURL   string
-	ClientID   string
+	TokenURL     string
+	ClientID     string
 	RefreshToken string
-	Timeout    time.Duration
+	Timeout      time.Duration
 	// HTTP, when set, is used instead of http.DefaultClient (tests inject httpxtest transport).
 	HTTP *http.Client
 	// Extra form fields (optional).
