@@ -61,7 +61,8 @@
     "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/gone3\\\", \\\"last_touch\\\": $(date +%s), \\\"workdir_parent_dev\\\": 1, \\\"workdir_parent_ino\\\": 1}\" > checkpoints/store/projects/wrong1.json",
     "echo '{\"workdir\": \"\"}' > checkpoints/store/projects/empty1.json",
     "echo x > checkpoints/store/indexes/orph1 && echo y > checkpoints/store/indexes/old1",
-    "printf 'not json' > checkpoints/store/projects/bad.json && echo '{}' > checkpoints/store/projects/.hidden.json"
+    "printf 'not json' > checkpoints/store/projects/bad.json && echo '{}' > checkpoints/store/projects/.hidden.json",
+    "if [ -d checkpoints/store ]; then GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.email hermes@local && GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.name 'Hermes Checkpoint'; fi"
    ],
    "steps": [
     {
@@ -128,7 +129,8 @@
     "printf '\\377\\376bad' > checkpoints/dddd4444/HERMES_WORKDIR",
     "printf '/nonexistent/TESTONLY/x' > checkpoints/eeee5555/HERMES_WORKDIR",
     "echo old > checkpoints/legacy-old/x/f && echo new > checkpoints/legacy-new/f",
-    "find checkpoints/bbbb2222 -mindepth 1 -exec touch -d 2020-01-01 {} + && touch -d 2020-01-01 checkpoints/legacy-old"
+    "find checkpoints/bbbb2222 -mindepth 1 -exec touch -d 2020-01-01 {} + && touch -d 2020-01-01 checkpoints/legacy-old",
+    "if [ -d checkpoints/store ]; then GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.email hermes@local && GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.name 'Hermes Checkpoint'; fi"
    ],
    "steps": [
     {
@@ -168,7 +170,8 @@
     "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && b=$(awk 'BEGIN{srand(70);for(i=0;i<200000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/small1 $p",
     "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/big1.json",
     "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/small1.json",
-    "touch checkpoints/store/.gc-pending"
+    "touch checkpoints/store/.gc-pending",
+    "if [ -d checkpoints/store ]; then GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.email hermes@local && GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.name 'Hermes Checkpoint'; fi"
    ],
    "steps": [
     {
@@ -213,7 +216,8 @@
     "mkdir -p checkpoints/store work/live work/sib",
     "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; git init -q --bare --template= checkpoints/store && cd checkpoints/store && git config user.email hermes@local && git config user.name 'Hermes Checkpoint' && git config commit.gpgsign false && git config gc.auto 0 && mkdir -p projects indexes refs/heads branches",
     "export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GIT_AUTHOR_DATE='2021-01-01T00:00:00Z' GIT_COMMITTER_DATE='2021-01-01T00:00:00Z'; cd checkpoints/store && p='' && b=$(awk 'BEGIN{srand(30);for(i=0;i<1300000;i++)printf \"%c\", int(rand()*94)+33}' | git hash-object -w --stdin) && t=$(printf '100644 blob %s\\tf\\n' $b | git mktree) && c=$(echo 'snap 0' | git commit-tree $t ${p:+-p $p}) && p=$c && git update-ref refs/hermes/one1 $p",
-    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/one1.json"
+    "echo \"{\\\"workdir\\\": \\\"$HERMES_HOME/work/live\\\", \\\"last_touch\\\": $(date +%s)}\" > checkpoints/store/projects/one1.json",
+    "if [ -d checkpoints/store ]; then GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.email hermes@local && GIT_CONFIG_GLOBAL=/dev/null git --git-dir=checkpoints/store config user.name 'Hermes Checkpoint'; fi"
    ],
    "steps": [
     {

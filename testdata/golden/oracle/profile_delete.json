@@ -1,0 +1,682 @@
+[
+ {
+  "name": "profile_delete",
+  "files": {
+   "profiles/coder/config.yaml": "model:\n  default: gpt-4o\n  provider: openai\n",
+   "profiles/coder/distribution.yaml": "name: acme\nsource: https://example.invalid/TESTONLY/x.git\n",
+   "profiles/coder/skills/a/SKILL.md": "---\nname: a\n---\n",
+   "profiles/coder/gateway.pid": "{\"pid\": 999999, \"hermes_home\": \"/nowhere\"}\n",
+   "profiles/coder/sub/deep/file.txt": "x\n",
+   "profiles/writer/config.yaml": "model: m1\n",
+   "profiles/plain/SOUL.md": "x\n",
+   "profiles/gone/config.yaml": "{}\n",
+   "profiles/.deleted/gone": "incomplete\n"
+  },
+  "sql": {
+   "state.db": [
+    "UPDATE sessions SET profile_name='coder', session_key='agent:coder:x' WHERE id='s_alpha_0001'",
+    "INSERT INTO gateway_routing VALUES ('default', 'agent:coder:telegram:dm:1', '{}', 1.0)",
+    "INSERT INTO gateway_routing VALUES ('default', 'agent:writer:z', '{}', 2.0)",
+    "INSERT INTO gateway_heartbeats VALUES ('b1', 11, 1.0, 2.0, 'coder', 'h')",
+    "INSERT INTO gateway_heartbeats VALUES ('b2', 12, 1.0, 2.0, 'writer', 'h')"
+   ]
+  },
+  "scrub": [],
+  "setup": [
+   "mkdir -p ../.local/bin && printf '#!/bin/sh\\nexec hermes -p coder \"$@\"\\n' > ../.local/bin/coder && chmod +x ../.local/bin/coder",
+   "printf 'coder\\n' > active_profile",
+   "chmod 0555 profiles/coder/sub/deep"
+  ],
+  "copy": {
+   "state.db": "testdata/golden/sessions_mutators/fixture.db"
+  },
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "profiles/.deleted",
+   "profiles/.deleted/coder",
+   "profiles/.deleted/gone",
+   "active_profile",
+   "../.local/bin",
+   "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'",
+   "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key",
+   "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot delete the default profile (~/.hermes).\nTo remove everything, use: hermes uninstall\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted": [
+      "gone"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ],
+      [
+       "agent:writer:z"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "Default",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Cannot delete the default profile (~/.hermes).\nTo remove everything, use: hermes uninstall\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted": [
+      "gone"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ],
+      [
+       "agent:writer:z"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: No profile named 'nope'. See your profiles with: hermes profile list\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted": [
+      "gone"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ],
+      [
+       "agent:writer:z"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "Bad Name"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'bad name' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted": [
+      "gone"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ],
+      [
+       "agent:writer:z"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: coder\nPath:    <HOME>/.hermes/profiles/coder\nModel:   gpt-4o (openai)\nSkills:  1\nDistribution: acme@?\nInstalled from: https://example.invalid/TESTONLY/x.git\n\nThis will permanently delete:\n  • All config, API keys, memories, sessions, skills, cron jobs\n  • Command alias (<HOME>/.local/bin/coder)\n\nType 'coder' to confirm: \nCancelled.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted": [
+      "gone"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ],
+      [
+       "agent:writer:z"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "coder"
+    ],
+    "stdin": "nope\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: coder\nPath:    <HOME>/.hermes/profiles/coder\nModel:   gpt-4o (openai)\nSkills:  1\nDistribution: acme@?\nInstalled from: https://example.invalid/TESTONLY/x.git\n\nThis will permanently delete:\n  • All config, API keys, memories, sessions, skills, cron jobs\n  • Command alias (<HOME>/.local/bin/coder)\n\nType 'coder' to confirm: Cancelled.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted": [
+      "gone"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ],
+      [
+       "agent:writer:z"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "writer"
+    ],
+    "stdin": "  writer  \n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: writer\nPath:    <HOME>/.hermes/profiles/writer\nModel:   m1\n\nThis will permanently delete:\n  • All config, API keys, memories, sessions, skills, cron jobs\n\nType 'writer' to confirm: ✓ Removed <HOME>/.hermes/profiles/writer\n\nProfile 'writer' deleted.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "coder",
+      "gone",
+      "plain"
+     ],
+     "profiles/.deleted": [
+      "gone",
+      "writer"
+     ],
+     "profiles/.deleted/coder": null,
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [
+      [
+       "agent:coder:telegram:dm:1"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "coder",
+     "--yes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: coder\nPath:    <HOME>/.hermes/profiles/coder\nModel:   gpt-4o (openai)\nSkills:  1\nDistribution: acme@?\nInstalled from: https://example.invalid/TESTONLY/x.git\n\nThis will permanently delete:\n  • All config, API keys, memories, sessions, skills, cron jobs\n  • Command alias (<HOME>/.local/bin/coder)\n✓ Active profile reset to default\n✓ Removed <HOME>/.local/bin/coder\n✓ Removed <HOME>/.hermes/profiles/coder\n\nProfile 'coder' deleted.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "gone",
+      "plain"
+     ],
+     "profiles/.deleted": [
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "profiles/.deleted/coder": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "profiles/.deleted/gone": {
+      "text": "incomplete\n",
+      "mode": "0o644"
+     },
+     "active_profile": null,
+     "../.local/bin": [],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "gone",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: gone\nPath:    <HOME>/.hermes/profiles/gone\n\nThis will permanently delete:\n  • All config, API keys, memories, sessions, skills, cron jobs\n✓ Removed <HOME>/.hermes/profiles/gone\n\nProfile 'gone' deleted.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "plain"
+     ],
+     "profiles/.deleted": [
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "profiles/.deleted/coder": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "profiles/.deleted/gone": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "active_profile": null,
+     "../.local/bin": [],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n Profile          Model                        Gateway      Alias        Distribution\n ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────\n ◆default         —                            stopped      —            —\n  plain           —                            stopped      —            —\n\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "plain"
+     ],
+     "profiles/.deleted": [
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "profiles/.deleted/coder": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "profiles/.deleted/gone": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "active_profile": null,
+     "../.local/bin": [],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "delete",
+     "plain",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: plain\nPath:    <HOME>/.hermes/profiles/plain\n\nThis will permanently delete:\n  • All config, API keys, memories, sessions, skills, cron jobs\n✓ Removed <HOME>/.hermes/profiles/plain\n\nProfile 'plain' deleted.\n",
+    "files": {
+     "profiles": [
+      ".deleted"
+     ],
+     "profiles/.deleted": [
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted/coder": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "profiles/.deleted/gone": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "active_profile": null,
+     "../.local/bin": [],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "purge-identity",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Session/routing identity purged: coder\n",
+    "files": {
+     "profiles": [
+      ".deleted"
+     ],
+     "profiles/.deleted": [
+      "coder",
+      "gone",
+      "plain",
+      "writer"
+     ],
+     "profiles/.deleted/coder": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "profiles/.deleted/gone": {
+      "text": "deleted\n",
+      "mode": "0o644"
+     },
+     "active_profile": null,
+     "../.local/bin": [],
+     "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:x"
+      ]
+     ],
+     "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key": [],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": []
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

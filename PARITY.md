@@ -1209,3 +1209,5 @@
 - [x] `checkpoints prune`（孤儿/过期/legacy/pre-v2 清理、git `Pruner` gc 与容量上限、确认预览绑定白名单）— D300，`TestCheckpointsPruneMatchOfficial`（6 例 17 步，真实 git 仓库）
 - [x] `profile`（状态）、`profile list|show|use` — D302，`TestProfileReadMatchOfficial`（2 例 20 步；多路复用网关的托管判定待 G3）
 - [x] `profile alias|info` — D303，`TestProfileInfoAliasMatchOfficial`（1 例 24 步，含包装脚本原文与权限）
+- [x] `profile describe|rename|migrate-identity|purge-identity` — D306，`TestProfileDescribeRenameIdentityMatchOfficial`（3 例 41 步，含 stderr 与 state.db 身份重键/清除），`TestProfileRenameRekeysCheckpointProjects`、`TestProfileRenameRemovesOwnedUserUnit`（`describe --auto` 待 G0 辅助模型客户端）
+- [x] `profile delete` — D307，`TestProfileDeleteMatchOfficial`（12 步），`TestProfileDeleteStopsBoundBackends`（真实进程）

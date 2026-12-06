@@ -26,6 +26,8 @@ type oracleHomeCase struct {
 	SQL   map[string][]string `json:"sql"`
 	Scrub []string            `json:"scrub"`
 	Setup []string            `json:"setup"`
+	Copy  map[string]string   `json:"copy"`
+	Err   bool                `json:"stderr"`
 	Watch []string            `json:"watch"`
 	Steps []struct {
 		Argv   []string          `json:"argv"`
@@ -33,6 +35,7 @@ type oracleHomeCase struct {
 		Env    map[string]string `json:"env"`
 		Exit   int               `json:"exit"`
 		Stdout string            `json:"stdout"`
+		Stderr string            `json:"stderr"`
 		Files  map[string]any    `json:"files"`
 	} `json:"steps"`
 }
@@ -136,6 +139,15 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				os.MkdirAll(filepath.Dir(p), 0o755)
 				os.WriteFile(p, []byte(text), 0o644)
 			}
+			for rel, src := range tc.Copy {
+				b, err := os.ReadFile(filepath.Join("..", "..", src))
+				if err != nil {
+					t.Fatal(err)
+				}
+				p := filepath.Join(hh, rel)
+				os.MkdirAll(filepath.Dir(p), 0o755)
+				os.WriteFile(p, b, 0o644)
+			}
 			for rel, stmts := range tc.SQL {
 				p := filepath.Join(hh, rel)
 				os.MkdirAll(filepath.Dir(p), 0o755)
@@ -159,6 +171,7 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				}
 			}
 			for i, st := range tc.Steps {
+				os.Setenv("HERMES_HOME", hh) // each official step is a fresh process
 				for k, v := range st.Env {
 					t.Setenv(k, v)
 				}
@@ -169,6 +182,15 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				so = strings.ReplaceAll(so, h, "<HOME>")
 				for _, pat := range tc.Scrub {
 					so = regexp.MustCompile(pat).ReplaceAllString(so, "<SCRUB>")
+				}
+				if tc.Err {
+					se = strings.ReplaceAll(se, h, "<HOME>")
+					for _, pat := range tc.Scrub {
+						se = regexp.MustCompile(pat).ReplaceAllString(se, "<SCRUB>")
+					}
+					if se != st.Stderr {
+						t.Errorf("step %d %v stderr\n got: %q\nwant: %q", i, st.Argv, se, st.Stderr)
+					}
 				}
 				if code != st.Exit {
 					t.Errorf("step %d %v: exit %d, want %d (stderr %q)", i, st.Argv, code, st.Exit, se)
@@ -223,3 +245,7 @@ func TestProfileReadMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "prof
 func TestProfileInfoAliasMatchOfficial(t *testing.T) {
 	replayOracleHomeSuite(t, "profile_info_alias.json")
 }
+func TestProfileDescribeRenameIdentityMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "profile_rename.json")
+}
+func TestProfileDeleteMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "profile_delete.json") }

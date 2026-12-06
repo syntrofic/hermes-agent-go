@@ -1,0 +1,2667 @@
+[
+ {
+  "name": "profile_describe",
+  "files": {
+   "profiles/coder/config.yaml": "model: gpt-4o\n",
+   "profiles/coder/profile.yaml": "description: writes code\n",
+   "profiles/writer/config.yaml": "{}\n",
+   "profiles/writer/profile.yaml": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+   "profiles/blank/SOUL.md": "x\n",
+   "profiles/gone/config.yaml": "{}\n",
+   "profiles/.deleted/gone": "incomplete\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles/blank/profile.yaml",
+   "profiles/writer/profile.yaml",
+   "profile.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "writes code\n",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "writer"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "[auto] auto text\n",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "blank"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "(no description set for 'blank')\n",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "(no description set for 'default')\n",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": "Error: profile 'nope' not found\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "Bad Name"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": "Error: 'bad name' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": "profile describe: profile name is required (or --all --auto)\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "--all"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": "profile describe: --all requires --auto\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "--all",
+     "--auto",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": "profile describe: --all is mutually exclusive with a profile name / --text\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "coder",
+     "--text",
+     "t",
+     "--auto"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": null,
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": "profile describe: --text is mutually exclusive with --auto\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "blank",
+     "--text",
+     "  New desc  "
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Description updated for 'blank'.\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "blank"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "New desc\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "auto text",
+       "description_auto": true,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "writer",
+     "--text",
+     "manual"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Description updated for 'writer'.\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "manual",
+       "description_auto": false,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: manual\ndescription_auto: false\nprevious_names:\n  - old\n  - ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "writer"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "manual\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "manual",
+       "description_auto": false,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: manual\ndescription_auto: false\nprevious_names:\n  - old\n  - ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "default",
+     "--text",
+     "the root"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Description updated for 'default'.\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "manual",
+       "description_auto": false,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: manual\ndescription_auto: false\nprevious_names:\n  - old\n  - ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "description": "the root",
+       "description_auto": false
+      },
+      "raw": "description: the root\ndescription_auto: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "the root\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "manual",
+       "description_auto": false,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: manual\ndescription_auto: false\nprevious_names:\n  - old\n  - ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "description": "the root",
+       "description_auto": false
+      },
+      "raw": "description: the root\ndescription_auto: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "nope",
+     "--text",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "manual",
+       "description_auto": false,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: manual\ndescription_auto: false\nprevious_names:\n  - old\n  - ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "description": "the root",
+       "description_auto": false
+      },
+      "raw": "description: the root\ndescription_auto: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "Error: profile directory does not exist: <HOME>/.hermes/profiles/nope\n"
+   },
+   {
+    "argv": [
+     "profile",
+     "describe",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "(no description set for 'gone')\n",
+    "files": {
+     "profiles/blank/profile.yaml": {
+      "yaml": {
+       "description": "New desc",
+       "description_auto": false
+      },
+      "raw": "description: New desc\ndescription_auto: false\n",
+      "mode": "0o644"
+     },
+     "profiles/writer/profile.yaml": {
+      "yaml": {
+       "description": "manual",
+       "description_auto": false,
+       "previous_names": [
+        "old",
+        " old "
+       ]
+      },
+      "raw": "description: manual\ndescription_auto: false\nprevious_names:\n  - old\n  - ' old '\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "description": "the root",
+       "description_auto": false
+      },
+      "raw": "description: the root\ndescription_auto: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "profile_rename_identity",
+  "files": {
+   "profiles/coder/config.yaml": "model: gpt-4o\n",
+   "profiles/coder/profile.yaml": "description: writes code\n",
+   "profiles/writer/config.yaml": "{}\n",
+   "profiles/writer/profile.yaml": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+   "profiles/blank/SOUL.md": "x\n",
+   "profiles/gone/config.yaml": "{}\n",
+   "profiles/.deleted/gone": "incomplete\n"
+  },
+  "sql": {
+   "state.db": [
+    "UPDATE sessions SET profile_name='coder', session_key='agent:coder:telegram:dm:1', origin_json='{\"profile\": \"coder\", \"platform\": \"telegram\"}' WHERE id='s_alpha_0001'",
+    "UPDATE sessions SET profile_name='writer', session_key='agent:writer:x' WHERE id='s_beta_0002'",
+    "UPDATE sessions SET session_key='agent:coderx:y' WHERE id='s_gamma_0003'",
+    "INSERT INTO gateway_routing VALUES ('default', 'agent:coder:telegram:dm:1', '{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}', 1.0)",
+    "INSERT INTO gateway_routing VALUES ('default', 'agent:writer:z', '{}', 2.0)",
+    "INSERT INTO gateway_heartbeats VALUES ('b1', 11, 1.0, 2.0, 'coder', 'h')",
+    "INSERT INTO gateway_heartbeats VALUES ('b2', 12, 1.0, 2.0, 'writer', 'h')",
+    "INSERT INTO state_meta VALUES ('gateway.local_policy.v1:abc', '{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}')",
+    "INSERT INTO state_meta VALUES ('gateway.api.binding.v1.k', '{\"route\": \"agent:other:r\"}')"
+   ]
+  },
+  "scrub": [],
+  "setup": [
+   "mkdir -p ../.local/bin && printf '#!/bin/sh\\nexec hermes -p coder \"$@\"\\n' > ../.local/bin/coder && chmod +x ../.local/bin/coder",
+   "printf 'coder\\n' > active_profile"
+  ],
+  "copy": {
+   "state.db": "testdata/golden/sessions_mutators/fixture.db"
+  },
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "active_profile",
+   "profile.yaml",
+   "../.local/bin",
+   "../.local/bin/coder2",
+   "profiles/coder2/profile.yaml",
+   "profiles/ls/profile.yaml",
+   "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id",
+   "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key",
+   "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id",
+   "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "coder",
+     "default"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Cannot rename to 'default' — it is reserved.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "coder",
+     "writer"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: A profile named 'writer' already exists. Switch to it with `hermes profile use writer`, see all profiles with `hermes profile list`, or choose a different name.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "nope",
+     "x2"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: No profile named 'nope'. See your profiles with: hermes profile list\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "coder",
+     "Bad Name"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: 'bad name' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "coder",
+     "hermes"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Profile name 'hermes' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "default",
+     "   "
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Display name cannot be empty.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "default",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Display name too long (65 chars, max 64).\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": null,
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "Default",
+     "  My Root  "
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Display name set: My Root (canonical id remains 'default')\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder",
+       "agent:coder:telegram:dm:1",
+       "{\"profile\": \"coder\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder:telegram:dm:1",
+       "{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "coder",
+     "Coder2"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Renamed coder → coder2\n✓ Alias updated: coder2\n✓ Active profile updated: coder2\n\nProfile renamed: coder → Coder2\nPath: <HOME>/.hermes/profiles/coder2\n\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder2",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder2\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder2"
+     ],
+     "../.local/bin/coder2": {
+      "text": "#!/bin/sh\nexec hermes -p coder2 \"$@\"\n",
+      "mode": "0o755"
+     },
+     "profiles/coder2/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n",
+      "mode": "0o644"
+     },
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder2",
+       "agent:coder2:telegram:dm:1",
+       "{\"profile\": \"coder2\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder2:telegram:dm:1",
+       "{\"session_key\": \"agent:coder2:telegram:dm:1\", \"origin\": {\"profile\": \"coder2\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder2"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder2:r\", \"entry\": {\"session_key\": \"agent:coder2:r\", \"origin\": {\"profile\": \"coder2\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "\n Profile          Model                        Gateway      Alias        Distribution\n ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────\n  My Root (default) —                            stopped      —            —\n  blank           —                            stopped      —            —\n ◆coder2          gpt-4o                       stopped      coder2       —\n  writer          —                            stopped      —            —\n  gone            —                            delete incomplete\n\nDeletion of profile 'gone' did not finish: <HOME>/.hermes/profiles/gone still holds its files. Finish it with `hermes profile delete gone`, or keep it with `hermes profile rename gone <new-name>`.\n\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "coder2",
+      "gone",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "coder2\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "coder2"
+     ],
+     "../.local/bin/coder2": {
+      "text": "#!/bin/sh\nexec hermes -p coder2 \"$@\"\n",
+      "mode": "0o755"
+     },
+     "profiles/coder2/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n",
+      "mode": "0o644"
+     },
+     "profiles/ls/profile.yaml": null,
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "coder2",
+       "agent:coder2:telegram:dm:1",
+       "{\"profile\": \"coder2\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:coder2:telegram:dm:1",
+       "{\"session_key\": \"agent:coder2:telegram:dm:1\", \"origin\": {\"profile\": \"coder2\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "coder2"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:coder2:r\", \"entry\": {\"session_key\": \"agent:coder2:r\", \"origin\": {\"profile\": \"coder2\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "coder2",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Renamed coder2 → ls\n⚠ Cannot create alias 'ls' — 'ls' conflicts with an existing command (/usr/bin/ls)\n✓ Active profile updated: ls\n\nProfile renamed: coder2 → ls\nPath: <HOME>/.hermes/profiles/ls\n\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "migrate-identity",
+     "coder",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Session/routing identity migrated: coder → ls\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "migrate-identity",
+     "coder",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: No profile named 'nope'. See your profiles with: hermes profile list\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "migrate-identity",
+     "default",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Identity migration applies to named profiles only.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "migrate-identity",
+     "Bad Name",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: 'bad name' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "purge-identity",
+     "writer"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Profile 'writer' exists; purge-identity only settles the identity of a delete that has already completed.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "purge-identity",
+     "default"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: Identity purge applies to named profiles only.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "purge-identity",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Session/routing identity purged: ghost\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "purge-identity",
+     "Bad Name"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 1,
+    "stdout": "Error: 'bad name' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "gone",
+     "gone2"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin"
+    },
+    "exit": 0,
+    "stdout": "✓ Renamed gone → gone2\n✓ Alias updated: gone2\n\nProfile renamed: gone → gone2\nPath: <HOME>/.hermes/profiles/gone2\n\n",
+    "files": {
+     "profiles": [
+      ".deleted",
+      "blank",
+      "gone2",
+      "ls",
+      "writer"
+     ],
+     "active_profile": {
+      "text": "ls\n",
+      "mode": "0o644"
+     },
+     "profile.yaml": {
+      "yaml": {
+       "display_name": "My Root"
+      },
+      "raw": "display_name: My Root\n",
+      "mode": "0o644"
+     },
+     "../.local/bin": [
+      "gone2"
+     ],
+     "../.local/bin/coder2": null,
+     "profiles/coder2/profile.yaml": null,
+     "profiles/ls/profile.yaml": {
+      "yaml": {
+       "description": "writes code",
+       "previous_names": [
+        "coder",
+        "coder2"
+       ]
+      },
+      "raw": "description: writes code\nprevious_names:\n  - coder\n  - coder2\n",
+      "mode": "0o644"
+     },
+     "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id": [
+      [
+       "s_alpha_0001",
+       "ls",
+       "agent:ls:telegram:dm:1",
+       "{\"profile\": \"ls\", \"platform\": \"telegram\"}"
+      ],
+      [
+       "s_beta_0002",
+       "writer",
+       "agent:writer:x",
+       null
+      ],
+      [
+       "s_gamma_0003",
+       null,
+       "agent:coderx:y",
+       null
+      ]
+     ],
+     "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key": [
+      [
+       "default",
+       "agent:ls:telegram:dm:1",
+       "{\"session_key\": \"agent:ls:telegram:dm:1\", \"origin\": {\"profile\": \"ls\"}, \"n\": \"é\"}"
+      ],
+      [
+       "default",
+       "agent:writer:z",
+       "{}"
+      ]
+     ],
+     "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id": [
+      [
+       "b1",
+       "ls"
+      ],
+      [
+       "b2",
+       "writer"
+      ]
+     ],
+     "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key": [
+      [
+       "gateway.api.binding.v1.k",
+       "{\"route\": \"agent:other:r\"}"
+      ],
+      [
+       "gateway.local_policy.v1:abc",
+       "{\"route\": \"agent:ls:r\", \"entry\": {\"session_key\": \"agent:ls:r\", \"origin\": {\"profile\": \"ls\"}}, \"profile_id\": \"p\"}"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "profile_identity_no_db",
+  "files": {
+   "profiles/a/config.yaml": "{}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "profiles",
+   "state.db"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile",
+     "migrate-identity",
+     "old",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Session/routing identity migrated: old → a\n",
+    "files": {
+     "profiles": [
+      "a"
+     ],
+     "state.db": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "purge-identity",
+     "old"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Session/routing identity purged: old\n",
+    "files": {
+     "profiles": [
+      "a"
+     ],
+     "state.db": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "profile",
+     "rename",
+     "a",
+     "b",
+     "--bogus"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "profiles": [
+      "a"
+     ],
+     "state.db": null
+    },
+    "stderr": "usage: hermes [-h] [--version] [-z PROMPT] [--usage-file PATH] [--cpu-profile PATH] [-m MODEL]\n              [--provider PROVIDER] [--reasoning LEVEL] [-t TOOLSETS] [--resume SESSION]\n              [--no-restore-cwd] [--in DIR] [--continue [SESSION_NAME]] [--worktree]\n              [--accept-hooks] [--skills SKILLS] [--yolo] [--pass-session-id] [--checkpoints]\n              [--ignore-user-config] [--ignore-rules] [--safe-mode] [--tui] [--native] [--cli]\n              [--dev]\n              <command> ...\nhermes: error: unrecognized arguments: --bogus\n"
+   }
+  ]
+ }
+]

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -769,23 +770,11 @@ func cmdProfileAlias(c *Ctx) int {
 	if custom != "" {
 		target, _ = home.NormalizeProfileName(name)
 	}
+	wp, ok := createWrapperScript(c.Stdout, canon, target)
+	if !ok {
+		return 0
+	}
 	wd := wrapperDir()
-	if err := os.MkdirAll(wd, 0o777); err != nil {
-		fmt.Fprintf(c.Stdout, "⚠ Could not create %s: %s\n", wd, err)
-		return 0
-	}
-	wp := filepath.Join(wd, canon)
-	exe := "hermes"
-	if p, err := exec.LookPath("hermes"); err == nil {
-		exe = p
-	}
-	if err := os.WriteFile(wp, []byte("#!/bin/sh\nexec "+shQuote(exe)+" -p "+target+" \"$@\"\n"), 0o666); err != nil {
-		fmt.Fprintf(c.Stdout, "⚠ Could not create wrapper at %s: %s\n", wp, err)
-		return 0
-	}
-	if st, err := os.Stat(wp); err == nil {
-		os.Chmod(wp, st.Mode().Perm()|0o111)
-	}
 	fmt.Fprintf(c.Stdout, "✓ Alias created: %s\n", wp)
 	inPath := false
 	for _, d := range filepath.SplitList(os.Getenv("PATH")) {
@@ -795,6 +784,41 @@ func cmdProfileAlias(c *Ctx) int {
 		fmt.Fprintf(c.Stdout, "⚠ %s is not in your PATH.\n", wd)
 	}
 	return 0
+}
+
+// createWrapperScript is profiles.create_wrapper_script (alias already validated).
+func createWrapperScript(w io.Writer, canon, target string) (string, bool) {
+	wd := wrapperDir()
+	if err := os.MkdirAll(wd, 0o777); err != nil {
+		fmt.Fprintf(w, "⚠ Could not create %s: %s\n", wd, err)
+		return "", false
+	}
+	wp := filepath.Join(wd, canon)
+	exe := "hermes"
+	if p, err := exec.LookPath("hermes"); err == nil {
+		exe = p
+	}
+	if err := os.WriteFile(wp, []byte("#!/bin/sh\nexec "+shQuote(exe)+" -p "+target+" \"$@\"\n"), 0o666); err != nil {
+		fmt.Fprintf(w, "⚠ Could not create wrapper at %s: %s\n", wp, err)
+		return "", false
+	}
+	if st, err := os.Stat(wp); err == nil {
+		os.Chmod(wp, st.Mode().Perm()|0o111)
+	}
+	return wp, true
+}
+
+// removeWrapperScript is profiles.remove_wrapper_script.
+func removeWrapperScript(name string) bool {
+	canon, err := home.NormalizeProfileName(name)
+	if err != nil || validateAliasName(canon) != nil {
+		return false
+	}
+	w := filepath.Join(wrapperDir(), canon)
+	if !isOurWrapper(w) {
+		return false
+	}
+	return os.Remove(w) == nil
 }
 
 // distStr is profile_distribution._str: str(data.get(key) or default).

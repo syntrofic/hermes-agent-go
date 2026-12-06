@@ -7,13 +7,14 @@ A suite is a JSON file: {"cases": [{"name", "files": {relpath: text}, "steps": [
 replaced by <HOME>), exit code, and the watched files after each step (YAML parsed to data;
 missing = null). Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
 """
-import json, os, re, sqlite3, subprocess, sys, tempfile
+import json, os, re, shutil, sqlite3, subprocess, sys, tempfile
 from ruamel.yaml import YAML
 _Y = YAML(typ="safe", pure=True)
 
 SRC, SUITE, OUT = sys.argv[1:4]
 HERMES = os.path.join(os.path.dirname(sys.executable), "hermes")
 suite = json.load(open(SUITE))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def watched(hh, rel):
     if rel.startswith("sql:"):  # "sql:<relpath>|<query>": rows as lists, null when the file is missing
@@ -50,6 +51,10 @@ for case in suite["cases"]:
             p = os.path.join(hh, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "w", encoding="utf-8").write(text)
+        for rel, src in case.get("copy", {}).items():  # repo-relative fixture files (e.g. a state.db)
+            p = os.path.join(hh, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            shutil.copyfile(os.path.join(REPO, src), p)
         for rel, stmts in case.get("sql", {}).items():
             p = os.path.join(hh, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -69,12 +74,15 @@ for case in suite["cases"]:
             env.update(st.get("env", {}))
             p = subprocess.run([HERMES, *st["argv"]], input=st.get("stdin", ""), capture_output=True,
                                text=True, env=env, cwd=tmp, timeout=120)
-            steps.append({"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
-                          "stdout": scrubbed(p.stdout.replace(home, "<HOME>"), scrub),
-                          "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}})
+            rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
+                   "stdout": scrubbed(p.stdout.replace(home, "<HOME>"), scrub),
+                   "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}}
+            if case.get("stderr"):  # opt-in: compare stderr too
+                rec["stderr"] = scrubbed(p.stderr.replace(home, "<HOME>"), scrub)
+            steps.append(rec)
             if p.stderr.strip():
                 print(f"[{case['name']}] stderr: {p.stderr.strip()[:200]}", file=sys.stderr)
         out.append({"name": case["name"], "files": case.get("files", {}), "sql": case.get("sql", {}),
-                    "scrub": case.get("scrub", []), "setup": case.get("setup", []), "watch": case.get("watch", []), "steps": steps})
+                    "scrub": case.get("scrub", []), "setup": case.get("setup", []), "copy": case.get("copy", {}), "stderr": bool(case.get("stderr")), "watch": case.get("watch", []), "steps": steps})
 json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(out), "cases ->", OUT)

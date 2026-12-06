@@ -1,0 +1,461 @@
+{
+ "cases": [
+  {
+   "name": "profile_describe",
+   "files": {
+    "profiles/coder/config.yaml": "model: gpt-4o\n",
+    "profiles/coder/profile.yaml": "description: writes code\n",
+    "profiles/writer/config.yaml": "{}\n",
+    "profiles/writer/profile.yaml": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+    "profiles/blank/SOUL.md": "x\n",
+    "profiles/gone/config.yaml": "{}\n",
+    "profiles/.deleted/gone": "incomplete\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "writer"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "blank"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "Bad Name"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "--all"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "--all",
+      "--auto",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "coder",
+      "--text",
+      "t",
+      "--auto"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "blank",
+      "--text",
+      "  New desc  "
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "blank"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "writer",
+      "--text",
+      "manual"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "writer"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "default",
+      "--text",
+      "the root"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "nope",
+      "--text",
+      "x"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "describe",
+      "gone"
+     ]
+    }
+   ],
+   "stderr": true,
+   "watch": [
+    "profiles/blank/profile.yaml",
+    "profiles/writer/profile.yaml",
+    "profile.yaml"
+   ]
+  },
+  {
+   "name": "profile_rename_identity",
+   "files": {
+    "profiles/coder/config.yaml": "model: gpt-4o\n",
+    "profiles/coder/profile.yaml": "description: writes code\n",
+    "profiles/writer/config.yaml": "{}\n",
+    "profiles/writer/profile.yaml": "description: auto text\ndescription_auto: true\nprevious_names:\n- old\n- ' old '\n",
+    "profiles/blank/SOUL.md": "x\n",
+    "profiles/gone/config.yaml": "{}\n",
+    "profiles/.deleted/gone": "incomplete\n"
+   },
+   "setup": [
+    "mkdir -p ../.local/bin && printf '#!/bin/sh\\nexec hermes -p coder \"$@\"\\n' > ../.local/bin/coder && chmod +x ../.local/bin/coder",
+    "printf 'coder\\n' > active_profile"
+   ],
+   "copy": {
+    "state.db": "testdata/golden/sessions_mutators/fixture.db"
+   },
+   "sql": {
+    "state.db": [
+     "UPDATE sessions SET profile_name='coder', session_key='agent:coder:telegram:dm:1', origin_json='{\"profile\": \"coder\", \"platform\": \"telegram\"}' WHERE id='s_alpha_0001'",
+     "UPDATE sessions SET profile_name='writer', session_key='agent:writer:x' WHERE id='s_beta_0002'",
+     "UPDATE sessions SET session_key='agent:coderx:y' WHERE id='s_gamma_0003'",
+     "INSERT INTO gateway_routing VALUES ('default', 'agent:coder:telegram:dm:1', '{\"session_key\": \"agent:coder:telegram:dm:1\", \"origin\": {\"profile\": \"coder\"}, \"n\": \"\u00e9\"}', 1.0)",
+     "INSERT INTO gateway_routing VALUES ('default', 'agent:writer:z', '{}', 2.0)",
+     "INSERT INTO gateway_heartbeats VALUES ('b1', 11, 1.0, 2.0, 'coder', 'h')",
+     "INSERT INTO gateway_heartbeats VALUES ('b2', 12, 1.0, 2.0, 'writer', 'h')",
+     "INSERT INTO state_meta VALUES ('gateway.local_policy.v1:abc', '{\"route\": \"agent:coder:r\", \"entry\": {\"session_key\": \"agent:coder:r\", \"origin\": {\"profile\": \"coder\"}}, \"profile_id\": \"p\"}')",
+     "INSERT INTO state_meta VALUES ('gateway.api.binding.v1.k', '{\"route\": \"agent:other:r\"}')"
+    ]
+   },
+   "stderr": true,
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "coder",
+      "default"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "coder",
+      "writer"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "nope",
+      "x2"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "coder",
+      "Bad Name"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "coder",
+      "hermes"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "default",
+      "   "
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "default",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "Default",
+      "  My Root  "
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "coder",
+      "Coder2"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "list"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "coder2",
+      "ls"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "migrate-identity",
+      "coder",
+      "ls"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "migrate-identity",
+      "coder",
+      "nope"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "migrate-identity",
+      "default",
+      "ls"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "migrate-identity",
+      "Bad Name",
+      "ls"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "purge-identity",
+      "writer"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "purge-identity",
+      "default"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "purge-identity",
+      "ghost"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "purge-identity",
+      "Bad Name"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "gone",
+      "gone2"
+     ],
+     "env": {
+      "PATH": "/usr/bin:/bin"
+     }
+    }
+   ],
+   "watch": [
+    "profiles",
+    "active_profile",
+    "profile.yaml",
+    "../.local/bin",
+    "../.local/bin/coder2",
+    "profiles/coder2/profile.yaml",
+    "profiles/ls/profile.yaml",
+    "sql:state.db|SELECT id, profile_name, session_key, origin_json FROM sessions WHERE id IN ('s_alpha_0001','s_beta_0002','s_gamma_0003') ORDER BY id",
+    "sql:state.db|SELECT scope, session_key, entry_json FROM gateway_routing ORDER BY session_key",
+    "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id",
+    "sql:state.db|SELECT key, value FROM state_meta WHERE key LIKE 'gateway.%' ORDER BY key"
+   ]
+  },
+  {
+   "name": "profile_identity_no_db",
+   "files": {
+    "profiles/a/config.yaml": "{}\n"
+   },
+   "stderr": true,
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "migrate-identity",
+      "old",
+      "a"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "purge-identity",
+      "old"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "rename",
+      "a",
+      "b",
+      "--bogus"
+     ]
+    }
+   ],
+   "watch": [
+    "profiles",
+    "state.db"
+   ]
+  }
+ ]
+}

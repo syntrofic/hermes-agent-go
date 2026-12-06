@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 160 | 42 | 202 |
+| G1 | 156 | 47 | 203 |
 | G2 | 114 | 0 | 114 |
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **606** | **46** | **652** |
+| **All** | **602** | **51** | **653** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **91**. CLI leaves that still exit 70: **354**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **96**. CLI leaves that still exit 70: **349**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -236,18 +236,13 @@ Official: `hermes_cli/subcommands/pause.py`. Verify: —. Go: paths without a ha
 
 - [ ] `hermes pause`
 
-### `hermes profile` (10 left of 16)
+### `hermes profile` (5 left of 16)
 Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Verify: `test_profile_alias_orphan_removal.py`, `test_profile_cleanup_foreign_unit.py`, `test_profile_clone_channels.py`, `test_profile_credential_collisions.py` (+47). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes profile create`
-- [ ] `hermes profile delete`
-- [ ] `hermes profile describe`
 - [ ] `hermes profile export`
 - [ ] `hermes profile import`
 - [ ] `hermes profile install`
-- [ ] `hermes profile migrate-identity`
-- [ ] `hermes profile purge-identity`
-- [ ] `hermes profile rename`
 - [ ] `hermes profile update`
 - [x] `hermes profile` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 - [x] `hermes profile list` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
@@ -255,6 +250,11 @@ Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Veri
 - [x] `hermes profile show` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 - [x] `hermes profile alias` — D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
 - [x] `hermes profile info` — D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
+- [x] `hermes profile describe` — D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial; --auto still partial)
+- [x] `hermes profile rename` — D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial, TestProfileRenameRekeysCheckpointProjects, TestProfileRenameRemovesOwnedUserUnit)
+- [x] `hermes profile migrate-identity` — D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
+- [x] `hermes profile purge-identity` — D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
+- [x] `hermes profile delete` — D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 
 ### `hermes project` (12 left of 12)
 Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, `test_projects_cli.py`, `test_projects_db.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
@@ -380,7 +380,7 @@ Official: `hermes_cli/subcommands/worktree.py`, `hermes_cli/worktree_cmd.py`. Ve
 - [ ] `hermes worktree prune`
 - [ ] `hermes worktree restore`
 
-### Partial flags that still exit 70 on registered handlers (13 left of 13)
+### Partial flags that still exit 70 on registered handlers (14 left of 14)
 Go: the handler exists but the named mode returns exit 70.
 
 - [ ] partial `hermes sessions browse`
@@ -396,6 +396,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes gateway status --system`
 - [ ] partial `hermes acp --setup`
 - [ ] partial `hermes acp --setup-browser`
+- [ ] partial `hermes profile describe --auto`
 
 ## G2 — Extensions (needs: G1 + subprocess + git + HTTP client)
 

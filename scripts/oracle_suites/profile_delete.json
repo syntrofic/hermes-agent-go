@@ -1,0 +1,138 @@
+{
+ "cases": [
+  {
+   "name": "profile_delete",
+   "files": {
+    "profiles/coder/config.yaml": "model:\n  default: gpt-4o\n  provider: openai\n",
+    "profiles/coder/distribution.yaml": "name: acme\nsource: https://example.invalid/TESTONLY/x.git\n",
+    "profiles/coder/skills/a/SKILL.md": "---\nname: a\n---\n",
+    "profiles/coder/gateway.pid": "{\"pid\": 999999, \"hermes_home\": \"/nowhere\"}\n",
+    "profiles/coder/sub/deep/file.txt": "x\n",
+    "profiles/writer/config.yaml": "model: m1\n",
+    "profiles/plain/SOUL.md": "x\n",
+    "profiles/gone/config.yaml": "{}\n",
+    "profiles/.deleted/gone": "incomplete\n"
+   },
+   "setup": [
+    "mkdir -p ../.local/bin && printf '#!/bin/sh\\nexec hermes -p coder \"$@\"\\n' > ../.local/bin/coder && chmod +x ../.local/bin/coder",
+    "printf 'coder\\n' > active_profile",
+    "chmod 0555 profiles/coder/sub/deep"
+   ],
+   "copy": {
+    "state.db": "testdata/golden/sessions_mutators/fixture.db"
+   },
+   "sql": {
+    "state.db": [
+     "UPDATE sessions SET profile_name='coder', session_key='agent:coder:x' WHERE id='s_alpha_0001'",
+     "INSERT INTO gateway_routing VALUES ('default', 'agent:coder:telegram:dm:1', '{}', 1.0)",
+     "INSERT INTO gateway_routing VALUES ('default', 'agent:writer:z', '{}', 2.0)",
+     "INSERT INTO gateway_heartbeats VALUES ('b1', 11, 1.0, 2.0, 'coder', 'h')",
+     "INSERT INTO gateway_heartbeats VALUES ('b2', 12, 1.0, 2.0, 'writer', 'h')"
+    ]
+   },
+   "stderr": true,
+   "steps": [
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "Default",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "Bad Name"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "coder"
+     ],
+     "stdin": "nope\n"
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "writer"
+     ],
+     "stdin": "  writer  \n"
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "coder",
+      "--yes"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "gone",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "delete",
+      "plain",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "purge-identity",
+      "coder"
+     ]
+    }
+   ],
+   "watch": [
+    "profiles",
+    "profiles/.deleted",
+    "profiles/.deleted/coder",
+    "profiles/.deleted/gone",
+    "active_profile",
+    "../.local/bin",
+    "sql:state.db|SELECT id, profile_name, session_key FROM sessions WHERE id='s_alpha_0001'",
+    "sql:state.db|SELECT session_key FROM gateway_routing ORDER BY session_key",
+    "sql:state.db|SELECT backend_id, profile FROM gateway_heartbeats ORDER BY backend_id"
+   ]
+  }
+ ]
+}

@@ -40,3 +40,8 @@ profile use	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatch
 profile show	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 profile alias	D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
 profile info	D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
+profile describe	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial; --auto still partial)
+profile rename	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial, TestProfileRenameRekeysCheckpointProjects, TestProfileRenameRemovesOwnedUserUnit)
+profile migrate-identity	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
+profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
+profile delete	D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
