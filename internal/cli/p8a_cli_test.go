@@ -172,9 +172,6 @@ func TestCronUnimplementedSubcommandsStayExit70(t *testing.T) {
 		{"cron", "run", "x"},
 		{"cron", "status"},
 		{"cron", "doctor"},
-		{"cron", "runs"},
-		{"cron", "incidents"},
-		{"cron", "notepad", "x"},
 		{"cron", "cancel", "x"},
 	} {
 		code, _, se := run(args...)
