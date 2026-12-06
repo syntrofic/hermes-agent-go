@@ -1,0 +1,4066 @@
+[
+ {
+  "method": "agents.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for agents.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "agents.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for agents.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "approval.pending",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for approval.pending: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "approval.pending",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for approval.pending: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "approval.received",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for approval.received: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "approval.received",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for approval.received: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "approval.respond",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for approval.respond: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "approval.respond",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for approval.respond: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.auto_reload",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for billing.auto_reload: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.auto_reload",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for billing.auto_reload: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.charge",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for billing.charge: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.charge",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for billing.charge: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.charge_status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for billing.charge_status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.charge_status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for billing.charge_status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.keep_going_on_credits",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for billing.keep_going_on_credits: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.keep_going_on_credits",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for billing.keep_going_on_credits: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.state",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for billing.state: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.state",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for billing.state: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.step_up",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for billing.step_up: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "billing.step_up",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for billing.step_up: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_delivery.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for bot_delivery.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_delivery.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for bot_delivery.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.deliver",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for bot_relay.deliver: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.deliver",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for bot_relay.deliver: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.outbox.drain",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for bot_relay.outbox.drain: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.outbox.drain",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for bot_relay.outbox.drain: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.reply",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for bot_relay.reply: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.reply",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for bot_relay.reply: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.roster.sync",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for bot_relay.roster.sync: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "bot_relay.roster.sync",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for bot_relay.roster.sync: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "browser.manage",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for browser.manage: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "browser.manage",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for browser.manage: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "clarify.lock",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for clarify.lock: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "clarify.lock",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for clarify.lock: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "cli.exec",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for cli.exec: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "cli.exec",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for cli.exec: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "client.activity",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for client.activity: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "client.activity",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for client.activity: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "client.capabilities",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for client.capabilities: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "client.capabilities",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for client.capabilities: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "client.capabilities",
+  "params": {
+   "client": {
+    "zz_nested": 1
+   }
+  },
+  "problem": "invalid params for client.capabilities: client.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "clipboard.paste",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for clipboard.paste: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "clipboard.paste",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for clipboard.paste: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "command.dispatch",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for command.dispatch: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "command.dispatch",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for command.dispatch: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "command.resolve",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for command.resolve: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "command.resolve",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for command.resolve: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "commands.catalog",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for commands.catalog: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "commands.catalog",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for commands.catalog: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "complete.path",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for complete.path: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "complete.path",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for complete.path: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "complete.slash",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for complete.slash: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "complete.slash",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for complete.slash: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "config.get",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for config.get: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "config.get",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for config.get: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "config.set",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for config.set: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "config.set",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for config.set: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "config.show",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for config.show: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "config.show",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for config.show: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connection.respond",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connection.respond: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connection.respond",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connection.respond: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connection.respond",
+  "params": {
+   "result": {
+    "zz_nested": 1
+   }
+  },
+  "problem": "invalid params for connection.respond: result.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.accounts",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.accounts: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.accounts",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.accounts: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.accounts.remove",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.accounts.remove: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.accounts.remove",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.accounts.remove: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.accounts.rename",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.accounts.rename: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.accounts.rename",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.accounts.rename: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.catalog",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.catalog: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.catalog",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.catalog: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.connect",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.connect: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.connect",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.connect: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.operation.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.operation.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.operation.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.operation.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.operation.wake",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.operation.wake: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.operation.wake",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.operation.wake: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.policy.get",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.policy.get: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.policy.get",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.policy.get: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.policy.set",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.policy.set: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.policy.set",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.policy.set: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.tools",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for connectors.tools: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "connectors.tools",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for connectors.tools: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "cron.manage",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for cron.manage: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "cron.manage",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for cron.manage: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "delegation.pause",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for delegation.pause: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "delegation.pause",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for delegation.pause: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "delegation.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for delegation.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "delegation.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for delegation.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "diagnostics.share_nous",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for diagnostics.share_nous: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "diagnostics.share_nous",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for diagnostics.share_nous: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.install",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.install: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.install",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.install: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.lease.acquire",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.lease.acquire: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.lease.acquire",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.lease.acquire: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.lease.release",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.lease.release: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.lease.release",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.lease.release: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.observe",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.observe: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.observe",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.observe: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.start",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.start: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.start",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.start: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.stop",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.stop: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.stop",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.stop: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.switchSandboxImage",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.switchSandboxImage: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.switchSandboxImage",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.switchSandboxImage: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.thumbnail",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for display.thumbnail: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "display.thumbnail",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for display.thumbnail: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "file.attach",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for file.attach: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "file.attach",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for file.attach: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "file.attach",
+  "params": {
+   "staged_upload": {
+    "zz_nested": 1
+   }
+  },
+  "problem": "invalid params for file.attach: staged_upload.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.ack_notice",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for free_tier.ack_notice: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.ack_notice",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for free_tier.ack_notice: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.challenge_result",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for free_tier.challenge_result: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.challenge_result",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for free_tier.challenge_result: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.claim_nudge",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for free_tier.claim_nudge: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.claim_nudge",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for free_tier.claim_nudge: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.provision",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for free_tier.provision: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.provision",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for free_tier.provision: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for free_tier.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "free_tier.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for free_tier.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "gateway.capabilities",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for gateway.capabilities: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "gateway.capabilities",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for gateway.capabilities: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.approve",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.approve: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.approve",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.approve: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.attachment.download",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.attachment.download: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.attachment.download",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.attachment.download: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.attachment.upload",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.attachment.upload: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.attachment.upload",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.attachment.upload: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.capabilities",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.capabilities: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.capabilities",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.capabilities: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.context",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.context: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.context",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.context: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.continue",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.continue: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.continue",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.continue: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.create",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.create: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.create",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.create: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.demote",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.demote: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.demote",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.demote: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.disband",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.disband: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.disband",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.disband: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.discard",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.discard: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.discard",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.discard: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.log",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.log: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.log",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.log: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.peer.invite",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.peer.invite: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.peer.invite",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.peer.invite: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.peer.register",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.peer.register: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.peer.register",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.peer.register: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.peer.revoke",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.peer.revoke: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.peer.revoke",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.peer.revoke: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.promote",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.promote: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.promote",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.promote: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.rename",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.rename: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.rename",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.rename: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.replica_state",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.replica_state: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.replica_state",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.replica_state: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.replicate",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.replicate: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.replicate",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.replicate: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.retry",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.retry: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.retry",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.retry: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.send",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.send: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.send",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.send: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.state",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.state: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.state",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.state: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.stop",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for groups.stop: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "groups.stop",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for groups.stop: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "handoff.fail",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for handoff.fail: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "handoff.fail",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for handoff.fail: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "handoff.request",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for handoff.request: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "handoff.request",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for handoff.request: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "handoff.state",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for handoff.state: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "handoff.state",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for handoff.state: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "i18n.catalog",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for i18n.catalog: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "i18n.catalog",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for i18n.catalog: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "i18n.languages",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for i18n.languages: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "i18n.languages",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for i18n.languages: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.attach",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for image.attach: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.attach",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for image.attach: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.attach_bytes",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for image.attach_bytes: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.attach_bytes",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for image.attach_bytes: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.detach",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for image.detach: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.detach",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for image.detach: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.generate",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for image.generate: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.generate",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for image.generate: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.render",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for image.render: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "image.render",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for image.render: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "input.detect_drop",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for input.detect_drop: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "input.detect_drop",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for input.detect_drop: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "insights.get",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for insights.get: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "insights.get",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for insights.get: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.delete",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for learning.delete: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.delete",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for learning.delete: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.detail",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for learning.detail: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.detail",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for learning.detail: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.edit",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for learning.edit: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.edit",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for learning.edit: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.frames",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for learning.frames: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "learning.frames",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for learning.frames: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "llm.oneshot",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for llm.oneshot: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "llm.oneshot",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for llm.oneshot: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "machine.facts",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for machine.facts: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "machine.facts",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for machine.facts: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.catalog",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.catalog: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.catalog",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.catalog: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.add",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.add: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.add",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.add: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.callback",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.oauth.callback: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.callback",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.oauth.callback: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.cancel",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.oauth.cancel: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.cancel",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.oauth.cancel: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.poll",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.oauth.poll: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.poll",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.oauth.poll: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.start",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.oauth.start: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.oauth.start",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.oauth.start: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.remove",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.remove: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.remove",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.remove: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.set_api_key",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.set_api_key: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.set_api_key",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.set_api_key: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.test",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for mcp.servers.test: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "mcp.servers.test",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for mcp.servers.test: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "message.react",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for message.react: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "message.react",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for message.react: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "model.disconnect",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for model.disconnect: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "model.disconnect",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for model.disconnect: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "model.options",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for model.options: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "model.options",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for model.options: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "model.save_key",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for model.save_key: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "model.save_key",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for model.save_key: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.set_run",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for onboarding.set_run: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.set_run",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for onboarding.set_run: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.skip",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for onboarding.skip: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.skip",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for onboarding.skip: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.start",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for onboarding.start: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.start",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for onboarding.start: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.state",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for onboarding.state: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "onboarding.state",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for onboarding.state: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "paste.collapse",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for paste.collapse: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "paste.collapse",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for paste.collapse: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pdf.attach",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pdf.attach: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pdf.attach",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pdf.attach: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.cancel",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.cancel: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.cancel",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.cancel: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.cells",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.cells: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.cells",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.cells: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.disable",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.disable: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.disable",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.disable: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.export",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.export: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.export",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.export: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.gallery",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.gallery: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.gallery",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.gallery: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.generate",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.generate: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.generate",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.generate: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.generate.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.generate.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.generate.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.generate.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.hatch",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.hatch: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.hatch",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.hatch: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.info",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.info: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.info",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.info: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.info.meta",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.info.meta: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.info.meta",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.info.meta: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.remove",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.remove: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.remove",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.remove: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.rename",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.rename: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.rename",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.rename: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.scale",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.scale: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.scale",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.scale: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.select",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.select: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.select",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.select: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.thumb",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for pet.thumb: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "pet.thumb",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for pet.thumb: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "ping",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for ping: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "ping",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for ping: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "plugins.catalog.lookup",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for plugins.catalog.lookup: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "plugins.catalog.lookup",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for plugins.catalog.lookup: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "plugins.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for plugins.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "plugins.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for plugins.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "plugins.manage",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for plugins.manage: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "plugins.manage",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for plugins.manage: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "preview.restart",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for preview.restart: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "preview.restart",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for preview.restart: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "process.kill",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for process.kill: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "process.kill",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for process.kill: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "process.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for process.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "process.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for process.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "process.stop",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for process.stop: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "process.stop",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for process.stop: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.configure",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for profiles.configure: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.configure",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for profiles.configure: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.create",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for profiles.create: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.create",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for profiles.create: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.describe",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for profiles.describe: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.describe",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for profiles.describe: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.get_asset",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for profiles.get_asset: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.get_asset",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for profiles.get_asset: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for profiles.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for profiles.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.set_asset",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for profiles.set_asset: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "profiles.set_asset",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for profiles.set_asset: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "project.facts",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for project.facts: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "project.facts",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for project.facts: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.add_folder",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.add_folder: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.add_folder",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.add_folder: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.archive",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.archive: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.archive",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.archive: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.create",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.create: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.create",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.create: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.delete",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.delete: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.delete",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.delete: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.discover_repos",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.discover_repos: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.discover_repos",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.discover_repos: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.for_cwd",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.for_cwd: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.for_cwd",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.for_cwd: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.get",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.get: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.get",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.get: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.project_sessions",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.project_sessions: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.project_sessions",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.project_sessions: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.record_repos",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.record_repos: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.record_repos",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.record_repos: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.record_repos",
+  "params": {
+   "repos": [
+    {
+     "zz_nested": 1
+    }
+   ]
+  },
+  "problem": "invalid params for projects.record_repos: repos.0.RecordRepoItem.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.record_repos",
+  "params": {
+   "discovery_policy": {
+    "zz_nested": 1
+   }
+  },
+  "problem": "invalid params for projects.record_repos: discovery_policy.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.remove_folder",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.remove_folder: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.remove_folder",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.remove_folder: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.set_active",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.set_active: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.set_active",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.set_active: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.set_primary",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.set_primary: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.set_primary",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.set_primary: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.tree",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.tree: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.tree",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.tree: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.update",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for projects.update: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "projects.update",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for projects.update: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "prompt.background",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for prompt.background: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "prompt.background",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for prompt.background: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "prompt.btw",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for prompt.btw: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "prompt.btw",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for prompt.btw: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "prompt.submit",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for prompt.submit: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "prompt.submit",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for prompt.submit: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "reload.env",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for reload.env: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "reload.env",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for reload.env: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "reload.mcp",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for reload.mcp: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "reload.mcp",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for reload.mcp: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "request.answer",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for request.answer: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "request.answer",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for request.answer: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "rollback.diff",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for rollback.diff: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "rollback.diff",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for rollback.diff: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "rollback.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for rollback.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "rollback.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for rollback.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "rollback.restore",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for rollback.restore: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "rollback.restore",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for rollback.restore: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.activate",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.activate: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.activate",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.activate: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.active_list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.active_list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.active_list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.active_list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.archive",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.archive: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.archive",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.archive: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.branch",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.branch: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.branch",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.branch: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.branch_stored",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.branch_stored: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.branch_stored",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.branch_stored: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.branch_whole",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.branch_whole: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.branch_whole",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.branch_whole: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.close",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.close: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.close",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.close: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.compress",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.compress: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.compress",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.compress: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.context_breakdown",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.context_breakdown: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.context_breakdown",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.context_breakdown: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.control",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.control: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.control",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.control: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.control",
+  "params": {
+   "args": {
+    "zz_nested": 1
+   }
+  },
+  "problem": "invalid params for session.control: args.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.control.read",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.control.read: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.control.read",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.control.read: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.create",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.create: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.create",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.create: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.cwd.set",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.cwd.set: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.cwd.set",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.cwd.set: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.delete",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.delete: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.delete",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.delete: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.events.since",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.events.since: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.events.since",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.events.since: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.events.stats",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.events.stats: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.events.stats",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.events.stats: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.foreign.import",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.foreign.import: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.foreign.import",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.foreign.import: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.foreign.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.foreign.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.foreign.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.foreign.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.foreign.preview",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.foreign.preview: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.foreign.preview",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.foreign.preview: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.history",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.history: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.history",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.history: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.interrupt",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.interrupt: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.interrupt",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.interrupt: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.most_recent",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.most_recent: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.most_recent",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.most_recent: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.redirect",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.redirect: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.redirect",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.redirect: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.resume",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.resume: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.resume",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.resume: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.save",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.save: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.save",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.save: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.set_hidden",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.set_hidden: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.set_hidden",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.set_hidden: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.steer",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.steer: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.steer",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.steer: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.title",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.title: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.title",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.title: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.undo",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.undo: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.undo",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.undo: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.usage",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.usage: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.usage",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.usage: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.workspace.move",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for session.workspace.move: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "session.workspace.move",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for session.workspace.move: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "setup.runtime_check",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for setup.runtime_check: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "setup.runtime_check",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for setup.runtime_check: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "setup.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for setup.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "setup.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for setup.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_daily",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.desktop_daily: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_daily",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.desktop_daily: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_daily",
+  "params": {
+   "modes": [
+    {
+     "zz_nested": 1
+    }
+   ]
+  },
+  "problem": "invalid params for shared_metrics.desktop_daily: modes.0.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_daily",
+  "params": {
+   "actions": [
+    {
+     "zz_nested": 1
+    }
+   ]
+  },
+  "problem": "invalid params for shared_metrics.desktop_daily: actions.0.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_dislike",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.desktop_dislike: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_dislike",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.desktop_dislike: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_feature_use",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.desktop_feature_use: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_feature_use",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.desktop_feature_use: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_friction",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.desktop_friction: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_friction",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.desktop_friction: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_long_frames",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.desktop_long_frames: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_long_frames",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.desktop_long_frames: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_long_frames",
+  "params": {
+   "frames": [
+    {
+     "zz_nested": 1
+    }
+   ]
+  },
+  "problem": "invalid params for shared_metrics.desktop_long_frames: frames.0.zz_nested: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_onboarding",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.desktop_onboarding: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.desktop_onboarding",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.desktop_onboarding: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.set",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.set: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.set",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.set: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.slash_command",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.slash_command: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.slash_command",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.slash_command: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.startup_latency",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.startup_latency: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.startup_latency",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.startup_latency: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.update_run",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shared_metrics.update_run: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shared_metrics.update_run",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shared_metrics.update_run: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shell.exec",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for shell.exec: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "shell.exec",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for shell.exec: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "skills.manage",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for skills.manage: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "skills.manage",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for skills.manage: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "skills.reload",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for skills.reload: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "skills.reload",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for skills.reload: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "slash.exec",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for slash.exec: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "slash.exec",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for slash.exec: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "spawn_tree.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for spawn_tree.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "spawn_tree.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for spawn_tree.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "spawn_tree.load",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for spawn_tree.load: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "spawn_tree.load",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for spawn_tree.load: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "spawn_tree.save",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for spawn_tree.save: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "spawn_tree.save",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for spawn_tree.save: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.interrupt",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subagent.interrupt: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.interrupt",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subagent.interrupt: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subagent.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subagent.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.roster",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subagent.roster: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.roster",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subagent.roster: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.steer",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subagent.steer: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.steer",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subagent.steer: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.tail",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subagent.tail: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subagent.tail",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subagent.tail: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.change",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subscription.change: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.change",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subscription.change: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.preview",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subscription.preview: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.preview",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subscription.preview: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.resume",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subscription.resume: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.resume",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subscription.resume: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.state",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subscription.state: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.state",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subscription.state: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.upgrade",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for subscription.upgrade: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "subscription.upgrade",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for subscription.upgrade: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "system.battery",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for system.battery: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "system.battery",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for system.battery: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "terminal.resize",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for terminal.resize: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "terminal.resize",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for terminal.resize: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "tools.configure",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for tools.configure: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "tools.configure",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for tools.configure: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "tools.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for tools.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "tools.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for tools.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "tools.show",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for tools.show: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "tools.show",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for tools.show: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "toolsets.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for toolsets.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "toolsets.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for toolsets.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "usage.bars",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for usage.bars: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "usage.bars",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for usage.bars: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.add",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.add: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.add",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.add: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.list",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.list: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.list",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.list: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.lock",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.lock: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.lock",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.lock: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.preview.fill",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.preview.fill: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.preview.fill",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.preview.fill: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.remove",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.remove: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.remove",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.remove: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.source.set",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.source.set: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.source.set",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.source.set: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.sources",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.sources: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.sources",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.sources: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.unlock",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for vault.unlock: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "vault.unlock",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for vault.unlock: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "verification.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for verification.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "verification.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for verification.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "voice.record",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for voice.record: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "voice.record",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for voice.record: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "voice.toggle",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for voice.toggle: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "voice.toggle",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for voice.toggle: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "voice.tts",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for voice.tts: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "voice.tts",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for voice.tts: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.feed",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for wake.feed: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.feed",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for wake.feed: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.pause",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for wake.pause: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.pause",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for wake.pause: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.resume",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for wake.resume: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.resume",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for wake.resume: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.start",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for wake.start: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.start",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for wake.start: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.status",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for wake.status: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.status",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for wake.status: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.stop",
+  "params": {
+   "zz_extra": 1
+  },
+  "problem": "invalid params for wake.stop: zz_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ },
+ {
+  "method": "wake.stop",
+  "params": {
+   "b_extra": 1,
+   "a_extra": 2
+  },
+  "problem": "invalid params for wake.stop: b_extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+ }
+]
