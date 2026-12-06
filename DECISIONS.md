@@ -276,6 +276,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D266 | P16e (informal long-tail) ports **PlanCopyExampleFiles** / **PlanDisplayAfterInstall** + provider-folder / outside-link refuse typography (no copy / no panel I/O). |
 | D267 | P16f (informal long-tail) ports **ManifestVersionError** / insecure clone warnings + **PlanOfferSettingsAfterInstall** brief skip (no editor / no clone). |
 | D268 | P16g (informal long-tail) ports **PlanConsentPythonDeps** refuse codes + inspect insecure payload shaping + **PlanOfferSettingsPanelLines** (no install / no clone / no editor). |
+| D269 | P16h (informal long-tail) ports inspected-sha / source-moved refuse + known-issue warnings + scan-decision typography (no clone / no TTY / no scan body). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -978,3 +979,15 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestConsentRefusalCodes`, `TestPlanConsentPythonDeps`, `TestNodeDepsTypography`,
   `TestInspectPayloadShaping`, `TestPlanInspectSourceEarly`, `TestPlanOfferSettingsPanelLines`.
 - Next informal continues as **P16h** (not a formal PLAN stage).
+
+### D269 — P16h: inspected-sha / source-moved refuse + known-issue + scan-decision typography (2026-12-06)
+- Ported KnownIssueWarnings, InspectedPinMismatchError / PluginSourceMovedError /
+  PlanInspectedCloneAdmit (pin mismatch / source_moved / passthrough; no clone),
+  InstallOperationErrorResult (source_moved envelope), OutsideCatalogLinkError /
+  ForeignCheckoutError (TESTONLY path fixtures), ScanDecisionBanner / ScanAnywayPrompt /
+  PlanScanDecision (no TTY / no scan report body), CatalogMissingInstallError.
+- Evidence: `TestKnownIssueWarnings`, `TestInspectedPinAndSourceMovedTypography`,
+  `TestPlanInspectedCloneAdmit`, `TestInstallOperationErrorResult`,
+  `TestOutsideCatalogLinkAndForeignCheckout`, `TestScanDecisionTypography`,
+  `TestCatalogMissingInstallError`.
+- Next informal continues as **P16i** (not a formal PLAN stage).
