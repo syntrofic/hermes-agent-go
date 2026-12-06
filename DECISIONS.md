@@ -290,6 +290,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D280 | P16s (informal long-tail) ports subdirectory checkout refuse + install-metadata lock timeout + sparse pattern (no clone / lock / write). |
 | D281 | P16t (informal long-tail) ports clone argv / autostash message fixtures + top-level mutator exit-70 (no clone / stash / install). |
 | D282 | P16u (informal long-tail) ports install post-enable refuse/prompt typography + setup/login/model/skills exit-70 (no enable / no deps / no TTY). |
+| D283 | P16v (informal long-tail) ports install manifest/readable refuse typography + tools/profile/webhook/sessions/gateway/mcp exit-70 (no read / chmod / install). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1139,3 +1140,14 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestInstallPostRefuseTypography`, `TestPlanInstallPostEnableGate`,
   `TestSetupLoginModelSkillsCheckStayExit70`.
 - Next informal continues as **P16v** (not a formal PLAN stage).
+
+### D283 — P16v: install manifest/readable refuse + tools/profile/webhook exit-70 (2026-12-06)
+- Ported CouldNotReadPluginManifestError / PluginManifestMustBeMappingError /
+  PortablePluginManifestValidationFailedError / InstalledFileNotReadableError /
+  InvalidLookingPluginWarning / PlanReadManifestForInstall (fixture-only; no disk read /
+  chmod / install). Path args are TESTONLY display fixtures.
+- Automated `tools` / `profile` / `webhook` / `sessions delete` / `gateway start` /
+  `mcp add` stay exit 70.
+- Evidence: `TestManifestInstallRefuseTypography`, `TestPlanReadManifestForInstall`,
+  `TestToolsProfileWebhookSessionsGatewayStayExit70`.
+- Next informal continues as **P16w** (not a formal PLAN stage).
