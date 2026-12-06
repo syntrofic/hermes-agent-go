@@ -1,0 +1,402 @@
+[
+ {
+  "name": "missing_install_arg",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "install"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "usage: hermes lsp install [-h] server\nhermes lsp install: error: the following arguments are required: server\n"
+   }
+  ]
+ },
+ {
+  "name": "missing_which_arg",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "which"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "usage: hermes lsp which [-h] server\nhermes lsp which: error: the following arguments are required: server\n"
+   }
+  ]
+ },
+ {
+  "name": "which_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "which",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "nosuch: not installed\n"
+   }
+  ]
+ },
+ {
+  "name": "list_default",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "pyright                  [missing    ] .py,.pyi\ntypescript               [missing    ] .ts,.tsx,.js,.jsx,.mjs,.cjs,.mts,.cts\nvue-language-server      [missing    ] .vue\nsvelte-language-server   [missing    ] .svelte\nastro-language-server    [missing    ] .astro\ngopls                    [missing    ] .go\nrust-analyzer            [manual-only] .rs\nclangd                   [manual-only] .c,.cpp,.cc,.cxx,.h,.hh,.hpp,.hxx\nbash-language-server     [missing    ] .sh,.bash,.zsh,.ksh\nyaml-language-server     [missing    ] .yaml,.yml\nlua-language-server      [manual-only] .lua\nlaravel-lsp              [manual-only] .blade.php\nintelephense             [missing    ] .php\nocaml-lsp                [missing    ] .ml,.mli\ndockerfile-ls            [missing    ] .dockerfile,Dockerfile\nterraform-ls             [missing    ] .tf,.tfvars\ndart                     [missing    ] .dart\nhaskell-language-server  [missing    ] .hs,.lhs\njulia                    [missing    ] .jl\nclojure-lsp              [missing    ] .clj,.cljs,.cljc,.edn\nnixd                     [missing    ] .nix\nzls                      [missing    ] .zig,.zon\ngleam                    [missing    ] .gleam\nelixir-ls                [missing    ] .ex,.exs\nprisma                   [missing    ] .prisma\nkotlin-language-server   [missing    ] .kt,.kts\njdtls                    [missing    ] .java\npowershell               [manual-only] .ps1,.psm1,.psd1\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "list_installed_only_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "list",
+     "--installed-only"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "status_default",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "LSP Service\n===========\n  enabled:         True\n  wait_mode:       document\n  wait_timeout:    5.0s\n  install_strategy:auto\n  active clients:  none\n\nRegistered Servers\n==================\n  · pyright                  [missing    ] .py, .pyi\n      Python — Microsoft pyright\n  · typescript               [missing    ] .ts, .tsx, .js, .jsx, .mjs, … (+3)\n      JavaScript/TypeScript — typescript-language-server\n  · vue-language-server      [missing    ] .vue\n      Vue.js — @vue/language-server  [trusted workspaces only]\n  · svelte-language-server   [missing    ] .svelte\n      Svelte — svelte-language-server\n  · astro-language-server    [missing    ] .astro\n      Astro — @astrojs/language-server  [trusted workspaces only]\n  · gopls                    [missing    ] .go\n      Go — gopls  [trusted workspaces only]\n  ? rust-analyzer            [manual-only] .rs\n      Rust — rust-analyzer  [trusted workspaces only]\n  ? clangd                   [manual-only] .c, .cpp, .cc, .cxx, .h, … (+3)\n      C/C++ — clangd\n  · bash-language-server     [missing    ] .sh, .bash, .zsh, .ksh\n      Bash — bash-language-server\n  · yaml-language-server     [missing    ] .yaml, .yml\n      YAML — yaml-language-server\n  ? lua-language-server      [manual-only] .lua\n      Lua — lua-language-server  [trusted workspaces only]\n  ? laravel-lsp              [manual-only] .blade.php\n      Laravel Blade — laravel-lsp (manual: composer global require laravel/lsp)  [trusted workspaces only]\n  · intelephense             [missing    ] .php\n      PHP — intelephense\n  · ocaml-lsp                [missing    ] .ml, .mli\n      OCaml — ocaml-lsp  [trusted workspaces only]\n  · dockerfile-ls            [missing    ] .dockerfile, Dockerfile\n      Dockerfile — dockerfile-language-server-nodejs\n  · terraform-ls             [missing    ] .tf, .tfvars\n      Terraform — terraform-ls  [trusted workspaces only]\n  · dart                     [missing    ] .dart\n      Dart — built-in language server  [trusted workspaces only]\n  · haskell-language-server  [missing    ] .hs, .lhs\n      Haskell — haskell-language-server  [trusted workspaces only]\n  · julia                    [missing    ] .jl\n      Julia — LanguageServer.jl  [trusted workspaces only]\n  · clojure-lsp              [missing    ] .clj, .cljs, .cljc, .edn\n      Clojure — clojure-lsp  [trusted workspaces only]\n  · nixd                     [missing    ] .nix\n      Nix — nixd  [trusted workspaces only]\n  · zls                      [missing    ] .zig, .zon\n      Zig — zls  [trusted workspaces only]\n  · gleam                    [missing    ] .gleam\n      Gleam — built-in language server  [trusted workspaces only]\n  · elixir-ls                [missing    ] .ex, .exs\n      Elixir — elixir-ls  [trusted workspaces only]\n  · prisma                   [missing    ] .prisma\n      Prisma — built-in language server  [trusted workspaces only]\n  · kotlin-language-server   [missing    ] .kt, .kts\n      Kotlin — kotlin-language-server  [trusted workspaces only]\n  · jdtls                    [missing    ] .java\n      Java — Eclipse JDT Language Server  [trusted workspaces only]\n  ? powershell               [manual-only] .ps1, .psm1, .psd1\n      PowerShell — PowerShellEditorServices (manual bundle)  [trusted workspaces only]\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "bare_lsp",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "LSP Service\n===========\n  enabled:         True\n  wait_mode:       document\n  wait_timeout:    5.0s\n  install_strategy:auto\n  active clients:  none\n\nRegistered Servers\n==================\n  · pyright                  [missing    ] .py, .pyi\n      Python — Microsoft pyright\n  · typescript               [missing    ] .ts, .tsx, .js, .jsx, .mjs, … (+3)\n      JavaScript/TypeScript — typescript-language-server\n  · vue-language-server      [missing    ] .vue\n      Vue.js — @vue/language-server  [trusted workspaces only]\n  · svelte-language-server   [missing    ] .svelte\n      Svelte — svelte-language-server\n  · astro-language-server    [missing    ] .astro\n      Astro — @astrojs/language-server  [trusted workspaces only]\n  · gopls                    [missing    ] .go\n      Go — gopls  [trusted workspaces only]\n  ? rust-analyzer            [manual-only] .rs\n      Rust — rust-analyzer  [trusted workspaces only]\n  ? clangd                   [manual-only] .c, .cpp, .cc, .cxx, .h, … (+3)\n      C/C++ — clangd\n  · bash-language-server     [missing    ] .sh, .bash, .zsh, .ksh\n      Bash — bash-language-server\n  · yaml-language-server     [missing    ] .yaml, .yml\n      YAML — yaml-language-server\n  ? lua-language-server      [manual-only] .lua\n      Lua — lua-language-server  [trusted workspaces only]\n  ? laravel-lsp              [manual-only] .blade.php\n      Laravel Blade — laravel-lsp (manual: composer global require laravel/lsp)  [trusted workspaces only]\n  · intelephense             [missing    ] .php\n      PHP — intelephense\n  · ocaml-lsp                [missing    ] .ml, .mli\n      OCaml — ocaml-lsp  [trusted workspaces only]\n  · dockerfile-ls            [missing    ] .dockerfile, Dockerfile\n      Dockerfile — dockerfile-language-server-nodejs\n  · terraform-ls             [missing    ] .tf, .tfvars\n      Terraform — terraform-ls  [trusted workspaces only]\n  · dart                     [missing    ] .dart\n      Dart — built-in language server  [trusted workspaces only]\n  · haskell-language-server  [missing    ] .hs, .lhs\n      Haskell — haskell-language-server  [trusted workspaces only]\n  · julia                    [missing    ] .jl\n      Julia — LanguageServer.jl  [trusted workspaces only]\n  · clojure-lsp              [missing    ] .clj, .cljs, .cljc, .edn\n      Clojure — clojure-lsp  [trusted workspaces only]\n  · nixd                     [missing    ] .nix\n      Nix — nixd  [trusted workspaces only]\n  · zls                      [missing    ] .zig, .zon\n      Zig — zls  [trusted workspaces only]\n  · gleam                    [missing    ] .gleam\n      Gleam — built-in language server  [trusted workspaces only]\n  · elixir-ls                [missing    ] .ex, .exs\n      Elixir — elixir-ls  [trusted workspaces only]\n  · prisma                   [missing    ] .prisma\n      Prisma — built-in language server  [trusted workspaces only]\n  · kotlin-language-server   [missing    ] .kt, .kts\n      Kotlin — kotlin-language-server  [trusted workspaces only]\n  · jdtls                    [missing    ] .java\n      Java — Eclipse JDT Language Server  [trusted workspaces only]\n  ? powershell               [manual-only] .ps1, .psm1, .psd1\n      PowerShell — PowerShellEditorServices (manual bundle)  [trusted workspaces only]\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "restart",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "restart"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "LSP service shut down. Next edit will respawn clients.\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "install_manual_clangd",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "install",
+     "clangd"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "installing clangd (pkg=clangd) ...\n",
+    "files": {},
+    "stderr": "clangd: this server requires a manual install. See documentation.\n"
+   }
+  ]
+ },
+ {
+  "name": "install_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "install",
+     "nosuchserver"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "installing nosuchserver (pkg=nosuchserver) ...\n",
+    "files": {},
+    "stderr": "nosuchserver: install failed (see logs).\n"
+   }
+  ]
+ },
+ {
+  "name": "which_and_install_already",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p lsp/bin",
+   "printf '%s\\n' '#!/bin/sh' 'echo TESTONLY-pyright' > lsp/bin/pyright-langserver",
+   "chmod +x lsp/bin/pyright-langserver"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "lsp/bin"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "which",
+     "pyright"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "<HOME>/.hermes/lsp/bin/pyright-langserver\n",
+    "files": {
+     "lsp/bin": [
+      "pyright-langserver"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "lsp",
+     "install",
+     "pyright"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "pyright already installed\n",
+    "files": {
+     "lsp/bin": [
+      "pyright-langserver"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "lsp",
+     "list",
+     "--installed-only"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "pyright                  [installed  ] .py,.pyi\n",
+    "files": {
+     "lsp/bin": [
+      "pyright-langserver"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "install_all_already",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p lsp/bin",
+   "for b in pyright-langserver typescript-language-server vue-language-server svelteserver astro-ls yaml-language-server bash-language-server intelephense docker-langserver gopls; do printf '%s\\n' '#!/bin/sh' 'echo TESTONLY' > lsp/bin/$b; chmod +x lsp/bin/$b; done"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "lsp",
+     "install-all"
+    ],
+    "stdin": "",
+    "env": {
+     "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  pyright                  already installed\n  typescript               already installed\n  vue-language-server      already installed\n  svelte-language-server   already installed\n  astro-language-server    already installed\n  gopls                    already installed\n  bash-language-server     already installed\n  yaml-language-server     already installed\n  intelephense             already installed\n  dockerfile-ls            already installed\n",
+    "files": {}
+   }
+  ]
+ }
+]

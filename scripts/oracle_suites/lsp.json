@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "name": "missing_install_arg",
+      "stderr": true,
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "install"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "missing_which_arg",
+      "stderr": true,
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "which"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "which_unknown",
+      "stderr": true,
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "which",
+            "nosuch"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "list_default",
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "list"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "list_installed_only_empty",
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "list",
+            "--installed-only"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "status_default",
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "status"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "bare_lsp",
+      "steps": [
+        {
+          "argv": [
+            "lsp"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "restart",
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "restart"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "install_manual_clangd",
+      "stderr": true,
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "install",
+            "clangd"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "install_unknown",
+      "stderr": true,
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "install",
+            "nosuchserver"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "which_and_install_already",
+      "setup": [
+        "mkdir -p lsp/bin",
+        "printf '%s\\n' '#!/bin/sh' 'echo TESTONLY-pyright' > lsp/bin/pyright-langserver",
+        "chmod +x lsp/bin/pyright-langserver"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "which",
+            "pyright"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        },
+        {
+          "argv": [
+            "lsp",
+            "install",
+            "pyright"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        },
+        {
+          "argv": [
+            "lsp",
+            "list",
+            "--installed-only"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": [
+        "lsp/bin"
+      ]
+    },
+    {
+      "name": "install_all_already",
+      "setup": [
+        "mkdir -p lsp/bin",
+        "for b in pyright-langserver typescript-language-server vue-language-server svelteserver astro-ls yaml-language-server bash-language-server intelephense docker-langserver gopls; do printf '%s\\n' '#!/bin/sh' 'echo TESTONLY' > lsp/bin/$b; chmod +x lsp/bin/$b; done"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "lsp",
+            "install-all"
+          ],
+          "env": {
+            "PATH": "/usr/bin:/bin:/workspace/hermes-go-engineer/oracle/venv/bin"
+          }
+        }
+      ],
+      "watch": []
+    }
+  ]
+}

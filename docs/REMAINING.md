@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 25 | 17 | 42 |
 | G1 | 107 | 98 | 205 |
-| G2 | 73 | 41 | 114 |
+| G2 | 66 | 48 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 131 | 17 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **477** | **178** | **655** |
+| **All** | **470** | **185** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **199**. CLI leaves that still exit 70: **246**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -461,16 +461,16 @@ Official: `hermes_cli/subcommands/hooks.py`, `hermes_cli/hooks.py`. Verify: `tes
 - [ ] `hermes hooks revoke`
 - [ ] `hermes hooks test`
 
-### `hermes lsp` (7 left of 7)
+### `hermes lsp` (0 left of 7)
 Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes lsp`
-- [ ] `hermes lsp install`
-- [ ] `hermes lsp install-all`
-- [ ] `hermes lsp list`
-- [ ] `hermes lsp restart`
-- [ ] `hermes lsp status`
-- [ ] `hermes lsp which`
+- [x] `hermes lsp` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; bare ≡ status)
+- [x] `hermes lsp status` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+- [x] `hermes lsp list` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; --installed-only)
+- [x] `hermes lsp install` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; already/manual/unknown; proc.Run for npm/go)
+- [x] `hermes lsp install-all` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; already-installed path)
+- [x] `hermes lsp restart` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+- [x] `hermes lsp which` — D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
 
 ### `hermes mcp` (10 left of 10)
 Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_mcp_catalog_env_boundary.py`, `test_mcp_config.py`, `test_mcp_dashboard_oauth.py` (+7). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
