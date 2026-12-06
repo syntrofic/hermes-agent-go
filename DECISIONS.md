@@ -234,6 +234,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D224 | P14o (informal long-tail) ports **`HermesHomeKey`** / ledger **`ForgetRegistrations`** / evict-stale / `LoadErrorText` / `DistName` over fixtures (no live manager, no dispose side effects from forget). |
 | D225 | P14p (informal long-tail) ports **`RestoreMapping`** / **`RemoveNameIfUnowned`** + bare-module scope digest / `DirectoryModuleName` / `PolicyModuleName` (fixture claims only; no import/exec). |
 | D226 | P14q (informal long-tail) ports **`PublishStagedRegistrations`** / `SelectStagedForPublish` over fixture staged handles + **`MissingInitPyError`** / `RequireInitPy` typography (no import/exec/manager). |
+| D227 | P14r (informal long-tail) ports dual-kind **`DropFallbackHooks`** / ownership + targeted unload key/collect / reverse dispose (fixture maps only; no live manager). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -534,3 +535,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   (fixture TESTONLY dirs; does not import).
 - Evidence: `TestPublishStagedRegistrationsSelection`,
   `TestMissingInitPyTypography`.
+
+### D227 — P14r: dual-kind fallback hooks + unload collect (2026-12-06)
+- Ported HookSource / DropFallbackHooks / MemoryHookSourceOwned /
+  AppendFallbackHook / NewInertFallbackHandle from plugins_ledger dual-kind
+  memory hook path. Fixture maps only; Dispose in-process handles.
+- Ported UnloadTargetKeys, CollectTargetedUnloadRegistrations,
+  DisposeRegistrations (reverse), FailedUnloadRegistrationWarning.
+- No import/exec, no live manager unload of host registries.
+- Evidence: `TestDropFallbackHooksDisposesGroup`,
+  `TestMemoryHookOwnedAndInertHandle`, `TestUnloadTargetKeysAndDisposeOrder`.
