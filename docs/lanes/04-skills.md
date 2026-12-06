@@ -13,3 +13,19 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
 - **D-04-102** (shared, harness): watched values spell the case temp dir `<TMP>` in both the recorder
   (`_tmp_masked`) and the replay (`tmpMasked`), as stdout already does. Needed for files that store
   absolute paths (`skills.trusted_project_dirs`). No existing golden contains a temp path, so none change.
+
+- **D-04-103** (skills sync): Go does not embed the official `skills/` / `optional-skills/` trees.
+  `BundledSkillsDir` / `OptionalSkillsDir` read only `HERMES_BUNDLED_SKILLS` / `HERMES_OPTIONAL_SKILLS`
+  (relative values resolve against cwd); unset means an empty layer. Matches the D148 “no vendored
+  tree” precedent. Lanes that need a default tree (00 profile create, 10 update) should set the env
+  or vendor the trees separately — propose embedding/vendoring (~18MB) to the coordinator if wanted.
+  Shared interface used: `skills.SyncSkills(say func(string)) SyncResult`.
+- **D-04-104** (skills local state): `hermes skills` usage, `trust`/`untrust`, `tap`/`tap add|list|remove`,
+  `snapshot` usage + `snapshot export`. Hub state under `skills/.hub/` (lock flock, taps, audit log).
+  Project trust writes `skills.trusted_project_dirs` via config save. Oracle: `skills_local.json`.
+- **D-04-105** (bundled ops): `list`, `list-modified`, `diff`, `reset`, `opt-out`, `opt-in`,
+  `repair-official` plus `internal/skills` sync/bundled engine (CPython 3.14 rglob order via
+  `pyRglobName`, Path component sort, dir_hash/content_hash). Oracle: `skills_bundled.json`.
+- **D-04-106** (uninstall): `skills uninstall` with lock-path normalize/resolve guards
+  (`NormalizeBundlePath` / `ResolveLockInstallPath`) matching official path-escape refusal.
+  Oracle: `skills_uninstall.json`.

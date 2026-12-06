@@ -1,0 +1,160 @@
+package cli
+
+import (
+	"context"
+	"fmt"
+	"strings"
+
+	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
+)
+
+func init() {
+	Register("plugins install", cmdPluginsInstall)
+	Register("plugins remove", cmdPluginsRemove)
+	Register("plugins rm", cmdPluginsRemove)
+	Register("plugins uninstall", cmdPluginsRemove)
+	Register("plugins adopt", cmdPluginsAdopt)
+	Register("plugins update", cmdPluginsUpdate)
+}
+
+func cmdPluginsInstall(c *Ctx) int {
+	id := strArg(c, "identifier")
+	if id == "" {
+		id = strArg(c, "name")
+	}
+	h := home.Dir()
+	var enable *bool
+	if boolArg(c, "enable") {
+		t := true
+		enable = &t
+	} else if boolArg(c, "no_enable") {
+		f := false
+		enable = &f
+	}
+	opts := plugins.InstallOptions{
+		Force:        boolArg(c, "force"),
+		Enable:       enable,
+		Ref:          strArg(c, "ref"),
+		AllowRemoved: boolArg(c, "allow_removed"),
+		NoDeps:       boolArg(c, "no_deps"),
+		YesDeps:      boolArg(c, "yes_deps"),
+	}
+	if !plugins.LooksLikeCatalogName(id) {
+		richOut(c.Stdout, "[yellow]Warning:[/yellow] custom (unreviewed) source — not from the Hermes catalog.")
+	}
+	gitURL, _, err := plugins.ResolveGitURL(id)
+	if err == nil && (strings.HasPrefix(gitURL, "http://") || strings.HasPrefix(gitURL, "file://")) {
+		richOut(c.Stdout, "[yellow]Warning:[/yellow] Using insecure/local URL scheme. Consider using https:// or git@ for production installs.")
+	}
+	if err == nil {
+		richOut(c.Stdout, "[dim]Cloning "+gitURL+"...[/dim]")
+	}
+	res, err := plugins.InstallFromGit(context.Background(), h, id, opts)
+	if err != nil {
+		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
+	}
+	fmt.Fprint(c.Stdout, plugins.FormatInstallPanel(res.Identifier, res.Target))
+	if res.Enabled {
+		richOut(c.Stdout, fmt.Sprintf("[green]✓[/green] Plugin [bold]%s[/bold] enabled.", res.InstalledName))
+	} else {
+		richOut(c.Stdout, "[dim]"+plugins.NotEnabledNotice(res.InstalledName)+"[/dim]")
+	}
+	fmt.Fprintln(c.Stdout)
+	return 0
+}
+
+func cmdPluginsRemove(c *Ctx) int {
+	name := strArg(c, "name")
+	h := home.Dir()
+	dir, err := plugins.RequireInstalledPlugin(h, name)
+	if err != nil {
+		if entry := plugins.FindUser(h, name); entry == nil {
+			if _, serr := plugins.SanitizePluginName(name, plugins.UserPluginsDir(h), true); serr == nil {
+				return pluginsFail(c, plugins.UnknownPluginMessage(name, true, plugins.LeftCoreMovedInstallHint(name)))
+			}
+		}
+		msg := err.Error()
+		if strings.HasPrefix(msg, "Error:") {
+			return pluginsFail(c, "[red]Error:[/red]"+msg[len("Error:"):])
+		}
+		return pluginsFail(c, "[red]Error:[/red] "+msg)
+	}
+	res, err := plugins.RemoveUserPlugin(h, name, dir)
+	if err != nil {
+		return pluginsFail(c, "[red]Error:[/red] "+plugins.CouldNotRemovePluginError(name, err.Error()))
+	}
+	fmt.Fprintln(c.Stdout)
+	richOut(c.Stdout, fmt.Sprintf("[red]✗[/red] Plugin [bold]%s[/bold] removed from %s", name, plugins.UserPluginsDir(h)))
+	if res.ClearedMemoryProvider {
+		richOut(c.Stdout, "[yellow]"+plugins.MemoryProviderResetHint()+"[/yellow]")
+	}
+	fmt.Fprintln(c.Stdout)
+	return 0
+}
+
+func cmdPluginsAdopt(c *Ctx) int {
+	name := strArg(c, "name")
+	h := home.Dir()
+	dir, err := plugins.RequireInstalledPlugin(h, name)
+	if err != nil {
+		if entry := plugins.FindUser(h, name); entry == nil {
+			return pluginsFail(c, plugins.UnknownPluginMessage(name, true, plugins.LeftCoreMovedInstallHint(name)))
+		}
+		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
+	}
+	msg, err := plugins.AdoptPlugin(context.Background(), h, name, dir)
+	if err != nil {
+		m := err.Error()
+		if strings.HasPrefix(m, "Error:") {
+			richOut(c.Stdout, "[red]Error:[/red]"+m[len("Error:"):])
+		} else {
+			richOut(c.Stdout, "[red]Error:[/red] "+m)
+		}
+		return 1
+	}
+	// "✓ Adopted NAME (source: ..., revision: ...). It is now a tracked git install."
+	rest := strings.TrimPrefix(msg, "✓ Adopted ")
+	i := strings.Index(rest, " (source:")
+	namePart := rest
+	tail := ""
+	if i >= 0 {
+		namePart = rest[:i]
+		tail = rest[i:]
+	}
+	richOut(c.Stdout, fmt.Sprintf("[green]✓[/green] Adopted [bold]%s[/bold]%s", namePart, tail))
+	return 0
+}
+
+func cmdPluginsUpdate(c *Ctx) int {
+	name := strArg(c, "name")
+	if name == "" {
+		// update-all not in this PR
+		return notImplemented(c, "plugins update")
+	}
+	if boolArg(c, "yes") {
+		return pluginsFail(c, "[red]Error:[/red] "+plugins.PluginsUpdateYesWithNameError())
+	}
+	h := home.Dir()
+	dir, err := plugins.RequireInstalledPlugin(h, name)
+	if err != nil {
+		if entry := plugins.FindUser(h, name); entry == nil {
+			return pluginsFail(c, plugins.UnknownPluginMessage(name, true, plugins.LeftCoreMovedInstallHint(name)))
+		}
+		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
+	}
+	richOut(c.Stdout, "[dim]Updating "+name+"...[/dim]")
+	out, moved, err := plugins.UpdatePlugin(context.Background(), h, name, dir, boolArg(c, "force"))
+	if err != nil {
+		return pluginsFail(c, "[red]Error:[/red] "+err.Error())
+	}
+	if !moved || strings.Contains(out, "Already up to date") {
+		richOut(c.Stdout, fmt.Sprintf("[green]✓[/green] Plugin [bold]%s[/bold] is already up to date.", name))
+		return 0
+	}
+	richOut(c.Stdout, fmt.Sprintf("[green]✓[/green] Plugin [bold]%s[/bold] updated.", name))
+	if out != "" {
+		richOut(c.Stdout, "[dim]"+out+"[/dim]")
+	}
+	return 0
+}

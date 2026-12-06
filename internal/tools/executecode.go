@@ -1,15 +1,16 @@
 package tools
 
 import (
-	"bytes"
-	"github.com/syntrofic/hermes-agent-go/internal/redact"
+	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
-	"syscall"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
+	"github.com/syntrofic/hermes-agent-go/internal/redact"
 )
 
 const (
@@ -154,42 +155,27 @@ func ExecuteCode(args map[string]any, env Env) string {
 	if err != nil {
 		return officialJSON(map[string]any{"status": "error", "error": "Python 3 is not available.", "tool_calls_made": 0, "duration_seconds": 0})
 	}
-	cmd := exec.Command(python, "-u", script)
-	cmd.Dir = cwd
-	cmd.Env = scrubExecuteCodeEnv(os.Environ(), stage, cwd, env.HermesHome)
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout = &stdout
-	cmd.Stderr = &stderr
-
 	start := time.Now()
-	runErr := cmd.Start()
-	if runErr != nil {
+	r := proc.Run(context.Background(), proc.Cmd{
+		Argv:    []string{python, "-u", script},
+		Dir:     cwd,
+		Env:     scrubExecuteCodeEnv(os.Environ(), stage, cwd, env.HermesHome),
+		Timeout: time.Duration(timeout) * time.Second,
+	})
+	if r.Err != nil && !r.TimedOut && len(r.Stdout) == 0 && len(r.Stderr) == 0 && r.ExitCode == -1 {
 		return officialJSON(map[string]any{"status": "error", "error": "Failed to start Python.", "tool_calls_made": 0, "duration_seconds": 0})
 	}
-	done := make(chan error, 1)
-	go func() { done <- cmd.Wait() }()
-	var waitErr error
-	timedOut := false
-	select {
-	case waitErr = <-done:
-	case <-time.After(time.Duration(timeout) * time.Second):
-		timedOut = true
-		if cmd.Process != nil {
-			_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-		}
-		<-done
-	}
+	timedOut := r.TimedOut
 	dur := time.Since(start).Seconds()
 	// round to 2 decimals like official
 	dur = float64(int(dur*100+0.5)) / 100
 
-	outText := stdout.String()
-	if stderr.Len() > 0 {
+	outText := string(r.Stdout)
+	if len(r.Stderr) > 0 {
 		if outText != "" && !strings.HasSuffix(outText, "\n") {
 			outText += "\n"
 		}
-		outText += stderr.String()
+		outText += string(r.Stderr)
 	}
 	outText = redact.CodeOutput(outText, false)
 	clipped, meta := truncateExecuteStdout(outText)
@@ -214,16 +200,15 @@ func ExecuteCode(args map[string]any, env Env) string {
 	exit := 0
 	status := "success"
 	var errMsg string
-	if waitErr != nil {
+	if r.ExitCode != 0 || r.Err != nil {
 		status = "error"
-		if ee, ok := waitErr.(*exec.ExitError); ok {
-			exit = ee.ExitCode()
-		} else {
+		exit = toolExitCode(r.ExitCode)
+		if exit == 0 {
 			exit = 1
 		}
-		errMsg = strings.TrimSpace(stderr.String())
-		if errMsg == "" {
-			errMsg = waitErr.Error()
+		errMsg = strings.TrimSpace(string(r.Stderr))
+		if errMsg == "" && r.Err != nil {
+			errMsg = r.Err.Error()
 		}
 	}
 	body := map[string]any{

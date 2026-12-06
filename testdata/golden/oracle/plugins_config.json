@@ -1,0 +1,273 @@
+[
+ {
+  "name": "config_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "config",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Plugin 'nosuch' not found.\nList installed plugins: hermes plugins list\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "config_no_settings",
+  "files": {
+   "plugins/hello/plugin.yaml": "name: hello\nversion: 0.1.0\ndescription: TESTONLY hello\n",
+   "plugins/hello/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "config",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "hello has no settings to configure. Its README describes any setup it needs.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "config_list_nontty",
+  "files": {
+   "plugins/knobs/plugin.yaml": "name: knobs\nversion: 0.1.0\ndescription: TESTONLY knobs\nconfig_schema:\n  endpoint:\n    type: str\n    description: API endpoint\n  retries:\n    type: int\n    default: 3\n    required: true\n  mode:\n    type: str\n    choices: [fast, safe]\n    default: safe\n  api_key:\n    type: secret\n    env: TESTONLY_KNOBS_API_KEY\nrequires_env:\n  - TESTONLY_KNOBS_TOKEN\n  - name: TESTONLY_PLAIN\n    description: plain env\n    password: false\n",
+   "plugins/knobs/__init__.py": "def register(ctx):\n    pass\n",
+   "config.yaml": "plugins:\n  entries:\n    knobs:\n      settings:\n        endpoint: https://example.invalid/v1\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "config",
+     "knobs"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "knobs settings:\n  Endpoint: https://example.invalid/v1\n    plugins.entries.knobs.settings.endpoint — API endpoint\n  Retries: 3  (required)\n    plugins.entries.knobs.settings.retries\n  Mode: safe\n    plugins.entries.knobs.settings.mode\n  API key: not set\n    .env TESTONLY_KNOBS_API_KEY\n  TESTONLY_KNOBS_TOKEN: not set\n    .env TESTONLY_KNOBS_TOKEN\n  TESTONLY_PLAIN: not set\n    .env TESTONLY_PLAIN — plain env\nRun `hermes plugins config knobs` in a terminal to change them.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "plugins": {
+        "entries": {
+         "knobs": {
+          "settings": {
+           "endpoint": "https://example.invalid/v1"
+          }
+         }
+        }
+       }
+      },
+      "raw": "plugins:\n  entries:\n    knobs:\n      settings:\n        endpoint: https://example.invalid/v1\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "trust-update-url",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No plugin named 'nosuch'. Run `hermes plugins list` to see the exact names (nested plugins use their\nfull key, e.g. web/firecrawl). This command only works on downloaded plugins; bundled ones can only \nbe enabled or disabled. To add one: `hermes plugins install <owner/repo>`.\n",
+    "files": {
+     "config.yaml": null,
+     "plugins/.install-metadata.json": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_no_row",
+  "files": {
+   "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: https://example.invalid/feed.yml\n",
+   "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "trust-update-url",
+     "feedme"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Plugin 'feedme' has no provenance row — nothing to trust. Reinstall it instead.\n",
+    "files": {
+     "plugins/.install-metadata.json": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_nothing",
+  "files": {
+   "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: https://example.invalid/feed.yml\n",
+   "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n",
+   "plugins/.install-metadata.json": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/feed.yml\"\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "trust-update-url",
+     "feedme"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Nothing to trust: 'feedme' has no update_url mismatch.\n",
+    "files": {
+     "plugins/.install-metadata.json": {
+      "text": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/feed.yml\"\n  }\n}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_update",
+  "files": {
+   "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: https://example.invalid/new-feed.yml\n",
+   "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n",
+   "plugins/.install-metadata.json": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/old-feed.yml\"\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "trust-update-url",
+     "feedme"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ Trusted feedme update_url:\n  old: https://example.invalid/old-feed.yml\n  new: https://example.invalid/new-feed.yml\n",
+    "files": {
+     "plugins/.install-metadata.json": {
+      "text": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/new-feed.yml\"\n  }\n}\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trust_http_refuse",
+  "files": {
+   "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: http://example.invalid/feed.yml\n",
+   "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n",
+   "plugins/.install-metadata.json": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/old.yml\"\n  }\n}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "plugins/.install-metadata.json"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "plugins",
+     "trust-update-url",
+     "feedme"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Plugin 'feedme' update_url must be an https:// URL, got 'http://example.invalid/feed.yml'. \nNot trusted.\n",
+    "files": {
+     "plugins/.install-metadata.json": {
+      "text": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/old.yml\"\n  }\n}\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

@@ -18,7 +18,7 @@ type Tool struct {
 	InputSchema map[string]any
 }
 
-// Session is a connected MCP server (stdio or mock). Close releases the transport.
+// Session is a connected MCP server (stdio, HTTP/SSE, or mock). Close releases the transport.
 type Session struct {
 	Name  string
 	Tools []Tool
@@ -214,8 +214,8 @@ func toolErrorJSON(msg string) string {
 	return out.String()
 }
 
-// Connect opens a validated server. HTTP/SSE is never dialed. Stdio is spawned
-// only after official security validation. getenv is typically os.Getenv.
+// Connect opens a validated server: HTTP/SSE via ConnectHTTP, else stdio after
+// official security validation. getenv is typically os.Getenv.
 func Connect(ctx context.Context, s Server, getenv func(string) string) (*Session, error) {
 	if getenv == nil {
 		getenv = os.Getenv
@@ -225,10 +225,7 @@ func Connect(ctx context.Context, s Server, getenv func(string) string) (*Sessio
 		return nil, fmt.Errorf("%s", strings.Join(issues, "; "))
 	}
 	if rendered.HasURL {
-		if _, err := ValidateRemoteURL(rendered.Name, rendered.URL); err != nil {
-			return nil, err
-		}
-		return nil, fmt.Errorf("%s", ErrHTTPTransport.Error())
+		return ConnectHTTP(ctx, rendered, getenv)
 	}
 	if strings.TrimSpace(rendered.Command) == "" {
 		return nil, fmt.Errorf("MCP server '%s' is missing a stdio command", rendered.Name)

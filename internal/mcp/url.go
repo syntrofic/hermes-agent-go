@@ -57,7 +57,7 @@ func invalidURL(serverName, detail string) error {
 }
 
 // ValidateRemoteURL is official _validate_remote_mcp_url typography.
-// It never dials. HTTP/SSE connect stays unimplemented in this slice.
+// It never dials; ConnectHTTP dials only after this returns.
 func ValidateRemoteURL(serverName string, raw any) (string, error) {
 	s, ok := raw.(string)
 	if !ok {
@@ -84,6 +84,6 @@ func ValidateRemoteURL(serverName string, raw any) (string, error) {
 	return stripped, nil
 }
 
-// ErrHTTPTransport is returned when a valid remote URL is configured: this
-// slice validates the official URL shape but never dials untrusted remotes.
+// ErrHTTPTransport is kept for callers that still key off the historical refusal
+// string; ConnectHTTP is the real path and Connect no longer returns this.
 var ErrHTTPTransport = fmt.Errorf("HTTP/SSE MCP transport is not implemented yet in hermes-agent-go")

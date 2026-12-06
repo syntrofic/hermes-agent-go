@@ -1,0 +1,490 @@
+{
+ "cases": [
+  {
+   "name": "bare",
+   "steps": [
+    {
+     "argv": [
+      "skills"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "trust_no_git",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "untrust_no_git",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "untrust"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "trust_not_dir",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/missing"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "trust_file_not_dir",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/f"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ],
+   "setup": [
+    "touch <TMP>/f"
+   ]
+  },
+  {
+   "name": "trust_path_cycle",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/proj"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/proj/"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "untrust",
+      "<TMP>/proj"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "untrust",
+      "<TMP>/proj"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ],
+   "setup": [
+    "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+    "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+    "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+    "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md"
+   ]
+  },
+  {
+   "name": "trust_empty_project",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "trust_default_git_root",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ],
+   "setup": [
+    "mkdir -p .git sub",
+    "mkdir -p .agents/skills/z && printf -- '---\\nname: z\\n---\\n' > .agents/skills/z/SKILL.md"
+   ]
+  },
+  {
+   "name": "trust_existing_scalar",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/proj"
+     ]
+    }
+   ],
+   "files": {
+    "config.yaml": "skills:\n  trusted_project_dirs: /somewhere/else\nmodel:\n  default: TESTONLY-model\n"
+   },
+   "watch": [
+    "config.yaml"
+   ],
+   "setup": [
+    "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+    "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+    "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+    "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md"
+   ]
+  },
+  {
+   "name": "trust_existing_list_keeps",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/proj"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "untrust",
+      "<TMP>/proj"
+     ]
+    }
+   ],
+   "files": {
+    "config.yaml": "# keep me\nskills:\n  disabled: [x]\n  trusted_project_dirs:\n  - /a\n  - /b\n"
+   },
+   "watch": [
+    "config.yaml"
+   ],
+   "setup": [
+    "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+    "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+    "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+    "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md"
+   ]
+  },
+  {
+   "name": "trust_symlink_resolves",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "trust",
+      "<TMP>/link"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "untrust",
+      "<TMP>/proj"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ],
+   "setup": [
+    "mkdir -p <TMP>/proj/.hermes/skills/a <TMP>/proj/.agents/skills/b/c <TMP>/proj/.git",
+    "printf -- '---\\nname: a\\ndescription: A\\n---\\n' > <TMP>/proj/.hermes/skills/a/SKILL.md",
+    "printf -- '---\\nname: c\\ndescription: C\\n---\\n' > <TMP>/proj/.agents/skills/b/c/SKILL.md",
+    "mkdir -p <TMP>/proj/.agents/skills/b/c/references/x && printf x > <TMP>/proj/.agents/skills/b/c/references/x/SKILL.md",
+    "ln -s <TMP>/proj <TMP>/link"
+   ]
+  },
+  {
+   "name": "tap_usage",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tap_list_empty",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  },
+  {
+   "name": "tap_cycle",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "add",
+      "foo/bar"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "add",
+      "foo/bar"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "add",
+      "a/b"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "remove",
+      "x/y"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "remove",
+      "foo/bar"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "tree:skills"
+   ]
+  },
+  {
+   "name": "tap_add_unicode",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "add",
+      "ünï/cødé"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "skills/.hub/taps.json"
+   ]
+  },
+  {
+   "name": "tap_list_odd_rows",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "list"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/taps.json": "{\"taps\": [{\"name\": \"named\"}, {\"path\": \"only/path\"}, {\"repo\": \"\", \"path\": \"p\"}, {\"repo\": \"[bold]x[/]\", \"path\": \"skills/\"}]}"
+   }
+  },
+  {
+   "name": "tap_corrupt",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "add",
+      "o/r"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/taps.json": "{not json"
+   },
+   "watch": [
+    "skills/.hub/taps.json"
+   ]
+  },
+  {
+   "name": "tap_add_empty_repo",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "tap",
+      "add",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "name": "snapshot_usage",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "snapshot"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "snapshot_export_stdout_empty",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "snapshot",
+      "export",
+      "-"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+   ]
+  },
+  {
+   "name": "snapshot_export_stdout_lock",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "snapshot",
+      "export",
+      "-"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"alpha\": {\"source\": \"github\", \"identifier\": \"o/r/alpha\", \"trust_level\": \"community\", \"install_path\": \"tools/alpha\"}, \"b\\u00e9ta\": {\"source\": \"official\", \"identifier\": \"official/x/b\\u00e9ta\", \"install_path\": \"b\\u00e9ta\"}}}",
+    "skills/.hub/taps.json": "{\"taps\": [{\"repo\": \"o/r\", \"path\": \"skills/\"}]}"
+   },
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+   ]
+  },
+  {
+   "name": "snapshot_export_file",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "snapshot",
+      "export",
+      "<TMP>/snap.json"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"alpha\": {\"source\": \"github\", \"identifier\": \"o/r/alpha\", \"trust_level\": \"community\", \"install_path\": \"tools/alpha\"}, \"b\\u00e9ta\": {\"source\": \"official\", \"identifier\": \"official/x/b\\u00e9ta\", \"install_path\": \"b\\u00e9ta\"}}}"
+   },
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+   ]
+  },
+  {
+   "name": "snapshot_export_relative",
+   "steps": [
+    {
+     "argv": [
+      "skills",
+      "snapshot",
+      "export",
+      "./out/../snap.json"
+     ]
+    }
+   ],
+   "files": {
+    "skills/.hub/lock.json": "{\"version\": 1, \"installed\": {\"alpha\": {\"source\": \"github\", \"identifier\": \"o/r/alpha\", \"trust_level\": \"community\", \"install_path\": \"tools/alpha\"}, \"b\\u00e9ta\": {\"source\": \"official\", \"identifier\": \"official/x/b\\u00e9ta\", \"install_path\": \"b\\u00e9ta\"}}}"
+   },
+   "watch": [
+    "snap.json"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+\\+00:00"
+   ]
+  }
+ ]
+}
