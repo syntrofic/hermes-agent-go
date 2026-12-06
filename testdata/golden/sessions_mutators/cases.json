@@ -1,0 +1,5042 @@
+[
+ {
+  "name": "stats",
+  "argv": [
+   "sessions",
+   "stats"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Total sessions: 14\nTotal messages: 15\n  cli: 12 sessions\n  telegram: 1 sessions\nDatabase size: 0.3 MB\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pinned",
+  "argv": [
+   "sessions",
+   "pinned"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Title                            Last Active   Src       ID\n────────────────────────────────────────────────────────────────────────────────────────────────────\nTESTONLY message 0               2021-03-04    cli       s_beta_0002\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pinned_json",
+  "argv": [
+   "sessions",
+   "pinned",
+   "--json"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "[\n  {\n    \"id\": \"s_beta_0002\",\n    \"title\": null,\n    \"source\": \"cli\",\n    \"last_active\": 1614859210.0,\n    \"message_count\": 1\n  }\n]\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pinned_source_tool",
+  "argv": [
+   "sessions",
+   "pinned",
+   "--source",
+   "tool"
+  ],
+  "stdin": "",
+  "exit": 2,
+  "stdout": "",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pin_tip_lineage",
+  "argv": [
+   "sessions",
+   "pin",
+   "s_ctip_0006"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Pinned session 's_ctip_0006'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pin_hidden",
+  "argv": [
+   "sessions",
+   "pin",
+   "s_hidden_0010"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Pinned session 's_hidden_0010'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pin_prefix_and_missing",
+  "argv": [
+   "sessions",
+   "pin",
+   "s_alpha",
+   "s_nope"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Pinned session 's_alpha_0001'.  (Alpha TESTONLY)\nNo session 's_nope'. Run: hermes sessions list to find the id.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "pin_ambiguous",
+  "argv": [
+   "sessions",
+   "pin",
+   "s_dup"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "No session 's_dup'. Run: hermes sessions list to find the id.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "unpin",
+  "argv": [
+   "sessions",
+   "unpin",
+   "s_beta_0002"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Unpinned session 's_beta_0002'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_ok",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_alpha_0001",
+   "New",
+   "TESTONLY",
+   "title"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Session 's_alpha_0001' renamed to: New TESTONLY title\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "New TESTONLY title",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_whitespace",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_alpha_0001",
+   "  "
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Error: title cannot be empty or whitespace-only.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_newline",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_alpha_0001",
+   "a\nb"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Error: title cannot contain newlines.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_conflict",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_beta_0002",
+   "Alpha TESTONLY"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Error: Title 'Alpha TESTONLY' is already in use by session s_alpha_0001\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_takes_ghost",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_beta_0002",
+   "Ghost TESTONLY"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Session 's_beta_0002' renamed to: Ghost TESTONLY\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_takes_comp_ancestor",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_ctip_0006",
+   "Comp TESTONLY"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Session 's_ctip_0006' renamed to: Comp TESTONLY\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": null,
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_sanitize",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_beta_0002",
+   "a​b   c\u0007"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Session 's_beta_0002' renamed to: a​b   c\u0007\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": "ab c",
+     "title_source": "user",
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_too_long",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_beta_0002",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Error: Title too long (101 chars, max 100)\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "rename_missing",
+  "argv": [
+   "sessions",
+   "rename",
+   "s_nope",
+   "t"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "No session 's_nope'. Run: hermes sessions list to find the id.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_yes_cascade",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_alpha_0001",
+   "--yes"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Deleted session 's_alpha_0001'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [
+    "gateway.retired_session.v1.s_alpha_0001",
+    "gateway.retired_session.v1.s_gamma_0003"
+   ],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_beta_0002.jsonl"
+   ]
+  }
+ },
+ {
+  "name": "delete_eof",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_alpha_0001"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Delete session 's_alpha_0001' and all its messages? [y/N] \nNo answer on a non-interactive stdin; nothing was changed. Pass --yes to run it unattended.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_decline",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_alpha_0001"
+  ],
+  "stdin": "n\n",
+  "exit": 0,
+  "stdout": "Delete session 's_alpha_0001' and all its messages? [y/N] Cancelled.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_confirm",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_alpha_0001"
+  ],
+  "stdin": "y\n",
+  "exit": 0,
+  "stdout": "Delete session 's_alpha_0001' and all its messages? [y/N] Deleted session 's_alpha_0001'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [
+    "gateway.retired_session.v1.s_alpha_0001",
+    "gateway.retired_session.v1.s_gamma_0003"
+   ],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_beta_0002.jsonl"
+   ]
+  }
+ },
+ {
+  "name": "delete_pinned_prompt",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_beta_0002"
+  ],
+  "stdin": "yes\n",
+  "exit": 0,
+  "stdout": "Delete session 's_beta_0002' (this session is PINNED) and all its messages? [y/N] Deleted session 's_beta_0002'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [
+    "gateway.retired_session.v1.s_beta_0002"
+   ],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_pinned_yes",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_beta_0002",
+   "--yes"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Warning: deleting a pinned session 's_beta_0002'.\nDeleted session 's_beta_0002'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [
+    "gateway.retired_session.v1.s_beta_0002"
+   ],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_lease",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_lease_0008",
+   "--yes"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Cannot delete active session: session 's_lease_0008' (or a delegate child) has an active turn lease or compression lock\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_busy",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_busy_0009",
+   "--yes"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "Cannot delete session 's_busy_0009': it has a queued or running turn. Wait for it to finish (or stop it), then retry.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_comp_tip",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_ctip_0006",
+   "--yes"
+  ],
+  "stdin": "",
+  "exit": 0,
+  "stdout": "Deleted session 's_ctip_0006'.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [
+    "gateway.retired_session.v1.s_ctip_0006"
+   ],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ },
+ {
+  "name": "delete_missing",
+  "argv": [
+   "sessions",
+   "delete",
+   "s_nope",
+   "--yes"
+  ],
+  "stdin": "",
+  "exit": 1,
+  "stdout": "No session 's_nope'. Run: hermes sessions list to find the id.\n",
+  "snapshot": {
+   "sessions": [
+    {
+     "id": "s_alpha_0001",
+     "title": "Alpha TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_beta_0002",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_busy_0009",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_croot_0005",
+     "title": "Comp TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 2,
+     "rows": 2
+    },
+    {
+     "id": "s_ctip_0006",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_croot_0005",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_delta_0004",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a1",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_dup_a2",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_gamma_0003",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": "s_alpha_0001",
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_ghost_0011",
+     "title": "Ghost TESTONLY",
+     "title_source": "user",
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 0,
+     "rows": 0
+    },
+    {
+     "id": "s_hidden_0010",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 1,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_lease_0008",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tele_0007",
+     "title": null,
+     "title_source": null,
+     "pinned": 0,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    },
+    {
+     "id": "s_tool_0012",
+     "title": null,
+     "title_source": null,
+     "pinned": 1,
+     "hidden": 0,
+     "archived": 0,
+     "parent_session_id": null,
+     "message_count": 1,
+     "rows": 1
+    }
+   ],
+   "state_meta_keys": [],
+   "leases": [
+    "s_lease_0008"
+   ],
+   "admissions": [
+    "TESTONLY-adm"
+   ],
+   "session_files": [
+    "s_alpha_0001.jsonl",
+    "s_beta_0002.jsonl",
+    "s_gamma_0003.jsonl",
+    "session_s_alpha_0001.json"
+   ]
+  }
+ }
+]

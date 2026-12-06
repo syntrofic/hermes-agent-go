@@ -4,6 +4,8 @@ Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a1
 
 **Direction (2026-12-06 23:37 Asia/Tokyo, D286):** the goal is now a full replacement of v0.23.6. The read-only / exit-70 red lines are lifted. Everything still missing is listed in [docs/REMAINING.md](docs/REMAINING.md), and `TestRemainingListsEveryUnimplementedCLIPath` keeps that list in sync with the CLI tree.
 
+- G1 sessions mutators (D287): `sessions rename|pin|unpin|pinned|stats|delete` write state.db like official v0.23.6; 28 official-recorded cases in `TestSessionsMutatorsMatchOfficial`.
+
 ## Phase progress
 | Phase | State |
 |---|---|

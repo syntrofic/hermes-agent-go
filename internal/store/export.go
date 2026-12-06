@@ -51,7 +51,7 @@ func (db *DB) ResolveID(ref string) (string, bool, error) {
 	if err != sql.ErrNoRows {
 		return "", false, err
 	}
-	rows, err := db.SQL.Query(`SELECT id FROM sessions WHERE id LIKE ?`, ref+"%")
+	rows, err := db.SQL.Query(`SELECT id FROM sessions WHERE id LIKE ? ESCAPE '\' ORDER BY started_at DESC LIMIT 2`, escapeLike(ref)+"%")
 	if err != nil {
 		return "", false, err
 	}

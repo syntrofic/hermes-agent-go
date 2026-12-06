@@ -1183,3 +1183,20 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   missing from the list or a path with a handler is still listed unchecked.
 - Work order follows the dependency groups in REMAINING (G0 infra → G1 local state → G2
   extensions → G3 network → G4 ACP/TUI-gateway → G5 TUI → G6 lifecycle).
+
+## D287 — G1 sessions mutators: rename / pin / unpin / pinned / stats / delete (2026-12-06)
+- Real writes to state.db, ported from `hermes_cli/sessions_cmd.py` and
+  `persistence/sqlite/conversation/_store/{sessions,titles,retirement,local}.py`: lineage-wide
+  pin (pinning unhides, except the hidden canonical Bot Chat); user-title CAS with sanitize,
+  compression-ancestor transfer, ghost/retired Bot Chat release and conflict errors; delete with
+  local-lineage scope, delegate cascade, branch orphaning, live turn-lease / compression-lock
+  refusal, ledger refusals (`session_busy` / `unknown_execution`), retirement markers, route and
+  local-receipt cleanup, unreferenced system prompts, and transcript files under `sessions/`.
+- `ResolveID` now escapes LIKE wildcards and orders by `started_at DESC LIMIT 2`, as official
+  `resolve_session_id` does (an id prefix with `_` no longer matches unrelated ids).
+- Evidence: `TestSessionsMutatorsMatchOfficial` replays 28 cases recorded from official v0.23.6 by
+  `scripts/oracle_sessions_mutators.py` (TESTONLY fixture `testdata/golden/sessions_mutators/`):
+  stdout, exit code and a DB + `sessions/` snapshot per case.
+- Not ported yet (noted in REMAINING): the `on_session_delete` plugin hook, retired-media /
+  spillover collection, the live-gateway owner path, and full worker-receipt archival (the Go
+  fence stores a reduced terminal worker record).

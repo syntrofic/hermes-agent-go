@@ -13,7 +13,6 @@ func TestToolsProfileWebhookSessionsGatewayStayExit70(t *testing.T) {
 		{"profile"},
 		{"profile", "list"},
 		{"webhook"},
-		{"sessions", "delete", "TESTONLY-sess"},
 		{"gateway", "start"},
 		{"mcp", "add", "TESTONLY-server"},
 	} {

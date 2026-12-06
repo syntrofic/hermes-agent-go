@@ -1,0 +1,6 @@
+sessions delete	D287 TestSessionsMutatorsMatchOfficial (official goldens)
+sessions pin	D287 TestSessionsMutatorsMatchOfficial
+sessions unpin	D287 TestSessionsMutatorsMatchOfficial
+sessions pinned	D287 TestSessionsMutatorsMatchOfficial
+sessions rename	D287 TestSessionsMutatorsMatchOfficial
+sessions stats	D287 TestSessionsMutatorsMatchOfficial
