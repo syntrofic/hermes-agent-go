@@ -9,36 +9,36 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 38 | 4 | 42 |
+| G0 | 35 | 7 | 42 |
 | G1 | 151 | 54 | 205 |
-| G2 | 110 | 4 | 114 |
+| G2 | 104 | 10 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **574** | **81** | **655** |
+| **All** | **565** | **90** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **112**. CLI leaves that still exit 70: **333**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **118**. CLI leaves that still exit 70: **327**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
 ## G0 — Infrastructure (do first)
 
-### Infrastructure items (13 left of 17)
+### Infrastructure items (10 left of 17)
 
-- [ ] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: internal/tools/terminal.go (foreground + tracked background, no PTY); verify: `tests/tools/test_terminal*.py`
+- [x] **Subprocess runner with timeout, env scrub, process-group kill** — official: `tools/environments/local.py, hermes_cli/_subprocess_compat.py`; Go: done (D-01-012, terminal/execute_code/process_manage → `internal/proc` Run/Start/KillTree + BuildSubprocessEnv; no PTY yet); verify: `tests/tools/test_terminal*.py`
 - [ ] **terminal `pty=true`, timeout promotion to background, detached background** — official: `tools/terminal_tool.py`; Go: refused (`internal/tools/terminal.go:52,60,228`); verify: `tests/tools/test_terminal*.py`
 - [ ] **process_manage leftover actions (write/submit/close/…)** — official: `tools/process_registry.py`; Go: `internal/tools/process_manage.go:180` not implemented; verify: `tests/tools/test_process*.py`
 - [ ] **V4A `patch` mode** — official: `tools/patch_parser.py`; Go: `internal/tools/patch.go:22` not implemented; verify: `tests/tools/test_patch*.py`
 - [ ] **HTTP client with configurable endpoint and mock-server tests** — official: `agent/*, tools/web_tools.py`; Go: provider clients exist; web/vision use mock backends; verify: `tests/tools/test_web*.py`
 - [x] **Agent loop and model call: chat_completions** — official: `run_agent.py, agent/`; Go: done for oneshot and sequential tool loop (P4); verify: `tests/agent/*`
-- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: `internal/provider/resolve.go:411` not implemented; verify: `tests/agent/test_*transport*.py`
+- [ ] **Agent loop: other api_modes (codex_responses, bedrock, …)** — official: `agent/transports/*`; Go: chat/anthropic/codex_responses/gemini dial via auxclient.Dial + agent oneshot (D-01-013); bedrock still unsupported in decorate(); verify: `tests/agent/test_*transport*.py`
 - [ ] **OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)** — official: `hermes_cli/auth*.py`; Go: resolve+refresh via internal/oauth (D-01-015); anthropic Bearer dial; interactive login/device flows still follow-up; verify: `tests/hermes_cli/test_auth*.py`
-- [ ] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: `internal/mcp/url.go:89` not implemented; verify: `tests/tools/test_mcp*.py`
+- [x] **MCP HTTP/SSE transport** — official: `tools/mcp_tool.py`; Go: done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`); verify: `tests/tools/test_mcp*.py`
 - [ ] **delegate_task spawn of a subagent** — official: `tools/delegate_tool.py`; Go: `internal/tools/delegatetask.go:205` not implemented; verify: `tests/tools/test_delegate*.py`
 - [ ] **tool_call bridge (`internal/tools/toolcall.go:180`)** — official: `tools/tool_call_tool.py`; Go: not implemented for non-local targets; verify: `tests/tools/test_tool_call*.py`
 - [ ] **Plugin-qualified skills `plugin:skill`** — official: `tools/skills_tool.py`; Go: `skillview.go:104`, `skillmanage.go:510` not implemented; verify: `tests/tools/test_skill*.py`
-- [ ] **Cron tick execution (fire jobs, advance schedule)** — official: `cron/scheduler.py`; Go: `internal/cron/tick.go:44` reports due jobs only; verify: `tests/cron/*`
+- [x] **Cron tick execution (fire jobs, advance schedule)** — official: `cron/scheduler.py`; Go: done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only); verify: `tests/cron/*`
 - [x] **Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)** — official: `hermes_cli/config.py`; Go: done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported); verify: `tests/hermes_cli/test_config*.py`
 - [x] **`save_config` default stripping + `_config_version` stamp** — official: `hermes_cli/config.py`; Go: done (D288/D291 full-tree save; D294 ruamel 2/4/2 re-indent, comment columns, number re-emission; YAML 1.1 non-string keys still a gap); verify: `tests/hermes_cli/test_config*.py`
 - [x] **Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)** — official: `hermes_cli/tools_config.py, tools/toolsets.py`; Go: done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported); verify: `tests/hermes_cli/test_tools_config*.py`
@@ -499,27 +499,27 @@ Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. G
 - [ ] `hermes pets select`
 - [ ] `hermes pets show`
 
-### `hermes plugins` (14 left of 18)
+### `hermes plugins` (8 left of 18)
 Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `hermes_cli/plugins.py`. Verify: `test_plugins.py`, `test_plugins_admission_setter.py`, `test_plugins_auto_update.py`, `test_plugins_auto_update_boundary.py` (+31). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes plugins adopt`
 - [ ] `hermes plugins capabilities`
 - [ ] `hermes plugins check-updates`
-- [ ] `hermes plugins config`
 - [ ] `hermes plugins doctor`
 - [ ] `hermes plugins idle-tasks`
-- [ ] `hermes plugins install`
 - [ ] `hermes plugins pack`
 - [ ] `hermes plugins pack export`
 - [ ] `hermes plugins pack install`
 - [ ] `hermes plugins pack show`
-- [ ] `hermes plugins remove`
-- [ ] `hermes plugins trust-update-url`
-- [ ] `hermes plugins update`
 - [x] `hermes plugins` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial; non-TTY path; curses composite UI on a terminal still exit 70)
 - [x] `hermes plugins enable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 - [x] `hermes plugins disable` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
 - [x] `hermes plugins auto-update` — D-04-001: testdata/golden/oracle/plugins_toggle.json (TestPluginsToggleMatchOfficial)
+- [x] `hermes plugins config` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial; non-TTY listing; curses editor on a terminal still exit 70)
+- [x] `hermes plugins trust-update-url` — D-04-004: testdata/golden/oracle/plugins_config.json (TestPluginsConfigMatchOfficial)
+- [x] `hermes plugins install` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git URL / owner-repo; catalog bare names deferred)
+- [x] `hermes plugins update` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
+- [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+- [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 
 ### `hermes skills` (27 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
