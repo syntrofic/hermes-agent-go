@@ -1,0 +1,1514 @@
+[
+ {
+  "name": "claim_heartbeat_complete",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "[A-Za-z0-9._-]+:\\d+",
+   "/workspace/[^\\\"'\\s]+/kanban/workspaces/"
+  ],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nfor idx in (\n \"CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)\",\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n # id, title, body, assignee, status, priority, created_by, created_at, workspace_kind, workspace_path, claim_lock, completion_contract\n (\"t_cccc0001\", \"Claim Me\", None, \"default\", \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0002\", \"Heart Me\", None, \"default\", \"running\", 0, \"user\", now, \"scratch\", \"/tmp/testonly-ws\", \"testhost:1\", \"local-only\"),\n (\"t_cccc0003\", \"Complete Ready\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0004\", \"Block Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0005\", \"Schedule Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0006\", \"Promote Me\", None, None, \"todo\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0007\", \"Open Parent\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0008\", \"Child Waiting\", None, None, \"todo\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0009\", \"Reclaim Me\", None, \"default\", \"running\", 0, \"user\", now, \"scratch\", None, \"testhost:9\", \"local-only\"),\n (\"t_cccc0010\", \"Reassign Me\", None, \"old\", \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0011\", \"Archive Me\", None, None, \"done\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0012\", \"Done Already\", None, None, \"done\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n]\nfor r in rows:\n    c.execute(\n        \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,\"\n        \"workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)\", r)\n# running task needs a run row for heartbeat/reclaim\nc.execute(\"INSERT INTO task_runs (task_id, profile, status, claim_lock, started_at) VALUES ('t_cccc0002','default','running','testhost:1',1700000000)\")\nc.execute(\"UPDATE tasks SET current_run_id = 1, started_at = 1700000000 WHERE id = 't_cccc0002'\")\nc.execute(\"INSERT INTO task_runs (task_id, profile, status, claim_lock, started_at) VALUES ('t_cccc0009','default','running','testhost:9',1700000000)\")\nc.execute(\"UPDATE tasks SET current_run_id = 2, started_at = 1700000000 WHERE id = 't_cccc0009'\")\n# child link to open parent\nc.execute(\"INSERT INTO task_links (parent_id, child_id) VALUES ('t_cccc0007','t_cccc0008')\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id",
+   "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id",
+   "kanban/workspaces"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "claim",
+     "t_cccc0001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Claimed t_cccc0001\nWorkspace: <HOME>/.hermes/kanban/workspaces/t_cccc0001\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "ready",
+       0,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "running",
+       null
+      ]
+     ],
+     "kanban/workspaces": [
+      "t_cccc0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "heartbeat",
+     "t_cccc0001"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Heartbeat recorded for t_cccc0001\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "ready",
+       0,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "running",
+       null
+      ]
+     ],
+     "kanban/workspaces": [
+      "t_cccc0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "heartbeat",
+     "t_cccc0002",
+     "--note",
+     "TESTONLY note"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Heartbeat recorded for t_cccc0002\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "ready",
+       0,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "running",
+       null
+      ]
+     ],
+     "kanban/workspaces": [
+      "t_cccc0001"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "complete",
+     "t_cccc0001",
+     "--result",
+     "TESTONLY done"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Completed t_cccc0001\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "done",
+       0,
+       1,
+       "TESTONLY done"
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "ready",
+       0,
+       0,
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0001",
+       "completed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "done",
+       "completed"
+      ]
+     ],
+     "kanban/workspaces": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "complete",
+     "t_cccc0003",
+     "--result",
+     "manual close"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Completed t_cccc0003\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "done",
+       0,
+       1,
+       "TESTONLY done"
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "done",
+       0,
+       0,
+       "manual close"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0001",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "done",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed",
+       "completed"
+      ]
+     ],
+     "kanban/workspaces": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "claim",
+     "t_nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "done",
+       0,
+       1,
+       "TESTONLY done"
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "done",
+       0,
+       0,
+       "manual close"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0001",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "done",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed",
+       "completed"
+      ]
+     ],
+     "kanban/workspaces": []
+    },
+    "stderr": "no such task: t_nope\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "claim",
+     "t_cccc0012"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "done",
+       0,
+       1,
+       "TESTONLY done"
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "done",
+       0,
+       0,
+       "manual close"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0001",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "done",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed",
+       "completed"
+      ]
+     ],
+     "kanban/workspaces": []
+    },
+    "stderr": "cannot claim t_cccc0012: status=done lock=(none)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "heartbeat",
+     "t_cccc0012"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "done",
+       0,
+       1,
+       "TESTONLY done"
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "done",
+       0,
+       0,
+       "manual close"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0001",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "done",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed",
+       "completed"
+      ]
+     ],
+     "kanban/workspaces": []
+    },
+    "stderr": "cannot heartbeat t_cccc0012 (not running?)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "complete",
+     "t_cccc0012",
+     "--result",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END, CASE WHEN workspace_path IS NULL THEN 0 ELSE 1 END, result FROM tasks WHERE id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "done",
+       0,
+       1,
+       "TESTONLY done"
+      ],
+      [
+       "t_cccc0002",
+       "running",
+       1,
+       1,
+       null
+      ],
+      [
+       "t_cccc0003",
+       "done",
+       0,
+       0,
+       "manual close"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') AND kind IN ('claimed','heartbeat','completed','claim_rejected') ORDER BY id": [
+      [
+       "t_cccc0001",
+       "claimed"
+      ],
+      [
+       "t_cccc0001",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0002",
+       "heartbeat"
+      ],
+      [
+       "t_cccc0001",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, status, outcome FROM task_runs WHERE task_id IN ('t_cccc0001','t_cccc0002','t_cccc0003') ORDER BY id": [
+      [
+       "t_cccc0002",
+       "running",
+       null
+      ],
+      [
+       "t_cccc0001",
+       "done",
+       "completed"
+      ],
+      [
+       "t_cccc0003",
+       "completed",
+       "completed"
+      ]
+     ],
+     "kanban/workspaces": []
+    },
+    "stderr": "cannot complete t_cccc0012 (unknown id or terminal state)\n"
+   }
+  ]
+ },
+ {
+  "name": "block_unblock_schedule_promote",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nfor idx in (\n \"CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)\",\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n # id, title, body, assignee, status, priority, created_by, created_at, workspace_kind, workspace_path, claim_lock, completion_contract\n (\"t_cccc0001\", \"Claim Me\", None, \"default\", \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0002\", \"Heart Me\", None, \"default\", \"running\", 0, \"user\", now, \"scratch\", \"/tmp/testonly-ws\", \"testhost:1\", \"local-only\"),\n (\"t_cccc0003\", \"Complete Ready\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0004\", \"Block Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0005\", \"Schedule Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0006\", \"Promote Me\", None, None, \"todo\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0007\", \"Open Parent\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0008\", \"Child Waiting\", None, None, \"todo\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0009\", \"Reclaim Me\", None, \"default\", \"running\", 0, \"user\", now, \"scratch\", None, \"testhost:9\", \"local-only\"),\n (\"t_cccc0010\", \"Reassign Me\", None, \"old\", \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0011\", \"Archive Me\", None, None, \"done\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0012\", \"Done Already\", None, None, \"done\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n]\nfor r in rows:\n    c.execute(\n        \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,\"\n        \"workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)\", r)\n# running task needs a run row for heartbeat/reclaim\nc.execute(\"INSERT INTO task_runs (task_id, profile, status, claim_lock, started_at) VALUES ('t_cccc0002','default','running','testhost:1',1700000000)\")\nc.execute(\"UPDATE tasks SET current_run_id = 1, started_at = 1700000000 WHERE id = 't_cccc0002'\")\nc.execute(\"INSERT INTO task_runs (task_id, profile, status, claim_lock, started_at) VALUES ('t_cccc0009','default','running','testhost:9',1700000000)\")\nc.execute(\"UPDATE tasks SET current_run_id = 2, started_at = 1700000000 WHERE id = 't_cccc0009'\")\n# child link to open parent\nc.execute(\"INSERT INTO task_links (parent_id, child_id) VALUES ('t_cccc0007','t_cccc0008')\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id",
+   "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "block",
+     "t_cccc0004",
+     "need",
+     "help"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Blocked t_cccc0004: need help\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "blocked",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "todo",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "unblock",
+     "t_cccc0004"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Unblocked t_cccc0004\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "todo",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "schedule",
+     "t_cccc0005",
+     "later"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Scheduled t_cccc0005: later\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "scheduled",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "todo",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ],
+      [
+       "t_cccc0005",
+       "commented"
+      ],
+      [
+       "t_cccc0005",
+       "scheduled"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ],
+      [
+       "t_cccc0005",
+       "default",
+       "SCHEDULED: later"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "unblock",
+     "t_cccc0005"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Unblocked t_cccc0005\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "todo",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ],
+      [
+       "t_cccc0005",
+       "commented"
+      ],
+      [
+       "t_cccc0005",
+       "scheduled"
+      ],
+      [
+       "t_cccc0005",
+       "unblocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ],
+      [
+       "t_cccc0005",
+       "default",
+       "SCHEDULED: later"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "promote",
+     "t_cccc0006",
+     "manual"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Promoted t_cccc0006 -> ready: manual\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ],
+      [
+       "t_cccc0005",
+       "commented"
+      ],
+      [
+       "t_cccc0005",
+       "scheduled"
+      ],
+      [
+       "t_cccc0005",
+       "unblocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ],
+      [
+       "t_cccc0005",
+       "default",
+       "SCHEDULED: later"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "promote",
+     "t_cccc0008"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ],
+      [
+       "t_cccc0005",
+       "commented"
+      ],
+      [
+       "t_cccc0005",
+       "scheduled"
+      ],
+      [
+       "t_cccc0005",
+       "unblocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ],
+      [
+       "t_cccc0005",
+       "default",
+       "SCHEDULED: later"
+      ]
+     ]
+    },
+    "stderr": "cannot promote t_cccc0008: unsatisfied parent dependencies: t_cccc0007 (the ready -> running claim re-checks parents, so promotion cannot bypass them; complete the parents or drop the link with `hermes kanban unlink <parent_id> t_cccc0008`)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "block",
+     "t_cccc0012"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ],
+      [
+       "t_cccc0005",
+       "commented"
+      ],
+      [
+       "t_cccc0005",
+       "scheduled"
+      ],
+      [
+       "t_cccc0005",
+       "unblocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ],
+      [
+       "t_cccc0005",
+       "default",
+       "SCHEDULED: later"
+      ]
+     ]
+    },
+    "stderr": "cannot block t_cccc0012\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "unblock",
+     "t_cccc0012"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, block_kind FROM tasks WHERE id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0005",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0006",
+       "ready",
+       null
+      ],
+      [
+       "t_cccc0008",
+       "todo",
+       null
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0004','t_cccc0005','t_cccc0006','t_cccc0008') AND kind IN ('blocked','unblocked','scheduled','promoted','commented') ORDER BY id": [
+      [
+       "t_cccc0004",
+       "commented"
+      ],
+      [
+       "t_cccc0004",
+       "blocked"
+      ],
+      [
+       "t_cccc0004",
+       "unblocked"
+      ],
+      [
+       "t_cccc0005",
+       "commented"
+      ],
+      [
+       "t_cccc0005",
+       "scheduled"
+      ],
+      [
+       "t_cccc0005",
+       "unblocked"
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, author, substr(body,1,40) FROM task_comments ORDER BY id": [
+      [
+       "t_cccc0004",
+       "default",
+       "BLOCKED: need help"
+      ],
+      [
+       "t_cccc0005",
+       "default",
+       "SCHEDULED: later"
+      ]
+     ]
+    },
+    "stderr": "cannot unblock t_cccc0012 (not blocked/scheduled?)\n"
+   }
+  ]
+ },
+ {
+  "name": "reclaim_reassign_archive",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path(\"_schema.sql\").read_text()\nc = sqlite3.connect(\"kanban.db\")\nc.executescript(schema)\ntry:\n    c.execute(\"ALTER TABLE tasks ADD COLUMN completion_contract TEXT\")\nexcept Exception:\n    pass\nfor idx in (\n \"CREATE INDEX IF NOT EXISTS idx_tasks_assignee_status ON tasks(assignee, status)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_tenant ON tasks(tenant)\",\n \"CREATE INDEX IF NOT EXISTS idx_tasks_idempotency ON tasks(idempotency_key)\",\n):\n    c.execute(idx)\nnow = 1700000000\nrows = [\n # id, title, body, assignee, status, priority, created_by, created_at, workspace_kind, workspace_path, claim_lock, completion_contract\n (\"t_cccc0001\", \"Claim Me\", None, \"default\", \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0002\", \"Heart Me\", None, \"default\", \"running\", 0, \"user\", now, \"scratch\", \"/tmp/testonly-ws\", \"testhost:1\", \"local-only\"),\n (\"t_cccc0003\", \"Complete Ready\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0004\", \"Block Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0005\", \"Schedule Me\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0006\", \"Promote Me\", None, None, \"todo\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0007\", \"Open Parent\", None, None, \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0008\", \"Child Waiting\", None, None, \"todo\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0009\", \"Reclaim Me\", None, \"default\", \"running\", 0, \"user\", now, \"scratch\", None, \"testhost:9\", \"local-only\"),\n (\"t_cccc0010\", \"Reassign Me\", None, \"old\", \"ready\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0011\", \"Archive Me\", None, None, \"done\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n (\"t_cccc0012\", \"Done Already\", None, None, \"done\", 0, \"user\", now, \"scratch\", None, None, \"local-only\"),\n]\nfor r in rows:\n    c.execute(\n        \"INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,\"\n        \"workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)\", r)\n# running task needs a run row for heartbeat/reclaim\nc.execute(\"INSERT INTO task_runs (task_id, profile, status, claim_lock, started_at) VALUES ('t_cccc0002','default','running','testhost:1',1700000000)\")\nc.execute(\"UPDATE tasks SET current_run_id = 1, started_at = 1700000000 WHERE id = 't_cccc0002'\")\nc.execute(\"INSERT INTO task_runs (task_id, profile, status, claim_lock, started_at) VALUES ('t_cccc0009','default','running','testhost:9',1700000000)\")\nc.execute(\"UPDATE tasks SET current_run_id = 2, started_at = 1700000000 WHERE id = 't_cccc0009'\")\n# child link to open parent\nc.execute(\"INSERT INTO task_links (parent_id, child_id) VALUES ('t_cccc0007','t_cccc0008')\")\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id",
+   "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "reclaim",
+     "t_cccc0009"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Reclaimed t_cccc0009\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0010",
+       "ready",
+       "old",
+       0
+      ],
+      [
+       "t_cccc0011",
+       "done",
+       null,
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "reclaimed"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "reassign",
+     "t_cccc0010",
+     "Default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Reassigned t_cccc0010 to Default\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0010",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0011",
+       "done",
+       null,
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "reclaimed"
+      ],
+      [
+       "t_cccc0010",
+       "assigned"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "archive",
+     "t_cccc0011"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Archived t_cccc0011\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0010",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0011",
+       "archived",
+       null,
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "reclaimed"
+      ],
+      [
+       "t_cccc0010",
+       "assigned"
+      ],
+      [
+       "t_cccc0011",
+       "archived"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "archive",
+     "--rm",
+     "t_cccc0011"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Deleted t_cccc0011\n",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0010",
+       "ready",
+       "default",
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "reclaimed"
+      ],
+      [
+       "t_cccc0010",
+       "assigned"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "reclaim",
+     "t_cccc0010"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0010",
+       "ready",
+       "default",
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "reclaimed"
+      ],
+      [
+       "t_cccc0010",
+       "assigned"
+      ]
+     ]
+    },
+    "stderr": "cannot reclaim t_cccc0010 (not running or unknown id)\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "archive",
+     "t_nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "sql:kanban.db|SELECT id, status, assignee, CASE WHEN claim_lock IS NULL THEN 0 ELSE 1 END FROM tasks WHERE id IN ('t_cccc0009','t_cccc0010','t_cccc0011') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "ready",
+       "default",
+       0
+      ],
+      [
+       "t_cccc0010",
+       "ready",
+       "default",
+       0
+      ]
+     ],
+     "sql:kanban.db|SELECT task_id, kind FROM task_events WHERE task_id IN ('t_cccc0009','t_cccc0010','t_cccc0011') AND kind IN ('reclaimed','assigned','archived') ORDER BY id": [
+      [
+       "t_cccc0009",
+       "reclaimed"
+      ],
+      [
+       "t_cccc0010",
+       "assigned"
+      ]
+     ]
+    },
+    "stderr": "cannot archive t_nope\n"
+   }
+  ]
+ }
+]

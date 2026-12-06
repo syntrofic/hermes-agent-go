@@ -84,3 +84,13 @@ tui spawn_tree.save	D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree
 tui spawn_tree.list	D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 tui spawn_tree.load	D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
  Stashed changes
+kanban claim	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban heartbeat	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban complete	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban block	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban unblock	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban schedule	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban promote	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban reclaim	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban reassign	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+kanban archive	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
