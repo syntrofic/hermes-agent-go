@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 73 | 41 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 131 | 17 | 148 |
+| G4 | 128 | 20 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **477** | **178** | **655** |
+| **All** | **474** | **181** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
@@ -751,12 +751,12 @@ Official: `hermes_cli/subcommands/update.py`, `hermes_cli/update_cmd.py`. Verify
 
 ## G4 — ACP and TUI gateway JSON-RPC
 
-### ACP methods still `-32601` (4 left of 7)
+### ACP methods still `-32601` (1 left of 7)
 Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_adapter/`. Needs the G0 agent loop.
 
-- [ ] acp `session/prompt`
-- [ ] acp `session/resume`
-- [ ] acp `session/fork`
+- [x] acp `session/prompt` — D-07-007: TestPromptRunsAgentLoopAgainstMock, TestPromptAgainstMockOpenAIScript, TestPromptUnknownSessionIsRefusal, TestPromptEmptyIsEndTurn, TestPromptCancelNotificationYieldsCancelled
+- [x] acp `session/resume` — D-07-008: TestResumeReplaysHistoryAndCreatesWhenMissing
+- [x] acp `session/fork` — D-07-009: TestForkCopiesHistoryAndUnknownIsEmpty
 - [x] acp `authenticate` — D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
 - [x] acp `session/cancel` — D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography

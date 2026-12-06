@@ -152,14 +152,6 @@ func TestCancelWithRequestIdIsMethodNotFound(t *testing.T) {
 	}
 }
 
-func TestSessionPromptStillMethodNotFound(t *testing.T) {
-	p10cHome(t)
-	frames := rpcFrames(t, `{"jsonrpc":"2.0","id":1,"method":"session/prompt","params":{"sessionId":"x","prompt":[]}}`+"\n")
-	errObj := frames[0]["error"].(map[string]any)
-	if errObj["code"].(float64) != -32601 {
-		t.Fatalf("prompt still leftover %#v", errObj)
-	}
-}
 
 func TestSetModeResultJSONHasEmptyObject(t *testing.T) {
 	p10cHome(t)
