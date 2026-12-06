@@ -11,8 +11,6 @@ func TestPluginsAliasMutatorsStayExit70(t *testing.T) {
 		{"plugins", "check"},
 		{"plugins", "rm", "testonly-x"},
 		{"plugins", "uninstall", "testonly-x"},
-		{"plugins", "configure", "testonly-x"},
-		{"plugins", "settings", "testonly-x"},
 	} {
 		code, so, se := run(args...)
 		if code == 70 {

@@ -1,0 +1,42 @@
+{"cases": [
+ {"name": "config_unknown", "stderr": false, "steps": [{"argv": ["plugins", "config", "nosuch"]}], "watch": ["config.yaml"]},
+ {"name": "config_no_settings", "stderr": false,
+  "files": {"plugins/hello/plugin.yaml": "name: hello\nversion: 0.1.0\ndescription: TESTONLY hello\n", "plugins/hello/__init__.py": "def register(ctx):\n    pass\n"},
+  "steps": [{"argv": ["plugins", "config", "hello"]}], "watch": ["config.yaml"]},
+ {"name": "config_list_nontty", "stderr": false,
+  "files": {
+    "plugins/knobs/plugin.yaml": "name: knobs\nversion: 0.1.0\ndescription: TESTONLY knobs\nconfig_schema:\n  endpoint:\n    type: str\n    description: API endpoint\n  retries:\n    type: int\n    default: 3\n    required: true\n  mode:\n    type: str\n    choices: [fast, safe]\n    default: safe\n  api_key:\n    type: secret\n    env: TESTONLY_KNOBS_API_KEY\nrequires_env:\n  - TESTONLY_KNOBS_TOKEN\n  - name: TESTONLY_PLAIN\n    description: plain env\n    password: false\n",
+    "plugins/knobs/__init__.py": "def register(ctx):\n    pass\n",
+    "config.yaml": "plugins:\n  entries:\n    knobs:\n      settings:\n        endpoint: https://example.invalid/v1\n"
+  },
+  "steps": [{"argv": ["plugins", "config", "knobs"]}], "watch": ["config.yaml"]},
+ {"name": "trust_unknown", "stderr": false, "steps": [{"argv": ["plugins", "trust-update-url", "nosuch"]}], "watch": ["config.yaml", "plugins/.install-metadata.json"]},
+ {"name": "trust_no_row", "stderr": false,
+  "files": {"plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: https://example.invalid/feed.yml\n", "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n"},
+  "steps": [{"argv": ["plugins", "trust-update-url", "feedme"]}],
+  "watch": ["plugins/.install-metadata.json"]},
+ {"name": "trust_nothing", "stderr": false,
+  "files": {
+    "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: https://example.invalid/feed.yml\n",
+    "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n",
+    "plugins/.install-metadata.json": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/feed.yml\"\n  }\n}\n"
+  },
+  "steps": [{"argv": ["plugins", "trust-update-url", "feedme"]}],
+  "watch": ["plugins/.install-metadata.json"]},
+ {"name": "trust_update", "stderr": false,
+  "files": {
+    "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: https://example.invalid/new-feed.yml\n",
+    "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n",
+    "plugins/.install-metadata.json": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/old-feed.yml\"\n  }\n}\n"
+  },
+  "steps": [{"argv": ["plugins", "trust-update-url", "feedme"]}],
+  "watch": ["plugins/.install-metadata.json"]},
+ {"name": "trust_http_refuse", "stderr": false,
+  "files": {
+    "plugins/feedme/plugin.yaml": "name: feedme\nversion: 0.1.0\ndescription: TESTONLY\nupdate_url: http://example.invalid/feed.yml\n",
+    "plugins/feedme/__init__.py": "def register(ctx):\n    pass\n",
+    "plugins/.install-metadata.json": "{\n  \"feedme\": {\n    \"source\": \"TESTONLY/feedme\",\n    \"update_url\": \"https://example.invalid/old.yml\"\n  }\n}\n"
+  },
+  "steps": [{"argv": ["plugins", "trust-update-url", "feedme"]}],
+  "watch": ["plugins/.install-metadata.json"]}
+]}
