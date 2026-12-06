@@ -52,3 +52,11 @@ kanban boards rename	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKa
 kanban boards rm	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 kanban boards set-default-workdir	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 kanban boards switch	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
+pairing	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+pairing approve	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+pairing clear-pending	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+pairing list	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+pairing revoke	D-06-002: testdata/golden/oracle/pairing.json (TestPairingMatchOfficial)
+acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
+acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
+acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
