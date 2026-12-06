@@ -280,6 +280,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D270 | P16i (informal long-tail) ports install already-exists / enable-refused envelopes + InstallPhase IDs (no install / no admission write). |
 | D271 | P16j (informal long-tail) ports update-one console + reclone output + preserve-user refuse typography (no pull / no carry / no write). |
 | D272 | P16k (informal long-tail) ports enable/disable/remove typography + legacy relay refuse (no enable / disable / remove write). |
+| D273 | P16l (informal long-tail) ports desktop install/remove refuse envelopes + auto-update state fixture (no clone / publish / delete / config write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1028,3 +1029,16 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestLegacyRelayRefuseAndKeys`, `TestEnableDisableConsoleTypography`,
   `TestRemoveCLIAndDashboardEnvelopes`.
 - Next informal continues as **P16l** (not a formal PLAN stage).
+
+### D273 — P16l: desktop install/remove refuse envelopes + auto-update state fixture (2026-12-06)
+- Ported PlanCheckedDesktopFolderName / InvalidDesktopFolderNameError,
+  DesktopNeedsReviewedCommitError / PlanDesktopInstallRefAdmit /
+  DesktopCatalogCommitMovedError / DesktopNoDesktopHalfError,
+  DesktopPluginAlreadyExistsResult / DesktopInstallFailure / SourceMoved /
+  DesktopInstallOKResult, PlanDesktopTreeAdmit (link / size; TESTONLY rel),
+  DesktopRemoveLinked/NotInstalled/PairedHalf refuses + RemoveOK,
+  AutoUpdateStateFixture / PlanSetAutoUpdate (managed refuse; no write).
+  No clone / mkdir / publish / delete / config write.
+- Evidence: `TestPlanCheckedDesktopFolderName`, `TestDesktopInstallRefuseTypography`,
+  `TestDesktopTreeAdmitAndRemove`, `TestAutoUpdateStateAndPlanSet`.
+- Next informal continues as **P16m** (not a formal PLAN stage).
