@@ -134,3 +134,5 @@ kanban log	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObser
 kanban context	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 kanban gc	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 kanban repair	D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
+kanban boards export	D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+kanban boards import	D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)

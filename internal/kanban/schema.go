@@ -22,6 +22,7 @@ func InitDB(slug string) (string, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return "", err
 	}
+	// Official _cross_process_init_lock leaves <db>.init.lock beside the DB.
 	if lf, err := os.OpenFile(path+".init.lock", os.O_CREATE|os.O_APPEND|os.O_RDWR, 0o644); err == nil {
 		lf.Close()
 	}
