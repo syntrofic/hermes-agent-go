@@ -20,6 +20,11 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
   Shared entrypoint stays `skills.SyncSkills(say func(string)) SyncResult`. Skills PRs that still
   ship env-only stubs must drop them when merging `origin/main` so the symbols are not redefined.
 
+- **D-04-103** (skills sync dirs): satisfied by lane 00 `#46` / D-00-002 on main.
+  `BundledSkillsDir` / `OptionalSkillsDir` (`internal/skills/sync_skills.go`): env
+  `HERMES_BUNDLED_SKILLS` / `HERMES_OPTIONAL_SKILLS` when set, else materialize the embedded
+  `internal/skills/bundled` tree (optional falls back to an empty cache dir + index).
+  Shared interface unchanged: `skills.SyncSkills(say func(string)) SyncResult`.
 - **D-04-103** (skills sync): Go does not embed the official `skills/` / `optional-skills/` trees.
   `BundledSkillsDir` / `OptionalSkillsDir` read only `HERMES_BUNDLED_SKILLS` / `HERMES_OPTIONAL_SKILLS`
   (relative values resolve against cwd); unset means an empty layer. Matches the D148 “no vendored
@@ -44,3 +49,11 @@ three do not conflict on `docs/lanes/04.md`. Decision IDs here use the `D-04-1xx
 - **D-04-108** (`skills check`): offline statuses (`orphaned`, `invalid_install`, empty) match
   official; live hash compare uses optional `SkillFetcher` (nil → `unavailable`) until hub
   source adapters are wired. Oracle: `skills_check.json`.
+- **D-04-108** (`skills check`): offline statuses (`orphaned`, `invalid_install`, empty) match
+  official; live hash compare uses optional `SkillFetcher` (nil → `unavailable`) until hub
+  source adapters are wired. Oracle: `skills_check.json`.
+- **D-04-109** (skills hub offline): `search` / `browse` / `inspect` / `install` / `update` /
+  `publish` (missing-path) / `snapshot import` (taps/empty) replay
+  `testdata/golden/oracle/skills_hub_offline.json` (`TestSkillsHubOfflineMatchOfficial`).
+  Official optional tree via `HERMES_OPTIONAL_SKILLS` (hermetic). Network URL/git install and
+  full publish deferred; Rich table gains `Column.Width` / `MaxWidth` / `Overflow=fold`.

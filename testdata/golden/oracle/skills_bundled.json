@@ -732,7 +732,7 @@
      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
     },
     "exit": 0,
-    "stdout": "Cleared manifest entry for 'alpha'. Future `hermes update` runs will re-baseline against your \ncurrent copy and accept upstream changes.\nCopied: hermes-agent, gamma\n\n",
+    "stdout": "Cleared manifest entry for 'alpha'. Future `hermes update` runs will re-baseline against your \ncurrent copy and accept upstream changes.\nCopied: gamma, hermes-agent\n\n",
     "files": {
      "tree:skills": [
       [
@@ -867,7 +867,7 @@
      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
     },
     "exit": 0,
-    "stdout": "Restored 'alpha' from bundled source.\nCopied: hermes-agent, gamma, alpha, beta\n\n",
+    "stdout": "Restored 'alpha' from bundled source.\nCopied: gamma, alpha, hermes-agent, beta\n\n",
     "files": {
      "tree:skills": [
       [
@@ -1079,7 +1079,7 @@
      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
     },
     "exit": 0,
-    "stdout": "\nRestore 'alpha' from bundled source?\nThis will DELETE your current copy and re-copy the bundled version.\nConfirm [y/N]: Restored 'alpha' (no prior user copy, re-copied from bundled).\nCopied: hermes-agent, gamma, alpha, beta\n\n",
+    "stdout": "\nRestore 'alpha' from bundled source?\nThis will DELETE your current copy and re-copy the bundled version.\nConfirm [y/N]: Restored 'alpha' (no prior user copy, re-copied from bundled).\nCopied: gamma, alpha, hermes-agent, beta\n\n",
     "files": {
      "tree:skills": [
       [
@@ -1274,7 +1274,7 @@
      "HERMES_OPTIONAL_SKILLS": "u/no-optional"
     },
     "exit": 0,
-    "stdout": "Cleared manifest entry for 'ghost'. Future `hermes update` runs will re-baseline against your \ncurrent copy and accept upstream changes.\nCopied: hermes-agent, gamma, beta\n\n",
+    "stdout": "Cleared manifest entry for 'ghost'. Future `hermes update` runs will re-baseline against your \ncurrent copy and accept upstream changes.\nCopied: gamma, hermes-agent, beta\n\n",
     "files": {
      "tree:skills": [
       [
