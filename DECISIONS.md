@@ -243,6 +243,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D233 | P14x (informal long-tail) ports **`HookCallbackKwargs`** signature narrowing + subscribe/remove fixture helpers / telemetry setdefault / emit qualify (no live callables / no dispatch). |
 | D234 | P14y (informal long-tail) ports pre_tool_call fail-closed **block directives** + held-stream transform selection / rewrite pick (fixtures only; no invoke). |
 | D235 | P14z (informal long-tail) ports **VALID_HOOKS** / unknown-hook warning + **pre_llm_call** context/block result-shape helpers (no invoke / no spill). |
+| D236 | P15a (informal long-tail; letter rollover) ports **pre_gateway_dispatch** skip/rewrite/allow shapes + **pre_verify** continue/block dialects (fixtures only; no invoke / no event mutation). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -618,3 +619,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   ParsePreLlmCallShellShape / ShellBlockMessage. No hook invoke, no spill.
 - Evidence: `TestValidHooksUnknownWarning`, `TestPreLlmCallResultShapes`.
 - Next informal continues as **P15a** (letter rollover; not a formal PLAN stage).
+
+### D236 — P15a: pre_gateway_dispatch + pre_verify result shapes (2026-12-06)
+- Ported InterpretPreGatewayDispatchResult / ApplyPreGatewayDispatchResults
+  plus skip/invocation-failed typography. No MessageEvent mutation / no ainvoke.
+- Ported ParsePreVerifyContinue / FirstPreVerifyContinueMessage /
+  ParsePreVerifyShellShape (Hermes continue + Claude decision:block → continue).
+- Evidence: `TestPreGatewayDispatchShapes`, `TestPreVerifyContinueDialects`.
