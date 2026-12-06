@@ -103,3 +103,4 @@ skills opt-in	D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBu
 skills repair-official	D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
 skills uninstall	D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
 profile install	D-00-004: internal/profile dist install + cli TestProfileInstallCLI
+profile update	D-00-005: internal/profile UpdateDistribution + cli TestProfileUpdateCLI

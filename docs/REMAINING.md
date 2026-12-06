@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
-| G1 | 148 | 57 | 205 |
+| G1 | 147 | 58 | 205 |
 | G2 | 87 | 27 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **546** | **109** | **655** |
+| **All** | **545** | **110** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **137**. CLI leaves that still exit 70: **308**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **138**. CLI leaves that still exit 70: **307**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -236,10 +236,9 @@ Official: `hermes_cli/subcommands/pause.py`. Verify: —. Go: paths without a ha
 
 - [ ] `hermes pause`
 
-### `hermes profile` (1 left of 16)
+### `hermes profile` (0 left of 16)
 Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Verify: `test_profile_alias_orphan_removal.py`, `test_profile_cleanup_foreign_unit.py`, `test_profile_clone_channels.py`, `test_profile_credential_collisions.py` (+47). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes profile update`
 - [x] `hermes profile` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 - [x] `hermes profile list` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 - [x] `hermes profile use` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
@@ -255,6 +254,7 @@ Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Veri
 - [x] `hermes profile import` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
 - [x] `hermes profile create` — D-00-003: testdata/golden/oracle/profile_create.json (TestProfileCreateMatchOfficial)
 - [x] `hermes profile install` — D-00-004: internal/profile dist install + cli TestProfileInstallCLI
+- [x] `hermes profile update` — D-00-005: internal/profile UpdateDistribution + cli TestProfileUpdateCLI
 
 ### `hermes project` (12 left of 12)
 Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, `test_projects_cli.py`, `test_projects_db.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
