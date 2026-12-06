@@ -1,0 +1,181 @@
+[
+ {
+  "name": "capacity_discharging",
+  "files": {
+   "BAT0/capacity": "40\n",
+   "BAT0/status": "Discharging\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 40,
+   "plugged": false,
+   "category": "warn"
+  }
+ },
+ {
+  "name": "capacity_ac_online",
+  "files": {
+   "BAT0/capacity": "77\n",
+   "AC/online": "1\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 77,
+   "plugged": true,
+   "category": "good"
+  }
+ },
+ {
+  "name": "ac0_offline",
+  "files": {
+   "BAT0/capacity": "15\n",
+   "AC0/online": "0\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 15,
+   "plugged": false,
+   "category": "bad"
+  }
+ },
+ {
+  "name": "energy_ratio_half_even",
+  "files": {
+   "BAT0/energy_now": "625\n",
+   "BAT0/energy_full": "1000\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 62,
+   "plugged": null,
+   "category": "good"
+  }
+ },
+ {
+  "name": "charge_ratio",
+  "files": {
+   "BAT0/charge_now": "7\n",
+   "BAT0/charge_full": "9\n",
+   "BAT0/status": "Charging\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 78,
+   "plugged": true,
+   "category": "good"
+  }
+ },
+ {
+  "name": "min_battery_name",
+  "files": {
+   "BAT1/capacity": "40\n",
+   "BAT0/energy_now": "125\n",
+   "BAT0/energy_full": "1000\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 12,
+   "plugged": null,
+   "category": "bad"
+  }
+ },
+ {
+  "name": "battery_named_dir",
+  "files": {
+   "hidpp_battery_0/capacity": "5\n",
+   "hidpp_battery_0/status": "Discharging\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 5,
+   "plugged": false,
+   "category": "critical"
+  }
+ },
+ {
+  "name": "full_status",
+  "files": {
+   "BAT0/capacity": "100\n",
+   "BAT0/status": "Full\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 100,
+   "plugged": true,
+   "category": "good"
+  }
+ },
+ {
+  "name": "unknown_status",
+  "files": {
+   "BAT0/capacity": "9\n",
+   "BAT0/status": "Not charging\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 9,
+   "plugged": null,
+   "category": "critical"
+  }
+ },
+ {
+  "name": "no_capacity",
+  "files": {
+   "BAT0/status": "Full\n"
+  },
+  "result": {
+   "available": false,
+   "percent": null,
+   "plugged": null,
+   "category": "dim"
+  }
+ },
+ {
+  "name": "zero_full",
+  "files": {
+   "BAT0/energy_now": "5\n",
+   "BAT0/energy_full": "0\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 0,
+   "plugged": null,
+   "category": "critical"
+  }
+ },
+ {
+  "name": "over_100",
+  "files": {
+   "BAT0/energy_now": "1200\n",
+   "BAT0/energy_full": "1000\n"
+  },
+  "result": {
+   "available": true,
+   "percent": 100,
+   "plugged": null,
+   "category": "good"
+  }
+ },
+ {
+  "name": "no_battery",
+  "files": {
+   "AC/online": "1\n"
+  },
+  "result": {
+   "available": false,
+   "percent": null,
+   "plugged": null,
+   "category": "dim"
+  }
+ },
+ {
+  "name": "missing_root",
+  "files": null,
+  "result": {
+   "available": false,
+   "percent": null,
+   "plugged": null,
+   "category": "dim"
+  }
+ }
+]

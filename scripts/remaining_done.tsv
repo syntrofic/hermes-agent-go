@@ -47,3 +47,4 @@ profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestPro
 profile delete	D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
+tui system.battery	D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)

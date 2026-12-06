@@ -128,10 +128,13 @@ except Exception:
     srcm = set()
 have = {"ping","gateway.capabilities","client.capabilities","client.activity","gateway.ping"}
 rest = sorted(srcm - have)
-w(f"### TUI gateway methods with no Go handler ({len(rest)} of {len(srcm)})")
-w("Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/protocol.go`; all still `-32601`.\n")
+w(f"### TUI gateway methods beyond the handshake ({len(rest)} of {len(srcm)})")
+w("Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.\n")
 for m in rest:
-    w(f"- [ ] tui `{m}`")
+    if f"tui {m}" in done_ev:
+        w(f"- [x] tui `{m}` — {done_ev[f'tui {m}']}")
+    else:
+        w(f"- [ ] tui `{m}`")
 w("")
 w("## G5 — TUI, slash commands, themes, browser\n")
 w("### Full TUI\n")
