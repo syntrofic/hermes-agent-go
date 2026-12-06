@@ -214,6 +214,8 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return VisionAnalyze(args, env)
 	case "delegate_task":
 		return DelegateTask(args, env)
+	case "cronjob_manage":
+		return CronjobManage(args, env)
 	default:
 		if nameIn(name, env.ValidNames) || nameIn(name, DefaultOneshotNames) {
 			return NotImplementedResult(name)
