@@ -91,6 +91,15 @@ type Env struct {
 	BundledPluginCount int
 	PluginAutoApply    bool
 	PluginCheckHours   float64 // injected check interval for auto-update status read
+
+	// G5 lane 09: classic-REPL display state (seeded from config.yaml by the caller).
+	HermesHome      string         // HERMES_HOME for config writes; empty → home.Dir()
+	StatusBarHidden bool           // /statusbar toggle (official _status_bar_visible, inverted so zero = visible)
+	BatteryVisible  bool           // display.battery
+	BusyInputMode   string         // display.busy_input_mode clamped; empty → interrupt
+	IndicatorStyle  string         // display.tui_status_indicator; empty → kaomoji
+	ReadBattery     func() Battery // nil → ReadBattery (psutil.sensors_battery on Linux)
+	Redraw          func()         // REPL repaint hook for /redraw; nil on the line loop
 }
 
 // HistoryMessage is one conversation row for /history typography.
@@ -169,6 +178,10 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"backup":     cmdBackup,
 	"voice":      cmdVoice,
 	"plugins":    cmdPlugins,
+	"redraw":     cmdRedraw,
+	"statusbar":  cmdStatusbar,
+	"busy":       cmdBusy,
+	"autoprune":  cmdAutoprune,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

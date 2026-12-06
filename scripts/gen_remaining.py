@@ -140,7 +140,11 @@ w("")
 w("### Slash commands that print `/x is not implemented yet`")
 w("Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.\n")
 for c in "redraw prompt rewind handoff branch worktree rollback discard pause journey goal refine review loop plan moa personality statusbar diff fast skin wake busy autoprune bundles pet learn init cron suggestions blueprint curator kanban reload browser palette login billing platforms paste image update".split():
-    w(f"- [ ] slash `/{c}`")
+    # Lane 09: a G5 line is ticked by a `slash /<name>` row in remaining_done.tsv.
+    if f"slash /{c}" in done_ev:
+        w(f"- [x] slash `/{c}` — {done_ev[f'slash /{c}']}")
+    else:
+        w(f"- [ ] slash `/{c}`")
 w("")
 w("### Implemented slash commands with not-implemented branches\n")
 for c in ["/tools <sub>", "/model switch", "/compress (real)", "/yolo loosening", "/approvals mode change", "/steer (live)", "/voice on/off/tts", "/plugins bare update"]:

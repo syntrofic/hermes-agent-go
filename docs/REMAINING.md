@@ -15,8 +15,8 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 148 | 0 | 148 |
-| G5 | 53 | 0 | 53 |
-| **All** | **596** | **58** | **654** |
+| G5 | 49 | 4 | 53 |
+| **All** | **592** | **62** | **654** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **103**. CLI leaves that still exit 70: **342**.
 
@@ -912,10 +912,10 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 
 - [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). Go has only a non-TTY stdin line loop.
 
-### Slash commands that print `/x is not implemented yet` (42 left of 42)
+### Slash commands that print `/x is not implemented yet` (38 left of 42)
 Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.
 
-- [ ] slash `/redraw`
+- [x] slash `/redraw` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
 - [ ] slash `/prompt`
 - [ ] slash `/rewind`
 - [ ] slash `/handoff`
@@ -932,13 +932,13 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/plan`
 - [ ] slash `/moa`
 - [ ] slash `/personality`
-- [ ] slash `/statusbar`
+- [x] slash `/statusbar` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1, TestReadBatteryPsutilParity)
 - [ ] slash `/diff`
 - [ ] slash `/fast`
 - [ ] slash `/skin`
 - [ ] slash `/wake`
-- [ ] slash `/busy`
-- [ ] slash `/autoprune`
+- [x] slash `/busy` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+- [x] slash `/autoprune` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
 - [ ] slash `/bundles`
 - [ ] slash `/pet`
 - [ ] slash `/learn`
