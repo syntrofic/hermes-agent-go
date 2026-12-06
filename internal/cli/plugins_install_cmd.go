@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bufio"
 	"context"
 	"fmt"
 	"strings"
@@ -156,8 +157,7 @@ func cmdPluginsAdopt(c *Ctx) int {
 func cmdPluginsUpdate(c *Ctx) int {
 	name := strArg(c, "name")
 	if name == "" {
-		// update-all not in this PR
-		return notImplemented(c, "plugins update")
+		return cmdPluginsUpdateAll(c)
 	}
 	if boolArg(c, "yes") {
 		return pluginsFail(c, "[red]Error:[/red] "+plugins.PluginsUpdateYesWithNameError())
@@ -193,6 +193,67 @@ func cmdPluginsUpdate(c *Ctx) int {
 	richOut(c.Stdout, fmt.Sprintf("[green]✓[/green] Plugin [bold]%s[/bold] updated.", name))
 	if out != "" {
 		richOut(c.Stdout, "[dim]"+out+"[/dim]")
+	}
+	return 0
+}
+
+func cmdPluginsUpdateAll(c *Ctx) int {
+	h := home.Dir()
+	opts := plugins.UpdateAllOptions{
+		Yes:         boolArg(c, "yes"),
+		Interactive: stdoutIsTTY(c.Stdout),
+	}
+	ask := func(prompt string) bool {
+		fmt.Fprint(c.Stdout, "\n"+prompt)
+		line, err := bufio.NewReader(c.Stdin).ReadString('\n')
+		if err != nil && line == "" {
+			return false
+		}
+		a := strings.ToLower(strings.TrimSpace(line))
+		return a == "" || a == "y" || a == "yes"
+	}
+	var logBuf strings.Builder
+	outcomes, anyFailed, err := plugins.UpdateAll(context.Background(), h, opts, &logBuf, ask)
+	raw := logBuf.String()
+	for _, line := range strings.Split(strings.TrimSuffix(raw, "\n"), "\n") {
+		switch {
+		case line == plugins.UpdateAllCheckingLine():
+			richOut(c.Stdout, "[dim]"+line+"[/dim]")
+		case line == plugins.UpdateAllNoneToApplyLine():
+			richOut(c.Stdout, "[green]✓[/green] No plugin updates to apply.")
+		case strings.HasPrefix(line, "  skipped "):
+			richOut(c.Stdout, "[dim]"+line+"[/dim]")
+		case strings.HasPrefix(line, "── "):
+			richOut(c.Stdout, "\n[bold]"+line+"[/bold]")
+		default:
+			fmt.Fprintln(c.Stdout, line)
+		}
+	}
+	if err != nil {
+		return pluginsFail(c, "[yellow]"+err.Error()+"[/yellow]")
+	}
+	if len(outcomes) > 0 {
+		fmt.Fprintln(c.Stdout)
+		richOut(c.Stdout, "[bold]"+plugins.UpdateAllSummaryHeader()+"[/bold]")
+		for _, o := range outcomes {
+			mark := plugins.UpdateAllSummaryMark(o.Status)
+			switch o.Status {
+			case "updated":
+				mark = "[green]✓ updated[/green]"
+			case "current":
+				mark = "[dim]= already current[/dim]"
+			case "failed":
+				mark = "[red]✗ failed[/red]"
+			}
+			line := "  " + mark + "  " + o.Name
+			if o.Detail != "" {
+				line += "  [dim]" + o.Detail + "[/dim]"
+			}
+			richOut(c.Stdout, line)
+		}
+	}
+	if anyFailed {
+		return 1
 	}
 	return 0
 }
