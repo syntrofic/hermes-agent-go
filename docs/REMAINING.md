@@ -12,13 +12,13 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G0 | 38 | 4 | 42 |
 | G1 | 151 | 54 | 205 |
 | G2 | 114 | 0 | 114 |
-| G3 | 73 | 5 | 78 |
+| G3 | 69 | 9 | 78 |
 | G6 | 12 | 3 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **586** | **69** | **655** |
+| **All** | **582** | **73** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **111**. CLI leaves that still exit 70: **334**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **115**. CLI leaves that still exit 70: **330**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -655,15 +655,15 @@ Official: `hermes_cli/subcommands/peer.py`. Verify: `test_peer_cmd.py`, `test_pe
 - [ ] `hermes peer status`
 - [ ] `hermes peer stop`
 
-### `hermes portal` (6 left of 6)
+### `hermes portal` (2 left of 6)
 Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
 - [ ] `hermes portal`
-- [ ] `hermes portal info`
 - [ ] `hermes portal login`
-- [ ] `hermes portal open`
-- [ ] `hermes portal status`
-- [ ] `hermes portal tools`
+- [x] `hermes portal info` — D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+- [x] `hermes portal status` — D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+- [x] `hermes portal tools` — D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+- [x] `hermes portal open` — D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
 
 ### `hermes proxy` (4 left of 4)
 Official: `hermes_cli/_parser.py`. Verify: `test_proxy.py`, `test_proxy_off_loop.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

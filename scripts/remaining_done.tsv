@@ -63,3 +63,7 @@ acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWith
 migrate	D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
 migrate xai	D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
 migrate relay	D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
+portal info	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+portal status	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+portal tools	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+portal open	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
