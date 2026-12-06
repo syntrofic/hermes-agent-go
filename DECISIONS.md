@@ -245,6 +245,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D235 | P14z (informal long-tail) ports **VALID_HOOKS** / unknown-hook warning + **pre_llm_call** context/block result-shape helpers (no invoke / no spill). |
 | D236 | P15a (informal long-tail; letter rollover) ports **pre_gateway_dispatch** skip/rewrite/allow shapes + **pre_verify** continue/block dialects (fixtures only; no invoke / no event mutation). |
 | D237 | P15b (informal long-tail) ports **pre_tool_call** approve/modify dialects + directive resolve (block>approve, modify merge) + **transform_api_error_classification** FailoverReason sanitize / message cap / skipped-valid warning (fixtures only; no invoke). |
+| D238 | P15c (informal long-tail) ports **shell hooks** config parse / response route / `_evaluate_result` over fixture diags + **ResolveBlockFromDirective** approval-fail typography (fixtures only; no spawn / no live gate). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -637,3 +638,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   SkippedApiErrorClassificationsWarning. No invoke_hook / no manager / no live API.
 - Evidence: `TestParsePreToolCallDialectsAndResolve`, `TestSanitizeApiErrorClassification`.
 - Next informal continues as **P15c** (not a formal PLAN stage).
+
+### D238 — P15c: shell hooks parse/evaluate + resolve-block typography (2026-12-06)
+- Ported ParseShellHooks / ParseShellHookEntry (timeout clamp, matcher/fail_closed
+  ignore rules, SHELL_UNSUPPORTED refuse, unknown-event close-match warnings).
+- Ported ParseShellHookResponse routing, EvaluateShellHookResult over fixture
+  spawn diags (exit-2 / fail_closed), FailClosedBlockShape.
+- Ported ResolveBlockFromDirective / BackCompatDirectiveTuple / BlockMessageOnly
+  with fixture ApprovalGateResult (no request_tool_approval / no UI).
+- Evidence: `TestParseShellHooksConfigAndEntry`, `TestEvaluateShellHookResultAndResolveBlock`.
+- Next informal continues as **P15d** (not a formal PLAN stage).
