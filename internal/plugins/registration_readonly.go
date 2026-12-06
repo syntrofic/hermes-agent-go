@@ -16,6 +16,7 @@ type PluginRegistration struct {
 	Persistent bool
 	HoldStream bool
 	release    func()
+	publish    func()
 	disposed   bool
 	onDispose  func(*PluginRegistration)
 }
@@ -50,6 +51,16 @@ func WithHoldStream(v bool) RegistrationOption {
 // WithOnDispose sets the forget callback invoked after release (ledger forget).
 func WithOnDispose(fn func(*PluginRegistration)) RegistrationOption {
 	return func(r *PluginRegistration) { r.onDispose = fn }
+}
+
+// WithPublish sets the staged publish callback applied only after a successful load.
+func WithPublish(fn func()) RegistrationOption {
+	return func(r *PluginRegistration) { r.publish = fn }
+}
+
+// HasPublish reports whether a staged publish callback is set.
+func (r *PluginRegistration) HasPublish() bool {
+	return r != nil && r.publish != nil
 }
 
 // Active is official PluginRegistration.active.

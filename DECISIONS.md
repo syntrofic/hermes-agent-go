@@ -233,6 +233,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D223 | P14n (informal long-tail) ports **`PluginRegistration` Active/Dispose** idempotent stub + abandoned-load guard typography / registrar name filter (no live manager, no method wrapping). |
 | D224 | P14o (informal long-tail) ports **`HermesHomeKey`** / ledger **`ForgetRegistrations`** / evict-stale / `LoadErrorText` / `DistName` over fixtures (no live manager, no dispose side effects from forget). |
 | D225 | P14p (informal long-tail) ports **`RestoreMapping`** / **`RemoveNameIfUnowned`** + bare-module scope digest / `DirectoryModuleName` / `PolicyModuleName` (fixture claims only; no import/exec). |
+| D226 | P14q (informal long-tail) ports **`PublishStagedRegistrations`** / `SelectStagedForPublish` over fixture staged handles + **`MissingInitPyError`** / `RequireInitPy` typography (no import/exec/manager). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -523,3 +524,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   AgentPluginDisabledWarning. No sys.modules / import / exec.
 - Evidence: `TestRestoreMappingAndRemoveNameIfUnowned`,
   `TestDirectoryModuleNameScopeDigest`.
+
+### D226 — P14q: publish staged + missing __init__.py typography (2026-12-06)
+- Extended PluginRegistration with WithPublish / HasPublish.
+- Ported _publish_staged_registrations selection: active + publish set;
+  PublishStagedRegistrations invokes injected callbacks then clears staged.
+  In-process only — no host registry / import.
+- Ported FileNotFoundError typography MissingInitPyError / RequireInitPy
+  (fixture TESTONLY dirs; does not import).
+- Evidence: `TestPublishStagedRegistrationsSelection`,
+  `TestMissingInitPyTypography`.
