@@ -588,3 +588,6 @@ func fmtSprint(v any) string {
 	}
 	return strings.TrimSpace(fmt.Sprint(fromPy(v)))
 }
+
+// DisabledNames is official get_disabled_skill_names() (global ∪ HERMES_PLATFORM list, essentials dropped).
+func DisabledNames(opts ScanOpts) []string { return sortedKeys(disabledNames(opts)) }

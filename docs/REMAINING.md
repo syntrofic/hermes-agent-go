@@ -9,16 +9,16 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 36 | 6 | 42 |
-| G1 | 149 | 56 | 205 |
-| G2 | 104 | 10 | 114 |
+| G0 | 38 | 4 | 42 |
+| G1 | 151 | 54 | 205 |
+| G2 | 97 | 17 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **564** | **91** | **655** |
+| **All** | **572** | **83** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **119**. CLI leaves that still exit 70: **326**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **125**. CLI leaves that still exit 70: **320**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -521,36 +521,36 @@ Official: `hermes_cli/subcommands/plugins.py`, `hermes_cli/plugins_cmd.py`, `her
 - [x] `hermes plugins remove` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 - [x] `hermes plugins adopt` — D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 
-### `hermes skills` (27 left of 27)
+### `hermes skills` (10 left of 27)
 Official: `hermes_cli/subcommands/skills.py`. Verify: `test_skills_config.py`, `test_skills_failure_exit_code.py`, `test_skills_hub.py`, `test_skills_install_flags.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes skills`
 - [ ] `hermes skills audit`
 - [ ] `hermes skills browse`
 - [ ] `hermes skills check`
 - [ ] `hermes skills config`
-- [ ] `hermes skills diff`
 - [ ] `hermes skills inspect`
 - [ ] `hermes skills install`
-- [ ] `hermes skills list`
-- [ ] `hermes skills list-modified`
-- [ ] `hermes skills opt-in`
-- [ ] `hermes skills opt-out`
 - [ ] `hermes skills publish`
-- [ ] `hermes skills repair-official`
-- [ ] `hermes skills reset`
 - [ ] `hermes skills search`
-- [ ] `hermes skills snapshot`
-- [ ] `hermes skills snapshot export`
 - [ ] `hermes skills snapshot import`
-- [ ] `hermes skills tap`
-- [ ] `hermes skills tap add`
-- [ ] `hermes skills tap list`
-- [ ] `hermes skills tap remove`
-- [ ] `hermes skills trust`
-- [ ] `hermes skills uninstall`
-- [ ] `hermes skills untrust`
 - [ ] `hermes skills update`
+- [x] `hermes skills` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills trust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills untrust` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap add` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap list` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills tap remove` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills snapshot` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills snapshot export` — D-04-104: testdata/golden/oracle/skills_local.json (TestSkillsLocalStateMatchOfficial)
+- [x] `hermes skills list` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills list-modified` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills diff` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills reset` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills opt-out` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills opt-in` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills repair-official` — D-04-105: testdata/golden/oracle/skills_bundled.json (TestSkillsBundledOpsMatchOfficial)
+- [x] `hermes skills uninstall` — D-04-106: testdata/golden/oracle/skills_uninstall.json (TestSkillsUninstallMatchOfficial)
 
 ## G3 — Network, gateway, messaging, OAuth (needs: G1/G2 + HTTP server/client, platform adapters, mock endpoints)
 
