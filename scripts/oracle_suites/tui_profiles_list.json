@@ -1,0 +1,14 @@
+{"cases": [
+ {"name": "name_and_asset_guards",
+  "requests": [
+    {"method": "profiles.describe"},
+    {"method": "profiles.configure"},
+    {"method": "profiles.get_asset"},
+    {"method": "profiles.set_asset"},
+    {"method": "profiles.set_asset", "params": {"name": "default"}},
+    {"method": "profiles.describe", "params": {"name": "no-such-profile-zz"}},
+    {"method": "profiles.configure", "params": {"name": "no-such-profile-zz"}},
+    {"method": "profiles.get_asset", "params": {"name": "no-such-profile-zz", "asset": "avatar"}},
+    {"method": "profiles.get_asset", "params": {"name": "default", "asset": "avatar"}}
+  ]}
+]}
