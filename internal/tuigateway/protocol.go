@@ -78,6 +78,7 @@ type readyFrame struct {
 type rpcError struct {
 	Code    int    `json:"code"`
 	Message string `json:"message"`
+	Data    any    `json:"data,omitempty"`
 }
 
 type rpcResponse struct {
@@ -100,23 +101,6 @@ type clientCapabilitiesResult struct {
 
 type pingResult struct {
 	Pong bool `json:"pong"`
-}
-
-var handshakeAllowed = map[string]map[string]struct{}{
-	"ping":                 {},
-	"gateway.capabilities": {},
-	"client.capabilities": {
-		"server_requests": {},
-		"desktop_local":   {},
-		"client":          {},
-	},
-	"client.activity": {
-		"sessions":     {},
-		"idle_seconds": {},
-		"basis":        {},
-		"can_alert":    {},
-		"away":         {},
-	},
 }
 
 // NewReplayEpoch is official event_replay.replay_epoch: uuid4().hex.
@@ -198,7 +182,8 @@ func (c Conn) HandleLine(line string) any {
 	return c.HandleRequest(raw)
 }
 
-// HandleRequest is official _handle_admitted_request / dispatch for this handshake slice.
+// HandleRequest is official _handle_admitted_request / dispatch: validate the
+// envelope, then route to the handler registered for the method (registry.go).
 func HandleRequest(raw any) any { return (Conn{}).HandleRequest(raw) }
 
 func (c Conn) HandleRequest(raw any) any {
@@ -219,53 +204,11 @@ func (c Conn) HandleRequest(raw any) any {
 	if err != nil {
 		return errResp(rid, -32602, "invalid params: expected an object")
 	}
-	if method == "gateway.ping" {
-		if !c.GatewayPing {
-			return errResp(rid, -32601, unknownMethodMessage(method))
-		}
-		for key := range params {
-			return errResp(rid, 4000, invalidParamsMessage(method, key, "Extra inputs are not permitted"))
-		}
-		return c.handleKnown(rid, method, params)
-	}
-	if allowed, known := handshakeAllowed[method]; known {
-		for key := range params {
-			if _, ok := allowed[key]; !ok {
-				return errResp(rid, 4000, invalidParamsMessage(method, key, "Extra inputs are not permitted"))
-			}
-		}
-		return c.handleKnown(rid, method, params)
-	}
-	return errResp(rid, -32601, unknownMethodMessage(method))
-}
-
-func (c Conn) handleKnown(rid any, method string, params map[string]any) any {
-	switch method {
-	case "ping":
-		return okResp(rid, pingResult{Pong: true})
-	case "gateway.capabilities":
-		return okResp(rid, gatewayCapabilitiesResult{PerSessionExclusiveSubmit: PerSessionExclusiveSubmit})
-	case "client.capabilities":
-		// desktop_local / client identity are ignored when the transport has no
-		// auth_identity / client_identity (official hasattr guards).
-		_ = params
-		return okResp(rid, clientCapabilitiesResult{
-			ServerRequests:        append([]string(nil), ServerRequests...),
-			DeclinesNotShown:      true,
-			CanonicalClarifyBatch: true,
-			ClientActivity:        c.ClientActivity,
-		})
-	case "client.activity":
-		// Official accepts the report and keeps nothing on a transport with no presence.
-		return okResp(rid, map[string]any{})
-	case "gateway.ping":
-		if c.GatewayPing {
-			return okResp(rid, map[string]any{"ok": true})
-		}
-		return errResp(rid, -32601, unknownMethodMessage(method))
-	default:
+	h, ok := Lookup(method)
+	if !ok {
 		return errResp(rid, -32601, unknownMethodMessage(method))
 	}
+	return h(c, rid, params)
 }
 
 func normalizeParams(raw any) (map[string]any, error) {

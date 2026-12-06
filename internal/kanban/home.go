@@ -1,6 +1,5 @@
-// Package kanban implements a read-only subset of official hermes kanban
-// board discovery (filesystem metadata + optional SQLite task counts).
-// Mutating verbs (create/switch/rm/…) stay unimplemented in the CLI.
+// Package kanban implements official hermes kanban board discovery and
+// board-lifecycle mutations (create/switch/rm/rename/set-default-workdir).
 package kanban
 
 import (

@@ -57,13 +57,33 @@ func TestKanbanBoardsListJSON(t *testing.T) {
 	}
 }
 
-func TestKanbanMutatingVerbsStayUnimplemented(t *testing.T) {
+func TestKanbanBoardsCreateSwitchRm(t *testing.T) {
+	p11jHome(t)
+	code, so, se := run("kanban", "boards", "create", "testonly-x", "--name", "X Board")
+	if code != 0 || se != "" {
+		t.Fatalf("create exit %d stderr=%q stdout=%q", code, se, so)
+	}
+	if !strings.Contains(so, "Board 'testonly-x' created.") || !strings.Contains(so, "Display name: X Board") {
+		t.Fatalf("create typography: %q", so)
+	}
+	code, so, se = run("kanban", "boards", "switch", "testonly-x")
+	if code != 0 || se != "" || !strings.Contains(so, "Active board is now 'testonly-x'.") {
+		t.Fatalf("switch exit %d stderr=%q stdout=%q", code, se, so)
+	}
+	code, so, se = run("kanban", "boards", "rm", "testonly-x")
+	if code != 0 || se != "" || !strings.Contains(so, "Board 'testonly-x' archived") {
+		t.Fatalf("rm exit %d stderr=%q stdout=%q", code, se, so)
+	}
+	code, so, se = run("kanban", "boards", "switch", "testonly-x")
+	if code != 1 || !strings.Contains(se, "is archived.") {
+		t.Fatalf("switch archived exit %d stderr=%q stdout=%q", code, se, so)
+	}
+}
+
+func TestKanbanStillUnimplementedLeaves(t *testing.T) {
 	p11jHome(t)
 	for _, args := range [][]string{
 		{"kanban"},
-		{"kanban", "boards", "create", "testonly-x"},
-		{"kanban", "boards", "switch", "testonly-x"},
-		{"kanban", "boards", "rm", "testonly-x"},
 		{"kanban", "init"},
 	} {
 		code, so, se := run(args...)
