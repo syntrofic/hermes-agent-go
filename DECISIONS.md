@@ -258,6 +258,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D248 | P15m (informal long-tail) ports **request-middleware result/trace shaping** over fixture returns + timeout bookkeeping edges (running/timeout/suppress/clear/cap warnings) without invoke_middleware / workers. |
 | D249 | P15n (informal long-tail) ports **execution-middleware next_call single-use gate** + failure-report surface typography (Middleware/Event/Hook) over fixtures (no invoke / no workers). |
 | D250 | P15o (informal long-tail) ports **has_middleware / has_hook** + middleware compose / **PlanDispatchEvent** empty-chain & event-bus drop gates over fixtures (no invoke / no queue worker). |
+| D251 | P15p (informal long-tail) ports **PlanEmitEvent** / **AdmitSubscribeEvent** + **PlanDeliverEvent** / idle-predicate empty-chain helpers over fixtures (no enqueue / no invoke / no worker). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -772,3 +773,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   No invoke_middleware / no event worker / no queue put.
 - Evidence: `TestHasMiddlewareHasHookAndCompose`, `TestPlanDispatchEventAndSubscriptionEdges`.
 - Next informal continues as **P15p** (not a formal PLAN stage).
+
+### D251 — P15p: PlanEmit + PlanDeliver empty-chain helpers (2026-12-06)
+- Ported PlanEmitEvent (ValidateEmitEventName + payload TypeError + PlanDispatchEvent),
+  AdmitSubscribeEvent empty-name gate.
+- Ported BuildQueuedEventEnvelope, PlanDeliverEvent (generation silent-drop / still-active
+  filter / mid-loop abort / depth set·restore), IsEventGenerationIdle, BumpEventGeneration,
+  EventQueueMaxsize. No enqueue / no invoke / no event worker.
+- Evidence: `TestPlanEmitEventAndAdmitSubscribe`, `TestPlanDeliverEventAndIdlePredicate`.
+- Next informal continues as **P15q** (not a formal PLAN stage).
