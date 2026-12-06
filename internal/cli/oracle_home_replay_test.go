@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"fmt"
+	"math/rand"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -20,11 +21,12 @@ type oracleHomeCase struct {
 	Files map[string]string `json:"files"`
 	Watch []string          `json:"watch"`
 	Steps []struct {
-		Argv   []string       `json:"argv"`
-		Stdin  string         `json:"stdin"`
-		Exit   int            `json:"exit"`
-		Stdout string         `json:"stdout"`
-		Files  map[string]any `json:"files"`
+		Argv   []string          `json:"argv"`
+		Stdin  string            `json:"stdin"`
+		Env    map[string]string `json:"env"`
+		Exit   int               `json:"exit"`
+		Stdout string            `json:"stdout"`
+		Files  map[string]any    `json:"files"`
 	} `json:"steps"`
 }
 
@@ -80,7 +82,7 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 	_ = pyval.NewMap
 	for _, tc := range cases {
 		t.Run(tc.Name, func(t *testing.T) {
-			tmp := t.TempDir()
+			tmp := pyTempDir(t)
 			h := filepath.Join(tmp, "u")
 			hh := filepath.Join(h, ".hermes")
 			os.MkdirAll(hh, 0o755)
@@ -88,12 +90,16 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 			t.Setenv("HERMES_HOME", hh)
 			t.Setenv("TZ", "UTC")
 			t.Setenv("NO_COLOR", "1")
+			t.Setenv("COLUMNS", "100")
 			for rel, text := range tc.Files {
 				p := filepath.Join(hh, rel)
 				os.MkdirAll(filepath.Dir(p), 0o755)
 				os.WriteFile(p, []byte(text), 0o644)
 			}
 			for i, st := range tc.Steps {
+				for k, v := range st.Env {
+					t.Setenv(k, v)
+				}
 				prev := runStdin
 				runStdin = strings.NewReader(st.Stdin)
 				code, so, se := run(st.Argv...)
@@ -123,4 +129,23 @@ func TestMoaMatchOfficial(t *testing.T)                    { replayOracleHomeSui
 func TestSkinMatchOfficial(t *testing.T)                   { replayOracleHomeSuite(t, "skin.json") }
 func TestConfigSetUnsetWritesMatchOfficial(t *testing.T)   { replayOracleHomeSuite(t, "config_set.json") }
 func TestToolsListEnableDisableMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "tools.json") }
-func TestMemoryStatusMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "memory_status.json") }
+func TestMemoryStatusMatchOfficial(t *testing.T)           { replayOracleHomeSuite(t, "memory_status.json") }
+func TestBundlesMatchOfficial(t *testing.T)                { replayOracleHomeSuite(t, "bundles.json") }
+
+// pyTempDir mirrors tempfile.TemporaryDirectory()'s "/tmp/tmpXXXXXXXX" so path lengths, and
+// therefore Rich wrapping of printed paths, match the recorded goldens.
+func pyTempDir(t *testing.T) string {
+	t.Helper()
+	const chars = "abcdefghijklmnopqrstuvwxyz0123456789_"
+	for {
+		b := make([]byte, 8)
+		for i := range b {
+			b[i] = chars[rand.Intn(len(chars))]
+		}
+		d := filepath.Join("/tmp", "tmp"+string(b))
+		if err := os.Mkdir(d, 0o700); err == nil {
+			t.Cleanup(func() { os.RemoveAll(d) })
+			return d
+		}
+	}
+}

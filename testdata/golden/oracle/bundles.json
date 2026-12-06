@@ -1,0 +1,654 @@
+[
+ {
+  "name": "list_empty",
+  "files": {},
+  "watch": [
+   "skill-bundles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No bundles installed yet. Create one with:\n  hermes bundles create <name> --skill skill1 --skill skill2\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": null
+    }
+   },
+   {
+    "argv": [
+     "bundles"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No bundles installed yet. Create one with:\n  hermes bundles create <name> --skill skill1 --skill skill2\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_two",
+  "files": {
+   "skill-bundles/research.yaml": "name: Research Pack\ndescription: Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough\nskills: [arxiv, web-research, summarize]\n",
+   "skill-bundles/zz.yml": "skills: [a]\n"
+  },
+  "watch": [
+   "skill-bundles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "                                         Skill Bundles (2)                                          \n┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Command        ┃ Name          ┃ Skills ┃ Description                                            ┃\n┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ /research-pack │ Research Pack │      3 │ Deep research with a very long description that should │\n│                │               │        │ wrap around in the rich table when the terminal is     │\n│                │               │        │ narrow enough                                          │\n│ /zz            │ zz            │      1 │ Load 1 skills as a bundle                              │\n└────────────────┴───────────────┴────────┴────────────────────────────────────────────────────────┘\n\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": [
+      "research.yaml",
+      "zz.yml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "research-pack"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "/research-pack  Research Pack\n  Deep research with a very long description that should wrap around in the rich table when the \nterminal is narrow enough\n  File: <HOME>/.hermes/skill-bundles/research.yaml\n  Skills (3):\n    - arxiv\n    - web-research\n    - summarize\n",
+    "files": {
+     "skill-bundles": [
+      "research.yaml",
+      "zz.yml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "Research Pack"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "/research-pack  Research Pack\n  Deep research with a very long description that should wrap around in the rich table when the \nterminal is narrow enough\n  File: <HOME>/.hermes/skill-bundles/research.yaml\n  Skills (3):\n    - arxiv\n    - web-research\n    - summarize\n",
+    "files": {
+     "skill-bundles": [
+      "research.yaml",
+      "zz.yml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Bundle 'nope' not found.\n",
+    "files": {
+     "skill-bundles": [
+      "research.yaml",
+      "zz.yml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "reload"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No changes. 2 bundle(s) loaded.\n",
+    "files": {
+     "skill-bundles": [
+      "research.yaml",
+      "zz.yml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_narrow",
+  "files": {
+   "skill-bundles/research.yaml": "name: Research Pack\ndescription: Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough\nskills: [arxiv, web-research, summarize]\n",
+   "skill-bundles/b.yaml": "name: b_ü Ünïcode\nskills: [x, y]\ninstruction: Be brief.\n"
+  },
+  "watch": [
+   "skill-bundles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "COLUMNS": "40"
+    },
+    "exit": 0,
+    "stdout": "           Skill Bundles (2)            \n┏━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┓\n┃ Command ┃ Name    ┃ Skills ┃ Descri… ┃\n┡━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━┩\n│ /b-ü-ü… │ b_ü     │      2 │ Load 2  │\n│         │ Ünïcode │        │ skills  │\n│         │         │        │ as a    │\n│         │         │        │ bundle  │\n│ /resea… │ Resear… │      3 │ Deep    │\n│         │ Pack    │        │ resear… │\n│         │         │        │ with a  │\n│         │         │        │ very    │\n│         │         │        │ long    │\n│         │         │        │ descri… │\n│         │         │        │ that    │\n│         │         │        │ should  │\n│         │         │        │ wrap    │\n│         │         │        │ around  │\n│         │         │        │ in the  │\n│         │         │        │ rich    │\n│         │         │        │ table   │\n│         │         │        │ when    │\n│         │         │        │ the     │\n│         │         │        │ termin… │\n│         │         │        │ is      │\n│         │         │        │ narrow  │\n│         │         │        │ enough  │\n└─────────┴─────────┴────────┴─────────┘\n\nBundles directory: \n<HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": [
+      "b.yaml",
+      "research.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "COLUMNS": "60"
+    },
+    "exit": 0,
+    "stdout": "                     Skill Bundles (2)                      \n┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━┓\n┃ Command        ┃ Name          ┃ Skills ┃ Description    ┃\n┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━┩\n│ /b-ü-ünïcode   │ b_ü Ünïcode   │      2 │ Load 2 skills  │\n│                │               │        │ as a bundle    │\n│ /research-pack │ Research Pack │      3 │ Deep research  │\n│                │               │        │ with a very    │\n│                │               │        │ long           │\n│                │               │        │ description    │\n│                │               │        │ that should    │\n│                │               │        │ wrap around in │\n│                │               │        │ the rich table │\n│                │               │        │ when the       │\n│                │               │        │ terminal is    │\n│                │               │        │ narrow enough  │\n└────────────────┴───────────────┴────────┴────────────────┘\n\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": [
+      "b.yaml",
+      "research.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "b-ü-ünïcode"
+    ],
+    "stdin": "",
+    "env": {
+     "COLUMNS": "30"
+    },
+    "exit": 0,
+    "stdout": "/b-ü-ünïcode  b_ü Ünïcode\n  Load 2 skills as a bundle\n  File: \n<HOME>/.hermes/ski\nll-bundles/b.yaml\n  Skills (2):\n    - x\n    - True\n  Instruction:\n    Be brief.\n",
+    "files": {
+     "skill-bundles": [
+      "b.yaml",
+      "research.yaml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "broken_and_dups",
+  "files": {
+   "skill-bundles/a.yaml": "name: Dup\nskills: [one]\n",
+   "skill-bundles/b.yaml": "name: dup\nskills: [two]\n",
+   "skill-bundles/c.yaml": "- not a map\n",
+   "skill-bundles/d.yaml": "name: nosk\n",
+   "skill-bundles/e.yaml": "name: '+++'\nskills: [x]\n",
+   "skill-bundles/f.yaml": "skills: []\n",
+   "skill-bundles/g.yaml": "name: g\nskills: ['  ', z]\ndescription: ''\n"
+  },
+  "watch": [
+   "skill-bundles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "                   Skill Bundles (2)                   \n┏━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Command ┃ Name ┃ Skills ┃ Description               ┃\n┡━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ /dup    │ Dup  │      1 │ Load 1 skills as a bundle │\n│ /g      │ g    │      1 │ Load 1 skills as a bundle │\n└─────────┴──────┴────────┴───────────────────────────┘\n\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": [
+      "a.yaml",
+      "b.yaml",
+      "c.yaml",
+      "d.yaml",
+      "e.yaml",
+      "f.yaml",
+      "g.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "dup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "/dup  Dup\n  Load 1 skills as a bundle\n  File: <HOME>/.hermes/skill-bundles/a.yaml\n  Skills (1):\n    - one\n",
+    "files": {
+     "skill-bundles": [
+      "a.yaml",
+      "b.yaml",
+      "c.yaml",
+      "d.yaml",
+      "e.yaml",
+      "f.yaml",
+      "g.yaml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_delete",
+  "files": {},
+  "watch": [
+   "skill-bundles",
+   "skill-bundles/my-bundle.yaml",
+   "skill-bundles/inter.yaml",
+   "skill-bundles/longy.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "My Bundle",
+     "--skill",
+     "a",
+     "-s",
+     "b",
+     "-d",
+     "Two skills",
+     "-i",
+     "Use both"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created bundle: <HOME>/.hermes/skill-bundles/my-bundle.yaml\n  Invoke with: /my-bundle  (loads 2 skills)\n",
+    "files": {
+     "skill-bundles": [
+      "my-bundle.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": {
+      "yaml": {
+       "name": "My Bundle",
+       "skills": [
+        "a",
+        "b"
+       ],
+       "description": "Two skills",
+       "instruction": "Use both"
+      },
+      "raw": "name: My Bundle\nskills:\n  - a\n  - b\ndescription: Two skills\ninstruction: Use both\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "                Skill Bundles (1)                \n┏━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Command    ┃ Name      ┃ Skills ┃ Description ┃\n┡━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━┩\n│ /my-bundle │ My Bundle │      2 │ Two skills  │\n└────────────┴───────────┴────────┴─────────────┘\n\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": [
+      "my-bundle.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": {
+      "yaml": {
+       "name": "My Bundle",
+       "skills": [
+        "a",
+        "b"
+       ],
+       "description": "Two skills",
+       "instruction": "Use both"
+      },
+      "raw": "name: My Bundle\nskills:\n  - a\n  - b\ndescription: Two skills\ninstruction: Use both\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "my_bundle",
+     "-s",
+     "c"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Bundle already exists at <HOME>/.hermes/skill-bundles/my-bundle.yaml\nPass --force to overwrite.\n",
+    "files": {
+     "skill-bundles": [
+      "my-bundle.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": {
+      "yaml": {
+       "name": "My Bundle",
+       "skills": [
+        "a",
+        "b"
+       ],
+       "description": "Two skills",
+       "instruction": "Use both"
+      },
+      "raw": "name: My Bundle\nskills:\n  - a\n  - b\ndescription: Two skills\ninstruction: Use both\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "my_bundle",
+     "-s",
+     "c",
+     "--force"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created bundle: <HOME>/.hermes/skill-bundles/my-bundle.yaml\n  Invoke with: /my-bundle  (loads 1 skills)\n",
+    "files": {
+     "skill-bundles": [
+      "my-bundle.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": {
+      "yaml": {
+       "name": "my_bundle",
+       "skills": [
+        "c"
+       ]
+      },
+      "raw": "name: my_bundle\nskills:\n  - c\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "my-bundle"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "/my-bundle  my_bundle\n  Load 1 skills as a bundle\n  File: <HOME>/.hermes/skill-bundles/my-bundle.yaml\n  Skills (1):\n    - c\n",
+    "files": {
+     "skill-bundles": [
+      "my-bundle.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": {
+      "yaml": {
+       "name": "my_bundle",
+       "skills": [
+        "c"
+       ]
+      },
+      "raw": "name: my_bundle\nskills:\n  - c\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "delete",
+     "My Bundle"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Deleted bundle: <HOME>/.hermes/skill-bundles/my-bundle.yaml\n",
+    "files": {
+     "skill-bundles": [],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "delete",
+     "My Bundle"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "No bundle at <HOME>/.hermes/skill-bundles/my-bundle.yaml\n",
+    "files": {
+     "skill-bundles": [],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No bundles installed yet. Create one with:\n  hermes bundles create <name> --skill skill1 --skill skill2\nBundles directory: <HOME>/.hermes/skill-bundles\n",
+    "files": {
+     "skill-bundles": [],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_interactive",
+  "files": {},
+  "watch": [
+   "skill-bundles",
+   "skill-bundles/my-bundle.yaml",
+   "skill-bundles/inter.yaml",
+   "skill-bundles/longy.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "inter"
+    ],
+    "stdin": "one\n two \n\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "No skills passed via --skill. Enter one skill name per line.\nSubmit an empty line to finish.\nskill> skill> skill> Created bundle: <HOME>/.hermes/skill-bundles/inter.yaml\n  Invoke with: /inter  (loads 2 skills)\n",
+    "files": {
+     "skill-bundles": [
+      "inter.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": {
+      "yaml": {
+       "name": "inter",
+       "skills": [
+        "one",
+        "two"
+       ]
+      },
+      "raw": "name: inter\nskills:\n  - one\n  - two\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "eof"
+    ],
+    "stdin": "x\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "No skills passed via --skill. Enter one skill name per line.\nSubmit an empty line to finish.\nskill> skill> \nCancelled.\n",
+    "files": {
+     "skill-bundles": [
+      "inter.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": {
+      "yaml": {
+       "name": "inter",
+       "skills": [
+        "one",
+        "two"
+       ]
+      },
+      "raw": "name: inter\nskills:\n  - one\n  - two\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "none"
+    ],
+    "stdin": "\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "No skills passed via --skill. Enter one skill name per line.\nSubmit an empty line to finish.\nskill> A bundle must reference at least one skill.\n",
+    "files": {
+     "skill-bundles": [
+      "inter.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": {
+      "yaml": {
+       "name": "inter",
+       "skills": [
+        "one",
+        "two"
+       ]
+      },
+      "raw": "name: inter\nskills:\n  - one\n  - two\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/longy.yaml": null
+    }
+   },
+   {
+    "argv": [
+     "bundles",
+     "show",
+     "inter"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "/inter  inter\n  Load 2 skills as a bundle\n  File: <HOME>/.hermes/skill-bundles/inter.yaml\n  Skills (2):\n    - one\n    - two\n",
+    "files": {
+     "skill-bundles": [
+      "inter.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": {
+      "yaml": {
+       "name": "inter",
+       "skills": [
+        "one",
+        "two"
+       ]
+      },
+      "raw": "name: inter\nskills:\n  - one\n  - two\n",
+      "mode": "0o644"
+     },
+     "skill-bundles/longy.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "create_long_desc",
+  "files": {},
+  "watch": [
+   "skill-bundles",
+   "skill-bundles/my-bundle.yaml",
+   "skill-bundles/inter.yaml",
+   "skill-bundles/longy.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "bundles",
+     "create",
+     "longy",
+     "-s",
+     "a",
+     "-d",
+     "Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough and then some more words to pass eighty columns easily"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Created bundle: <HOME>/.hermes/skill-bundles/longy.yaml\n  Invoke with: /longy  (loads 1 skills)\n",
+    "files": {
+     "skill-bundles": [
+      "longy.yaml"
+     ],
+     "skill-bundles/my-bundle.yaml": null,
+     "skill-bundles/inter.yaml": null,
+     "skill-bundles/longy.yaml": {
+      "yaml": {
+       "name": "longy",
+       "skills": [
+        "a"
+       ],
+       "description": "Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough and then some more words to pass eighty columns easily"
+      },
+      "raw": "name: longy\nskills:\n  - a\ndescription: Deep research with a very long description that should wrap around \n  in the rich table when the terminal is narrow enough and then some more words \n  to pass eighty columns easily\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

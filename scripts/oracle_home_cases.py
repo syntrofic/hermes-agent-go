@@ -41,9 +41,10 @@ for case in suite["cases"]:
         for st in case["steps"]:
             env = {"PATH": os.environ["PATH"], "HOME": home, "HERMES_HOME": hh, "TZ": "UTC",
                    "LANG": "C.UTF-8", "NO_COLOR": "1", "TERM": "dumb", "COLUMNS": "100"}
+            env.update(st.get("env", {}))
             p = subprocess.run([HERMES, *st["argv"]], input=st.get("stdin", ""), capture_output=True,
                                text=True, env=env, cwd=tmp, timeout=120)
-            steps.append({"argv": st["argv"], "stdin": st.get("stdin", ""), "exit": p.returncode,
+            steps.append({"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}), "exit": p.returncode,
                           "stdout": p.stdout.replace(home, "<HOME>"),
                           "files": {rel: watched(hh, rel) for rel in case.get("watch", [])}})
             if p.stderr.strip():

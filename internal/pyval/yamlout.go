@@ -137,7 +137,7 @@ func emitEntry(lines *[]string, head string, v any, keyCol int) {
 		*lines = append(*lines, head)
 		emitSeq(lines, x, keyCol+2)
 	default:
-		*lines = append(*lines, joinScalar(head, scalarText(v)))
+		*lines = append(*lines, foldScalar(head, v, keyCol+2)...)
 	}
 }
 
@@ -173,7 +173,7 @@ func emitSeq(lines *[]string, items []any, dashCol int) {
 				}
 			}
 		default:
-			*lines = append(*lines, joinScalar(pad+"-", scalarText(it)))
+			*lines = append(*lines, foldScalar(pad+"-", it, dashCol+2)...)
 		}
 	}
 }
@@ -198,7 +198,7 @@ func emitEntryAt(lines *[]string, head string, v any, keyCol int) {
 		*lines = append(*lines, head)
 		emitSeq(lines, x, keyCol+2)
 	default:
-		*lines = append(*lines, joinScalar(head, scalarText(v)))
+		*lines = append(*lines, foldScalar(head, v, keyCol+2)...)
 	}
 }
 
@@ -207,6 +207,120 @@ func joinScalar(head, t string) string {
 		return head
 	}
 	return head + " " + t
+}
+
+// yamlBestWidth is ruamel's emitter best_width (hermes_yaml.safe_dump width=80).
+const yamlBestWidth = 80
+
+// foldScalar writes "head value", folding long plain and single-quoted strings the way
+// ruamel's Emitter.write_plain / write_single_quoted do; indent is the continuation column.
+func foldScalar(head string, v any, indent int) []string {
+	s, ok := v.(string)
+	if !ok {
+		return []string{joinScalar(head, scalarText(v))}
+	}
+	t := yamlString(s)
+	if t == s && s != "" {
+		return foldPlain(head, s, indent)
+	}
+	if strings.HasPrefix(t, "'") {
+		return foldSingle(head, s, indent)
+	}
+	return []string{joinScalar(head, t)}
+}
+
+type yamlLineWriter struct {
+	lines  []string
+	cur    strings.Builder
+	column int
+	indent int
+}
+
+func (w *yamlLineWriter) write(s string) {
+	w.cur.WriteString(s)
+	w.column += len([]rune(s))
+}
+
+func (w *yamlLineWriter) writeIndent() {
+	w.lines = append(w.lines, w.cur.String())
+	w.cur.Reset()
+	w.cur.WriteString(strings.Repeat(" ", w.indent))
+	w.column = w.indent
+}
+
+func (w *yamlLineWriter) done() []string { return append(w.lines, w.cur.String()) }
+
+func foldPlain(head, s string, indent int) []string {
+	w := &yamlLineWriter{indent: indent}
+	w.write(head + " ")
+	text := []rune(s)
+	spaces := false
+	start := 0
+	for end := 0; end <= len(text); end++ {
+		var ch rune = -1
+		if end < len(text) {
+			ch = text[end]
+		}
+		if spaces {
+			if ch != ' ' {
+				if start+1 == end && w.column >= yamlBestWidth {
+					w.writeIndent()
+				} else {
+					w.write(string(text[start:end]))
+				}
+				start = end
+			}
+		} else if ch == -1 || ch == ' ' {
+			data := string(text[start:end])
+			if len(text[start:end])+w.column > yamlBestWidth && w.column > w.indent {
+				w.writeIndent()
+			}
+			w.write(data)
+			start = end
+		}
+		if ch != -1 {
+			spaces = ch == ' '
+		}
+	}
+	return w.done()
+}
+
+func foldSingle(head, s string, indent int) []string {
+	w := &yamlLineWriter{indent: indent}
+	w.write(head + " '")
+	text := []rune(s)
+	spaces := false
+	start := 0
+	for end := 0; end <= len(text); end++ {
+		var ch rune = -1
+		if end < len(text) {
+			ch = text[end]
+		}
+		if spaces {
+			if ch != ' ' {
+				if start+1 == end && w.column > yamlBestWidth && start != 0 && end != len(text) {
+					w.writeIndent()
+				} else {
+					w.write(string(text[start:end]))
+				}
+				start = end
+			}
+		} else if ch == -1 || ch == ' ' || ch == '\'' {
+			if start < end {
+				w.write(string(text[start:end]))
+				start = end
+			}
+		}
+		if ch == '\'' {
+			w.write("''")
+			start = end + 1
+		}
+		if ch != -1 {
+			spaces = ch == ' '
+		}
+	}
+	w.write("'")
+	return w.done()
 }
 
 func yamlKey(k string) string { return yamlString(k) }

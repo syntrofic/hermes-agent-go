@@ -1,0 +1,284 @@
+{
+ "cases": [
+  {
+   "name": "list_empty",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "bundles"
+     ]
+    }
+   ],
+   "watch": [
+    "skill-bundles"
+   ]
+  },
+  {
+   "name": "list_two",
+   "files": {
+    "skill-bundles/research.yaml": "name: Research Pack\ndescription: Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough\nskills: [arxiv, web-research, summarize]\n",
+    "skill-bundles/zz.yml": "skills: [a]\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "research-pack"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "Research Pack"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "reload"
+     ]
+    }
+   ],
+   "watch": [
+    "skill-bundles"
+   ]
+  },
+  {
+   "name": "list_narrow",
+   "files": {
+    "skill-bundles/research.yaml": "name: Research Pack\ndescription: Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough\nskills: [arxiv, web-research, summarize]\n",
+    "skill-bundles/b.yaml": "name: b_ü Ünïcode\nskills: [x, y]\ninstruction: Be brief.\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ],
+     "env": {
+      "COLUMNS": "40"
+     }
+    },
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ],
+     "env": {
+      "COLUMNS": "60"
+     }
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "b-ü-ünïcode"
+     ],
+     "env": {
+      "COLUMNS": "30"
+     }
+    }
+   ],
+   "watch": [
+    "skill-bundles"
+   ]
+  },
+  {
+   "name": "broken_and_dups",
+   "files": {
+    "skill-bundles/a.yaml": "name: Dup\nskills: [one]\n",
+    "skill-bundles/b.yaml": "name: dup\nskills: [two]\n",
+    "skill-bundles/c.yaml": "- not a map\n",
+    "skill-bundles/d.yaml": "name: nosk\n",
+    "skill-bundles/e.yaml": "name: '+++'\nskills: [x]\n",
+    "skill-bundles/f.yaml": "skills: []\n",
+    "skill-bundles/g.yaml": "name: g\nskills: ['  ', z]\ndescription: ''\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "dup"
+     ]
+    }
+   ],
+   "watch": [
+    "skill-bundles"
+   ]
+  },
+  {
+   "name": "create_delete",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "My Bundle",
+      "--skill",
+      "a",
+      "-s",
+      "b",
+      "-d",
+      "Two skills",
+      "-i",
+      "Use both"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "my_bundle",
+      "-s",
+      "c"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "my_bundle",
+      "-s",
+      "c",
+      "--force"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "my-bundle"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "delete",
+      "My Bundle"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "delete",
+      "My Bundle"
+     ]
+    },
+    {
+     "argv": [
+      "bundles",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "skill-bundles",
+    "skill-bundles/my-bundle.yaml",
+    "skill-bundles/inter.yaml",
+    "skill-bundles/longy.yaml"
+   ]
+  },
+  {
+   "name": "create_interactive",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "inter"
+     ],
+     "stdin": "one\n two \n\n"
+    },
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "eof"
+     ],
+     "stdin": "x\n"
+    },
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "none"
+     ],
+     "stdin": "\n"
+    },
+    {
+     "argv": [
+      "bundles",
+      "show",
+      "inter"
+     ]
+    }
+   ],
+   "watch": [
+    "skill-bundles",
+    "skill-bundles/my-bundle.yaml",
+    "skill-bundles/inter.yaml",
+    "skill-bundles/longy.yaml"
+   ]
+  },
+  {
+   "name": "create_long_desc",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "bundles",
+      "create",
+      "longy",
+      "-s",
+      "a",
+      "-d",
+      "Deep research with a very long description that should wrap around in the rich table when the terminal is narrow enough and then some more words to pass eighty columns easily"
+     ]
+    }
+   ],
+   "watch": [
+    "skill-bundles",
+    "skill-bundles/my-bundle.yaml",
+    "skill-bundles/inter.yaml",
+    "skill-bundles/longy.yaml"
+   ]
+  }
+ ]
+}

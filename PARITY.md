@@ -1202,3 +1202,4 @@
 - [x] `skin list|use|set`、`config set|unset` 写入 — D293，`TestSkinMatchOfficial`（10 例）、`TestConfigSetUnsetWritesMatchOfficial`（8 例）
 - [x] 平台工具集解析 `_get_platform_tools` + `tools list|enable|disable` — D294，`TestToolsListEnableDisableMatchOfficial`（30 例）
 - [x] `memory status` — D294，`TestMemoryStatusMatchOfficial`（7 例；已安装的 Python 记忆插件不加载）
+- [x] `bundles list|show|create|delete|reload` + Rich 表格/换行渲染 — D295，`TestBundlesMatchOfficial`（7 例，宽度 30/40/60/100）
