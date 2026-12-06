@@ -1,0 +1,5 @@
+{"cases": [
+ {"name": "battery_default", "requests": [{"method": "system.battery"}, {"method": "system.battery", "params": {"profile": null}}, {"method": "system.battery", "params": {"profile": "default"}}]},
+ {"name": "battery_extra_keys", "requests": [{"method": "system.battery", "params": {"x": 1}}, {"raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"system.battery\",\"params\":{\"zeta\":1,\"alpha\":2}}"}]},
+ {"name": "battery_bad_params_type", "requests": [{"raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"system.battery\",\"params\":[1]}"}, {"raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"system.battery\",\"params\":null}"}]}
+]}

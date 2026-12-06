@@ -1,0 +1,16 @@
+{"cases": [
+ {"name": "answer_shapes",
+  "requests": [
+    {"method": "request.answer", "params": {"id": "r1", "result": {"ok": true}}},
+    {"method": "request.answer", "params": {"id": "r1", "result": {"ok": true}}},
+    {"method": "request.answer", "params": {"id": "", "result": {"ok": true}}},
+    {"method": "request.answer", "params": {"result": {"ok": true}}},
+    {"method": "request.answer", "params": {"id": "r2", "result": "x"}},
+    {"method": "request.answer", "params": {"id": "r2", "result": null}},
+    {"method": "request.answer", "params": {"id": "r2", "result": []}},
+    {"method": "request.answer", "params": {"id": 7, "result": {"a": 1}}},
+    {"method": "request.answer", "params": {"id": "r3", "result": {"a": 1}, "profile": null}},
+    {"method": "request.answer", "params": {"id": "r3", "result": {"a": 1}, "zz": 1}},
+    {"method": "request.answer"}
+  ]}
+]}
