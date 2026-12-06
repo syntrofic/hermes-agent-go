@@ -408,7 +408,7 @@ func TestTickDueScanDoesNotAdvanceOrFire(t *testing.T) {
 		t.Fatalf("due: %+v %v", rep, err)
 	}
 	text := FormatTick(rep)
-	if !strings.Contains(text, "1 job(s) due; execution is not implemented yet") ||
+	if !strings.Contains(text, "1 job(s) due") || !strings.Contains(text, "scan-only") ||
 		!strings.Contains(text, job.ID) {
 		t.Fatalf("tick typography:\n%s", text)
 	}

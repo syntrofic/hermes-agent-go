@@ -83,7 +83,7 @@ for item in [
  ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
  ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
- ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "`internal/cron/tick.go:44` reports due jobs only", "tests/cron/*"),
+ ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "done (D-01-014, TickExec: advance_next_runs before fire, claim/mark, output under cron/output/, WithJobsLock; Tick remains scan-only)", "tests/cron/*"),
  ("Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)", "hermes_cli/config.py", "done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported)", "tests/hermes_cli/test_config*.py"),
  ("`save_config` default stripping + `_config_version` stamp", "hermes_cli/config.py", "done (D288/D291 full-tree save; D294 ruamel 2/4/2 re-indent, comment columns, number re-emission; YAML 1.1 non-string keys still a gap)", "tests/hermes_cli/test_config*.py"),
  ("Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)", "hermes_cli/tools_config.py, tools/toolsets.py", "done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported)", "tests/hermes_cli/test_tools_config*.py"),

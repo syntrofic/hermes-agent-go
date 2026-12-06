@@ -41,7 +41,7 @@ func FormatTick(rep TickReport) string {
 	if len(rep.Due) == 0 {
 		b.WriteString("Cron tick: no jobs due.\n")
 	} else {
-		fmt.Fprintf(&b, "Cron tick: %d job(s) due; execution is not implemented yet in hermes-agent-go (jobs were not fired or advanced).\n", len(rep.Due))
+		fmt.Fprintf(&b, "Cron tick (scan-only): %d job(s) due; use TickExec to fire. Jobs were not fired or advanced.\n", len(rep.Due))
 		for _, j := range rep.Due {
 			fmt.Fprintf(&b, "  %s  %s  next_run_at=%s\n", j.ID, j.Name, JobNextRun(j))
 		}
