@@ -2,7 +2,6 @@ package kanban
 
 import (
 	"database/sql"
-	"fmt"
 	"os"
 	"os/exec"
 	"strings"
@@ -94,52 +93,24 @@ func SetWorkerPID(db *sql.DB, taskID string, pid int, runID *int64, claimLock *s
 	return nil
 }
 
-// ResolveWorkspace is official resolve_workspace for scratch/dir (worktree later).
+// ResolveWorkspace is official resolve_workspace (scratch/dir/worktree).
+// For worktree, also persists branch via SetBranchName when board is known.
 func ResolveWorkspace(t Task) (string, error) {
+	ws, _, err := ResolveWorkspaceWithBranch(t, "")
+	return ws, err
+}
+
+// ResolveWorkspaceWithBranch returns path and resolved branch (worktree only).
+func ResolveWorkspaceWithBranch(t Task, board string) (path, branch string, err error) {
 	kind := t.WorkspaceKind
 	if kind == "" {
 		kind = "scratch"
 	}
 	if kind == "worktree" {
-		return "", fmt.Errorf("worktree workspace resolution not implemented yet in hermes-agent-go")
+		return ResolveWorktreeWorkspace(t, board)
 	}
-	return ResolveScratchWorkspace(t)
-}
-
-// recordSpawnFailure ends the run, releases the claim, and optionally auto-blocks.
-// Returns true when the task was auto-blocked.
-func recordSpawnFailure(db *sql.DB, taskID, errMsg string, infrastructure bool) (bool, error) {
-	tx, err := db.Begin()
-	if err != nil {
-		return false, err
-	}
-	defer tx.Rollback()
-	meta := map[string]any{}
-	if infrastructure {
-		meta["infrastructure"] = true
-	}
-	runID, err := endRun(tx, taskID, "spawn_failed", "spawn_failed", nil, meta, &errMsg)
-	if err != nil {
-		return false, err
-	}
-	_, err = tx.Exec(`UPDATE tasks SET status = 'ready', claim_lock = NULL, claim_expires = NULL,
-		worker_pid = NULL, worker_started_at = NULL, current_run_id = NULL,
-		last_failure_error = ? WHERE id = ?`, errMsg, taskID)
-	if err != nil {
-		return false, err
-	}
-	if err := AppendEvent(tx, taskID, "spawn_failed", map[string]any{
-		"error": errMsg, "infrastructure": infrastructure, "run_id": runID,
-	}, runID); err != nil {
-		return false, err
-	}
-	if !infrastructure {
-		_, _ = tx.Exec(`UPDATE tasks SET consecutive_failures = COALESCE(consecutive_failures, 0) + 1 WHERE id = ?`, taskID)
-	}
-	if err := tx.Commit(); err != nil {
-		return false, err
-	}
-	return false, nil
+	p, err := ResolveScratchWorkspace(t)
+	return p, "", err
 }
 
 // tryDispatchSpawn claims, resolves workspace, and spawns. Returns true when a
@@ -161,19 +132,47 @@ func tryDispatchSpawn(db *sql.DB, taskID, assignee, lane string, res *DispatchRe
 	if err != nil || !ok {
 		return false
 	}
-	ws, err := ResolveWorkspace(claimed)
+	board := opts.Board
+	if board == "" {
+		board = CurrentBoard()
+	}
+	ws, branch, err := ResolveWorkspaceWithBranch(claimed, board)
 	if err != nil {
-		blocked, _ := recordSpawnFailure(db, claimed.ID, "workspace: "+err.Error(), false)
+		blocked, _ := RecordTaskFailure(db, claimed.ID, "workspace: "+err.Error(), RecordTaskFailureOpts{
+			Outcome: "spawn_failed", FailureLimit: opts.FailureLimit, ReleaseClaim: true, EndRun: true,
+		})
 		if blocked {
 			res.AutoBlocked = append(res.AutoBlocked, claimed.ID)
 		}
 		return false
 	}
 	_ = SetWorkspacePath(db, claimed.ID, ws)
+	if claimed.WorkspaceKind == "worktree" {
+		br := branch
+		if br == "" {
+			br = "wt/" + claimed.ID
+		}
+		_ = SetBranchName(db, claimed.ID, br)
+	}
+	if err := RefuseUnresolvedModel(claimed, ws, board); err != nil {
+		infra := false
+		if _, ok := err.(ProfileConfigUnavailable); ok {
+			infra = true
+		}
+		blocked, _ := RecordTaskFailure(db, claimed.ID, err.Error(), RecordTaskFailureOpts{
+			Outcome: "spawn_failed", FailureLimit: opts.FailureLimit, ReleaseClaim: true, EndRun: true, Infrastructure: infra,
+		})
+		if blocked {
+			res.AutoBlocked = append(res.AutoBlocked, claimed.ID)
+		}
+		return false
+	}
 	fn := resolveSpawnFn(opts.Spawn)
 	pid, err := fn(claimed, ws)
 	if err != nil {
-		blocked, _ := recordSpawnFailure(db, claimed.ID, err.Error(), false)
+		blocked, _ := RecordTaskFailure(db, claimed.ID, err.Error(), RecordTaskFailureOpts{
+			Outcome: "spawn_failed", FailureLimit: opts.FailureLimit, ReleaseClaim: true, EndRun: true,
+		})
 		if blocked {
 			res.AutoBlocked = append(res.AutoBlocked, claimed.ID)
 		}

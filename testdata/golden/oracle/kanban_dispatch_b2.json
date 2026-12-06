@@ -1,0 +1,53 @@
+[
+ {
+  "name": "worktree_missing_default_workdir",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) \"\n    \"VALUES ('t_wt','Needs repo','default','ready',0,'user',?,'worktree','local-only')\", (now,))\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [
+   "sql:kanban.db|SELECT status, substr(last_failure_error,1,40) FROM tasks WHERE id='t_wt'",
+   "sql:kanban.db|SELECT outcome FROM task_runs WHERE task_id='t_wt' ORDER BY id"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "dispatch",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_KANBAN_SPAWN_STUB": "1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"reclaimed\": 0,\n  \"crashed\": [],\n  \"timed_out\": [],\n  \"stale\": [],\n  \"auto_blocked\": [],\n  \"promoted\": 0,\n  \"reaped_terminal_workers\": [],\n  \"spawned\": [],\n  \"skipped_unassigned\": [],\n  \"skipped_nonspawnable\": [],\n  \"skipped_per_profile_capped\": [],\n  \"auto_assigned_default\": [],\n  \"respawn_guarded\": [],\n  \"rate_limited\": [],\n  \"skipped_locked\": false,\n  \"memory_pressure\": null\n}\n",
+    "files": {
+     "sql:kanban.db|SELECT status, substr(last_failure_error,1,40) FROM tasks WHERE id='t_wt'": [
+      [
+       "ready",
+       "workspace: task t_wt has workspace_kind="
+      ]
+     ],
+     "sql:kanban.db|SELECT outcome FROM task_runs WHERE task_id='t_wt' ORDER BY id": [
+      [
+       "spawn_failed"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]
