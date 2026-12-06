@@ -147,3 +147,9 @@ plugins pack show	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPlugin
 plugins pack export	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial)
 plugins pack install	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
 skills check	D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
+tui vault.sources	D-08-008: oracle/tui_vault.json (TestOracleTUIVault)
+tui vault.source.set	D-08-008
+tui vault.lock	D-08-008
+tui vault.unlock	D-08-008 (enabled-gate)
+tui vault.list	D-08-008 (empty store)
+tui vault.remove	D-08-008 (missing id)
