@@ -270,6 +270,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D260 | P15y (informal long-tail) ports **PlanUpdateAll** skip/movable reason typography + update-all CLI refuse/summary lines (no apply / no pull / no TTY). |
 | D261 | P15z (informal long-tail) ports **PlanUpdateOneOutcome** old..new / not-applied refuse + PlatformActions audit edges (no apply / no adapter invoke). |
 | D262 | P16a (informal long-tail) ports **MapUnattendedApplyResult** / **ScanBlockedResult** + fixture **BuildPluginActivationSummary** / **FindActivation** (no apply / no live load). |
+| D263 | P16b (informal long-tail) ports **PlanGoLiveAttach/Outcome** + dashboard_update response field shaping (no MCP connect / no discover / no pull). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -913,3 +914,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   `TestMapUnattendedApplyResult`, `TestUnattendedApplyTypographyExtras`,
   `TestBuildPluginActivationSummaryAndFind`, `TestNeedsReviewFeedsUnattendedSummary`.
 - Next informal continues as **P16b** (not a formal PLAN stage).
+
+### D263 — P16b: PlanGoLiveAttach/Outcome + dashboard_update response shaping (2026-12-06)
+- Ported PlanGoLiveAttach / PlanGoLiveOutcome (fixture MCP/skills live_now; strip deferred
+  mcp_servers), ActivatePluginNowResult / MergeActivateGaps / ApplyGatewayLoadErrorOntoActivation,
+  DashboardUpdate not-found/held/pinned/not-git/catalog-OK/git-OK / AlreadyUpToDate /
+  ServeBackendActivationFailed (safe error codes only). No discover / no MCP connect /
+  no pull / no HTTP / no live load.
+- Evidence: `TestPlanGoLiveAttachAndOutcome`, `TestActivatePluginNowResultAndGaps`,
+  `TestDashboardUpdateResponseShapes`, `TestActivationHintLiveAndDeferredBranches`.
+- Next informal continues as **P16c** (not a formal PLAN stage).
