@@ -1,0 +1,118 @@
+package cli
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"sort"
+	"strings"
+	"testing"
+
+	"github.com/syntrofic/hermes-agent-go/internal/pyval"
+	"gopkg.in/yaml.v3"
+)
+
+// oracleHomeCase is one case recorded by scripts/oracle_home_cases.py from official v0.23.6.
+type oracleHomeCase struct {
+	Name  string            `json:"name"`
+	Files map[string]string `json:"files"`
+	Watch []string          `json:"watch"`
+	Steps []struct {
+		Argv   []string       `json:"argv"`
+		Stdin  string         `json:"stdin"`
+		Exit   int            `json:"exit"`
+		Stdout string         `json:"stdout"`
+		Files  map[string]any `json:"files"`
+	} `json:"steps"`
+}
+
+func oracleWatched(t *testing.T, hh, rel string) any {
+	p := filepath.Join(hh, rel)
+	st, err := os.Stat(p)
+	if err != nil {
+		return nil
+	}
+	if st.IsDir() {
+		ents, _ := os.ReadDir(p)
+		names := []any{}
+		var ss []string
+		for _, e := range ents {
+			ss = append(ss, e.Name())
+		}
+		sort.Strings(ss)
+		for _, s := range ss {
+			names = append(names, s)
+		}
+		return names
+	}
+	b, _ := os.ReadFile(p)
+	if strings.HasSuffix(rel, ".yaml") || strings.HasSuffix(rel, ".yml") {
+		var v any
+		if err := yaml.Unmarshal(b, &v); err != nil {
+			t.Fatalf("%s: %v", rel, err)
+		}
+		return map[string]any{"yaml": v}
+	}
+	return map[string]any{"text": string(b)}
+}
+
+func normJSON(v any) any {
+	b, _ := json.Marshal(v)
+	var out any
+	json.Unmarshal(b, &out)
+	return out
+}
+
+// replayOracleHomeSuite runs every recorded case against the Go CLI in a fresh home
+// (HOME=<tmp>/u, HERMES_HOME=<tmp>/u/.hermes) and compares stdout, exit and watched files.
+func replayOracleHomeSuite(t *testing.T, golden string) {
+	raw, err := os.ReadFile(filepath.Join("..", "..", "testdata", "golden", "oracle", golden))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cases []oracleHomeCase
+	if err := json.Unmarshal(raw, &cases); err != nil {
+		t.Fatal(err)
+	}
+	_ = pyval.NewMap
+	for _, tc := range cases {
+		t.Run(tc.Name, func(t *testing.T) {
+			tmp := t.TempDir()
+			h := filepath.Join(tmp, "u")
+			hh := filepath.Join(h, ".hermes")
+			os.MkdirAll(hh, 0o755)
+			t.Setenv("HOME", h)
+			t.Setenv("HERMES_HOME", hh)
+			t.Setenv("TZ", "UTC")
+			t.Setenv("NO_COLOR", "1")
+			for rel, text := range tc.Files {
+				p := filepath.Join(hh, rel)
+				os.MkdirAll(filepath.Dir(p), 0o755)
+				os.WriteFile(p, []byte(text), 0o644)
+			}
+			for i, st := range tc.Steps {
+				prev := runStdin
+				runStdin = strings.NewReader(st.Stdin)
+				code, so, se := run(st.Argv...)
+				runStdin = prev
+				so = strings.ReplaceAll(so, h, "<HOME>")
+				if code != st.Exit {
+					t.Errorf("step %d %v: exit %d, want %d (stderr %q)", i, st.Argv, code, st.Exit, se)
+				}
+				if so != st.Stdout {
+					t.Errorf("step %d %v stdout\n got: %q\nwant: %q", i, st.Argv, so, st.Stdout)
+				}
+				got := map[string]any{}
+				for _, rel := range tc.Watch {
+					got[rel] = oracleWatched(t, hh, rel)
+				}
+				if g, w := normJSON(got), normJSON(st.Files); !reflect.DeepEqual(g, w) {
+					t.Errorf("step %d %v files\n got: %v\nwant: %v", i, st.Argv, g, w)
+				}
+			}
+		})
+	}
+}
+
+func TestMemoryOffResetMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "memory.json") }

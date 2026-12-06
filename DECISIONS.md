@@ -1200,3 +1200,9 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Not ported yet (noted in REMAINING): the `on_session_delete` plugin hook, retired-media /
   spillover collection, the live-gateway owner path, and full worker-receipt archival (the Go
   fence stores a reduced terminal worker record).
+
+## D288 — G1 memory off / reset; G0 home bootstrap and save_config default stripping (2026-12-06)
+- `hermes memory off` and `hermes memory reset [--target all|memory|user] [--yes]` port `hermes_cli/memory_setup.py` / `main.py`; 11 cases recorded from the official v0.23.6 CLI on throwaway TESTONLY homes (`scripts/oracle_home_cases.py`, `scripts/oracle_suites/memory.json` → `testdata/golden/oracle/memory.json`) replay in `TestMemoryOffResetMatchOfficial` (stdout, exit code, config.yaml, memories/ listing).
+- `internal/home.EnsureSkeleton` ports `ensure_hermes_home` (subdirs `cron sessions logs logs/curator memories pairing hooks image_cache audio_cache skills`, 0700, SOUL.md seeded with official DEFAULT_SOUL_MD). Legacy-template SOUL.md in-place upgrade and HERMES_UID/GID ownership are not ported.
+- `config.UpdateUserConfig` applies dotted edits like official `save_config`: an edit whose value equals the schema default is dropped unless the path was already explicit in the raw file; `_config_version` is stamped when absent.
+- `scripts/oracle_home_cases.py` is the generic harness for later home-writing commands: one JSON suite per command family, golden replayed by `replayOracleHomeSuite`.

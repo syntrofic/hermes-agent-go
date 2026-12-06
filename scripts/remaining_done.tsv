@@ -4,3 +4,5 @@ sessions unpin	D287 TestSessionsMutatorsMatchOfficial
 sessions pinned	D287 TestSessionsMutatorsMatchOfficial
 sessions rename	D287 TestSessionsMutatorsMatchOfficial
 sessions stats	D287 TestSessionsMutatorsMatchOfficial
+memory off	D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemoryOffResetMatchOfficial)
+memory reset	D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemoryOffResetMatchOfficial)

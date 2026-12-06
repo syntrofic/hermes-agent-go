@@ -78,6 +78,9 @@ for item in [
  ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
  ("Cron tick execution (fire jobs, advance schedule)", "cron/scheduler.py", "`internal/cron/tick.go:44` reports due jobs only", "tests/cron/*"),
+ ("Home bootstrap `ensure_hermes_home` (subdirs 0700 + SOUL.md seed)", "hermes_cli/config.py", "done (D288, `internal/home/ensure.go`; legacy-template SOUL.md upgrade not ported)", "tests/hermes_cli/test_config*.py"),
+ ("`save_config` default stripping + `_config_version` stamp", "hermes_cli/config.py", "done for dotted edits (D288, `config.UpdateUserConfig`); full-tree save not ported", "tests/hermes_cli/test_config*.py"),
+ ("Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)", "hermes_cli/tools_config.py, toolsets.py", "not ported", "tests/hermes_cli/test_tools_config*.py"),
  ("Non-loopback serve bind", "hermes_cli/serve*.py", "refused by design (`internal/server/listen.go:23`); stays loopback-only unless Yuchen decides otherwise", "tests/hermes_cli/test_serve*.py"),
 ]:
     mark = "x" if item[2].startswith("done") else " "
