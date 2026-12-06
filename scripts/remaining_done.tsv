@@ -93,3 +93,4 @@ plugins install	D-04-005: testdata/golden/oracle/plugins_install.json (TestPlugi
 plugins update	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial; git pull half; catalog re-pin deferred)
 plugins remove	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
 plugins adopt	D-04-005: testdata/golden/oracle/plugins_install.json (TestPluginsInstallMatchOfficial)
+MCP HTTP/SSE transport	D-01-011: testdata via httpxtest loopback (TestConnectHTTPStreamableEcho, TestConnectHTTPFallsBackToSSE, TestDiscoverStartsStdioAndHTTP)

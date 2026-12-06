@@ -79,7 +79,7 @@ for item in [
  ("Agent loop and model call: chat_completions", "run_agent.py, agent/", "done for oneshot and sequential tool loop (P4)", "tests/agent/*"),
  ("Agent loop: other api_modes (codex_responses, bedrock, …)", "agent/transports/*", "`internal/provider/resolve.go:411` not implemented", "tests/agent/test_*transport*.py"),
  ("OAuth credential sources (anthropic OAuth, codex, nous, qwen, xai, minimax)", "hermes_cli/auth*.py", "`internal/provider/resolve.go:79`, `anthropicmessages/client.go:54` deferred", "tests/hermes_cli/test_auth*.py"),
- ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "`internal/mcp/url.go:89` not implemented", "tests/tools/test_mcp*.py"),
+ ("MCP HTTP/SSE transport", "tools/mcp_tool.py", "done (D-01-011, `internal/mcp/http.go` ConnectHTTP: Streamable HTTP then SSE; Discover dials HTTP; `TestConnectHTTPStreamableEcho`/`TestConnectHTTPFallsBackToSSE`)", "tests/tools/test_mcp*.py"),
  ("delegate_task spawn of a subagent", "tools/delegate_tool.py", "`internal/tools/delegatetask.go:205` not implemented", "tests/tools/test_delegate*.py"),
  ("tool_call bridge (`internal/tools/toolcall.go:180`)", "tools/tool_call_tool.py", "not implemented for non-local targets", "tests/tools/test_tool_call*.py"),
  ("Plugin-qualified skills `plugin:skill`", "tools/skills_tool.py", "`skillview.go:104`, `skillmanage.go:510` not implemented", "tests/tools/test_skill*.py"),
