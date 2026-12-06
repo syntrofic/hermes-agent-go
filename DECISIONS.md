@@ -249,6 +249,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D239 | P15d (informal long-tail) ports shell-hook **payload field shaping** / serialize + **matcher compile/fullmatch** + consent-key helpers (ApprovedPairs / allowlist parse / effective accept) over fixtures (no spawn / no allowlist write / no prompt). |
 | D240 | P15e (informal long-tail) ports **outbound webhook** target parse / event filter / matcher share + payload/HMAC header helpers over fixtures (no HTTP send / no live env / secret asserted set-or-not only). |
 | D241 | P15f (informal long-tail) ports **safe-mode / skip registration gates** + hooks list typography helpers over fixtures + automates ``hermes hooks`` exit-70 (no register / no spawn / no send / no allowlist write). |
+| D242 | P15g (informal long-tail) ports **hooks doctor / test / revoke typography** over fixtures (mtime drift, smoke result lines, unknown-event) without spawn / FS / allowlist write; CLI stays exit 70. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -682,3 +683,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestSafeModeRegistrationGatesAndTruthy`, `TestHooksListTypography`,
   `TestHooksMutatorsStayExit70`.
 - Next informal continues as **P15g** (not a formal PLAN stage).
+
+### D242 — P15g: hooks doctor/test/revoke typography (2026-12-06)
+- Ported DoctorOneLines / MtimeDrift / HooksDoctor* banners over DoctorFixtureState
+  (executable / allowlist entry / mtime / smoke diag fixtures). No FS / no spawn.
+- Ported HooksTestUnknownEventLines / none-configured / firing header /
+  FormatHooksTestRunResult / TruncateDisplay; revoke message helpers;
+  DefaultHookTestPayload subset + FilterShellHooksForTest.
+- `hermes hooks` CLI remains exit 70 (no wiring that would spawn or write allowlist).
+- Evidence: `TestHooksDoctorTypography`, `TestHooksTestRevokeTypography`.
+- Next informal continues as **P15h** (not a formal PLAN stage).
