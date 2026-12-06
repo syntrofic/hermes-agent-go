@@ -29,6 +29,7 @@ PARTIAL_FLAGS = ["sessions browse", "sessions export --format html", "sessions e
     "gateway status --deep", "gateway status --full", "gateway status --system", "acp --setup", "acp --setup-browser", "profile describe --auto",
     "profile export (full force-redaction pipeline)"]
 # Not a CLI flag; tracks the temporary local catalog behind session/set_model (lane 07).
+# Keep this out of PARTIAL_FLAGS so REMAINING does not spell it as `hermes acp session/set_model ...`.
 PARTIAL_NOTES = ["acp session/set_model live model catalog"]
 def group_of(top):
     for g, _, tops in GROUPS:
@@ -116,17 +117,27 @@ for g, desc, _ in GROUPS:
         w("### Partial flags that still exit 70 on registered handlers")
         w("Go: the handler exists but the named mode returns exit 70.\n")
         for pf in PARTIAL_FLAGS:
-            mark = "x" if pf in done_ev else " "
-            w(f"- [{mark}] partial `hermes {pf}`")
+            ev = done_ev.get(f"partial hermes {pf}") or done_ev.get(pf)
+            if ev:
+                w(f"- [x] partial `hermes {pf}` — {ev}")
+            else:
+                w(f"- [ ] partial `hermes {pf}`")
         for note in PARTIAL_NOTES:
-            mark = "x" if note in done_ev else " "
-            w(f"- [{mark}] partial `{note}`")
+            ev = done_ev.get(note) or done_ev.get(f"partial {note}")
+            if ev:
+                w(f"- [x] partial `{note}` — {ev}")
+            else:
+                w(f"- [ ] partial `{note}`")
         w("")
 w("## G4 — ACP and TUI gateway JSON-RPC\n")
 w("### ACP methods still `-32601`")
 w("Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_adapter/`. Needs the G0 agent loop.\n")
 for m in ["session/prompt", "session/resume", "session/fork", "authenticate", "session/cancel", "session/set_mode", "session/set_model"]:
-    w(f"- [ ] acp `{m}`")
+    key = f"acp {m}"
+    if key in done_ev:
+        w(f"- [x] acp `{m}` — {done_ev[key]}")
+    else:
+        w(f"- [ ] acp `{m}`")
 w("")
 try:
     srcm = set(re.findall(r'@method\("([a-z_.]+)"', "".join(open(f).read() for f in glob.glob(os.path.join(up, "tui_gateway/*.py")))))

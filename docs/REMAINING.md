@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 148 | 0 | 148 |
+| G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **591** | **64** | **655** |
+| **All** | **588** | **67** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -395,7 +395,7 @@ Go: the handler exists but the named mode returns exit 70.
 - [ ] partial `hermes gateway status --full`
 - [ ] partial `hermes gateway status --system`
 - [ ] partial `hermes acp --setup`
-- [x] partial `hermes acp --setup-browser`
+- [x] partial `hermes acp --setup-browser` — D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp
 - [ ] partial `hermes profile describe --auto`
 - [ ] partial `hermes profile export (full force-redaction pipeline)`
 - [ ] partial `acp session/set_model live model catalog`
@@ -751,15 +751,15 @@ Official: `hermes_cli/subcommands/update.py`, `hermes_cli/update_cmd.py`. Verify
 
 ## G4 — ACP and TUI gateway JSON-RPC
 
-### ACP methods still `-32601` (7 left of 7)
+### ACP methods still `-32601` (4 left of 7)
 Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_adapter/`. Needs the G0 agent loop.
 
 - [ ] acp `session/prompt`
 - [ ] acp `session/resume`
 - [ ] acp `session/fork`
-- [ ] acp `authenticate`
-- [ ] acp `session/cancel`
-- [ ] acp `session/set_mode`
+- [x] acp `authenticate` — D-07-001: TestAuthenticateWireTypography, TestDetectProviderAndAuthenticateOpenRouter, TestInitializeAdvertisesProviderThenTerminal (official TestAuthenticate + ACP 0.9.0 normalize_result {})
+- [x] acp `session/cancel` — D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
+- [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
 ### TUI gateway methods with no Go handler (141 of 145) (141 left of 141)
