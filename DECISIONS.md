@@ -292,6 +292,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D282 | P16u (informal long-tail) ports install post-enable refuse/prompt typography + setup/login/model/skills exit-70 (no enable / no deps / no TTY). |
 | D283 | P16v (informal long-tail) ports install manifest/readable refuse typography + tools/profile/webhook/sessions/gateway/mcp exit-70 (no read / chmod / install). |
 | D284 | P16w (informal long-tail) ports publish failure_class / recorded-install source + memory/skills browse exit-70 (no publish / no metrics / no install). |
+| D285 | P16x (informal long-tail) ports scan-admit policy typography (pattern-id only) + skills inspect/mcp remove exit-70 (no scan body / no install). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1160,3 +1161,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPublishFailureClassAndInstallFailLine`, `TestRecordedInstallSourceAndPlan`,
   `TestMemoryAndSkillsBrowseSearchStayExit70`.
 - Next informal continues as **P16x** (not a formal PLAN stage).
+
+### D285 — P16x: scan-admit policy (pattern-id only) + skills inspect/mcp remove exit-70 (2026-12-06)
+- Ported DangerousFindingsSummary / ShouldAllowPluginInstall / SecurityScanBlocked
+  header+footer / reviewed-pin & user-accept reasons / PlanScanPluginTreeAdmit.
+  Findings report body intentionally omitted; only pattern ids in dangerous summary.
+- Automated `skills inspect|snapshot|tap|config|diff|repair-official` and `mcp remove`
+  stay exit 70.
+- Evidence: `TestDangerousFindingsSummaryAndShouldAllow`, `TestPlanScanPluginTreeAdmit`,
+  `TestSkillsInspectSnapshotAndMCPRemoveStayExit70`.
+- Next informal continues as **P16y** (not a formal PLAN stage).
