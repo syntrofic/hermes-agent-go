@@ -1,0 +1,24 @@
+{"cases": [
+ {"name": "preview_no_session",
+  "requests": [
+    {"method": "preview.restart"},
+    {"method": "preview.restart", "params": {"url": "http://127.0.0.1:9/"}},
+    {"method": "preview.restart", "params": {"session_id": "nope", "url": "http://127.0.0.1:9/"}}
+  ]},
+ {"name": "subscription_preview_invalid",
+  "requests": [
+    {"method": "subscription.preview"},
+    {"method": "subscription.preview", "params": {}},
+    {"method": "subscription.preview", "params": {"subscription_type_id": ""}}
+  ]},
+ {"name": "prompt_no_session",
+  "requests": [
+    {"method": "prompt.submit"},
+    {"method": "prompt.submit", "params": {"text": "hi"}},
+    {"method": "prompt.submit", "params": {"session_id": "nope", "text": "hi"}},
+    {"method": "prompt.btw"},
+    {"method": "prompt.btw", "params": {"session_id": "nope", "text": "hi"}},
+    {"method": "prompt.background"},
+    {"method": "prompt.background", "params": {"session_id": "nope"}}
+  ]}
+]}
