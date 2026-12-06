@@ -1,0 +1,44 @@
+{
+ "cases": [
+  {
+   "name": "tail_and_watch_bounded",
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport sqlite3, pathlib\nschema = pathlib.Path('_schema.sql').read_text()\nc = sqlite3.connect('kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) \"\n    \"VALUES (?,?,?,?,0,'user',?,'scratch',?)\",\n    ('t_pol0001', 'Poll Me', 'alice', 'ready', now, 'local-only'),\n)\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract,tenant) \"\n    \"VALUES (?,?,?,?,0,'user',?,'scratch',?,?)\",\n    ('t_pol0002', 'Other', 'bob', 'todo', now, 'local-only', 'ten-a'),\n)\nfor kind, tid, ts in [\n    ('created', 't_pol0001', now),\n    ('commented', 't_pol0001', now+1),\n    ('created', 't_pol0002', now),\n]:\n    c.execute('INSERT INTO task_events (task_id, kind, payload, created_at) VALUES (?,?,NULL,?)', (tid, kind, ts))\nc.commit(); c.close()\nPY"
+   ],
+   "stderr": true,
+   "scrub": [],
+   "watch": [],
+   "steps": [
+    {
+      "argv": ["kanban", "tail", "t_pol0001", "--interval", "0.2"],
+      "env": {"HERMES_KANBAN_MAX_POLL_TICKS": "2"},
+      "interrupt_wait_for": "Ctrl-C to stop",
+      "interrupt_after": 0.45
+    },
+    {
+      "argv": ["kanban", "watch", "--interval", "0.2"],
+      "env": {"HERMES_KANBAN_MAX_POLL_TICKS": "3"},
+      "interrupt_wait_for": "Ctrl-C to stop",
+      "interrupt_sql": [
+        "INSERT INTO task_events (task_id, kind, payload, created_at) VALUES ('t_pol0001', 'heartbeat', NULL, 1700000099)",
+        "INSERT INTO task_events (task_id, kind, payload, created_at) VALUES ('t_pol0002', 'blocked', NULL, 1700000100)"
+      ],
+      "interrupt_after": 0.55
+    },
+    {
+      "argv": ["kanban", "watch", "--interval", "0.2", "--assignee", "alice", "--kinds", "heartbeat,blocked"],
+      "env": {"HERMES_KANBAN_MAX_POLL_TICKS": "3"},
+      "interrupt_wait_for": "Ctrl-C to stop",
+      "interrupt_sql": [
+        "INSERT INTO task_events (task_id, kind, payload, created_at) VALUES ('t_pol0001', 'heartbeat', NULL, 1700000200)",
+        "INSERT INTO task_events (task_id, kind, payload, created_at) VALUES ('t_pol0002', 'blocked', NULL, 1700000201)"
+      ],
+      "interrupt_after": 0.55
+    }
+   ]
+  }
+ ]
+}
