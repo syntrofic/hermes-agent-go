@@ -1,12 +1,6 @@
-// Package bundled ships the official v0.23.6 bundled skills (repo skills/) inside the binary and
-// ports tools/skills_sync.py, the manifest-based seeding/updating of those skills into a home's
-// skills/ tree. Lane 00 owns it; `hermes skills` (lane 04) and `hermes update` (lane 10) reuse it.
-//
-// Entry points: Sync (tools.skills_sync.sync_skills), Default (the bundled source honouring
-// HERMES_BUNDLED_SKILLS), DirHash (tools.skills_sync.dir_hash), ReadSkillName
-// (tools.skill_usage.read_skill_name), ContentHash (tools.skills_guard.content_hash) and
-// OptionalSkills (the official optional-skills index). Refresh the payload with
-// scripts/gen_bundled_skills.py.
+// Package bundled holds the embedded v0.23.6 skills tree and the sync implementation.
+// Callers use skills.SyncSkills / skills.BundledSkillsDir / skills.OptionalSkillsDir — do not
+// call Sync from outside this module's skills package. Refresh with scripts/gen_bundled_skills.py.
 package bundled
 
 import (

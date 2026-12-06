@@ -10,7 +10,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
 
 // NoBundledSkillsMarker is the `--no-skills` opt-out file at a profile root.
@@ -36,10 +35,11 @@ type Result struct {
 
 // Options configure one Sync run.
 type Options struct {
-	Home   string    // HERMES_HOME of the profile being synced
-	Source *Source   // nil: Default()
-	Quiet  bool      // sync_skills(quiet=...)
-	Out    io.Writer // where non-quiet lines go (nil: os.Stdout)
+	Home          string            // HERMES_HOME of the profile being synced
+	Source        *Source           // nil: Default()
+	Quiet         bool              // sync_skills(quiet=...)
+	Out           io.Writer         // where non-quiet lines go (nil: os.Stdout)
+	ExternalIndex map[string]bool   // optional: names from skills.external_dirs (set by skills.SyncSkills)
 }
 
 type syncState struct {
@@ -96,7 +96,7 @@ func Sync(o Options) Result {
 		bundledSkills = kept
 	}
 	suppressed := readSuppressedNames(skillsDir)
-	external := externalSkillIndex(o.Home)
+	external := externalSkillIndex(o)
 	res := &Result{Copied: []string{}, Updated: []string{}, UserModified: []string{}, Suppressed: []string{},
 		Relocated: []string{}, ShadowedByExternal: []string{}}
 	st := &syncState{o: o, skillsDir: skillsDir, manifest: readManifest(skillsDir), res: res}
@@ -241,28 +241,13 @@ func activeSkillMDs(skillsDir string) []string {
 	return out
 }
 
-// externalSkillIndex is _build_external_skill_index for home's skills.external_dirs.
-func externalSkillIndex(home string) map[string]bool {
-	opts := skills.LoadOptsFromConfig(skills.ScanOpts{HermesHome: home})
-	out := map[string]bool{}
-	for _, r := range skills.SearchRoots(opts) {
-		if r.Tier != skills.TierExternal {
-			continue
-		}
-		for _, e := range diskEntries(r.Dir) {
-			if e.isDir || path.Base(e.rel) != "SKILL.md" {
-				continue
-			}
-			p := filepath.Join(r.Dir, filepath.FromSlash(e.rel))
-			if isExcludedAbs(p) {
-				continue
-			}
-			out[filepath.Base(filepath.Dir(p))] = true
-			out[ReadSkillName(p, "")] = true
-		}
+// externalSkillIndex returns o.ExternalIndex (built by skills.SyncSkills from external_dirs).
+// Bundled does not import the parent skills package (avoids an import cycle).
+func externalSkillIndex(o Options) map[string]bool {
+	if o.ExternalIndex == nil {
+		return map[string]bool{}
 	}
-	delete(out, "")
-	return out
+	return o.ExternalIndex
 }
 
 // readManifest is _read_manifest: v2 "name:hash" lines, v1 plain names get "".
