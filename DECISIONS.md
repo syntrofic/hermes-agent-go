@@ -285,6 +285,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D275 | P16n (informal long-tail) ports update-prepare refuses + git-pull autostash outcome typography (no pull / stash / clone). |
 | D276 | P16o (informal long-tail) ports deps-refresh refuses + autostash/publish decline typography (no install / stash / sync_venv). |
 | D277 | P16p (informal long-tail) ports capability consent typography + ScrubGitURL (no grant write / no TTY). |
+| D278 | P16q (informal long-tail) ports checkout-exact refuse typography + --ref SHA normalize (no clone / fetch / write). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -1088,3 +1089,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestCapabilityConsentTypography`, `TestPlanCapabilityConsent`,
   `TestCapabilitiesListAndToolOverrideTypography`, `TestScrubGitURLAndCanonicalSource`.
 - Next informal continues as **P16q** (not a formal PLAN stage).
+
+### D278 — P16q: checkout-exact refuse typography + --ref SHA normalize (2026-12-06)
+- Ported NormalizeExactRevision / RefMustBeFullCommitSHAError, GitCommitCouldNotBeFetchedPrefix /
+  GitCheckoutOfCommitFailedPrefix / GitCommitVerbTimedOutError / CheckedOutRevisionMismatchError,
+  CouldNotEnableSparseCheckoutPrefix, GitCloneTimedOutError / GitSubdirCheckoutTimedOutError,
+  CouldNotReadPluginInstallMetadataError / PluginInstallMetadataMustBeJSONObjectError,
+  PlanCheckoutExactVerify (HEAD≠resolved mismatch; no git). Reuses existing CloneFailureMessage.
+- Evidence: `TestNormalizeExactRevision`, `TestCheckoutExactRefuseTypography`,
+  `TestCloneFailureAndMetadataRefuse`, `TestPlanCheckoutExactVerify`.
+- Next informal continues as **P16r** (not a formal PLAN stage).
