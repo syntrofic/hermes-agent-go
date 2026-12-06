@@ -172,7 +172,9 @@ func HandleLine(line string) any { return (Conn{}).HandleLine(line) }
 
 func (c Conn) HandleLine(line string) any {
 	var raw any
-	if err := json.Unmarshal([]byte(line), &raw); err != nil {
+	dec := json.NewDecoder(strings.NewReader(line))
+	dec.UseNumber()
+	if err := dec.Decode(&raw); err != nil || dec.More() {
 		return rpcResponse{
 			JSONRPC: "2.0",
 			ID:      nil,
