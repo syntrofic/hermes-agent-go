@@ -1,0 +1,16 @@
+{"cases": [
+ {"name": "slash_no_session",
+  "requests": [
+    {"method": "slash.exec"},
+    {"method": "slash.exec", "params": {"command": "/help"}},
+    {"method": "slash.exec", "params": {"session_id": "missing", "command": "/help"}},
+    {"method": "slash.exec", "params": {"session_id": "missing", "command": ""}}
+  ]},
+ {"name": "pdf_no_session",
+  "requests": [
+    {"method": "pdf.attach"},
+    {"method": "pdf.attach", "params": {"path": "/tmp/nope.pdf"}},
+    {"method": "pdf.attach", "params": {"session_id": "missing", "path": "/tmp/nope.pdf"}},
+    {"method": "pdf.attach", "params": {"session_id": "missing", "content_base64": "AAAA"}}
+  ]}
+]}
