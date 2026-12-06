@@ -1,0 +1,457 @@
+[
+ {
+  "name": "unknown_and_defaults",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4002,
+      "message": "unknown config key: nope"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "skin"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "value": "default"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "indicator"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "value": "kaomoji"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "personality"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "value": "none"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "reasoning"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "value": "medium",
+      "display": "show"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "fast"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "value": "normal"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "daybreak"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "value": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "busy"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "value": "interrupt"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "details_mode"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "value": "collapsed"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "thinking_mode"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "result": {
+      "value": "collapsed"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "density"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "result": {
+      "value": "off"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "theme"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "result": {
+      "value": "auto"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "statusbar"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "result": {
+      "value": "top"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "focus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "result": {
+      "value": "off",
+      "tool_progress": "all"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "mouse"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "result": {
+      "value": "all"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "prompt"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 16,
+     "result": {
+      "prompt": ""
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "approval_mode"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 17,
+     "result": {
+      "value": "smart"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "approvals.mode"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 18,
+     "result": {
+      "value": "smart"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "seeded_display",
+  "files": {
+   "config.yaml": "display:\n  skin: noir\n  tui_theme: dark\n  tui_compact: true\n  focus_view: true\n  show_reasoning: false\n  details_mode: expanded\n  thinking_mode: full\n  tui_statusbar: bottom\nagent:\n  reasoning_effort: high\n  daybreak: true\ncustom_prompt: hello-world\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "skin"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "value": "noir"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "theme"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "value": "dark"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "density"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "value": "on"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "focus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "value": "on",
+      "tool_progress": "all"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "reasoning"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "value": "high",
+      "display": "hide"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "daybreak"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "value": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "details_mode"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "value": "expanded"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "thinking_mode"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "value": "full"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "statusbar"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "value": "bottom"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.get",
+     "params": {
+      "key": "prompt"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "result": {
+      "prompt": "hello-world"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
