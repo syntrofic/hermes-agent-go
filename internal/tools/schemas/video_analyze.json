@@ -1,0 +1,19 @@
+{
+  "name": "video_analyze",
+  "description": "Analyze a video.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "video_url": {
+        "type": "string"
+      },
+      "question": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "video_url",
+      "question"
+    ]
+  }
+}
