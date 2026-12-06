@@ -1,0 +1,283 @@
+[
+ {
+  "name": "run_disabled",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "config.yaml": "curator:\n  enabled: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *",
+   "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+   "\\d{8}-\\d{6}(-\\d+)? *",
+   "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+   "\\b[0-9a-f]{12}\\b"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: disabled via config; enable with `curator.enabled: true`\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "run_prune_only",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *",
+   "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+   "\\d{8}-\\d{6}(-\\d+)? *",
+   "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+   "\\b[0-9a-f]{12}\\b"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills",
+   "skills/.archive"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "run",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: running DRY-RUN (report only, no mutations)...\ncurator: consolidation is off — running prune-only (deterministic stale/archive). Pass --consolidate or set `curator.consolidate: true` to enable the LLM merge pass.\ncurator: dry-run auto: no changes; llm: skipped (consolidation off)\nauto (preview): 3 candidate skill(s) — no transitions applied in dry-run\ndry-run: no changes applied. Read the report with `hermes curator status` and run `hermes curator run` (no flag) to apply.\n",
+    "files": {
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ],
+     "skills/.archive": null
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   dry-run auto: no changes; llm: skipped (consolidation off)\n  last report:    <HOME>/.hermes/logs/curator/<SCRUB>\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 3 total  (agent-created=3  bundled=0)\n  active     3\n  stale      0\n  archived   0\n\nleast recently active (top 5):\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n\nleast active (top 5):\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ],
+     "skills/.archive": null
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: running review pass...\ncurator: consolidation is off — running prune-only (deterministic stale/archive). Pass --consolidate or set `curator.consolidate: true` to enable the LLM merge pass.\ncurator: auto: 1 archived; llm: skipped (consolidation off)\nauto: checked=3 stale=0 archived=1 reactivated=0\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".curator_state",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           1\n  last run:       <SCRUB>\n  last summary:   auto: 1 archived; llm: skipped (consolidation off)\n  last report:    <HOME>/.hermes/logs/curator/<SCRUB>\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 2 total  (agent-created=2  bundled=0)\n  active     2\n  stale      0\n  archived   0\n\nleast recently active (top 5):\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n\nleast active (top 5):\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".curator_state",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".curator_state",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger",
+     "--limit",
+     "5"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id             when         actor    action       skill\n<SCRUB>   <SCRUB>curator  archive      beta\n\nRoll back a single mutation with `hermes curator rollback <id>`; whole-tree snapshots remain available via `hermes curator rollback --list`.\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".curator_state",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "run_consolidate_flag_no_candidates",
+  "files": {
+   "skills/onlybundled/SKILL.md": "---\nname: onlybundled\ndescription: test skill\n---\n\n# onlybundled\n\nBody of onlybundled.\n",
+   "config.yaml": "curator:\n  consolidate: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *",
+   "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+   "\\d{8}-\\d{6}(-\\d+)? *",
+   "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+   "\\b[0-9a-f]{12}\\b"
+  ],
+  "setup": [
+   "mkdir -p skills && echo '{}' > skills/.usage.json"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "run",
+     "--consolidate",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: running DRY-RUN (report only, no mutations)...\ncurator: dry-run auto: no changes; llm: skipped (no candidates)\nauto (preview): 0 candidate skill(s) — no transitions applied in dry-run\ndry-run: no changes applied. Read the report with `hermes curator status` and run `hermes curator run` (no flag) to apply.\n",
+    "files": {
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      "onlybundled"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "run",
+     "--consolidate"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: running review pass...\ncurator: snapshot created (<SCRUB>)\ncurator: auto: no changes; llm: skipped (no candidates)\nauto: checked=0 stale=0 archived=0 reactivated=0\n",
+    "files": {
+     "skills": [
+      ".curator_backups",
+      ".curator_state",
+      ".usage.json",
+      "onlybundled"
+     ]
+    }
+   }
+  ]
+ }
+]

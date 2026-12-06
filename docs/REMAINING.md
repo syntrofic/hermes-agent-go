@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
 | G1 | 151 | 54 | 205 |
-| G2 | 114 | 0 | 114 |
+| G2 | 94 | 20 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 143 | 5 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **587** | **68** | **655** |
+| **All** | **567** | **88** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **128**. CLI leaves that still exit 70: **317**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -428,29 +428,29 @@ Official: `hermes_cli/subcommands/connectors.py`, `hermes_cli/connectors_cmd.py`
 - [ ] `hermes connectors list`
 - [ ] `hermes connectors rename`
 
-### `hermes curator` (20 left of 20)
+### `hermes curator` (0 left of 20)
 Official: `hermes_cli/subcommands/curator.py`, `hermes_cli/curator.py`. Verify: `test_curator_archive_prune.py`, `test_curator_lock.py`, `test_curator_pin_unmanaged.py`, `test_curator_pin_visibility.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes curator`
-- [ ] `hermes curator adopt`
-- [ ] `hermes curator archive`
-- [ ] `hermes curator backup`
-- [ ] `hermes curator ledger`
-- [ ] `hermes curator list-archived`
-- [ ] `hermes curator list-unmanaged`
-- [ ] `hermes curator lock`
-- [ ] `hermes curator pause`
-- [ ] `hermes curator pin`
-- [ ] `hermes curator prune`
-- [ ] `hermes curator purge`
-- [ ] `hermes curator restore`
-- [ ] `hermes curator resume`
-- [ ] `hermes curator rollback`
-- [ ] `hermes curator run`
-- [ ] `hermes curator status`
-- [ ] `hermes curator unlock`
-- [ ] `hermes curator unpin`
-- [ ] `hermes curator usage`
+- [x] `hermes curator` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator status` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator usage` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator pause` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator resume` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator pin` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator unpin` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator lock` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator unlock` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator list-unmanaged` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator adopt` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator list-archived` — D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+- [x] `hermes curator archive` — D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+- [x] `hermes curator restore` — D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+- [x] `hermes curator prune` — D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+- [x] `hermes curator purge` — D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+- [x] `hermes curator ledger` — D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+- [x] `hermes curator backup` — D-04-203: curator_backup.json (TestCuratorBackupMatchOfficial)
+- [x] `hermes curator rollback` — D-04-203: curator_backup.json (TestCuratorBackupMatchOfficial)
+- [x] `hermes curator run` — D-04-204: curator_run.json (TestCuratorRunMatchOfficial)
 
 ### `hermes hooks` (5 left of 5)
 Official: `hermes_cli/subcommands/hooks.py`, `hermes_cli/hooks.py`. Verify: `test_hooks_cli.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
