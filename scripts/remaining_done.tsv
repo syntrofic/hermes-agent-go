@@ -168,3 +168,4 @@ skills snapshot import	D-04-109: skills_hub_offline.json + skills_hub_net.json (
 plugins pack show	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; local file; HTTPS deferred)
 plugins pack install	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPluginsPackMatchOfficial; non-TTY refuse; TTY fan-out leftover)
 plugins pack consent/seed	D-04: InstallPackPlugins capability consent + SeedPluginConfig (unit: TestInstallPackPluginsSeedsAndConsentFailClosed)
+kanban specify	D-02-015: testdata/golden/oracle/kanban_specify.json (TestKanbanSpecifyMatchOfficial; validation + AuxiliaryClientUnavailable; success via unit mock)
