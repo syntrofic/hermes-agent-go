@@ -1,0 +1,10 @@
+{"cases": [
+ {"name": "vault_and_onboarding_guards",
+  "requests": [
+    {"method": "vault.preview.fill"},
+    {"method": "vault.preview.fill", "params": {"handle": "h"}},
+    {"method": "vault.preview.fill", "params": {"handle": "h", "target": "t"}},
+    {"method": "vault.add"},
+    {"method": "onboarding.start"}
+  ]}
+]}

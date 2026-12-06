@@ -1,0 +1,197 @@
+[
+ {
+  "name": "status_empty_home",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "free_tier.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "has_guest": false,
+      "enabled": false,
+      "available": false,
+      "notice_pending": false,
+      "model": "nous/welcome",
+      "label": "Nous · free tier"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.status",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "has_guest": false,
+      "enabled": false,
+      "available": false,
+      "notice_pending": false,
+      "model": "nous/welcome",
+      "label": "Nous · free tier"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.ack_notice"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "acked": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.claim_nudge",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "claimed": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.claim_nudge",
+     "params": {
+      "kind": "trial"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "claimed": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.claim_nudge",
+     "params": {
+      "kind": "connector"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "claimed": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.provision"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "has_guest": false,
+      "enabled": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "challenge_result",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "free_tier.challenge_result",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32000,
+      "message": "handler error: 'url'"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.challenge_result",
+     "params": {
+      "url": "https://example.invalid/c",
+      "outcome": "done"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "accepted": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.challenge_result",
+     "params": {
+      "url": "https://example.invalid/c",
+      "outcome": "failed",
+      "attempt": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "accepted": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "free_tier.challenge_result",
+     "params": {
+      "url": "https://example.invalid/c",
+      "outcome": "closed",
+      "attempt": 0
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "accepted": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

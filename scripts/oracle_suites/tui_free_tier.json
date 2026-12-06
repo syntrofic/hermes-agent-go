@@ -1,0 +1,19 @@
+{"cases": [
+ {"name": "status_empty_home",
+  "requests": [
+    {"method": "free_tier.status"},
+    {"method": "free_tier.status", "params": {}},
+    {"method": "free_tier.ack_notice"},
+    {"method": "free_tier.claim_nudge", "params": {}},
+    {"method": "free_tier.claim_nudge", "params": {"kind": "trial"}},
+    {"method": "free_tier.claim_nudge", "params": {"kind": "connector"}},
+    {"method": "free_tier.provision"}
+  ]},
+ {"name": "challenge_result",
+  "requests": [
+    {"method": "free_tier.challenge_result", "params": {}},
+    {"method": "free_tier.challenge_result", "params": {"url": "https://example.invalid/c", "outcome": "done"}},
+    {"method": "free_tier.challenge_result", "params": {"url": "https://example.invalid/c", "outcome": "failed", "attempt": 1}},
+    {"method": "free_tier.challenge_result", "params": {"url": "https://example.invalid/c", "outcome": "closed", "attempt": 0}}
+  ]}
+]}

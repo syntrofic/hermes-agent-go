@@ -1,0 +1,285 @@
+[
+ {
+  "name": "status_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": false,
+      "reask": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.status",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": false,
+      "reask": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "status_from_config",
+  "files": {
+   "config.yaml": "telemetry:\n  shared_metrics:\n    enabled: true\n    send: true\n    offer_version: 2\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": true,
+      "send": true,
+      "decided": true,
+      "reask": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "status_reask_old_no",
+  "files": {
+   "config.yaml": "telemetry:\n  shared_metrics:\n    enabled: false\n    send: false\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": false,
+      "reask": true
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "status_extra_keys",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.status",
+     "params": {
+      "x": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for shared_metrics.status: x: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "set_yes_and_no",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.set",
+     "params": {
+      "enabled": true,
+      "send": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": true,
+      "send": true,
+      "decided": true,
+      "reask": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "enabled": true,
+      "send": true,
+      "decided": true,
+      "reask": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.set",
+     "params": {
+      "enabled": false,
+      "send": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": true,
+      "reask": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shared_metrics.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": true,
+      "reask": false
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "config.yaml": {
+    "yaml": {
+     "telemetry": {
+      "shared_metrics": {
+       "enabled": false,
+       "send": false,
+       "offer_version": 2
+      }
+     }
+    },
+    "raw": "telemetry:\n  shared_metrics:\n    enabled: false\n    send: false\n    offer_version: 2\n",
+    "mode": "0o640"
+   }
+  }
+ },
+ {
+  "name": "set_bad_types",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shared_metrics.set",
+     "params": {
+      "enabled": "yes",
+      "send": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": true,
+      "reask": false
+     }
+    }
+   },
+   {
+    "request": {
+     "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"shared_metrics.set\",\"params\":null}"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "enabled": false,
+      "send": false,
+      "decided": true,
+      "reask": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
