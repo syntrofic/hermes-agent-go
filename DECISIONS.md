@@ -228,6 +228,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D218 | P14i (informal long-tail) wires **`SlashPluginsRoute` into slash `Dispatch`** as `/plugins` (`cmdPlugins`) over `Env.PluginRows` fixtures; update/auto-update on|off stay unimplemented leftover; auto-update status read works. No discover_plugins / no manager / no apply. |
 | D219 | P14j (informal long-tail) ports **`SlashPluginRowsFromEntries`** + **`Env.BindPluginRows`**: fill `/plugins` glance from already-discovered `Entry` slices + status sets + optional loaded-info map. No live manager; conversion only (callers may use existing DiscoverUser/All in tests). |
 | D220 | P14k (informal long-tail) wires **`fillSlashPlugins`** in CLI `buildSlashEnv`: `DiscoverAll` (same disk scan as `plugins list`) + `BindPluginRows` + auto_apply/check_hours from config; `CheckIntervalHours` accepts YAML `int64`. No manager / no apply. |
+| D221 | P14l (informal long-tail) ports **`BuildAuxiliaryTaskEntry`** read-only validation (invalid/alnum/builtin/taken/inherit degrade; no register) + exit-70 automation for bare `plugins` / `update` / `auto-update on|off` / `config`. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -472,3 +473,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Fixed `CheckIntervalHours` to accept YAML `int64`/`int32` (was falling
   through to default 24).
 - Evidence: `TestOneshotPluginsSlashBindsDiscoverAll`; cadence int64 assert.
+
+### D221 — P14l: aux-task entry validation + more mutator exit-70 (2026-12-06)
+- Ported `build_auxiliary_task_entry` as `BuildAuxiliaryTaskEntry`: ValueError
+  typography (!r), builtin key refuse, collision refuse, bad inherit_from
+  cleared (no logger). Static BuiltinAuxTaskKeys / InheritableCoreBlocks.
+  No register / no plugin manager / no config write.
+- Automated refuse for bare `plugins` (toggle), `plugins update`,
+  `auto-update on|off`, `plugins config` (exit 70 or argparse 2).
+- Evidence: `TestBuildAuxiliaryTaskEntryValidation`,
+  `TestPluginsToggleAndUpdateAllStayExit70`.
