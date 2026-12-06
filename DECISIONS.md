@@ -273,6 +273,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D263 | P16b (informal long-tail) ports **PlanGoLiveAttach/Outcome** + dashboard_update response field shaping (no MCP connect / no discover / no pull). |
 | D264 | P16c (informal long-tail) ports **PlanPluginUpdateLockAdmit** / **PlanUnattendedGate** + python_dependency_summary / serve-backend fail-closed codes (no lock write / no install). |
 | D265 | P16d (informal long-tail) ports **PlanClearPluginBytecode** + clone-timeout warning typography + missing-env prompt skip/save lines (no delete / no .env write / no TTY). |
+| D266 | P16e (informal long-tail) ports **PlanCopyExampleFiles** / **PlanDisplayAfterInstall** + provider-folder / outside-link refuse typography (no copy / no panel I/O). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -946,3 +947,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPlanClearPluginBytecode`, `TestResolveCloneTimeoutWarnings`,
   `TestMissingEnvPromptTypography`, `TestCloneFailureMessageTypography`.
 - Next informal continues as **P16e** (not a formal PLAN stage).
+
+### D266 — P16e: copy-example / after-install plans + name refuse typography (2026-12-06)
+- Ported PlanCopyExampleFiles (created / skip / failed warning; no copy), PlanDisplayAfterInstall
+  (brief skip / show-file / default panel body), DashboardAfterInstallPath,
+  PlanRefuseProviderPluginsFolder / RefuseProviderPluginsFolderError, PluginOutsideLinkError
+  (TESTONLY path fixtures; Rich-escape), SanitizePluginNameErrorLine. Escape errors still omit
+  resolved paths. No file copy / no after-install.md read / no install.
+- Evidence: `TestPlanCopyExampleFiles`, `TestPlanDisplayAfterInstall`,
+  `TestRefuseProviderPluginsFolder`, `TestPluginOutsideLinkAndSanitizeErrorLines`.
+- Next informal continues as **P16f** (not a formal PLAN stage).
