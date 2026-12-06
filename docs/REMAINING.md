@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 142 | 6 | 148 |
+| G4 | 141 | 7 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **586** | **69** | **655** |
+| **All** | **585** | **70** | **655** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
 
@@ -762,7 +762,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [x] acp `session/set_mode` — D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (138 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (137 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -834,7 +834,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `paste.collapse`
 - [ ] tui `pdf.attach`
 - [x] tui `pet.cancel` — D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
-- [ ] tui `plugins.catalog.lookup`
+- [x] tui `plugins.catalog.lookup` — D-08-009: oracle/tui_plugins.json (TestOracleTUIPlugins)
 - [ ] tui `preview.restart`
 - [ ] tui `profiles.create`
 - [ ] tui `project.facts`
