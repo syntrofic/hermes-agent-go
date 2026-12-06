@@ -1,0 +1,247 @@
+[
+ {
+  "name": "resume_errors",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.resume"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4006,
+      "message": "session_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.resume",
+     "params": {
+      "session_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4006,
+      "message": "session_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.resume",
+     "params": {
+      "session_id": "nope"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4007,
+      "message": "session not found"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "create_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [
+   [
+    "\"session_id\":\\s*\"[0-9a-f]{8}\"",
+    "\"session_id\": \"<SCRUB>\""
+   ],
+   [
+    "\"stored_session_id\":\\s*\"[0-9]{8}_[0-9]{6}_[0-9a-f]{6}\"",
+    "\"stored_session_id\": \"<SCRUB>\""
+   ],
+   [
+    "\"cwd\":\\s*\"[^\"]*\"",
+    "\"cwd\": \"<SCRUB>\""
+   ],
+   [
+    "\"model\":\\s*\"[^\"]*\"",
+    "\"model\": \"<SCRUB>\""
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.create"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "session_id": "<SCRUB>",
+      "stored_session_id": "<SCRUB>",
+      "message_count": 0,
+      "messages": [],
+      "info": {
+       "model": "<SCRUB>",
+       "tools": {},
+       "skills": {},
+       "cwd": "<SCRUB>",
+       "branch": "",
+       "project": null,
+       "lazy": true,
+       "desktop_contract": 8,
+       "profile_name": "default"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.create",
+     "params": {
+      "source": "tui",
+      "title": "TESTONLY create"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "session_id": "<SCRUB>",
+      "stored_session_id": "<SCRUB>",
+      "message_count": 0,
+      "messages": [],
+      "info": {
+       "model": "<SCRUB>",
+       "tools": {},
+       "skills": {},
+       "cwd": "<SCRUB>",
+       "branch": "",
+       "project": null,
+       "lazy": true,
+       "desktop_contract": 8,
+       "profile_name": "default"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "session.create",
+     "params": {
+      "cwd": "<TMP>/w",
+      "source": "desktop"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "session_id": "<SCRUB>",
+      "stored_session_id": "<SCRUB>",
+      "message_count": 0,
+      "messages": [],
+      "info": {
+       "model": "<SCRUB>",
+       "tools": {},
+       "skills": {},
+       "cwd": "<SCRUB>",
+       "branch": "",
+       "project": null,
+       "lazy": true,
+       "desktop_contract": 8,
+       "profile_name": "default"
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "resume_minted",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [
+   [
+    "\"session_id\":\\s*\"[0-9a-f]{8}\"",
+    "\"session_id\": \"<SCRUB>\""
+   ],
+   [
+    "\"cwd\":\\s*\"[^\"]*\"",
+    "\"cwd\": \"<SCRUB>\""
+   ],
+   [
+    "\"model\":\\s*\"[^\"]*\"",
+    "\"model\": \"<SCRUB>\""
+   ],
+   [
+    "\"started_at\":\\s*[0-9]+(\\.[0-9]+)?",
+    "\"started_at\": 0"
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "session.resume",
+     "params": {
+      "session_id": "20260101_120000_abcdef"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "session_id": "<SCRUB>",
+      "resumed": "20260101_120000_abcdef",
+      "message_count": 0,
+      "messages": [],
+      "messages_omitted": false,
+      "info": {
+       "cwd": "<SCRUB>",
+       "branch": "",
+       "project": null,
+       "model": "<SCRUB>",
+       "tools": {},
+       "skills": {},
+       "lazy": true,
+       "desktop_contract": 8,
+       "profile_name": "default"
+      },
+      "inflight": null,
+      "running": false,
+      "session_key": "20260101_120000_abcdef",
+      "started_at": 0,
+      "status": "idle"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
