@@ -231,6 +231,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D221 | P14l (informal long-tail) ports **`BuildAuxiliaryTaskEntry`** read-only validation (invalid/alnum/builtin/taken/inherit degrade; no register) + exit-70 automation for bare `plugins` / `update` / `auto-update on|off` / `config`. |
 | D222 | P14m (informal long-tail) ports session-env name validation / clash typography + `HookSourceOf` shape (no register, no module import/exec, fixture held rows only). |
 | D223 | P14n (informal long-tail) ports **`PluginRegistration` Active/Dispose** idempotent stub + abandoned-load guard typography / registrar name filter (no live manager, no method wrapping). |
+| D224 | P14o (informal long-tail) ports **`HermesHomeKey`** / ledger **`ForgetRegistrations`** / evict-stale / `LoadErrorText` / `DistName` over fixtures (no live manager, no dispose side effects from forget). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -503,3 +504,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   subscribe/on_unload from a fixture surface list). No live MRO wrap.
 - Evidence: `TestPluginRegistrationDisposeIdempotent`,
   `TestAbandonedLoadGuardTypography`.
+
+### D224 — P14o: HermesHomeKey + ownership-ledger forget shape (2026-12-06)
+- Ported hermes_home_key as HermesHomeKey (resolve+cache existing dirs;
+  lenient uncached missing; ResetHermesHomeKeyCache for tests).
+- Ported _forget_registrations / _remove_identity / active persistent filter /
+  evict-stale selection + eviction info line; LoadErrorText SystemExit
+  typography; DistName requirement token. Forget does not Dispose.
+- ManifestKey already existed (P13m); thin ManifestKeyFromParts alias only.
+- Evidence: `TestHermesHomeKeyResolveAndCache`, `TestForgetRegistrationsAndEvict`,
+  `TestLoadErrorTextAndDistName`.
