@@ -1,0 +1,450 @@
+[
+ {
+  "name": "list_empty",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  No fallback providers configured.\n\n  Add one with:  hermes fallback add\n\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_ls_empty",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "ls"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  No fallback providers configured.\n\n  Add one with:  hermes fallback add\n\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_chain",
+  "files": {
+   "config.yaml": "model:\n  provider: anthropic\n  default: TESTONLY-primary\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  Primary:   TESTONLY-primary  (via anthropic)\n\n  Fallback chain (2 entries):\n    1. TESTONLY/model-a  (via openrouter)\n    2. TESTONLY-b  (via Custom)  [http://127.0.0.1:9/v1]\n\n  Tried in order when the primary fails (rate-limit, 5xx, connection errors).\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "provider": "anthropic",
+        "default": "TESTONLY-primary"
+       },
+       "fallback_providers": [
+        {
+         "provider": "openrouter",
+         "model": "TESTONLY/model-a"
+        },
+        {
+         "provider": " Custom ",
+         "model": "TESTONLY-b",
+         "base_url": "http://127.0.0.1:9/v1/"
+        },
+        {
+         "provider": "",
+         "model": "dropped"
+        },
+        "not-a-dict"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_primary_string",
+  "files": {
+   "config.yaml": "model: TESTONLY-str\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  Primary:   TESTONLY-str\n\n  Fallback chain (2 entries):\n    1. TESTONLY/model-a  (via openrouter)\n    2. TESTONLY-b  (via Custom)  [http://127.0.0.1:9/v1]\n\n  Tried in order when the primary fails (rate-limit, 5xx, connection errors).\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": "TESTONLY-str",
+       "fallback_providers": [
+        {
+         "provider": "openrouter",
+         "model": "TESTONLY/model-a"
+        },
+        {
+         "provider": " Custom ",
+         "model": "TESTONLY-b",
+         "base_url": "http://127.0.0.1:9/v1/"
+        },
+        {
+         "provider": "",
+         "model": "dropped"
+        },
+        "not-a-dict"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_legacy_merge",
+  "files": {
+   "config.yaml": "fallback_model:\n  provider: or\n  model: TESTONLY/model-a\nfallback_providers:\n  - provider: openrouter\n    model: testonly/MODEL-A\n  - provider: zen\n    model: TESTONLY-z\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  Fallback chain (3 entries):\n    1. testonly/MODEL-A  (via openrouter)\n    2. TESTONLY-z  (via zen)\n    3. TESTONLY/model-a  (via or)\n\n  Tried in order when the primary fails (rate-limit, 5xx, connection errors).\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_model": {
+        "provider": "or",
+        "model": "TESTONLY/model-a"
+       },
+       "fallback_providers": [
+        {
+         "provider": "openrouter",
+         "model": "testonly/MODEL-A"
+        },
+        {
+         "provider": "zen",
+         "model": "TESTONLY-z"
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_legacy_only_dict",
+  "files": {
+   "config.yaml": "fallback_model:\n  provider: nous\n  model: TESTONLY-n\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  Fallback chain (1 entry):\n    1. TESTONLY-n  (via nous)\n\n  Tried in order when the primary fails (rate-limit, 5xx, connection errors).\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_model": {
+        "provider": "nous",
+        "model": "TESTONLY-n"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_empty",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  No fallback providers configured — nothing to clear.\n\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_yes",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY-p\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "y\n",
+    "exit": 0,
+    "stdout": "\n  Current fallback chain (2 entries):\n    1. TESTONLY/model-a  (via openrouter)\n    2. TESTONLY-b  (via Custom)  [http://127.0.0.1:9/v1]\n\n  Clear all entries? [y/N]: \n  Fallback chain cleared.\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "TESTONLY-p"
+       },
+       "fallback_providers": [],
+       "_config_version": 56
+      }
+     }
+    }
+   },
+   {
+    "argv": [
+     "fallback",
+     "list"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  No fallback providers configured.\n\n  Add one with:  hermes fallback add\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "TESTONLY-p"
+       },
+       "fallback_providers": [],
+       "_config_version": 56
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_yes_legacy_only",
+  "files": {
+   "config.yaml": "fallback_model:\n  provider: nous\n  model: TESTONLY-n\nagent:\n  max_turns: 7\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "yes\n",
+    "exit": 0,
+    "stdout": "\n  Current fallback chain (1 entry):\n    1. TESTONLY-n  (via nous)\n\n  Clear all entries? [y/N]: \n  Fallback chain cleared.\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "agent": {
+        "max_turns": 7
+       },
+       "_config_version": 56
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_no",
+  "files": {
+   "config.yaml": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "n\n",
+    "exit": 0,
+    "stdout": "\n  Current fallback chain (2 entries):\n    1. TESTONLY/model-a  (via openrouter)\n    2. TESTONLY-b  (via Custom)  [http://127.0.0.1:9/v1]\n\n  Clear all entries? [y/N]:   Cancelled — no change.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_providers": [
+        {
+         "provider": "openrouter",
+         "model": "TESTONLY/model-a"
+        },
+        {
+         "provider": " Custom ",
+         "model": "TESTONLY-b",
+         "base_url": "http://127.0.0.1:9/v1/"
+        },
+        {
+         "provider": "",
+         "model": "dropped"
+        },
+        "not-a-dict"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "clear_eof",
+  "files": {
+   "config.yaml": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "clear"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  Current fallback chain (2 entries):\n    1. TESTONLY/model-a  (via openrouter)\n    2. TESTONLY-b  (via Custom)  [http://127.0.0.1:9/v1]\n\n  Clear all entries? [y/N]: \n  Cancelled.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_providers": [
+        {
+         "provider": "openrouter",
+         "model": "TESTONLY/model-a"
+        },
+        {
+         "provider": " Custom ",
+         "model": "TESTONLY-b",
+         "base_url": "http://127.0.0.1:9/v1/"
+        },
+        {
+         "provider": "",
+         "model": "dropped"
+        },
+        "not-a-dict"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "remove_empty",
+  "files": {},
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "remove"
+    ],
+    "stdin": "",
+    "exit": 0,
+    "stdout": "\n  No fallback providers configured — nothing to remove.\n\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "remove_non_tty",
+  "files": {
+   "config.yaml": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+  },
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "rm"
+    ],
+    "stdin": "1\n",
+    "exit": 0,
+    "stdout": "\n  Cancelled — no change.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "fallback_providers": [
+        {
+         "provider": "openrouter",
+         "model": "TESTONLY/model-a"
+        },
+        {
+         "provider": " Custom ",
+         "model": "TESTONLY-b",
+         "base_url": "http://127.0.0.1:9/v1/"
+        },
+        {
+         "provider": "",
+         "model": "dropped"
+        },
+        "not-a-dict"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+]

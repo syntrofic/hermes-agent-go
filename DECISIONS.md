@@ -1206,3 +1206,9 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - `internal/home.EnsureSkeleton` ports `ensure_hermes_home` (subdirs `cron sessions logs logs/curator memories pairing hooks image_cache audio_cache skills`, 0700, SOUL.md seeded with official DEFAULT_SOUL_MD). Legacy-template SOUL.md in-place upgrade and HERMES_UID/GID ownership are not ported.
 - `config.UpdateUserConfig` applies dotted edits like official `save_config`: an edit whose value equals the schema default is dropped unless the path was already explicit in the raw file; `_config_version` is stamped when absent.
 - `scripts/oracle_home_cases.py` is the generic harness for later home-writing commands: one JSON suite per command family, golden replayed by `replayOracleHomeSuite`.
+
+## D289 — G1 fallback list / remove / clear (2026-12-06)
+- Ports `hermes_cli/fallback_cmd.py` and `fallback_config.get_fallback_chain`: chain from `fallback_providers` then legacy `fallback_model`, entries normalized (strip, base_url trailing `/` dropped), dedup by (normalize_provider, lowercased model, lowercased base_url). `clear`/`remove` persist via `config.UpdateUserConfig` (`fallback_providers` set, `fallback_model` popped; default `[]` stripped when it was not explicit).
+- `provider.NormalizeProvider` embeds the official static `ALIASES` table (87 entries, dumped from v0.23.6). Provider-overlay profiles are not consulted (none exist in a fresh home).
+- `fallback remove` on non-TTY stdin cancels exactly like official `curses_radiolist`; on a TTY Go shows the official numbered fallback instead of the curses menu (the curses menu belongs to G5).
+- 13 cases recorded from the official CLI (`scripts/oracle_suites/fallback.json`) replay in `TestFallbackMatchOfficial`. Still open: `fallback add` (needs the `hermes model` picker) and `fallback check` (needs runtime provider resolution).

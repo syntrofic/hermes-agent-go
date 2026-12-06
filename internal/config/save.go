@@ -16,6 +16,12 @@ func UpdateUserConfig(path string, edits ...KV) error {
 	}
 	before, _ := loadUserBytes(src)
 	for _, e := range edits {
+		if e.Delete {
+			if src, _, err = YAMLUnset(src, e.Key); err != nil {
+				return err
+			}
+			continue
+		}
 		// Official save_config strips schema defaults unless the path was explicit in the raw file.
 		if !explicitPath(before, e.Key) {
 			if def, ok := DefaultValueForKey(e.Key); ok && reflectEqualPy(def, e.Value) {
@@ -37,8 +43,9 @@ func UpdateUserConfig(path string, edits ...KV) error {
 
 // KV is one dotted-key edit.
 type KV struct {
-	Key   string
-	Value any
+	Key    string
+	Value  any
+	Delete bool // remove the key (dict.pop) instead of setting it
 }
 
 func explicitPath(m *pyval.Map, dotted string) bool {

@@ -1,0 +1,225 @@
+{
+ "cases": [
+  {
+   "name": "list_empty",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "fallback"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_ls_empty",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "ls"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_chain",
+   "files": {
+    "config.yaml": "model:\n  provider: anthropic\n  default: TESTONLY-primary\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_primary_string",
+   "files": {
+    "config.yaml": "model: TESTONLY-str\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_legacy_merge",
+   "files": {
+    "config.yaml": "fallback_model:\n  provider: or\n  model: TESTONLY/model-a\nfallback_providers:\n  - provider: openrouter\n    model: testonly/MODEL-A\n  - provider: zen\n    model: TESTONLY-z\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "list_legacy_only_dict",
+   "files": {
+    "config.yaml": "fallback_model:\n  provider: nous\n  model: TESTONLY-n\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "clear_empty",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "clear_yes",
+   "files": {
+    "config.yaml": "model:\n  default: TESTONLY-p\nfallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ],
+     "stdin": "y\n"
+    },
+    {
+     "argv": [
+      "fallback",
+      "list"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "clear_yes_legacy_only",
+   "files": {
+    "config.yaml": "fallback_model:\n  provider: nous\n  model: TESTONLY-n\nagent:\n  max_turns: 7\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ],
+     "stdin": "yes\n"
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "clear_no",
+   "files": {
+    "config.yaml": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ],
+     "stdin": "n\n"
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "clear_eof",
+   "files": {
+    "config.yaml": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "clear"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "remove_empty",
+   "files": {},
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "remove"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "remove_non_tty",
+   "files": {
+    "config.yaml": "fallback_providers:\n  - provider: openrouter\n    model: TESTONLY/model-a\n  - provider: ' Custom '\n    model: TESTONLY-b\n    base_url: http://127.0.0.1:9/v1/\n  - provider: ''\n    model: dropped\n  - not-a-dict\n"
+   },
+   "steps": [
+    {
+     "argv": [
+      "fallback",
+      "rm"
+     ],
+     "stdin": "1\n"
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  }
+ ]
+}

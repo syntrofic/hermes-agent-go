@@ -6,3 +6,6 @@ sessions rename	D287 TestSessionsMutatorsMatchOfficial
 sessions stats	D287 TestSessionsMutatorsMatchOfficial
 memory off	D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemoryOffResetMatchOfficial)
 memory reset	D288: testdata/golden/oracle/memory.json (oracle-recorded, TestMemoryOffResetMatchOfficial)
+fallback list	D289: testdata/golden/oracle/fallback.json (TestFallbackMatchOfficial)
+fallback remove	D289: testdata/golden/oracle/fallback.json (non-TTY cancel path recorded; TTY uses numbered fallback)
+fallback clear	D289: testdata/golden/oracle/fallback.json (TestFallbackMatchOfficial)
