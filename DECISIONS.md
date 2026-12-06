@@ -261,6 +261,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D251 | P15p (informal long-tail) ports **PlanEmitEvent** / **AdmitSubscribeEvent** + **PlanDeliverEvent** / idle-predicate empty-chain helpers over fixtures (no enqueue / no invoke / no worker). |
 | D252 | P15q (informal long-tail) ports **ComposeHookCallbackOutcomes** / **PlanInvokeHook** + **RemoveCallbackFromBag** / **RestoreValue** / **PlanUnloadScoped** empty-chain helpers (no invoke / no dispose write). |
 | D253 | P15r (informal long-tail) ports **PlanTrackRegistration** / **PlanTrackCallback** / **ContextReferenceShouldReclaim** + registrar typography / **PlanEvictStalePersistent** (no dispose write / no invoke). |
+| D254 | P15s (informal long-tail) ports **PlanTrackMappingEntry** / **ApplyMappingEntryRestore** + system-prompt/approval/context-engine admit & clash typography (no register write / no dispose). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -803,3 +804,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   No dispose write / no invoke / no enqueue / no live manager.
 - Evidence: `TestPlanTrackRegistrationAndCallback`, `TestRegistrarTypographyAndPlanEvict`.
 - Next informal continues as **P15s** (not a formal PLAN stage).
+
+### D254 — P15s: mapping-entry plan + section/approval admit (2026-12-06)
+- Ported ResolveMappingPrevious / PlanTrackMappingEntry / PlanRegisterEntryDebug /
+  ApplyMappingEntryRestore over fixture maps (RestoreMapping unload side; no lease).
+- Ported AdmitSystemPromptSection + already-registered/content/position/max_chars
+  typography; AdmitApprovalTransportName + builtin/regex/callable/clash typography;
+  ContextEngineAlreadyRegisteredWarning / ShouldRefuseSecondContextEngine.
+  No register write / no dispose write / no invoke / no live manager.
+- Evidence: `TestPlanTrackMappingEntryAndRestore`, `TestSectionApprovalContextAdmitTypography`.
+- Next informal continues as **P15t** (not a formal PLAN stage).
