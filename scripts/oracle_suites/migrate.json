@@ -1,0 +1,142 @@
+{
+ "cases": [
+  {
+   "name": "xai_clean",
+   "files": {
+    "config.yaml": "principal:\n  provider: xai\n  model: grok-4.3\n"
+   },
+   "watch": [
+    "config.yaml"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "migrate",
+      "xai"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "xai_dry_and_apply",
+   "scrub": [
+    "config\\.yaml\\.pre-migrate-xai\\.\\d{8}-\\d{6}"
+   ],
+   "files": {
+    "config.yaml": "# Hermes config (sample)\nprincipal:\n  provider: xai             # the main model\n  model: grok-4-1-fast-non-reasoning  # retiring May 15\n  temperature: 0.5\nauxiliary:\n  vision:\n    provider: xai\n    model: grok-4-fast-reasoning  # retiring\n  compression:\n    provider: openai         # not affected\n    model: gpt-4o-mini\ndelegation:\n  model: grok-code-fast-1    # retiring\n"
+   },
+   "watch": [
+    "config.yaml"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "migrate",
+      "xai"
+     ]
+    },
+    {
+     "argv": [
+      "migrate",
+      "xai",
+      "--apply"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "xai_apply_no_backup",
+   "files": {
+    "config.yaml": "principal:\n  model: grok-3\n"
+   },
+   "watch": [
+    "config.yaml"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "migrate",
+      "xai",
+      "--apply",
+      "--no-backup"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bare_none_found",
+   "files": {
+    "config.yaml": "principal:\n  provider: xai\n  model: grok-4.3\n"
+   },
+   "watch": [],
+   "steps": [
+    {
+     "argv": [
+      "migrate"
+     ],
+     "env": {
+      "HERMES_NONINTERACTIVE": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "relay_empty",
+   "files": {
+    ".env": ""
+   },
+   "watch": [
+    ".env",
+    "relay-plugins.toml"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "migrate",
+      "relay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "relay_migrate",
+   "files": {
+    ".env": "HERMES_NEMO_RELAY_ATIF_ENABLED=1\nOPENAI_API_KEY=TESTONLY-openai\n"
+   },
+   "watch": [
+    ".env",
+    "relay-plugins.toml"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "migrate",
+      "relay"
+     ]
+    },
+    {
+     "argv": [
+      "migrate",
+      "relay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "relay_all_profiles_noop",
+   "files": {
+    "config.yaml": "{}\n"
+   },
+   "watch": [],
+   "steps": [
+    {
+     "argv": [
+      "migrate",
+      "relay",
+      "--all-profiles"
+     ]
+    }
+   ]
+  }
+ ]
+}

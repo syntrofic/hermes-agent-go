@@ -13,12 +13,12 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G1 | 151 | 54 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
-| G6 | 15 | 0 | 15 |
+| G6 | 12 | 3 | 15 |
 | G4 | 145 | 3 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **589** | **66** | **655** |
+| **All** | **586** | **69** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **111**. CLI leaves that still exit 70: **334**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -721,18 +721,18 @@ Official: `hermes_cli/subcommands/doctor.py`, `hermes_cli/doctor.py`. Verify: `t
 
 - [ ] `hermes doctor`
 
-### `hermes migrate` (9 left of 9)
+### `hermes migrate` (6 left of 9)
 Official: `hermes_cli/subcommands/migrate.py`, `hermes_cli/migrate.py`. Verify: `test_migrate_xai.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes migrate`
 - [ ] `hermes migrate claude-code`
 - [ ] `hermes migrate codex`
 - [ ] `hermes migrate cursor`
 - [ ] `hermes migrate grok-bot`
 - [ ] `hermes migrate openbot`
 - [ ] `hermes migrate openclaw`
-- [ ] `hermes migrate relay`
-- [ ] `hermes migrate xai`
+- [x] `hermes migrate` — D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
+- [x] `hermes migrate xai` — D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
+- [x] `hermes migrate relay` — D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
 
 ### `hermes setup` (1 left of 1)
 Official: `hermes_cli/subcommands/setup.py`, `hermes_cli/setup.py`. Verify: `test_setup.py`, `test_setup_agent_import.py`, `test_setup_agent_settings.py`, `test_setup_blank_slate.py` (+17). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
