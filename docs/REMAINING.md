@@ -10,15 +10,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
 | G0 | 38 | 4 | 42 |
-| G1 | 150 | 55 | 205 |
+| G1 | 149 | 56 | 205 |
 | G2 | 114 | 0 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 137 | 11 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **580** | **75** | **655** |
+| **All** | **579** | **76** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **108**. CLI leaves that still exit 70: **337**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **109**. CLI leaves that still exit 70: **336**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -236,10 +236,9 @@ Official: `hermes_cli/subcommands/pause.py`. Verify: —. Go: paths without a ha
 
 - [ ] `hermes pause`
 
-### `hermes profile` (3 left of 16)
+### `hermes profile` (2 left of 16)
 Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Verify: `test_profile_alias_orphan_removal.py`, `test_profile_cleanup_foreign_unit.py`, `test_profile_clone_channels.py`, `test_profile_credential_collisions.py` (+47). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes profile create`
 - [ ] `hermes profile install`
 - [ ] `hermes profile update`
 - [x] `hermes profile` — D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
@@ -255,6 +254,7 @@ Official: `hermes_cli/subcommands/profile.py`, `hermes_cli/profile_cmd.py`. Veri
 - [x] `hermes profile delete` — D307: testdata/golden/oracle/profile_delete.json (TestProfileDeleteMatchOfficial, TestProfileDeleteStopsBoundBackends)
 - [x] `hermes profile export` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial; full redact pipeline still partial)
 - [x] `hermes profile import` — D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
+- [x] `hermes profile create` — D-00-003: testdata/golden/oracle/profile_create.json (TestProfileCreateMatchOfficial)
 
 ### `hermes project` (12 left of 12)
 Official: `hermes_cli/_parser.py`. Verify: `test_project_plugin_rce_bypass.py`, `test_projects_cli.py`, `test_projects_db.py`. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

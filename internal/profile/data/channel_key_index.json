@@ -1,0 +1,445 @@
+{
+ "platforms": [
+  "a2a",
+  "api_server",
+  "bluebubbles",
+  "buzz",
+  "dingtalk",
+  "discord",
+  "email",
+  "feishu",
+  "google_chat",
+  "homeassistant",
+  "irc",
+  "line",
+  "matrix",
+  "mattermost",
+  "msgraph_webhook",
+  "ntfy",
+  "photon",
+  "qqbot",
+  "raft",
+  "relay",
+  "signal",
+  "simplex",
+  "slack",
+  "sms",
+  "teams",
+  "telegram",
+  "webhook",
+  "wecom",
+  "wecom_callback",
+  "weixin",
+  "whatsapp",
+  "whatsapp_cloud",
+  "yuanbao"
+ ],
+ "prefixes": [
+  [
+   "MSGRAPH_WEBHOOK_",
+   "msgraph_webhook"
+  ],
+  [
+   "WECOM_CALLBACK_",
+   "wecom_callback"
+  ],
+  [
+   "WHATSAPP_CLOUD_",
+   "whatsapp_cloud"
+  ],
+  [
+   "HOMEASSISTANT_",
+   "homeassistant"
+  ],
+  [
+   "GATEWAY_RELAY_",
+   "relay"
+  ],
+  [
+   "BLUEBUBBLES_",
+   "bluebubbles"
+  ],
+  [
+   "GOOGLE_CHAT_",
+   "google_chat"
+  ],
+  [
+   "API_SERVER_",
+   "api_server"
+  ],
+  [
+   "MATTERMOST_",
+   "mattermost"
+  ],
+  [
+   "DINGTALK_",
+   "dingtalk"
+  ],
+  [
+   "TELEGRAM_",
+   "telegram"
+  ],
+  [
+   "WHATSAPP_",
+   "whatsapp"
+  ],
+  [
+   "DISCORD_",
+   "discord"
+  ],
+  [
+   "SIMPLEX_",
+   "simplex"
+  ],
+  [
+   "WEBHOOK_",
+   "webhook"
+  ],
+  [
+   "YUANBAO_",
+   "yuanbao"
+  ],
+  [
+   "FEISHU_",
+   "feishu"
+  ],
+  [
+   "MATRIX_",
+   "matrix"
+  ],
+  [
+   "PHOTON_",
+   "photon"
+  ],
+  [
+   "SIGNAL_",
+   "signal"
+  ],
+  [
+   "TWILIO_",
+   "sms"
+  ],
+  [
+   "WEIXIN_",
+   "weixin"
+  ],
+  [
+   "EMAIL_",
+   "email"
+  ],
+  [
+   "QQBOT_",
+   "qqbot"
+  ],
+  [
+   "RELAY_",
+   "relay"
+  ],
+  [
+   "SLACK_",
+   "slack"
+  ],
+  [
+   "TEAMS_",
+   "teams"
+  ],
+  [
+   "WECOM_",
+   "wecom"
+  ],
+  [
+   "BUZZ_",
+   "buzz"
+  ],
+  [
+   "HASS_",
+   "homeassistant"
+  ],
+  [
+   "LINE_",
+   "line"
+  ],
+  [
+   "NTFY_",
+   "ntfy"
+  ],
+  [
+   "RAFT_",
+   "raft"
+  ],
+  [
+   "A2A_",
+   "a2a"
+  ],
+  [
+   "IRC_",
+   "irc"
+  ],
+  [
+   "SMS_",
+   "sms"
+  ],
+  [
+   "QQ_",
+   "qqbot"
+  ]
+ ],
+ "declared": {
+  "A2A_ALLOWED_USERS": "a2a",
+  "A2A_ALLOW_ALL_USERS": "a2a",
+  "A2A_HOME_CHANNEL": "a2a",
+  "BLUEBUBBLES_ALLOWED_USERS": "bluebubbles",
+  "BLUEBUBBLES_ALLOW_ALL_USERS": "bluebubbles",
+  "BLUEBUBBLES_HOME_CHANNEL": "bluebubbles",
+  "BLUEBUBBLES_MENTION_PATTERNS": "bluebubbles",
+  "BLUEBUBBLES_PASSWORD": "bluebubbles",
+  "BLUEBUBBLES_REQUIRE_MENTION": "bluebubbles",
+  "BLUEBUBBLES_SEND_READ_RECEIPTS": "bluebubbles",
+  "BLUEBUBBLES_SERVER_URL": "bluebubbles",
+  "BLUEBUBBLES_WEBHOOK_HOST": "bluebubbles",
+  "BLUEBUBBLES_WEBHOOK_PATH": "bluebubbles",
+  "BLUEBUBBLES_WEBHOOK_PORT": "bluebubbles",
+  "BUZZ_ALLOWED_USERS": "buzz",
+  "BUZZ_ALLOW_ALL_USERS": "buzz",
+  "BUZZ_HOME_CHANNEL": "buzz",
+  "BUZZ_PRIVATE_KEY": "buzz",
+  "BUZZ_RELAY_URL": "buzz",
+  "DINGTALK_CLIENT_ID": "dingtalk",
+  "DINGTALK_CLIENT_SECRET": "dingtalk",
+  "DISCORD_ALLOWED_USERS": "discord",
+  "DISCORD_ALLOW_ALL_USERS": "discord",
+  "DISCORD_BOT_TOKEN": "discord",
+  "DISCORD_HOME_CHANNEL": "discord",
+  "DISCORD_REPLY_TO_MODE": "discord",
+  "EMAIL_ADDRESS": "email",
+  "EMAIL_ALLOWED_USERS": "email",
+  "EMAIL_ALLOW_ALL_USERS": "email",
+  "EMAIL_HOME_ADDRESS": "email",
+  "EMAIL_IMAP_HOST": "email",
+  "EMAIL_PASSWORD": "email",
+  "EMAIL_SMTP_HOST": "email",
+  "FEISHU_APP_ID": "feishu",
+  "FEISHU_APP_SECRET": "feishu",
+  "GATEWAY_ALLOWED_USERS": "gateway",
+  "GATEWAY_ALLOW_ALL_USERS": "gateway",
+  "GATEWAY_RELAY_URL": "relay",
+  "GOOGLE_CHAT_ALLOWED_USERS": "google_chat",
+  "GOOGLE_CHAT_ALLOW_ALL_USERS": "google_chat",
+  "GOOGLE_CHAT_HOME_CHANNEL": "google_chat",
+  "GOOGLE_CHAT_SERVICE_ACCOUNT_JSON": "google_chat",
+  "HASS_TOKEN": "homeassistant",
+  "IRC_ALLOWED_USERS": "irc",
+  "IRC_ALLOW_ALL_USERS": "irc",
+  "IRC_CHANNEL": "irc",
+  "IRC_HOME_CHANNEL": "irc",
+  "IRC_NICKNAME": "irc",
+  "IRC_SERVER": "irc",
+  "LINE_ALLOWED_USERS": "line",
+  "LINE_ALLOW_ALL_USERS": "line",
+  "LINE_CHANNEL_ACCESS_TOKEN": "line",
+  "LINE_CHANNEL_SECRET": "line",
+  "LINE_HOME_CHANNEL": "line",
+  "MATRIX_ACCESS_TOKEN": "matrix",
+  "MATRIX_ALLOWED_USERS": "matrix",
+  "MATRIX_ALLOW_ALL_USERS": "matrix",
+  "MATRIX_HOMESERVER": "matrix",
+  "MATRIX_HOME_ROOM": "matrix",
+  "MATRIX_PASSWORD": "matrix",
+  "MATRIX_USER_ID": "matrix",
+  "MATTERMOST_ALLOWED_USERS": "mattermost",
+  "MATTERMOST_ALLOW_ALL_USERS": "mattermost",
+  "MATTERMOST_HOME_CHANNEL": "mattermost",
+  "MATTERMOST_TOKEN": "mattermost",
+  "MATTERMOST_URL": "mattermost",
+  "NTFY_ALLOWED_USERS": "ntfy",
+  "NTFY_ALLOW_ALL_USERS": "ntfy",
+  "NTFY_HOME_CHANNEL": "ntfy",
+  "NTFY_TOPIC": "ntfy",
+  "PHOTON_ALLOWED_USERS": "photon",
+  "PHOTON_ALLOW_ALL_USERS": "photon",
+  "PHOTON_HOME_CHANNEL": "photon",
+  "PHOTON_PROJECT_ID": "photon",
+  "PHOTON_PROJECT_SECRET": "photon",
+  "QQ_APP_ID": "qqbot",
+  "QQ_CLIENT_SECRET": "qqbot",
+  "RAFT_PROFILE": "raft",
+  "SIGNAL_ACCOUNT": "signal",
+  "SIGNAL_ALLOWED_USERS": "signal",
+  "SIGNAL_ALLOW_ALL_USERS": "signal",
+  "SIGNAL_HOME_CHANNEL": "signal",
+  "SIGNAL_HTTP_URL": "signal",
+  "SIGNAL_IGNORE_STORIES": "signal",
+  "SIMPLEX_ALLOWED_USERS": "simplex",
+  "SIMPLEX_ALLOW_ALL_USERS": "simplex",
+  "SIMPLEX_HOME_CHANNEL": "simplex",
+  "SIMPLEX_WS_URL": "simplex",
+  "SLACK_ALLOWED_USERS": "slack",
+  "SLACK_ALLOW_ALL_USERS": "slack",
+  "SLACK_APP_TOKEN": "slack",
+  "SLACK_BOT_TOKEN": "slack",
+  "SLACK_HOME_CHANNEL": "slack",
+  "SMS_ALLOWED_USERS": "sms",
+  "SMS_ALLOW_ALL_USERS": "sms",
+  "SMS_HOME_CHANNEL": "sms",
+  "TEAMS_ALLOWED_USERS": "teams",
+  "TEAMS_ALLOW_ALL_USERS": "teams",
+  "TEAMS_CLIENT_ID": "teams",
+  "TEAMS_CLIENT_SECRET": "teams",
+  "TEAMS_HOME_CHANNEL": "teams",
+  "TEAMS_TENANT_ID": "teams",
+  "TELEGRAM_ALLOWED_USERS": "telegram",
+  "TELEGRAM_ALLOW_ALL_USERS": "telegram",
+  "TELEGRAM_BOT_TOKEN": "telegram",
+  "TELEGRAM_HOME_CHANNEL": "telegram",
+  "TELEGRAM_REPLY_TO_MODE": "telegram",
+  "TWILIO_ACCOUNT_SID": "sms",
+  "TWILIO_AUTH_TOKEN": "sms",
+  "TWILIO_PHONE_NUMBER": "sms",
+  "WECOM_BOT_ID": "wecom",
+  "WECOM_CALLBACK_CORP_ID": "wecom_callback",
+  "WECOM_CALLBACK_CORP_SECRET": "wecom_callback",
+  "WECOM_SECRET": "wecom",
+  "WEIXIN_ACCOUNT_ID": "weixin",
+  "WEIXIN_TOKEN": "weixin",
+  "WHATSAPP_ALLOWED_USERS": "whatsapp",
+  "WHATSAPP_ALLOW_ALL_USERS": "whatsapp",
+  "WHATSAPP_CLOUD_ACCESS_TOKEN": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_ALLOWED_USERS": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_ALLOW_ALL_USERS": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_API_VERSION": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_APP_ID": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_APP_SECRET": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_HOME_CHANNEL": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_PHONE_NUMBER_ID": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_VERIFY_TOKEN": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_WABA_ID": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_WEBHOOK_HOST": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_WEBHOOK_PATH": "whatsapp_cloud",
+  "WHATSAPP_CLOUD_WEBHOOK_PORT": "whatsapp_cloud",
+  "WHATSAPP_ENABLED": "whatsapp",
+  "WHATSAPP_HOME_CHANNEL": "whatsapp",
+  "YUANBAO_APP_ID": "yuanbao",
+  "YUANBAO_APP_SECRET": "yuanbao"
+ },
+ "policy": [
+  "A2A_ALLOWED_USERS",
+  "A2A_ALLOW_ALL_USERS",
+  "A2A_HOME_CHANNEL",
+  "BLUEBUBBLES_ALLOWED_USERS",
+  "BLUEBUBBLES_ALLOW_ALL_USERS",
+  "BLUEBUBBLES_HOME_CHANNEL",
+  "BLUEBUBBLES_HOME_CHANNEL_NAME",
+  "BLUEBUBBLES_HOME_CHANNEL_THREAD_ID",
+  "BUZZ_ALLOWED_USERS",
+  "BUZZ_ALLOW_ALL_USERS",
+  "BUZZ_HOME_CHANNEL",
+  "DISCORD_ALLOWED_USERS",
+  "DISCORD_ALLOW_ALL_USERS",
+  "DISCORD_HOME_CHANNEL",
+  "DISCORD_HOME_CHANNEL_NAME",
+  "DISCORD_HOME_CHANNEL_THREAD_ID",
+  "EMAIL_ALLOWED_USERS",
+  "EMAIL_ALLOW_ALL_USERS",
+  "EMAIL_HOME_ADDRESS",
+  "EMAIL_HOME_ADDRESS_NAME",
+  "EMAIL_HOME_ADDRESS_THREAD_ID",
+  "GATEWAY_ALLOWED_USERS",
+  "GATEWAY_ALLOW_ALL_USERS",
+  "GOOGLE_CHAT_ALLOWED_USERS",
+  "GOOGLE_CHAT_ALLOW_ALL_USERS",
+  "GOOGLE_CHAT_HOME_CHANNEL",
+  "IRC_ALLOWED_USERS",
+  "IRC_ALLOW_ALL_USERS",
+  "IRC_HOME_CHANNEL",
+  "LINE_ALLOWED_USERS",
+  "LINE_ALLOW_ALL_USERS",
+  "LINE_HOME_CHANNEL",
+  "MATRIX_ALLOWED_USERS",
+  "MATRIX_ALLOW_ALL_USERS",
+  "MATRIX_HOME_ROOM",
+  "MATRIX_HOME_ROOM_NAME",
+  "MATRIX_HOME_ROOM_THREAD_ID",
+  "MATTERMOST_ALLOWED_USERS",
+  "MATTERMOST_ALLOW_ALL_USERS",
+  "MATTERMOST_HOME_CHANNEL",
+  "MATTERMOST_HOME_CHANNEL_NAME",
+  "MATTERMOST_HOME_CHANNEL_THREAD_ID",
+  "NTFY_ALLOWED_USERS",
+  "NTFY_ALLOW_ALL_USERS",
+  "NTFY_HOME_CHANNEL",
+  "PHOTON_ALLOWED_USERS",
+  "PHOTON_ALLOW_ALL_USERS",
+  "PHOTON_HOME_CHANNEL",
+  "SIGNAL_ALLOWED_USERS",
+  "SIGNAL_ALLOW_ALL_USERS",
+  "SIGNAL_HOME_CHANNEL",
+  "SIGNAL_HOME_CHANNEL_NAME",
+  "SIGNAL_HOME_CHANNEL_THREAD_ID",
+  "SIMPLEX_ALLOWED_USERS",
+  "SIMPLEX_ALLOW_ALL_USERS",
+  "SIMPLEX_HOME_CHANNEL",
+  "SLACK_ALLOWED_USERS",
+  "SLACK_ALLOW_ALL_USERS",
+  "SLACK_HOME_CHANNEL",
+  "SMS_ALLOWED_USERS",
+  "SMS_ALLOW_ALL_USERS",
+  "SMS_HOME_CHANNEL",
+  "SMS_HOME_CHANNEL_NAME",
+  "SMS_HOME_CHANNEL_THREAD_ID",
+  "TEAMS_ALLOWED_USERS",
+  "TEAMS_ALLOW_ALL_USERS",
+  "TEAMS_HOME_CHANNEL",
+  "TELEGRAM_ALLOWED_USERS",
+  "TELEGRAM_ALLOW_ALL_USERS",
+  "TELEGRAM_HOME_CHANNEL",
+  "TELEGRAM_HOME_CHANNEL_NAME",
+  "TELEGRAM_HOME_CHANNEL_THREAD_ID",
+  "WHATSAPP_ALLOWED_USERS",
+  "WHATSAPP_ALLOW_ALL_USERS",
+  "WHATSAPP_CLOUD_ALLOWED_USERS",
+  "WHATSAPP_CLOUD_ALLOW_ALL_USERS",
+  "WHATSAPP_CLOUD_HOME_CHANNEL",
+  "WHATSAPP_CLOUD_HOME_CHANNEL_NAME",
+  "WHATSAPP_CLOUD_HOME_CHANNEL_THREAD_ID",
+  "WHATSAPP_HOME_CHANNEL",
+  "WHATSAPP_HOME_CHANNEL_NAME",
+  "WHATSAPP_HOME_CHANNEL_THREAD_ID"
+ ],
+ "policy_markers": [
+  "_ALLOWED_USERS",
+  "_ALLOW_ALL_USERS",
+  "_ALLOWED_CHATS",
+  "_HOME_CHANNEL",
+  "_HOME_ADDRESS"
+ ],
+ "shared": {
+  "email": [
+   "EMAIL_"
+  ],
+  "homeassistant": [
+   "HASS_"
+  ],
+  "sms": [
+   "TWILIO_"
+  ]
+ },
+ "enable_credentials": {
+  "email": [
+   "EMAIL_ADDRESS",
+   "EMAIL_IMAP_HOST",
+   "EMAIL_PASSWORD",
+   "EMAIL_SMTP_HOST"
+  ],
+  "homeassistant": [
+   "HASS_TOKEN"
+  ],
+  "sms": [
+   "TWILIO_ACCOUNT_SID"
+  ]
+ },
+ "gateway_policy_id": "gateway",
+ "gateway_owner_keys": [
+  "multiplex_profiles",
+  "profile_routes"
+ ]
+}
