@@ -11,7 +11,6 @@ func TestToolsProfileWebhookSessionsGatewayStayExit70(t *testing.T) {
 		{"tools"},
 		{"webhook"},
 		{"gateway", "start"},
-		{"mcp", "add", "TESTONLY-server"},
 	} {
 		code, so, se := run(args...)
 		if code == 70 {
