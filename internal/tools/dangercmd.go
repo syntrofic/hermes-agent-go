@@ -773,3 +773,66 @@ func scanDangerous(command string) string {
 	}
 	return ""
 }
+
+// Official-aligned dangerous patterns for tui shell.exec (descriptions match
+// approval.detection.patterns). Order matters: first match wins. Keep regexes
+// linear-time — no open-ended .* before alternations.
+var (
+	shellDangerousRes = []*regexp.Regexp{
+		regexp.MustCompile(`(?i)\brm\s+(-[^\s]*\s+)*/`),
+		regexp.MustCompile(`(?i)\b(curl|wget|fetch)\b[^;\n|]*\|\s*(ba|da|z)?sh\b`),
+		regexp.MustCompile(`(?i)\bchmod\s+(-[^\s]*\s+)*(777|666|o\+[rwx]*w|a\+[rwx]*w)\b`),
+		regexp.MustCompile(`(?i)(^|[\s;|&(){}])sudo\b`),
+		regexp.MustCompile(`(?i)(^|[\s;|&(){}])doas\b`),
+		regexp.MustCompile(`(?i)\b(curl|wget|fetch)\b[^;\n|]*\|\s*python`),
+		regexp.MustCompile(`(?i)\bchown\s+-R\s+root\b`),
+		regexp.MustCompile(`(?i)authorized_keys`),
+		regexp.MustCompile(`(?i)>\s*/etc/`),
+		regexp.MustCompile(`(?i)iptables\s+-F\b|ufw\s+disable|setenforce\s+0`),
+		regexp.MustCompile(`(?i)\bkill\s+(-9\s+)?1\b`),
+		regexp.MustCompile(`(?i)docker\s+[^\n]*--privileged`),
+		regexp.MustCompile(`(?i)\beval\s+[^\n]*base64`),
+		regexp.MustCompile(`(?i)\b(curl|wget)\b[^;\n|]*\|\s*sudo\b`),
+		regexp.MustCompile(`(?i)\b(visudo|passwd)\b`),
+		regexp.MustCompile(`(?i)\btee\s+(-a\s+)?(/etc/|~/\.ssh/)`),
+	}
+	shellDangerousDesc = []string{
+		"delete in root path",
+		"pipe remote content to shell",
+		"world/other-writable permissions",
+		"sudo",
+		"doas",
+		"download piped to an interpreter",
+		"recursive chown to root",
+		"write involving authorized_keys",
+		"redirect into /etc",
+		"firewall / SELinux disable",
+		"kill PID 1",
+		"privileged docker",
+		"eval of decoded payload",
+		"curl piped to sudo",
+		"passwd/visudo",
+		"tee into a protected path",
+	}
+)
+
+func scanShellDangerous(command string) string {
+	for i, re := range shellDangerousRes {
+		if re.MatchString(command) {
+			return shellDangerousDesc[i]
+		}
+	}
+	return ""
+}
+
+// DetectShellCommand is the official detect_hardline_command + detect_dangerous_command
+// pair used by tui shell.exec (hardline wins; dangerous descriptions match patterns.py).
+func DetectShellCommand(command string) (hardline, dangerous bool, desc string) {
+	if d := scanHardline(command); d != "" {
+		return true, true, d
+	}
+	if d := scanShellDangerous(command); d != "" {
+		return false, true, d
+	}
+	return false, false, ""
+}
