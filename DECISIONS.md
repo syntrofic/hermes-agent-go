@@ -239,6 +239,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D229 | P14t (informal long-tail) ports hook-timeout skip selection + skill-name / inject_message warning typography (fixture state only; no worker threads / no register / no inject). |
 | D230 | P14u (informal long-tail) ports **`HookCallIdentity`** / timeout-use gate + hook-failure dedupe key/warnings + automation-blueprint reject typography (no workers / no register). |
 | D231 | P14v (informal long-tail) ports system-prompt section id/format/budget selection + **`StreamHoldingHook`** / HoldsStreamFromRegistrations (fixture only; no register / no manager). |
+| D232 | P14w (informal long-tail) ports **`AdmitPromptSectionText`** skip typography + event emit admission / depth+pending drop warnings (no callable exec / no dispatch). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -584,3 +585,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - No section register, no live manager, no prompt injection into sessions.
 - Evidence: `TestSystemPromptSectionIDAndFormat`,
   `TestSelectPromptSectionsBudgetAndStreamHold`.
+
+### D232 — P14w: prompt-section admit skips + event emit gates (2026-12-06)
+- Ported AdmitPromptSectionText (resolved value only — no callable exec) plus
+  raised/marker/max_chars/type skip typography.
+- Ported HermesEventNamespace, depth/pending caps + drop warnings,
+  ValidateEmitEventName (invalid / namespaced refuse), payload/subscribe
+  error typography. No event dispatch / worker queue.
+- Evidence: `TestAdmitPromptSectionTextSkips`, `TestValidateEmitEventAndCaps`.
