@@ -257,6 +257,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D247 | P15l (informal long-tail) ports **hook_callback_timeout** resolve/clamp + **VALID_MIDDLEWARE** / track-callback admit + suppression deadline helpers over fixtures (no invoke / no register / no workers). |
 | D248 | P15m (informal long-tail) ports **request-middleware result/trace shaping** over fixture returns + timeout bookkeeping edges (running/timeout/suppress/clear/cap warnings) without invoke_middleware / workers. |
 | D249 | P15n (informal long-tail) ports **execution-middleware next_call single-use gate** + failure-report surface typography (Middleware/Event/Hook) over fixtures (no invoke / no workers). |
+| D250 | P15o (informal long-tail) ports **has_middleware / has_hook** + middleware compose / **PlanDispatchEvent** empty-chain & event-bus drop gates over fixtures (no invoke / no queue worker). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -762,3 +763,12 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   surfaces; ClearHookFailuresReported. No invoke_middleware / no execution chain run.
 - Evidence: `TestExecutionNextCallSingleUseGate`, `TestMiddlewareFailureReportTypography`.
 - Next informal continues as **P15o** (not a formal PLAN stage).
+
+### D250 — P15o: has_middleware/has_hook + dispatch empty-chain gates (2026-12-06)
+- Ported HasMiddleware / HasHook / ShouldShortCircuitRequestMiddleware over
+  CallbackBag + safeWorker; ComposeMiddlewareInvokeResults; SafeWorker empty invoke.
+- Ported PlanDispatchEvent (depth/pending/queue-full/no-subscribers), 
+  SubscriberStillActive, MarkEventPendingDelta, generation mismatch helper.
+  No invoke_middleware / no event worker / no queue put.
+- Evidence: `TestHasMiddlewareHasHookAndCompose`, `TestPlanDispatchEventAndSubscriptionEdges`.
+- Next informal continues as **P15p** (not a formal PLAN stage).
