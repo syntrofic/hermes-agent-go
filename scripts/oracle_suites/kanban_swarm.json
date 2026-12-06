@@ -1,0 +1,30 @@
+{
+ "cases": [
+  {
+   "name": "swarm_create_and_errors",
+   "copy": {
+    "_schema.sql": "internal/kanban/schema.sql"
+   },
+   "setup": [
+    "python3 - <<'PY'\nimport pathlib, os\nroot = pathlib.Path(os.environ['HERMES_HOME'])\nroot.mkdir(parents=True, exist_ok=True)\n(root/'config.yaml').write_text('model:\\n  default: TESTONLY\\n')\nPY"
+   ],
+   "stderr": true,
+   "scrub": [
+    "t_[0-9a-f]{8}"
+   ],
+   "watch": [
+    "sql:kanban.db|SELECT title, status, assignee FROM tasks ORDER BY title, assignee, status",
+    "sql:kanban.db|SELECT status, COUNT(*) FROM tasks GROUP BY status ORDER BY status",
+    "sql:kanban.db|SELECT COUNT(*) FROM task_links",
+    "sql:kanban.db|SELECT COUNT(*) FROM task_comments WHERE body LIKE '[swarm:blackboard]%'"
+   ],
+   "steps": [
+    {"argv": ["kanban", "swarm", "Ship the feature", "--verifier", "rev", "--synthesizer", "synth"]},
+    {"argv": ["kanban", "swarm", "Ship it", "--worker", "bad", "--verifier", "rev", "--synthesizer", "synth"]},
+    {"argv": ["kanban", "swarm", "Build X", "--worker", "alice:Implement X", "--worker", "bob:Test X:pytest", "--verifier", "rev", "--synthesizer", "synth", "--created-by", "orch", "--json"]},
+    {"argv": ["kanban", "swarm", "Build X", "--worker", "alice:Implement X", "--verifier", "rev", "--synthesizer", "synth", "--created-by", "orch", "--idempotency-key", "TESTONLY-swarm-1"]},
+    {"argv": ["kanban", "swarm", "Build X again", "--worker", "alice:Implement X", "--verifier", "rev", "--synthesizer", "synth", "--created-by", "orch", "--idempotency-key", "TESTONLY-swarm-1", "--json"]}
+   ]
+  }
+ ]
+}
