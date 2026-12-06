@@ -1,0 +1,1135 @@
+[
+ {
+  "name": "archive_restore_prune",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\b[0-9a-f]{12}\\b",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills",
+   "skills/.archive",
+   "tree:skills/.archive"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: archived to <HOME>/.hermes/skills/.archive/beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: skill 'beta' not found\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "restore",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: restored to <HOME>/.hermes/skills/beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "restore",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: skill 'beta' not found in archive\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no archived skills\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: 1 skill(s) idle >= 30d:\n  gamma                                    idle 45d\n\n(dry run — no changes made)\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--days",
+     "10",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: 2 skill(s) idle >= 10d:\n  gamma                                    idle 45d\n  beta                                     idle 20d\n\n(dry run — no changes made)\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--days",
+     "10"
+    ],
+    "stdin": "no\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: 2 skill(s) idle >= 10d:\n  gamma                                    idle 45d\n  beta                                     idle 20d\n\nArchive 2 skill(s)? [y/N] curator: aborted\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--days",
+     "10"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: 2 skill(s) idle >= 10d:\n  gamma                                    idle 45d\n  beta                                     idle 20d\n\nArchive 2 skill(s)? [y/N] \ncurator: aborted\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [],
+     "tree:skills/.archive": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--days",
+     "10",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: 2 skill(s) idle >= 10d:\n  gamma                                    idle 45d\n  beta                                     idle 20d\n\ncurator: archived 2/2\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "beta\ngamma\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 1 total  (agent-created=1  bundled=0)\n  active     1\n  stale      0\n  archived   0\n\nunmanaged (no provenance marker): 2 total\n  pre-dates marker    1\n  foreground-created  1\n  never auto-staled or archived — `hermes curator adopt <name>` hands one over\n\nleast recently active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n\nleast active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id             when         actor    action       skill\n<SCRUB>   <SCRUB>agent    archive      beta\n<SCRUB>   <SCRUB>agent    archive      gamma\n<SCRUB>   <SCRUB>user     restore      beta\n<SCRUB>   <SCRUB>user     archive      beta\n\nRoll back a single mutation with `hermes curator rollback <id>`; whole-tree snapshots remain available via `hermes curator rollback --list`.\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger",
+     "--skill",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id             when         actor    action       skill\n<SCRUB>   <SCRUB>agent    archive      beta\n<SCRUB>   <SCRUB>user     restore      beta\n<SCRUB>   <SCRUB>user     archive      beta\n\nRoll back a single mutation with `hermes curator rollback <id>`; whole-tree snapshots remain available via `hermes curator rollback --list`.\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger",
+     "--limit",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id             when         actor    action       skill\n<SCRUB>   <SCRUB>agent    archive      beta\n\nRoll back a single mutation with `hermes curator rollback <id>`; whole-tree snapshots remain available via `hermes curator rollback --list`.\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "1",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no archived skills older than 1d.\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "skills/.archive": [
+      "beta",
+      "gamma"
+     ],
+     "tree:skills/.archive": [
+      [
+       "beta",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "beta/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n"
+      ],
+      [
+       "gamma",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "gamma/SKILL.md",
+       "f",
+       "0o644",
+       "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "purge_old_archives",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n",
+   "skills/.archive/oldie/SKILL.md": "---\nname: oldie\ndescription: test skill\n---\n\n# oldie\n\nBody of oldie.\n",
+   "skills/.archive/newer/SKILL.md": "---\nname: newer\ndescription: test skill\n---\n\n# newer\n\nBody of newer.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\b[0-9a-f]{12}\\b",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF",
+   "touch -d '40 days ago' skills/.archive/oldie",
+   "touch -d '2 days ago' skills/.archive/newer"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.archive"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "30",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Archived skills older than 30d:\n  oldie\n(dry run — nothing deleted)\n",
+    "files": {
+     "skills/.archive": [
+      "newer",
+      "oldie"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "30"
+    ],
+    "stdin": "n\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "Archived skills older than 30d:\n  oldie\nPermanently delete 1 archived skill(s)? [y/N] cancelled\n",
+    "files": {
+     "skills/.archive": [
+      "newer",
+      "oldie"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "30"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Archived skills older than 30d:\n  oldie\nPermanently delete 1 archived skill(s)? [y/N] \ncancelled\n",
+    "files": {
+     "skills/.archive": [
+      "newer",
+      "oldie"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "30",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Archived skills older than 30d:\n  oldie\ncurator: purged 1 archived skill(s). Ledger entries recorded.\n",
+    "files": {
+     "skills/.archive": [
+      "newer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "30",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no archived skills older than 30d.\n",
+    "files": {
+     "skills/.archive": [
+      "newer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "newer\n",
+    "files": {
+     "skills/.archive": [
+      "newer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id             when         actor    action       skill\n<SCRUB>   <SCRUB>user     purge        oldie\n\nRoll back a single mutation with `hermes curator rollback <id>`; whole-tree snapshots remain available via `hermes curator rollback --list`.\n",
+    "files": {
+     "skills/.archive": [
+      "newer"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "purge_ttl_config",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n",
+   "config.yaml": "curator:\n  archive_ttl_days: 5\n",
+   "skills/.archive/oldie/SKILL.md": "---\nname: oldie\ndescription: test skill\n---\n\n# oldie\n\nBody of oldie.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\b[0-9a-f]{12}\\b",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "touch -d '9 days ago' skills/.archive/oldie"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills/.archive"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Archived skills older than 5d:\n  oldie\n(dry run — nothing deleted)\n",
+    "files": {
+     "skills/.archive": [
+      "oldie"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: purge disabled (curator.archive_ttl_days is 0). Set the config key or pass --days N to purge archives older than N days.\n",
+    "files": {
+     "skills/.archive": [
+      "oldie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "ledger_rollback_entry",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\b[0-9a-f]{12}\\b",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills",
+   "tree:skills/devops"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "gamma"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: archived to <HOME>/.hermes/skills/.archive/gamma\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "tree:skills/devops": []
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id             when         actor    action       skill\n<SCRUB>   <SCRUB>user     archive      gamma\n\nRoll back a single mutation with `hermes curator rollback <id>`; whole-tree snapshots remain available via `hermes curator rollback --list`.\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ],
+     "tree:skills/devops": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "ledger_disabled",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n",
+   "config.yaml": "skills:\n  ledger: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "gamma"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: archived to <HOME>/.hermes/skills/.archive/gamma\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ledger is empty (or skills.ledger is disabled).\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "restore",
+     "gamma"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: restored to <HOME>/.hermes/skills/gamma\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "gamma",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger",
+     "--compact"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ledger compacted — 0 entries, 0.0 MB → 0.0 MB; 0 unreferenced blob(s) removed (0.0 MB)\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "gamma",
+      "legacy"
+     ]
+    }
+   }
+  ]
+ }
+]

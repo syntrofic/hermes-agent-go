@@ -1,0 +1,137 @@
+{
+ "cases": [
+  {
+   "name": "run_disabled",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "config.yaml": "curator:\n  enabled: false\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *",
+    "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+    "\\d{8}-\\d{6}(-\\d+)? *",
+    "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+    "\\b[0-9a-f]{12}\\b"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "run"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  },
+  {
+   "name": "run_prune_only",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *",
+    "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+    "\\d{8}-\\d{6}(-\\d+)? *",
+    "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+    "\\b[0-9a-f]{12}\\b"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "run",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger",
+      "--limit",
+      "5"
+     ]
+    }
+   ],
+   "watch": [
+    "skills",
+    "skills/.archive"
+   ]
+  },
+  {
+   "name": "run_consolidate_flag_no_candidates",
+   "files": {
+    "skills/onlybundled/SKILL.md": "---\nname: onlybundled\ndescription: test skill\n---\n\n# onlybundled\n\nBody of onlybundled.\n",
+    "config.yaml": "curator:\n  consolidate: false\n"
+   },
+   "setup": [
+    "mkdir -p skills && echo '{}' > skills/.usage.json"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *",
+    "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+    "\\d{8}-\\d{6}(-\\d+)? *",
+    "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+    "\\b[0-9a-f]{12}\\b"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "run",
+      "--consolidate",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "run",
+      "--consolidate"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  }
+ ]
+}

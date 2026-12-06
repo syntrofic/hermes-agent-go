@@ -1,0 +1,180 @@
+{
+ "cases": [
+  {
+   "name": "backup_manual",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *",
+    "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+    "\\d{8}-\\d{6}(-\\d+)? *",
+    "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+    "\\b[0-9a-f]{12}\\b"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "backup"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "backup",
+      "--reason",
+      "test-label"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--list"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "-y"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--id",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--list"
+     ]
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "backup_disabled",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "config.yaml": "curator:\n  backup:\n    enabled: false\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *",
+    "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+    "\\d{8}-\\d{6}(-\\d+)? *",
+    "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+    "\\b[0-9a-f]{12}\\b"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "backup"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--list"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  },
+  {
+   "name": "backup_rollback_roundtrip",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *",
+    "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+    "\\d{8}-\\d{6}(-\\d+)? *",
+    "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+    "\\b[0-9a-f]{12}\\b"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "backup",
+      "--reason",
+      "before-archive"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--list"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "skills",
+    "skills/.archive"
+   ]
+  }
+ ]
+}

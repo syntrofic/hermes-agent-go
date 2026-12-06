@@ -1,0 +1,447 @@
+{
+ "cases": [
+  {
+   "name": "empty_home",
+   "steps": [
+    {
+     "argv": [
+      "curator"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage",
+      "--json"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-unmanaged"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "pause"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "resume"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--list"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "--id",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "purge"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "3"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--days",
+      "0"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "--all-unmanaged"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "pin",
+      "ghost"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "lock",
+      "ghost"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "ghost"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "restore",
+      "ghost"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "rollback",
+      "deadbeef0000",
+      "-y"
+     ]
+    }
+   ],
+   "stderr": true,
+   "watch": [
+    "skills/.curator_state",
+    "skills"
+   ],
+   "scrub": [
+    "\\d+[smhd] ago *"
+   ]
+  },
+  {
+   "name": "seeded_reports",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage",
+      "--sort",
+      "name"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage",
+      "--sort",
+      "recent"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage",
+      "--provenance",
+      "agent"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "usage",
+      "--json",
+      "--sort",
+      "name"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-unmanaged"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  },
+  {
+   "name": "seeded_pin_lock",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "pin",
+      "alpha"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "pin",
+      "legacy"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "unpin",
+      "legacy"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "alpha"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "unpin",
+      "alpha"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "lock",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "lock",
+      "devops/gamma"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "unlock",
+      "gamma"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "unlock",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  },
+  {
+   "name": "seeded_adopt",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "legacy",
+      "--all-unmanaged"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "--all-unmanaged",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "--all-unmanaged"
+     ],
+     "stdin": "n\n"
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "--all-unmanaged"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "legacy"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "legacy"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "adopt",
+      "ghost",
+      "fresh"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-unmanaged"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+[
+ {
+  "name": "backup_manual",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *",
+   "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+   "\\d{8}-\\d{6}(-\\d+)? *",
+   "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+   "\\b[0-9a-f]{12}\\b"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "backup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: snapshot created at ~/.hermes/skills/.curator_backups/<SCRUB>\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "curator",
+     "backup",
+     "--reason",
+     "test-label"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: snapshot created at ~/.hermes/skills/.curator_backups/<SCRUB>\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id                        reason                                    skills      size\n────────────────────────────────────────────────────────────────────────────────────\n<SCRUB>test-label                                     3     <SCRUB>\n<SCRUB>manual                                         3     <SCRUB>\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Rollback target: <SCRUB>\n  reason:      test-label\n  created_at:  <SCRUB>\n  skill files: 3\n  cron jobs:   not in snapshot (no cron/jobs.json present)\n\nThis will replace the current ~/.hermes/skills/ tree (a safety snapshot of the current state is taken first so this is undoable). Cron jobs that still exist will have their skills/skill fields restored from the snapshot; all other cron fields are left alone.\ncurator: restored from snapshot <SCRUB>\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--id",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: no snapshot matching id 'nope'.\nAvailable:\nid                        reason                                    skills      size\n────────────────────────────────────────────────────────────────────────────────────\n<SCRUB>pre-rollback to <SCRUB>3     <SCRUB>\n<SCRUB>test-label                                     3     <SCRUB>\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id                        reason                                    skills      size\n────────────────────────────────────────────────────────────────────────────────────\n<SCRUB>pre-rollback to <SCRUB>3     <SCRUB>\n<SCRUB>test-label                                     3     <SCRUB>\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "backup_disabled",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "config.yaml": "curator:\n  backup:\n    enabled: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *",
+   "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+   "\\d{8}-\\d{6}(-\\d+)? *",
+   "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+   "\\b[0-9a-f]{12}\\b"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "backup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: backups are disabled via config (`curator.backup.enabled: false`); re-enable to snapshot\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No curator snapshots yet.\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "backup_rollback_roundtrip",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *",
+   "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}Z(-\\d{2})? *",
+   "\\d{8}-\\d{6}(-\\d+)? *",
+   "\\d+(\\.\\d+)?\\s*[KMGT]?B",
+   "\\b[0-9a-f]{12}\\b"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\":{\"created_by\":\"agent\",\"use_count\":5,\"last_used_at\":\"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\":{\"created_by\":\"agent\",\"use_count\":1,\"last_used_at\":\"$(date -u -d '40 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\":\"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\":{\"created_by\":\"agent\",\"use_count\":0,\"created_at\":\"$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills",
+   "skills/.archive"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "backup",
+     "--reason",
+     "before-archive"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: snapshot created at ~/.hermes/skills/.curator_backups/<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".curator_backups",
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ],
+     "skills/.archive": null
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: archived to <HOME>/.hermes/skills/.archive/beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_backups",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_backups",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "id                        reason                                    skills      size\n────────────────────────────────────────────────────────────────────────────────────\n<SCRUB>before-archive                                 3     <SCRUB>\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_backups",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Rollback target: <SCRUB>\n  reason:      before-archive\n  created_at:  <SCRUB>\n  skill files: 3\n  cron jobs:   not in snapshot (no cron/jobs.json present)\n\nThis will replace the current ~/.hermes/skills/ tree (a safety snapshot of the current state is taken first so this is undoable). Cron jobs that still exist will have their skills/skill fields restored from the snapshot; all other cron fields are left alone.\ncurator: restored from snapshot <SCRUB>\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_backups",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "beta\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_backups",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 3 total  (agent-created=3  bundled=0)\n  active     3\n  stale      0\n  archived   0\n\nleast recently active (top 5):\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n\nleast active (top 5):\n  gamma                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  5  use=  5  view=  0  patches=  0  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".archive",
+      ".curator_backups",
+      ".curator_ledger.jsonl",
+      ".locks",
+      ".usage.json",
+      "alpha",
+      "beta",
+      "gamma"
+     ],
+     "skills/.archive": [
+      "beta"
+     ]
+    }
+   }
+  ]
+ }
+]
