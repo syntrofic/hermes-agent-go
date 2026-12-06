@@ -1,0 +1,152 @@
+{
+ "cases": [
+  {
+   "name": "remove_unknown",
+   "stderr": false,
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "remove",
+      "nosuch"
+     ]
+    }
+   ],
+   "watch": [
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "install_then_remove",
+   "stderr": false,
+   "setup": [
+    "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+    "mkdir -p <TMP>/psrc",
+    "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+    "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+    "git -C <TMP>/psrc init -q",
+    "git -C <TMP>/psrc add -A",
+    "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+    "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "install",
+      "file://<TMP>/bareplug.git",
+      "--no-enable"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "remove",
+      "bareplug"
+     ]
+    }
+   ],
+   "watch": [
+    "plugins/.install-metadata.json",
+    "config.yaml"
+   ]
+  },
+  {
+   "name": "install_force_reinstall",
+   "stderr": false,
+   "setup": [
+    "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+    "mkdir -p <TMP>/psrc",
+    "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+    "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+    "git -C <TMP>/psrc init -q",
+    "git -C <TMP>/psrc add -A",
+    "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+    "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "install",
+      "file://<TMP>/bareplug.git",
+      "--no-enable"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "install",
+      "file://<TMP>/bareplug.git",
+      "--force",
+      "--no-enable"
+     ]
+    }
+   ],
+   "watch": [
+    "plugins/.install-metadata.json"
+   ]
+  },
+  {
+   "name": "adopt_self_cloned",
+   "stderr": false,
+   "setup": [
+    "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+    "mkdir -p <TMP>/psrc",
+    "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+    "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+    "git -C <TMP>/psrc init -q",
+    "git -C <TMP>/psrc add -A",
+    "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+    "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git",
+    "rm -rf <TMP>/u/.hermes/plugins/bareplug && git clone -q file://<TMP>/bareplug.git <TMP>/u/.hermes/plugins/bareplug"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "adopt",
+      "bareplug"
+     ]
+    }
+   ],
+   "watch": [
+    "plugins/.install-metadata.json"
+   ]
+  },
+  {
+   "name": "update_uptodate",
+   "stderr": false,
+   "setup": [
+    "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+    "mkdir -p <TMP>/psrc",
+    "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+    "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+    "git -C <TMP>/psrc init -q",
+    "git -C <TMP>/psrc add -A",
+    "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+    "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "plugins",
+      "install",
+      "file://<TMP>/bareplug.git",
+      "--no-enable"
+     ]
+    },
+    {
+     "argv": [
+      "plugins",
+      "update",
+      "bareplug"
+     ]
+    }
+   ],
+   "watch": [
+    "plugins/.install-metadata.json"
+   ]
+  }
+ ]
+}

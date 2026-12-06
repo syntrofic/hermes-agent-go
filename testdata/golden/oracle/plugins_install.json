@@ -1,0 +1,250 @@
+[
+  {
+    "name": "remove_unknown",
+    "files": {},
+    "sql": {},
+    "scrub": [],
+    "setup": [],
+    "copy": {},
+    "stderr": false,
+    "watch": [
+      "config.yaml"
+    ],
+    "steps": [
+      {
+        "argv": [
+          "plugins",
+          "remove",
+          "nosuch"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 1,
+        "stdout": "No plugin named 'nosuch'. Run `hermes plugins list` to see the exact names (nested plugins use their\nfull key, e.g. web/firecrawl). This command only works on downloaded plugins; bundled ones can only \nbe enabled or disabled. To add one: `hermes plugins install <owner/repo>`.\n",
+        "files": {
+          "config.yaml": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "install_then_remove",
+    "files": {},
+    "sql": {},
+    "scrub": [],
+    "setup": [
+      "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+      "mkdir -p <TMP>/psrc",
+      "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+      "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+      "git -C <TMP>/psrc init -q",
+      "git -C <TMP>/psrc add -A",
+      "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+      "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git"
+    ],
+    "copy": {},
+    "stderr": false,
+    "watch": [
+      "plugins/.install-metadata.json",
+      "config.yaml"
+    ],
+    "steps": [
+      {
+        "argv": [
+          "plugins",
+          "install",
+          "file://<TMP>/bareplug.git",
+          "--no-enable"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "Warning: custom (unreviewed) source — not from the Hermes catalog.\nWarning: Using insecure/local URL scheme. Consider using https:// or git@ for production installs.\nCloning file://<TMP>/bareplug.git...\n\n╭───────────────────── ✓ Installed ──────────────────────╮\n│ Plugin installed: file://<TMP>/bareplug.git │\n│ Location: <HOME>/.hermes/plugins/bareplug  │\n╰────────────────────────────────────────────────────────╯\n\nPlugin installed but not enabled. Run `hermes plugins enable bareplug` to activate.\n\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{\n  \"bareplug\": {\n    \"pinned\": false,\n    \"revision\": \"2fb55f07a0fd9030e9c019bead14d5ff291bdea2\",\n    \"source\": \"file://<TMP>/bareplug.git\"\n  }\n}\n",
+            "mode": "0o644"
+          },
+          "config.yaml": null
+        }
+      },
+      {
+        "argv": [
+          "plugins",
+          "remove",
+          "bareplug"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "\n✗ Plugin bareplug removed from <HOME>/.hermes/plugins\n\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{}\n",
+            "mode": "0o600"
+          },
+          "config.yaml": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "install_force_reinstall",
+    "files": {},
+    "sql": {},
+    "scrub": [],
+    "setup": [
+      "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+      "mkdir -p <TMP>/psrc",
+      "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+      "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+      "git -C <TMP>/psrc init -q",
+      "git -C <TMP>/psrc add -A",
+      "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+      "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git"
+    ],
+    "copy": {},
+    "stderr": false,
+    "watch": [
+      "plugins/.install-metadata.json"
+    ],
+    "steps": [
+      {
+        "argv": [
+          "plugins",
+          "install",
+          "file://<TMP>/bareplug.git",
+          "--no-enable"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "Warning: custom (unreviewed) source — not from the Hermes catalog.\nWarning: Using insecure/local URL scheme. Consider using https:// or git@ for production installs.\nCloning file://<TMP>/bareplug.git...\n\n╭───────────────────── ✓ Installed ──────────────────────╮\n│ Plugin installed: file://<TMP>/bareplug.git │\n│ Location: <HOME>/.hermes/plugins/bareplug  │\n╰────────────────────────────────────────────────────────╯\n\nPlugin installed but not enabled. Run `hermes plugins enable bareplug` to activate.\n\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{\n  \"bareplug\": {\n    \"pinned\": false,\n    \"revision\": \"2fb55f07a0fd9030e9c019bead14d5ff291bdea2\",\n    \"source\": \"file://<TMP>/bareplug.git\"\n  }\n}\n",
+            "mode": "0o644"
+          }
+        }
+      },
+      {
+        "argv": [
+          "plugins",
+          "install",
+          "file://<TMP>/bareplug.git",
+          "--force",
+          "--no-enable"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "Warning: custom (unreviewed) source — not from the Hermes catalog.\nWarning: Using insecure/local URL scheme. Consider using https:// or git@ for production installs.\nCloning file://<TMP>/bareplug.git...\n\n╭───────────────────── ✓ Installed ──────────────────────╮\n│ Plugin installed: file://<TMP>/bareplug.git │\n│ Location: <HOME>/.hermes/plugins/bareplug  │\n╰────────────────────────────────────────────────────────╯\n\nPlugin installed but not enabled. Run `hermes plugins enable bareplug` to activate.\n\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{\n  \"bareplug\": {\n    \"pinned\": false,\n    \"revision\": \"2fb55f07a0fd9030e9c019bead14d5ff291bdea2\",\n    \"source\": \"file://<TMP>/bareplug.git\"\n  }\n}\n",
+            "mode": "0o600"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "adopt_self_cloned",
+    "files": {},
+    "sql": {},
+    "scrub": [],
+    "setup": [
+      "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+      "mkdir -p <TMP>/psrc",
+      "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+      "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+      "git -C <TMP>/psrc init -q",
+      "git -C <TMP>/psrc add -A",
+      "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+      "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git",
+      "rm -rf <TMP>/u/.hermes/plugins/bareplug && git clone -q file://<TMP>/bareplug.git <TMP>/u/.hermes/plugins/bareplug"
+    ],
+    "copy": {},
+    "stderr": false,
+    "watch": [
+      "plugins/.install-metadata.json"
+    ],
+    "steps": [
+      {
+        "argv": [
+          "plugins",
+          "adopt",
+          "bareplug"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "✓ Adopted bareplug (source: file://<TMP>/bareplug.git, revision: 2fb55f07a0fd). It is now\na tracked git install.\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{\n  \"bareplug\": {\n    \"pinned\": false,\n    \"revision\": \"2fb55f07a0fd9030e9c019bead14d5ff291bdea2\",\n    \"source\": \"file://<TMP>/bareplug.git\"\n  }\n}\n",
+            "mode": "0o644"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "update_uptodate",
+    "files": {},
+    "sql": {},
+    "scrub": [],
+    "setup": [
+      "rm -rf <TMP>/psrc <TMP>/bareplug.git",
+      "mkdir -p <TMP>/psrc",
+      "printf '%s\\n' 'name: bareplug' 'version: 0.1.0' 'description: TESTONLY bareplug' > <TMP>/psrc/plugin.yaml",
+      "printf '%s\\n' 'def register(ctx):' '    pass' > <TMP>/psrc/__init__.py",
+      "git -C <TMP>/psrc init -q",
+      "git -C <TMP>/psrc add -A",
+      "GIT_AUTHOR_DATE=2020-01-01T00:00:00Z GIT_COMMITTER_DATE=2020-01-01T00:00:00Z GIT_AUTHOR_NAME=TESTONLY GIT_AUTHOR_EMAIL=TESTONLY@example.invalid GIT_COMMITTER_NAME=TESTONLY GIT_COMMITTER_EMAIL=TESTONLY@example.invalid git -C <TMP>/psrc commit -q -m 'TESTONLY init'",
+      "git clone -q --bare <TMP>/psrc <TMP>/bareplug.git"
+    ],
+    "copy": {},
+    "stderr": false,
+    "watch": [
+      "plugins/.install-metadata.json"
+    ],
+    "steps": [
+      {
+        "argv": [
+          "plugins",
+          "install",
+          "file://<TMP>/bareplug.git",
+          "--no-enable"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "Warning: custom (unreviewed) source — not from the Hermes catalog.\nWarning: Using insecure/local URL scheme. Consider using https:// or git@ for production installs.\nCloning file://<TMP>/bareplug.git...\n\n╭───────────────────── ✓ Installed ──────────────────────╮\n│ Plugin installed: file://<TMP>/bareplug.git │\n│ Location: <HOME>/.hermes/plugins/bareplug  │\n╰────────────────────────────────────────────────────────╯\n\nPlugin installed but not enabled. Run `hermes plugins enable bareplug` to activate.\n\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{\n  \"bareplug\": {\n    \"pinned\": false,\n    \"revision\": \"2fb55f07a0fd9030e9c019bead14d5ff291bdea2\",\n    \"source\": \"file://<TMP>/bareplug.git\"\n  }\n}\n",
+            "mode": "0o644"
+          }
+        }
+      },
+      {
+        "argv": [
+          "plugins",
+          "update",
+          "bareplug"
+        ],
+        "stdin": "",
+        "env": {},
+        "exit": 0,
+        "stdout": "Updating bareplug...\n✓ Plugin bareplug is already up to date.\n",
+        "files": {
+          "plugins/.install-metadata.json": {
+            "text": "{\n  \"bareplug\": {\n    \"pinned\": false,\n    \"revision\": \"2fb55f07a0fd9030e9c019bead14d5ff291bdea2\",\n    \"source\": \"file://<TMP>/bareplug.git\"\n  }\n}\n",
+            "mode": "0o600"
+          }
+        }
+      }
+    ]
+  }
+]
