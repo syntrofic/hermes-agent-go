@@ -89,9 +89,9 @@ func resolveNous(ctx context.Context, store *Store, state *pyval.Map, opt Runtim
 		if rt == "" {
 			return RuntimeCreds{}, NewAuthError("Nous refresh token missing.", "nous", "nous_refresh_token_missing", true)
 		}
-		tokenURL := firstNonEmpty(opt.TokenURL, strOf(state.M["token_url"]), strings.TrimRight(strOf(state.M["portal_base_url"]), "/")+"/oauth/token")
+		tokenURL := firstNonEmpty(opt.TokenURL, strOf(state.M["token_url"]), strings.TrimRight(strOf(state.M["portal_base_url"]), "/")+"/api/oauth/token")
 		if tokenURL == "" || tokenURL == "/oauth/token" {
-			tokenURL = firstNonEmpty(opt.TokenURL, DefaultNousPortalURL+"/oauth/token")
+			tokenURL = firstNonEmpty(opt.TokenURL, DefaultNousPortalURL+"/api/oauth/token")
 		}
 		ref, err := RefreshForm(ctx, FormRefreshOpts{
 			TokenURL: tokenURL, RefreshToken: rt, ClientID: strOf(state.M["client_id"]),
@@ -249,7 +249,11 @@ func needsRefresh(expiresAt any, skew int, now time.Time) bool {
 	if expiresAt == nil || strOf(expiresAt) == "" {
 		return false // managed / unknown expiry: use as-is
 	}
-	return IsExpiring(expiresAt, skew)
+	epoch, ok := ParseISOTimestamp(expiresAt)
+	if !ok {
+		return true
+	}
+	return epoch <= float64(now.Unix())+float64(skew)
 }
 
 func lastRefreshStale(last any, skew int, now time.Time) bool {

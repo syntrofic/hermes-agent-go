@@ -29,6 +29,7 @@ const (
 	MinimaxOAuthRefreshSkewSeconds  = 60
 
 	DefaultNousInferenceURL = "https://inference-api.nousresearch.com/v1"
+	DefaultNousClientID     = "hermes-cli"
 )
 
 // AnthropicOAuthTokenURLs is official _OAUTH_TOKEN_URLS (live first, console fallback).
@@ -36,3 +37,4 @@ var AnthropicOAuthTokenURLs = []string{
 	"https://platform.claude.com/v1/oauth/token",
 	"https://console.anthropic.com/v1/oauth/token",
 }
+
