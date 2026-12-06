@@ -195,6 +195,8 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [x] `hermes kanban reclaim` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 - [x] `hermes kanban reassign` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 - [x] `hermes kanban archive` — D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
+- [x] `hermes kanban boards export` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
+- [x] `hermes kanban boards import` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
 - [x] `hermes kanban request-review` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 - [x] `hermes kanban request-changes` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
 - [x] `hermes kanban reopen-review` — D-02-007: testdata/golden/oracle/kanban_review.json (TestKanbanReviewMatchOfficial)
@@ -207,8 +209,6 @@ Official: `hermes_cli/kanban.py`. Verify: `test_kanban_aux_affinity.py`, `test_k
 - [x] `hermes kanban context` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 - [x] `hermes kanban gc` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
 - [x] `hermes kanban repair` — D-02-009: testdata/golden/oracle/kanban_observe.json (TestKanbanObserveMatchOfficial)
-- [x] `hermes kanban boards export` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
-- [x] `hermes kanban boards import` — D-02-002: testdata/golden/oracle/kanban_transfer.json (TestKanbanTransferMatchOfficial)
 
 ### `hermes memory` (2 left of 5)
 Official: `hermes_cli/subcommands/memory.py`. Verify: `test_memory_dependency_admission.py`, `test_memory_provider_core_sentinels.py`, `test_memory_provider_migration.py`, `test_memory_provider_seams_hosted.py` (+4). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
