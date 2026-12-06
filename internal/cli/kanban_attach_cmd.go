@@ -145,12 +145,3 @@ func cmdKanbanAttachRm(c *Ctx) int {
 	return 0
 }
 
-func expandUserPath(p string) string {
-	if len(p) >= 2 && p[:2] == "~/" {
-		h, err := os.UserHomeDir()
-		if err == nil && h != "" {
-			return filepath.Join(h, p[2:])
-		}
-	}
-	return p
-}
