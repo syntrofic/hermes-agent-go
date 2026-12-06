@@ -11,6 +11,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/slash"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
@@ -157,6 +158,7 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 		env.YOLOLocked = true
 	}
 	fillSlashSessions(env)
+	fillSlashPlugins(env, cfg)
 	return env
 }
 
@@ -271,6 +273,46 @@ func isExplicitFalse(v any) bool {
 	default:
 		s := strings.ToLower(strings.TrimSpace(pyval.Str(v)))
 		return s == "0" || s == "false" || s == "no" || s == "off"
+	}
+}
+
+
+// fillSlashPlugins binds /plugins glance rows from already-used DiscoverAll
+// (same disk scan as `hermes plugins list`). No plugin manager / no apply.
+func fillSlashPlugins(env *slash.Env, cfg *pyval.Map) {
+	if env == nil {
+		return
+	}
+	homeDir := home.Dir()
+	root := plugins.UserPluginsDir(homeDir)
+	entries := plugins.DiscoverAll(homeDir)
+	enabled := plugins.NameSet(cfg, "plugins", "enabled")
+	disabled := plugins.NameSet(cfg, "plugins", "disabled")
+	active := plugins.ActiveNames(cfg)
+	env.BindPluginRows(entries, enabled, disabled, active, root, nil)
+	if cfg == nil {
+		return
+	}
+	if sec, ok := cfg.M["plugins"].(*pyval.Map); ok {
+		if v, ok := sec.Get("auto_apply"); ok {
+			env.PluginAutoApply = plugins.AutoApplyEnabled(v)
+		}
+		if v, ok := sec.Get("auto_update_check_hours"); ok {
+			env.PluginCheckHours = plugins.CheckIntervalHours(coerceScalar(v))
+		}
+	}
+}
+
+func coerceScalar(v any) any {
+	switch x := v.(type) {
+	case string, bool, float64, float32, int, int64, nil:
+		return x
+	default:
+		s := strings.TrimSpace(pyval.Str(v))
+		if s == "" || s == "None" || s == "null" {
+			return nil
+		}
+		return s
 	}
 }
 

@@ -47,6 +47,16 @@ func CheckIntervalHours(value any) float64 {
 			return 0
 		}
 		return float64(v)
+	case int64:
+		if v < 0 {
+			return 0
+		}
+		return float64(v)
+	case int32:
+		if v < 0 {
+			return 0
+		}
+		return float64(v)
 	case string:
 		f, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
 		if err != nil {

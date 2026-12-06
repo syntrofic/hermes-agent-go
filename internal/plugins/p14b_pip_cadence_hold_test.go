@@ -70,6 +70,9 @@ func TestCadenceFingerprintDueCached(t *testing.T) {
 	if CheckIntervalHours(nil) != 24 || CheckIntervalHours("12") != 12 || CheckIntervalHours(-3) != 0 {
 		t.Fatal("interval")
 	}
+	if CheckIntervalHours(int64(12)) != 12 {
+		t.Fatal("int64 interval")
+	}
 	if CheckIntervalHours("nope") != 24 {
 		t.Fatal("bad interval")
 	}

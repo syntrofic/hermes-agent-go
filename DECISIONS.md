@@ -227,6 +227,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D217 | P14h (informal long-tail) ports **/plugins slash list** glance typography (`FormatSlashPluginsList` / none-installed / row glyphs / bundled summary) over fixture rows + `SlashPluginsRoute`; capabilities grant/revoke refuse automation. No live discover_plugins / no enable. |
 | D218 | P14i (informal long-tail) wires **`SlashPluginsRoute` into slash `Dispatch`** as `/plugins` (`cmdPlugins`) over `Env.PluginRows` fixtures; update/auto-update on|off stay unimplemented leftover; auto-update status read works. No discover_plugins / no manager / no apply. |
 | D219 | P14j (informal long-tail) ports **`SlashPluginRowsFromEntries`** + **`Env.BindPluginRows`**: fill `/plugins` glance from already-discovered `Entry` slices + status sets + optional loaded-info map. No live manager; conversion only (callers may use existing DiscoverUser/All in tests). |
+| D220 | P14k (informal long-tail) wires **`fillSlashPlugins`** in CLI `buildSlashEnv`: `DiscoverAll` (same disk scan as `plugins list`) + `BindPluginRows` + auto_apply/check_hours from config; `CheckIntervalHours` accepts YAML `int64`. No manager / no apply. |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -463,3 +464,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   scan disk itself; tests supply entries from existing DiscoverUser.
 - Evidence: `p14j_slash_rows_from_entries_test.go` (1),
   `p14j_bind_plugin_rows_test.go` (1).
+
+### D220 — P14k: CLI slash Env binds DiscoverAll into /plugins (2026-12-06)
+- `buildSlashEnv` calls `fillSlashPlugins`: existing `DiscoverAll(home)` +
+  enabled/disabled/active from config → `Env.BindPluginRows`. Also reads
+  `plugins.auto_apply` / `auto_update_check_hours` for status typography.
+- Fixed `CheckIntervalHours` to accept YAML `int64`/`int32` (was falling
+  through to default 24).
+- Evidence: `TestOneshotPluginsSlashBindsDiscoverAll`; cadence int64 assert.
