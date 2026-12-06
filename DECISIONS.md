@@ -256,6 +256,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D246 | P15k (informal long-tail) ports **outbound register idempotence** key selection + delivery-record / queue-full / HTTP-class log shapes over fixtures (no manager wire / no HTTP send / no worker). |
 | D247 | P15l (informal long-tail) ports **hook_callback_timeout** resolve/clamp + **VALID_MIDDLEWARE** / track-callback admit + suppression deadline helpers over fixtures (no invoke / no register / no workers). |
 | D248 | P15m (informal long-tail) ports **request-middleware result/trace shaping** over fixture returns + timeout bookkeeping edges (running/timeout/suppress/clear/cap warnings) without invoke_middleware / workers. |
+| D249 | P15n (informal long-tail) ports **execution-middleware next_call single-use gate** + failure-report surface typography (Middleware/Event/Hook) over fixtures (no invoke / no workers). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -753,3 +754,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   AbandonedCount / SelectSkipWarning; MiddlewareNextCallTwiceError typography.
 - Evidence: `TestApplyRequestMiddlewareTraceShaping`, `TestHookTimeoutBookkeepingEdges`.
 - Next informal continues as **P15n** (not a formal PLAN stage).
+
+### D249 — P15n: execution next_call gate + failure-report surfaces (2026-12-06)
+- Ported ExecutionPayloadKey / TryNextCall (single-use + downstream error) /
+  ResolveExecutionCallbackException outcomes; EmptyMiddlewareChainMeansTerminal.
+- Ported DecideHookFailureReport / ReportHookFailureLines for Middleware/Event/Hook
+  surfaces; ClearHookFailuresReported. No invoke_middleware / no execution chain run.
+- Evidence: `TestExecutionNextCallSingleUseGate`, `TestMiddlewareFailureReportTypography`.
+- Next informal continues as **P15o** (not a formal PLAN stage).
