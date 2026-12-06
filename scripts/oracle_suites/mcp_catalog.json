@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "catalog_empty",
+      "setup": [
+        "mkdir -p <TMP>/u/optional-mcps"
+      ],
+      "steps": [
+        {"argv": ["mcp", "catalog"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}}
+      ],
+      "watch": []
+    },
+    {
+      "name": "catalog_lists_entry",
+      "setup": [
+        "mkdir -p <TMP>/u/optional-mcps/demo",
+        "printf '%s\\n' 'manifest_version: 1' 'name: demo' 'description: Demo MCP' 'source: https://example.test' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' > <TMP>/u/optional-mcps/demo/manifest.yaml"
+      ],
+      "steps": [
+        {"argv": ["mcp", "catalog"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}}
+      ],
+      "watch": []
+    },
+    {
+      "name": "install_unknown",
+      "setup": ["mkdir -p <TMP>/u/optional-mcps"],
+      "steps": [
+        {"argv": ["mcp", "install", "nosuch"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}}
+      ],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "install_success_excluded",
+      "setup": [
+        "mkdir -p <TMP>/u/optional-mcps/fast",
+        "printf '%s\\n' 'manifest_version: 1' 'name: fast' 'description: Fast install no probe' 'source: https://example.test/fast' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' 'tools:' '  default_excluded:' '    - noisy_*' > <TMP>/u/optional-mcps/fast/manifest.yaml"
+      ],
+      "steps": [
+        {"argv": ["mcp", "install", "fast"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}, "stdin": ""},
+        {"argv": ["mcp", "catalog"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}}
+      ],
+      "watch": ["config.yaml"]
+    },
+    {
+      "name": "picker_nontty",
+      "setup": [
+        "mkdir -p <TMP>/u/optional-mcps/demo",
+        "printf '%s\\n' 'manifest_version: 1' 'name: demo' 'description: Demo MCP' 'source: https://example.test' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' > <TMP>/u/optional-mcps/demo/manifest.yaml"
+      ],
+      "steps": [
+        {"argv": ["mcp", "picker"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}}
+      ],
+      "watch": []
+    },
+    {
+      "name": "bare_mcp_nontty_usage",
+      "setup": [
+        "mkdir -p <TMP>/u/optional-mcps/demo",
+        "printf '%s\\n' 'manifest_version: 1' 'name: demo' 'description: Demo MCP' 'source: https://example.test' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' > <TMP>/u/optional-mcps/demo/manifest.yaml"
+      ],
+      "steps": [
+        {"argv": ["mcp"], "env": {"HERMES_OPTIONAL_MCPS": "u/optional-mcps"}}
+      ],
+      "watch": []
+    },
+    {
+      "name": "install_missing_identifier",
+      "stderr": true,
+      "steps": [{"argv": ["mcp", "install"]}],
+      "watch": []
+    }
+  ]
+}

@@ -11,14 +11,14 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 |---|---:|---:|---:|
 | G0 | 36 | 6 | 42 |
 | G1 | 111 | 94 | 205 |
-| G2 | 73 | 41 | 114 |
+| G2 | 69 | 45 | 114 |
 | G3 | 73 | 5 | 78 |
 | G6 | 15 | 0 | 15 |
 | G4 | 134 | 14 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **495** | **160** | **655** |
+| **All** | **491** | **164** | **655** |
 
-CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **188**. CLI leaves that still exit 70: **257**.
+CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **192**. CLI leaves that still exit 70: **253**.
 
 Legend: `[ ]` still exit 70 / -32601 / not-implemented text. `[x]` real behavior plus automated parity tests.
 
@@ -472,19 +472,19 @@ Official: `hermes_cli/_parser.py`. Verify: —. Go: paths without a handler exit
 - [ ] `hermes lsp status`
 - [ ] `hermes lsp which`
 
-### `hermes mcp` (10 left of 10)
+### `hermes mcp` (6 left of 10)
 Official: `hermes_cli/subcommands/mcp.py`. Verify: `test_mcp_catalog.py`, `test_mcp_catalog_env_boundary.py`, `test_mcp_config.py`, `test_mcp_dashboard_oauth.py` (+7). Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.
 
-- [ ] `hermes mcp`
 - [ ] `hermes mcp add`
-- [ ] `hermes mcp catalog`
 - [ ] `hermes mcp configure`
-- [ ] `hermes mcp install`
 - [ ] `hermes mcp login`
-- [ ] `hermes mcp picker`
 - [ ] `hermes mcp reauth`
 - [ ] `hermes mcp remove`
 - [ ] `hermes mcp test`
+- [x] `hermes mcp` — D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial; bare → picker + usage)
+- [x] `hermes mcp catalog` — D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+- [x] `hermes mcp install` — D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+- [x] `hermes mcp picker` — D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
 
 ### `hermes pets` (9 left of 9)
 Official: `hermes_cli/subcommands/pets.py`, `hermes_cli/pets.py`. Verify: —. Go: paths without a handler exit 70 via `internal/cli/run.go` notImplemented.

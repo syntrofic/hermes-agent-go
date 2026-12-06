@@ -177,3 +177,7 @@ skills publish	D-04-109: offline/net + GitHub PR flow (HERMES_GITHUB_API_BASE mo
 skills search	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
 skills snapshot import	D-04-109: skills_hub_offline.json + skills_hub_net.json (taps-only / empty / import with skills)
 skills update	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
+mcp	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial; bare → picker + usage)
+mcp catalog	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+mcp install	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+mcp picker	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)

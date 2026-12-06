@@ -1,0 +1,250 @@
+[
+ {
+  "name": "catalog_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/optional-mcps"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "catalog"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 0,
+    "stdout": "\n  No MCPs in the catalog or configured.\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "catalog_lists_entry",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/optional-mcps/demo",
+   "printf '%s\\n' 'manifest_version: 1' 'name: demo' 'description: Demo MCP' 'source: https://example.test' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' > <TMP>/u/optional-mcps/demo/manifest.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "catalog"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 0,
+    "stdout": "\n  MCP Catalog + configured servers:\n\n  Name               Status                   Description\n  ------------------ ------------------------ -----------\n  demo               available                Demo MCP\n\n  Install: hermes mcp install <name>    Picker: hermes mcp\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "install_unknown",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/optional-mcps"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "install",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 1,
+    "stdout": "  ✗ 'nosuch' is not in the catalog. Run `hermes mcp catalog` to see available entries.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "install_success_excluded",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/optional-mcps/fast",
+   "printf '%s\\n' 'manifest_version: 1' 'name: fast' 'description: Fast install no probe' 'source: https://example.test/fast' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' 'tools:' '  default_excluded:' '    - noisy_*' > <TMP>/u/optional-mcps/fast/manifest.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "install",
+     "fast"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 0,
+    "stdout": "\n  Installing MCP 'fast'\n  Fast install no probe\n  Source: https://example.test/fast\n\n\n  Applied manifest exclude list (1 entries); everything else stays enabled. Edit mcp_servers.fast.tools.exclude in config.yaml or run `hermes mcp configure fast` to change.\n\n  ✓ Installed 'fast' (enabled). Start a new Hermes session to load its tools.\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "mcp_servers": {
+        "fast": {
+         "command": "/usr/bin/true",
+         "enabled": true,
+         "tools": {
+          "exclude": [
+           "noisy_*"
+          ]
+         }
+        }
+       }
+      },
+      "raw": "_config_version: 56\nmcp_servers:\n  fast:\n    command: /usr/bin/true\n    enabled: true\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n    tools:\n      exclude:\n        - noisy_*\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "mcp",
+     "catalog"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 0,
+    "stdout": "\n  MCP Catalog + configured servers:\n\n  Name               Status                   Description\n  ------------------ ------------------------ -----------\n  fast               enabled                  Fast install no probe\n\n  Install: hermes mcp install <name>    Picker: hermes mcp\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "mcp_servers": {
+        "fast": {
+         "command": "/usr/bin/true",
+         "enabled": true,
+         "tools": {
+          "exclude": [
+           "noisy_*"
+          ]
+         }
+        }
+       }
+      },
+      "raw": "_config_version: 56\nmcp_servers:\n  fast:\n    command: /usr/bin/true\n    enabled: true\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n    tools:\n      exclude:\n        - noisy_*\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "picker_nontty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/optional-mcps/demo",
+   "printf '%s\\n' 'manifest_version: 1' 'name: demo' 'description: Demo MCP' 'source: https://example.test' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' > <TMP>/u/optional-mcps/demo/manifest.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "picker"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 0,
+    "stdout": "\n  MCP Catalog + configured servers:\n\n  Name               Status                   Description\n  ------------------ ------------------------ -----------\n  demo               available                Demo MCP\n\n  Install: hermes mcp install <name>    Picker: hermes mcp\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "bare_mcp_nontty_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/u/optional-mcps/demo",
+   "printf '%s\\n' 'manifest_version: 1' 'name: demo' 'description: Demo MCP' 'source: https://example.test' 'transport:' '  type: stdio' '  command: /usr/bin/true' 'auth:' '  type: none' > <TMP>/u/optional-mcps/demo/manifest.yaml"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_OPTIONAL_MCPS": "u/optional-mcps"
+    },
+    "exit": 0,
+    "stdout": "\n  MCP Catalog + configured servers:\n\n  Name               Status                   Description\n  ------------------ ------------------------ -----------\n  demo               available                Demo MCP\n\n  Install: hermes mcp install <name>    Picker: hermes mcp\n\n  Commands:\n  hermes mcp                                    Open the catalog picker (default)\n  hermes mcp catalog                            List Nous-approved MCPs\n  hermes mcp install <name>                     Install a catalog MCP\n  hermes mcp add <name> --url <endpoint>        Add a custom MCP server\n  hermes mcp add <name> --command <cmd>         Add a stdio server\n  hermes mcp add <name> --preset <preset>       Add from a known preset\n  hermes mcp remove <name>                      Remove a server\n  hermes mcp list                               List configured servers\n  hermes mcp test <name>                        Test connection\n  hermes mcp configure <name>                   Toggle tools\n  hermes mcp login <name>                       Re-authenticate OAuth\n  hermes mcp reauth <name> | --all              Re-auth one or all OAuth servers\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "install_missing_identifier",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "install"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "usage: hermes mcp install [-h] identifier\nhermes mcp install: error: the following arguments are required: identifier\n"
+   }
+  ]
+ }
+]
