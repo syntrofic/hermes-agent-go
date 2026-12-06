@@ -274,6 +274,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D264 | P16c (informal long-tail) ports **PlanPluginUpdateLockAdmit** / **PlanUnattendedGate** + python_dependency_summary / serve-backend fail-closed codes (no lock write / no install). |
 | D265 | P16d (informal long-tail) ports **PlanClearPluginBytecode** + clone-timeout warning typography + missing-env prompt skip/save lines (no delete / no .env write / no TTY). |
 | D266 | P16e (informal long-tail) ports **PlanCopyExampleFiles** / **PlanDisplayAfterInstall** + provider-folder / outside-link refuse typography (no copy / no panel I/O). |
+| D267 | P16f (informal long-tail) ports **ManifestVersionError** / insecure clone warnings + **PlanOfferSettingsAfterInstall** brief skip (no editor / no clone). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -957,3 +958,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - Evidence: `TestPlanCopyExampleFiles`, `TestPlanDisplayAfterInstall`,
   `TestRefuseProviderPluginsFolder`, `TestPluginOutsideLinkAndSanitizeErrorLines`.
 - Next informal continues as **P16f** (not a formal PLAN stage).
+
+### D267 — P16f: manifest_version_error + insecure clone + settings offer skip (2026-12-06)
+- Ported ManifestVersionError / CheckManifestVersionError (requires_hermes + version ceiling),
+  IsInsecureCloneURL / InsecureCloneInstallWarning / InspectWarning / PlanInsecureCloneWarnings /
+  CloneProgressLine, PlanOfferSettingsAfterInstall (no-schema / brief-pointer / would_offer) /
+  PlanOfferSettingsAnswer (no editor). No clone / no TTY editor / no settings write.
+- Evidence: `TestManifestVersionError`, `TestInsecureCloneWarnings`, `TestPlanOfferSettingsAfterInstall`.
+- Next informal continues as **P16g** (not a formal PLAN stage).
