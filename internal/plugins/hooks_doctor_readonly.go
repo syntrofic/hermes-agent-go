@@ -220,28 +220,17 @@ func FormatHooksTestRunResult(r ShellHookSpawnDiag, parsed map[string]any) []str
 }
 
 // DefaultHookTestPayload returns a synthetic payload for hooks test/doctor smoke.
-// Only a small safe subset is inlined; unknown events get {"session_id":"test-session"}.
-// No disk read / no spawn. Path-like values use TESTONLY- prefixes in curated entries.
+// Explicit table covers official _DEFAULT_PAYLOADS events; others get {"session_id":"test-session"}.
+// No disk read / no spawn. Curator path-shaped values use TESTONLY- prefixes.
 func DefaultHookTestPayload(event string) map[string]any {
-	switch event {
-	case "pre_tool_call", "post_tool_call":
-		p := map[string]any{
-			"tool_name": "terminal", "args": map[string]any{"command": "echo hello"},
-			"session_id": "test-session", "task_id": "test-task", "tool_call_id": "test-call",
+	if p, ok := defaultHookTestPayloadTable()[event]; ok {
+		out := map[string]any{}
+		for k, v := range p {
+			out[k] = v
 		}
-		if event == "post_tool_call" {
-			p["result"] = `{"output": "hello"}`
-			p["duration_ms"] = 42
-		}
-		return p
-	case "pre_llm_call", "post_llm_call":
-		return map[string]any{"session_id": "test-session"}
-	default:
-		if IsValidHookName(event) {
-			return map[string]any{"session_id": "test-session"}
-		}
-		return map[string]any{"session_id": "test-session"}
+		return out
 	}
+	return map[string]any{"session_id": "test-session"}
 }
 
 // FilterShellHooksForTest filters specs by event and optional for-tool matcher (no spawn).

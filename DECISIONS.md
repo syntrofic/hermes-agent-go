@@ -250,6 +250,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D240 | P15e (informal long-tail) ports **outbound webhook** target parse / event filter / matcher share + payload/HMAC header helpers over fixtures (no HTTP send / no live env / secret asserted set-or-not only). |
 | D241 | P15f (informal long-tail) ports **safe-mode / skip registration gates** + hooks list typography helpers over fixtures + automates ``hermes hooks`` exit-70 (no register / no spawn / no send / no allowlist write). |
 | D242 | P15g (informal long-tail) ports **hooks doctor / test / revoke typography** over fixtures (mtime drift, smoke result lines, unknown-event) without spawn / FS / allowlist write; CLI stays exit 70. |
+| D243 | P15h (informal long-tail) expands **synthetic default-payload key coverage** (17 events; curator paths TESTONLY-) + remaining shell-hook **skip/evaluate log shapes** over fixtures (no spawn / no allowlist write / no path echo of secrets). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -693,3 +694,13 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - `hermes hooks` CLI remains exit 70 (no wiring that would spawn or write allowlist).
 - Evidence: `TestHooksDoctorTypography`, `TestHooksTestRevokeTypography`.
 - Next informal continues as **P15h** (not a formal PLAN stage).
+
+### D243 — P15h: default-payload keys + skip/evaluate log shapes (2026-12-06)
+- Expanded DefaultHookTestPayload to the official 17-event table; curator path-shaped
+  values use TESTONLY- prefixes (assert keys, not home paths). MergeHookTestPayload
+  for --for-tool / extra object. No spawn.
+- Ported not-allowlisted register/sync warnings, removal-suspended, unregistered /
+  auto-approved info, evaluate failed/timeout/exit/blocking + stdout-not-JSON clips,
+  outbound serialize-failed warning, skip-logged keys. Allowlist path via fixture home.
+- Evidence: `TestDefaultHookTestPayloadKeyCoverage`, `TestShellHookSkipAndEvaluateLogShapes`.
+- Next informal continues as **P15i** (not a formal PLAN stage).
