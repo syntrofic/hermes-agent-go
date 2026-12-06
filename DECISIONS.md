@@ -240,6 +240,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D230 | P14u (informal long-tail) ports **`HookCallIdentity`** / timeout-use gate + hook-failure dedupe key/warnings + automation-blueprint reject typography (no workers / no register). |
 | D231 | P14v (informal long-tail) ports system-prompt section id/format/budget selection + **`StreamHoldingHook`** / HoldsStreamFromRegistrations (fixture only; no register / no manager). |
 | D232 | P14w (informal long-tail) ports **`AdmitPromptSectionText`** skip typography + event emit admission / depth+pending drop warnings (no callable exec / no dispatch). |
+| D233 | P14x (informal long-tail) ports **`HookCallbackKwargs`** signature narrowing + subscribe/remove fixture helpers / telemetry setdefault / emit qualify (no live callables / no dispatch). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -593,3 +594,10 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
   ValidateEmitEventName (invalid / namespaced refuse), payload/subscribe
   error typography. No event dispatch / worker queue.
 - Evidence: `TestAdmitPromptSectionTextSkips`, `TestValidateEmitEventAndCaps`.
+
+### D233 — P14x: hook kwargs narrowing + subscribe helpers (2026-12-06)
+- Ported HookCallbackKwargs over fixture ParamSpec (VAR_KEYWORD / narrow /
+  un-introspectable); EnsureTelemetrySchemaVersion; PluginCommandAwaitTimeoutError.
+- Ported AppendEventSubscription / RemovePluginSubscriptions,
+  EventSubscriberMustBeCallable, QualifyPluginEvent. Fixture maps only.
+- Evidence: `TestHookCallbackKwargsNarrowing`, `TestTelemetryAndSubscriptions`.
