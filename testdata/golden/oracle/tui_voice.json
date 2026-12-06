@@ -1,0 +1,316 @@
+[
+ {
+  "name": "toggle_status_default",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "Audio capture: MISSING \\([^\\n]*\\)",
+   "Environment: Audio libraries not installed \\([^\\n]*\\)",
+   "this process is not running from the install's dependency environment \\([^)]*\\)",
+   "venv: not installed and lazy installs are disabled: \\[[^\\]]*\\][^\\n\\\"]*"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "voice.toggle"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": false,
+      "record_key": "ctrl+b",
+      "tts": false,
+      "available": false,
+      "audio_available": false,
+      "stt_available": false,
+      "details": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "status"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "enabled": false,
+      "record_key": "ctrl+b",
+      "tts": false,
+      "available": false,
+      "audio_available": false,
+      "stt_available": false,
+      "details": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "bogus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4013,
+      "message": "unknown voice action: bogus"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "toggle_on_off",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "Audio capture: MISSING \\([^\\n]*\\)",
+   "Environment: Audio libraries not installed \\([^\\n]*\\)",
+   "venv: not installed and lazy installs are disabled: \\[[^\\]]*\\][^\\n\\\"]*"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "on"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "enabled": true,
+      "record_key": "ctrl+b",
+      "tts": false,
+      "stop_hint": "Say \"stop\" to end the voice chat."
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "status"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "enabled": true,
+      "record_key": "ctrl+b",
+      "tts": false,
+      "available": false,
+      "audio_available": false,
+      "stt_available": false,
+      "details": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "tts"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "enabled": true,
+      "record_key": "ctrl+b",
+      "tts": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "off"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "enabled": false,
+      "record_key": "ctrl+b",
+      "tts": false,
+      "stop_hint": ""
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.toggle",
+     "params": {
+      "action": "tts"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4014,
+      "message": "enable voice mode first: /voice on"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "record_off",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "voice.record"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4015,
+      "message": "voice mode is off — enable with /voice on"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.record",
+     "params": {
+      "action": "start"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4015,
+      "message": "voice mode is off — enable with /voice on"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.record",
+     "params": {
+      "action": "stop"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "status": "stopped"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.record",
+     "params": {
+      "action": "bogus"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4019,
+      "message": "unknown voice action: bogus"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "tts_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "voice.tts"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4020,
+      "message": "text required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.tts",
+     "params": {
+      "text": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4020,
+      "message": "text required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "voice.tts",
+     "params": {
+      "text": "hi from TESTONLY oracle"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "status": "speaking"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
