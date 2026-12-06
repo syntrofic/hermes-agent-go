@@ -235,6 +235,7 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 | D225 | P14p (informal long-tail) ports **`RestoreMapping`** / **`RemoveNameIfUnowned`** + bare-module scope digest / `DirectoryModuleName` / `PolicyModuleName` (fixture claims only; no import/exec). |
 | D226 | P14q (informal long-tail) ports **`PublishStagedRegistrations`** / `SelectStagedForPublish` over fixture staged handles + **`MissingInitPyError`** / `RequireInitPy` typography (no import/exec/manager). |
 | D227 | P14r (informal long-tail) ports dual-kind **`DropFallbackHooks`** / ownership + targeted unload key/collect / reverse dispose (fixture maps only; no live manager). |
+| D228 | P14s (informal long-tail) ports **`ResolvePluginKey`** variants + unload-all **preledger tool-name** / persistent carryover selection (no registry deregister / no container clear). |
 
 ### D193 — P13j: capability grant/pending read helpers over fixture entries (2026-12-06)
 - Ported official `granted_capabilities` / `_legacy_gate_set` / `plugin_capability_granted` /
@@ -545,3 +546,11 @@ Decisions made autonomously (owner asleep; revisit any of them). Newest last.
 - No import/exec, no live manager unload of host registries.
 - Evidence: `TestDropFallbackHooksDisposesGroup`,
   `TestMemoryHookOwnedAndInertHandle`, `TestUnloadTargetKeysAndDisposeOrder`.
+
+### D228 — P14s: resolve_plugin_key + preledger unload-all selection (2026-12-06)
+- Ported ResolvePluginKey / ResolvePluginKeyFromLoaded (ManifestKey-based).
+- Ported LedgerToolNames, PreledgerToolNames, SelectPersistentCarryover,
+  WouldClearAfterUnloadAll (name list only), plus unload debug typography
+  for tools.registry unavailable / tool deregister failed.
+- Does not call tools.registry, platform_registry, or clear live containers.
+- Evidence: `TestResolvePluginKeyVariants`, `TestPreledgerToolNamesAndCarryover`.
