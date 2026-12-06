@@ -14,9 +14,9 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 | G2 | 114 | 0 | 114 |
 | G3 | 78 | 0 | 78 |
 | G6 | 15 | 0 | 15 |
-| G4 | 147 | 1 | 148 |
+| G4 | 146 | 2 | 148 |
 | G5 | 53 | 0 | 53 |
-| **All** | **600** | **54** | **654** |
+| **All** | **599** | **55** | **654** |
 
 CLI leaves with a real Go handler (incl. pre-D286 ones not listed here): **98**. CLI leaves that still exit 70: **347**.
 
@@ -761,7 +761,7 @@ Official: `acp_adapter/server.py`, `acp_adapter/session.py`. Verify: `tests/acp_
 - [ ] acp `session/set_mode`
 - [ ] acp `session/set_model`
 
-### TUI gateway methods beyond the handshake (141 of 145) (140 left of 141)
+### TUI gateway methods beyond the handshake (141 of 145) (139 left of 141)
 Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `internal/tuigateway/methods_*.go` registered via `Register` (D-08-001); `[ ]` still `-32601`.
 
 - [ ] tui `approval.pending`
@@ -830,7 +830,7 @@ Official: `tui_gateway/methods_*.py`. Verify: `tests/tui_gateway/`. Go: `interna
 - [ ] tui `onboarding.skip`
 - [ ] tui `onboarding.start`
 - [ ] tui `onboarding.state`
-- [ ] tui `paste.collapse`
+- [x] tui `paste.collapse` — D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
 - [ ] tui `pdf.attach`
 - [ ] tui `pet.cancel`
 - [ ] tui `plugins.catalog.lookup`
