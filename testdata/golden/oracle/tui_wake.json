@@ -1,0 +1,298 @@
+[
+ {
+  "name": "status_default",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "No module named '[^']+'"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "wake.status"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "listening": false,
+      "owned_by_caller": false,
+      "owner_surface": null,
+      "phrase": "hey hermes",
+      "provider": "openwakeword",
+      "configured_surface": "auto",
+      "input_device": {
+       "selector": null,
+       "error": "<SCRUB>"
+      },
+      "available": false,
+      "hint": "Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.",
+      "enabled": false,
+      "audio_silent": false,
+      "capture": "local",
+      "local_input_available": false,
+      "sample_rate": 16000,
+      "frame_length": 1280
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "wake.status",
+     "params": {
+      "surface": "tui"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "listening": false,
+      "owned_by_caller": false,
+      "owner_surface": null,
+      "phrase": "hey hermes",
+      "provider": "openwakeword",
+      "configured_surface": "auto",
+      "input_device": {
+       "selector": null,
+       "error": "<SCRUB>"
+      },
+      "available": false,
+      "hint": "Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.",
+      "enabled": false,
+      "audio_silent": false,
+      "capture": "local",
+      "local_input_available": false,
+      "sample_rate": 16000,
+      "frame_length": 1280
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "wake.status",
+     "params": {
+      "surface": "gui"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "listening": false,
+      "owned_by_caller": false,
+      "owner_surface": null,
+      "phrase": "hey hermes",
+      "provider": "openwakeword",
+      "configured_surface": "auto",
+      "input_device": {
+       "selector": null,
+       "error": "<SCRUB>"
+      },
+      "available": false,
+      "hint": "Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.",
+      "enabled": false,
+      "audio_silent": false,
+      "capture": "client",
+      "local_input_available": false,
+      "sample_rate": 16000,
+      "frame_length": 1280
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "status_extra",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "No module named '[^']+'"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "wake.status",
+     "params": {
+      "x": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for wake.status: x: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "stop_pause_resume",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "No module named '[^']+'"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "wake.stop"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "stopped": false,
+      "reason": "not_owner",
+      "disabled_persisted": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "wake.pause"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "paused": false,
+      "reason": "not_owner"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "wake.resume"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "resumed": false,
+      "reason": "not_owner"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "start_unavailable",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "No module named '[^']+'"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "wake.start",
+     "params": {
+      "surface": "tui"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "started": false,
+      "reason": "unavailable",
+      "hint": "Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.",
+      "capture": "local"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "wake.start",
+     "params": {
+      "surface": "tui",
+      "persist": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "started": false,
+      "reason": "unavailable",
+      "hint": "Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.",
+      "capture": "local"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "feed_bad",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "No module named '[^']+'"
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "wake.feed",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4001,
+      "message": "wake.feed requires base64 pcm"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "wake.feed",
+     "params": {
+      "pcm": "!!!not-b64!!!"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4001,
+      "message": "invalid base64 pcm: Incorrect padding"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
