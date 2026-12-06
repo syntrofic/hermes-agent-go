@@ -1,0 +1,33 @@
+{"cases": [
+ {"name": "no_cwd_empty_launch_dir", "requests": [{"method": "project.facts"}, {"method": "project.facts", "params": {"cwd": ""}}, {"method": "project.facts", "params": {"cwd": null, "profile": "x"}}]},
+ {"name": "full_js_python_make", "files": {
+   "<TMP>/w/p/package.json": "{\"name\":\"x\",\"scripts\":{\"build\":\"b\",\"test\":\"t\",\"lint\":\"l\",\"dev\":\"d\",\"fmt\":\"f\"}}",
+   "<TMP>/w/p/pnpm-lock.yaml": "", "<TMP>/w/p/uv.lock": "", "<TMP>/w/p/pyproject.toml": "[tool.pytest.ini_options]\n",
+   "<TMP>/w/p/Makefile": "test:\n\tgo test\nlint :\n\techo\nbuild::\n\techo\n  check:\n",
+   "<TMP>/w/p/AGENTS.md": "a", "<TMP>/w/p/.cursorrules": "c", "<TMP>/w/p/scripts/run_tests.sh": "", "<TMP>/w/p/go.mod": "module x\n", "<TMP>/w/p/Dockerfile": ""},
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/p"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/p/scripts"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/p/scripts/../scripts/"}}]},
+ {"name": "verify_truncation_and_dedupe", "files": {
+   "<TMP>/w/q/package.json": "{\"scripts\":{\"test\":1,\"tests\":1,\"lint\":1,\"typecheck\":1,\"check\":1,\"build\":1,\"fmt\":1,\"format\":1}}",
+   "<TMP>/w/q/bun.lockb": "", "<TMP>/w/q/bun.lock": "", "<TMP>/w/q/yarn.lock": "", "<TMP>/w/q/pytest.ini": "", "<TMP>/w/q/scripts/run_tests.sh": ""},
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/q"}}]},
+ {"name": "package_json_odd_scripts", "files": {
+   "<TMP>/w/s1/package.json": "{\"scripts\":\"test lint\"}", "<TMP>/w/s2/package.json": "{\"scripts\":[\"build\",\"x\"]}",
+   "<TMP>/w/s3/package.json": "{\"scripts\":5}", "<TMP>/w/s4/package.json": "not json", "<TMP>/w/s5/package.json": "[1,2]",
+   "<TMP>/w/s6/package.json": "\ufeff{\"scripts\":{\"check\":\"c\"}}", "<TMP>/w/s7/package.json": "{\"scripts\":null}", "<TMP>/w/s8/package.json": "{\"scripts\":0}"},
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/s1"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s2"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s3"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s4"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s5"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s6"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s7"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/s8"}}]},
+ {"name": "git_root_without_markers", "setup": ["mkdir -p <TMP>/w/g/sub/deep && git -C <TMP>/w/g init -q"],
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/g/sub/deep"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/g/missing/dir"}}]},
+ {"name": "git_root_beats_marker", "setup": ["mkdir -p <TMP>/w/r/inner && git -C <TMP>/w/r init -q && touch <TMP>/w/r/inner/Cargo.toml <TMP>/w/r/CLAUDE.md"],
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/r/inner"}}]},
+ {"name": "marker_depth_limit", "files": {"<TMP>/w/m/Makefile": "x\n"}, "setup": ["mkdir -p <TMP>/w/m/1/2/3/4/5/6 <TMP>/w/m/1/2/3/4/5/6/7"],
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/m/1/2/3/4/5/6"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/w/m/1/2/3/4/5/6/7"}}]},
+ {"name": "home_and_tmp_skipped", "files": {"<TMP>/u/Makefile": "test:\n", "<TMP>/Makefile": "test:\n"}, "setup": ["mkdir -p <TMP>/u/proj"],
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/u"}}, {"method": "project.facts", "params": {"cwd": "<TMP>/u/proj"}}, {"method": "project.facts", "params": {"cwd": "<TMP>"}}]},
+ {"name": "terminal_cwd_env", "env": {"TERMINAL_CWD": "<TMP>/w/t"}, "files": {"<TMP>/w/t/requirements.txt": ""},
+  "requests": [{"method": "project.facts"}, {"method": "project.facts", "params": {"cwd": "<TMP>/w"}}]},
+ {"name": "terminal_cwd_missing", "env": {"TERMINAL_CWD": "<TMP>/nope"}, "requests": [{"method": "project.facts"}]},
+ {"name": "symlinked_project", "files": {"<TMP>/w/real/setup.py": ""}, "setup": ["ln -s <TMP>/w/real <TMP>/w/link"],
+  "requests": [{"method": "project.facts", "params": {"cwd": "<TMP>/w/link"}}]},
+ {"name": "bad_params", "requests": [{"method": "project.facts", "params": {"cwd": 5}}, {"method": "project.facts", "params": {"cwd": ["a"]}}, {"method": "project.facts", "params": {"cwd": true}}, {"method": "project.facts", "params": {"zz": 1}}]},
+ {"name": "tilde_cwd", "files": {"<TMP>/u/code/x/composer.json": "{}"}, "requests": [{"method": "project.facts", "params": {"cwd": "~/code/x"}}]}
+]}

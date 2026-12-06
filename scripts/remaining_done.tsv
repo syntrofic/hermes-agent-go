@@ -49,6 +49,7 @@ profile export	D309: testdata/golden/oracle/profile_archive.json (TestProfileExp
 profile import	D309: testdata/golden/oracle/profile_archive.json (TestProfileExportImportMatchOfficial)
 tui system.battery	D-08-004: oracle/tui_system.json + oracle/tui_system_battery_sysfs.json (TestOracleTUISystem, TestOracleSystemBatterySysfs)
 tui paste.collapse	D-08-005: oracle/tui_paste.json (TestOracleTUIPaste, TestPasteCollapseWritesExactText)
+tui project.facts	D-08-006: oracle/tui_project.json (TestOracleTUIProject)
 kanban boards create	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 kanban boards rename	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
 kanban boards rm	D-02-001: testdata/golden/oracle/kanban_boards.json (TestKanbanBoardsMatchOfficial)
@@ -63,3 +64,5 @@ acp authenticate	D-07-001: TestAuthenticateWireTypography, TestDetectProviderAnd
 acp session/set_mode	D-07-002: TestSetModePersistsAndFallsBack, TestSetModeMissingSessionIsEmptySuccess, TestSetModeMissingParamsTypography
 acp session/cancel	D-07-004: TestCancelNotificationHasNoResponse, TestCancelWithRequestIdIsMethodNotFound (ACP 0.9.0 notification)
 partial profile export (full force-redaction pipeline)	D-00-001: testdata/golden/oracle/profile_archive_redact.json, testdata/golden/redact_corpus.json.gz (TestProfileExportRedactMatchOfficial, TestRedactCorpusMatchesOfficial)
+tui pet.cancel	D-08-007: oracle/tui_pet.json (TestOracleTUIPet, TestPetCancelMarksToken)
+tui request.answer	D-08-008: oracle/tui_request.json (TestOracleTUIRequest, TestRequestAnswerDeliversPending)

@@ -1,0 +1,167 @@
+[
+ {
+  "name": "cancel_token_and_empty",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": "abc"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": "abc"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": null
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": 0
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": "  x  "
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": "a",
+      "profile": "default"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "token": [
+       "t"
+      ]
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "pet.cancel",
+     "params": {
+      "extra": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for pet.cancel: extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]
