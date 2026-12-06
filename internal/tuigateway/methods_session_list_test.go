@@ -10,6 +10,7 @@ import (
 
 func TestOracleTUISessionList(t *testing.T) {
 	replayOracleTUISuite(t, "tui_session_list", func(t *testing.T, env oracleTUIEnv) {
+		resetLiveSessions()
 		if _, err := os.Stat(filepath.Join(env.HermesHome, "seed-sessions")); err != nil {
 			return
 		}
