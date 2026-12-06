@@ -1,0 +1,179 @@
+{
+ "cases": [
+  {
+   "name": "profiles_mixed",
+   "files": {
+    "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\n",
+    ".env": "DISCORD_BOT_TOKEN=TESTONLY-discord-shared\nOPENROUTER_API_KEY=TESTONLY-or\n",
+    "skills/a/SKILL.md": "---\nname: a\n---\n",
+    "skills/cat/b/SKILL.md": "---\nname: b\n---\n",
+    "skills/cat/b/references/SKILL.md": "nested support\n",
+    "skills/.git/SKILL.md": "x\n",
+    "profiles/coder/config.yaml": "model: gpt-4o\n",
+    "profiles/coder/profile.yaml": "display_name: Coder Bot\ndescription: writes code\n",
+    "profiles/coder/distribution.yaml": "name: acme-coder\nversion: 1.2.0\nsource: https://example.invalid/TESTONLY/coder.git\n",
+    "profiles/coder/.env": "DISCORD_BOT_TOKEN=TESTONLY-discord-shared\n",
+    "profiles/writer/SOUL.md": "You write.\n",
+    "profiles/writer/config.yaml": "model:\n  model: claude-x\nplatforms:\n  telegram:\n    token: TESTONLY-tg\n",
+    "profiles/ghost/logs/x.log": "",
+    "profiles/gone/config.yaml": "{}\n",
+    "profiles/.deleted/gone": "incomplete\n",
+    "profiles/fin/cache/x": "",
+    "profiles/.deleted/fin": "deleted\n",
+    "profiles/Upper/config.yaml": "{}\n",
+    "profiles/averyveryveryverylongprofilename-x/config.yaml": "model:\n  default: some/extremely-long-model-identifier-name-v2\n"
+   },
+   "setup": [
+    "mkdir -p ../.local/bin && printf '#!/bin/sh\\nexec hermes -p coder \"$@\"\\n' > ../.local/bin/coder && printf '#!/bin/sh\\nexec hermes -p writer \"$@\"\\n' > ../.local/bin/wr && printf '#!/bin/sh\\nexec hermes -p writer \"$@\"\\n' > ../.local/bin/writer && printf 'hermes -p coder' > ../.local/bin/tool.sh && printf '\\377\\376 hermes -p gone' > ../.local/bin/binary",
+    "printf 'platforms:\\n  telegram:\\n    token: TESTONLY-tg\\n' >> config.yaml"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "profile"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "writer"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "default"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "Coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "gone"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "coder"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "Writer"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "nope"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "gone"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "My Work"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "hermes"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "DEFAULT"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "use",
+      "default"
+     ]
+    }
+   ],
+   "watch": [
+    "active_profile",
+    "profiles"
+   ]
+  },
+  {
+   "name": "profiles_empty_home",
+   "steps": [
+    {
+     "argv": [
+      "profile"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "list"
+     ]
+    },
+    {
+     "argv": [
+      "profile",
+      "show",
+      "default"
+     ]
+    }
+   ],
+   "watch": [
+    "active_profile"
+   ]
+  }
+ ]
+}

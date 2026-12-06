@@ -34,3 +34,7 @@ checkpoints list	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsM
 checkpoints clear	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 checkpoints clear-legacy	D298: testdata/golden/oracle/checkpoints.json (TestCheckpointsMatchOfficial)
 checkpoints prune	D300: testdata/golden/oracle/checkpoints_prune.json (TestCheckpointsPruneMatchOfficial)
+profile	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
+profile list	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
+profile use	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
+profile show	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)

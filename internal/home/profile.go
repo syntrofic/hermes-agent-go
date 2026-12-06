@@ -175,3 +175,22 @@ func ReadActiveProfile(root string) string {
 func pyQuote(s string) string {
 	return "'" + strings.ReplaceAll(s, "'", `\'`) + "'"
 }
+
+// NamedProfileDeleteIncomplete is hermes_constants.named_profile_delete_incomplete.
+func NamedProfileDeleteIncomplete(dir string) bool {
+	st, err := os.Stat(dir)
+	if err != nil || !st.IsDir() {
+		return false
+	}
+	if _, err := os.Stat(tombstonePath(dir)); err != nil {
+		return false
+	}
+	if namedProfileHasIdentity(dir) {
+		return true
+	}
+	raw, err := os.ReadFile(tombstonePath(dir))
+	if err != nil {
+		return true
+	}
+	return strings.TrimSpace(string(raw)) != "deleted"
+}

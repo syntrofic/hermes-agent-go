@@ -1,0 +1,514 @@
+[
+ {
+  "name": "profiles_mixed",
+  "files": {
+   "config.yaml": "model:\n  default: anthropic/claude-sonnet-4\n  provider: openrouter\n",
+   ".env": "DISCORD_BOT_TOKEN=TESTONLY-discord-shared\nOPENROUTER_API_KEY=TESTONLY-or\n",
+   "skills/a/SKILL.md": "---\nname: a\n---\n",
+   "skills/cat/b/SKILL.md": "---\nname: b\n---\n",
+   "skills/cat/b/references/SKILL.md": "nested support\n",
+   "skills/.git/SKILL.md": "x\n",
+   "profiles/coder/config.yaml": "model: gpt-4o\n",
+   "profiles/coder/profile.yaml": "display_name: Coder Bot\ndescription: writes code\n",
+   "profiles/coder/distribution.yaml": "name: acme-coder\nversion: 1.2.0\nsource: https://example.invalid/TESTONLY/coder.git\n",
+   "profiles/coder/.env": "DISCORD_BOT_TOKEN=TESTONLY-discord-shared\n",
+   "profiles/writer/SOUL.md": "You write.\n",
+   "profiles/writer/config.yaml": "model:\n  model: claude-x\nplatforms:\n  telegram:\n    token: TESTONLY-tg\n",
+   "profiles/ghost/logs/x.log": "",
+   "profiles/gone/config.yaml": "{}\n",
+   "profiles/.deleted/gone": "incomplete\n",
+   "profiles/fin/cache/x": "",
+   "profiles/.deleted/fin": "deleted\n",
+   "profiles/Upper/config.yaml": "{}\n",
+   "profiles/averyveryveryverylongprofilename-x/config.yaml": "model:\n  default: some/extremely-long-model-identifier-name-v2\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p ../.local/bin && printf '#!/bin/sh\\nexec hermes -p coder \"$@\"\\n' > ../.local/bin/coder && printf '#!/bin/sh\\nexec hermes -p writer \"$@\"\\n' > ../.local/bin/wr && printf '#!/bin/sh\\nexec hermes -p writer \"$@\"\\n' > ../.local/bin/writer && printf 'hermes -p coder' > ../.local/bin/tool.sh && printf '\\377\\376 hermes -p gone' > ../.local/bin/binary",
+   "printf 'platforms:\\n  telegram:\\n    token: TESTONLY-tg\\n' >> config.yaml"
+  ],
+  "watch": [
+   "active_profile",
+   "profiles"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nActive profile: default\nPath:           ~/.hermes\nModel:          anthropic/claude-sonnet-4 (openrouter)\nGateway:        stopped\nSkills:         2 installed\n\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n Profile          Model                        Gateway      Alias        Distribution\n ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────\n ◆default         anthropic/claude-sonnet-4    stopped      —            —\n  averyveryveryverylongprofilename-x some/extremely-long-model-   stopped      —            —\n  Coder Bot (coder) gpt-4o                       stopped      coder        acme-coder@1.2.0\n  writer          claude-x                     stopped      wr           —\n  gone            —                            delete incomplete\n\nDeletion of profile 'gone' did not finish: <HOME>/.hermes/profiles/gone still holds its files. Finish it with `hermes profile delete gone`, or keep it with `hermes profile rename gone <new-name>`.\n\n⚠ Profile 'coder' shares its discord credential with default: the bot can only belong to one profile. Give 'coder' its own bot (hermes -p coder setup, or the dashboard Messaging page) or remove the token from 'coder'; a multiplexed gateway parks the duplicate and `hermes gateway migrate --multiplex` refuses until it is gone.\n⚠ Profile 'writer' shares its telegram credential with default: the bot can only belong to one profile. Give 'writer' its own bot (hermes -p writer setup, or the dashboard Messaging page) or remove the token from 'writer'; a multiplexed gateway parks the duplicate and `hermes gateway migrate --multiplex` refuses until it is gone.\n\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: Coder Bot (coder)\nPath:    <HOME>/.hermes/profiles/coder\nModel:   gpt-4o\nGateway: stopped\nSkills:  0\n.env:    exists\nSOUL.md: exists\nDistribution: acme-coder@1.2.0\nInstalled from: https://example.invalid/TESTONLY/coder.git\n  (run `hermes profile info coder` for full manifest)\nAlias:   coder → hermes -p coder  (<HOME>/.local/bin/coder)\n\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "writer"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: writer\nPath:    <HOME>/.hermes/profiles/writer\nModel:   claude-x\nGateway: stopped\nSkills:  0\n.env:    not configured\nSOUL.md: exists\nAlias:   wr → hermes -p writer  (<HOME>/.local/bin/wr)\n\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: default\nPath:    <HOME>/.hermes\nModel:   anthropic/claude-sonnet-4 (openrouter)\nGateway: stopped\nSkills:  2\n.env:    exists\nSOUL.md: exists\n\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "Coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: Coder Bot (Coder)\nPath:    <HOME>/.hermes/profiles/coder\nModel:   gpt-4o\nGateway: stopped\nSkills:  0\n.env:    exists\nSOUL.md: exists\nDistribution: acme-coder@1.2.0\nInstalled from: https://example.invalid/TESTONLY/coder.git\n  (run `hermes profile info Coder` for full manifest)\nAlias:   coder → hermes -p Coder  (<HOME>/.local/bin/coder)\n\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile 'nope' does not exist.\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile 'gone' does not exist.\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "coder"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Switched to: coder\n",
+    "files": {
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n Profile          Model                        Gateway      Alias        Distribution\n ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────\n  default         anthropic/claude-sonnet-4    stopped      —            —\n  averyveryveryverylongprofilename-x some/extremely-long-model-   stopped      —            —\n ◆Coder Bot (coder) gpt-4o                       stopped      coder        acme-coder@1.2.0\n  writer          claude-x                     stopped      wr           —\n  gone            —                            delete incomplete\n\nDeletion of profile 'gone' did not finish: <HOME>/.hermes/profiles/gone still holds its files. Finish it with `hermes profile delete gone`, or keep it with `hermes profile rename gone <new-name>`.\n\n⚠ Profile 'coder' shares its discord credential with default: the bot can only belong to one profile. Give 'coder' its own bot (hermes -p coder setup, or the dashboard Messaging page) or remove the token from 'coder'; a multiplexed gateway parks the duplicate and `hermes gateway migrate --multiplex` refuses until it is gone.\n⚠ Profile 'writer' shares its telegram credential with default: the bot can only belong to one profile. Give 'writer' its own bot (hermes -p writer setup, or the dashboard Messaging page) or remove the token from 'writer'; a multiplexed gateway parks the duplicate and `hermes gateway migrate --multiplex` refuses until it is gone.\n\n",
+    "files": {
+     "active_profile": {
+      "text": "coder\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "Writer"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Switched to: Writer\n",
+    "files": {
+     "active_profile": {
+      "text": "writer\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile 'nope' does not exist. Create it with: hermes profile create nope\n",
+    "files": {
+     "active_profile": {
+      "text": "writer\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Deletion of profile 'gone' did not finish: <HOME>/.hermes/profiles/gone still holds its files. Finish it with `hermes profile delete gone`, or keep it with `hermes profile rename gone <new-name>`.\n",
+    "files": {
+     "active_profile": {
+      "text": "writer\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "My Work"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'my work' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: my-work). Then run `hermes profile create my-work`.\n",
+    "files": {
+     "active_profile": {
+      "text": "writer\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "hermes"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile name 'hermes' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n",
+    "files": {
+     "active_profile": {
+      "text": "writer\n",
+      "mode": "0o644"
+     },
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "DEFAULT"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Switched to: DEFAULT\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "use",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Switched to: default (~/.hermes)\n",
+    "files": {
+     "active_profile": null,
+     "profiles": [
+      ".deleted",
+      "Upper",
+      "averyveryveryverylongprofilename-x",
+      "coder",
+      "fin",
+      "ghost",
+      "gone",
+      "writer"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "profiles_empty_home",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "watch": [
+   "active_profile"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "profile"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nActive profile: default\nPath:           ~/.hermes\nGateway:        stopped\nSkills:         0 installed\n\n",
+    "files": {
+     "active_profile": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n Profile          Model                        Gateway      Alias        Distribution\n ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────\n ◆default         —                            stopped      —            —\n\n",
+    "files": {
+     "active_profile": null
+    }
+   },
+   {
+    "argv": [
+     "profile",
+     "show",
+     "default"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\nProfile: default\nPath:    <HOME>/.hermes\nGateway: stopped\nSkills:  0\n.env:    not configured\nSOUL.md: exists\n\n",
+    "files": {
+     "active_profile": null
+    }
+   }
+  ]
+ }
+]

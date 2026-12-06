@@ -15,8 +15,10 @@ var Subdirs = []string{"cron", "sessions", "logs", "logs/curator", "memories", "
 // EnsureSkeleton is official ensure_hermes_home for an unmanaged home: the home and its
 // subdirectories (owner-only 0700) and a seeded SOUL.md when none exists.
 // Upgrading a legacy template SOUL.md in place is not ported (an existing file is kept).
-func EnsureSkeleton() error {
-	h := Dir()
+func EnsureSkeleton() error { return EnsureSkeletonAt(Dir()) }
+
+// EnsureSkeletonAt is ensure_hermes_home for an explicit home directory.
+func EnsureSkeletonAt(h string) error {
 	for _, d := range append([]string{""}, Subdirs...) {
 		p := filepath.Join(h, d)
 		if err := os.MkdirAll(p, 0o700); err != nil {
