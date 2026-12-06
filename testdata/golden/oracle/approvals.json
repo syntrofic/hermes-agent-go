@@ -1,0 +1,152 @@
+[
+ {
+  "name": "approvals_bare_and_test",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "approvals"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "usage: hermes approvals <subcommand>\n\nsubcommands:\n  suggest    Mine past approval decisions into a proposed\n             command_allowlist (dry by default; --apply N,M to merge)\n  test       Dry-run the approval verdict for a command without\n             executing it (exit 0 allow / 2 ask / 3 deny)\n\nRun `hermes approvals <subcommand> -h` for details.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Session database not found: <HOME>/.hermes/state.db\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "suggest",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Session database not found: <HOME>/.hermes/state.db\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "usage: hermes approvals test [--env-type TYPE] [--json] -- <command...>\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test",
+     "--",
+     "echo",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "command : echo hello\nenv-type: local\nverdict : allow  (exit 0)\ndetail  : no guard matched; would run without a prompt\nnormalized trace (variants the detectors evaluated):\n  - echo hello\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test",
+     "--json",
+     "--",
+     "echo",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"command\": \"echo hello\",\n  \"env_type\": \"local\",\n  \"verdict\": \"allow\",\n  \"exit_code\": 0,\n  \"rule\": null,\n  \"detail\": \"no guard matched; would run without a prompt\",\n  \"normalized_variants\": [\n    \"echo hello\"\n  ]\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test",
+     "--",
+     "rm",
+     "-rf",
+     "/"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 3,
+    "stdout": "command : rm -rf /\nenv-type: local\nverdict : hardline-deny  (exit 3)\nrule    : recursive delete of root filesystem\ndetail  : matches the hardline blocklist (never bypassable, blocked even under --yolo / approvals.mode=off)\nnormalized trace (variants the detectors evaluated):\n  - rm -rf /\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "approvals",
+     "test",
+     "--json",
+     "--",
+     "rm",
+     "-rf",
+     "/"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 3,
+    "stdout": "{\n  \"command\": \"rm -rf /\",\n  \"env_type\": \"local\",\n  \"verdict\": \"hardline-deny\",\n  \"exit_code\": 3,\n  \"rule\": \"recursive delete of root filesystem\",\n  \"detail\": \"matches the hardline blocklist (never bypassable, blocked even under --yolo / approvals.mode=off)\",\n  \"normalized_variants\": [\n    \"rm -rf /\"\n  ]\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ }
+]

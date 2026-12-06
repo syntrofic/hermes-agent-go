@@ -19,6 +19,13 @@ type commandVerdict struct {
 	Desc      string
 }
 
+// DetectCommand is the public hardline/dangerous classifier used by
+// `hermes approvals test` and the terminal guard.
+func DetectCommand(command string) CommandVerdict { return detectCommand(command) }
+
+// CommandVerdict is the exported form of commandVerdict.
+type CommandVerdict = commandVerdict
+
 func detectCommand(command string) commandVerdict {
 	if desc := scanHardline(command); desc != "" {
 		return commandVerdict{Hardline: true, Dangerous: true, Desc: desc}

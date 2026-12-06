@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "name": "approvals_bare_and_test",
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\n"
+      },
+      "stderr": true,
+      "watch": [],
+      "steps": [
+        { "argv": ["approvals"] },
+        { "argv": ["approvals", "suggest"] },
+        { "argv": ["approvals", "suggest", "--json"] },
+        { "argv": ["approvals", "test"] },
+        { "argv": ["approvals", "test", "--", "echo", "hello"] },
+        { "argv": ["approvals", "test", "--json", "--", "echo", "hello"] },
+        { "argv": ["approvals", "test", "--", "rm", "-rf", "/"] },
+        { "argv": ["approvals", "test", "--json", "--", "rm", "-rf", "/"] }
+      ]
+    }
+  ]
+}
