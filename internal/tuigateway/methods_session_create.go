@@ -31,6 +31,8 @@ type liveSession struct {
 	CreatedAt   float64
 	History     []any
 	Model       string
+	Hidden      bool
+	Archived    bool
 }
 
 var (
