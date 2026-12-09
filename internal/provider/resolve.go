@@ -405,7 +405,7 @@ func hostDerivedKey(baseURL string) string {
 }
 
 func decorate(rt Runtime) (Runtime, error) {
-	if rt.APIMode != "" && rt.APIMode != APIModeChat && rt.APIMode != APIModeAnthropic && rt.APIMode != APIModeResponses {
+	if rt.APIMode != "" && rt.APIMode != APIModeChat && rt.APIMode != APIModeAnthropic && rt.APIMode != APIModeResponses && rt.APIMode != APIModeBedrock {
 		rt.Code = CodeUnsupported
 		return rt, errf(CodeUnsupported, rt.Provider,
 			"%s: not implemented yet in hermes-agent-go (see PARITY.md)", rt.APIMode)
