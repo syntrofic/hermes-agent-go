@@ -167,3 +167,4 @@ tui onboarding.set_run	D-08-009
 tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
 tui shared_metrics.status	D-08-006: oracle/tui_shared_metrics.json (TestOracleTUISharedMetrics)
 tui shared_metrics.set	D-08-006: oracle/tui_shared_metrics.json (TestOracleTUISharedMetrics)
+tui config.set	D-07-006: oracle/tui_config_set.json (TestOracleTUIConfigSet); word/toggle setters + sessionless model 4001
