@@ -1,0 +1,27 @@
+{
+  "name": "video_generate",
+  "description": "Generate a video via FAL.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string"
+      },
+      "duration": {
+        "type": "integer"
+      },
+      "aspect_ratio": {
+        "type": "string"
+      },
+      "resolution": {
+        "type": "string"
+      },
+      "image_url": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
