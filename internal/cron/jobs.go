@@ -1,6 +1,7 @@
 package cron
 
 import (
+	"bytes"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
@@ -29,6 +30,8 @@ const (
 type File struct {
 	Jobs      []Job  `json:"jobs"`
 	UpdatedAt string `json:"updated_at"`
+	// Extra preserves unknown top-level jobs.json keys.
+	Extra map[string]json.RawMessage `json:"-"`
 }
 
 // Job is official create_job / jobs.json record shape (P8a subset).
@@ -71,6 +74,8 @@ type Job struct {
 	ManualRunRestoreAt     any `json:"manual_run_restore_at,omitempty"`
 	ManualRunPrompt        any `json:"manual_run_prompt,omitempty"`
 	CanonicalCompletions   any `json:"canonical_completions,omitempty"`
+	// Extra preserves unknown jobs.json keys across typed Load/Save.
+	Extra map[string]json.RawMessage `json:"-"`
 }
 
 // Repeat is official {"times": N|null, "completed": 0}. times null = forever.
@@ -149,7 +154,19 @@ func (s *Store) EnsureDirs() error {
 	return nil
 }
 
+// Load reads jobs.json under WithJobsLock (reentrant). Unknown job keys are
+// preserved on each Job.Extra so a later Save does not strip them.
 func (s *Store) Load() (File, error) {
+	var f File
+	err := s.WithJobsLock(func() error {
+		var err error
+		f, err = s.loadUnlocked()
+		return err
+	})
+	return f, err
+}
+
+func (s *Store) loadUnlocked() (File, error) {
 	if err := s.EnsureDirs(); err != nil {
 		return File{}, err
 	}
@@ -161,22 +178,97 @@ func (s *Store) Load() (File, error) {
 	if err != nil {
 		return File{}, err
 	}
-	var f File
-	if err := json.Unmarshal(raw, &f); err != nil {
-		return File{}, fmt.Errorf("corrupt jobs.json: %w", err)
+	raw = bytes.TrimPrefix(raw, []byte("\xef\xbb\xbf"))
+	var doc map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		// bare list repair
+		var list []json.RawMessage
+		if err2 := json.Unmarshal(raw, &list); err2 != nil {
+			return File{}, fmt.Errorf("corrupt jobs.json: %w", err)
+		}
+		jobs := make([]Job, 0, len(list))
+		for _, item := range list {
+			var j Job
+			if err := unmarshalJob(item, &j); err != nil {
+				continue
+			}
+			jobs = append(jobs, j)
+		}
+		return File{Jobs: jobs}, nil
 	}
-	if f.Jobs == nil {
-		f.Jobs = []Job{}
+	var jobs []Job
+	if jr, ok := doc["jobs"]; ok && string(jr) != "null" {
+		var items []json.RawMessage
+		if err := json.Unmarshal(jr, &items); err != nil {
+			return File{}, fmt.Errorf("corrupt jobs.json jobs: %w", err)
+		}
+		jobs = make([]Job, 0, len(items))
+		for _, item := range items {
+			var j Job
+			if err := unmarshalJob(item, &j); err != nil {
+				continue
+			}
+			jobs = append(jobs, j)
+		}
 	}
+	if jobs == nil {
+		jobs = []Job{}
+	}
+	f := File{Jobs: jobs}
+	if ua, ok := doc["updated_at"]; ok {
+		_ = json.Unmarshal(ua, &f.UpdatedAt)
+	}
+	// Preserve other top-level keys on File.Extra
+	extra := map[string]json.RawMessage{}
+	for k, v := range doc {
+		if k == "jobs" || k == "updated_at" {
+			continue
+		}
+		extra[k] = v
+	}
+	f.Extra = extra
 	return f, nil
 }
 
+// Save writes jobs.json under WithJobsLock (reentrant), merging Job.Extra and
+// File.Extra so unknown fields survive.
 func (s *Store) Save(f File) error {
+	return s.WithJobsLock(func() error {
+		return s.saveUnlocked(f)
+	})
+}
+
+func (s *Store) saveUnlocked(f File) error {
 	if err := s.EnsureDirs(); err != nil {
 		return err
 	}
 	f.UpdatedAt = formatISO(s.now().UTC())
-	raw, err := json.MarshalIndent(f, "", "  ")
+	jobsRaw := make([]json.RawMessage, 0, len(f.Jobs))
+	for _, j := range f.Jobs {
+		b, err := marshalJob(j)
+		if err != nil {
+			return err
+		}
+		jobsRaw = append(jobsRaw, b)
+	}
+	doc := map[string]json.RawMessage{}
+	for k, v := range f.Extra {
+		if k == "jobs" || k == "updated_at" {
+			continue
+		}
+		doc[k] = v
+	}
+	jb, err := json.Marshal(jobsRaw)
+	if err != nil {
+		return err
+	}
+	doc["jobs"] = jb
+	ua, err := json.Marshal(f.UpdatedAt)
+	if err != nil {
+		return err
+	}
+	doc["updated_at"] = ua
+	raw, err := json.MarshalIndent(doc, "", "  ")
 	if err != nil {
 		return err
 	}
