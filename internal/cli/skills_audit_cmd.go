@@ -20,7 +20,7 @@ func stdinIsTerminalReader() bool {
 	return term.IsTerminal(int(os.Stdin.Fd()))
 }
 
-// cmdSkillsConfig is official main_agent_cmds: TTY gate then curses UI (interactive not yet ported).
+// cmdSkillsConfig preserves the interactive-terminal gate before starting the checklist.
 func cmdSkillsConfig(c *Ctx) int {
 	if !stdinIsTerminalReader() {
 		fmt.Fprintf(c.Stderr, "Error: 'hermes skills config' requires an interactive terminal.\n"+
@@ -28,8 +28,7 @@ func cmdSkillsConfig(c *Ctx) int {
 			"Run it directly in your terminal instead.\n")
 		return 1
 	}
-	hubPrintError(c.Stdout, "skills config interactive UI is not implemented yet in hermes-agent-go")
-	return 70
+	return configureSkills(c, int(os.Stdin.Fd()))
 }
 
 // cmdSkillsAudit is official do_audit.
@@ -86,18 +85,7 @@ func init() { Register("skills check", skillsHandler(cmdSkillsCheck)) }
 func cmdSkillsCheck(c *Ctx) int {
 	w := c.Stdout
 	name := strArg(c, "name")
-	fetch := func(identifier, source string) (string, bool) {
-		for _, s := range skills.DefaultSources() {
-			if source != "" && s.SourceID() != source {
-				continue
-			}
-			if b := s.Fetch(identifier); b != nil {
-				return skills.BundleContentHash(b), true
-			}
-		}
-		return "", false
-	}
-	results := skills.CheckForSkillUpdates(name, fetch)
+	results := skills.CheckWithSources(name, skills.DefaultSources())
 	if len(results) == 0 {
 		hubPrint(w, "[dim]No hub-installed skills to check.[/]\n")
 		return 0

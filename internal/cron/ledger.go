@@ -237,8 +237,9 @@ func (s *Store) AckIncident(id string) (bool, error) {
 }
 
 // nowISO is hermes_time.now().isoformat(): aware local time with microseconds when non-zero.
-func (s *Store) nowISO() string {
-	t := s.now()
+func (s *Store) nowISO() string { return formatPreciseISO(s.now()) }
+
+func formatPreciseISO(t time.Time) string {
 	layout := "2006-01-02T15:04:05"
 	if t.Nanosecond()/1000 != 0 {
 		layout += ".000000"

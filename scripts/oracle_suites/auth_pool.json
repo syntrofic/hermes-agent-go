@@ -1,0 +1,288 @@
+{
+  "cases": [
+    {
+      "name": "manual_pool",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n",
+        "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"test-local\": [{\"id\": \"key01\", \"label\": \"Alpha\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_key01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null, \"metadata\": \"retained\"}, {\"id\": \"key02\", \"label\": \"Beta\", \"auth_type\": \"api_key\", \"priority\": 1, \"source\": \"manual\", \"access_token\": \"TESTONLY_key02_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 401, \"last_error_reason\": \"invalid_token\", \"last_error_message\": null, \"last_error_reset_at\": null, \"failure_reason\": \"invalid_grant\"}, {\"id\": \"key03\", \"label\": \"Gamma\", \"auth_type\": \"api_key\", \"priority\": 2, \"source\": \"manual\", \"access_token\": \"TESTONLY_key03_mock_value\", \"request_count\": 0, \"last_status\": \"dead\", \"last_status_at\": 4102444800, \"last_error_code\": null, \"last_error_reason\": \"invalid_grant\", \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key04\", \"label\": \"Delta\", \"auth_type\": \"api_key\", \"priority\": 3, \"source\": \"manual\", \"access_token\": \"TESTONLY_key04_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 429, \"last_error_reason\": \"usage_limit\", \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "list",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "reset",
+            "TEST-LOCAL",
+            "beta"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "reset",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "reset",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "priority",
+            "test-local",
+            "Gamma",
+            "0"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "priority",
+            "test-local",
+            "2",
+            "99"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "key02"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "test-local"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [
+        "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)"
+      ],
+      "scrub": [
+        "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+      ]
+    },
+    {
+      "name": "exact_targets",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n",
+        "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"test-local\": [{\"id\": \"2\", \"label\": \"same\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_2_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key2\", \"label\": \"SAME\", \"auth_type\": \"api_key\", \"priority\": 1, \"source\": \"manual\", \"access_token\": \"TESTONLY_key2_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key3\", \"label\": \"99\", \"auth_type\": \"api_key\", \"priority\": 2, \"source\": \"manual\", \"access_token\": \"TESTONLY_key3_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "same"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "reset",
+            "test-local",
+            "99"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "priority",
+            "test-local",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "missing"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "2"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "1"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "1"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "test-local"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [
+        "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)"
+      ],
+      "scrub": [
+        "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+      ]
+    },
+    {
+      "name": "stored_alias",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n",
+        "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"or\": [{\"id\": \"ali01\", \"label\": \"alias\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_ali01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}], \"openrouter\": [{\"id\": \"rt01\", \"label\": \"canonical\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_rt01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "list",
+            "or"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "priority",
+            "or",
+            "1",
+            "-2"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "OR",
+            "1"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "open-router"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [
+        "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)"
+      ],
+      "scrub": [
+        "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+      ]
+    },
+    {
+      "name": "provider_status",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "list",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "openai"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "TESTONLY_fixture_provider_abcdefghijklmnopqrstuvwxyz"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "reset",
+            "test-local"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "test-local",
+            "1"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [],
+      "scrub": [
+        "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+      ]
+    },
+    {
+      "name": "all_local",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n",
+        "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"zeta-local\": [{\"id\": \"z1\", \"label\": \"Zeta\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_z1_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}], \"alpha-local\": [{\"id\": \"a1\", \"label\": \"Alpha\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_a1_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "list"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [],
+      "scrub": [
+        "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+      ]
+    }
+  ]
+}

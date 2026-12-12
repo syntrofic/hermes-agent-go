@@ -23,7 +23,8 @@ type LoopOpts struct {
 	Request  chatcompletions.Request
 	MaxTurns int // 0 or negative = unlimited
 	ToolEnv  tools.Env
-	// ValidNames, if empty, is Request tool names / DefaultOneshotNames.
+	// A nil ValidNames infers the request/default names. An explicit empty
+	// slice permits no calls, even if the model fabricates one.
 	ValidNames []string
 }
 
@@ -45,20 +46,34 @@ func RunLoop(ctx context.Context, opts LoopOpts) (LoopResult, error) {
 	req := opts.Request
 	msgs := append([]chatcompletions.Message(nil), req.Messages...)
 	valid := opts.ValidNames
-	if len(valid) == 0 {
+	if valid == nil {
 		valid = namesFrom(req.Tools)
 	}
 	env := opts.ToolEnv
-	if len(env.ValidNames) == 0 {
-		env.ValidNames = valid
+	if env.DelegateDepth > 0 && len(req.Tools) == 0 {
+		// A text-only child cannot gain default tools by fabricating a call.
+		valid = nil
+	} else if len(env.ValidNames) > 0 {
+		var scoped []string
+		for _, name := range valid {
+			if nameIn(name, env.ValidNames) {
+				scoped = append(scoped, name)
+			}
+		}
+		valid = scoped
 	}
+	env.ValidNames = valid
 	if env.State == nil {
-		env.State = tools.NewSessionState()
+		env.State = tools.NewFiniteSessionState()
+		defer env.State.ReleaseProcesses()
 	}
 
 	var apiCalls int
 	for apiCalls < maxTurns {
 		apiCalls++
+		for _, notice := range env.State.ProcessNotifications() {
+			msgs = append(msgs, chatcompletions.Message{Role: "user", Content: notice})
+		}
 		req.Messages = msgs
 		res, err := opts.Client.Complete(ctx, req)
 		if err != nil {

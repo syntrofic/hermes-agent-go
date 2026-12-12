@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "worktree_missing_default_workdir",
+      "copy": {
+        "_schema.sql": "internal/kanban/schema.sql"
+      },
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\n"
+      },
+      "setup": [
+        "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nc.execute(\n    \"INSERT INTO tasks (id,title,assignee,status,priority,created_by,created_at,workspace_kind,completion_contract) \"\n    \"VALUES ('t_wt','Needs repo','default','ready',0,'user',?,'worktree','local-only')\", (now,))\nc.commit(); c.close()\nPY"
+      ],
+      "stderr": true,
+      "watch": [
+        "sql:kanban.db|SELECT status, substr(last_failure_error,1,40) FROM tasks WHERE id='t_wt'",
+        "sql:kanban.db|SELECT outcome FROM task_runs WHERE task_id='t_wt' ORDER BY id"
+      ],
+      "steps": [
+        {
+          "argv": ["kanban", "dispatch", "--json"],
+          "env": {
+            "HERMES_KANBAN_SPAWN_STUB": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

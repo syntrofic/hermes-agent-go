@@ -1,0 +1,138 @@
+[
+ {
+  "name": "info_logged_out",
+  "files": {
+   "config.yaml": "{}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "portal",
+     "info"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Nous Portal\n  ───────────\n  Auth:    not logged in\n  Sign up: https://portal.nousresearch.com/manage-subscription\n  Login:   hermes portal\n\n  Tool Gateway\n  ────────────\n  Web tools            not configured\n  Image generation     not configured\n  Video generation     not configured\n  OpenAI TTS           Edge TTS\n  Speech-to-text       not configured\n  Browser automation   not configured\n  Modal execution      local\n\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "portal",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Nous Portal\n  ───────────\n  Auth:    not logged in\n  Sign up: https://portal.nousresearch.com/manage-subscription\n  Login:   hermes portal\n\n  Tool Gateway\n  ────────────\n  Web tools            not configured\n  Image generation     not configured\n  Video generation     not configured\n  OpenAI TTS           Edge TTS\n  Speech-to-text       not configured\n  Browser automation   not configured\n  Modal execution      local\n\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "tools_logged_out",
+  "files": {
+   "config.yaml": "{}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "portal",
+     "tools"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Tool Gateway catalog\n  ────────────────────\n  Not logged into Nous Portal — sign in with `hermes portal`.\n\n  Web search & extract  partner: Nous-managed   not configured\n  Image generation      partner: FAL            not configured\n  Text-to-speech        partner: OpenAI TTS     Edge TTS\n  Browser automation    partner: Browser Use    not configured\n  Cloud terminal        partner: Modal          local\n\n  Manage your subscription: https://portal.nousresearch.com/manage-subscription\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "open_subscription",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "portal",
+     "open"
+    ],
+    "stdin": "",
+    "env": {
+     "BROWSER": "/bin/true"
+    },
+    "exit": 0,
+    "stdout": "Opening https://portal.nousresearch.com/manage-subscription\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "info_with_provider",
+  "files": {
+   "config.yaml": "model:\n  provider: openai\n  default: TESTONLY-model\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "portal",
+     "info"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Nous Portal\n  ───────────\n  Auth:    not logged in\n  Sign up: https://portal.nousresearch.com/manage-subscription\n  Login:   hermes portal\n  Model:   currently openai (switch with `hermes model`)\n\n  Tool Gateway\n  ────────────\n  Web tools            not configured\n  Image generation     not configured\n  Video generation     not configured\n  OpenAI TTS           Edge TTS\n  Speech-to-text       not configured\n  Browser automation   not configured\n  Modal execution      local\n\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "info_nous_provider",
+  "files": {
+   "config.yaml": "model:\n  provider: nous\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "portal",
+     "info"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Nous Portal\n  ───────────\n  Auth:    not logged in\n  Sign up: https://portal.nousresearch.com/manage-subscription\n  Login:   hermes portal\n  Model:   ✓ using Nous as inference provider\n\n  Tool Gateway\n  ────────────\n  Web tools            not configured\n  Image generation     not configured\n  Video generation     not configured\n  OpenAI TTS           Edge TTS\n  Speech-to-text       not configured\n  Browser automation   not configured\n  Modal execution      local\n\n  Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway\n",
+    "files": {}
+   }
+  ]
+ }
+]

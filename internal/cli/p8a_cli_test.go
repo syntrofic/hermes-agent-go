@@ -156,27 +156,15 @@ func TestCronCLITickDoesNotFire(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("tick exit %d stderr=%q stdout=%q", code, se, so)
 	}
-	if strings.Contains(so, "execution is not implemented") {
-		// Due only if next_run_at is already in the past; a freshly created 30m job should not be due.
-		t.Fatalf("fresh interval job unexpectedly due:\n%s", so)
-	}
-	if so != "Cron tick: no jobs due.\n" {
+	if so != "" {
 		t.Fatalf("tick typography:\n%q", so)
 	}
 }
 
-func TestCronUnimplementedSubcommandsStayExit70(t *testing.T) {
-	cronHome(t)
-	for _, args := range [][]string{
-		{"cron", "edit", "x"},
-		{"cron", "run", "x"},
-		{"cron", "status"},
-		{"cron", "doctor"},
-		{"cron", "cancel", "x"},
-	} {
-		code, _, se := run(args...)
-		if code != 70 || !strings.Contains(se, "not implemented yet") {
-			t.Fatalf("%v: exit %d stderr=%q", args, code, se)
-		}
-	}
+func TestCronTickMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "cron_tick.json")
+}
+
+func TestCronActionsMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "cron_actions.json")
 }

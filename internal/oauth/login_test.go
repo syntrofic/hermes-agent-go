@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -238,5 +239,86 @@ func TestLoginQwenMissingCLIFile(t *testing.T) {
 	_, err := oauth.LoginQwen(oauth.LoginQwenOpts{Store: store, Home: home})
 	if err == nil || !strings.Contains(err.Error(), "discontinued") {
 		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestLoginAnthropicPKCE(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	srv := httpxtest.New(t)
+	srv.Handle("POST", "/v1/oauth/token", httpxtest.JSON(http.StatusOK, map[string]any{
+		"access_token": "TESTONLY-anth-at", "refresh_token": "TESTONLY-anth-rt", "expires_in": 3600,
+	}))
+	var out bytes.Buffer
+	in := strings.NewReader("TESTONLY-code#TESTONLY-state\n")
+	res, err := oauth.LoginAnthropic(context.Background(), oauth.LoginAnthropicOpts{
+		Store: store, TokenURLs: []string{srv.URL + "/v1/oauth/token"},
+		FixedVerifier: "TESTONLY-verifier", FixedChallenge: "TESTONLY-challenge", FixedState: "TESTONLY-state",
+		In: in, Out: &out, Now: time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Provider != "anthropic" || res.Source != "hermes_pkce" {
+		t.Fatalf("%+v", res)
+	}
+	if !strings.Contains(out.String(), "claude.ai/oauth/authorize") {
+		t.Fatalf("instructions: %s", out.String())
+	}
+	raw, err := os.ReadFile(filepath.Join(home, ".anthropic_oauth.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), "TESTONLY-anth-at") {
+		t.Fatalf("oauth file: %s", raw)
+	}
+	pool, err := store.ReadCredentialPoolFor("anthropic")
+	if err != nil || len(pool) == 0 {
+		t.Fatalf("pool=%v err=%v", pool, err)
+	}
+}
+
+func TestLoginAnthropicStateMismatch(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	_, err := oauth.LoginAnthropic(context.Background(), oauth.LoginAnthropicOpts{
+		Store: store, FixedVerifier: "v", FixedChallenge: "c", FixedState: "expected",
+		In: strings.NewReader("code#wrong\n"), Out: io.Discard,
+	})
+	if err == nil || !strings.Contains(err.Error(), "state mismatch") {
+		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestLoginOpenRouterPKCE(t *testing.T) {
+	home := t.TempDir()
+	store := oauth.StoreAt(home, home)
+	srv := httpxtest.New(t)
+	srv.Handle("POST", "/api/v1/auth/keys", httpxtest.Func(func(w http.ResponseWriter, r *http.Request, rec httpxtest.Request) {
+		var body map[string]any
+		_ = json.Unmarshal(rec.Body, &body)
+		if body["code"] != "TESTONLY-or-code" || body["code_verifier"] != "TESTONLY-verifier" {
+			t.Fatalf("%v", body)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"key": "sk-or-v1-TESTONLY"})
+	}))
+	var out bytes.Buffer
+	res, err := oauth.LoginOpenRouter(context.Background(), oauth.LoginOpenRouterOpts{
+		Store: store, KeysURL: srv.URL + "/api/v1/auth/keys", AuthURL: srv.URL + "/auth",
+		Verifier: "TESTONLY-verifier", In: strings.NewReader("TESTONLY-or-code\n"), Out: &out,
+		Now: time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Provider != "openrouter" || res.Source != "oauth" {
+		t.Fatalf("%+v", res)
+	}
+	if !strings.Contains(out.String(), "openrouter") && !strings.Contains(out.String(), "/auth") {
+		t.Fatalf("instructions: %s", out.String())
+	}
+	pool, err := store.ReadCredentialPoolFor("openrouter")
+	if err != nil || len(pool) == 0 {
+		t.Fatalf("pool=%v err=%v", pool, err)
 	}
 }

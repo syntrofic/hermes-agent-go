@@ -2,11 +2,11 @@ package server
 
 import (
 	"context"
-	"encoding/json"
 	"net"
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	"github.com/coder/websocket"
 
@@ -47,45 +47,8 @@ func (s *Server) handleAPIWS(w http.ResponseWriter, r *http.Request) {
 		stop := context.AfterFunc(r.Context(), cancel)
 		defer stop()
 	}
-	s.serveGatewayWS(ctx, conn)
-}
-
-func (s *Server) serveGatewayWS(ctx context.Context, conn *websocket.Conn) {
-	session := tuigateway.Conn{
-		Epoch:          tuigateway.NewReplayEpoch(),
-		Heartbeat:      true,
-		ClientActivity: true,
-		GatewayPing:    true,
-	}
-	if err := writeWSJSON(ctx, conn, session.ReadyNotification()); err != nil {
-		return
-	}
-	for {
-		typ, data, err := conn.Read(ctx)
-		if err != nil {
-			return
-		}
-		if typ != websocket.MessageText {
-			continue
-		}
-		line := strings.TrimSpace(string(data))
-		if line == "" {
-			continue
-		}
-		if resp := session.HandleLine(line); resp != nil {
-			if err := writeWSJSON(ctx, conn, resp); err != nil {
-				return
-			}
-		}
-	}
-}
-
-func writeWSJSON(ctx context.Context, conn *websocket.Conn, obj any) error {
-	b, err := json.Marshal(obj)
-	if err != nil {
-		return err
-	}
-	return conn.Write(ctx, websocket.MessageText, b)
+	session := tuigateway.Conn{Epoch: tuigateway.NewReplayEpoch(), Heartbeat: true, ClientActivity: true, GatewayPing: true}
+	session.ServeWebSocket(ctx, conn)
 }
 
 func (s *Server) wsUpgradeReject(r *http.Request) int {
@@ -95,6 +58,14 @@ func (s *Server) wsUpgradeReject(r *http.Request) int {
 	if reason := s.wsHostOriginReason(r); reason != "" {
 		return WSCloseForbidden
 	}
+	if s.authRequired {
+		// The local process token cannot grant access behind the login gate.
+		tickets := r.URL.Query()["ticket"]
+		if len(tickets) != 1 || !s.wsTickets.consume(tickets[0], time.Now()) {
+			return WSCloseUnauthorized
+		}
+		return 0
+	}
 	if !s.wsQueryTokenOK(r) {
 		return WSCloseUnauthorized
 	}
@@ -103,7 +74,6 @@ func (s *Server) wsUpgradeReject(r *http.Request) int {
 
 func (s *Server) wsQueryTokenOK(r *http.Request) bool {
 	// Official loopback /api/ws accepts only ?token= compared to _SESSION_TOKEN.
-	// Tickets, subprotocols, OAuth, and header tokens stay unimplemented here.
 	token := r.URL.Query().Get(wsTokenQuery)
 	return tokenEqual(token, s.token)
 }

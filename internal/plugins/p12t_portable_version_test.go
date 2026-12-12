@@ -34,6 +34,7 @@ func TestPortableMinVersionNeedsVersionSource(t *testing.T) {
 }
 
 func TestPortableAvailabilityIncludesPath(t *testing.T) {
+	host, _ := portableFixtureOS()
 	exe := filepath.Join(t.TempDir(), "tool")
 	_ = os.WriteFile(exe, []byte("x"), 0o755)
 	dir := writePortableMCP(t, "avail-path", map[string]any{
@@ -41,7 +42,7 @@ func TestPortableAvailabilityIncludesPath(t *testing.T) {
 	}, map[string]any{
 		"worker": map[string]any{
 			"app": map[string]any{
-				"linux": map[string]any{"presence": "executable", "location": exe},
+				host: map[string]any{"presence": "executable", "location": exe},
 			},
 			"requires": map[string]any{"app": true},
 		},
@@ -62,12 +63,13 @@ func TestPortableAvailabilityIncludesPath(t *testing.T) {
 }
 
 func TestPortableAvailabilityNoPathEchoOnUnsupported(t *testing.T) {
+	_, other := portableFixtureOS()
 	dir := writePortableMCP(t, "unsup", map[string]any{
 		"worker": map[string]any{"type": "stdio", "command": "python"},
 	}, map[string]any{
 		"worker": map[string]any{
 			"app": map[string]any{
-				"darwin": map[string]any{
+				other: map[string]any{
 					"presence": "executable",
 					"location": "/Applications/TESTONLY.app",
 				},
@@ -81,6 +83,8 @@ func TestPortableAvailabilityNoPathEchoOnUnsupported(t *testing.T) {
 			if c.Detail != "unsupported_os" {
 				t.Fatalf("want unsupported_os, got %q", c.Detail)
 			}
+			return
 		}
 	}
+	t.Fatal("missing availability check")
 }

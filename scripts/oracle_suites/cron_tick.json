@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "empty_tick",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "tick"
+          ]
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "future_tick",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}]}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "tick"
+          ]
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "script_tick",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2020-02-10T00:00:00+00:00\", \"script\": \"hello.sh\", \"no_agent\": true, \"deliver\": \"local\", \"catch_up\": true, \"repeat\": {\"completed\": 0, \"times\": null}}]}\n",
+        "scripts/hello.sh": "#!/bin/sh\nprintf 'test-only tick output\\n'\nprintf 'called\\n' >> \"$(dirname \"$0\")/calls\"\n",
+        "config.yaml": "timezone: UTC\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "tick"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "tick"
+          ]
+        }
+      ],
+      "watch": [
+        "scripts/calls",
+        "sql:cron/executions.db|SELECT source,status FROM executions WHERE job_id='ex02'"
+      ]
+    },
+    {
+      "name": "headless_agent",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"local fixture\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2020-02-10T00:00:00+00:00\", \"script\": null, \"no_agent\": false, \"deliver\": \"local\", \"catch_up\": true, \"repeat\": {\"completed\": 0, \"times\": null}}]}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "tick"
+          ]
+        }
+      ],
+      "watch": []
+    }
+  ]
+}

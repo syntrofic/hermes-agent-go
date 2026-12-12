@@ -1,0 +1,522 @@
+{
+  "hosts": [
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost:80",
+      "origin": "http://localhost",
+      "site": "same-origin",
+      "reason": ""
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost.:8645",
+      "origin": "http://localhost:8645",
+      "site": "none",
+      "reason": ""
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "127.0.0.1:8645",
+      "origin": "http://localhost:8645",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "[0:0::1]:8645",
+      "origin": "http://[::1]:8645",
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "192.0.2.10:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "example.invalid:8645",
+      "origin": "http://example.invalid:8645",
+      "site": "same-origin",
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": "same-origin",
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost",
+      "origin": "null",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost",
+      "origin": "https://localhost",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost",
+      "origin": null,
+      "site": "cross-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost",
+      "origin": null,
+      "site": "same-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "user@localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "localhost:65536",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "127.0.0.1",
+      "host": "",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost:80",
+      "origin": "http://localhost",
+      "site": "same-origin",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost.:8645",
+      "origin": "http://localhost:8645",
+      "site": "none",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "127.0.0.1:8645",
+      "origin": "http://localhost:8645",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "[0:0::1]:8645",
+      "origin": "http://[::1]:8645",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "192.0.2.10:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "example.invalid:8645",
+      "origin": "http://example.invalid:8645",
+      "site": "same-origin",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": "same-origin",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost",
+      "origin": "null",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost",
+      "origin": "https://localhost",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost",
+      "origin": null,
+      "site": "cross-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost",
+      "origin": null,
+      "site": "same-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "user@localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "localhost:65536",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "0.0.0.0",
+      "host": "",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "::1",
+      "host": "localhost:80",
+      "origin": "http://localhost",
+      "site": "same-origin",
+      "reason": ""
+    },
+    {
+      "bound": "::1",
+      "host": "localhost.:8645",
+      "origin": "http://localhost:8645",
+      "site": "none",
+      "reason": ""
+    },
+    {
+      "bound": "::1",
+      "host": "127.0.0.1:8645",
+      "origin": "http://localhost:8645",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "[0:0::1]:8645",
+      "origin": "http://[::1]:8645",
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "::1",
+      "host": "192.0.2.10:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "example.invalid:8645",
+      "origin": "http://example.invalid:8645",
+      "site": "same-origin",
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": "same-origin",
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "localhost",
+      "origin": "null",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "localhost",
+      "origin": "https://localhost",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "localhost",
+      "origin": null,
+      "site": "cross-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "localhost",
+      "origin": null,
+      "site": "same-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "user@localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "localhost:65536",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "::1",
+      "host": "",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost:80",
+      "origin": "http://localhost",
+      "site": "same-origin",
+      "reason": ""
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost.:8645",
+      "origin": "http://localhost:8645",
+      "site": "none",
+      "reason": ""
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "127.0.0.1:8645",
+      "origin": "http://localhost:8645",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "[0:0::1]:8645",
+      "origin": "http://[::1]:8645",
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "192.0.2.10:8645",
+      "origin": null,
+      "site": null,
+      "reason": ""
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "example.invalid:8645",
+      "origin": "http://example.invalid:8645",
+      "site": "same-origin",
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "example.invalid:8645",
+      "origin": null,
+      "site": "same-origin",
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost",
+      "origin": "null",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost",
+      "origin": "https://localhost",
+      "site": null,
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost",
+      "origin": null,
+      "site": "cross-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost",
+      "origin": null,
+      "site": "same-site",
+      "reason": "origin_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "user@localhost:8645",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "localhost:65536",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    },
+    {
+      "bound": "192.0.2.10",
+      "host": "",
+      "origin": null,
+      "site": null,
+      "reason": "host_not_allowed"
+    }
+  ],
+  "streams": [
+    {
+      "data": "",
+      "append": false
+    },
+    {
+      "data": "data: [DONE]\n\n",
+      "append": false
+    },
+    {
+      "data": "data: {}\n\n",
+      "append": false
+    },
+    {
+      "data": "data: [1,2]\n\n",
+      "append": false
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"stop\"}]}\n\n",
+      "append": true
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"stop\"}]}",
+      "append": true
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n",
+      "append": false
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"stop\"}]}\n\ndata: {\n",
+      "append": false
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"stop\"}]}\n\ndata: {\"error\":false}\n\n",
+      "append": false
+    },
+    {
+      "data": ": ping\r\ndata: {\"choices\":[\r\ndata: {\"finish_reason\":\"length\"}]}\r\n\r\n",
+      "append": true
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"provider_error\"}]}\n\n",
+      "append": false
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":\"ERROR\"}]}\n\n",
+      "append": false
+    },
+    {
+      "data": "data: {\"choices\":[{\"finish_reason\":null}]}\n\n",
+      "append": false
+    },
+    {
+      "data": "data: {\"lastOne\":1}",
+      "append": true
+    },
+    {
+      "data": "data: {\"lastOne\":\"true\"}",
+      "append": true
+    },
+    {
+      "data": "data: {\"lastOne\":true}",
+      "append": true
+    },
+    {
+      "data": "data: {\"lastOne\":0}",
+      "append": false
+    }
+  ]
+}

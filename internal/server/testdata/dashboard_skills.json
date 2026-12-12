@@ -1,0 +1,347 @@
+{
+  "md": "---\nname: office\ndescription: Office note\ntags: [docs, fixture]\n---\n# Demo\nKeep local notes organized.\n",
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/skills",
+      "body": null,
+      "status": 200,
+      "out": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/content?name=desk-notes",
+      "body": null,
+      "status": 404,
+      "out": {
+        "detail": "Skill 'desk-notes' not found."
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/skills/lock",
+      "body": {
+        "name": "desk-notes",
+        "locked": true
+      },
+      "status": 404,
+      "out": {
+        "detail": "Skill 'desk-notes' not found."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/skills",
+      "body": {
+        "name": "desk-notes",
+        "content": "---\nname: desk-notes\ndescription: Office note\ntags: [docs, fixture]\n---\n# Demo\nKeep local notes organized.\n",
+        "category": "personal"
+      },
+      "status": 200,
+      "out": {
+        "success": true,
+        "message": "Skill 'desk-notes' created.",
+        "path": "personal/desk-notes",
+        "skill_md": "@HOME@/skills/personal/desk-notes/SKILL.md",
+        "_change": {
+          "description": "Office note"
+        },
+        "category": "personal",
+        "hint": "To add reference files, templates, or scripts, use skill_manage(action='write_file', name='desk-notes', file_path='references/example.md', file_content='...')",
+        "lint_warnings": [
+          {
+            "severity": "warning",
+            "rule": "missing-metadata",
+            "message": "frontmatter is missing 'version'; every peer skill has it."
+          },
+          {
+            "severity": "warning",
+            "rule": "missing-metadata",
+            "message": "frontmatter is missing 'author'; every peer skill has it."
+          },
+          {
+            "severity": "warning",
+            "rule": "missing-metadata",
+            "message": "frontmatter is missing 'license'; every peer skill has it."
+          },
+          {
+            "severity": "warning",
+            "rule": "missing-metadata",
+            "message": "frontmatter is missing metadata.hermes.{tags, related_skills}."
+          },
+          {
+            "severity": "warning",
+            "rule": "missing-section",
+            "message": "no '## When to Use' section found; skills need explicit trigger conditions near the top."
+          }
+        ],
+        "lint_hint": "The write succeeded. These are advisory authoring-convention findings (not blockers) — fix them with skill_manage(action='patch') to match Hermes skill standards."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills",
+      "body": null,
+      "status": 200,
+      "out": [
+        {
+          "name": "desk-notes",
+          "description": "Office note",
+          "category": "personal",
+          "locked": false,
+          "enabled": true,
+          "usage": 0,
+          "provenance": "agent"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/content?name=desk-notes",
+      "body": null,
+      "status": 200,
+      "out": {
+        "name": "desk-notes",
+        "content": "---\nname: desk-notes\ndescription: Office note\ntags: [docs, fixture]\n---\n# Demo\nKeep local notes organized.\n",
+        "path": "@HOME@/skills/personal/desk-notes/SKILL.md"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/skills/lock",
+      "body": {
+        "name": "desk-notes",
+        "locked": true
+      },
+      "status": 200,
+      "out": {
+        "ok": true,
+        "name": "desk-notes",
+        "locked": true
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/skills/toggle",
+      "body": {
+        "name": "desk-notes",
+        "enabled": false
+      },
+      "status": 200,
+      "out": {
+        "ok": true,
+        "name": "desk-notes",
+        "enabled": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills",
+      "body": null,
+      "status": 200,
+      "out": [
+        {
+          "name": "desk-notes",
+          "description": "Office note",
+          "category": "personal",
+          "locked": true,
+          "enabled": false,
+          "usage": 0,
+          "provenance": "agent"
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/skills/content",
+      "body": {
+        "name": "desk-notes",
+        "content": "---\nname: desk-notes\ndescription: Office note\ntags: [docs, fixture]\n---\n# Demo\nKeep local notes organized.\nExtra.\n"
+      },
+      "status": 200,
+      "out": {
+        "success": true,
+        "message": "Skill 'desk-notes' updated (full rewrite).",
+        "path": "@HOME@/skills/personal/desk-notes",
+        "_change": {
+          "description": "Office note"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/content?name=desk-notes",
+      "body": null,
+      "status": 200,
+      "out": {
+        "name": "desk-notes",
+        "content": "---\nname: desk-notes\ndescription: Office note\ntags: [docs, fixture]\n---\n# Demo\nKeep local notes organized.\nExtra.\n",
+        "path": "@HOME@/skills/personal/desk-notes/SKILL.md"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/skills/lock",
+      "body": {
+        "name": "desk-notes",
+        "locked": false
+      },
+      "status": 200,
+      "out": {
+        "ok": true,
+        "name": "desk-notes",
+        "locked": false
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/skills/toggle",
+      "body": {
+        "name": "desk-notes",
+        "enabled": true
+      },
+      "status": 200,
+      "out": {
+        "ok": true,
+        "name": "desk-notes",
+        "enabled": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills",
+      "body": null,
+      "status": 200,
+      "out": [
+        {
+          "name": "desk-notes",
+          "description": "Office note",
+          "category": "personal",
+          "locked": false,
+          "enabled": true,
+          "usage": 0,
+          "provenance": "agent"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/official",
+      "body": null,
+      "status": 200,
+      "out": {
+        "skills": [
+          {
+            "name": "office",
+            "description": "Office note",
+            "source": "official",
+            "identifier": "official/docs/office",
+            "trust_level": "builtin",
+            "repo": "NousResearch/hermes-agent",
+            "tags": [],
+            "category": "docs",
+            "installed": false
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/updates",
+      "body": null,
+      "status": 200,
+      "out": {
+        "updates": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/search",
+      "body": null,
+      "status": 200,
+      "out": {
+        "results": [],
+        "source_counts": {},
+        "timed_out": [],
+        "installed": {}
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/search?q=note&source=official",
+      "body": null,
+      "status": 200,
+      "out": {
+        "results": [
+          {
+            "name": "office",
+            "description": "Office note",
+            "source": "official",
+            "identifier": "official/docs/office",
+            "trust_level": "builtin",
+            "repo": "NousResearch/hermes-agent",
+            "tags": []
+          }
+        ],
+        "source_counts": {
+          "official": 1
+        },
+        "timed_out": [],
+        "installed": {}
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/preview",
+      "body": null,
+      "status": 400,
+      "out": {
+        "detail": "identifier is required"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/preview?identifier=official/docs/office",
+      "body": null,
+      "status": 200,
+      "out": {
+        "name": "office",
+        "description": "Office note",
+        "source": "official",
+        "identifier": "official/docs/office",
+        "trust_level": "builtin",
+        "repo": "NousResearch/hermes-agent",
+        "tags": [],
+        "skill_md": "---\nname: office\ndescription: Office note\ntags: [docs, fixture]\n---\n# Demo\nKeep local notes organized.\n",
+        "files": [
+          "SKILL.md",
+          "notes.txt"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/hub/scan?identifier=official/docs/office",
+      "body": null,
+      "status": 200,
+      "out": {
+        "name": "office",
+        "identifier": "official/docs/office",
+        "source": "official",
+        "trust_level": "builtin",
+        "verdict": "safe",
+        "summary": "office: clean scan, no threats detected",
+        "policy": "allow",
+        "policy_reason": "Allowed (builtin source, safe verdict)",
+        "findings": [],
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "tier1": null
+      }
+    }
+  ]
+}

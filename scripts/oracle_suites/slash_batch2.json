@@ -1,0 +1,38 @@
+{"cases": [
+ {"name": "personality_list_and_set", "watch": ["config.yaml"], "steps": [
+   {"cmd": "/personality"}, {"cmd": "/personality helpful"}, {"cmd": "/personality"},
+   {"cmd": "/personality none"}, {"cmd": "/personality kawaii"}, {"cmd": "/personality nope"},
+   {"cmd": "/personality Concise"}, {"cmd": "/personality default"}]},
+ {"name": "personality_from_config", "files": {"config.yaml": "display:\n  personality: pirate\nagent:\n  personalities:\n    custombot:\n      description: A custom bot.\n      system_prompt: You are CustomBot.\n"},
+  "watch": ["config.yaml"], "steps": [{"cmd": "/personality"}, {"cmd": "/personality custombot"}, {"cmd": "/personality"}]},
+ {"name": "personality_root_overlay", "files": {"config.yaml": "personalities:\n  rooty: Root personality.\nagent:\n  personalities:\n    rooty: Agent wins.\n"},
+  "steps": [{"cmd": "/personality"}, {"cmd": "/personality rooty"}]},
+ {"name": "fast_unsupported", "steps": [
+   {"cmd": "/fast"}, {"cmd": "/fast status"}, {"cmd": "/fast on"}, {"cmd": "/fast fast"}]},
+ {"name": "fast_openai", "files": {"config.yaml": "model:\n  default: gpt-5.2\n  provider: openai\n  base_url: http://127.0.0.1:9/v1\n"},
+  "watch": ["config.yaml"], "steps": [
+   {"cmd": "/fast"}, {"cmd": "/fast status"}, {"cmd": "/fast on"}, {"cmd": "/fast"},
+   {"cmd": "/fast normal"}, {"cmd": "/fast auto"}, {"cmd": "/fast cold"},
+   {"cmd": "/fast ultrafast"}, {"cmd": "/fast bogon"}, {"cmd": "/fast fast --global"},
+   {"cmd": "/fast off --global"}, {"cmd": "/fast on --session"}]},
+ {"name": "fast_anthropic", "files": {"config.yaml": "model:\n  default: anthropic/claude-opus-4-8\n  provider: anthropic\n  base_url: https://api.anthropic.com\n"},
+  "steps": [{"cmd": "/fast"}, {"cmd": "/fast on"}, {"cmd": "/fast status"}]},
+ {"name": "fast_grok", "files": {"config.yaml": "model:\n  default: grok-4.6\n  provider: xai\n  base_url: https://api.x.ai/v1\n"},
+  "steps": [{"cmd": "/fast"}, {"cmd": "/fast on"}]},
+ {"name": "skin_list_and_set", "watch": ["config.yaml"], "steps": [
+   {"cmd": "/skin"}, {"cmd": "/skin mono"}, {"cmd": "/skin"}, {"cmd": "/skin bogon"},
+   {"cmd": "/skin default"}, {"cmd": "/skin Daylight"}]},
+ {"name": "skin_from_config_and_user", "files": {
+    "config.yaml": "display:\n  skin: slate\n",
+    "skins/mytheme.yaml": "name: mytheme\ndescription: A user skin for tests.\ncolors:\n  accent: \"#abcdef\"\n"},
+  "watch": ["config.yaml"], "steps": [{"cmd": "/skin"}, {"cmd": "/skin mytheme"}, {"cmd": "/skin"}]},
+ {"name": "wake_default", "watch": ["config.yaml"], "steps": [
+   {"cmd": "/wake"}, {"cmd": "/wake status"}, {"cmd": "/wake on"}, {"cmd": "/wake off"},
+   {"cmd": "/wake bogon"}, {"cmd": "/wake STATUS"}]},
+ {"name": "wake_enabled_config", "files": {"config.yaml": "wake_word:\n  enabled: true\n  phrase: hey hermes\n  provider: openwakeword\n"},
+  "steps": [{"cmd": "/wake status"}, {"cmd": "/wake off"}, {"cmd": "/wake status"}]},
+ {"name": "pet_empty", "watch": ["config.yaml"], "steps": [
+   {"cmd": "/pet"}, {"cmd": "/pet toggle"}, {"cmd": "/pet list"}, {"cmd": "/pet scale"},
+   {"cmd": "/pet scale 0.5"}, {"cmd": "/pet scale nope"}, {"cmd": "/pet off"},
+   {"cmd": "/pet bogon-pet"}]}
+]}

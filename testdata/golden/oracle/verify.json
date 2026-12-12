@@ -1,0 +1,135 @@
+[
+  {
+    "files": {
+      "package.json": "{\"scripts\":{\"start\":\"x\",\"dev\":\"vite --port 3055\",\"test\":\"check\",\"lint\":\"y\",\"build\":\"build\",\"typecheck\":\"x\"},\"dependencies\":{\"vite\":\"*\"}}",
+      "pnpm-lock.yaml": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Vite\", \"kind\": \"vite\", \"bootstrap\": [\"pnpm install\"], \"build\": [\"pnpm build\", \"pnpm typecheck\"], \"test\": [\"pnpm test\", \"pnpm lint\", \"pnpm run test\", \"pnpm run lint\", \"pnpm run typecheck\", \"pnpm run build\"], \"start\": \"pnpm dev\", \"port\": 3055, \"readinessPath\": \"/\", \"evidence\": [\"Detected package.json\", \"Package manager: pnpm\", \"Scripts: start, dev, test, lint, build, typecheck\"]}}\n"
+  },
+  {
+    "files": {
+      "package.json": "{\"scripts\":{\"dev\":\"PORT=5011 x\"},\"devDependencies\":{\"next\":\"*\",\"vite\":\"*\"}}",
+      "yarn.lock": "",
+      "go.mod": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Next.js\", \"kind\": \"nextjs\", \"bootstrap\": [\"yarn install\"], \"build\": [], \"test\": [], \"start\": \"yarn dev\", \"port\": 5011, \"readinessPath\": \"/\", \"evidence\": [\"Detected package.json\", \"Package manager: yarn\", \"Scripts: dev\"]}}\n"
+  },
+  {
+    "files": {
+      "package.json": "{\"scripts\":{\"dev\":\"x\"},\"dependencies\":{\"@sveltejs/kit\":\"*\"}}",
+      "bun.lockb": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"SvelteKit\", \"kind\": \"sveltekit\", \"bootstrap\": [\"bun install\"], \"build\": [], \"test\": [], \"start\": \"bun run dev\", \"port\": 5173, \"readinessPath\": \"/\", \"evidence\": [\"Detected package.json\", \"Package manager: bun\", \"Scripts: dev\"]}}\n"
+  },
+  {
+    "files": {
+      "package.json": "{}",
+      "pyproject.toml": "yes"
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Node.js app\", \"kind\": \"node\", \"bootstrap\": [\"npm install\"], \"build\": [], \"test\": [], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected package.json\", \"Scripts: (none)\"]}}\n"
+  },
+  {
+    "files": {
+      "package.json": "bad",
+      "manage.py": "",
+      "pyproject.toml": "project",
+      "uv.lock": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Django app\", \"kind\": \"django\", \"bootstrap\": [\"uv sync\"], \"build\": [], \"test\": [\"python manage.py test\"], \"start\": \"python manage.py runserver 0.0.0.0:8000\", \"port\": 8000, \"readinessPath\": \"/\", \"evidence\": [\"Detected manage.py\", \"Detected pyproject.toml\"]}}\n"
+  },
+  {
+    "files": {
+      "requirements.txt": "fastapi\n",
+      "app.py": "",
+      "tests/test.txt": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"FastAPI app\", \"kind\": \"fastapi\", \"bootstrap\": [\"pip install -r requirements.txt\"], \"build\": [], \"test\": [\"pytest\"], \"start\": \"uvicorn app:app --host 0.0.0.0 --port 8000\", \"port\": 8000, \"readinessPath\": \"/\", \"evidence\": [\"Detected Python project\", \"Detected FastAPI/Uvicorn dependency\"]}}\n"
+  },
+  {
+    "files": {
+      "pyproject.toml": "flask",
+      "main.py": "",
+      "poetry.lock": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Flask app\", \"kind\": \"flask\", \"bootstrap\": [\"poetry install\"], \"build\": [], \"test\": [], \"start\": \"flask --app main.py run --host 0.0.0.0 --port 5000\", \"port\": 5000, \"readinessPath\": \"/\", \"evidence\": [\"Detected Python project\", \"Detected Flask dependency\"]}}\n"
+  },
+  {
+    "files": {
+      "setup.py": "",
+      "Pipfile.lock": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Python project\", \"kind\": \"python\", \"bootstrap\": [\"pipenv install\"], \"build\": [], \"test\": [\"python -m unittest discover\"], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Python project\"]}}\n"
+  },
+  {
+    "files": {
+      "requirements.txt": "a\n"
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Python project\", \"kind\": \"python\", \"bootstrap\": [\"pip install -r requirements.txt\"], \"build\": [], \"test\": [\"python -m unittest discover\"], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Python project\"]}}\n"
+  },
+  {
+    "files": {
+      "go.mod": "module example.test/demo",
+      "main.go": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Go project\", \"kind\": \"go\", \"bootstrap\": [], \"build\": [\"go build ./...\"], \"test\": [\"go test ./...\"], \"start\": \"go run .\", \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected go.mod\"]}}\n"
+  },
+  {
+    "files": {
+      "Cargo.toml": "",
+      "src/main.rs": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Rust project\", \"kind\": \"rust\", \"bootstrap\": [], \"build\": [\"cargo build\"], \"test\": [\"cargo test\"], \"start\": \"cargo run\", \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Cargo.toml\"]}}\n"
+  },
+  {
+    "files": {
+      "pom.xml": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Maven project\", \"kind\": \"maven\", \"bootstrap\": [], \"build\": [\"mvn package\"], \"test\": [\"mvn test\"], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected pom.xml\"]}}\n"
+  },
+  {
+    "files": {
+      "build.gradle.kts": "",
+      "gradlew": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Gradle project\", \"kind\": \"gradle\", \"bootstrap\": [], \"build\": [\"./gradlew build\"], \"test\": [\"./gradlew test\"], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Gradle build file\"]}}\n"
+  },
+  {
+    "files": {
+      "Makefile": "build: init\nsetup:\ntest:\nrun:\ncheck:\nlint:\n"
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Makefile-driven project\", \"kind\": \"make\", \"bootstrap\": [\"make setup\"], \"build\": [\"make build\"], \"test\": [\"make test\", \"make lint\", \"make check\"], \"start\": \"make run\", \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Makefile\", \"Targets: build, setup, test, run, check, lint\"]}}\n"
+  },
+  {
+    "files": {
+      "Makefile": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Makefile-driven project\", \"kind\": \"make\", \"bootstrap\": [], \"build\": [], \"test\": [], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Makefile\", \"Targets: (none)\"]}}\n"
+  },
+  {
+    "files": {
+      "compose.yaml": "services: {}"
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"docker-compose project\", \"kind\": \"compose\", \"bootstrap\": [], \"build\": [\"docker compose build\"], \"test\": [], \"start\": \"docker compose up\", \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected compose.yaml\"]}}\n"
+  },
+  {
+    "files": {
+      "go.mod": "",
+      ".hermes/environment.json": "{\"appKind\":\"custom\",\"appLabel\":\" test \",\"testCommands\":[\" fake \",false,\" \"],\"startPort\":\"8090\",\"readiness_path\":\"bad\"}"
+    },
+    "output": "{\"source\": \"manifest\", \"recipe\": {\"name\": \"test\", \"kind\": \"custom\", \"bootstrap\": [], \"build\": [], \"test\": [\"fake\"], \"start\": null, \"port\": 8090, \"readinessPath\": \"/\", \"evidence\": []}}\n"
+  },
+  {
+    "files": {
+      "go.mod": "",
+      ".hermes/environment.json": "{\"recipe\":{\"name\":\"示例\",\"startCommand\":\"run\",\"build\":\"cmd\",\"port\":70000}}"
+    },
+    "output": "{\"source\": \"manifest\", \"recipe\": {\"name\": \"\\u793a\\u4f8b\", \"kind\": \"unknown\", \"bootstrap\": [], \"build\": [\"cmd\"], \"test\": [], \"start\": \"run\", \"port\": null, \"readinessPath\": \"/\", \"evidence\": []}}\n"
+  },
+  {
+    "files": {
+      ".hermes/environment.json": "{bad",
+      "Cargo.toml": ""
+    },
+    "output": "{\"source\": \"detected\", \"recipe\": {\"name\": \"Rust project\", \"kind\": \"rust\", \"bootstrap\": [], \"build\": [\"cargo build\"], \"test\": [\"cargo test\"], \"start\": null, \"port\": null, \"readinessPath\": \"/\", \"evidence\": [\"Detected Cargo.toml\"]}}\n"
+  }
+]

@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"os"
 	"regexp"
 	"strings"
 	"unicode"
@@ -18,6 +19,13 @@ type commandVerdict struct {
 	Dangerous bool
 	Desc      string
 }
+
+// DetectCommand is the public hardline/dangerous classifier used by
+// `hermes approvals test` and the terminal guard.
+func DetectCommand(command string) CommandVerdict { return detectCommand(command) }
+
+// CommandVerdict is the exported form of commandVerdict.
+type CommandVerdict = commandVerdict
 
 func detectCommand(command string) commandVerdict {
 	if desc := scanHardline(command); desc != "" {
@@ -730,6 +738,10 @@ func killAll(toks []string) bool {
 // and must not be classified as hardline.
 var (
 	dangerousRes = []*regexp.Regexp{
+		// Prefer official-aligned descriptions for classes that approvals suggest may mine.
+		regexp.MustCompile(`(?i)\bgit\s+push\b[^;&|\n]*--forc`),
+		regexp.MustCompile(`(?i)\bgit\s+push\b[^;&|\n]*(?:\s|^)-f(?:\s|$)`),
+		regexp.MustCompile(`(?i)\bdocker\s+(restart|stop|kill)\b`),
 		regexp.MustCompile(`(?i)(^|[\s;|&(){}])sudo\b`),
 		regexp.MustCompile(`(?i)(^|[\s;|&(){}])doas\b`),
 		regexp.MustCompile(`(?i)(curl|wget|fetch)\b[^;\n]*\|\s*(ba)?sh\b`),
@@ -747,6 +759,9 @@ var (
 		regexp.MustCompile(`(?i)tee\s+(-a\s+)?(/etc/|~/\.ssh/)`),
 	}
 	dangerousDesc = []string{
+		"git force push (rewrites remote history)",
+		"git force push short flag (rewrites remote history)",
+		"docker restart/stop/kill (container lifecycle)",
 		"dangerous: sudo",
 		"dangerous: doas",
 		"dangerous: download piped to a shell",
@@ -772,4 +787,106 @@ func scanDangerous(command string) string {
 		}
 	}
 	return ""
+}
+
+// Official-aligned dangerous patterns for tui shell.exec (descriptions match
+// approval.detection.patterns). Order matters: first match wins. Keep regexes
+// linear-time — no open-ended .* before alternations.
+var (
+	shellDangerousRes = []*regexp.Regexp{
+		regexp.MustCompile(`(?i)\brm\s+(-[^\s]*\s+)*/`),
+		regexp.MustCompile(`(?i)\b(curl|wget|fetch)\b[^;\n|]*\|\s*(ba|da|z)?sh\b`),
+		regexp.MustCompile(`(?i)\bchmod\s+(-[^\s]*\s+)*(777|666|o\+[rwx]*w|a\+[rwx]*w)\b`),
+		regexp.MustCompile(`(?i)(^|[\s;|&(){}])sudo\b`),
+		regexp.MustCompile(`(?i)(^|[\s;|&(){}])doas\b`),
+		regexp.MustCompile(`(?i)\b(curl|wget|fetch)\b[^;\n|]*\|\s*python`),
+		regexp.MustCompile(`(?i)\bchown\s+-R\s+root\b`),
+		regexp.MustCompile(`(?i)authorized_keys`),
+		regexp.MustCompile(`(?i)>\s*/etc/`),
+		regexp.MustCompile(`(?i)iptables\s+-F\b|ufw\s+disable|setenforce\s+0`),
+		regexp.MustCompile(`(?i)\bkill\s+(-9\s+)?1\b`),
+		regexp.MustCompile(`(?i)docker\s+[^\n]*--privileged`),
+		regexp.MustCompile(`(?i)\beval\s+[^\n]*base64`),
+		regexp.MustCompile(`(?i)\b(curl|wget)\b[^;\n|]*\|\s*sudo\b`),
+		regexp.MustCompile(`(?i)\b(visudo|passwd)\b`),
+		regexp.MustCompile(`(?i)\btee\s+(-a\s+)?(/etc/|~/\.ssh/)`),
+	}
+	shellDangerousDesc = []string{
+		"delete in root path",
+		"pipe remote content to shell",
+		"world/other-writable permissions",
+		"sudo",
+		"doas",
+		"download piped to an interpreter",
+		"recursive chown to root",
+		"write involving authorized_keys",
+		"redirect into /etc",
+		"firewall / SELinux disable",
+		"kill PID 1",
+		"privileged docker",
+		"eval of decoded payload",
+		"curl piped to sudo",
+		"passwd/visudo",
+		"tee into a protected path",
+	}
+)
+
+func scanShellDangerous(command string) string {
+	for i, re := range shellDangerousRes {
+		if re.MatchString(command) {
+			return shellDangerousDesc[i]
+		}
+	}
+	return ""
+}
+
+// DetectShellCommand is the official detect_hardline_command + detect_dangerous_command
+// pair used by tui shell.exec (hardline wins; dangerous descriptions match patterns.py).
+func DetectShellCommand(command string) (hardline, dangerous bool, desc string) {
+	if d := scanHardline(command); d != "" {
+		return true, true, d
+	}
+	if d := scanShellDangerous(command); d != "" {
+		return false, true, d
+	}
+	return false, false, ""
+}
+
+// ScanIncompleteDescription is official _SCAN_INCOMPLETE_DESCRIPTION.
+const ScanIncompleteDescription = "command too complex to scan fully; review before running"
+
+// SudoStdinDescription is official SUDO_STDIN_DESCRIPTION.
+const SudoStdinDescription = "sudo password guessing via stdin (sudo -S/--stdin)"
+
+// Linear over-approx matching official _SUDO_STDIN_FALLBACK_RE / hint path.
+var sudoStdinHintRe = regexp.MustCompile(`(?i)\bsudo(?:edit)?\b[^;&|\n]*?\s['"]*-(?:[A-Za-z]*S|-st)`)
+
+// CheckSudoStdinGuard is a pragmatic port of approval.detection.sudo_stdin.check_sudo_stdin_guard
+// for the common -S / -ES / --stdin forms. Full getopt/wrapper peeling stays leftover; when
+// SUDO_PASSWORD is set the guard stays off (official profile-scoped secret read).
+func CheckSudoStdinGuard(command string) (bool, string) {
+	if strings.TrimSpace(os.Getenv("SUDO_PASSWORD")) != "" {
+		return false, ""
+	}
+	if !strings.Contains(strings.ToLower(command), "sudo") {
+		return false, ""
+	}
+	stripped := strings.NewReplacer(`\`, "", `'`, "", `"`, "").Replace(command)
+	if !sudoStdinHintRe.MatchString(stripped) && !sudoStdinHintRe.MatchString(command) {
+		return false, ""
+	}
+	return true, SudoStdinDescription
+}
+
+// HardlineScanIncomplete approximates official hardline_scan_incomplete without the full
+// parser-budget machinery: a few hundred nested grep-pad substitutions trip the budget in
+// v0.23.6 (see GREP_500 in the official scan-incomplete tests).
+func HardlineScanIncomplete(command string) bool {
+	if strings.Count(command, "$(") >= 200 {
+		return true
+	}
+	if strings.Count(command, "\n") >= 400 && strings.Contains(command, "grep") {
+		return true
+	}
+	return false
 }

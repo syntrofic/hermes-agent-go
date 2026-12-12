@@ -1,0 +1,154 @@
+{
+ "base-branches": {
+  "branches": [
+   {
+    "isDefault": true,
+    "isRemote": false,
+    "name": "main"
+   },
+   {
+    "isDefault": false,
+    "isRemote": false,
+    "name": "topic"
+   }
+  ]
+ },
+ "branches": {
+  "branches": [
+   {
+    "checkedOut": false,
+    "isDefault": true,
+    "isRemote": false,
+    "name": "main",
+    "worktreePath": null
+   },
+   {
+    "checkedOut": true,
+    "isDefault": false,
+    "isRemote": false,
+    "name": "topic",
+    "worktreePath": "<cwd>"
+   }
+  ]
+ },
+ "file-diff?file=tracked.txt": {
+  "diff": "diff --git a/tracked.txt b/tracked.txt\nindex 90be1f3..294186e 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-before\n+after\n"
+ },
+ "review/commit-context": {
+  "diff": "diff --git a/staged.txt b/staged.txt\nindex 90be1f3..b577755 100644\n--- a/staged.txt\n+++ b/staged.txt\n@@ -1 +1,2 @@\n-before\n+staged\n+second\n\n# New (untracked) files:\n#   new file.txt\n",
+  "recent": "Initial"
+ },
+ "review/diff?file=staged.txt&staged=true": {
+  "diff": "diff --git a/staged.txt b/staged.txt\nindex 90be1f3..b577755 100644\n--- a/staged.txt\n+++ b/staged.txt\n@@ -1 +1,2 @@\n-before\n+staged\n+second\n"
+ },
+ "review/diff?file=tracked.txt": {
+  "diff": "diff --git a/tracked.txt b/tracked.txt\nindex 90be1f3..294186e 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-before\n+after\n"
+ },
+ "review/list": {
+  "base": null,
+  "files": [
+   {
+    "added": 2,
+    "path": "new file.txt",
+    "removed": 0,
+    "staged": false,
+    "status": "?"
+   },
+   {
+    "added": 2,
+    "path": "staged.txt",
+    "removed": 1,
+    "staged": true,
+    "status": "M"
+   },
+   {
+    "added": 1,
+    "path": "tracked.txt",
+    "removed": 1,
+    "staged": false,
+    "status": "M"
+   }
+  ]
+ },
+ "review/list?scope=branch": {
+  "base": "a4d87a3f2c7f5864d91d45b74d8e02b66263476f",
+  "files": []
+ },
+ "review/list?scope=lastTurn&base=HEAD": {
+  "base": "HEAD",
+  "files": [
+   {
+    "added": 2,
+    "path": "new file.txt",
+    "removed": 0,
+    "staged": false,
+    "status": "?"
+   },
+   {
+    "added": 2,
+    "path": "staged.txt",
+    "removed": 1,
+    "staged": false,
+    "status": "M"
+   },
+   {
+    "added": 1,
+    "path": "tracked.txt",
+    "removed": 1,
+    "staged": false,
+    "status": "M"
+   }
+  ]
+ },
+ "review/rev-parse": {
+  "sha": "a4d87a3f2c7f5864d91d45b74d8e02b66263476f"
+ },
+ "status": {
+  "added": 5,
+  "ahead": 0,
+  "behind": 0,
+  "branch": "topic",
+  "changed": 3,
+  "conflicted": 0,
+  "defaultBranch": "main",
+  "detached": false,
+  "files": [
+   {
+    "conflicted": false,
+    "path": "staged.txt",
+    "staged": true,
+    "unstaged": false,
+    "untracked": false
+   },
+   {
+    "conflicted": false,
+    "path": "tracked.txt",
+    "staged": false,
+    "unstaged": true,
+    "untracked": false
+   },
+   {
+    "conflicted": false,
+    "path": "new file.txt",
+    "staged": false,
+    "unstaged": true,
+    "untracked": true
+   }
+  ],
+  "removed": 2,
+  "staged": 1,
+  "unstaged": 2,
+  "untracked": 1
+ },
+ "worktrees": {
+  "worktrees": [
+   {
+    "branch": "topic",
+    "detached": false,
+    "isMain": true,
+    "locked": false,
+    "path": "<cwd>"
+   }
+  ]
+ }
+}

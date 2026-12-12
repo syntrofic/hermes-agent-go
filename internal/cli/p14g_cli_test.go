@@ -5,24 +5,18 @@ import (
 	"testing"
 )
 
-func TestPluginsDoctorCIAndPackStayRefused(t *testing.T) {
+func TestPluginsDoctorCIStatus(t *testing.T) {
 	oneshotHome(t)
-	for _, args := range [][]string{
-		{"plugins", "doctor", "--ci"},
-		{"plugins", "doctor", "testonly-x"},
-	} {
+	for _, ci := range []bool{false, true} {
+		args := []string{"plugins", "doctor", "testonly-x"}
+		want := 0
+		if ci {
+			args = append(args, "--ci")
+			want = 1
+		}
 		code, so, se := run(args...)
-		if code == 70 {
-			if so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-				t.Fatalf("%v exit70 bad stderr=%q", args, se)
-			}
-			continue
+		if code != want || !strings.Contains(so, "ERROR:") || !strings.Contains(so, "testonly-x") || se != "" {
+			t.Errorf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 		}
-		if code == 2 && (strings.Contains(se, "unrecognized") || strings.Contains(se, "usage") ||
-			strings.Contains(se, "invalid choice") || strings.Contains(se, "is not a `hermes plugins` command.")) {
-			continue
-		}
-		t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 	}
 }
-

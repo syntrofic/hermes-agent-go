@@ -32,13 +32,17 @@ type SyncResult struct {
 // SyncSkills is tools.skills_sync.sync_skills for the current HERMES_HOME.
 // say receives each progress line (no trailing newline); nil means quiet=True.
 func SyncSkills(say func(string)) SyncResult {
+	return SyncSkillsAt(home.Dir(), say)
+}
+
+// SyncSkillsAt seeds a profile without mutating the gateway's process home.
+func SyncSkillsAt(h string, say func(string)) SyncResult {
 	var out io.Writer
 	quiet := true
 	if say != nil {
 		quiet = false
 		out = sayWriter{say: say}
 	}
-	h := home.Dir()
 	r := bundled.Sync(bundled.Options{
 		Home:          h,
 		Source:        bundledSource(),

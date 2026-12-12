@@ -230,7 +230,7 @@ func ParseSchedule(schedule string, now time.Time, loc *time.Location) (Schedule
 		}
 		return Schedule{
 			Kind:    "once",
-			RunAt:   formatISO(dt),
+			RunAt:   formatPreciseISO(dt),
 			Display: "once at " + dt.Format("2006-01-02 15:04"),
 		}, nil
 	}
@@ -244,7 +244,7 @@ func ParseSchedule(schedule string, now time.Time, loc *time.Location) (Schedule
 			loc = now.Location()
 		}
 		runAt := now.UTC().Add(time.Duration(mins) * time.Minute).In(loc)
-		return Schedule{Kind: "once", RunAt: formatISO(runAt), Display: "once in " + durationStr}, nil
+		return Schedule{Kind: "once", RunAt: formatPreciseISO(runAt), Display: "once in " + durationStr}, nil
 	}
 	if mins, err := ParseDuration(schedule); err == nil {
 		return intervalSchedule(mins), nil
@@ -266,7 +266,12 @@ func parseISO(s string, loc *time.Location) (time.Time, error) {
 	if t, err := time.Parse(time.RFC3339, s); err == nil {
 		return t, nil
 	}
+	if len(s) > 10 && s[10] == ' ' {
+		s = s[:10] + "T" + s[11:]
+	}
 	layouts := []string{
+		"2006-01-02T15:04:05Z07:00", "2006-01-02T15:04Z07:00",
+		"2006-01-02T15:04:05Z0700", "2006-01-02T15:04Z0700",
 		"2006-01-02T15:04:05.999999999",
 		"2006-01-02T15:04:05",
 		"2006-01-02T15:04",
@@ -303,7 +308,7 @@ func NextRun(sched Schedule, now time.Time, loc *time.Location) (iso string, pas
 			return "", false
 		}
 		if dt.After(now) || now.Sub(dt) <= OneshotGraceSeconds*time.Second {
-			return formatISO(dt.In(loc)), false
+			return sched.RunAt, false
 		}
 		return "", true
 	case "interval":

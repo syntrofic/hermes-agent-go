@@ -120,7 +120,18 @@ func ConvertInput(msgs []chatcompletions.Message) (instructions string, input []
 			// Later system turns are not official instructions; skip (oneshot has one leading system).
 			continue
 		case "user":
-			input = append(input, map[string]any{"type": "message", "role": "user", "content": msg.Content})
+			var content any = msg.Content
+			if len(msg.Images) > 0 {
+				parts := []any{}
+				if msg.Content != "" {
+					parts = append(parts, map[string]any{"type": "input_text", "text": msg.Content})
+				}
+				for _, img := range msg.Images {
+					parts = append(parts, map[string]any{"type": "input_image", "image_url": img.DataURL()})
+				}
+				content = parts
+			}
+			input = append(input, map[string]any{"type": "message", "role": "user", "content": content})
 		case "assistant":
 			if text := msg.Content; strings.TrimSpace(text) != "" || len(msg.ToolCalls) == 0 {
 				if strings.TrimSpace(text) != "" {

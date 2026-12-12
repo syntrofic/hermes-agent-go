@@ -2,8 +2,8 @@ package config
 
 import (
 	"os"
-	"syscall"
-	"unsafe"
+
+	"golang.org/x/term"
 )
 
 const (
@@ -24,13 +24,7 @@ func UseColor() bool {
 	if os.Getenv("TERM") == "dumb" {
 		return false
 	}
-	return isatty(os.Stdout.Fd())
-}
-
-func isatty(fd uintptr) bool {
-	var u [16]byte // enough for termios ioctl size on linux; we only care about success
-	_, _, err := syscall.Syscall(syscall.SYS_IOCTL, fd, uintptr(syscall.TCGETS), uintptr(unsafe.Pointer(&u[0])))
-	return err == 0
+	return term.IsTerminal(int(os.Stdout.Fd()))
 }
 
 // Color applies ANSI codes when UseColor is true (stdout-gated, even for stderr text).

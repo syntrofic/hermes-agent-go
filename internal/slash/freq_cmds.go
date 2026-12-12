@@ -579,16 +579,38 @@ func cmdCopy(args, _ string, env *Env) Result {
 	return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "copy"))
 }
 
-func cmdInsights(_ string, _ string, env *Env) Result {
-	if !env.HasSessionDB && len(env.Recent) == 0 && len(env.History) == 0 {
+func cmdInsights(args string, _ string, env *Env) Result {
+	parts := strings.Fields(args)
+	days, source := 30, ""
+	for i := 0; i < len(parts); i++ {
+		switch {
+		case parts[i] == "--days" && i+1 < len(parts):
+			i++
+			n, err := strconv.Atoi(parts[i])
+			if err != nil {
+				return textResult("  Invalid --days value: " + parts[i])
+			}
+			days = n
+		case parts[i] == "--source" && i+1 < len(parts):
+			i++
+			source = parts[i]
+		default:
+			if n, err := strconv.Atoi(parts[i]); err == nil && parts[i][0] >= '0' && parts[i][0] <= '9' {
+				days = n
+			}
+		}
+	}
+	if env.Insights == nil {
 		return textResult("  " + insightsNoData)
 	}
-	// Analytics over session history stays not-implemented (no invented stats).
-	return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "insights"))
+	return Result{Output: env.Insights(days, source) + "\n"}
 }
 
-func cmdDebug(args, _ string, _ *Env) Result {
+func cmdDebug(args, _ string, env *Env) Result {
 	sub := strings.ToLower(strings.TrimSpace(args))
+	if sub != "" && env != nil && env.Debug != nil {
+		return textResult(env.Debug(args))
+	}
 	if sub == "" || sub == "nous" {
 		// Official bare /debug prints the privacy notice and uploads nothing.
 		return textResult(debugPrivacyNotice)

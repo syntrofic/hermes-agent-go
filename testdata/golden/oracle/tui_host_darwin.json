@@ -1,0 +1,50 @@
+[
+ {
+  "name": "host_specific",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "shell.exec",
+     "params": {
+      "command": "printf 'a%.0s' {1..10}"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "stdout": "aaaaaaaaaa",
+      "stderr": "",
+      "code": 0
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "spawn_tree.load",
+     "params": {
+      "path": "/etc/passwd"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4030,
+      "message": "path outside spawn-trees root: '/private/etc/passwd' is not in the subpath of '<HOME>/.hermes/spawn-trees'"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

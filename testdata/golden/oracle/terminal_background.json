@@ -1,0 +1,1269 @@
+{
+  "cases": [
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "code": "print(1)"
+          },
+          "result": {
+            "error": "terminal received a 'code' parameter, but it requires a shell command in 'command'. Use execute_code(code=...) for Python; for shell, retry as terminal(command=...)."
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "true",
+            "pty": true
+          },
+          "result": {
+            "error": "pty requires background=true (a PTY session is interacted with via process_manage(action='write'/'submit'), which needs a tracked background process). Retry as terminal(command=..., background=true, pty=true)."
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "true",
+            "notify": true
+          },
+          "result": {
+            "error": "notify only applies to background commands (foreground results return directly). Either drop it, or run as terminal(command=..., background=true, notify=...)."
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "true",
+            "heartbeat": -1
+          },
+          "result": {
+            "error": "heartbeat must be a whole number of seconds (0 disables; positive values are clamped to min 60)."
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "true",
+            "persist_on_release": true
+          },
+          "result": {
+            "error": "persist_on_release only applies to background commands (a foreground process is awaited inline and has nothing to persist). Retry as terminal(command=..., background=true, persist_on_release=true)."
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "true",
+            "timeout": 0
+          },
+          "result": {
+            "error": "timeout must be a positive number of seconds (got 0)."
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "true & echo ok",
+            "timeout": 900
+          },
+          "result": {
+            "output": "",
+            "exit_code": -1,
+            "error": "Foreground command uses '&' backgrounding. Re-send WITHOUT the '&' as terminal(command=\"<cmd>\", background=true) — add notify_on_complete=true for bounded jobs — then run health checks and tests in follow-up terminal calls.",
+            "status": "error"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "nohup true",
+            "timeout": 900
+          },
+          "result": {
+            "output": "",
+            "exit_code": -1,
+            "error": "Foreground command uses shell-level background wrappers (nohup/disown/setsid). Re-send WITHOUT the wrapper as terminal(command=\"<cmd>\", background=true, notify_on_complete=true) so Hermes tracks the process, then run readiness checks and tests in separate commands.",
+            "status": "error"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "poll"
+          },
+          "result": {
+            "error": "session_id is required for poll"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "handoff"
+          },
+          "result": {
+            "error": "session_id is required for handoff"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "invalid"
+          },
+          "result": {
+            "error": "Unknown process action: invalid. Use: list, poll, log, wait, kill, write, submit, close, handoff"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "handoff",
+            "session_id": "proc_x"
+          },
+          "result": {
+            "error": "handoff is only available to a running subagent with a live parent; you are not one."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "submit",
+            "session_id": 123
+          },
+          "result": {
+            "status": "not_found",
+            "error": "No process with ID 123"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "poll",
+            "session_id": "proc_nope"
+          },
+          "result": {
+            "status": "not_found",
+            "error": "No process with ID proc_nope"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "printf 'one\\ntwo\\n三\\n'; exit 4",
+            "background": true
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "hint": "background=true without notify_on_complete=true means this process runs SILENTLY — you will not be told when it exits. If this is a bounded task (test suite, build, CI poller, deploy, anything with a defined end), you almost certainly wanted notify_on_complete=true so the system pings you on exit. Re-launch with notify_on_complete=true, or call process_manage(action='poll') / process_manage(action='wait') yourself to learn the outcome. Only ignore this hint for genuine long-lived processes that never exit (servers, watchers, daemons)."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "printf 'one\\ntwo\\n三\\n'; exit 4",
+            "exit_code": 4,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "one\ntwo\n三\nlogout\n"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "poll",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "session_id": "<ID>",
+            "command": "printf 'one\\ntwo\\n三\\n'; exit 4",
+            "status": "exited",
+            "pid": "<PID>",
+            "output_preview": "one\ntwo\n三\nlogout\n",
+            "exit_code": 4,
+            "completion_reason": "exited",
+            "termination_source": ""
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "log",
+            "limit": 2,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "session_id": "<ID>",
+            "command": "printf 'one\\ntwo\\n三\\n'; exit 4",
+            "status": "exited",
+            "output": "三\nlogout",
+            "total_lines": 4,
+            "showing": "2 lines"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "log",
+            "offset": 0,
+            "limit": 1,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "session_id": "<ID>",
+            "command": "printf 'one\\ntwo\\n三\\n'; exit 4",
+            "status": "exited",
+            "output": "one",
+            "total_lines": 4,
+            "showing": "1 lines"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 0,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "error",
+            "error": "timeout must be positive (got 0)"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "write",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "already_exited",
+            "error": "Process has already finished. It was started without stdin (terminal background=true without pty=true), so if it read stdin, it got end-of-file at once. Relaunch it with terminal(background=true, pty=true) to send input."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "kill",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "already_exited",
+            "command": "printf 'one\\ntwo\\n三\\n'; exit 4",
+            "exit_code": 4,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "one\ntwo\n三\nlogout\n"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "printf promoted",
+            "timeout": 9999
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "notify_on_complete": true,
+            "promoted_from_foreground": "Requested foreground timeout 9999s exceeds the 600s cap, so this command was started as a tracked background process with notify_on_complete=true instead of being refused. Do NOT re-run it. Its completion (exit code + output tail) arrives as a notification; poll with process_manage(action=\"poll\", session_id=...) if you need it sooner."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "printf promoted",
+            "exit_code": 0,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "promoted"
+          }
+        }
+      ]
+    },
+    {
+      "finite": true,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "printf finite",
+            "timeout": 900
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "notify_on_complete": false,
+            "notify_unsupported": "notify_on_complete / watch_patterns are not available in this session — it cannot receive an async completion after the turn ends (a one-shot runner such as `hermes -z`, a /bg background task, a cron job, a Kanban worker, a hosted agent, or a stateless HTTP endpoint). The process is running in the background; retrieve its result with process_manage(action='poll') or process_manage(action='wait').",
+            "promoted_from_foreground": "Requested foreground timeout 900s exceeds the 600s cap, so this command was started as a tracked background process instead of being refused. Do NOT re-run it. This session cannot receive completion notifications, so poll it with process_manage(action=\"poll\", session_id=...) until it exits."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "printf finite",
+            "exit_code": 0,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "finite"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "printf amp &"
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "auto_backgrounded": "Ran in the background (the trailing & was converted to background=true; Hermes tracks the process). Do NOT re-run it. Use process_manage (poll/log/wait/kill, session_id above) to check it."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "printf amp",
+            "exit_code": 0,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "amp"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "printf ready",
+            "background": true,
+            "notify": [
+              "ready"
+            ]
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "watch_patterns": [
+              "ready"
+            ]
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "printf ready",
+            "exit_code": 0,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "printf heartbeat",
+            "background": true,
+            "heartbeat": 1
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "notify_on_complete": true,
+            "heartbeat_seconds": 60
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "printf heartbeat",
+            "exit_code": 0,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "heartbeat"
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": false,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "sleep 30",
+            "background": true,
+            "persist_on_release": true
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "persist_on_release": true,
+            "hint": "background=true without notify_on_complete=true means this process runs SILENTLY — you will not be told when it exits. If this is a bounded task (test suite, build, CI poller, deploy, anything with a defined end), you almost certainly wanted notify_on_complete=true so the system pings you on exit. Re-launch with notify_on_complete=true, or call process_manage(action='poll') / process_manage(action='wait') yourself to learn the outcome. Only ignore this hint for genuine long-lived processes that never exit (servers, watchers, daemons)."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "write",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "error",
+            "error": "This process was started without stdin (terminal background=true without pty=true). Relaunch it with terminal(background=true, pty=true) to send input."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "submit",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "error",
+            "error": "This process was started without stdin (terminal background=true without pty=true). Relaunch it with terminal(background=true, pty=true) to send input."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "close",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "error",
+            "error": "This process was started without stdin (terminal background=true without pty=true). Relaunch it with terminal(background=true, pty=true) to send input."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "kill",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "killed",
+            "session_id": "<ID>",
+            "completion_reason": "killed",
+            "termination_source": "process.kill",
+            "output": ""
+          }
+        }
+      ]
+    },
+    {
+      "finite": false,
+      "ready": true,
+      "steps": [
+        {
+          "tool": "terminal",
+          "args": {
+            "command": "stty -echo; printf ready; read -r line && printf 'got=%s\\n' \"$line\"; if ! read -r next; then echo eof; fi",
+            "background": true,
+            "pty": true
+          },
+          "result": {
+            "output": "Background process started",
+            "session_id": "<ID>",
+            "pid": "<PID>",
+            "exit_code": 0,
+            "error": null,
+            "hint": "background=true without notify_on_complete=true means this process runs SILENTLY — you will not be told when it exits. If this is a bounded task (test suite, build, CI poller, deploy, anything with a defined end), you almost certainly wanted notify_on_complete=true so the system pings you on exit. Re-launch with notify_on_complete=true, or call process_manage(action='poll') / process_manage(action='wait') yourself to learn the outcome. Only ignore this hint for genuine long-lived processes that never exit (servers, watchers, daemons)."
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "write",
+            "data": "ab",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "ok",
+            "bytes_written": 2
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "submit",
+            "data": "字",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "ok",
+            "bytes_written": 2
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "close",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "ok",
+            "message": "EOF sent"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "wait",
+            "timeout": 10,
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "exited",
+            "command": "stty -echo; printf ready; read -r line && printf 'got=%s\\n' \"$line\"; if ! read -r next; then echo eof; fi",
+            "exit_code": 0,
+            "completion_reason": "exited",
+            "termination_source": "",
+            "output": "readygot=ab字\r\neof\r\n"
+          }
+        },
+        {
+          "tool": "process_manage",
+          "args": {
+            "action": "submit",
+            "session_id": "<ID>"
+          },
+          "result": {
+            "status": "already_exited",
+            "error": "Process has already finished"
+          }
+        }
+      ]
+    }
+  ],
+  "guards": [
+    [
+      "ls -d node_modules/react node_modules/vite",
+      null
+    ],
+    [
+      "du -sh node_modules/vite",
+      null
+    ],
+    [
+      "pip show uvicorn",
+      null
+    ],
+    [
+      "du -sh venv/lib/python3.11/site-packages/gunicorn",
+      null
+    ],
+    [
+      "ls node_modules/.bin/nodemon",
+      null
+    ],
+    [
+      "grep -rn nodemon package.json",
+      null
+    ],
+    [
+      "grep -rn vite apps/desktop/vite.config.ts",
+      null
+    ],
+    [
+      "echo vite nodemon uvicorn gunicorn",
+      null
+    ],
+    [
+      "type C:\\app\\.venv\\Lib\\site-packages\\gunicorn\\arbiter.py",
+      null
+    ],
+    [
+      "dir C:\\app\\.venv\\Lib\\site-packages\\uvicorn",
+      null
+    ],
+    [
+      "cat C:\\app\\node_modules\\nodemon\\package.json",
+      null
+    ],
+    [
+      "npm install nodemon",
+      null
+    ],
+    [
+      "npm update vite lodash axios",
+      null
+    ],
+    [
+      "pnpm add vite",
+      null
+    ],
+    [
+      "pip install uvicorn",
+      null
+    ],
+    [
+      "uv add gunicorn",
+      null
+    ],
+    [
+      "which uvicorn",
+      null
+    ],
+    [
+      "git checkout -- vite",
+      null
+    ],
+    [
+      "sudo grep -rn gunicorn /etc",
+      null
+    ],
+    [
+      "cd web && ls node_modules/vite",
+      null
+    ],
+    [
+      "env LANG=C grep uvicorn requirements.txt",
+      null
+    ],
+    [
+      "timeout 10 grep uvicorn requirements.txt",
+      null
+    ],
+    [
+      "find . -name uvicorn",
+      null
+    ],
+    [
+      "tail -n 50 logs/uvicorn.log",
+      null
+    ],
+    [
+      "command -v nodemon",
+      null
+    ],
+    [
+      "/usr/bin/grep -rn uvicorn .",
+      null
+    ],
+    [
+      "( cd web && ls node_modules/vite )",
+      null
+    ],
+    [
+      "source .venv/bin/activate && pip install uvicorn",
+      null
+    ],
+    [
+      "grep -rl uvicorn . | wc -l",
+      null
+    ],
+    [
+      "rg --pretty vite",
+      null
+    ],
+    [
+      ".venv/bin/gunicorn --check-config app:app",
+      null
+    ],
+    [
+      "sudo -u www grep -rn gunicorn /etc",
+      null
+    ],
+    [
+      "vite build",
+      null
+    ],
+    [
+      "npx vite build",
+      null
+    ],
+    [
+      "gunicorn --check-config app:app",
+      null
+    ],
+    [
+      "docker compose up -d",
+      null
+    ],
+    [
+      "docker compose up --detach web",
+      null
+    ],
+    [
+      "docker compose up -d && curl -s localhost:3000/health",
+      null
+    ],
+    [
+      "docker compose up -d && sleep 5 && docker compose ps",
+      null
+    ],
+    [
+      ".venv/bin/python -m pip install uvicorn",
+      null
+    ],
+    [
+      "git switch -c bump-vite",
+      null
+    ],
+    [
+      "grep -q vite package.json 2>/dev/null && npm run build",
+      null
+    ],
+    [
+      "pip list | column -t | grep uvicorn",
+      null
+    ],
+    [
+      "grep -n uvicorn requirements.txt && tail -n 20 logs/app.log",
+      null
+    ],
+    [
+      "git -P grep uvicorn",
+      null
+    ],
+    [
+      "pip -q install fastapi uvicorn",
+      null
+    ],
+    [
+      "ls node_modules/vite && docker compose -f dev.yml logs web",
+      null
+    ],
+    [
+      "vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "vite --host 0.0.0.0",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "vite --port 3000",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npx vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npx vite --port 3000",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "pnpm exec vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "pnpm dlx vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "yarn vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "bunx vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "./node_modules/.bin/vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "apps/desktop/node_modules/.bin/vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "sudo -u www vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "sudo -g www-data -u node vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "sudo -E npx vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "python -m uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "python3 -m uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "python3 -m gunicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "cd apps/desktop && npx vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "cd apps/desktop && vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo hi; vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "cd app\nvite --port 3000",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "pnpm dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "yarn watch",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "cd x && npm run start",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "next dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npx next dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "nodemon server.js",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "uvicorn app:main --reload",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "/app/.venv/bin/uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "gunicorn -w 4 app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "python3 -m http.server 8000",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "python -m http.server",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "uvicorn.exe app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "gunicorn.exe -w 4 app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npx.cmd vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "pnpm.cmd exec vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "python.exe -m uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "C:\\app\\.venv\\Scripts\\uvicorn.exe app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      ".\\node_modules\\.bin\\nodemon.cmd server.js",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npm install vite && vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npm install vite; vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "pip install uvicorn && uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "PORT=3000 npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "env PORT=3000 vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "timeout 60 uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "poetry run uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "uv run gunicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npx --yes vite",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "(cd web && npm run dev)",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "if true; then npm run dev; fi",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "doppler run -- npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "direnv exec . uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npm run start:dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo $(npm run dev)",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "vite build --watch",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "nodemon --exec vite build",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up -d && docker compose logs --tail=100 -f",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up web -- -d",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "watch docker compose up -d",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "nodemon --exec gunicorn --check-config app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "vite build -wm dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "vite build --watch=true",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "find . -name '*.py' -exec gunicorn app:app +",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "tail -fn 100 logs/uvicorn.log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "tail --follow=name uvicorn.log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "tail --fol uvicorn.log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "git bisect run npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "fd -e ts -x nodemon",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "command uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "sudo -p echo uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev | sh",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev | ssh host sh",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "/opt/app/echo npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "rg --pre cat uvicorn",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up -d && tail -f logs/app.log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up -d && kubectl logs -f deploy/web",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev | tee run.sh | zsh",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev > run.sh; sh run.sh",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev &> run.sh; sh run.sh",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev >/dev/null.sh; sh /dev/null.sh",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "grep -n uvicorn requirements.txt && tail -f logs/app.log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "grep -n uvicorn requirements.txt && command tail -f logs/app.log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "tail -f logs/app.log; grep -n uvicorn requirements.txt",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "vite build && docker compose logs -f",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "grep -n uvicorn requirements.txt && docker-compose logs -f",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "grep -n uvicorn requirements.txt && (docker compose logs --follow)",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "npm --prefix install run dev:uvicorn",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "uv --directory sync run uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "echo npm run dev >/dev/null+x; sh /dev/null+x",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "git --git-dir .git bisect run npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up -d && npm test",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "git -c core.pager=nodemon log",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "git rebase -ix nodemon main",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "./echo npm run dev",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "case $1 in\n  test ) npm run dev ;;\nesac",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose run web npm run dev up -d",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker compose up -d && docker compose --profile dev logs -f",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "ssh -p 2222 host uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ],
+    [
+      "docker exec -it app uvicorn app:app",
+      "This foreground command appears to start a long-lived server/watch process. Run it with background=true, verify readiness (health endpoint/log signal), then execute tests in a separate command."
+    ]
+  ]
+}

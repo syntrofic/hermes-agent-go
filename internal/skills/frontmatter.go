@@ -92,16 +92,17 @@ func ClipDescription(desc string, limit int) string {
 	if limit <= 0 {
 		limit = PromptDescLimit
 	}
-	if len(desc) <= limit {
+	chars := []rune(desc)
+	if len(chars) <= limit {
 		return desc
 	}
 	if limit <= 3 {
-		return desc[:limit]
+		return string(chars[:limit])
 	}
-	head := desc[:limit-2]
+	head := string(chars[:limit-2])
 	loc := lastWhitespaceRE.FindStringIndex(head)
 	if loc == nil || loc[0] == 0 {
-		return desc[:limit-3] + "..."
+		return string(chars[:limit-3]) + "..."
 	}
 	cut := strings.TrimRightFunc(head[:loc[0]], func(r rune) bool {
 		return unicode.IsSpace(r) || strings.ContainsRune(".,;:-–—(/", r)

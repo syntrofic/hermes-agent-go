@@ -98,7 +98,11 @@ func ListTasks(opts ListTaskOpts) ([]Task, error) {
 		return nil, nil
 	}
 	defer db.Close()
+	return ListTasksOnBoard(db, opts, 0)
+}
 
+// ListTasksOnBoard uses the caller's board, including the worker's pinned DB.
+func ListTasksOnBoard(db *sql.DB, opts ListTaskOpts, limit int) ([]Task, error) {
 	assignee := strings.TrimSpace(opts.Assignee)
 	if opts.Mine && assignee == "" {
 		assignee = profileAuthor()
@@ -132,22 +136,28 @@ func ListTasks(opts ListTaskOpts) ([]Task, error) {
 		}
 	}
 	query += " ORDER BY " + order
+	if limit > 0 {
+		query += " LIMIT ?"
+		args = append(args, limit)
+	}
 
 	rows, err := db.Query(query, args...)
 	if err != nil {
-		// no such table / corrupt → empty (do not create schema)
-		return nil, nil
+		if limit == 0 {
+			return nil, nil
+		} // CLI read-only listing tolerates missing legacy schemas.
+		return nil, err
 	}
 	defer rows.Close()
 	var out []Task
 	for rows.Next() {
 		t, err := scanTask(rows)
 		if err != nil {
-			continue
+			return nil, err
 		}
 		out = append(out, t)
 	}
-	return out, nil
+	return out, rows.Err()
 }
 
 func sortKeys() []string {

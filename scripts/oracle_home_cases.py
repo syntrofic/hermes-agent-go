@@ -11,6 +11,10 @@ interrupt_after (seconds to sleep before SIGINT). Pair with env HERMES_KANBAN_MA
 Go replay. Usage: oracle/venv/bin/python scripts/oracle_home_cases.py <src-hermes> <suite.json> <out.json>
 """
 import glob, hashlib, json, os, re, shutil, sqlite3, subprocess, sys, tarfile, tempfile, time
+from contextlib import ExitStack
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import threading
 from ruamel.yaml import YAML
 _Y = YAML(typ="safe", pure=True)
 
@@ -103,7 +107,7 @@ def scrubbed(text, patterns):
 
 out = []
 for case in suite["cases"]:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, ExitStack() as services:
         home = os.path.join(tmp, "u")
         hh = os.path.join(home, ".hermes")
         os.makedirs(hh)
@@ -123,7 +127,30 @@ for case in suite["cases"]:
                 c.execute(q)
             c.commit()
             c.close()
+        skill_addr = "<SKILL_HTTP>"
         for cmd in case.get("setup", []):  # shell lines run in HERMES_HOME before the steps
+            if cmd == "@serve-skills":
+                handler = partial(SimpleHTTPRequestHandler, directory=os.path.join(tmp, "serve"))
+                server = services.enter_context(ThreadingHTTPServer(("127.0.0.1", 0), handler))
+                threading.Thread(target=server.serve_forever, daemon=True).start()
+                services.callback(server.shutdown)
+                skill_addr = "127.0.0.1:" + str(server.server_port)
+                continue
+            if cmd == "@serve-mcp-device":
+                port_file = os.path.join(tmp, "base.txt")
+                child = services.enter_context(subprocess.Popen(
+                    [sys.executable, "fixtures/mcp_oauth_device_mock.py", port_file], cwd=hh,
+                    env={"PATH": os.environ["PATH"], "HOME": home, "HERMES_HOME": hh}))
+                services.callback(child.terminate)
+                for _ in range(500):
+                    if child.poll() is not None:
+                        raise RuntimeError("MCP fixture exited")
+                    if os.path.exists(port_file) and os.path.getsize(port_file):
+                        break
+                    time.sleep(0.02)
+                else:
+                    raise TimeoutError("MCP fixture did not start")
+                continue
             subprocess.run(["sh", "-c", cmd.replace("<TMP>", tmp)], cwd=hh, check=True, env={"PATH": os.environ["PATH"], "HOME": home,
                            "HERMES_HOME": hh, "TZ": "UTC", "LANG": "C.UTF-8"})
         scrub = case.get("scrub", [])
@@ -132,7 +159,7 @@ for case in suite["cases"]:
             env = {"PATH": os.environ["PATH"], "HOME": home, "HERMES_HOME": hh, "TZ": "UTC",
                    "LANG": "C.UTF-8", "NO_COLOR": "1", "TERM": "dumb", "COLUMNS": "100"}
             env.update(st.get("env", {}))
-            argv = [a.replace("<TMP>", tmp) for a in st["argv"]]
+            argv = [a.replace("<TMP>", tmp).replace("<SKILL_HTTP>", skill_addr) for a in st["argv"]]
             interrupt_after = st.get("interrupt_after")
             wait_for = st.get("interrupt_wait_for")  # substring on stdout before arming interrupt
             if interrupt_after is not None:
@@ -189,10 +216,12 @@ for case in suite["cases"]:
             rec = {"argv": st["argv"], "stdin": st.get("stdin", ""), "env": st.get("env", {}),
                    "interrupt_after": interrupt_after, "interrupt_wait_for": wait_for, "interrupt_sql": st.get("interrupt_sql") or [],
                    "exit": p.returncode,
-                   "stdout": scrubbed(p.stdout.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub),
+                   "stdout": scrubbed(p.stdout.replace(skill_addr, "<SKILL_HTTP>").replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub),
                    "files": _tmp_masked({rel: watched(hh, rel) for rel in case.get("watch", [])}, tmp)}
             if case.get("stderr"):  # opt-in: compare stderr too
                 rec["stderr"] = scrubbed(p.stderr.replace(home, "<HOME>").replace(tmp, "<TMP>"), scrub)
+            if skill_addr != "<SKILL_HTTP>":
+                rec["files"] = json.loads(json.dumps(rec["files"]).replace(skill_addr, "<SKILL_HTTP>"))
             steps.append(rec)
             if p.stderr.strip():
                 print(f"[{case['name']}] stderr: {p.stderr.strip()[:200]}", file=sys.stderr)

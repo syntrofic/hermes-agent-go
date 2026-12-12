@@ -1,0 +1,889 @@
+[
+  {
+    "method": "GET",
+    "suffix": "",
+    "body": {},
+    "code": 200,
+    "response": {
+      "version": 2,
+      "primary": "local",
+      "launchMode": "primary",
+      "lastUsed": "local",
+      "secureTokenStorage": true,
+      "connections": [
+        {
+          "id": "local",
+          "kind": "local",
+          "label": "This device",
+          "tokenSet": false,
+          "tokenPreview": null,
+          "headerNames": []
+        }
+      ],
+      "quarantined": []
+    },
+    "revision": 0
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "kind": "remote",
+      "label": "No key",
+      "url": "missing.invalid"
+    },
+    "code": 400,
+    "response": {
+      "detail": "Remote gateway session token is required."
+    },
+    "revision": 0
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "kind": "local",
+      "label": "Office"
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "connection": {
+        "id": "local",
+        "kind": "local",
+        "label": "Office",
+        "tokenSet": false,
+        "tokenPreview": null,
+        "headerNames": []
+      },
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "primary",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 1
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "kind": "remote",
+      "label": "Lab",
+      "url": "https://lab.invalid:443/base/?keep=no",
+      "token": "TESTONLY-session-123456",
+      "headers": {
+        "CF-One": "TESTONLY-header-one",
+        "CF-Two": "TESTONLY-header-two",
+        "Authorization": "TESTONLY-not-permitted"
+      }
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "connection": {
+        "id": "lab",
+        "kind": "remote",
+        "label": "Lab",
+        "url": "https://lab.invalid/base",
+        "authMode": "token",
+        "tokenSet": true,
+        "tokenPreview": "...123456",
+        "headerNames": [
+          "CF-One",
+          "CF-Two"
+        ]
+      },
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "primary",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One",
+              "CF-Two"
+            ]
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 2
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "id": "lab",
+      "kind": "remote",
+      "label": "Lab A",
+      "headers": {
+        "CF-One": null
+      }
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "connection": {
+        "id": "lab",
+        "kind": "remote",
+        "label": "Lab A",
+        "url": "https://lab.invalid/base",
+        "authMode": "token",
+        "tokenSet": true,
+        "tokenPreview": "...123456",
+        "headerNames": [
+          "CF-One"
+        ]
+      },
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "primary",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 3
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "kind": "cloud",
+      "label": "Lab A",
+      "url": "https://dup.invalid"
+    },
+    "code": 400,
+    "response": {
+      "detail": "A connection named \"Lab A\" already exists. Connection names must be unique."
+    },
+    "revision": 3
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "kind": "cloud",
+      "label": "Cloud",
+      "url": "https://cloud.invalid",
+      "org": "fixture"
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "connection": {
+        "id": "cloud",
+        "kind": "cloud",
+        "label": "Cloud",
+        "url": "https://cloud.invalid",
+        "authMode": "oauth",
+        "org": "fixture",
+        "tokenSet": false,
+        "tokenPreview": null,
+        "headerNames": []
+      },
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "primary",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 4
+  },
+  {
+    "method": "POST",
+    "suffix": "",
+    "body": {
+      "kind": "ssh",
+      "label": "Box",
+      "host": "ssh unit@box.invalid:2222",
+      "remoteProfile": "studio"
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "connection": {
+        "id": "box",
+        "kind": "ssh",
+        "label": "Box",
+        "host": "box.invalid",
+        "user": "unit",
+        "port": 2222,
+        "remoteProfile": "studio",
+        "tokenSet": false,
+        "tokenPreview": null,
+        "headerNames": []
+      },
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "primary",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "box",
+            "kind": "ssh",
+            "label": "Box",
+            "host": "box.invalid",
+            "user": "unit",
+            "port": 2222,
+            "remoteProfile": "studio",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 5
+  },
+  {
+    "method": "POST",
+    "suffix": "/launch-mode",
+    "body": {
+      "mode": "last-used"
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "last-used",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "box",
+            "kind": "ssh",
+            "label": "Box",
+            "host": "box.invalid",
+            "user": "unit",
+            "port": 2222,
+            "remoteProfile": "studio",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 6
+  },
+  {
+    "method": "POST",
+    "suffix": "/last-used",
+    "body": {
+      "id": "box"
+    },
+    "code": 200,
+    "response": {
+      "ok": true,
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "last-used",
+        "lastUsed": "box",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "box",
+            "kind": "ssh",
+            "label": "Box",
+            "host": "box.invalid",
+            "user": "unit",
+            "port": 2222,
+            "remoteProfile": "studio",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 7
+  },
+  {
+    "method": "POST",
+    "suffix": "/lab/primary",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "registry": {
+        "version": 2,
+        "primary": "lab",
+        "launchMode": "last-used",
+        "lastUsed": "box",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "box",
+            "kind": "ssh",
+            "label": "Box",
+            "host": "box.invalid",
+            "user": "unit",
+            "port": 2222,
+            "remoteProfile": "studio",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 8
+  },
+  {
+    "method": "POST",
+    "suffix": "/lab/primary",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "registry": {
+        "version": 2,
+        "primary": "lab",
+        "launchMode": "last-used",
+        "lastUsed": "box",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "lab",
+            "kind": "remote",
+            "label": "Lab A",
+            "url": "https://lab.invalid/base",
+            "authMode": "token",
+            "tokenSet": true,
+            "tokenPreview": "...123456",
+            "headerNames": [
+              "CF-One"
+            ]
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "box",
+            "kind": "ssh",
+            "label": "Box",
+            "host": "box.invalid",
+            "user": "unit",
+            "port": 2222,
+            "remoteProfile": "studio",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 8
+  },
+  {
+    "method": "POST",
+    "suffix": "/missing/primary",
+    "body": {},
+    "code": 404,
+    "response": {
+      "detail": "No connection with id \"missing\"."
+    },
+    "revision": 8
+  },
+  {
+    "method": "POST",
+    "suffix": "/launch-mode",
+    "body": {
+      "mode": "unsupported"
+    },
+    "code": 400,
+    "response": {
+      "detail": "Unknown connection launch mode \"unsupported\"."
+    },
+    "revision": 8
+  },
+  {
+    "method": "POST",
+    "suffix": "/last-used",
+    "body": {
+      "id": "missing"
+    },
+    "code": 404,
+    "response": {
+      "detail": "No connection with id \"missing\"."
+    },
+    "revision": 8
+  },
+  {
+    "method": "DELETE",
+    "suffix": "/local",
+    "body": {},
+    "code": 400,
+    "response": {
+      "detail": "The local connection cannot be removed."
+    },
+    "revision": 8
+  },
+  {
+    "method": "POST",
+    "suffix": "/local/test",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "baseUrl": null,
+      "version": "0.0.0"
+    },
+    "revision": 8
+  },
+  {
+    "method": "POST",
+    "suffix": "/cloud/test",
+    "body": {},
+    "code": 400,
+    "response": {
+      "detail": "This connection is not signed in. Sign in to it first."
+    },
+    "revision": 8
+  },
+  {
+    "method": "GET",
+    "suffix": "/lab/oauth",
+    "body": {},
+    "code": 400,
+    "response": {
+      "detail": "\"Lab A\" does not sign in with OAuth."
+    },
+    "revision": 8
+  },
+  {
+    "method": "GET",
+    "suffix": "/cloud/oauth",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "signedIn": false,
+      "provider": "",
+      "userId": "",
+      "expiresAt": 0,
+      "pending": false
+    },
+    "revision": 8
+  },
+  {
+    "method": "DELETE",
+    "suffix": "/cloud/oauth",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true
+    },
+    "revision": 8
+  },
+  {
+    "method": "GET",
+    "suffix": "/box/ssh",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "connected": false
+    },
+    "revision": 8
+  },
+  {
+    "method": "GET",
+    "suffix": "/local/ssh",
+    "body": {},
+    "code": 400,
+    "response": {
+      "detail": "\"Office\" is not an SSH connection."
+    },
+    "revision": 8
+  },
+  {
+    "method": "DELETE",
+    "suffix": "/box/ssh",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "disconnected": false
+    },
+    "revision": 8
+  },
+  {
+    "method": "DELETE",
+    "suffix": "/missing",
+    "body": {},
+    "code": 404,
+    "response": {
+      "detail": "No connection with id \"missing\"."
+    },
+    "revision": 8
+  },
+  {
+    "method": "DELETE",
+    "suffix": "/lab",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "last-used",
+        "lastUsed": "box",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "box",
+            "kind": "ssh",
+            "label": "Box",
+            "host": "box.invalid",
+            "user": "unit",
+            "port": 2222,
+            "remoteProfile": "studio",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 9
+  },
+  {
+    "method": "DELETE",
+    "suffix": "/box",
+    "body": {},
+    "code": 200,
+    "response": {
+      "ok": true,
+      "registry": {
+        "version": 2,
+        "primary": "local",
+        "launchMode": "last-used",
+        "lastUsed": "local",
+        "secureTokenStorage": true,
+        "connections": [
+          {
+            "id": "local",
+            "kind": "local",
+            "label": "Office",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud",
+            "label": "Cloud",
+            "url": "https://cloud.invalid",
+            "authMode": "oauth",
+            "org": "fixture",
+            "tokenSet": false,
+            "tokenPreview": null,
+            "headerNames": []
+          }
+        ],
+        "quarantined": []
+      }
+    },
+    "revision": 10
+  },
+  {
+    "method": "GET",
+    "suffix": "",
+    "body": {},
+    "code": 200,
+    "response": {
+      "version": 2,
+      "primary": "local",
+      "launchMode": "last-used",
+      "lastUsed": "local",
+      "secureTokenStorage": true,
+      "connections": [
+        {
+          "id": "local",
+          "kind": "local",
+          "label": "Office",
+          "tokenSet": false,
+          "tokenPreview": null,
+          "headerNames": []
+        },
+        {
+          "id": "cloud",
+          "kind": "cloud",
+          "label": "Cloud",
+          "url": "https://cloud.invalid",
+          "authMode": "oauth",
+          "org": "fixture",
+          "tokenSet": false,
+          "tokenPreview": null,
+          "headerNames": []
+        }
+      ],
+      "quarantined": []
+    },
+    "revision": 10
+  }
+]

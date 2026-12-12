@@ -1,0 +1,189 @@
+[
+ {
+  "args": {
+   "action": "unknown"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": false, \"error\": \"action must be one of: create, switch, list.\"}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "list"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"active_id\": null, \"projects\": []}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "create",
+   "name": " "
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": false, \"error\": \"name is required\"}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "create",
+   "name": "Alpha App",
+   "path": "~/alpha"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": true, \"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\"}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "create",
+   "name": "Clash",
+   "path": "./alpha"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": true, \"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\"}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "create",
+   "name": "Beta 测试",
+   "path": "./beta"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": true, \"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\"}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "create",
+   "name": "No folder"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": true, \"id\": \"<ID2>\", \"slug\": \"no-folder\", \"name\": \"No folder\", \"primary_path\": null}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "list"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"active_id\": null, \"projects\": [{\"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"active\": false}, {\"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\", \"active\": false}, {\"id\": \"<ID2>\", \"slug\": \"no-folder\", \"name\": \"No folder\", \"primary_path\": null, \"active\": false}]}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "unknown"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": false, \"error\": \"no project matching 'unknown'\"}",
+  "active": ""
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "alpha app"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"success\": true, \"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"moved\": false, \"not_moved_reason\": \"no calling session\"}",
+  "active": "<ID0>"
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "BETA"
+  },
+  "task": "cli",
+  "move": null,
+  "result": "{\"success\": true, \"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\", \"moved\": false, \"not_moved_reason\": \"no live GUI session to move (CLI/messaging): only the active project changed\"}",
+  "active": "<ID1>"
+ },
+ {
+  "args": {
+   "action": "list"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"active_id\": \"<ID1>\", \"projects\": [{\"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"active\": false}, {\"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\", \"active\": true}, {\"id\": \"<ID2>\", \"slug\": \"no-folder\", \"name\": \"No folder\", \"primary_path\": null, \"active\": false}]}",
+  "active": "<ID1>"
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "ALPHA-APP"
+  },
+  "task": "live",
+  "move": "pending",
+  "result": "{\"success\": true, \"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"moved\": \"pending\", \"note\": \"This chat moves to <HOME>/alpha when this turn ends; commands in this turn still run in the current folder. If the folder is gone by then, the chat stays put.\"}",
+  "active": "<ID1>"
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "alpha-app"
+  },
+  "task": "live",
+  "move": true,
+  "result": "{\"success\": true, \"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"moved\": true}",
+  "active": "<ID1>"
+ },
+ {
+  "args": {
+   "action": "list"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"active_id\": \"<ID1>\", \"projects\": [{\"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"active\": false}, {\"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\", \"active\": true}, {\"id\": \"<ID2>\", \"slug\": \"no-folder\", \"name\": \"No folder\", \"primary_path\": null, \"active\": false}]}",
+  "active": "<ID1>"
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "alpha-app"
+  },
+  "task": "dead",
+  "move": false,
+  "result": "{\"success\": true, \"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"moved\": false, \"not_moved_reason\": \"no live GUI session owns this task\"}",
+  "active": "<ID0>"
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "beta"
+  },
+  "task": "live",
+  "move": "error",
+  "result": "{\"success\": true, \"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\", \"moved\": false, \"not_moved_reason\": \"workspace move failed: fixture unavailable\"}",
+  "active": "<ID1>"
+ },
+ {
+  "args": {
+   "action": "switch",
+   "name": "No folder"
+  },
+  "task": "live",
+  "move": true,
+  "result": "{\"success\": true, \"id\": \"<ID2>\", \"slug\": \"no-folder\", \"name\": \"No folder\", \"primary_path\": null, \"moved\": false, \"not_moved_reason\": \"project has no folder\"}",
+  "active": "<ID2>"
+ },
+ {
+  "args": {
+   "action": "list"
+  },
+  "task": "",
+  "move": null,
+  "result": "{\"active_id\": \"<ID2>\", \"projects\": [{\"id\": \"<ID0>\", \"slug\": \"alpha-app\", \"name\": \"Alpha App\", \"primary_path\": \"<HOME>/alpha\", \"active\": false}, {\"id\": \"<ID1>\", \"slug\": \"beta\", \"name\": \"Beta \\u6d4b\\u8bd5\", \"primary_path\": \"<HOME>/beta\", \"active\": false}, {\"id\": \"<ID2>\", \"slug\": \"no-folder\", \"name\": \"No folder\", \"primary_path\": null, \"active\": true}]}",
+  "active": "<ID2>"
+ }
+]

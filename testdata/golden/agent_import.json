@@ -1,0 +1,357 @@
+{
+  "markdown": [
+    {
+      "input": "Short paragraph\ncontinued\n\n- First\n- Second\n- SECOND\n",
+      "output": [
+        "Short paragraph continued",
+        "First",
+        "Second"
+      ]
+    },
+    {
+      "input": "# AGENTS.md\n## Behavior\n- Prefer tests.\n### Scripts\n* Check output.\n## More\n1. Read carefully",
+      "output": [
+        "Behavior: Prefer tests.",
+        "Behavior > Scripts: Check output.",
+        "More: Read carefully"
+      ]
+    },
+    {
+      "input": "# CLAUDE.md\n## Context\nbefore\n```\n- skipped\n```\nafter\n",
+      "output": [
+        "Context: before",
+        "Context: after"
+      ]
+    },
+    {
+      "input": "|column|type|\n|--|--|\n# Section\n- 世界\n* 世界\n",
+      "output": [
+        "Section: 世界"
+      ]
+    },
+    {
+      "input": "First\n\n first  \n\n1. Another note\n2. one more",
+      "output": [
+        "First",
+        "Another note",
+        "one more"
+      ]
+    },
+    {
+      "input": "# MEMORY.md\n# Other\n### Third\nA\nB",
+      "output": [
+        "Other > Third: A B"
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "schedule": {
+        "kind": "hourly",
+        "minute": 7
+      },
+      "zone": "America/New_York",
+      "output": "7 * * * *"
+    },
+    {
+      "schedule": {
+        "kind": "daily",
+        "time": "07:15"
+      },
+      "zone": "America/New_York",
+      "output": "15 7 * * *"
+    },
+    {
+      "schedule": {
+        "kind": "weekdays",
+        "time": "10:30"
+      },
+      "zone": "America/New_York",
+      "output": "30 10 * * 1-5"
+    },
+    {
+      "schedule": {
+        "kind": "weekly",
+        "time": "12:00",
+        "weekday": 6
+      },
+      "zone": "America/New_York",
+      "output": "0 12 * * 6"
+    },
+    {
+      "schedule": {
+        "kind": "monthly",
+        "time": "22:10",
+        "day": 8
+      },
+      "zone": "America/New_York",
+      "output": "10 22 8 * *"
+    },
+    {
+      "schedule": {
+        "kind": "once",
+        "date": "2026-07-01",
+        "time": "09:00"
+      },
+      "zone": "America/New_York",
+      "output": "2026-07-01T09:00:00-04:00"
+    },
+    {
+      "schedule": {
+        "kind": "custom",
+        "expression": "15/30 7 * * *"
+      },
+      "zone": "America/New_York",
+      "output": ""
+    },
+    {
+      "schedule": {
+        "kind": "custom",
+        "expression": "*/15 7 * * *"
+      },
+      "zone": "America/New_York",
+      "output": "*/15 7 * * *"
+    },
+    {
+      "schedule": {
+        "kind": "interval",
+        "unit": "minutes",
+        "amount": 1,
+        "anchorAt": "2026-05-20T13:07:00Z"
+      },
+      "zone": "America/New_York",
+      "output": "* * * * *"
+    },
+    {
+      "schedule": {
+        "kind": "interval",
+        "unit": "minutes",
+        "amount": 15,
+        "anchorAt": "2026-05-20T13:07:00Z"
+      },
+      "zone": "America/New_York",
+      "output": "7-59/15 * * * *"
+    },
+    {
+      "schedule": {
+        "kind": "interval",
+        "unit": "hours",
+        "amount": 4,
+        "anchorAt": "2026-05-20T13:07:00Z"
+      },
+      "zone": "America/New_York",
+      "output": "7 1-23/4 * * *"
+    },
+    {
+      "schedule": {
+        "kind": "interval",
+        "unit": "days",
+        "amount": 1,
+        "anchorAt": "2026-05-20T13:07:00Z"
+      },
+      "zone": "America/New_York",
+      "output": "7 13 * * *"
+    },
+    {
+      "schedule": {
+        "kind": "interval",
+        "unit": "days",
+        "amount": 3,
+        "anchorAt": "2026-05-20T13:07:00Z"
+      },
+      "zone": "America/New_York",
+      "output": "every 3d"
+    },
+    {
+      "schedule": {
+        "kind": "advanced",
+        "months": [
+          2,
+          6
+        ],
+        "days": {
+          "kind": "days-of-week",
+          "days": [
+            2,
+            5
+          ]
+        },
+        "time": {
+          "kind": "at-time",
+          "time": "06:50"
+        }
+      },
+      "zone": "America/New_York",
+      "output": "50 6 * 2,6 2,5"
+    },
+    {
+      "schedule": {
+        "kind": "advanced",
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "days": {
+          "kind": "every-day"
+        },
+        "time": {
+          "kind": "interval",
+          "unit": "hours",
+          "amount": 3
+        }
+      },
+      "zone": "America/New_York",
+      "output": "0 */3 * * *"
+    },
+    {
+      "schedule": {
+        "kind": "unknown"
+      },
+      "zone": "America/New_York",
+      "output": ""
+    }
+  ],
+  "rules": [
+    {
+      "input": "AUTH",
+      "secret": true
+    },
+    {
+      "input": "ENV",
+      "secret": false
+    },
+    {
+      "input": "LANG",
+      "secret": false
+    },
+    {
+      "input": "authKey",
+      "secret": true
+    },
+    {
+      "input": "password",
+      "secret": true
+    },
+    {
+      "input": "HOME",
+      "secret": false
+    },
+    {
+      "input": "GH_TOKEN",
+      "secret": true
+    },
+    {
+      "input": "my_private_key",
+      "secret": true
+    },
+    {
+      "input": "ACCESS_KEY_ID",
+      "secret": true
+    },
+    {
+      "input": "provider_credential",
+      "secret": true
+    },
+    {
+      "input": "API-KEY",
+      "secret": true
+    },
+    {
+      "input": "abc_secret",
+      "secret": true
+    },
+    {
+      "input": "tokenUser",
+      "secret": false
+    }
+  ],
+  "grok": [
+    {
+      "input": "{\"name\":\"sample\",\"instructions\":\"Demo\"}",
+      "output": [
+        {
+          "name": "sample",
+          "instructions": "Demo"
+        }
+      ],
+      "redacted": 0
+    },
+    {
+      "input": "[{\"name\":\"a\",\"instructions\":\"one\"},{\"name\":\"b\",\"title\":\"two\"}]",
+      "output": [
+        {
+          "name": "a",
+          "instructions": "one"
+        },
+        {
+          "name": "b",
+          "title": "two"
+        }
+      ],
+      "redacted": 0
+    },
+    {
+      "input": "{“bots”:[{“name”:“Echo”,“memories”:[“A”,]},]}",
+      "output": [
+        {
+          "name": "Echo",
+          "memories": [
+            "A"
+          ]
+        }
+      ],
+      "redacted": 0
+    },
+    {
+      "input": "{\"bots\":[{\"name\":\"A\",\"memories\":[\"First\",\"Repeated\"]},{\"name\":\"a\",\"memories\":[\"Repeated\",\"Last\"]}]}",
+      "output": [
+        {
+          "name": "a",
+          "memories": [
+            "First",
+            "Repeated",
+            "Last"
+          ]
+        }
+      ],
+      "redacted": 0
+    },
+    {
+      "input": "{\"bots\":[{\"name\":\"A\",\"instructions\":\"Sample sk-abcdefghijklmnopqrstuvwxyz\"}]}",
+      "output": [
+        {
+          "name": "A",
+          "instructions": "Sample [redacted]"
+        }
+      ],
+      "redacted": 1
+    },
+    {
+      "input": "```json\n{\"bots\":[{\"name\":\"A\",\"skills\":[{\"name\":\"One\"}]}]}\n```\n```json\n{\"bots\":[{\"name\":\"A\",\"skills\":[{\"name\":\"Two\"}]}]}\n```",
+      "output": [
+        {
+          "name": "A",
+          "skills": [
+            {
+              "name": "One"
+            },
+            {
+              "name": "Two"
+            }
+          ]
+        }
+      ],
+      "redacted": 0
+    }
+  ]
+}

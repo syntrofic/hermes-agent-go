@@ -9,8 +9,6 @@ import (
 )
 
 // ComputeTaskDiagnostics is official compute_task_diagnostics for the shipped rules.
-// Boot-witness `|` fingerprint equality vs /proc start-time compare stays leftover
-// (unverifiable fingerprints do not suppress stale_running).
 func ComputeTaskDiagnostics(task DiagTask, events []ShowEvent, runs []ShowRun, now int64, cfg DiagConfig, graph *TaskGraph) []Diagnostic {
 	if cfg == nil {
 		cfg = DiagConfig{}

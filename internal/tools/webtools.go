@@ -20,7 +20,7 @@ const (
 	webExtractMaxURLs    = 5
 )
 
-// Test hooks. Production stays nil (no network, official no-provider typography).
+// Optional test hooks.
 // Hooks run only after official validation and URL policy.
 var (
 	webSearchHook  func(query string, limit int) map[string]any
@@ -86,10 +86,8 @@ func webExtractItemURL(item any) (string, bool) {
 	return "", false
 }
 
-// WebSearch validates official arguments and then uses a configured hook or
-// returns the official no-provider typography. It never dials a vendor API.
+// WebSearch resolves the search provider independently of web.extract_backend.
 func WebSearch(args map[string]any, env Env) string {
-	_ = env
 	q, _ := args["query"].(string)
 	if strings.TrimSpace(q) == "" {
 		return officialJSON(map[string]any{"error": webSearchEmptyQuery, "success": false})
@@ -98,92 +96,77 @@ func WebSearch(args map[string]any, env Env) string {
 	if webSearchHook != nil {
 		return officialJSONIndent(webSearchHook(strings.TrimSpace(q), limit))
 	}
-	return officialJSONIndent(map[string]any{"success": false, "error": webNoSearchProvider})
+	provider, msg := resolveWebProvider(env, "search")
+	if msg != "" {
+		return officialJSONIndent(map[string]any{"success": false, "error": msg})
+	}
+	data, err := provider.search(strings.TrimSpace(q), limit)
+	if err != nil {
+		return officialJSONIndent(map[string]any{"success": false, "error": provider.fail(err.Error())})
+	}
+	return officialJSONIndent(map[string]any{"success": true, "data": data})
 }
 
-// WebExtract validates official URL policy (secrets, schemes, SSRF) before any
-// hook. It never fetches an untrusted address and never uses a live API key.
+// WebExtract checks all inputs for secrets before DNS, cache, or vendor calls.
+// Local addresses and malformed items remain per-entry failures.
 func WebExtract(args map[string]any, env Env) string {
-	_ = env
-	raw := args["urls"]
-	var items []any
-	if list, ok := raw.([]any); ok {
-		items = list
-	}
-	if len(items) > webExtractMaxURLs {
-		items = items[:webExtractMaxURLs]
-	}
-	type entry struct {
-		index int
-		url   string
-		err   string
-		ok    bool
-	}
-	var total []entry
-	var fetch []string
-	var fetchIdx []int
-	for i, item := range items {
-		u, ok := webExtractItemURL(item)
-		if !ok {
-			total = append(total, entry{index: i, err: fmt.Sprintf(webInvalidItemTpl, i)})
-			continue
-		}
-		norm := normalizeURLForRequest(u)
-		if urlCarriesSecret(u) || urlCarriesSecret(norm) {
-			return officialJSON(map[string]any{"success": false, "error": webSecretURLError})
-		}
-		if !isSafeURL(norm) {
-			total = append(total, entry{index: i, url: norm, err: webSSRFError})
-			continue
-		}
-		total = append(total, entry{index: i, url: norm, ok: true})
-		fetch = append(fetch, norm)
-		fetchIdx = append(fetchIdx, i)
-	}
-
-	charLimit := clampExtractChars(args)
-	fetched := map[int]map[string]any{}
-	if len(fetch) > 0 {
-		if webExtractHook == nil {
-			return officialJSON(map[string]any{"success": false, "error": webNoExtractProvider})
-		}
-		rows := webExtractHook(fetch, charLimit)
-		for i, url := range fetch {
-			row := map[string]any{"url": url, "title": "", "content": "", "error": nil}
-			if i < len(rows) && rows[i] != nil {
-				for k, v := range rows[i] {
-					row[k] = v
-				}
-			}
-			if c, ok := row["content"].(string); ok && len(c) > charLimit {
-				row["content"] = c[:charLimit/2] + "\n\n…\n\n" + c[len(c)-charLimit/2:]
-			}
-			fetched[fetchIdx[i]] = row
+	items, _ := args["urls"].([]any)
+	if urls, ok := args["urls"].([]string); ok {
+		for _, u := range urls {
+			items = append(items, u)
 		}
 	}
-
-	var results []map[string]any
-	for _, e := range total {
-		if !e.ok {
-			results = append(results, map[string]any{
-				"url": e.url, "title": "", "content": "", "error": e.err,
-			})
-			continue
-		}
-		if row, ok := fetched[e.index]; ok {
-			results = append(results, row)
-		}
-	}
-	if len(results) == 0 {
+	if len(items) == 0 {
 		return officialJSON(map[string]any{"error": webEmptyExtract})
 	}
-	// trim to official keys
-	var trimmed []map[string]any
-	for _, r := range results {
-		row := map[string]any{
-			"url": r["url"], "title": r["title"], "content": r["content"], "error": r["error"],
+	rows := make([]webPage, min(len(items), webExtractMaxURLs))
+	for i, item := range items {
+		raw, ok := webExtractItemURL(item)
+		if ok && urlCarriesSecret(raw) {
+			return officialJSON(map[string]any{"success": false, "error": webSecretURLError})
 		}
-		trimmed = append(trimmed, row)
+		if i >= len(rows) {
+			continue
+		}
+		if !ok {
+			rows[i].Error = fmt.Sprintf(webInvalidItemTpl, i)
+			continue
+		}
+		rows[i].URL = normalizeURLForRequest(raw)
 	}
-	return officialJSONIndent(map[string]any{"results": trimmed})
+	var urls []string
+	var positions []int
+	for i, page := range rows {
+		if page.Error != "" {
+			continue
+		}
+		if !isSafeURL(page.URL) {
+			rows[i].Error = webSSRFError
+			continue
+		}
+		urls = append(urls, page.URL)
+		positions = append(positions, i)
+	}
+	if len(urls) > 0 {
+		provider, msg := resolveWebProvider(env, "extract")
+		if msg != "" && webExtractHook == nil {
+			return officialJSON(map[string]any{"success": false, "error": msg})
+		}
+		if webExtractHook != nil {
+			provider.cache = false
+		}
+		limit := provider.limit
+		if args["char_limit"] != nil || limit <= 0 {
+			limit = clampExtractChars(args)
+		}
+		format, _ := args["format"].(string)
+		for i, page := range provider.extract(env, urls, format, limit) {
+			rows[positions[i]] = webBudget(page, provider.dir, limit)
+		}
+	}
+	results := make([]map[string]any, len(rows))
+	for i, page := range rows {
+		results[i] = page.model()
+	}
+	return officialJSONIndent(map[string]any{"results": results})
 }

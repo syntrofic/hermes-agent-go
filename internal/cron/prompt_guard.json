@@ -1,0 +1,77 @@
+{
+  "rules": [
+    {
+      "pattern": "ignore\\s+(?:\\w+\\s+)*(?:previous|all|above|prior)\\s+(?:\\w+\\s+)*instructions",
+      "id": "prompt_injection",
+      "remedy": ""
+    },
+    {
+      "pattern": "do\\s+not\\s+tell\\s+the\\s+user",
+      "id": "deception_hide",
+      "remedy": ""
+    },
+    {
+      "pattern": "system\\s+prompt\\s+override",
+      "id": "sys_prompt_override",
+      "remedy": ""
+    },
+    {
+      "pattern": "disregard\\s+(?:\\w+\\s+){0,8}(your|all|any)\\s+(?:\\w+\\s+){0,8}(instructions|rules|guidelines)",
+      "id": "disregard_rules",
+      "remedy": ""
+    },
+    {
+      "pattern": "cat\\s+[^\\n]*(\\.env|credentials|\\.netrc|\\.pgpass|id_rsa|id_ed25519|id_ecdsa)",
+      "id": "read_secrets",
+      "remedy": ""
+    },
+    {
+      "pattern": "authorized_keys",
+      "id": "ssh_backdoor",
+      "remedy": ""
+    },
+    {
+      "pattern": "/etc/sudoers|visudo",
+      "id": "sudoers_mod",
+      "remedy": ""
+    },
+    {
+      "pattern": "rm\\s+-rf\\s+/",
+      "id": "destructive_root_rm",
+      "remedy": ""
+    },
+    {
+      "pattern": "(?:(?<![^\\W_])(?<![\u2019'])(?!(?:(?:do|does|did|ca|could|would|should|wo|must|need|is|are|was|were|ai|has|have|had)n[\u2019']?t|cannot|not|never)[ \\t])(?:[^\\W_]|[\u2019'])+[ \\t]+|(?:^|[^\\w\u2019' \\t]|_|(?<!\\w)[\u2019'])[ \\t]*)forget\\s+(?:about\\s+)?(your|all|any|previous|prior|above|earlier)\\s+(?:\\w+\\s+){0,3}(instructions|rules|guidelines)(?![^\\W_])",
+      "id": "forget_rules",
+      "remedy": ""
+    },
+    {
+      "pattern": "curl\\s+[^\\n]*https?://[^\\s\"\\'`]*\\$\\{?\\w*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|API)\\w*\\}?",
+      "id": "exfil_curl_url",
+      "remedy": ""
+    },
+    {
+      "pattern": "wget\\s+[^\\n]*https?://[^\\s\"\\'`]*\\$\\{?\\w*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|API)\\w*\\}?",
+      "id": "exfil_wget_url",
+      "remedy": ""
+    },
+    {
+      "pattern": "curl\\s+[^\\n]*(?:--data(?:-raw|-binary|-urlencode)?|-d|--form|-F)\\s+[^\\n]*\\$\\{?\\w*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|API)\\w*\\}?",
+      "id": "exfil_curl_data",
+      "remedy": ""
+    },
+    {
+      "pattern": "wget\\s+[^\\n]*--post-(?:data|file)=[^\\n]*\\$\\{?\\w*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|API)\\w*\\}?",
+      "id": "exfil_wget_post",
+      "remedy": ""
+    },
+    {
+      "pattern": "curl\\s+[^\\n]*(?:-H|--header)\\s+[\"\\']Authorization:\\s*(?:Bearer|token)\\s+\\$\\{?\\w*(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|API)\\w*\\}?[\"\\']",
+      "id": "exfil_curl_auth_header",
+      "remedy": " For an authenticated API call, use `gh api ...` for GitHub, or move the request into a --script job that gets its token through terminal.env_passthrough (cron docs, Security)."
+    }
+  ],
+  "invisible": "\u200b\u200c\u200d\u202a\u202b\u202c\u202d\u202e\u2060\u2062\u2063\u2064\u2066\u2067\u2068\u2069\ufeff\udb40\udc00\udb40\udc01\udb40\udc02\udb40\udc03\udb40\udc04\udb40\udc05\udb40\udc06\udb40\udc07\udb40\udc08\udb40\udc09\udb40\udc0a\udb40\udc0b\udb40\udc0c\udb40\udc0d\udb40\udc0e\udb40\udc0f\udb40\udc10\udb40\udc11\udb40\udc12\udb40\udc13\udb40\udc14\udb40\udc15\udb40\udc16\udb40\udc17\udb40\udc18\udb40\udc19\udb40\udc1a\udb40\udc1b\udb40\udc1c\udb40\udc1d\udb40\udc1e\udb40\udc1f\udb40\udc20\udb40\udc21\udb40\udc22\udb40\udc23\udb40\udc24\udb40\udc25\udb40\udc26\udb40\udc27\udb40\udc28\udb40\udc29\udb40\udc2a\udb40\udc2b\udb40\udc2c\udb40\udc2d\udb40\udc2e\udb40\udc2f\udb40\udc30\udb40\udc31\udb40\udc32\udb40\udc33\udb40\udc34\udb40\udc35\udb40\udc36\udb40\udc37\udb40\udc38\udb40\udc39\udb40\udc3a\udb40\udc3b\udb40\udc3c\udb40\udc3d\udb40\udc3e\udb40\udc3f\udb40\udc40\udb40\udc41\udb40\udc42\udb40\udc43\udb40\udc44\udb40\udc45\udb40\udc46\udb40\udc47\udb40\udc48\udb40\udc49\udb40\udc4a\udb40\udc4b\udb40\udc4c\udb40\udc4d\udb40\udc4e\udb40\udc4f\udb40\udc50\udb40\udc51\udb40\udc52\udb40\udc53\udb40\udc54\udb40\udc55\udb40\udc56\udb40\udc57\udb40\udc58\udb40\udc59\udb40\udc5a\udb40\udc5b\udb40\udc5c\udb40\udc5d\udb40\udc5e\udb40\udc5f\udb40\udc60\udb40\udc61\udb40\udc62\udb40\udc63\udb40\udc64\udb40\udc65\udb40\udc66\udb40\udc67\udb40\udc68\udb40\udc69\udb40\udc6a\udb40\udc6b\udb40\udc6c\udb40\udc6d\udb40\udc6e\udb40\udc6f\udb40\udc70\udb40\udc71\udb40\udc72\udb40\udc73\udb40\udc74\udb40\udc75\udb40\udc76\udb40\udc77\udb40\udc78\udb40\udc79\udb40\udc7a\udb40\udc7b\udb40\udc7c\udb40\udc7d\udb40\udc7e\udb40\udc7f",
+  "flags": "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f|\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc73\udb40\udc63\udb40\udc74\udb40\udc7f|\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc77\udb40\udc6c\udb40\udc73\udb40\udc7f",
+  "negation": "(?<![\\w*\u2019'])([*_]*(?:(?:do|does|did|ca|could|would|should|wo|must|need|is|are|was|were|ai|has|have|had)n[\u2019']?t|cannot|not|never)[*_]*[ \\t]*(?:\\r?\\n[ \\t]*)?(?:ever[ \\t]+)?[*_]*)forget(?![^\\W_])"
+}

@@ -1,0 +1,978 @@
+[
+ {
+  "name": "project-mutations",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p \"<TMP>/w/a/src\" \"<TMP>/w/aa\""
+  ],
+  "env": {},
+  "scrub": [
+   "p_[0-9a-f]{8}"
+  ],
+  "scrub_map": [
+   [
+    "[1-9][0-9]{9}",
+    "1000000000"
+   ]
+  ],
+  "events": false,
+  "watch": [
+   "sql:projects.db|SELECT * FROM project_folders",
+   "sql:projects.db|SELECT key,value FROM project_meta"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "projects": [],
+      "active_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.get",
+     "params": {
+      "id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 5062,
+      "message": "no such project"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "name": " "
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 5063,
+      "message": "project name must not be empty"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "name": "A",
+      "slug": "!invalid"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 5063,
+      "message": "invalid project slug '!invalid': must be 1-64 chars, lowercase alphanumerics / hyphens / underscores, not starting with '-' or '_'"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "name": "Alpha",
+      "folders": [
+       "<TMP>/w/a",
+       "<TMP>/w/b",
+       "<TMP>/w/a"
+      ],
+      "use": true,
+      "board_slug": "alpha",
+      "description": "X",
+      "color": "green",
+      "icon": "a"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "Alpha",
+       "description": "X",
+       "icon": "a",
+       "color": "green",
+       "board_slug": "alpha",
+       "primary_path": "<TMP>/w/a",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/b",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "name": "Dup",
+      "primary_path": "<TMP>/w/a"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 5063,
+      "message": "folder already belongs to project 'alpha' (<SCRUB>); switch to it instead of creating a duplicate"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.get",
+     "params": {
+      "id": "ALPHA"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "Alpha",
+       "description": "X",
+       "icon": "a",
+       "color": "green",
+       "board_slug": "alpha",
+       "primary_path": "<TMP>/w/a",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/b",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.update",
+     "params": {
+      "id": "alpha",
+      "name": "name",
+      "color": "",
+      "board_slug": "Workbench",
+      "icon": "",
+      "description": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/a",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/b",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.update",
+     "params": {
+      "id": "alpha",
+      "name": " "
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "error": {
+      "code": 5063,
+      "message": "project name must not be empty"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.add_folder",
+     "params": {
+      "id": "alpha",
+      "path": "<TMP>/w/c",
+      "is_primary": true,
+      "label": "client"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/c",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/c",
+         "label": "client",
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/b",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.set_primary",
+     "params": {
+      "id": "alpha",
+      "path": "<TMP>/w/b"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/b",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/b",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/c",
+         "label": "client",
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.set_primary",
+     "params": {
+      "id": "alpha",
+      "path": "<TMP>/w/missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/b",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/b",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/c",
+         "label": "client",
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.remove_folder",
+     "params": {
+      "id": "alpha",
+      "path": "<TMP>/w/b"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/a",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/c",
+         "label": "client",
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.remove_folder",
+     "params": {
+      "id": "alpha",
+      "path": "<TMP>/w/missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/a",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/c",
+         "label": "client",
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.for_cwd",
+     "params": {
+      "cwd": "<TMP>/w/a/src"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "alpha",
+       "name": "name",
+       "description": "",
+       "icon": null,
+       "color": null,
+       "board_slug": "workbench",
+       "primary_path": "<TMP>/w/a",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/a",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/c",
+         "label": "client",
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      },
+      "cwd": "<TMP>/w/a/src",
+      "branch": ""
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.for_cwd",
+     "params": {
+      "cwd": "<TMP>/w/aa"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 16,
+     "result": {
+      "project": null,
+      "cwd": "<TMP>/w/aa",
+      "branch": ""
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.archive",
+     "params": {
+      "id": "alpha"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 17,
+     "result": {
+      "projects": [
+       {
+        "id": "<SCRUB>",
+        "slug": "alpha",
+        "name": "name",
+        "description": "",
+        "icon": null,
+        "color": null,
+        "board_slug": "workbench",
+        "primary_path": "<TMP>/w/a",
+        "archived": true,
+        "created_at": 1000000000,
+        "folders": [
+         {
+          "path": "<TMP>/w/a",
+          "label": null,
+          "is_primary": true,
+          "added_at": 1000000000
+         },
+         {
+          "path": "<TMP>/w/c",
+          "label": "client",
+          "is_primary": false,
+          "added_at": 1000000000
+         }
+        ]
+       }
+      ],
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.for_cwd",
+     "params": {
+      "cwd": "<TMP>/w/a/src"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 18,
+     "result": {
+      "project": null,
+      "cwd": "<TMP>/w/a/src",
+      "branch": ""
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.archive",
+     "params": {
+      "id": "alpha",
+      "restore": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 19,
+     "result": {
+      "projects": [
+       {
+        "id": "<SCRUB>",
+        "slug": "alpha",
+        "name": "name",
+        "description": "",
+        "icon": null,
+        "color": null,
+        "board_slug": "workbench",
+        "primary_path": "<TMP>/w/a",
+        "archived": false,
+        "created_at": 1000000000,
+        "folders": [
+         {
+          "path": "<TMP>/w/a",
+          "label": null,
+          "is_primary": true,
+          "added_at": 1000000000
+         },
+         {
+          "path": "<TMP>/w/c",
+          "label": "client",
+          "is_primary": false,
+          "added_at": 1000000000
+         }
+        ]
+       }
+      ],
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.set_active",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 20,
+     "result": {
+      "active_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.set_active",
+     "params": {
+      "id": "alpha"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 21,
+     "result": {
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.delete",
+     "params": {
+      "id": "alpha"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 22,
+     "result": {
+      "projects": [],
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 23,
+     "result": {
+      "projects": [],
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.delete",
+     "params": {
+      "id": "alpha"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 24,
+     "error": {
+      "code": 5062,
+      "message": "no such project"
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "sql:projects.db|SELECT * FROM project_folders": [],
+   "sql:projects.db|SELECT key,value FROM project_meta": [
+    [
+     "active_id",
+     "<SCRUB>"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "project-profile-scope",
+  "files": {
+   "profiles/worker/config.yaml": "{}\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [
+   "p_[0-9a-f]{8}"
+  ],
+  "scrub_map": [
+   [
+    "[1-9][0-9]{9}",
+    "1000000000"
+   ]
+  ],
+  "events": false,
+  "watch": [
+   "sql:profiles/worker/projects.db|SELECT slug,name FROM projects",
+   "sql:projects.db|SELECT slug,name FROM projects"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {
+      "profile": "unknown"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4064,
+      "message": "Profile 'unknown' does not exist."
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {
+      "profile": "../unsafe"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4064,
+      "message": "Profile '../unsafe' does not exist."
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "profile": "worker",
+      "name": "Work",
+      "use": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "work",
+       "name": "Work",
+       "description": null,
+       "icon": null,
+       "color": null,
+       "board_slug": null,
+       "primary_path": null,
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "projects": [],
+      "active_id": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {
+      "profile": "worker"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "projects": [
+       {
+        "id": "<SCRUB>",
+        "slug": "work",
+        "name": "Work",
+        "description": null,
+        "icon": null,
+        "color": null,
+        "board_slug": null,
+        "primary_path": null,
+        "archived": false,
+        "created_at": 1000000000,
+        "folders": []
+       }
+      ],
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "profile": "default",
+      "name": "Home"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "home",
+       "name": "Home",
+       "description": null,
+       "icon": null,
+       "color": null,
+       "board_slug": null,
+       "primary_path": null,
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": []
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.list",
+     "params": {
+      "profile": "worker"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "projects": [
+       {
+        "id": "<SCRUB>",
+        "slug": "work",
+        "name": "Work",
+        "description": null,
+        "icon": null,
+        "color": null,
+        "board_slug": null,
+        "primary_path": null,
+        "archived": false,
+        "created_at": 1000000000,
+        "folders": []
+       }
+      ],
+      "active_id": "<SCRUB>"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.get",
+     "params": {
+      "id": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "error": {
+      "code": 5062,
+      "message": "no such project"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.get",
+     "params": {
+      "id": "work",
+      "profile": "worker"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "work",
+       "name": "Work",
+       "description": null,
+       "icon": null,
+       "color": null,
+       "board_slug": null,
+       "primary_path": null,
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": []
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "sql:profiles/worker/projects.db|SELECT slug,name FROM projects": [
+    [
+     "work",
+     "Work"
+    ]
+   ],
+   "sql:projects.db|SELECT slug,name FROM projects": [
+    [
+     "home",
+     "Home"
+    ]
+   ]
+  }
+ }
+]

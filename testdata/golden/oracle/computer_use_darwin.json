@@ -1,0 +1,480 @@
+[
+ {
+  "name": "browser_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "browser"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "usage: hermes browser [-h] {close-profile,export-signins} ...\n\nHelpers for real-profile browsing (browser.use_real_profile). close-profile terminates the browser\nprocess tree holding your default profile so Hermes can copy it — DESTRUCTIVE (unsaved tabs in\nthat browser are lost). The agent runs this only after you approve closing the browser.\n\npositional arguments:\n  {close-profile,export-signins}\n    close-profile       Close the browser locking your real profile (asks nothing — run only with\n                        the user's explicit OK; loses unsaved tabs)\n    export-signins      ==SUPPRESS==\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "browser",
+     "close-profile",
+     "--browser",
+     "testonly-unsupported"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "✗ Could not resolve the testonly-unsupported profile directory.\n"
+   }
+  ]
+ },
+ {
+  "name": "computer_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "computer-use"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "usage: hermes computer-use [-h] {install,status,doctor,permissions,screen} ...\n\nInstall or check the cua-driver binary used by the `computer_use` toolset. Supported on macOS,\nWindows, and Linux. Use `hermes computer-use install` to prepare the pinned cua-driver package and\nhost integration. This is equivalent to the post-setup hook that `hermes tools` runs when you\nfirst enable the Computer Use toolset, and is a stable target for re-running the install if it\ndidn't fire (e.g. when toggling the toolset on a returning-user setup). Use `hermes computer-use\ndoctor` to run cua-driver's `health_report` MCP tool and surface its check matrix (TCC, bundle\nidentity, version, platform support, ...) in human-readable form.\n\npositional arguments:\n  {install,status,doctor,permissions,screen}\n    install             Install or repair the cua-driver binary (macOS/Windows/Linux)\n    status              Check the selected cua-driver and its runtime contract\n    doctor              Run cua-driver `health_report` and surface the check matrix\n    permissions         Check or grant macOS Accessibility + Screen Recording (macOS)\n    screen              Bot Desktop: the headless screen this profile's computer_use drives\n                        (Linux)\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "permissions"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "usage: hermes computer-use permissions [-h] {status,grant} ...\n\nComputer Use drives the Mac through cua-driver, whose TCC grants attach to cua-driver's own\nidentity (com.trycua.driver) — not the terminal or the Hermes app. `status` reports the driver's\ngrant state; `grant` launches CuaDriver via LaunchServices so the macOS permission dialog is\nattributed to the process that does the work.\n\npositional arguments:\n  {status,grant}\n    status        Report Accessibility + Screen Recording grant state (read-only)\n    grant         Request the grants (opens the dialog attributed to CuaDriver)\n\noptions:\n  -h, --help      show this help message and exit\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "screen"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "usage: hermes computer-use screen [-h] {status,start,stop,install} ...\n\nOn a headless Linux gateway host Hermes gives each profile its own Xfce screen (TigerVNC Xvnc on a\nprivate Unix socket). The agent's computer_use and headed browser act on it; Hermes Desktop shows\nit live and lets a human take over for logins, 2FA or CAPTCHAs, then hand control back. `install`\nadds the system packages (apt/dnf/pacman); `start`/`stop` manage this profile's screen; `status`\nshows display, control holder and socket.\n\npositional arguments:\n  {status,start,stop,install}\n    status              Show whether this profile's screen is installed/running and who holds\n                        control\n    start               Start this profile's screen\n    stop                Stop this profile's screen (hands control back to the agent first)\n    install             Install TigerVNC + Xfce core via the host package manager\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "computer_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "computer-use",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "cua-driver: not installed\n  Run: hermes computer-use install\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "cua-driver: not installed (looked for 'cua-driver (PATH and canonical install paths)').\n  Run: hermes computer-use install\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "doctor",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "cua-driver: not installed (looked for 'cua-driver (PATH and canonical install paths)').\n  Run: hermes computer-use install\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "permissions",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "cua-driver: not installed. Run: hermes computer-use install\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "permissions",
+     "status",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"accessibility\": null,\n  \"can_grant\": true,\n  \"checks\": [],\n  \"error\": null,\n  \"installed\": false,\n  \"platform\": \"darwin\",\n  \"platform_supported\": true,\n  \"ready\": null,\n  \"screen_recording\": null,\n  \"screen_recording_capturable\": null,\n  \"source\": null,\n  \"version\": null\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "permissions",
+     "grant"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "cua-driver: not installed. Run: hermes computer-use install\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "install",
+     "--upgrade"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "⚠     HERMES_CUA_DRIVER_CMD does not resolve to an executable: /nonexistent/testonly-missing-cua-driver\n      Fix or unset the override before running computer-use install.\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "desktop_darwin",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\"since\": [0-9]+\\.[0-9]+"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "computer-use",
+     "screen",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Bot Desktop screens run on Linux gateway hosts only (this host keeps its real display).\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "screen",
+     "status",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"blocker\": null,\n  \"browser\": null,\n  \"display\": null,\n  \"geometry\": \"1440x900\",\n  \"image_switch\": null,\n  \"install_command\": null,\n  \"installed\": false,\n  \"lease\": {\n    \"epoch\": 0,\n    \"holder\": \"agent\",\n    \"reason\": \"\",\n    <SCRUB>,\n    \"viewer_hash\": null,\n    \"viewer_id\": null\n  },\n  \"memory_available_mb\": null,\n  \"memory_limit_mb\": null,\n  \"missing\": [\n    \"Xvnc\",\n    \"xfwm4\",\n    \"xfce4-panel\",\n    \"xfdesktop\",\n    \"xfsettingsd\",\n    \"dbus-run-session\",\n    \"xauth\",\n    \"xdpyinfo\",\n    \"setxkbmap\",\n    \"xprop\"\n  ],\n  \"pid\": null,\n  \"placement\": \"gateway\",\n  \"profile\": \"default\",\n  \"running\": false,\n  \"socket\": null,\n  \"supported\": false\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "screen",
+     "start"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Bot Desktop: Bot Desktop runs on Linux gateway hosts only\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "screen",
+     "stop"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Bot Desktop: was not running\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "screen",
+     "install"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Bot Desktop screens run on Linux gateway hosts only.\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "computer_backend",
+  "files": {
+   "config.yaml": "computer_use:\n  backend: testonly-unknown\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "computer-use",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "Computer Use: computer_use.backend is 'testonly-unknown', but that computer-use provider is not installed (available: cua). Install it under ~/.hermes/plugins/<name>/ or pick a backend with `hermes tools`.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "permissions",
+     "status",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"accessibility\": null,\n  \"can_grant\": false,\n  \"checks\": [],\n  \"error\": \"computer_use.backend is 'testonly-unknown', but that computer-use provider is not installed (available: cua). Install it under ~/.hermes/plugins/<name>/ or pick a backend with `hermes tools`.\",\n  \"installed\": false,\n  \"platform\": \"darwin\",\n  \"platform_supported\": true,\n  \"ready\": null,\n  \"screen_recording\": null,\n  \"screen_recording_capturable\": null,\n  \"source\": null,\n  \"version\": null\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "computer-use",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "Computer Use: computer_use.backend is 'testonly-unknown', but that computer-use provider is not installed (available: cua). Install it under ~/.hermes/plugins/<name>/ or pick a backend with `hermes tools`.\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ }
+]

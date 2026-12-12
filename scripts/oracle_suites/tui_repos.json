@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "name": "record",
+      "requests": [
+        {
+          "method": "projects.discover_repos",
+          "params": {}
+        },
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              "/",
+              "<TMP>/u",
+              "<TMP>/u/.hermes/a",
+              "<TMP>/w/alpha",
+              {
+                "root": "<TMP>/w/beta",
+                "label": "B"
+              }
+            ]
+          }
+        },
+        {
+          "method": "projects.discover_repos",
+          "params": {}
+        },
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              "<TMP>/w/gamma"
+            ],
+            "discovery_policy": {
+              "roots": [
+                "other"
+              ]
+            }
+          }
+        },
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              "<TMP>/w/gamma"
+            ]
+          }
+        },
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": []
+          }
+        }
+      ],
+      "watch": [
+        "sql:projects.db|SELECT root,label FROM discovered_repos",
+        "sql:projects.db|SELECT key,value FROM project_meta"
+      ]
+    },
+    {
+      "name": "scan",
+      "files": {
+        "config.yaml": "desktop:\n  repo_scan_roots: [\"<TMP>/w/code\"]\n  repo_scan_exclude_paths: [\"<TMP>/w/code/tmp\"]\n"
+      },
+      "setup": [
+        "d=\"<TMP>/w/code\"; for p in repo repo/child .hidden tmp/other node_modules/a; do mkdir -p \"$d/$p/.git\"; done"
+      ],
+      "requests": [
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              "<TMP>/w/legacy"
+            ]
+          }
+        },
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              "<TMP>/w/old"
+            ],
+            "discovery_policy": {
+              "roots": [
+                "<TMP>/w/code"
+              ],
+              "exclude_paths": [
+                "<TMP>/w/code/tmp"
+              ],
+              "enabled": true
+            }
+          }
+        },
+        {
+          "method": "projects.discover_repos",
+          "params": {
+            "scan": true
+          }
+        },
+        {
+          "method": "projects.discover_repos",
+          "params": {}
+        }
+      ],
+      "watch": [
+        "sql:projects.db|SELECT root,label FROM discovered_repos"
+      ]
+    },
+    {
+      "name": "disabled",
+      "files": {
+        "config.yaml": "desktop:\n  repo_scan_enabled: false\n"
+      },
+      "requests": [
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              "<TMP>/w/ignored"
+            ]
+          }
+        },
+        {
+          "method": "projects.discover_repos",
+          "params": {
+            "scan": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "git-backfill",
+      "sessions_sql": [
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess1','cli','Chat 0','<TMP>/w/code/app','main',100,200,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess1','user','Request 0',300)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess2','cli','Chat 1','<TMP>/w/code/app/src','feat',101,201,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess2','user','Request 1',301)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess3','cli','Chat 2','<TMP>/w/docs','',102,202,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess3','user','Request 2',302)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess4','cli','Chat 3',NULL,'',103,203,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess4','user','Request 3',303)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess5','cron','Chat 4','<TMP>/w/excluded','',104,204,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess5','user','Request 4',304)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess6','cli','Chat 5','<TMP>/w/code/app','main',105,205,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess6','user','Request 5',305)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess7','telegram','Chat 6','<TMP>/w/code/app','',106,206,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess7','user','Request 6',306)"
+      ],
+      "setup": [
+        "mkdir -p \"<TMP>/w/code/app/src\" \"<TMP>/w/docs\"; git init -q -b main \"<TMP>/w/code/app\""
+      ],
+      "requests": [
+        {
+          "method": "projects.discover_repos",
+          "params": {}
+        },
+        {
+          "method": "projects.record_repos",
+          "params": {
+            "repos": [
+              {
+                "root": "<TMP>/w/code/app",
+                "label": "App"
+              }
+            ]
+          }
+        }
+      ],
+      "watch": [
+        "sql:state.db|SELECT id,git_repo_root FROM sessions ORDER BY id"
+      ]
+    }
+  ]
+}

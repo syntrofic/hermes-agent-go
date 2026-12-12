@@ -2,20 +2,19 @@ package cli
 
 import (
 	"bufio"
-	"bytes"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"regexp"
-	"strconv"
 	"strings"
 	"syscall"
 	"time"
 
 	"github.com/syntrofic/hermes-agent-go/internal/gateway"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 // Official profile_cmd._profile_delete over profiles.delete_profile and profiles_remove.py.
@@ -67,6 +66,10 @@ func printDeleteSummary(w io.Writer, canon, dir string, gwRunning bool, wrapper 
 
 // deleteProfile is profiles.delete_profile.
 func deleteProfile(c *Ctx, name string, yes bool) error {
+	return deleteProfileMode(c, name, yes, false)
+}
+
+func deleteProfileMode(c *Ctx, name string, yes, idleOnly bool) error {
 	out := c.Stdout
 	canon, err := home.NormalizeProfileName(name)
 	if err != nil {
@@ -102,11 +105,17 @@ func deleteProfile(c *Ctx, name string, yes bool) error {
 			return nil
 		}
 	}
-	cleanupGatewayService(out, canon, dir)
-	if gwRunning {
-		stopGatewayProcess(out, dir)
+	if idleOnly {
+		if gwRunning || !waitGatewayLockFree(dir, 0) {
+			return errors.New("Profile is in use")
+		}
+	} else {
+		cleanupGatewayService(out, canon, dir)
+		if gwRunning {
+			stopGatewayProcess(out, dir)
+		}
+		stopProfileBackends(out, canon, dir)
 	}
-	stopProfileBackends(out, canon, dir)
 	markProfileDeleted(dir, true)
 	retargetActiveProfile(out, canon, "default", "✓ Active profile reset to default")
 	settled := purgeProfileIdentity(c.Stderr, canon, liveDefaultMultiplexer())
@@ -225,55 +234,12 @@ func isHermesArgv(argv []string) bool {
 	return false
 }
 
-func procArgs(pid int, file string) []string {
-	raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/%s", pid, file))
-	if err != nil || len(raw) == 0 {
-		return nil
-	}
-	return strings.Split(strings.TrimSuffix(string(raw), "\x00"), "\x00")
-}
-
-func procPPID(pid int) int {
-	raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
-	if err != nil {
-		return 0
-	}
-	s := string(raw)
-	i := strings.LastIndex(s, ")")
-	if i < 0 {
-		return 0
-	}
-	f := strings.Fields(s[i+1:])
-	if len(f) < 2 {
-		return 0
-	}
-	n, _ := strconv.Atoi(f[1])
-	return n
-}
-
-// profileBoundBackendPIDs is profiles._profile_bound_backend_pids over /proc.
+// profileBoundBackendPIDs is profiles._profile_bound_backend_pids.
 func profileBoundBackendPIDs(canon, dir string) []int {
 	resolved := resolvePath(dir)
-	skip := map[int]bool{}
-	for p := os.Getpid(); p > 0 && !skip[p]; p = procPPID(p) {
-		skip[p] = true
-	}
-	ents, err := os.ReadDir("/proc")
-	if err != nil {
-		return nil
-	}
-	uid := os.Getuid()
 	var pids []int
-	for _, e := range ents {
-		pid, err := strconv.Atoi(e.Name())
-		if err != nil || skip[pid] {
-			continue
-		}
-		var st syscall.Stat_t
-		if syscall.Stat(fmt.Sprintf("/proc/%d", pid), &st) != nil || int(st.Uid) != uid {
-			continue
-		}
-		argv := procArgs(pid, "cmdline")
+	for _, pid := range proc.PeerPIDs() {
+		argv := proc.ProcessArgv(pid)
 		if len(argv) == 0 || !isHermesArgv(argv) {
 			continue
 		}
@@ -302,11 +268,8 @@ func profileBoundBackendPIDs(canon, dir string) []int {
 			}
 		}
 		if !bound {
-			for _, kv := range procArgs(pid, "environ") {
-				if v, ok := strings.CutPrefix(kv, "HERMES_HOME="); ok && v != "" && resolvePath(v) == resolved {
-					bound = true
-				}
-			}
+			v := proc.ProcessEnv(pid, "HERMES_HOME")
+			bound = v != "" && resolvePath(v) == resolved
 		}
 		if bound {
 			pids = append(pids, pid)
@@ -321,32 +284,27 @@ func stopProfileBackends(out io.Writer, canon, dir string) {
 	if len(pids) == 0 {
 		return
 	}
+	// Pin escalation to the same process, even if a PID is reused while
+	// waiting for another backend to finish shutting down.
+	pending := make(map[int]uint64)
 	for _, pid := range pids {
-		syscall.Kill(pid, syscall.SIGTERM)
+		started, err := proc.ProcessStartTime(pid)
+		if err == nil && syscall.Kill(pid, syscall.SIGTERM) == nil {
+			pending[pid] = started
+		}
 	}
-	gone := false
-	for i := 0; i < 20 && !gone; i++ {
+	for i := 0; i < 20 && len(pending) > 0; i++ {
 		time.Sleep(500 * time.Millisecond)
-		gone = true
-		for _, pid := range pids {
-			if syscall.Kill(pid, 0) == nil && !procZombie(pid) {
-				gone = false
+		for pid := range pending {
+			if !proc.PidExists(pid) || proc.IsZombie(pid) {
+				delete(pending, pid)
 			}
 		}
 	}
-	if !gone {
-		for _, pid := range pids {
+	for pid, started := range pending {
+		if now, err := proc.ProcessStartTime(pid); err == nil && now == started {
 			syscall.Kill(pid, syscall.SIGKILL)
 		}
 	}
 	fmt.Fprintf(out, "✓ Stopped %d profile backend process(es)\n", len(pids))
-}
-
-func procZombie(pid int) bool {
-	raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
-	if err != nil {
-		return true
-	}
-	i := bytes.LastIndexByte(raw, ')')
-	return i >= 0 && i+2 < len(raw) && raw[i+2] == 'Z'
 }

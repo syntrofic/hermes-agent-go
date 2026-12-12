@@ -2,24 +2,15 @@ package skills
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
-	"regexp"
 	"sort"
 	"strings"
-	"sync"
 	"time"
 )
 
-// Official tools/skills_guard.py (subset sufficient for audit + install gating).
-
-const ScannerVersion = "skills-guard-v16"
-
-var trustedRepos = map[string]bool{
-	"Airtable/skills": true, "qdrant/skills": true, "anthropics/skills": true,
-	"Shopify/Shopify-AI-Toolkit": true, "openai/skills": true, "wandb/skills": true,
-	"pinecone-io/skills": true, "NVIDIA/skills": true, "huggingface/skills": true,
-	"makenotion/skills": true,
+type threatPattern struct {
+	ID, Severity, Category, Description, Pattern string
+	IgnoreCase                                   bool
 }
 
 var sourcePrefixAliases = []string{"skills-sh/", "skills.sh/", "skils-sh/", "skils.sh/"}
@@ -35,17 +26,15 @@ var installPolicy = map[string][3]string{
 
 var verdictIndex = map[string]int{"safe": 0, "caution": 1, "dangerous": 2}
 
-var scannableExt = map[string]bool{
-	".md": true, ".txt": true, ".py": true, ".js": true, ".ts": true, ".sh": true,
-	".bash": true, ".rb": true, ".pl": true, ".php": true, ".yaml": true, ".yml": true,
-	".json": true, ".toml": true, ".html": true, ".xml": true, ".css": true,
-}
-
 // Finding is official skills_guard.Finding.
 type Finding struct {
-	PatternID, Severity, Category, File string
-	Line                                int
-	Match, Description                  string
+	PatternID   string `json:"pattern_id"`
+	Severity    string `json:"severity"`
+	Category    string `json:"category"`
+	File        string `json:"file"`
+	Line        int    `json:"line"`
+	Match       string `json:"match"`
+	Description string `json:"description"`
 }
 
 // SkillScanResult is official ScanResult.
@@ -53,35 +42,6 @@ type SkillScanResult struct {
 	SkillName, Source, TrustLevel, Verdict string
 	Findings                               []Finding
 	ScannedAt, Summary                     string
-}
-
-type compiledPat struct {
-	id, severity, category string
-	re                     *regexp.Regexp
-}
-
-var (
-	compiledSkillOnce sync.Once
-	compiledSkill     []compiledPat
-	compileSkillErrs  []string
-)
-
-func compiledSkillThreats() []compiledPat {
-	compiledSkillOnce.Do(func() {
-		for _, p := range skillThreatPatterns {
-			pat := p.Pattern
-			if !strings.HasPrefix(pat, "(?i)") && !strings.HasPrefix(pat, "(?i:") {
-				pat = "(?i)" + pat
-			}
-			re, err := regexp.Compile(pat)
-			if err != nil {
-				compileSkillErrs = append(compileSkillErrs, p.ID+": "+err.Error())
-				continue
-			}
-			compiledSkill = append(compiledSkill, compiledPat{p.ID, p.Severity, p.Category, re})
-		}
-	})
-	return compiledSkill
 }
 
 // SkillThreatCompileErrors lists patterns that failed to compile.
@@ -194,10 +154,7 @@ func FormatScanReport(r SkillScanResult) string {
 			return severityOrder[fs[i].Severity] < severityOrder[fs[j].Severity]
 		})
 		for _, f := range fs {
-			match := f.Match
-			if len(match) > 60 {
-				match = match[:60]
-			}
+			match := skillExcerpt(f.Match, 60)
 			loc := fmt.Sprintf("%s:%d", f.File, f.Line)
 			lines = append(lines, fmt.Sprintf("  %-8s %-14s %-30s \"%s\"",
 				strings.ToUpper(f.Severity), f.Category, loc, match))
@@ -215,79 +172,22 @@ func FormatScanReport(r SkillScanResult) string {
 	return strings.Join(lines, "\n")
 }
 
-func scanText(text, rel, suffix string) []Finding {
-	text = strings.ReplaceAll(strings.ReplaceAll(text, "\r\n", "\n"), "\r", "\n")
-	lines := strings.Split(text, "\n")
-	var findings []Finding
-	for _, p := range compiledSkillThreats() {
-		for i, line := range lines {
-			if p.re.FindStringIndex(line) != nil {
-				m := strings.TrimSpace(line)
-				if len(m) > 120 {
-					m = m[:117] + "..."
-				}
-				findings = append(findings, Finding{
-					PatternID: p.id, Severity: p.severity, Category: p.category,
-					File: rel, Line: i + 1, Match: m, Description: p.id,
-				})
-			}
-		}
-	}
-	_ = suffix
-	return findings
-}
-
-func scanFile(path, rel string) []Finding {
-	ext := strings.ToLower(filepath.Ext(path))
-	base := filepath.Base(path)
-	if !scannableExt[ext] && base != "SKILL.md" {
-		return nil
-	}
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil
-	}
-	// strip UTF-8 BOM
-	s := string(b)
-	if strings.HasPrefix(s, "\ufeff") {
-		s = s[len("\ufeff"):]
-	}
-	merged := scanText(s, rel, ext)
-	// dedupe per pattern per line (first wins)
-	at := map[[2]any]int{}
-	var out []Finding
-	for _, f := range merged {
-		key := [2]any{f.PatternID, f.Line}
-		if _, ok := at[key]; ok {
-			continue
-		}
-		at[key] = len(out)
-		out = append(out, f)
-	}
-	return out
-}
-
-// ScanSkill is official scan_skill (structure + pattern scan; skill=True credential rules deferred).
+// ScanSkill applies the bundle structure, content and skill-only credential checks.
 func ScanSkill(skillPath, source string, trustLevel string) SkillScanResult {
 	name := filepath.Base(skillPath)
 	trust := trustLevel
 	if trust == "" {
 		trust = ResolveTrustLevel(source)
 	}
-	var findings []Finding
-	st, err := os.Stat(skillPath)
-	if err == nil && st.IsDir() {
-		_ = filepath.WalkDir(skillPath, func(path string, d os.DirEntry, err error) error {
-			if err != nil || d.IsDir() {
-				return nil
+	findings := inspectSkillFiles(skillPath)
+	if trust == "community" {
+		for i := range findings {
+			f := &findings[i]
+			if (f.PatternID == "sudo_usage" || f.PatternID == "bind_all_interfaces") && strings.HasSuffix(strings.ToLower(f.File), ".md") && (f.Severity == "critical" || f.Severity == "high") {
+				f.Severity = "medium"
+				f.Description += " (not executed on install; informational)"
 			}
-			rel, _ := filepath.Rel(skillPath, path)
-			rel = filepath.ToSlash(rel)
-			findings = append(findings, scanFile(path, rel)...)
-			return nil
-		})
-	} else if err == nil {
-		findings = append(findings, scanFile(skillPath, name)...)
+		}
 	}
 	verdict := determineVerdict(findings)
 	return SkillScanResult{
@@ -297,7 +197,7 @@ func ScanSkill(skillPath, source string, trustLevel string) SkillScanResult {
 	}
 }
 
-// FormatASTReport is official skills_ast_audit.format_ast_report for the empty case used by audit --deep.
+// FormatASTReport groups deep audit diagnostics by file in upstream tuple order.
 func FormatASTReport(findings []ASTFinding, skillName string) string {
 	header := "AST deep scan"
 	if skillName != "" {
@@ -313,7 +213,13 @@ func FormatASTReport(findings []ASTFinding, skillName string) string {
 		if sorted[i].File != sorted[j].File {
 			return sorted[i].File < sorted[j].File
 		}
-		return sorted[i].Line < sorted[j].Line
+		if sorted[i].Line != sorted[j].Line {
+			return sorted[i].Line < sorted[j].Line
+		}
+		if sorted[i].PatternID != sorted[j].PatternID {
+			return sorted[i].PatternID < sorted[j].PatternID
+		}
+		return sorted[i].Desc < sorted[j].Desc
 	})
 	for _, f := range sorted {
 		if f.File != cur {
@@ -330,58 +236,4 @@ func FormatASTReport(findings []ASTFinding, skillName string) string {
 type ASTFinding struct {
 	File, PatternID, Desc string
 	Line                  int
-}
-
-// ASTScanPath is official ast_scan_path (Python AST). Without a Python parser we only return
-// empty for non-.py trees; .py files are scanned with a line-based heuristic matching the
-// common dynamic-import shapes for oracle parity on empty demos.
-func ASTScanPath(path string) []ASTFinding {
-	st, err := os.Stat(path)
-	if err != nil {
-		return nil
-	}
-	var files []string
-	if st.IsDir() {
-		_ = filepath.WalkDir(path, func(p string, d os.DirEntry, err error) error {
-			if err != nil {
-				return nil
-			}
-			if d.IsDir() {
-				n := d.Name()
-				if n == "__pycache__" || n == ".venv" || n == "venv" || n == "node_modules" {
-					return filepath.SkipDir
-				}
-				return nil
-			}
-			if strings.EqualFold(filepath.Ext(p), ".py") {
-				files = append(files, p)
-			}
-			return nil
-		})
-		sort.Strings(files)
-	} else if strings.EqualFold(filepath.Ext(path), ".py") {
-		files = []string{path}
-	}
-	var out []ASTFinding
-	for _, f := range files {
-		rel := filepath.Base(f)
-		if st.IsDir() {
-			rel, _ = filepath.Rel(path, f)
-			rel = filepath.ToSlash(rel)
-		}
-		b, err := os.ReadFile(f)
-		if err != nil {
-			continue
-		}
-		out = append(out, astScanSource(string(b), rel)...)
-	}
-	return out
-}
-
-func astScanSource(content, rel string) []ASTFinding {
-	// Lightweight line scan approximating the AST visitor for oracle demos without .py files.
-	// Full AST parity is not required until a case ships Python; keep empty on parse-like failure.
-	_ = content
-	_ = rel
-	return nil
 }

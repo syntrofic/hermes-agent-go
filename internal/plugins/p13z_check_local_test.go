@@ -129,7 +129,7 @@ func TestCheckResultToJSONAndStatusTypography(t *testing.T) {
 	if m["name"] != "testonly-x" || m["class"] != "manual" || m["update_available"] != nil {
 		t.Fatalf("%v", m)
 	}
-	if m["current"] != nil || m["needs_trusting"] != nil {
+	if m["current"] != nil || m["needs_fixing"] != nil {
 		t.Fatalf("%v", m)
 	}
 

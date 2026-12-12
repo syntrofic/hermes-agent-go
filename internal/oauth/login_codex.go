@@ -15,8 +15,9 @@ import (
 
 // LoginCodexOpts configures OpenAI Codex device-code login (official _codex_device_code_login).
 type LoginCodexOpts struct {
-	Store *Store
-	HTTP  *http.Client
+	Observer DeviceObserver
+	Store    *Store
+	HTTP     *http.Client
 	// Issuer overrides CodexOAuthIssuer (tests).
 	Issuer string
 	// TokenURL overrides CodexOAuthTokenURL (tests).
@@ -58,6 +59,7 @@ func LoginCodex(ctx context.Context, opt LoginCodexOpts) (LoginResult, error) {
 	if interval < 3 {
 		interval = 3
 	}
+	opt.Observer.prompt(issuer+"/codex/device", userCode, 900, interval)
 	if opt.Out != nil {
 		fmt.Fprintf(opt.Out, "To continue, follow these steps:\n\n")
 		fmt.Fprintf(opt.Out, "  1. Open this URL in your browser:\n")
@@ -91,7 +93,7 @@ func LoginCodex(ctx context.Context, opt LoginCodexOpts) (LoginResult, error) {
 	state.Set("last_refresh", UTCNowZ(now))
 	state.Set("auth_mode", "chatgpt")
 	state.Set("source", "device-code")
-	if err := store.SaveActiveProviderState("openai-codex", state); err != nil {
+	if err := opt.Observer.save(store, "openai-codex", state); err != nil {
 		return zero, err
 	}
 	return LoginResult{Provider: "openai-codex", Source: "device-code", BaseURL: base}, nil

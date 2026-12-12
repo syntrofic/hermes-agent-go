@@ -27,14 +27,15 @@ func MakeSubagentRunner(client Completer, parent tools.Env, model string, toolNa
 		if strings.TrimSpace(task.Context) != "" {
 			prompt = task.Goal + "\n\nContext:\n" + task.Context
 		}
-		childEnv := parent
+		childEnv := parent.ChildProcessEnv()
+		defer childEnv.State.ReleaseProcesses()
 		childEnv.DelegateDepth = parent.DelegateDepth + 1
+		childEnv.ValidNames = toolNames
 		childEnv.SubagentRunner = nil // re-bind below if nesting allowed
 		if parent.MaxSpawnDepth <= 0 || childEnv.DelegateDepth < parent.MaxSpawnDepth {
 			// allow nested spawn with same client
 			childEnv.SubagentRunner = MakeSubagentRunner(client, childEnv, model, toolNames)
 		}
-		childEnv.State = tools.NewSessionState()
 		var toolList []tools.OpenAITool
 		if len(toolNames) > 0 {
 			tl, err := tools.OpenAITools(toolNames)

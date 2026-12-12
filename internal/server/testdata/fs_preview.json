@@ -1,0 +1,56 @@
+{
+ "a.ts": {
+  "binary": false,
+  "byteSize": 9,
+  "language": "typescript",
+  "mimeType": "video/mp2t",
+  "path": "a.ts",
+  "text": "let n = 1",
+  "truncated": false
+ },
+ "foo": {
+  "binary": true,
+  "byteSize": 3,
+  "language": "text",
+  "mimeType": "application/octet-stream",
+  "path": "foo",
+  "text": "a\u0000b",
+  "truncated": false
+ },
+ "readme.md": {
+  "binary": false,
+  "byteSize": 8,
+  "language": "markdown",
+  "mimeType": "text/markdown",
+  "path": "readme.md",
+  "text": "a\n正文",
+  "truncated": false
+ },
+ "space here.txt": {
+  "binary": false,
+  "byteSize": 8,
+  "language": "text",
+  "mimeType": "text/plain",
+  "path": "space here.txt",
+  "text": "﻿test\n",
+  "truncated": false
+ },
+ "x.go": {
+  "binary": false,
+  "byteSize": 13,
+  "language": "go",
+  "mimeType": "application/octet-stream",
+  "path": "x.go",
+  "text": "package main\n",
+  "truncated": false
+ },
+ "x.html": {
+  "binary": false,
+  "byteSize": 16,
+  "language": "html",
+  "mimeType": "text/html",
+  "path": "x.html",
+  "text": "<h1>Example</h1>",
+  "truncated": false
+ }
+}

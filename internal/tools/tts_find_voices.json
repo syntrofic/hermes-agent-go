@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "description": "Search voices instead of speaking (text is then not needed). Returns a page of voices with voice_id, labels, description and preview_url; pass next_page back as page. source 'library' (default) = the public Voice Library, thousands of community voices, most-used first, usable directly by voice_id; 'account' = the user's own voices. The library search matches words in names and descriptions literally: when a role word ('dwarf', 'blacksmith') finds nothing, describe the sound instead ('gravelly old', 'deep growl') with gender/age and use_case 'characters_animation'. You can't hear voices: choose from labels and description, and give the user preview_url links when the pick matters.",
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "Free-text search, e.g. 'orc' or 'gravelly old'."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "library",
+        "account"
+      ]
+    },
+    "gender": {
+      "type": "string",
+      "description": "e.g. male, female, neutral."
+    },
+    "age": {
+      "type": "string",
+      "description": "e.g. young, middle_aged, old."
+    },
+    "accent": {
+      "type": "string",
+      "description": "e.g. british, american, scottish."
+    },
+    "language": {
+      "type": "string",
+      "description": "ISO 639-1 code, e.g. en."
+    },
+    "use_case": {
+      "type": "string",
+      "description": "Library only, e.g. characters_animation, narrative_story, conversational."
+    },
+    "sort": {
+      "type": "string",
+      "enum": [
+        "usage_character_count_1y",
+        "trending",
+        "cloned_by_count",
+        "created_date"
+      ],
+      "description": "Library only; default usage_character_count_1y (most used)."
+    },
+    "page": {
+      "type": "string",
+      "description": "next_page from the previous result."
+    },
+    "page_size": {
+      "type": "integer",
+      "description": "1-100, default 20."
+    }
+  }
+}

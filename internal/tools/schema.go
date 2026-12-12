@@ -51,7 +51,19 @@ func init() {
 	}
 }
 
-// LoadFunction returns the prompt_surface snapshot function object for name.
+// RegistryFunction returns the unmodified registry schema, before the CLI
+// or the selected provider specializes it for a prompt.
+func RegistryFunction(name string) (map[string]any, error) {
+	if name == "" || strings.ContainsAny(name, "./") || strings.HasPrefix(name, "tool_") {
+		return nil, fmt.Errorf("unknown registry tool %q", name)
+	}
+	if _, err := fs.Stat(schemaFS, "schemas/"+name+".registry.json"); err == nil {
+		return LoadFunction(name + ".registry")
+	}
+	return LoadFunction(name)
+}
+
+// LoadFunction prefers prompt_surface snapshots and falls back to registry definitions.
 func LoadFunction(name string) (map[string]any, error) {
 	b, err := schemaFS.ReadFile("schemas/" + name + ".json")
 	if err != nil {
@@ -77,12 +89,15 @@ func OpenAITools(names []string) ([]OpenAITool, error) {
 		if err != nil {
 			return nil, err
 		}
+		if n == "text_to_speech" {
+			speechSchema(fn, Env{})
+		}
 		out = append(out, OpenAITool{Type: "function", Function: fn})
 	}
 	return out, nil
 }
 
-// Names lists embedded snapshot schemas.
+// Names lists tool names once, excluding the per-surface variants.
 func Names() []string {
 	var names []string
 	_ = fs.WalkDir(schemaFS, "schemas", func(path string, d fs.DirEntry, err error) error {

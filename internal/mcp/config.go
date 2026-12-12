@@ -10,17 +10,20 @@ import (
 
 // Server is one official mcp_servers.<name> entry (stdio command/args or HTTP url).
 type Server struct {
-	Name     string
-	Command  string
-	Args     []string
-	URL      string
-	HasURL   bool
-	Env      map[string]string
-	Headers  map[string]string
-	Enabled  any
-	Disabled any
-	Include  any
-	Exclude  any
+	Auth, ProfileHome string
+	CWD               string
+	Strict            bool
+	Name              string
+	Command           string
+	Args              []string
+	URL               string
+	HasURL            bool
+	Env               map[string]string
+	Headers           map[string]string
+	Enabled           any
+	Disabled          any
+	Include           any
+	Exclude           any
 }
 
 var envVarPattern = regexp.MustCompile(`\$\{([^}]+)\}`)
@@ -111,6 +114,7 @@ func ServersFromUserConfig(root *pyval.Map) []Server {
 
 func serverFromMap(name string, cm *pyval.Map) Server {
 	s := Server{Name: name, Env: map[string]string{}, Headers: map[string]string{}}
+	s.Auth, _ = cm.M["auth"].(string)
 	if v, ok := cm.Get("command"); ok && v != nil {
 		s.Command = fmt.Sprint(v)
 	}

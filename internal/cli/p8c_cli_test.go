@@ -76,28 +76,21 @@ func TestStatusFullLocalTypography(t *testing.T) {
 	}
 }
 
-func TestStatusDeepStillExit70(t *testing.T) {
+func TestStatusDeepLocal(t *testing.T) {
+	old := gatewayPortProbe
+	gatewayPortProbe = func() bool { return false }
+	t.Cleanup(func() { gatewayPortProbe = old })
 	fullStatusHome(t)
 	code, so, se := run("status", "--deep")
-	if code != 70 || !strings.Contains(se, "hermes status --deep: not implemented yet") {
+	if code != 0 || !strings.Contains(so, "◆ Deep Checks") || !strings.Contains(so, "Port 18789:") || se != "" {
 		t.Fatalf("deep exit %d stderr=%q stdout=%q", code, se, so)
-	}
-	if strings.Contains(so, "reachable") || strings.Contains(se, "OPENROUTER") {
-		t.Fatal("deep path appeared to probe")
 	}
 }
 
 func TestStatusFullDoesNotStartGateway(t *testing.T) {
-	fullStatusHome(t)
-	for _, args := range [][]string{
-		{"gateway", "run"},
-		{"gateway", "start"},
-		{"gateway", "setup"},
-		{"gateway", "enroll"},
-	} {
-		code, _, se := run(args...)
-		if code != 70 || !strings.Contains(se, "not implemented yet") {
-			t.Fatalf("%v: exit %d stderr=%q", args, code, se)
-		}
+	_, calls := isolateGatewayManager(t, "darwin")
+	code, _, se := run("status", "--full")
+	if code != 0 || len(*calls) != 0 || se != "" {
+		t.Fatalf("status started a manager or returned error: %d", code)
 	}
 }

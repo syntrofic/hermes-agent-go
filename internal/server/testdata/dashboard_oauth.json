@@ -1,0 +1,95 @@
+{
+  "providers": [
+    "nous",
+    "openai-codex",
+    "qwen-oauth",
+    "minimax-oauth",
+    "xai-oauth",
+    "anthropic",
+    "claude-code"
+  ],
+  "cases": [
+    {
+      "method": "POST",
+      "suffix": "/unknown/start",
+      "status": 400,
+      "result": {
+        "detail": "Unknown provider unknown"
+      }
+    },
+    {
+      "method": "POST",
+      "suffix": "/qwen-oauth/start",
+      "status": 400,
+      "result": {
+        "detail": "qwen-oauth uses an external CLI; run `hermes model` manually"
+      }
+    },
+    {
+      "method": "POST",
+      "suffix": "/anthropic/start",
+      "status": 400,
+      "result": {
+        "detail": "anthropic uses an external CLI; run `hermes auth add anthropic` manually"
+      }
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/nous",
+      "status": 409,
+      "result": {
+        "detail": "No stored credentials were removed for Nous Portal."
+      }
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/qwen-oauth",
+      "status": 400,
+      "result": {
+        "detail": "Qwen (legacy Qwen CLI login, discontinued) cannot be disconnected automatically. Managed by that provider's CLI; remove it there."
+      }
+    },
+    {
+      "method": "POST",
+      "suffix": "/unknown/submit",
+      "status": 400,
+      "result": {
+        "detail": "submit not supported for unknown"
+      }
+    },
+    {
+      "method": "GET",
+      "suffix": "/nous/poll/missing",
+      "status": 404,
+      "result": {
+        "detail": "Session not found or expired"
+      }
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/sessions/missing",
+      "status": 200,
+      "result": {
+        "ok": false,
+        "message": "session not found"
+      }
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/unknown",
+      "status": 400,
+      "result": {
+        "detail": "Unknown provider: unknown. Available: anthropic, claude-code, minimax-oauth, nous, openai-codex, qwen-oauth, xai-oauth"
+      }
+    },
+    {
+      "method": "GET",
+      "suffix": "/nous/handoff",
+      "status": 200,
+      "result": {
+        "state": "idle",
+        "lines": []
+      }
+    }
+  ]
+}

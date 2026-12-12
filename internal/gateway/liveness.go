@@ -33,7 +33,7 @@ func ProbeHome(hermesHome string) Snapshot {
 		return Snapshot{Manager: "manual process"}
 	}
 	n, err := asInt(pid)
-	if err != nil || n <= 0 || !pidExists(n) {
+	if err != nil || n <= 0 || !pidExists(n) || !ownerMatches(hermesHome, rec, n) {
 		return Snapshot{Manager: "manual process"}
 	}
 	return Snapshot{Running: true, PIDs: []int{n}, Manager: "manual process"}

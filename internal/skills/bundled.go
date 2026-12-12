@@ -197,9 +197,10 @@ func pyStrip(s string) string {
 }
 
 // ReadSuppressedNames is official read_suppressed_names (skills/.curator_suppressed).
-func ReadSuppressedNames() map[string]bool {
+func ReadSuppressedNames() map[string]bool { return defaultHub().suppressedNames() }
+func (h ProfileHub) suppressedNames() map[string]bool {
 	out := map[string]bool{}
-	b, err := os.ReadFile(filepath.Join(SkillsDir(), ".curator_suppressed"))
+	b, err := os.ReadFile(filepath.Join(h.Skills, ".curator_suppressed"))
 	if err != nil {
 		return out
 	}
@@ -214,9 +215,10 @@ func ReadSuppressedNames() map[string]bool {
 // ---- manifest ----
 
 // ReadManifest is official _read_manifest ({name: origin_hash}).
-func ReadManifest() map[string]string {
+func ReadManifest() map[string]string { return defaultHub().readManifest() }
+func (h ProfileHub) readManifest() map[string]string {
 	out := map[string]string{}
-	b, err := os.ReadFile(ManifestPath())
+	b, err := os.ReadFile(filepath.Join(h.Skills, ".bundled_manifest"))
 	if err != nil {
 		return out
 	}
@@ -245,12 +247,17 @@ func sortedKeys[V any](m map[string]V) []string {
 
 // WriteManifest is official _write_manifest (sorted v2 lines, mode preserved).
 func WriteManifest(m map[string]string) {
-	os.MkdirAll(SkillsDir(), 0o777)
+	_ = defaultHub().writeManifest(m)
+}
+func (h ProfileHub) writeManifest(m map[string]string) error {
+	if err := os.MkdirAll(h.Skills, 0o777); err != nil {
+		return err
+	}
 	var b strings.Builder
 	for _, k := range sortedKeys(m) {
 		b.WriteString(k + ":" + m[k] + "\n")
 	}
-	AtomicWritePreserve(ManifestPath(), []byte(b.String()))
+	return AtomicWritePreserve(filepath.Join(h.Skills, ".bundled_manifest"), []byte(b.String()))
 }
 
 // ---- hashing ----

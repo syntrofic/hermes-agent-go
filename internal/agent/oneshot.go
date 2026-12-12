@@ -5,7 +5,6 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -13,9 +12,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/checkpoints"
 	"github.com/syntrofic/hermes-agent-go/internal/config"
+	"github.com/syntrofic/hermes-agent-go/internal/estop"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/mcp"
+	"github.com/syntrofic/hermes-agent-go/internal/personality"
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/anthropicmessages"
@@ -29,6 +31,19 @@ import (
 
 // OneshotOpts is the non-interactive single-turn path (`hermes -z`, `hermes chat -q`).
 type OneshotOpts struct {
+	// OpenMCP is set only by a local gateway with a profile-bound MCP pool.
+	OpenMCP func(context.Context, string, []string) (*mcp.Runtime, func())
+	// Images contains validated in-memory user media, never paths or remote URLs.
+	Images []chatcompletions.Image
+	// A gateway already owns the lease while its admission is running.
+	Turn    *store.ResumeTurn
+	CWD     string
+	OnDelta func(string)
+	// ChatState is owned by the REPL, which releases processes on session switch or exit.
+	ChatState *tools.SessionState
+	Clarify   tools.ClarifyCallback
+	// ResumeID is the resolved live session, or empty for a fresh turn.
+	ResumeID  string
 	Query     string
 	Model     string
 	Provider  string
@@ -37,11 +52,16 @@ type OneshotOpts struct {
 	Reasoning string
 	Now       time.Time
 	MaxTurns  int // 0 = from config / unlimited
+	// Checkpoints enables transparent filesystem snapshots for this turn.
+	Checkpoints bool
 	// ToolNames overrides the default 18-tool oneshot set (tests).
 	ToolNames []string
+	// RestrictTools makes ToolNames an exact allowlist, even when empty.
+	// A restricted call does not discover extra servers or indirect tools.
+	RestrictTools bool
 	// Client, when set, is used instead of a new one (tests inject httptest).
 	Client *chatcompletions.Client
-	// Toolsets is official -t/--toolsets: only matching mcp_servers keys are started.
+	// Toolsets selects built-in Kanban capabilities and filters MCP servers.
 	Toolsets string
 }
 
@@ -51,6 +71,12 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	if strings.TrimSpace(opts.Query) == "" {
 		fmt.Fprintln(stderr, "hermes: oneshot query is empty")
 		return 1
+	}
+	if opts.Turn == nil {
+		if notice := estop.Reply(home.Dir()); notice != "" {
+			fmt.Fprintln(stdout, notice)
+			return 0
+		}
 	}
 	resolved, err := resolve(opts)
 	if err != nil {
@@ -67,8 +93,17 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		return 70
 	}
 	toolNames := opts.ToolNames
-	if len(toolNames) == 0 {
-		toolNames = tools.DefaultOneshotNames
+	if opts.RestrictTools {
+		toolNames = make([]string, 0, len(opts.ToolNames))
+		for _, name := range opts.ToolNames {
+			switch name {
+			case "tool_search", "tool_describe", "tool_call":
+				continue
+			}
+			toolNames = append(toolNames, name)
+		}
+	} else if len(toolNames) == 0 {
+		toolNames = oneshotToolNames(opts.Toolsets)
 	}
 	toolList, err := tools.OpenAITools(toolNames)
 	if err != nil {
@@ -79,11 +114,17 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	if now.IsZero() {
 		now = time.Now()
 	}
-	sessionID := NewSessionID(now)
-	cwd, _ := os.Getwd()
+	sessionID := opts.ResumeID
+	if sessionID == "" {
+		sessionID = NewSessionID(now)
+	}
+	cwd := opts.CWD
+	if cwd == "" {
+		cwd, _ = os.Getwd()
+	}
 	userHome, _ := os.UserHomeDir()
 	tzName, loc := localZone(now)
-	skillOpts := skills.ScanOpts{HermesHome: home.Dir(), Home: userHome, Cwd: cwd, Oneshot: true, ToolNames: toolNames}
+	skillOpts := skills.ScanOpts{HermesHome: home.Dir(), Home: userHome, Cwd: cwd, Oneshot: opts.ChatState == nil, ToolNames: toolNames}
 	skillsIndex := skills.IndexForPrompt(skillOpts)
 	if skillsIndex == "" && skills.ShouldFallbackToSnapshot(skillOpts) {
 		skillsIndex = prompt.DefaultSkillsIndex()
@@ -92,7 +133,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		Model:            resolved.Model,
 		Platform:         "cli",
 		SessionID:        sessionID,
-		Oneshot:          true,
+		Oneshot:          opts.ChatState == nil,
 		ToolNames:        toolNames,
 		SkillsIndex:      skillsIndex,
 		Now:              now,
@@ -104,7 +145,14 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		HostOS:           hostOS(),
 		SkipContextFiles: true,
 	})
+	// Official: ephemeral_system_prompt is appended at API time (never cached into the stock tiers).
+	userCfg, _ := config.LoadUser(home.ConfigPath())
+	ephemeral := personality.SessionEphemeral(userCfg)
+	if opts.ResumeID == "" {
+		sys = personality.ApplyEphemeral(sys, ephemeral)
+	}
 	req := chatcompletions.NewOneshotRequest(resolved.Model, sys, opts.Query, resolved.Reasoning, toolList)
+	req.Messages[len(req.Messages)-1].Images = opts.Images
 	var client Completer
 	if opts.Client != nil {
 		client = opts.Client
@@ -118,42 +166,72 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	} else if resolved.APIMode == provider.APIModeResponses {
 		client = &codexresponses.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	} else {
-		client = &chatcompletions.Client{BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
+		client = &chatcompletions.Client{OnDelta: opts.OnDelta, BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	}
 	toolEnv := tools.Env{
-		Cwd:        cwd,
-		Home:       userHome,
-		HermesHome: home.Dir(),
-		ValidNames: toolNames,
-		State:      tools.NewSessionState(),
+		Vision:        bindVision(ctx, resolved, opts),
+		NonDispatcher: opts.RestrictTools,
+		Cwd:           cwd,
+		Home:          userHome,
+		HermesHome:    home.Dir(),
+		ValidNames:    toolNames,
+		State:         opts.ChatState,
+		Clarify:       opts.Clarify,
+		TaskID:        sessionID,
+		Checkpoints:   checkpoints.New(home.Dir(), cwd, opts.Checkpoints),
 	}
-	toolEnv.SubagentRunner = MakeSubagentRunner(client, toolEnv, resolved.Model, nil)
-	// Official ensure_mcp_discovery_before_agent_build (single_query): start validated
-	// stdio servers, wait up to mcp_single_query_discovery_timeout, stop when this
-	// oneshot returns. HTTP/SSE is never dialed. Failures stay off stdout.
-	mcpRes := mcp.Discover(ctx, mcp.DiscoverOpts{
-		SingleQuery: true,
-		AllowNames:  mcp.ParseToolsets(opts.Toolsets),
-	})
-	if mcpRes != nil {
-		defer mcpRes.Close()
-		if mcpRes.Runtime != nil && len(mcpRes.Runtime.PrefixedNames()) > 0 {
-			toolEnv.MCP = mcpRes.Runtime
+	if toolEnv.State == nil {
+		toolEnv.State = tools.NewFiniteSessionState()
+		defer toolEnv.State.ReleaseProcesses()
+	}
+	var childTools []string
+	if nameIn("terminal", toolNames) {
+		childTools = append(childTools, "terminal")
+		if nameIn("process_manage", toolNames) || (!opts.RestrictTools && len(opts.ToolNames) == 0) {
+			childTools = append(childTools, "process_manage")
 		}
 	}
-	loop, err := RunLoop(ctx, LoopOpts{
+	toolEnv.SubagentRunner = MakeSubagentRunner(client, toolEnv, resolved.Model, childTools)
+	// Standalone CLI turns own their connections. A local gateway may lend
+	// a matching server pool until this turn releases its lease.
+	if !opts.RestrictTools {
+		names := mcp.ParseToolsets(opts.Toolsets)
+		var runtime *mcp.Runtime
+		if opts.OpenMCP != nil {
+			var release func()
+			runtime, release = opts.OpenMCP(ctx, cwd, names)
+			if release != nil {
+				defer release()
+			}
+		} else if result := mcp.Discover(ctx, mcp.DiscoverOpts{SingleQuery: true, AllowNames: names}); result != nil {
+			defer result.Close()
+			runtime = result.Runtime
+		}
+		if runtime != nil && len(runtime.PrefixedNames()) > 0 {
+			toolEnv.MCP = runtime
+		}
+	}
+	loopOpts := LoopOpts{
 		Client:     client,
 		Request:    req,
 		MaxTurns:   resolved.MaxTurns,
 		ToolEnv:    toolEnv,
 		ValidNames: toolNames,
-	})
+	}
+	var loop LoopResult
+	if opts.ResumeID != "" {
+		loop, err = runResumedLoop(ctx, loopOpts, sessionID, now, ephemeral, opts.Turn)
+	} else {
+		loop, err = RunLoop(ctx, loopOpts)
+	}
 	if err != nil {
 		fmt.Fprintln(stderr, "hermes:", err)
 		return 1
 	}
-	if err := persistSession(sessionID, resolved.Model, loop.Messages, now); err != nil {
-		fmt.Fprintln(stderr, "hermes: persist session:", err)
+	if opts.ResumeID == "" {
+		if err := persistSession(sessionID, resolved.Model, loop.Messages, now); err != nil {
+			fmt.Fprintln(stderr, "hermes: persist session:", err)
+		}
 	}
 	fmt.Fprintln(stdout, loop.Final)
 	return 0
@@ -207,21 +285,10 @@ func persistSession(id, model string, messages []chatcompletions.Message, now ti
 	if _, err := db.CreateSession(store.Session{ID: id, Source: "local", CreatedSource: "oneshot", Model: model, StartedAt: ts}); err != nil {
 		return err
 	}
-	n := 0
-	for _, m := range messages {
-		if m.Role == "system" {
-			continue
-		}
-		row := store.Message{SessionID: id, Role: m.Role, Content: m.Content, Timestamp: ts + float64(n)*0.001, ToolCallID: m.ToolCallID, ToolName: m.Name}
-		if len(m.ToolCalls) > 0 {
-			if b, err := json.Marshal(m.ToolCalls); err == nil {
-				row.ToolCalls = string(b)
-			}
-		}
+	for _, row := range storedConversationRows(id, messages, now) {
 		if _, err := db.AppendMessage(row); err != nil {
 			return err
 		}
-		n++
 	}
 	return nil
 }

@@ -2,6 +2,7 @@ package tools
 
 import (
 	"encoding/base64"
+	"fmt"
 	"os"
 	"strings"
 )
@@ -17,8 +18,7 @@ const (
 		"(pixel coordinates in the original image)."
 )
 
-// Test hook: after official source/policy checks, production stays nil
-// (no live vision API).
+// Optional test hook runs after the shared source and policy checks.
 var visionAnalyzeHook func(imageURL, question string, region []int) string
 
 func visionErr(msg string) string {
@@ -81,65 +81,123 @@ func checkVisionLocalPath(raw string, env Env) string {
 	if err != nil || st.IsDir() {
 		return "media file not found: '" + display + "'"
 	}
-	if err := getReadBlockError(raw, resolved, env); err != "" {
+	real := resolveExistingOrJoin(resolved)
+	if err := getReadBlockError(raw, real, env); err != "" {
 		return err
 	}
 	// Official write/read credential floor (home keys, hermes stores). Stricter
 	// than a bare existence check; typography follows official Read denied copy.
-	if classifyWriteDenial(resolved, env) == "credential" {
+	if classifyWriteDenial(resolved, env) == "credential" || classifyWriteDenial(real, env) == "credential" {
 		return "Read denied: '" + resolved + "' is a protected system/credential file."
 	}
 	return ""
 }
 
-func checkVisionDataURL(s string) string {
-	header, payload, _ := strings.Cut(s, ",")
-	if !strings.Contains(header, ";base64") {
-		return visionDataNotBase64
+// VisionAnalyzer is bound to the authenticated agent turn. It receives
+// inline media, without the source pathname or remote URL.
+type VisionAnalyzer func(prompt, mime, encoded string) (string, error)
+
+func visionAnalysisError(err error) string {
+	detail := RedactSensitiveTextForce(err.Error())
+	explanation := "There was a problem with the request and the image could not be analyzed."
+	lower := strings.ToLower(detail)
+	contains := func(values ...string) bool {
+		for _, v := range values {
+			if strings.Contains(lower, v) {
+				return true
+			}
+		}
+		return false
 	}
-	if _, err := base64.StdEncoding.DecodeString(payload); err != nil {
-		// official: invalid base64 in data: URL: {exc}
-		return "invalid base64 in data: URL: " + err.Error()
+	switch {
+	case contains("402", "insufficient", "payment required", "credits", "billing"):
+		explanation = "Insufficient credits or payment required. Please top up your API provider account and try again."
+	case contains("does not support", "not support image", "content_policy", "multimodal", "unrecognized request argument", "image input"):
+		explanation = "The model does not support vision or our request was not accepted by the server."
+	case contains("invalid_request", "image_url"):
+		explanation = "The vision API rejected the image. This can happen when the image is in an unsupported format, corrupted, or still too large after auto-resize. Try a smaller JPEG/PNG and retry."
 	}
-	return ""
+	return officialJSON(map[string]any{"success": false, "error": "Error analyzing image: " + detail, "analysis": explanation + " Error: " + detail})
 }
 
-// VisionAnalyze validates official sources and region typography, then uses a
-// mock hook or returns an explicit no-backend error. It never calls a live
-// vision API and never downloads an untrusted URL.
 func VisionAnalyze(args map[string]any, env Env) string {
 	raw, _ := args["image_url"].(string)
-	imageURL := strings.TrimSpace(raw)
-	if imageURL == "" {
+	source := strings.TrimSpace(raw)
+	if source == "" {
 		return visionErr(visionImageURLRequired)
 	}
 	question, _ := args["question"].(string)
-	region, regionErr := parseVisionRegion(args["region"])
-	if regionErr != "" {
-		return visionErr(regionErr)
+	region, msg := parseVisionRegion(args["region"])
+	if msg != "" {
+		return visionErr(msg)
 	}
-
-	low := strings.ToLower(imageURL)
+	var data []byte
+	var path, url string
+	low := strings.ToLower(source)
 	switch {
 	case strings.HasPrefix(low, "data:"):
-		if err := checkVisionDataURL(imageURL); err != "" {
-			return visionErr(err)
-		}
+		data, msg = decodeImageSource(source)
 	case strings.HasPrefix(low, "http://") || strings.HasPrefix(low, "https://"):
-		if err := checkVisionHTTP(imageURL); err != "" {
-			return visionErr(err)
-		}
-		// Policy passed, but this slice never dials. Hook may still answer.
+		url = normalizeURLForRequest(source)
+		msg = checkedImageURL(url, env)
 	case strings.Contains(low, "://") && !strings.HasPrefix(low, "file://"):
-		return visionErr(visionUnsupportedScheme)
+		msg = visionUnsupportedScheme
 	default:
-		if err := checkVisionLocalPath(imageURL, env); err != "" {
-			return visionErr(err)
+		path, msg = visionLocalPath(source, env)
+	}
+	if msg != "" {
+		return visionErr(msg)
+	}
+	if visionAnalyzeHook != nil {
+		return visionAnalyzeHook(source, question, region)
+	}
+	if env.Vision == nil {
+		return visionErr("No vision provider configured.")
+	}
+	var err error
+	switch {
+	case path != "":
+		data, err = readImageFile(path, env)
+	case url != "":
+		data, err = fetchVisionImage(url, env, publicMediaTransport())
+	}
+	if err != nil {
+		return visionAnalysisError(err)
+	}
+	prepared, err := prepareVisionImage(data, region)
+	if err != nil {
+		return visionAnalysisError(err)
+	}
+	if prepared.encodedSize() > visionPayloadLimit {
+		prepared, err = resizeVisionImage(prepared, visionResizeTarget)
+		if err != nil {
+			return visionAnalysisError(err)
 		}
 	}
-
-	if visionAnalyzeHook != nil {
-		return visionAnalyzeHook(imageURL, question, region)
+	prompt := "Fully describe and explain everything about this image, then answer the following question:\n\n" + question
+	send := func() (string, error) {
+		return env.Vision(prompt, prepared.mime, base64.StdEncoding.EncodeToString(prepared.data))
 	}
-	return visionErr("No vision provider configured. vision_analyze cannot call a live vision API in hermes-agent-go yet.")
+	answer, err := send()
+	if imageSizeError(err) && prepared.encodedSize() > visionResizeTarget {
+		prepared, err = resizeVisionImage(prepared, visionResizeTarget)
+		if err == nil {
+			answer, err = send()
+		}
+	}
+	if err == nil && strings.TrimSpace(answer) == "" {
+		answer, err = send()
+	}
+	if err != nil {
+		return visionAnalysisError(err)
+	}
+	if strings.TrimSpace(answer) == "" {
+		answer = "There was a problem with the request and the image could not be analyzed."
+	}
+	result := map[string]any{"success": true, "analysis": answer}
+	if prepared.note != "" {
+		result["scale_note"] = prepared.note
+		result["analysis"] = fmt.Sprintf("[%s] %s", prepared.note, answer)
+	}
+	return officialJSONIndent(result)
 }

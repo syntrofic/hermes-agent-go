@@ -10,6 +10,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/console"
 )
 
 // LoopbackHosts is official _LOOPBACK_HOST_VALUES.
@@ -25,27 +27,45 @@ var ErrNonLoopback = fmt.Errorf("non-loopback bind is not implemented")
 
 // Options configure a hermes serve listener (default host 127.0.0.1).
 type Options struct {
-	Host      string
-	Port      int
-	Token     string
-	Role      string
-	ServesSpa bool
-	Interrupt <-chan struct{}
+	ProfileActions         ProfileActions
+	ForwardCronFire        CronFireForward
+	GatewayPlan            func() map[string]any
+	RunConsole             console.Runner
+	MutateSession          SessionMutation
+	WebDir, InitialProfile string
+	Host                   string
+	Port                   int
+	Token                  string
+	Role                   string
+	ServesSpa              bool
+	Interrupt              <-chan struct{}
 }
 
 // Server is a hermes serve listener (loopback or gated non-loopback).
 type Server struct {
-	authRequired bool
-	token        string
-	role         string
-	servesSpa    bool
-	host         string
-	ln           net.Listener
-	http         *http.Server
-	interrupt    <-chan struct{}
-	errc         chan error
-	serveCtx     context.Context
-	serveCancel  context.CancelFunc
+	profiles        ProfileActions
+	gitHub          gitHubProbe
+	forwardCronFire CronFireForward
+	downloads       downloadTickets
+	signins         dashboardSignIns
+	gatewayActions  gatewayActions
+	runConsole      console.Runner
+	mutateSession   SessionMutation
+	webDir          string
+	index           []byte
+	authRequired    bool
+	wsTickets       dashboardTickets
+	revealWindow    dashboardRevealWindow
+	token           string
+	role            string
+	servesSpa       bool
+	host            string
+	ln              net.Listener
+	http            *http.Server
+	interrupt       <-chan struct{}
+	errc            chan error
+	serveCtx        context.Context
+	serveCancel     context.CancelFunc
 }
 
 // IsLoopbackHost reports official loopback bind names (localhost, 127.0.0.1, ::1).
@@ -87,16 +107,28 @@ func Listen(opts Options) (*Server, error) {
 	}
 	serveCtx, serveCancel := context.WithCancel(context.Background())
 	s := &Server{
-		authRequired: needAuth,
-		token:        token,
-		role:         opts.Role,
-		servesSpa:    opts.ServesSpa,
-		host:         host,
-		ln:           ln,
-		interrupt:    opts.Interrupt,
-		errc:         make(chan error, 1),
-		serveCtx:     serveCtx,
-		serveCancel:  serveCancel,
+		gatewayActions:  gatewayActions{plan: opts.GatewayPlan},
+		runConsole:      opts.RunConsole,
+		forwardCronFire: opts.ForwardCronFire,
+		profiles:        opts.ProfileActions,
+		authRequired:    needAuth,
+		mutateSession:   opts.MutateSession,
+		token:           token,
+		role:            opts.Role,
+		servesSpa:       opts.ServesSpa,
+		host:            host,
+		ln:              ln,
+		interrupt:       opts.Interrupt,
+		errc:            make(chan error, 1),
+		serveCtx:        serveCtx,
+		serveCancel:     serveCancel,
+	}
+	if opts.ServesSpa {
+		if err := s.prepareDashboard(opts.WebDir, opts.InitialProfile); err != nil {
+			serveCancel()
+			ln.Close()
+			return nil, err
+		}
 	}
 	if s.role == "" {
 		s.role = "serve"
@@ -105,7 +137,7 @@ func Listen(opts Options) (*Server, error) {
 		Handler:           s.Handler(),
 		ReadHeaderTimeout: 10 * time.Second,
 		BaseContext: func(_ net.Listener) context.Context {
-			return context.Background()
+			return serveCtx
 		},
 	}
 	go func() {
@@ -128,21 +160,66 @@ func (s *Server) Handler() http.Handler {
 		s = &Server{authRequired: false}
 	}
 	mux := http.NewServeMux()
+	s.registerGatewayActions(mux)
+	s.registerMCP(mux)
+	s.registerSkills(mux)
+	s.registerFS(mux)
+	s.registerGit(mux)
+	s.registerManaged(mux)
+	s.registerMedia(mux)
+	s.registerCustomEndpoints(mux)
+	s.registerPoolRoutes(mux)
+	s.registerOAuthProviders(mux)
+	s.registerModelRoutes(mux)
+	s.registerMemoryRoutes(mux)
+	mux.HandleFunc("GET /api/egress/status", s.handleEgressStatus)
 	mux.HandleFunc("/api/health", s.handleHealth)
+	mux.HandleFunc("/api/learning/graph", s.handleLearning)
+	mux.HandleFunc("/api/learning/node", s.handleLearning)
+	mux.HandleFunc("/api/ui-preferences", s.handlePreferences)
 	mux.HandleFunc("/api/status", s.handleStatus)
 	mux.HandleFunc("/api/config/defaults", s.handleConfigDefaults)
 	mux.HandleFunc("/api/config/schema", s.handleConfigSchema)
 	mux.HandleFunc("/api/config", s.handleConfig)
+	mux.HandleFunc("/api/config/raw", s.handleConfigRaw)
+	mux.HandleFunc("GET /api/auth/me", s.handleAuthMe)
+	mux.HandleFunc("GET /api/auth/providers", s.handleAuthProviders)
+	mux.HandleFunc("POST /api/auth/ws-ticket", s.handleAuthTicket)
+	mux.HandleFunc("GET /api/env", s.handleDashboardEnv)
+	mux.HandleFunc("PUT /api/env", s.handleDashboardEnv)
+	mux.HandleFunc("DELETE /api/env", s.handleDashboardEnv)
+	mux.HandleFunc("POST /api/env/reveal", s.handleDashboardEnv)
 	mux.HandleFunc("/api/host/identity", s.handleIdentity)
 	mux.HandleFunc("/api/health/idle", s.handleIdle)
 	mux.HandleFunc("/api/ws", s.handleAPIWS)
+	mux.HandleFunc("/api/console", s.handleConsole)
 	mux.HandleFunc("/api/sessions", s.handleSessions)
 	mux.HandleFunc("/api/sessions/search", s.handleSessionSearch)
+	mux.HandleFunc("/api/sessions/empty/count", s.handleSessionRead)
+	mux.HandleFunc("/api/sessions/{session_id}/mutation-snapshot", s.handleSessionRead)
+	mux.HandleFunc("/api/sessions/{session_id}/latest-descendant", s.handleSessionRead)
+	mux.HandleFunc("/api/sessions/{session_id}/export", s.handleSessionRead)
 	mux.HandleFunc("/api/sessions/stats", s.handleSessionStats)
+	mux.HandleFunc("/api/sessions/import", s.handleSessionEdit)
+	mux.HandleFunc("POST /api/sessions/bulk-delete", s.handleSessionCleanup)
+	mux.HandleFunc("DELETE /api/sessions/empty", s.handleSessionCleanup)
+	mux.HandleFunc("POST /api/sessions/owner-backfill", s.handleSessionCleanup)
+	mux.HandleFunc("POST /api/sessions/prune", s.handleSessionCleanup)
+	mux.HandleFunc("GET /api/profiles/sessions", s.handleProfileSessions)
+	mux.HandleFunc("GET /api/profiles/sessions/sidebar", s.handleProfileSidebar)
+	mux.HandleFunc("GET /api/profiles/projects/tree", s.handleProfileProjectTree)
+	s.registerKanban(mux)
+	s.registerCron(mux)
+	s.registerProfiles(mux)
+	mux.HandleFunc("POST /api/cron/fire", s.handleCronFire)
+	mux.HandleFunc("POST /api/profiles/sessions/pull-requests", s.handleProfilePRs)
 	mux.HandleFunc("/api/sessions/{session_id}/messages/around", s.handleSessionMessagesAround)
 	mux.HandleFunc("/api/sessions/{session_id}/messages", s.handleSessionMessages)
 	mux.HandleFunc("/api/sessions/{session_id}/timeline", s.handleSessionTimeline)
 	mux.HandleFunc("/api/sessions/{session_id}", s.handleSessionDetail)
+	if s.servesSpa {
+		mux.HandleFunc("/", s.dashboard)
+	}
 	return mux
 }
 
@@ -202,7 +279,11 @@ func (s *Server) Close() error {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	err := s.http.Shutdown(ctx)
-	if err != nil {
+	if err == context.DeadlineExceeded {
+		// A speculative TCP connection can sit in StateNew longer than
+		// Shutdown's budget. Finish the explicitly requested close now.
+		err = s.http.Close()
+	} else if err != nil {
 		_ = s.http.Close()
 	}
 	// Drain Serve's result if Wait was not used.

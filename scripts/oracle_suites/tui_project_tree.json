@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "name": "sidebar",
+      "sessions_sql": [
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess1','cli','Chat 0','<TMP>/w/code/app','main',100,200,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess1','user','Request 0',300)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess2','cli','Chat 1','<TMP>/w/code/app/src','feat',101,201,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess2','user','Request 1',301)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess3','cli','Chat 2','<TMP>/w/docs','',102,202,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess3','user','Request 2',302)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess4','cli','Chat 3',NULL,'',103,203,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess4','user','Request 3',303)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess5','cron','Chat 4','<TMP>/w/excluded','',104,204,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess5','user','Request 4',304)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess6','cli','Chat 5','<TMP>/w/code/app','main',105,205,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess6','user','Request 5',305)",
+        "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess7','telegram','Chat 6','<TMP>/w/code/app','',106,206,1,'demo')",
+        "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess7','user','Request 6',306)"
+      ],
+      "setup": [
+        "mkdir -p \"<TMP>/w/code/app/src\" \"<TMP>/w/docs\"; git init -q -b main \"<TMP>/w/code/app\""
+      ],
+      "requests": [
+        {
+          "method": "projects.tree",
+          "params": {}
+        },
+        {
+          "method": "projects.project_sessions",
+          "params": {}
+        },
+        {
+          "method": "projects.project_sessions",
+          "params": {
+            "project_id": "missing"
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "name": "Dev",
+            "folders": [
+              "<TMP>/w/code",
+              "<TMP>/w/empty"
+            ],
+            "use": true
+          }
+        },
+        {
+          "method": "projects.tree",
+          "params": {
+            "preview_limit": 1
+          }
+        },
+        {
+          "method": "projects.tree",
+          "params": {
+            "session_limit": 2
+          }
+        },
+        {
+          "method": "projects.project_sessions",
+          "params": {
+            "project_id": "__no_project__"
+          }
+        }
+      ],
+      "scrub": [
+        "p_[0-9a-f]{8}"
+      ],
+      "scrub_map": [
+        [
+          "[1-9][0-9]{9}",
+          "1000000000"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+[
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "invalid",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": "gpt-4o"
+    },
+    "reply": {
+      "detail": "scope must be 'main' or 'auxiliary'"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "auxiliary",
+      "task": "bogus",
+      "provider": "openai-api",
+      "model": "gpt-4o"
+    },
+    "reply": {
+      "detail": "unknown auxiliary task: bogus"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "",
+      "model": "gpt-4o"
+    },
+    "reply": {
+      "detail": "provider required for auxiliary"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "main",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": ""
+    },
+    "reply": {
+      "detail": "provider and model required for main"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "reasoning_effort": "invalid"
+    },
+    "reply": {
+      "detail": "reasoning_effort must be one of: none, minimal, low, medium, high, xhigh, max, ultra"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "reasoning_effort": "high"
+    },
+    "reply": {
+      "ok": true,
+      "scope": "auxiliary",
+      "tasks": [
+        "vision"
+      ],
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "reasoning_effort": "high"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "reasoning_effort": null
+    },
+    "reply": {
+      "ok": true,
+      "scope": "auxiliary",
+      "tasks": [
+        "vision"
+      ],
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "reasoning_effort": null
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "reasoning_effort": "off"
+    },
+    "reply": {
+      "detail": "reasoning_effort must be one of: none, minimal, low, medium, high, xhigh, max, ultra"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "custom",
+      "model": "fixture",
+      "base_url": "http://127.0.0.1:12222/v1",
+      "api_key": "TESTONLY-aux-key"
+    },
+    "reply": {
+      "ok": true,
+      "scope": "auxiliary",
+      "tasks": [
+        "vision"
+      ],
+      "provider": "custom",
+      "model": "fixture"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "auxiliary",
+      "task": "vision",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "reply": {
+      "ok": true,
+      "scope": "auxiliary",
+      "tasks": [
+        "vision"
+      ],
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "auxiliary",
+      "task": "",
+      "provider": "openai-api",
+      "model": "gpt-4o"
+    },
+    "reply": {
+      "ok": true,
+      "scope": "auxiliary",
+      "tasks": [
+        "vision",
+        "compression",
+        "approval",
+        "mcp",
+        "title_generation",
+        "review",
+        "voice_chat",
+        "triage_specifier",
+        "kanban_decomposer",
+        "profile_describer",
+        "curator"
+      ],
+      "provider": "openai-api",
+      "model": "gpt-4o"
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "auxiliary",
+      "task": "__reset__",
+      "provider": "openai-api",
+      "model": "gpt-4o"
+    },
+    "reply": {
+      "ok": true,
+      "scope": "auxiliary",
+      "reset": true
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "main",
+      "task": "vision",
+      "provider": "custom",
+      "model": "fixture",
+      "base_url": "http://127.0.0.1:12222/v1",
+      "api_key": "TESTONLY-main-key",
+      "confirm_expensive_model": true
+    },
+    "reply": {
+      "ok": true,
+      "scope": "main",
+      "provider": "custom",
+      "model": "fixture",
+      "base_url": "http://127.0.0.1:12222/v1",
+      "gateway_tools": [],
+      "stale_aux": []
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 400,
+    "body": {
+      "scope": "main",
+      "task": "vision",
+      "provider": "openai-api",
+      "model": "gpt-4o",
+      "confirm_expensive_model": true
+    },
+    "reply": {
+      "detail": "openai-api is not connected: no API key or login was found for it. Add one with `hermes auth add openai-api`, or pick a connected provider in /model.\n  Details: No usable credentials found for provider 'openai-api'. Set OPENAI_API_KEY."
+    }
+  },
+  {
+    "suffix": "set",
+    "status": 200,
+    "body": {
+      "scope": "main",
+      "task": "vision",
+      "provider": "openrouter",
+      "model": "anthropic/claude-opus-4.8"
+    },
+    "reply": {
+      "ok": true,
+      "scope": "main",
+      "provider": "openrouter",
+      "model": "anthropic/claude-opus-4.8",
+      "base_url": "https://openrouter.ai/api/v1",
+      "gateway_tools": [],
+      "stale_aux": []
+    }
+  },
+  {
+    "suffix": "moa",
+    "status": 422,
+    "body": {},
+    "reply": {
+      "detail": "Invalid MoA config: preset 'default': needs at least one complete reference model; preset 'default' aggregator: provider and model are required"
+    }
+  },
+  {
+    "suffix": "moa",
+    "status": 422,
+    "body": {
+      "reference_models": [
+        {
+          "provider": "openai-api"
+        }
+      ],
+      "aggregator": {
+        "provider": "moa",
+        "model": "loop"
+      }
+    },
+    "reply": {
+      "detail": "Invalid MoA config: preset 'default' reference 1: model is required (provider 'openai-api' has no model selected); preset 'default': needs at least one complete reference model; preset 'default' aggregator: the Mixture of Agents provider cannot be used inside a preset (recursive MoA)"
+    }
+  },
+  {
+    "suffix": "moa",
+    "status": 200,
+    "body": {
+      "reference_models": [
+        {
+          "provider": "openai-api",
+          "model": "gpt-4o"
+        }
+      ],
+      "aggregator": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5"
+      }
+    },
+    "reply": {
+      "ok": true,
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-api",
+          "model": "gpt-4o",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "suffix": "moa",
+    "status": 200,
+    "body": {
+      "default_preset": "fast",
+      "active_preset": "full",
+      "presets": {
+        "fast": {
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o"
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          }
+        },
+        "full": {
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o"
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          },
+          "reference_timeout": 77,
+          "enabled": false
+        }
+      }
+    },
+    "reply": {
+      "ok": true,
+      "default_preset": "fast",
+      "active_preset": "full",
+      "presets": {
+        "fast": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        },
+        "full": {
+          "enabled": false,
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": 77.0,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-api",
+          "model": "gpt-4o",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "suffix": "moa",
+    "status": 200,
+    "body": {
+      "default_preset": "fast",
+      "presets": {
+        "fast": {
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o"
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          }
+        }
+      }
+    },
+    "reply": {
+      "ok": true,
+      "default_preset": "fast",
+      "active_preset": "",
+      "presets": {
+        "fast": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-api",
+              "model": "gpt-4o",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-api",
+          "model": "gpt-4o",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  }
+]

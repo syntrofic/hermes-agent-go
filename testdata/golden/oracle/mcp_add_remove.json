@@ -1,0 +1,260 @@
+[
+ {
+  "name": "add_missing_transport",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "add",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  ✗ Must specify --url <endpoint>, --command <cmd>, or --preset <name>\n  Examples:\n    hermes mcp add ink --url \"https://mcp.ml.ink/mcp\"\n    hermes mcp add github --command npx --args @modelcontextprotocol/server-github\n    hermes mcp add myserver --preset mypreset\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "add_invalid_url",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "add",
+     "bad",
+     "--url",
+     "ftp://mcp.example.test/v1"
+    ],
+    "stdin": "n\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Connecting to ftp://mcp.example.test/v1\n  Does this server require authentication? [Y/n]: \n  Connecting to 'bad'...\n  ✗ Failed to connect: Invalid MCP URL for 'bad': scheme must be http or https, got 'ftp' ('ftp://mcp.example.test/v1')\n  Check the server is running and the URL/command in its config, then run: hermes mcp test bad\n  Save config anyway (you can test later)? [y/N]: \n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "configure_requires_tty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "configure",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null
+    },
+    "stderr": "Error: 'hermes mcp configure' requires an interactive terminal.\n"
+   }
+  ]
+ },
+ {
+  "name": "remove_missing",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "remove",
+     "nosuch"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  ✗ Server 'nosuch' not found in config.\n",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "add_stdio_enable_all_then_list_remove",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "mkdir -p <TMP>/echomod",
+   "printf '%s\\n' 'module ecomod' 'go 1.22' > <TMP>/echomod/go.mod",
+   "cp fixtures/echo_mcp_main.go <TMP>/echomod/main.go",
+   "go build -C <TMP>/echomod -o <TMP>/echo-fixture ."
+  ],
+  "copy": {
+   "fixtures/echo_mcp_main.go": "internal/mcp/testdata/echo_server/main.go"
+  },
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "add",
+     "echo",
+     "--command",
+     "<TMP>/echo-fixture"
+    ],
+    "stdin": "\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Connecting to 'echo'...\n\n  ✓ Connected! Found 1 tool(s) from 'echo':\n\n    echo                                     Echo arguments as JSON (local fixture)\n\n  Enable all 1 tools? [Y/n/select]: \n  ✓ Saved 'echo' to ~/.hermes/config.yaml (1/1 tools enabled)\n  Start a new session to use these tools, or run /reload mcp to load them into open sessions.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "mcp_servers": {
+        "echo": {
+         "command": "<TMP>/echo-fixture",
+         "enabled": true
+        }
+       }
+      },
+      "raw": "_config_version: 56\nmcp_servers:\n  echo:\n    command: <TMP>/echo-fixture\n    enabled: true\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "mcp",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  MCP Servers:\n\n  Name             Transport                      Tools        Status    \n  ──────────────── ────────────────────────────── ──────────── ──────────\n  echo             <TMP>/echo-fix...   all          ✓ enabled\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "mcp_servers": {
+        "echo": {
+         "command": "<TMP>/echo-fixture",
+         "enabled": true
+        }
+       }
+      },
+      "raw": "_config_version: 56\nmcp_servers:\n  echo:\n    command: <TMP>/echo-fixture\n    enabled: true\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "mcp",
+     "remove",
+     "echo"
+    ],
+    "stdin": "\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Remove server 'echo'? [Y/n]:   ✓ Removed 'echo' from config\n  ✓ Cleaned up OAuth tokens\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56
+      },
+      "raw": "_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "mcp",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  No MCP servers configured.\n\n  Add one with:\n    hermes mcp add <name> --url <endpoint>\n    hermes mcp add <name> --command <cmd> --args <args...>\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56
+      },
+      "raw": "_config_version: 56\n",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "add_stdio_connect_fail_decline_save",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "mcp",
+     "add",
+     "gone",
+     "--command",
+     "<TMP>/no-such-mcp-bin"
+    ],
+    "stdin": "\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Connecting to 'gone'...\n  ✗ Failed to connect: missing executable '<TMP>/no-such-mcp-bin'\n  Install that command, or set mcp_servers.gone.command in ~/.hermes/config.yaml to its full path.\n  Save config anyway (you can test later)? [y/N]: ",
+    "files": {
+     "config.yaml": null
+    }
+   }
+  ]
+ }
+]

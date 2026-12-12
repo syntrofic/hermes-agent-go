@@ -4,9 +4,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strings"
-
-	"github.com/syntrofic/hermes-agent-go/internal/home"
 )
 
 // PluginSkillNames returns sorted qualified names ("ns:skill") for skills shipped by
@@ -23,42 +20,12 @@ import (
 // Native register()-only skills are not visible here (Go does not import plugin
 // code); filesystem portable/native skills trees are.
 func PluginSkillNames(homeDir string) []string {
-	if strings.TrimSpace(homeDir) == "" {
-		homeDir = home.Dir()
-	}
-	sel, _ := ReadSelection(homeDir)
-	pluginsRoot := UserPluginsDir(homeDir)
-	active := map[string]struct{}{} // no live PM in Go; Status uses enabled/disabled/defaultOn
-	seen := map[string]struct{}{}
-	var out []string
-	for _, e := range DiscoverAll(homeDir) {
-		if Status(e, sel.Enabled, sel.Disabled, active, pluginsRoot) != "enabled" {
-			continue
-		}
-		if e.Dir == "" || !IsPluginDir(e.Dir) {
-			continue
-		}
-		portable := isPortablePluginDir(e.Dir)
-		nsBase := e.Name
-		if nsBase == "" {
-			nsBase = filepath.Base(e.Key)
-		}
-		for _, bare := range listPluginSkillBareNames(e.Dir) {
-			q := SkillQualifiedName(nsBase, portable, bare)
-			if _, ok := seen[q]; ok {
-				continue
-			}
-			seen[q] = struct{}{}
-			out = append(out, q)
-		}
-	}
-	sort.Strings(out)
-	return out
+	return DiscoverSkills(homeDir).Names()
 }
 
 func isPortablePluginDir(dir string) bool {
 	st, err := os.Lstat(filepath.Join(dir, "plugin.json"))
-	return err == nil && st.Mode().IsRegular() && st.Mode()&os.ModeSymlink == 0
+	return nativeManifestFile(dir) == "" && err == nil && st.Mode().IsRegular() && st.Mode()&os.ModeSymlink == 0
 }
 
 // listPluginSkillBareNames lists skill directory names under pluginDir/skills that

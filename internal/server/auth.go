@@ -57,6 +57,16 @@ func tokenEqual(got, want string) bool {
 }
 
 func (s *Server) hasValidSessionToken(r *http.Request) bool {
+	if s == nil {
+		return false
+	}
+	if s.authRequired {
+		_, ok := s.verifiedSession(r)
+		return ok
+	}
+	if s.token == "" {
+		return false
+	}
 	if tokenEqual(r.Header.Get(SessionHeaderName), s.token) {
 		return true
 	}
@@ -65,8 +75,6 @@ func (s *Server) hasValidSessionToken(r *http.Request) bool {
 }
 
 func (s *Server) requireToken(w http.ResponseWriter, r *http.Request) bool {
-	// Loopback P10b: auth_required is false, so official _require_token
-	// validates the session token (not a cookie/OAuth session).
 	if s.hasValidSessionToken(r) {
 		return true
 	}

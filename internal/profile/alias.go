@@ -37,6 +37,22 @@ func writeAlias(name string) (path string, collision string, err error) {
 	return createWrapperScript(canon, canon)
 }
 
+func HasAlias(name string) bool {
+	if !home.ProfileIDRe.MatchString(name) {
+		return false
+	}
+	path := filepath.Join(wrapperDir(), name)
+	st, e := os.Lstat(path)
+	return e == nil && st.Mode().IsRegular() && isOurWrapper(path)
+}
+
+// EnsureAlias leaves a pre-existing local command alone.
+func EnsureAlias(name string) {
+	if _, e := home.CanonValid(name); e == nil && name != "default" && !exists(filepath.Join(wrapperDir(), name)) {
+		_, _, _ = writeAlias(name)
+	}
+}
+
 func checkAliasCollision(name string) string {
 	canon, err := home.NormalizeProfileName(name)
 	if err != nil {
@@ -94,6 +110,9 @@ func createWrapperScript(canon, target string) (string, string, error) {
 		return "", "", err
 	}
 	wp := filepath.Join(wd, canon)
+	if st, e := os.Lstat(wp); e == nil && (!st.Mode().IsRegular() || !isOurWrapper(wp)) {
+		return "", "", fmt.Errorf("alias path is already in use")
+	}
 	exe := "hermes"
 	if p, err := exec.LookPath("hermes"); err == nil {
 		exe = p

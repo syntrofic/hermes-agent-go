@@ -1,0 +1,343 @@
+{
+  "servers": [
+    {
+      "id": "pyright",
+      "extensions": [
+        ".py",
+        ".pyi"
+      ],
+      "description": "Python \u2014 Microsoft pyright"
+    },
+    {
+      "id": "typescript",
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".mts",
+        ".cts"
+      ],
+      "description": "JavaScript/TypeScript \u2014 typescript-language-server"
+    },
+    {
+      "id": "vue-language-server",
+      "extensions": [
+        ".vue"
+      ],
+      "description": "Vue.js \u2014 @vue/language-server"
+    },
+    {
+      "id": "svelte-language-server",
+      "extensions": [
+        ".svelte"
+      ],
+      "description": "Svelte \u2014 svelte-language-server"
+    },
+    {
+      "id": "astro-language-server",
+      "extensions": [
+        ".astro"
+      ],
+      "description": "Astro \u2014 @astrojs/language-server"
+    },
+    {
+      "id": "gopls",
+      "extensions": [
+        ".go"
+      ],
+      "description": "Go \u2014 gopls"
+    },
+    {
+      "id": "rust-analyzer",
+      "extensions": [
+        ".rs"
+      ],
+      "description": "Rust \u2014 rust-analyzer"
+    },
+    {
+      "id": "clangd",
+      "extensions": [
+        ".c",
+        ".cpp",
+        ".cc",
+        ".cxx",
+        ".h",
+        ".hh",
+        ".hpp",
+        ".hxx"
+      ],
+      "description": "C/C++ \u2014 clangd"
+    },
+    {
+      "id": "bash-language-server",
+      "extensions": [
+        ".sh",
+        ".bash",
+        ".zsh",
+        ".ksh"
+      ],
+      "description": "Bash \u2014 bash-language-server"
+    },
+    {
+      "id": "yaml-language-server",
+      "extensions": [
+        ".yaml",
+        ".yml"
+      ],
+      "description": "YAML \u2014 yaml-language-server"
+    },
+    {
+      "id": "lua-language-server",
+      "extensions": [
+        ".lua"
+      ],
+      "description": "Lua \u2014 lua-language-server"
+    },
+    {
+      "id": "laravel-lsp",
+      "extensions": [
+        ".blade.php"
+      ],
+      "description": "Laravel Blade \u2014 laravel-lsp (manual: composer global require laravel/lsp)"
+    },
+    {
+      "id": "intelephense",
+      "extensions": [
+        ".php"
+      ],
+      "description": "PHP \u2014 intelephense"
+    },
+    {
+      "id": "ocaml-lsp",
+      "extensions": [
+        ".ml",
+        ".mli"
+      ],
+      "description": "OCaml \u2014 ocaml-lsp"
+    },
+    {
+      "id": "dockerfile-ls",
+      "extensions": [
+        ".dockerfile",
+        "Dockerfile"
+      ],
+      "description": "Dockerfile \u2014 dockerfile-language-server-nodejs"
+    },
+    {
+      "id": "terraform-ls",
+      "extensions": [
+        ".tf",
+        ".tfvars"
+      ],
+      "description": "Terraform \u2014 terraform-ls"
+    },
+    {
+      "id": "dart",
+      "extensions": [
+        ".dart"
+      ],
+      "description": "Dart \u2014 built-in language server"
+    },
+    {
+      "id": "haskell-language-server",
+      "extensions": [
+        ".hs",
+        ".lhs"
+      ],
+      "description": "Haskell \u2014 haskell-language-server"
+    },
+    {
+      "id": "julia",
+      "extensions": [
+        ".jl"
+      ],
+      "description": "Julia \u2014 LanguageServer.jl"
+    },
+    {
+      "id": "clojure-lsp",
+      "extensions": [
+        ".clj",
+        ".cljs",
+        ".cljc",
+        ".edn"
+      ],
+      "description": "Clojure \u2014 clojure-lsp"
+    },
+    {
+      "id": "nixd",
+      "extensions": [
+        ".nix"
+      ],
+      "description": "Nix \u2014 nixd"
+    },
+    {
+      "id": "zls",
+      "extensions": [
+        ".zig",
+        ".zon"
+      ],
+      "description": "Zig \u2014 zls"
+    },
+    {
+      "id": "gleam",
+      "extensions": [
+        ".gleam"
+      ],
+      "description": "Gleam \u2014 built-in language server"
+    },
+    {
+      "id": "elixir-ls",
+      "extensions": [
+        ".ex",
+        ".exs"
+      ],
+      "description": "Elixir \u2014 elixir-ls"
+    },
+    {
+      "id": "prisma",
+      "extensions": [
+        ".prisma"
+      ],
+      "description": "Prisma \u2014 built-in language server"
+    },
+    {
+      "id": "kotlin-language-server",
+      "extensions": [
+        ".kt",
+        ".kts"
+      ],
+      "description": "Kotlin \u2014 kotlin-language-server"
+    },
+    {
+      "id": "jdtls",
+      "extensions": [
+        ".java"
+      ],
+      "description": "Java \u2014 Eclipse JDT Language Server"
+    },
+    {
+      "id": "powershell",
+      "extensions": [
+        ".ps1",
+        ".psm1",
+        ".psd1"
+      ],
+      "description": "PowerShell \u2014 PowerShellEditorServices (manual bundle)"
+    }
+  ],
+  "untrusted_safe": [
+    "bash-language-server",
+    "clangd",
+    "dockerfile-ls",
+    "intelephense",
+    "pyright",
+    "svelte-language-server",
+    "typescript",
+    "yaml-language-server"
+  ],
+  "aliases": {
+    "vue-language-server": "@vue/language-server",
+    "astro-language-server": "@astrojs/language-server",
+    "dockerfile-ls": "dockerfile-language-server-nodejs",
+    "typescript": "typescript-language-server"
+  },
+  "recipes": {
+    "pyright": {
+      "strategy": "npm",
+      "pkg": "pyright@1.1.414",
+      "bin": "pyright-langserver",
+      "extra_pkgs": []
+    },
+    "typescript-language-server": {
+      "strategy": "npm",
+      "pkg": "typescript-language-server@6.0.2",
+      "bin": "typescript-language-server",
+      "extra_pkgs": [
+        "typescript@6.0.3"
+      ]
+    },
+    "@vue/language-server": {
+      "strategy": "npm",
+      "pkg": "@vue/language-server@2.2.12",
+      "bin": "vue-language-server",
+      "extra_pkgs": [
+        "typescript@6.0.3"
+      ]
+    },
+    "svelte-language-server": {
+      "strategy": "npm",
+      "pkg": "svelte-language-server@0.18.5",
+      "bin": "svelteserver",
+      "extra_pkgs": []
+    },
+    "@astrojs/language-server": {
+      "strategy": "npm",
+      "pkg": "@astrojs/language-server@2.17.3",
+      "bin": "astro-ls",
+      "extra_pkgs": []
+    },
+    "yaml-language-server": {
+      "strategy": "npm",
+      "pkg": "yaml-language-server@2.0.0",
+      "bin": "yaml-language-server",
+      "extra_pkgs": []
+    },
+    "bash-language-server": {
+      "strategy": "npm",
+      "pkg": "bash-language-server@5.8.1",
+      "bin": "bash-language-server",
+      "extra_pkgs": []
+    },
+    "intelephense": {
+      "strategy": "npm",
+      "pkg": "intelephense@1.18.5",
+      "bin": "intelephense",
+      "extra_pkgs": []
+    },
+    "dockerfile-language-server-nodejs": {
+      "strategy": "npm",
+      "pkg": "dockerfile-language-server-nodejs@0.15.0",
+      "bin": "docker-langserver",
+      "extra_pkgs": []
+    },
+    "gopls": {
+      "strategy": "go",
+      "pkg": "golang.org/x/tools/gopls@v0.24.0",
+      "bin": "gopls",
+      "extra_pkgs": []
+    },
+    "rust-analyzer": {
+      "strategy": "manual",
+      "pkg": "",
+      "bin": "rust-analyzer",
+      "extra_pkgs": []
+    },
+    "clangd": {
+      "strategy": "manual",
+      "pkg": "",
+      "bin": "clangd",
+      "extra_pkgs": []
+    },
+    "lua-language-server": {
+      "strategy": "manual",
+      "pkg": "",
+      "bin": "lua-language-server",
+      "extra_pkgs": []
+    },
+    "laravel-lsp": {
+      "strategy": "manual",
+      "pkg": "",
+      "bin": "laravel-lsp",
+      "extra_pkgs": []
+    },
+    "powershell": {
+      "strategy": "manual",
+      "pkg": "",
+      "bin": "pwsh",
+      "extra_pkgs": []
+    }
+  }
+}

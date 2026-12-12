@@ -462,6 +462,12 @@ func confirmDestructive(command string, env *Env, raw string) (ok bool, out Resu
 	if skip || env.SkipDestructiveConfirm {
 		return true, Result{}
 	}
+	if env.ConfirmDestructive != nil {
+		if env.ConfirmDestructive(command) {
+			return true, Result{}
+		}
+		return false, textResult("  Cancelled.\n")
+	}
 	// Non-TTY / scriptable path cannot marshal the official modal.
 	return false, textResult(strings.ReplaceAll(cancelledNoInput, "{command}", command))
 }

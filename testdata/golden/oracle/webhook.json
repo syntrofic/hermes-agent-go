@@ -1,0 +1,1890 @@
+[
+ {
+  "name": "bare",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Usage: hermes webhook {subscribe|list|remove|test}\nRun 'hermes webhook --help' for details.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "not_enabled",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "\n  Webhook platform is not enabled. To set it up:\n\n  1. Run the gateway setup wizard:\n     hermes gateway setup\n\n  2. Or manually add to ~/.hermes/config.yaml:\n     platforms:\n       webhook:\n         enabled: true\n         extra:\n           port: 8644\n           secret: \"your-global-hmac-secret\"\n\n  3. Or set environment variables in ~/.hermes/.env:\n     WEBHOOK_ENABLED=true\n     WEBHOOK_PORT=8644\n     WEBHOOK_SECRET=your-global-secret\n\n  Then start the gateway: hermes gateway run\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "not_enabled_false",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: false\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "\n  Webhook platform is not enabled. To set it up:\n\n  1. Run the gateway setup wizard:\n     hermes gateway setup\n\n  2. Or manually add to ~/.hermes/config.yaml:\n     platforms:\n       webhook:\n         enabled: true\n         extra:\n           port: 8644\n           secret: \"your-global-hmac-secret\"\n\n  3. Or set environment variables in ~/.hermes/.env:\n     WEBHOOK_ENABLED=true\n     WEBHOOK_PORT=8644\n     WEBHOOK_SECRET=your-global-secret\n\n  Then start the gateway: hermes gateway run\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_empty",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  No dynamic webhook subscriptions.\n  Create one with: hermes webhook subscribe <name>\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  No dynamic webhook subscriptions.\n  Create one with: hermes webhook subscribe <name>\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "subscribe_basic",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "github-push",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: github-push\n  URL:    http://localhost:8644/webhooks/github-push\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "github-push": {
+        "description": "Agent-created subscription: github-push",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ github-push\n    Agent-created subscription: github-push\n    URL:     http://localhost:8644/webhooks/github-push\n    Profile: default\n    Events:  (all)\n    Deliver: log\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "github-push": {
+        "description": "Agent-created subscription: github-push",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "subscribe_short_secret",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "add",
+     "Short Name",
+     "--secret",
+     "TESTONLY-s"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: short-name\n  URL:    http://localhost:8644/webhooks/short-name\n  Profile: default\n  Secret: *** (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "short-name": {
+        "description": "Agent-created subscription: short-name",
+        "events": [],
+        "secret": "TESTONLY-s",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "subscribe_auto_secret",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [
+   "Secret: \\S+ "
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at|secret"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "auto"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: auto\n  URL:    http://localhost:8644/webhooks/auto\n  Profile: default\n  <SCRUB>(full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at|secret": {
+      "json": {
+       "auto": {
+        "description": "Agent-created subscription: auto",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "subscribe_full",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "full",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef",
+     "--prompt",
+     "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "--events",
+     "push, pull_request",
+     "--description",
+     "Full route",
+     "--skills",
+     "a, b",
+     "--deliver",
+     "telegram",
+     "--deliver-chat-id",
+     "-100123",
+     "--deliver-only",
+     "--mirror-to-session",
+     "--script",
+     "filter.py",
+     "--signature",
+     "github"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: full\n  URL:    http://localhost:8644/webhooks/full\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: push, pull_request\n  Signature: github\n  Deliver: telegram\n  Mode: direct delivery (no agent, zero LLM cost)\n  Replies: each delivery is mirrored into the target chat's session\n  Message: PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...\n  Script: filter.py\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "full": {
+        "description": "Full route",
+        "events": [
+         "push",
+         "pull_request"
+        ],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "skills": [
+         "a",
+         "b"
+        ],
+        "deliver": "telegram",
+        "profile": "default",
+        "signature": "github",
+        "created_at": "<MASK>",
+        "deliver_only": true,
+        "mirror_to_session": true,
+        "script": "filter.py",
+        "deliver_extra": {
+         "chat_id": "-100123"
+        }
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ full\n    Full route\n    URL:     http://localhost:8644/webhooks/full\n    Profile: default\n    Events:  push, pull_request\n    Deliver: telegram (direct — no agent)\n    Script:  filter.py\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "full": {
+        "description": "Full route",
+        "events": [
+         "push",
+         "pull_request"
+        ],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "skills": [
+         "a",
+         "b"
+        ],
+        "deliver": "telegram",
+        "profile": "default",
+        "signature": "github",
+        "created_at": "<MASK>",
+        "deliver_only": true,
+        "mirror_to_session": true,
+        "script": "filter.py",
+        "deliver_extra": {
+         "chat_id": "-100123"
+        }
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "subscribe_prompt_80",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "p80",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef",
+     "--prompt",
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "--signature",
+     "linear"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: p80\n  URL:    http://localhost:8644/webhooks/p80\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: linear\n  Deliver: log\n  Prompt: QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "p80": {
+        "description": "Agent-created subscription: p80",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "linear",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "update_keeps_secret_signature_disabled",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "webhook_subscriptions.json": "{\n  \"old\": {\n    \"description\": \"d\",\n    \"events\": [],\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"prompt\": \"\",\n    \"skills\": [],\n    \"deliver\": \"log\",\n    \"enabled\": false,\n    \"created_at\": \"2020-01-01T00:00:00Z\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "old",
+     "--deliver",
+     "discord"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Updated webhook subscription: old\n  URL:    http://localhost:8644/webhooks/old\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: any supported scheme (unpinned)\n  Deliver: discord\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "old": {
+        "description": "Agent-created subscription: old",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "discord",
+        "profile": "default",
+        "created_at": "<MASK>",
+        "enabled": false
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ old\n    Agent-created subscription: old\n    URL:     http://localhost:8644/webhooks/old\n    Profile: default\n    Events:  (all)\n    Deliver: discord\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "old": {
+        "description": "Agent-created subscription: old",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "discord",
+        "profile": "default",
+        "created_at": "<MASK>",
+        "enabled": false
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "update_keeps_pin",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "webhook_subscriptions.json": "{\n  \"pinned\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"gitlab\",\n    \"profile\": \"default\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "pinned",
+     "--prompt",
+     "hi"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Updated webhook subscription: pinned\n  URL:    http://localhost:8644/webhooks/pinned\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: gitlab\n  Deliver: log\n  Prompt: hi\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "pinned": {
+        "description": "Agent-created subscription: pinned",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "hi",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "gitlab",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "invalid_name",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "-bad"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "Bad!"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Invalid name 'bad!'. Use lowercase alphanumeric with hyphens/underscores.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "unknown_target",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [
+   "Secret: \\S+ "
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at|secret"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "x",
+     "--deliver",
+     "telegram:123"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Unknown delivery target 'telegram:123'. Use a platform name such as 'telegram'; pass its chat ID separately with --deliver-chat-id.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at|secret": null
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "x",
+     "--deliver",
+     "irc"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: x\n  URL:    http://localhost:8644/webhooks/x\n  Profile: default\n  <SCRUB>(full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: irc\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at|secret": {
+      "json": {
+       "x": {
+        "description": "Agent-created subscription: x",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "irc",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "y",
+     "--deliver",
+     "weixin"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: y\n  URL:    http://localhost:8644/webhooks/y\n  Profile: default\n  <SCRUB>(full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: weixin\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at|secret": {
+      "json": {
+       "x": {
+        "description": "Agent-created subscription: x",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "irc",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       },
+       "y": {
+        "description": "Agent-created subscription: y",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "weixin",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "z",
+     "--deliver",
+     "github_comment"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: z\n  URL:    http://localhost:8644/webhooks/z\n  Profile: default\n  <SCRUB>(full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: github_comment\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at|secret": {
+      "json": {
+       "x": {
+        "description": "Agent-created subscription: x",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "irc",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       },
+       "y": {
+        "description": "Agent-created subscription: y",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "weixin",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       },
+       "z": {
+        "description": "Agent-created subscription: z",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "github_comment",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "deliver_only_log",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "x",
+     "--deliver-only"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: --deliver-only requires --deliver to be a real target (telegram, discord, slack, github_comment, etc.) — not 'log'.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "deliver_only_cron",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "x",
+     "--deliver-only",
+     "--deliver",
+     "slack",
+     "--cron-job",
+     "j"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: --deliver-only and --cron-job are mutually exclusive. --deliver-only pushes the rendered template as a message; --cron-job fires an existing cron job (which handles its own delivery).\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "cron_job_found",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"abc123def456\", \"name\": \"Nightly\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"0000aaaa1111\", \"name\": \"dup\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"2222bbbb3333\", \"name\": \"DUP\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}]}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "c1",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef",
+     "--cron-job",
+     "nightly"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: c1\n  URL:    http://localhost:8644/webhooks/c1\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n  Mode: cron-job trigger — fires job 'abc123def456' on each event\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "c1": {
+        "description": "Agent-created subscription: c1",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>",
+        "cron_job": "abc123def456"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "c2",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef",
+     "--cron-job",
+     "abc123def456"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: c2\n  URL:    http://localhost:8644/webhooks/c2\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n  Mode: cron-job trigger — fires job 'abc123def456' on each event\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "c1": {
+        "description": "Agent-created subscription: c1",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>",
+        "cron_job": "abc123def456"
+       },
+       "c2": {
+        "description": "Agent-created subscription: c2",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>",
+        "cron_job": "abc123def456"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  2 webhook subscription(s):\n\n  ◆ c1\n    Agent-created subscription: c1\n    URL:     http://localhost:8644/webhooks/c1\n    Profile: default\n    Events:  (all)\n    Deliver: cron job 'abc123def456'\n\n  ◆ c2\n    Agent-created subscription: c2\n    URL:     http://localhost:8644/webhooks/c2\n    Profile: default\n    Events:  (all)\n    Deliver: cron job 'abc123def456'\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "c1": {
+        "description": "Agent-created subscription: c1",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>",
+        "cron_job": "abc123def456"
+       },
+       "c2": {
+        "description": "Agent-created subscription: c2",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>",
+        "cron_job": "abc123def456"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "cron_job_missing",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"abc123def456\", \"name\": \"Nightly\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"0000aaaa1111\", \"name\": \"dup\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"2222bbbb3333\", \"name\": \"DUP\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}]}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "c",
+     "--cron-job",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: no cron job matches 'nope'. List jobs with: hermes cron list\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "cron_job_ambiguous",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"abc123def456\", \"name\": \"Nightly\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"0000aaaa1111\", \"name\": \"dup\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}, {\"id\": \"2222bbbb3333\", \"name\": \"DUP\", \"prompt\": \"p\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 60}}]}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "c",
+     "--cron-job",
+     "Dup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Job name 'Dup' is ambiguous — matches 2 jobs: 0000aaaa1111, 2222bbbb3333. Use the job ID instead.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "route_profile_missing",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "r",
+     "--route-profile",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Profile 'ghost' does not exist.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "r",
+     "--route-profile",
+     "Bad Name!"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: 'bad name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: bad-name). Then run `hermes profile create bad-name`.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "route_profile_bind",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "profiles/work/config.yaml": "model:\n  default: x\n",
+   "profiles/work/SOUL.md": "x\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "r",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef",
+     "--route-profile",
+     "Work"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: r\n  URL:    http://localhost:8644/p/work/webhooks/r\n  Profile: work\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "r": {
+        "description": "Agent-created subscription: r",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "work",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "r",
+     "--route-profile",
+     "default",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Error: Rebinding a webhook route requires a new HMAC secret. Omit --secret to generate one automatically, or provide a different secret.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "r": {
+        "description": "Agent-created subscription: r",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "work",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ r\n    Agent-created subscription: r\n    URL:     http://localhost:8644/p/work/webhooks/r\n    Profile: work\n    Events:  (all)\n    Deliver: log\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "r": {
+        "description": "Agent-created subscription: r",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "work",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "route_profile_rotate",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "profiles/work/config.yaml": "model:\n  default: x\n",
+   "profiles/work/SOUL.md": "x\n",
+   "webhook_subscriptions.json": "{\n  \"r\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"profile\": \"default\",\n    \"signature\": \"generic\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "Secret: \\S+ "
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at|secret"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "r",
+     "--route-profile",
+     "work"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Updated webhook subscription: r\n  URL:    http://localhost:8644/p/work/webhooks/r\n  Profile: work\n  <SCRUB>(full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at|secret": {
+      "json": {
+       "r": {
+        "description": "Agent-created subscription: r",
+        "events": [],
+        "secret": "<MASK>",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "work",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "list_mixed",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: '::'\n      port: 9001\n",
+   "webhook_subscriptions.json": "{\n  \"bad\": {\n    \"deliver\": \"bogus\",\n    \"events\": [\n      \"a\",\n      \"b c\"\n    ],\n    \"skills\": [\n      \"s1\"\n    ],\n    \"prompt\": \"it's {x}\",\n    \"description\": \"\",\n    \"deliver_only\": true,\n    \"mirror_to_session\": true,\n    \"script\": \"f.py\",\n    \"cron_job\": \"j1\"\n  },\n  \"noevents\": {\n    \"description\": \"no events\",\n    \"profile\": \"work\"\n  },\n  \"emptydeliver\": {\n    \"deliver\": \"\"\n  },\n  \"nonstr\": {\n    \"deliver\": 5,\n    \"events\": []\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  4 webhook subscription(s):\n\n  ◆ bad\n    URL:     http://localhost:9001/webhooks/bad\n    Profile: default\n    Events:  a, b c\n    Deliver: cron job 'j1'\n    Fix:     hermes webhook subscribe bad --deliver telegram --deliver-chat-id <CHAT_ID> --prompt 'it'\"'\"'s {x}' --script f.py --cron-job j1 --events 'a,b c' --skills s1 --deliver-only --mirror-to-session\n             (subscribe replaces the whole route; adjust the platform and chat ID as needed)\n    Script:  f.py\n\n  ◆ noevents\n    no events\n    URL:     http://localhost:9001/p/work/webhooks/noevents\n    Profile: work\n    Events:  (all)\n    Deliver: log\n\n  ◆ emptydeliver\n    URL:     http://localhost:9001/webhooks/emptydeliver\n    Profile: default\n    Events:  (all)\n    Deliver: \n\n  ◆ nonstr\n    URL:     http://localhost:9001/webhooks/nonstr\n    Profile: default\n    Events:  (all)\n    Deliver: 5 (INVALID)\n    Fix:     hermes webhook subscribe nonstr --deliver telegram --deliver-chat-id <CHAT_ID>\n             (subscribe replaces the whole route; adjust the platform and chat ID as needed)\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "bad": {
+        "deliver": "bogus",
+        "events": [
+         "a",
+         "b c"
+        ],
+        "skills": [
+         "s1"
+        ],
+        "prompt": "it's {x}",
+        "description": "",
+        "deliver_only": true,
+        "mirror_to_session": true,
+        "script": "f.py",
+        "cron_job": "j1"
+       },
+       "noevents": {
+        "description": "no events",
+        "profile": "work"
+       },
+       "emptydeliver": {
+        "deliver": ""
+       },
+       "nonstr": {
+        "deliver": 5,
+        "events": []
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "host_display",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: hooks.example\n      port: 7000\n",
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ a\n    URL:     http://hooks.example:7000/webhooks/a\n    Profile: default\n    Events:  (all)\n    Deliver: log\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "host_zero",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: 0.0.0.0\n",
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ a\n    URL:     http://localhost:8644/webhooks/a\n    Profile: default\n    Events:  (all)\n    Deliver: log\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "remove",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "webhook_subscriptions.json": "{\n  \"keep\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  },\n  \"other\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "remove",
+     "Gone"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  No subscription named 'gone'.\n  Note: Static routes from config.yaml cannot be removed here.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "keep": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       },
+       "other": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "rm",
+     "keep"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Removed webhook subscription: keep\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "other": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  1 webhook subscription(s):\n\n  ◆ other\n    URL:     http://localhost:8644/webhooks/other\n    Profile: default\n    Events:  (all)\n    Deliver: log\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "other": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "corrupt_store",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n",
+   "webhook_subscriptions.json": "not json"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  No dynamic webhook subscriptions.\n  Create one with: hermes webhook subscribe <name>\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": "not json",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "webhook",
+     "subscribe",
+     "n",
+     "--secret",
+     "TESTONLY-secret-0123456789abcdef"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n  Created webhook subscription: n\n  URL:    http://localhost:8644/webhooks/n\n  Profile: default\n  Secret: TEST...cdef (full value in ~/.hermes/webhook_subscriptions.json)\n  Events: (all)\n  Signature: generic\n  Deliver: log\n\n  Configure your service to POST to the URL above.\n  Use the route's stored secret for HMAC-SHA256 signature validation.\n  The gateway must be running to receive events (hermes gateway run).\n\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "n": {
+        "description": "Agent-created subscription: n",
+        "events": [],
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "prompt": "",
+        "skills": [],
+        "deliver": "log",
+        "profile": "default",
+        "signature": "generic",
+        "created_at": "<MASK>"
+       }
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_missing",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  No subscription named 'nope'.\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_refused",
+  "files": {
+   "config.yaml": "platforms:\n  webhook:\n    enabled: true\n    extra:\n      host: localhost\n      port: 9\n",
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://localhost:9/webhooks/a\n  Error: <urlopen error [Errno 111] Connection refused>\n  Is the gateway running? (hermes gateway run)\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_send_generic",
+  "files": {
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"generic\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "localhost:\\d+"
+  ],
+  "setup": [
+   "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+  ],
+  "copy": {
+   "mock.py": "scripts/g3/webhook_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://<SCRUB>/webhooks/a\n  Response (202): {\"content_type\": \"application/json\", \"event\": null, \"path\": \"/webhooks/a\", \"payload\": {\"event_type\": \"test\", \"message\": \"Hello from hermes webhook test\", \"test\": true}, \"scheme\": \"generic-v2\"}\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "signature": "generic"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_send_github",
+  "files": {
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"github\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "localhost:\\d+"
+  ],
+  "setup": [
+   "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+  ],
+  "copy": {
+   "mock.py": "scripts/g3/webhook_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "a",
+     "--payload",
+     "{\"ref\": \"main\"}"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://<SCRUB>/webhooks/a\n  Response (202): {\"content_type\": \"application/json\", \"event\": \"test\", \"path\": \"/webhooks/a\", \"payload\": {\"ref\": \"main\"}, \"scheme\": \"github\"}\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "signature": "github"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_send_gitlab",
+  "files": {
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"gitlab\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "localhost:\\d+"
+  ],
+  "setup": [
+   "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+  ],
+  "copy": {
+   "mock.py": "scripts/g3/webhook_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://<SCRUB>/webhooks/a\n  Response (202): {\"content_type\": \"application/json\", \"event\": \"test\", \"path\": \"/webhooks/a\", \"payload\": {\"event_type\": \"test\", \"message\": \"Hello from hermes webhook test\", \"test\": true}, \"scheme\": \"gitlab\"}\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "signature": "gitlab"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_send_linear",
+  "files": {
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"signature\": \"linear\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "localhost:\\d+"
+  ],
+  "setup": [
+   "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+  ],
+  "copy": {
+   "mock.py": "scripts/g3/webhook_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://<SCRUB>/webhooks/a\n  Response (202): {\"content_type\": \"application/json\", \"event\": null, \"path\": \"/webhooks/a\", \"payload\": {\"event_type\": \"test\", \"message\": \"Hello from hermes webhook test\", \"test\": true}, \"scheme\": \"linear\"}\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "signature": "linear"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_send_unpinned",
+  "files": {
+   "webhook_subscriptions.json": "{\n  \"a\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "localhost:\\d+"
+  ],
+  "setup": [
+   "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml >/dev/null 2>&1"
+  ],
+  "copy": {
+   "mock.py": "scripts/g3/webhook_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "a"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://<SCRUB>/webhooks/a\n  Response (202): {\"content_type\": \"application/json\", \"event\": null, \"path\": \"/webhooks/a\", \"payload\": {\"event_type\": \"test\", \"message\": \"Hello from hermes webhook test\", \"test\": true}, \"scheme\": \"generic-v2\"}\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "a": {
+        "secret": "TESTONLY-secret-0123456789abcdef"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "test_send_profile_500",
+  "files": {
+   "webhook_subscriptions.json": "{\n  \"w\": {\n    \"secret\": \"TESTONLY-secret-0123456789abcdef\",\n    \"profile\": \"work\"\n  }\n}"
+  },
+  "sql": {},
+  "scrub": [
+   "localhost:\\d+"
+  ],
+  "setup": [
+   "python3 mock.py TESTONLY-secret-0123456789abcdef config.yaml 500 >/dev/null 2>&1"
+  ],
+  "copy": {
+   "mock.py": "scripts/g3/webhook_mock.py"
+  },
+  "stderr": false,
+  "watch": [
+   "jsonmask:webhook_subscriptions.json|created_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "webhook",
+     "test",
+     "w",
+     "--payload",
+     "not json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Sending test POST to http://<SCRUB>/p/work/webhooks/w\n  Error: HTTP Error 500: Internal Server Error\n  Is the gateway running? (hermes gateway run)\n",
+    "files": {
+     "jsonmask:webhook_subscriptions.json|created_at": {
+      "json": {
+       "w": {
+        "secret": "TESTONLY-secret-0123456789abcdef",
+        "profile": "work"
+       }
+      },
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ }
+]

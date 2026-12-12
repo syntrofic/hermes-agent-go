@@ -1,6 +1,7 @@
 package config
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"regexp"
 	"strings"
@@ -44,11 +45,15 @@ func auxAPIKeyEnv(task string) string {
 }
 
 func providerNameKeyEnv(name string) string {
-	// provider_name_key_env: slug + short hash in the full port; a readable
-	// uppercase slug is enough for simple names (documented remaining gap).
+	// Keep similarly spelled provider IDs separate and never overwrite a
+	// built-in env variable with a matching name.
 	slug := regexp.MustCompile(`[^A-Z0-9]+`).ReplaceAllString(strings.ToUpper(name), "_")
 	slug = strings.Trim(slug, "_")
-	return slug + "_API_KEY"
+	if slug == "" {
+		slug = "CUSTOM"
+	}
+	hash := sha256.Sum256([]byte(name))
+	return fmt.Sprintf("HERMES_PROVIDER_%s_%X_API_KEY", slug, hash[:4])
 }
 
 // ConfigSetSecretValue routes a credential set into .env and returns the

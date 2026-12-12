@@ -1,0 +1,88 @@
+{
+  "fixtures": {
+    "main.py": "﻿import importlib, importlib.util as util\nfrom importlib.metadata import version\nimport importlib_tools\na = importlib.import_module('mypackage')\nb = getattr(a, key)\nc = obj.__dict__[key]\nd = __import__(variable)\ne = __import__('constant')\nf = getattr(a, 'constant')\ng = obj.__dict__['constant']\nh = getattr(module, name).__dict__[field]\ni = getattr(obj, True)\nj = obj.__dict__[1:2]\n",
+    "helpers/nested.py": "def lookup(name):\n    from importlib import import_module\n    return __import__(name)\n",
+    "bad.py": "def broken(\n",
+    "helpers/constant.py": "'getattr(a, key)'\n# import importlib\n",
+    "helpers/ignored.txt": "import importlib\n",
+    ".venv/ignored.py": "import importlib\n",
+    "node_modules/ignored.py": "import importlib\n",
+    "helpers/__pycache__/ignored.py": "import importlib\n",
+    "helpers/venv/ignored.py": "import importlib\n"
+  },
+  "findings": [
+    [
+      "helpers/nested.py",
+      2,
+      "importlib_import",
+      "from importlib import ... — enables dynamic module loading"
+    ],
+    [
+      "helpers/nested.py",
+      3,
+      "dynamic_import_computed",
+      "__import__ with non-literal module name"
+    ],
+    [
+      "main.py",
+      1,
+      "importlib_import",
+      "import importlib — enables dynamic module loading"
+    ],
+    [
+      "main.py",
+      1,
+      "importlib_import",
+      "import importlib.util — enables dynamic module loading"
+    ],
+    [
+      "main.py",
+      2,
+      "importlib_import",
+      "from importlib.metadata import ... — enables dynamic module loading"
+    ],
+    [
+      "main.py",
+      4,
+      "dynamic_import",
+      "importlib.import_module() — loads arbitrary modules at runtime"
+    ],
+    [
+      "main.py",
+      5,
+      "dynamic_getattr",
+      "getattr with non-literal attribute name"
+    ],
+    [
+      "main.py",
+      6,
+      "dict_access",
+      "__dict__[<computed>] — dynamic attribute access"
+    ],
+    [
+      "main.py",
+      7,
+      "dynamic_import_computed",
+      "__import__ with non-literal module name"
+    ],
+    [
+      "main.py",
+      11,
+      "dict_access",
+      "__dict__[<computed>] — dynamic attribute access"
+    ],
+    [
+      "main.py",
+      11,
+      "dynamic_getattr",
+      "getattr with non-literal attribute name"
+    ],
+    [
+      "main.py",
+      13,
+      "dict_access",
+      "__dict__[<computed>] — dynamic attribute access"
+    ]
+  ],
+  "report": "AST deep scan: demo\n  12 finding(s):\n  helpers/nested.py\n    L2  importlib_import  — from importlib import ... — enables dynamic module loading\n    L3  dynamic_import_computed  — __import__ with non-literal module name\n  main.py\n    L1  importlib_import  — import importlib — enables dynamic module loading\n    L1  importlib_import  — import importlib.util — enables dynamic module loading\n    L2  importlib_import  — from importlib.metadata import ... — enables dynamic module loading\n    L4  dynamic_import  — importlib.import_module() — loads arbitrary modules at runtime\n    L5  dynamic_getattr  — getattr with non-literal attribute name\n    L6  dict_access  — __dict__[<computed>] — dynamic attribute access\n    L7  dynamic_import_computed  — __import__ with non-literal module name\n    L11  dict_access  — __dict__[<computed>] — dynamic attribute access\n    L11  dynamic_getattr  — getattr with non-literal attribute name\n    L13  dict_access  — __dict__[<computed>] — dynamic attribute access\n\n  Note: diagnostic hints for human review, not security verdicts."
+}

@@ -15,8 +15,9 @@ import (
 
 // LoginXAIOpts configures the xAI device-code login (official _xai_oauth_device_code_login).
 type LoginXAIOpts struct {
-	Store *Store
-	HTTP  *http.Client
+	Observer DeviceObserver
+	Store    *Store
+	HTTP     *http.Client
 	// DeviceCodeURL overrides XaioAuthDeviceCodeURL (tests).
 	DeviceCodeURL string
 	// TokenURL overrides discovery token_endpoint (tests). When empty, DiscoveryURL is fetched.
@@ -65,6 +66,7 @@ func LoginXAI(ctx context.Context, opt LoginXAIOpts) (LoginResult, error) {
 	if err != nil {
 		return zero, NewAuthError(err.Error(), "xai-oauth", "device_code_request_failed", false)
 	}
+	opt.Observer.prompt(dc.VerificationURL(), dc.UserCode, dc.ExpiresIn, dc.Interval)
 	if opt.Out != nil {
 		_, _ = io.WriteString(opt.Out, FormatDeviceInstructions(dc.VerificationURL(), dc.UserCode))
 		fmt.Fprintf(opt.Out, "Waiting for approval (polling every %ds)...\n", maxInt(1, dc.Interval))
@@ -134,7 +136,7 @@ func LoginXAI(ctx context.Context, opt LoginXAIOpts) (LoginResult, error) {
 	state.Set("base_url", DefaultXaiOAuthBaseURL)
 	state.Set("last_refresh", UTCNowZ(now))
 	state.Set("source", "oauth-device-code")
-	if err := store.SaveActiveProviderState("xai-oauth", state); err != nil {
+	if err := opt.Observer.save(store, "xai-oauth", state); err != nil {
 		return zero, err
 	}
 	return LoginResult{Provider: "xai-oauth", Source: "oauth-device-code", BaseURL: DefaultXaiOAuthBaseURL}, nil

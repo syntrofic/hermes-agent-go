@@ -1,0 +1,1688 @@
+[
+ {
+  "name": "manual_pool",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n",
+   "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"test-local\": [{\"id\": \"key01\", \"label\": \"Alpha\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_key01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null, \"metadata\": \"retained\"}, {\"id\": \"key02\", \"label\": \"Beta\", \"auth_type\": \"api_key\", \"priority\": 1, \"source\": \"manual\", \"access_token\": \"TESTONLY_key02_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 401, \"last_error_reason\": \"invalid_token\", \"last_error_message\": null, \"last_error_reset_at\": null, \"failure_reason\": \"invalid_grant\"}, {\"id\": \"key03\", \"label\": \"Gamma\", \"auth_type\": \"api_key\", \"priority\": 2, \"source\": \"manual\", \"access_token\": \"TESTONLY_key03_mock_value\", \"request_count\": 0, \"last_status\": \"dead\", \"last_status_at\": 4102444800, \"last_error_code\": null, \"last_error_reason\": \"invalid_grant\", \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key04\", \"label\": \"Delta\", \"auth_type\": \"api_key\", \"priority\": 3, \"source\": \"manual\", \"access_token\": \"TESTONLY_key04_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 429, \"last_error_reason\": \"usage_limit\", \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "list",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "test-local (4 credentials):\n  #1  Alpha                api_key id=key01 priority=0 manual ←\n  #2  Beta                 api_key id=key02 priority=1 manual auth failed invalid_token (401) (re-auth may be required)\n  #3  Gamma                api_key id=key03 priority=2 manual signed out invalid_grant (left rotation; sign in again)\n  #4  Delta                api_key id=key04 priority=3 manual rate-limited usage_limit (429) <SCRUB>\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "metadata": "retained"
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": "exhausted",
+          "last_status_at": 4102444800,
+          "last_error_code": 401,
+          "last_error_reason": "invalid_token",
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "failure_reason": "invalid_grant"
+         },
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": "dead",
+          "last_status_at": 4102444800,
+          "last_error_code": null,
+          "last_error_reason": "invalid_grant",
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": "exhausted",
+          "last_status_at": 4102444800,
+          "last_error_code": 429,
+          "last_error_reason": "usage_limit",
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve"
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "reset",
+     "TEST-LOCAL",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reset status on test-local credential #2 (Beta)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": "dead",
+          "last_status_at": 4102444800,
+          "last_error_code": null,
+          "last_error_reason": "invalid_grant",
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": "exhausted",
+          "last_status_at": 4102444800,
+          "last_error_code": 429,
+          "last_error_reason": "usage_limit",
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "test-local (4 credentials):\n  #1  Alpha                api_key id=key01 priority=0 manual ←\n  #2  Beta                 api_key id=key02 priority=1 manual\n  #3  Gamma                api_key id=key03 priority=2 manual signed out invalid_grant (left rotation; sign in again)\n  #4  Delta                api_key id=key04 priority=3 manual rate-limited usage_limit (429) <SCRUB>\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": "dead",
+          "last_status_at": 4102444800,
+          "last_error_code": null,
+          "last_error_reason": "invalid_grant",
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": "exhausted",
+          "last_status_at": 4102444800,
+          "last_error_code": 429,
+          "last_error_reason": "usage_limit",
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "reset",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reset status on 2 test-local credentials\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "reset",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reset status on 0 test-local credentials\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "priority",
+     "test-local",
+     "Gamma",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Set test-local credential \"Gamma\" to priority 0 (#1 in `hermes auth list test-local`)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "priority",
+     "test-local",
+     "2",
+     "99"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Set test-local credential \"Alpha\" to priority 3 (#4 in `hermes auth list test-local`)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key02",
+          "label": "Beta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 3,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "note: requested priority 99; effective priority is 3 because the pool has 4 credentials, so it was clamped.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "key02"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Removed test-local credential #2 (Beta)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "test-local (3 credentials):\n  #1  Gamma                api_key id=key03 priority=0 manual ←\n  #2  Delta                api_key id=key04 priority=1 manual\n  #3  Alpha                api_key id=key01 priority=2 manual\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key03",
+          "label": "Gamma",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key04",
+          "label": "Delta",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "status_cleared_at": "<MASK>",
+          "request_count": 0
+         },
+         {
+          "id": "key01",
+          "label": "Alpha",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0,
+          "metadata": "retained"
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "exact_targets",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n",
+   "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"test-local\": [{\"id\": \"2\", \"label\": \"same\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_2_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key2\", \"label\": \"SAME\", \"auth_type\": \"api_key\", \"priority\": 1, \"source\": \"manual\", \"access_token\": \"TESTONLY_key2_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key3\", \"label\": \"99\", \"auth_type\": \"api_key\", \"priority\": 2, \"source\": \"manual\", \"access_token\": \"TESTONLY_key3_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "same"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "2",
+          "label": "same",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key2",
+          "label": "SAME",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key3",
+          "label": "99",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve"
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": "Ambiguous credential label \"same\". Use the numeric index or entry id instead. Provider: test-local.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "reset",
+     "test-local",
+     "99"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "2",
+          "label": "same",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key2",
+          "label": "SAME",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key3",
+          "label": "99",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve"
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": "No credential #99. A credential is labelled \"99\"; a digit target always means the numbered position, so address it by entry id (see `hermes auth list`). Provider: test-local.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "priority",
+     "test-local",
+     "0",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "2",
+          "label": "same",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key2",
+          "label": "SAME",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key3",
+          "label": "99",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve"
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": "No credential #0. Provider: test-local.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "2",
+          "label": "same",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key2",
+          "label": "SAME",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         },
+         {
+          "id": "key3",
+          "label": "99",
+          "auth_type": "api_key",
+          "priority": 2,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve"
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": "No credential matching \"missing\". Provider: test-local.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "2"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Removed test-local credential #1 (same)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key2",
+          "label": "SAME",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         },
+         {
+          "id": "key3",
+          "label": "99",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Removed test-local credential #1 (SAME)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": [
+         {
+          "id": "key3",
+          "label": "99",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Removed test-local credential #1 (99)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": []
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "test-local": []
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "stored_alias",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n",
+   "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"or\": [{\"id\": \"ali01\", \"label\": \"alias\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_ali01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}], \"openrouter\": [{\"id\": \"rt01\", \"label\": \"canonical\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_rt01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "list",
+     "or"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "or (1 credentials):\n  #1  alias                api_key id=ali01 priority=0 manual ←\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "or": [
+         {
+          "id": "ali01",
+          "label": "alias",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ],
+        "openrouter": [
+         {
+          "id": "rt01",
+          "label": "canonical",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve"
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "priority",
+     "or",
+     "1",
+     "-2"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Set or credential \"alias\" to priority 0 (#1 in `hermes auth list or`)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "or": [
+         {
+          "id": "ali01",
+          "label": "alias",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "request_count": 0
+         }
+        ],
+        "openrouter": [
+         {
+          "id": "rt01",
+          "label": "canonical",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "note: requested priority -2; effective priority is 0 because the pool has 1 credentials, so it was clamped.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "OR",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Removed or credential #1 (alias)\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "or": [],
+        "openrouter": [
+         {
+          "id": "rt01",
+          "label": "canonical",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "open-router"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openrouter (1 credentials):\n  #1  canonical            api_key id=rt01 priority=0 manual ←\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "or": [],
+        "openrouter": [
+         {
+          "id": "rt01",
+          "label": "canonical",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "request_count": 0,
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null
+         }
+        ]
+       },
+       "custom_field": "preserve",
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "provider_status",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "list",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "test-local: logged out\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "openai"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "TESTONLY_fixture_provider_abcdefghijklmnopqrstuvwxyz"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openai: logged out\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "reset",
+     "test-local"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Reset status on 0 test-local credentials\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "test-local",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "No credential #1. Provider: test-local.\n"
+   }
+  ]
+ },
+ {
+  "name": "all_local",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n",
+   "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"zeta-local\": [{\"id\": \"z1\", \"label\": \"Zeta\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_z1_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}], \"alpha-local\": [{\"id\": \"a1\", \"label\": \"Alpha\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_a1_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\(\\d+[dhms](?: \\d+[dhms])? left\\)"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "list"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "alpha-local (1 credentials):\n  #1  Alpha                api_key id=a1 priority=0 manual ←\n\nzeta-local (1 credentials):\n  #1  Zeta                 api_key id=z1 priority=0 manual ←\n\nExternal CLI logins (Codex CLI, Claude Code) are not adopted: auth.adopt_external_logins is false. Hermes uses only its own logins; run `hermes auth add <provider>` to add one.\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ }
+]

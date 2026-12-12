@@ -265,7 +265,7 @@ func TestConfigNormalizeAndEnvTypography(t *testing.T) {
 		t.Fatal("raw GET typography must leave ${VAR} unexpanded")
 	}
 
-	// Writes stay unimplemented (token first, then 405).
+	// A PUT requires a ConfigUpdate body. Other methods still require a token.
 	req, err := http.NewRequest(http.MethodPut, base+"/api/config", nil)
 	if err != nil {
 		t.Fatal(err)
@@ -276,7 +276,7 @@ func TestConfigNormalizeAndEnvTypography(t *testing.T) {
 		t.Fatal(err)
 	}
 	resp.Body.Close()
-	if resp.StatusCode != http.StatusMethodNotAllowed {
+	if resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Fatalf("PUT typography %d", resp.StatusCode)
 	}
 	req, err = http.NewRequest(http.MethodPost, base+"/api/config", nil)

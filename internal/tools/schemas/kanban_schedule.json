@@ -1,0 +1,22 @@
+{
+  "name": "kanban_schedule",
+  "description": "Park your task as 'scheduled' while it waits for a time or external event. This ends the current run and makes the task non-dispatchable until an orchestrator unblocks it; it does not create a timer. Put any wake-up marker such as ``SCHEDULED_UNTIL=<ISO8601>`` in ``reason``.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task id. If omitted, defaults to HERMES_KANBAN_TASK from the env — the task the dispatcher spawned you to work on. That default only exists for a dispatcher-spawned worker; any other caller has no default and must pass an explicit task_id (use kanban_list to discover ids)."
+      },
+      "reason": {
+        "type": "string",
+        "description": "Optional reason or machine-readable wake-up marker recorded on the completed run and scheduled event."
+      },
+      "board": {
+        "type": "string",
+        "description": "Kanban board slug to target. When omitted, the call resolves the active board the usual way: HERMES_KANBAN_DB env → HERMES_KANBAN_BOARD env → the 'current' symlink under the kanban home → 'default'. Pass an explicit slug only when the caller (e.g. a Telegram routing layer) needs to override the env-pinned active board for this one call."
+      }
+    },
+    "required": []
+  }
+}

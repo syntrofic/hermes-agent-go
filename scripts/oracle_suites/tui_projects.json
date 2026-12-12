@@ -1,0 +1,266 @@
+{
+  "cases": [
+    {
+      "name": "project-mutations",
+      "requests": [
+        {
+          "method": "projects.list",
+          "params": {}
+        },
+        {
+          "method": "projects.get",
+          "params": {
+            "id": "missing"
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "name": " "
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "name": "A",
+            "slug": "!invalid"
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "name": "Alpha",
+            "folders": [
+              "<TMP>/w/a",
+              "<TMP>/w/b",
+              "<TMP>/w/a"
+            ],
+            "use": true,
+            "board_slug": "alpha",
+            "description": "X",
+            "color": "green",
+            "icon": "a"
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "name": "Dup",
+            "primary_path": "<TMP>/w/a"
+          }
+        },
+        {
+          "method": "projects.get",
+          "params": {
+            "id": "ALPHA"
+          }
+        },
+        {
+          "method": "projects.update",
+          "params": {
+            "id": "alpha",
+            "name": "name",
+            "color": "",
+            "board_slug": "Workbench",
+            "icon": "",
+            "description": ""
+          }
+        },
+        {
+          "method": "projects.update",
+          "params": {
+            "id": "alpha",
+            "name": " "
+          }
+        },
+        {
+          "method": "projects.add_folder",
+          "params": {
+            "id": "alpha",
+            "path": "<TMP>/w/c",
+            "is_primary": true,
+            "label": "client"
+          }
+        },
+        {
+          "method": "projects.set_primary",
+          "params": {
+            "id": "alpha",
+            "path": "<TMP>/w/b"
+          }
+        },
+        {
+          "method": "projects.set_primary",
+          "params": {
+            "id": "alpha",
+            "path": "<TMP>/w/missing"
+          }
+        },
+        {
+          "method": "projects.remove_folder",
+          "params": {
+            "id": "alpha",
+            "path": "<TMP>/w/b"
+          }
+        },
+        {
+          "method": "projects.remove_folder",
+          "params": {
+            "id": "alpha",
+            "path": "<TMP>/w/missing"
+          }
+        },
+        {
+          "method": "projects.for_cwd",
+          "params": {
+            "cwd": "<TMP>/w/a/src"
+          }
+        },
+        {
+          "method": "projects.for_cwd",
+          "params": {
+            "cwd": "<TMP>/w/aa"
+          }
+        },
+        {
+          "method": "projects.archive",
+          "params": {
+            "id": "alpha"
+          }
+        },
+        {
+          "method": "projects.for_cwd",
+          "params": {
+            "cwd": "<TMP>/w/a/src"
+          }
+        },
+        {
+          "method": "projects.archive",
+          "params": {
+            "id": "alpha",
+            "restore": true
+          }
+        },
+        {
+          "method": "projects.set_active",
+          "params": {}
+        },
+        {
+          "method": "projects.set_active",
+          "params": {
+            "id": "alpha"
+          }
+        },
+        {
+          "method": "projects.delete",
+          "params": {
+            "id": "alpha"
+          }
+        },
+        {
+          "method": "projects.list",
+          "params": {}
+        },
+        {
+          "method": "projects.delete",
+          "params": {
+            "id": "alpha"
+          }
+        }
+      ],
+      "scrub": [
+        "p_[0-9a-f]{8}"
+      ],
+      "scrub_map": [
+        [
+          "[1-9][0-9]{9}",
+          "1000000000"
+        ]
+      ],
+      "setup": [
+        "mkdir -p \"<TMP>/w/a/src\" \"<TMP>/w/aa\""
+      ],
+      "watch": [
+        "sql:projects.db|SELECT * FROM project_folders",
+        "sql:projects.db|SELECT key,value FROM project_meta"
+      ]
+    },
+    {
+      "name": "project-profile-scope",
+      "requests": [
+        {
+          "method": "projects.list",
+          "params": {
+            "profile": "unknown"
+          }
+        },
+        {
+          "method": "projects.list",
+          "params": {
+            "profile": "../unsafe"
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "profile": "worker",
+            "name": "Work",
+            "use": true
+          }
+        },
+        {
+          "method": "projects.list",
+          "params": {}
+        },
+        {
+          "method": "projects.list",
+          "params": {
+            "profile": "worker"
+          }
+        },
+        {
+          "method": "projects.create",
+          "params": {
+            "profile": "default",
+            "name": "Home"
+          }
+        },
+        {
+          "method": "projects.list",
+          "params": {
+            "profile": "worker"
+          }
+        },
+        {
+          "method": "projects.get",
+          "params": {
+            "id": "work"
+          }
+        },
+        {
+          "method": "projects.get",
+          "params": {
+            "id": "work",
+            "profile": "worker"
+          }
+        }
+      ],
+      "scrub": [
+        "p_[0-9a-f]{8}"
+      ],
+      "scrub_map": [
+        [
+          "[1-9][0-9]{9}",
+          "1000000000"
+        ]
+      ],
+      "files": {
+        "profiles/worker/config.yaml": "{}\n"
+      },
+      "watch": [
+        "sql:profiles/worker/projects.db|SELECT slug,name FROM projects",
+        "sql:projects.db|SELECT slug,name FROM projects"
+      ]
+    }
+  ]
+}

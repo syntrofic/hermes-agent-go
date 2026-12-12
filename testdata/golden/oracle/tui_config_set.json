@@ -1,0 +1,169 @@
+[
+ {
+  "name": "word_toggle_unknown_model",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "theme",
+      "value": "dark"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "key": "theme",
+      "value": "dark"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "busy",
+      "value": "steer"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "key": "busy",
+      "value": "steer"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "density",
+      "value": "on"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "key": "density",
+      "value": "on"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "theme",
+      "value": "neon"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4002,
+      "message": "unknown theme value: neon (use auto|light|dark)"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "nope",
+      "value": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4002,
+      "message": "unknown config key: nope"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "model",
+      "value": "gpt-test"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4001,
+      "message": "config.set model requires a live session; to change the profile default run /setup, or use the Models page (dashboard) / Settings -> Models (Desktop)"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "model",
+      "value": "gpt-test",
+      "session_id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "config.set",
+     "params": {
+      "key": "theme",
+      "value": "dark",
+      "extra": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for config.set: extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "config.yaml": {
+    "yaml": {
+     "display": {
+      "tui_theme": "dark",
+      "busy_input_mode": "steer",
+      "tui_compact": true
+     }
+    },
+    "raw": "display:\n  tui_theme: dark\n  busy_input_mode: steer\n  tui_compact: true\n",
+    "mode": "0o640"
+   }
+  }
+ }
+]

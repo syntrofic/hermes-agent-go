@@ -1,0 +1,5 @@
+{"cases":[
+  {"name":"command-catalog","requests":[{"method":"commands.catalog"},{"method":"command.resolve","params":{"name":"/help"}},{"method":"command.resolve","params":{"name":"/does-not-exist"}},{"method":"complete.slash","params":{"text":"/mo"}},{"method":"complete.slash","params":{"text":"/model "}},{"method":"complete.slash","params":{"text":"/quit"}}]},
+  {"name":"quick-and-local","files":{"config.yaml":"quick_commands:\n  greet:\n    type: alias\n    target: /help\n","skills/hello-world/SKILL.md":"---\nname: hello-world\ndescription: Say hello\n---\nWorld\n"},"requests":[{"method":"commands.catalog"},{"method":"complete.slash","params":{"text":"/hello-wo"}}]},
+  {"name":"unknown-profile","requests":[{"method":"commands.catalog","params":{"profile":"nonesuch"}}]}
+]}

@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path"
+	"slices"
 	"strings"
 	"time"
 
@@ -145,7 +147,7 @@ func Discover(ctx context.Context, opts DiscoverOpts) *Result {
 				out.Failed = append(out.Failed, Fail{Name: s.Name, Reason: SanitizeError(err.Error())})
 				continue
 			}
-			out.Runtime.Add(sess)
+			addDiscovered(out.Runtime, sess, s)
 			out.Started = append(out.Started, s.Name)
 			continue
 		}
@@ -158,10 +160,45 @@ func Discover(ctx context.Context, opts DiscoverOpts) *Result {
 			out.Failed = append(out.Failed, Fail{Name: s.Name, Reason: SanitizeError(err.Error())})
 			continue
 		}
-		out.Runtime.Add(sess)
+		addDiscovered(out.Runtime, sess, s)
 		out.Started = append(out.Started, s.Name)
 	}
 	return out
+}
+
+func MatchToolFilter(name string, patterns []string) bool {
+	for _, pattern := range patterns {
+		if name == pattern {
+			return true
+		}
+		if match, _ := path.Match(pattern, name); match {
+			return true
+		}
+	}
+	return false
+}
+
+func addDiscovered(r *Runtime, sess *Session, s Server) {
+	include, exclude, whitelist := ToolFilters(s)
+	sess.Tools = slices.DeleteFunc(sess.Tools, func(t Tool) bool {
+		return whitelist && !MatchToolFilter(t.Name, include) || MatchToolFilter(t.Name, exclude)
+	})
+	r.Add(sess)
+}
+
+// View holds non-owning references to a subset of live connections. Its
+// caller holds a lease on the source runtime until the turn ends.
+func (r *Runtime) View(allowNames []string) *Runtime {
+	allow, filtered := allowSet(allowNames)
+	view := NewRuntime()
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	for name, s := range r.sessions {
+		if s != nil && (!filtered || allow[name]) {
+			view.Add(&Session{Name: name, Tools: s.Tools, call: s.call})
+		}
+	}
+	return view
 }
 
 // ParseToolsets is official set_mcp_server_filter: "all"/"*" / empty means no filter.

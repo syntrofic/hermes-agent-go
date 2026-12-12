@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 const (
@@ -82,6 +83,11 @@ func Memory(args map[string]any, env Env) string {
 		return memoryErr("Failed to create memories directory.", nil)
 	}
 	path := memoryPath(env, target)
+	lock, err := lockMemoryFile(path)
+	if err != nil {
+		return memoryErr("Failed to lock memory file.", nil)
+	}
+	defer lock.Close()
 	entries, readOK, raw := readMemoryFile(path)
 	if !readOK {
 		return memoryErr(
@@ -90,7 +96,7 @@ func Memory(args map[string]any, env Env) string {
 				"or a filesystem error). Treating an unreadable file as empty and saving would wipe existing "+
 				"memory, so the write is refused. Nothing was changed — retry in a moment.", nil)
 	}
-	_ = raw
+	entries = distinctEntries(entries)
 	working := append([]string{}, entries...)
 	var extraSuccess map[string]any
 	for i, op := range ops {
@@ -148,12 +154,16 @@ func Memory(args map[string]any, env Env) string {
 	if allRemove || (len(ops) == 1 && same) {
 		grows = false
 	}
+	backup, err := guardMemoryDrift(path, raw, entries, working, limit)
+	if err != nil {
+		return memoryErr(err.Error(), map[string]any{"drift_backup": backup})
+	}
 	if grows && newTotal > limit {
 		if len(ops) == 1 && strings.TrimSpace(argString(ops[0], "action", "")) == "add" {
 			content := strings.TrimSpace(argString(ops[0], "content", ""))
 			over := memoryCharCount(append(append([]string{}, entries...), content)) - limit
 			return memoryErr(
-				"Memory at "+commaInt(memoryCharCount(entries))+"/"+commaInt(limit)+" chars; adding this entry ("+strconv.Itoa(len(content))+" chars) "+
+				"Memory at "+commaInt(memoryCharCount(entries))+"/"+commaInt(limit)+" chars; adding this entry ("+strconv.Itoa(utf8.RuneCountInString(content))+" chars) "+
 					"would exceed the limit by "+commaInt(over)+" chars. Retry as ONE 'operations' batch that "+
 					"removes or shortens (patch) stale entries from current_entries below to free at least "+
 					commaInt(over)+" chars AND adds this entry — the limit is checked only on the batch result.",
@@ -175,6 +185,9 @@ func Memory(args map[string]any, env Env) string {
 		"usage":       usagePct(newTotal, limit),
 		"entry_count": len(working),
 		"note":        memoryWriteNote,
+	}
+	if backup != "" {
+		out["drift_backup"] = backup
 	}
 	if extraSuccess != nil {
 		for k, v := range extraSuccess {
@@ -497,18 +510,21 @@ func asOpList(v any) ([]map[string]any, bool) {
 }
 
 func readMemoryFile(path string) (entries []string, readOK bool, raw string) {
-	st, err := os.Stat(path)
+	st, err := os.Lstat(path)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil, true, ""
 		}
 		return nil, false, ""
 	}
-	if st.IsDir() {
+	if !st.Mode().IsRegular() {
+		return nil, false, ""
+	}
+	if d, err := os.Lstat(filepath.Dir(path)); err != nil || !d.IsDir() {
 		return nil, false, ""
 	}
 	b, err := os.ReadFile(path)
-	if err != nil {
+	if err != nil || !utf8.Valid(b) {
 		return nil, false, ""
 	}
 	// utf-8-sig
@@ -517,7 +533,7 @@ func readMemoryFile(path string) (entries []string, readOK bool, raw string) {
 }
 
 func parseMemoryEntries(raw string) []string {
-	parts := strings.Split(raw, memoryEntryDelimiter)
+	parts := strings.Split(strings.ReplaceAll(strings.ReplaceAll(raw, "\r\n", "\n"), "\r", "\n"), memoryEntryDelimiter)
 	var out []string
 	for _, p := range parts {
 		p = strings.TrimSpace(p)
@@ -529,7 +545,7 @@ func parseMemoryEntries(raw string) []string {
 }
 
 func memoryCharCount(entries []string) int {
-	return len(strings.Join(entries, memoryEntryDelimiter))
+	return utf8.RuneCountInString(strings.Join(entries, memoryEntryDelimiter))
 }
 
 func usagePct(current, limit int) string {
@@ -552,10 +568,15 @@ func atomicWriteMemory(path string, entries []string) error {
 		return err
 	}
 	name := tmp.Name()
+	defer os.Remove(name)
 	body := strings.Join(entries, memoryEntryDelimiter)
 	if _, err := tmp.WriteString(body); err != nil {
 		tmp.Close()
 		os.Remove(name)
+		return err
+	}
+	if err := tmp.Sync(); err != nil {
+		tmp.Close()
 		return err
 	}
 	if err := tmp.Close(); err != nil {

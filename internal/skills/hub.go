@@ -1,6 +1,7 @@
 package skills
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,28 +21,59 @@ func AuditLogPath() string  { return filepath.Join(HubDir(), "audit.log") }
 func TapsFilePath() string  { return filepath.Join(HubDir(), "taps.json") }
 func IndexCacheDir() string { return filepath.Join(HubDir(), "index-cache") }
 
+// ProfileHub confines install and audit operations to a chosen profile,
+// without rebinding the process environment used by concurrent sessions.
+type ProfileHub struct{ Skills string }
+
+func HubForProfile(dir string) ProfileHub               { return ProfileHub{Skills: filepath.Join(dir, "skills")} }
+func defaultHub() ProfileHub                            { return HubForProfile(home.Dir()) }
+func (h ProfileHub) BundledManifest() map[string]string { return h.readManifest() }
+func (h ProfileHub) Dir() string                        { return filepath.Join(h.Skills, ".hub") }
+func (h ProfileHub) QuarantineDir() string              { return filepath.Join(h.Dir(), "quarantine") }
+
 // EnsureHubDirs is official ensure_hub_dirs.
-func EnsureHubDirs() error {
-	if err := os.MkdirAll(HubDir(), 0o755); err != nil {
-		return err
+func EnsureHubDirs() error { return defaultHub().Ensure() }
+
+func (h ProfileHub) Ensure() error {
+	for _, path := range []string{h.Skills, h.Dir(), h.QuarantineDir(), filepath.Join(h.Dir(), "index-cache")} {
+		if isSymlink(path) {
+			return fmt.Errorf("Unsafe skill directory: %s", path)
+		}
+		if err := os.MkdirAll(path, 0755); err != nil {
+			return err
+		}
 	}
-	os.Mkdir(QuarantineDir(), 0o755)
-	os.Mkdir(IndexCacheDir(), 0o755)
 	for _, f := range [][2]string{
-		{LockFilePath(), "{\"version\": 1, \"installed\": {}}\n"},
-		{AuditLogPath(), ""},
-		{TapsFilePath(), "{\"taps\": []}\n"},
+		{"lock.json", "{\"version\": 1, \"installed\": {}}\n"},
+		{"audit.log", ""},
+		{"taps.json", "{\"taps\": []}\n"},
 	} {
-		if _, err := os.Stat(f[0]); os.IsNotExist(err) {
-			if err := os.WriteFile(f[0], []byte(f[1]), 0o644); err != nil {
-				return err
+		path := filepath.Join(h.Dir(), f[0])
+		if isSymlink(path) || isSymlink(path+".lock") {
+			return fmt.Errorf("Unsafe hub path: %s", path)
+		}
+		file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
+		if os.IsExist(err) {
+			if info, e := os.Lstat(path); e != nil || !info.Mode().IsRegular() {
+				return fmt.Errorf("Unsafe hub path: %s", path)
 			}
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		_, err = file.WriteString(f[1])
+		closeErr := file.Close()
+		if err != nil {
+			return err
+		}
+		if closeErr != nil {
+			return closeErr
 		}
 	}
 	return nil
 }
 
-// jsonState is official _JsonStateFile: a JSON dict under the hub dir with a fixed empty shape.
 type jsonState struct {
 	path  string
 	empty func() *pyval.Map
@@ -199,8 +231,9 @@ func (t Taps) Remove(repo string) (bool, error) {
 // LockFile is official HubLockFile.
 type LockFile struct{ st jsonState }
 
-func NewLockFile() LockFile {
-	return LockFile{jsonState{LockFilePath(), func() *pyval.Map {
+func NewLockFile() LockFile { return defaultHub().Lock() }
+func (h ProfileHub) Lock() LockFile {
+	return LockFile{jsonState{filepath.Join(h.Dir(), "lock.json"), func() *pyval.Map {
 		m := pyval.NewMap()
 		m.Set("version", int64(1))
 		m.Set("installed", pyval.NewMap())
@@ -282,7 +315,14 @@ func (l LockFile) Mutate(f func(installed *pyval.Map) bool) error {
 
 // AppendAuditLog is official append_audit_log.
 func AppendAuditLog(action, skill, source, trust, verdict, extra string) {
-	p := AuditLogPath()
+	defaultHub().AppendAuditLog(action, skill, source, trust, verdict, extra)
+}
+
+func (h ProfileHub) AppendAuditLog(action, skill, source, trust, verdict, extra string) {
+	p := filepath.Join(h.Dir(), "audit.log")
+	if isSymlink(p) {
+		return
+	}
 	os.MkdirAll(filepath.Dir(p), 0o755)
 	parts := []string{time.Now().UTC().Format("2006-01-02T15:04:05Z"), action, skill, source + ":" + trust, verdict}
 	if extra != "" {

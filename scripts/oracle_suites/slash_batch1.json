@@ -1,0 +1,33 @@
+{"cases": [
+ {"name": "redraw", "steps": [{"cmd": "/redraw"}, {"cmd": "/REDRAW now"}]},
+ {"name": "statusbar_toggle_and_subcommands", "watch": ["config.yaml"], "steps": [
+   {"cmd": "/statusbar"}, {"cmd": "/sb"}, {"cmd": "/statusbar extra words"},
+   {"cmd": "/statusbar battery status"}, {"cmd": "/statusbar battery show"}, {"cmd": "/statusbar battery"},
+   {"cmd": "/statusbar battery status"}, {"cmd": "/statusbar battery off"}, {"cmd": "/statusbar BATTERY yes"},
+   {"cmd": "/statusbar battery toggle"}, {"cmd": "/statusbar battery maybe"},
+   {"cmd": "/statusbar indicator"}, {"cmd": "/statusbar indicator status"}, {"cmd": "/statusbar indicator emoji"},
+   {"cmd": "/statusbar indicator"}, {"cmd": "/statusbar indicator Unicode"}, {"cmd": "/statusbar indicator zzz"}]},
+ {"name": "statusbar_from_config", "files": {"config.yaml": "model:\n  default: mock-model\n  provider: custom\n  base_url: http://127.0.0.1:9/v1\ndisplay:\n  statusbar: hidden\n  battery: true\n  tui_status_indicator: ascii\n"},
+  "watch": ["config.yaml"], "steps": [{"cmd": "/statusbar"}, {"cmd": "/statusbar battery status"}, {"cmd": "/statusbar indicator"}, {"cmd": "/statusbar battery"}]},
+ {"name": "statusbar_off_bool", "files": {"config.yaml": "display:\n  statusbar: false\n"}, "steps": [{"cmd": "/statusbar"}, {"cmd": "/statusbar"}]},
+ {"name": "statusbar_tui_key", "files": {"config.yaml": "display:\n  tui_statusbar: 'off'\n"}, "steps": [{"cmd": "/statusbar"}]},
+ {"name": "busy", "watch": ["config.yaml"], "steps": [
+   {"cmd": "/busy"}, {"cmd": "/busy status"}, {"cmd": "/busy queue"}, {"cmd": "/busy"}, {"cmd": "/busy STEER"},
+   {"cmd": "/busy status"}, {"cmd": "/busy bogus"}, {"cmd": "/busy queue now"}, {"cmd": "/busy interrupt"}]},
+ {"name": "busy_from_config", "files": {"config.yaml": "display:\n  busy_input_mode: Queue\n"}, "steps": [{"cmd": "/busy"}]},
+ {"name": "busy_from_config_unknown", "files": {"config.yaml": "display:\n  busy_input_mode: sideways\n"}, "steps": [{"cmd": "/busy"}]},
+ {"name": "busy_no_config", "files": {"config.yaml": null}, "watch": ["config.yaml"], "steps": [{"cmd": "/busy steer"}]},
+ {"name": "autoprune_no_db", "watch": ["config.yaml", ".auto_prune_prompt.json"], "scrub": ["\"snoozed_until\": [0-9.e+]+"], "steps": [
+   {"cmd": "/autoprune"}, {"cmd": "/autoprune status"}, {"cmd": "/autoprune later"}, {"cmd": "/autoprune on"},
+   {"cmd": "/autoprune"}, {"cmd": "/autoprune off"}, {"cmd": "/autoprune bogus"}, {"cmd": "/autoprune ENABLE"}, {"cmd": "/autoprune no"}, {"cmd": "/autoprune snooze"}]},
+ {"name": "autoprune_decide_clears_snooze", "watch": [".auto_prune_prompt.json", "config.yaml"], "steps": [{"cmd": "/autoprune later"}, {"cmd": "/autoprune yes"}]},
+ {"name": "autoprune_with_db", "files": {"config.yaml": "sessions:\n  retention_days: 30\n  auto_prune: true\n"},
+  "setup": ["head -c 4096 /dev/zero > ../u/.hermes/state.db"],
+  "scrub": ["; [0-9.]+ [MG]B free of [0-9.]+ [MG]B( \\(low\\))?\\."], "steps": [{"cmd": "/autoprune"}]},
+ {"name": "autoprune_bad_retention", "files": {"config.yaml": "sessions:\n  retention_days: -5\n  auto_prune: false\n"}, "steps": [{"cmd": "/autoprune"}]},
+ {"name": "autoprune_retention_str", "files": {"config.yaml": "sessions:\n  retention_days: soon\n"}, "steps": [{"cmd": "/autoprune"}]},
+ {"name": "autoprune_env_expand", "env": {"KEEP_DAYS": "12"}, "files": {"config.yaml": "sessions:\n  retention_days: ${KEEP_DAYS}\n"}, "steps": [{"cmd": "/autoprune"}]},
+ {"name": "autoprune_managed", "env": {"HERMES_MANAGED_DIR": "<TMP>/managed"}, "setup": ["mkdir -p ../managed && printf 'sessions:\\n  auto_prune: true\\n' > ../managed/config.yaml"],
+  "watch": ["config.yaml"], "steps": [{"cmd": "/autoprune"}, {"cmd": "/autoprune off"}, {"cmd": "/autoprune later"}, {"cmd": "/autoprune status"}]},
+ {"name": "autoprune_unreadable_config", "files": {"config.yaml": "sessions: [unclosed\n"}, "steps": [{"cmd": "/autoprune"}]}
+]}

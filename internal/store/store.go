@@ -2,9 +2,11 @@
 package store
 
 import (
+	"context"
 	"database/sql"
 	_ "embed"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -39,13 +41,24 @@ type DB struct {
 }
 
 // Open creates or opens path, applies the official DDL, stamps schema_version,
-// and enables WAL + foreign keys. Idempotent on an already-initialised file.
+// and applies the configured journal mode and foreign keys. Idempotent on an already-initialised file.
 func Open(path string) (*DB, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return nil, err
 	}
-	// modernc DSN: path plus pragmas applied on connect.
-	dsn := path
+	// A deferred SELECT followed by an UPDATE can fail with SQLITE_BUSY
+	// immediately, even with busy_timeout, if another writer intervenes
+	// after the snapshot was taken. Reserve the writer at BEGIN instead.
+	// Read-only transactions opt out via beginRead below.
+	dsn := ":memory:?_txlock=immediate"
+	if path != ":memory:" {
+		abs, err := filepath.Abs(path)
+		if err != nil {
+			return nil, err
+		}
+		uri := url.URL{Scheme: "file", Path: filepath.ToSlash(abs), RawQuery: "_txlock=immediate"}
+		dsn = uri.String()
+	}
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
@@ -59,11 +72,11 @@ func Open(path string) (*DB, error) {
 		db.Close()
 		return nil, err
 	}
-	if _, err := db.Exec(`PRAGMA journal_mode=WAL`); err != nil {
+	if err := openJournal(db, path); err != nil {
 		db.Close()
 		return nil, err
 	}
-	tables, rest := partitionSchema(schemaApplySQL)
+	tables, rest := partitionSchema(schemaForOpen(db))
 	if err := execStatements(db, tables); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("apply schema: %w", err)
@@ -94,7 +107,8 @@ func OpenReadOnly(path string) (*DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	dsn := "file:" + filepath.ToSlash(abs) + "?mode=ro"
+	uri := url.URL{Scheme: "file", Path: filepath.ToSlash(abs), RawQuery: "mode=ro"}
+	dsn := uri.String()
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
@@ -109,6 +123,10 @@ func OpenReadOnly(path string) (*DB, error) {
 		return nil, err
 	}
 	return &DB{SQL: db, Path: path, ReadOnly: true}, nil
+}
+
+func (db *DB) beginRead() (*sql.Tx, error) {
+	return db.SQL.BeginTx(context.Background(), &sql.TxOptions{ReadOnly: true})
 }
 
 func (db *DB) Close() error {

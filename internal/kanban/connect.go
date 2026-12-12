@@ -17,6 +17,10 @@ func OpenRW(slug string) (*sql.DB, string, error) {
 	if err != nil {
 		return nil, "", err
 	}
+	return connectAt(path)
+}
+
+func connectAt(path string) (*sql.DB, string, error) {
 	db, err := sql.Open("sqlite", path)
 	if err != nil {
 		return nil, "", err

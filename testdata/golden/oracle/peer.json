@@ -1,0 +1,928 @@
+[
+ {
+  "name": "peer_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "peer"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No peers registered. Add one: hermes peer add <name> --url http://host:port --key <API_SERVER_KEY>\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No peers registered. Add one: hermes peer add <name> --url http://host:port --key <API_SERVER_KEY>\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "remove",
+     "unknown"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "No peer named 'unknown'.\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "dm",
+     "missing",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "No peer named 'missing'. Run: hermes peer list\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "run",
+     "missing/task",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "No peer named 'missing'. Run: hermes peer list\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "stop",
+     "missing",
+     "run_id"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "No peer named 'missing'. Run: hermes peer list\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "status",
+     "missing",
+     "run_id"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "No peer named 'missing'. Run: hermes peer list\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "dm",
+     "/invalid",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "Peer name required (hermes peer dm <peer>[/<agent>] ...)\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "dm",
+     "missing/../../invalid",
+     "hello"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "Invalid agent/profile name: '../../invalid'\n"
+   }
+  ]
+ },
+ {
+  "name": "peer_add",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "peer",
+     "add",
+     " Bad Name ",
+     "--url",
+     "http://localhost"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     ".env": null
+    },
+    "stderr": "Invalid peer name: 'bad name' (lowercase, digits, -, _; max 64)\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "add",
+     "bad",
+     "--url",
+     "ftp://localhost"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     ".env": null
+    },
+    "stderr": "Peer --url must be an http(s) gateway base URL, e.g. http://spark.lan:8377\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "set",
+     "Hello-Test",
+     "--url",
+     "http://127.0.0.1:1/",
+     "--note",
+     " sample case "
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Peer 'hello-test' saved (http://127.0.0.1:1/). No key given — set the peer's API_SERVER_KEY with:\n  hermes peer add hello-test --url http://127.0.0.1:1/ --key <key>\n  (or add HERMES_PEER_HELLO_TEST_KEY=<key> to ~/.hermes/.env)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     ".env": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "ls"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "hello-test\thttp://127.0.0.1:1\t[NO KEY (HERMES_PEER_HELLO_TEST_KEY unset)] — sample case\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     ".env": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "status",
+     "hello-test",
+     "x"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     ".env": null
+    },
+    "stderr": "No API key for peer 'hello-test'. Set it: hermes peer add hello-test --url <url> --key <key> (or add HERMES_PEER_HELLO_TEST_KEY=<key> to ~/.hermes/.env)\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "add",
+     "beta",
+     "--url",
+     "http://127.0.0.1:2",
+     "--key",
+     "TESTONLY_fixture"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Peer 'beta' saved (http://127.0.0.1:2) — key stored as HERMES_PEER_BETA_KEY in ~/.hermes/.env\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        },
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "beta\thttp://127.0.0.1:2\t[key set]\nhello-test\thttp://127.0.0.1:1\t[NO KEY (HERMES_PEER_HELLO_TEST_KEY unset)] — sample case\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        },
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "dm",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        },
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Message required (argument or stdin).\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "run",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        },
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Message required (argument or stdin).\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "status",
+     "beta",
+     " "
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        },
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Run ID required.\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "run",
+     "beta",
+     "message",
+     "--idempotency-key",
+     " "
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "hello-test": {
+         "url": "http://127.0.0.1:1",
+         "note": "sample case"
+        },
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  hello-test:\n    url: http://127.0.0.1:1\n    note: sample case\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Idempotency key must be 1-255 characters without control newlines.\n"
+   },
+   {
+    "argv": [
+     "peer",
+     "rm",
+     "HELLO-Test"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Peer 'hello-test' removed (its HERMES_PEER_HELLO_TEST_KEY entry in .env is kept; delete it manually if unused).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {
+        "beta": {
+         "url": "http://127.0.0.1:2"
+        }
+       }
+      },
+      "raw": "_config_version: 56\nbot_peers:\n  beta:\n    url: http://127.0.0.1:2\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "remove",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Peer 'beta' removed (its HERMES_PEER_BETA_KEY entry in .env is kept; delete it manually if unused).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {}
+      },
+      "raw": "_config_version: 56\nbot_peers: {}\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No peers registered. Add one: hermes peer add <name> --url http://host:port --key <API_SERVER_KEY>\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56,
+       "bot_peers": {}
+      },
+      "raw": "_config_version: 56\nbot_peers: {}\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_BETA_KEY=TESTONLY_fixture\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "peer_update",
+  "files": {
+   "config.yaml": "bot_peers:\n  sample:\n    url: http://127.0.0.1:2\nother: keep\n",
+   ".env": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "peer",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "sample\thttp://127.0.0.1:2\t[key set]\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "bot_peers": {
+        "sample": {
+         "url": "http://127.0.0.1:2"
+        }
+       },
+       "other": "keep"
+      },
+      "raw": "bot_peers:\n  sample:\n    url: http://127.0.0.1:2\nother: keep\n",
+      "mode": "0o644"
+     },
+     ".env": {
+      "text": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "add",
+     "sample",
+     "--url",
+     "http://127.0.0.1:1",
+     "--note",
+     "changed"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Peer 'sample' saved (http://127.0.0.1:1). No key given — set the peer's API_SERVER_KEY with:\n  hermes peer add sample --url http://127.0.0.1:1 --key <key>\n  (or add HERMES_PEER_SAMPLE_KEY=<key> to ~/.hermes/.env)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "bot_peers": {
+        "sample": {
+         "url": "http://127.0.0.1:1",
+         "note": "changed"
+        }
+       },
+       "other": "keep",
+       "_config_version": 56
+      },
+      "raw": "bot_peers:\n  sample:\n    url: http://127.0.0.1:1\n    note: changed\nother: keep\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "sample\thttp://127.0.0.1:1\t[key set] — changed\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "bot_peers": {
+        "sample": {
+         "url": "http://127.0.0.1:1",
+         "note": "changed"
+        }
+       },
+       "other": "keep",
+       "_config_version": 56
+      },
+      "raw": "bot_peers:\n  sample:\n    url: http://127.0.0.1:1\n    note: changed\nother: keep\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "remove",
+     "sample"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Peer 'sample' removed (its HERMES_PEER_SAMPLE_KEY entry in .env is kept; delete it manually if unused).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "bot_peers": {},
+       "other": "keep",
+       "_config_version": 56
+      },
+      "raw": "bot_peers: {}\nother: keep\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "peer",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No peers registered. Add one: hermes peer add <name> --url http://host:port --key <API_SERVER_KEY>\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "bot_peers": {},
+       "other": "keep",
+       "_config_version": 56
+      },
+      "raw": "bot_peers: {}\nother: keep\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     ".env": {
+      "text": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

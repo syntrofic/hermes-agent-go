@@ -12,6 +12,8 @@ import (
 
 // CallOpts is a single auxiliary completion (official call_llm oneshot subset).
 type CallOpts struct {
+	Temperature *float64
+	MaxTokens   *int
 	ResolveOpts
 	// Messages, when set, are sent as-is. Otherwise System+User build a 1–2 message request.
 	Messages []chatcompletions.Message
@@ -63,6 +65,8 @@ func Call(ctx context.Context, opts CallOpts) (CallResult, error) {
 		effort = "medium"
 	}
 	req := chatcompletions.Request{
+		Temperature:     opts.Temperature,
+		MaxTokens:       opts.MaxTokens,
 		Messages:        msgs,
 		Model:           res.Runtime.Model,
 		ReasoningEffort: effort,
@@ -80,7 +84,12 @@ func Call(ctx context.Context, opts CallOpts) (CallResult, error) {
 	cctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	out, err := client.Complete(cctx, req)
+	var out chatcompletions.Result
+	if opts.Temperature != nil {
+		out, err = CompleteWithParameterRungs(cctx, client, req, nil)
+	} else {
+		out, err = client.Complete(cctx, req)
+	}
 	if err != nil {
 		return CallResult{Provider: res.Provider, Model: res.Runtime.Model, APIMode: res.Runtime.APIMode, Runtime: res.Runtime}, err
 	}

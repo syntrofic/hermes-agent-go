@@ -5,8 +5,8 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	"syscall"
-	"unsafe"
+
+	"golang.org/x/term"
 )
 
 // TerminalColumns mimics shutil.get_terminal_size().columns (COLUMNS env, then
@@ -17,9 +17,8 @@ func TerminalColumns() int {
 			return n
 		}
 	}
-	var ws struct{ Row, Col, X, Y uint16 }
-	if _, _, e := syscall.Syscall(syscall.SYS_IOCTL, os.Stdout.Fd(), uintptr(syscall.TIOCGWINSZ), uintptr(unsafe.Pointer(&ws))); e == 0 && ws.Col > 0 {
-		return int(ws.Col)
+	if cols, _, err := term.GetSize(int(os.Stdout.Fd())); err == nil && cols > 0 {
+		return cols
 	}
 	return 80
 }

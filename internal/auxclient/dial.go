@@ -5,6 +5,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/anthropicmessages"
+	"github.com/syntrofic/hermes-agent-go/internal/provider/bedrockconverse"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/codexresponses"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/gemininative"
@@ -27,6 +28,8 @@ func Dial(rt provider.Runtime) Completer {
 		return &codexresponses.Client{BaseURL: rt.BaseURL, APIKey: rt.APIKey, Headers: rt.Headers}
 	case rt.APIMode == "" || rt.APIMode == provider.APIModeChat:
 		return &chatcompletions.Client{BaseURL: rt.BaseURL, APIKey: rt.APIKey, Headers: rt.Headers}
+	case rt.APIMode == provider.APIModeBedrock:
+		return &bedrockconverse.Client{BaseURL: rt.BaseURL, APIKey: rt.APIKey, Headers: rt.Headers}
 	default:
 		return nil
 	}

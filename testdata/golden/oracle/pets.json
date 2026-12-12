@@ -1,0 +1,3330 @@
+[
+ {
+  "name": "bare",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "usage: hermes pets [-h] {list,install,select,show,off,scale,remove,doctor} ...\n\nPetdex (https://github.com/crafter-station/petdex) is a public gallery of animated sprite pets for\ncoding agents. Install one and Hermes shows it reacting to agent activity across the CLI, TUI, and\ndesktop app.\n\npositional arguments:\n  {list,install,select,show,off,scale,remove,doctor}\n    list                Browse the petdex gallery\n    install             Install a pet from the gallery\n    select              Set the active pet (writes display.pet.*)\n    show                Animate the active pet in the terminal\n    off                 Disable the pet display\n    scale               Resize the pet everywhere (display.pet.scale)\n    remove              Delete an installed pet\n    doctor              Check pet setup + terminal graphics support\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "-h"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "usage: hermes pets [-h] {list,install,select,show,off,scale,remove,doctor} ...\n\nPetdex (https://github.com/crafter-station/petdex) is a public gallery of animated sprite pets for\ncoding agents. Install one and Hermes shows it reacting to agent activity across the CLI, TUI, and\ndesktop app.\n\npositional arguments:\n  {list,install,select,show,off,scale,remove,doctor}\n    list                Browse the petdex gallery\n    install             Install a pet from the gallery\n    select              Set the active pet (writes display.pet.*)\n    show                Animate the active pet in the terminal\n    off                 Disable the pet display\n    scale               Resize the pet everywhere (display.pet.scale)\n    remove              Delete an installed pet\n    doctor              Check pet setup + terminal graphics support\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "bad_sub",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "hermes pets: 'nope' is not a `hermes pets` command.\nRun `hermes pets --help` to see all commands.\n"
+   }
+  ]
+ },
+ {
+  "name": "list_installed_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--installed"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No pets installed. Try: hermes pets install boba\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "list_installed_many",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x",
+   "pets/zed/spritesheet.png": "x",
+   "pets/broken/pet.json": "{not json",
+   "pets/broken/sprite.webp": "x",
+   "pets/empty/pet.json": "{}",
+   "pets/notadir": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--installed"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Installed pets (4):\n  boba                     Boba\n  broken                   broken\n  mochi                    Mochi é\n  zed                      zed\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "broken",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken/pet.json",
+       "f",
+       "0o644",
+       "{not json"
+      ],
+      [
+       "broken/sprite.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "empty",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "empty/pet.json",
+       "f",
+       "0o644",
+       "{}"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "notadir",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "zed/spritesheet.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_empty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       0 (none)\n  display.pet.enabled:     False\n  display.pet.slug:        (unset)\n  active (resolved):       (none)\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  → no pets installed. Run: hermes pets install boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_empty_kitty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {
+     "TERM": "xterm-kitty"
+    },
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       0 (none)\n  display.pet.enabled:     False\n  display.pet.slug:        (unset)\n  active (resolved):       (none)\n  display.pet.render_mode: auto\n  detected graphics:       kitty\n  effective mode (TTY):    off\n  → no pets installed. Run: hermes pets install boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_empty_iterm",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {
+     "TERM_PROGRAM": "iTerm.app"
+    },
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       0 (none)\n  display.pet.enabled:     False\n  display.pet.slug:        (unset)\n  active (resolved):       (none)\n  display.pet.render_mode: auto\n  detected graphics:       iterm\n  effective mode (TTY):    off\n  → no pets installed. Run: hermes pets install boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_installed_disabled",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       2 (boba, mochi)\n  display.pet.enabled:     False\n  display.pet.slug:        (unset)\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  → pet display is disabled. Run: hermes pets select boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_active",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {
+     "TERM": "foot"
+    },
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       2 (boba, mochi)\n  display.pet.enabled:     True\n  display.pet.slug:        boba\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       sixel\n  effective mode (TTY):    off\n  ✓ ready\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_missing_slug",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: 'yes'\n    slug: ghost\n    render_mode: KITTY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       1 (boba)\n  display.pet.enabled:     True\n  display.pet.slug:        ghost\n  active (resolved):       boba\n  display.pet.render_mode: KITTY\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  ✓ ready\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": "yes",
+         "slug": "ghost",
+         "render_mode": "KITTY"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: 'yes'\n    slug: ghost\n    render_mode: KITTY\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_quoted_false",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: \"false\"\n    slug: boba\n    render_mode: off\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       1 (boba)\n  display.pet.enabled:     False\n  display.pet.slug:        boba\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  → pet display is disabled. Run: hermes pets select boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": "false",
+         "slug": "boba",
+         "render_mode": "off"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: \"false\"\n    slug: boba\n    render_mode: off\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "doctor_pet_not_mapping",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "display:\n  pet: nope\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       1 (boba)\n  display.pet.enabled:     False\n  display.pet.slug:        (unset)\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  → pet display is disabled. Run: hermes pets select boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": "nope"
+       }
+      },
+      "raw": "display:\n  pet: nope\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "off_empty_home",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "off"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet disabled (display.pet.enabled=false)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56
+      },
+      "raw": "_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "off_active",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "off"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet disabled (display.pet.enabled=false)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": false,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: false\n    slug: boba\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       1 (boba)\n  display.pet.enabled:     False\n  display.pet.slug:        boba\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  → pet display is disabled. Run: hermes pets select boba\n  (run the suggestions above to finish setup)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": false,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: false\n    slug: boba\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "scale_values",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "0.5"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 0.5 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 0.5
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 0.5\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "99"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 3 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 3.0
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 3.0\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 0.1 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 0.1
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 0.1\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     " 1_5e-1 "
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 1.5 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 1.5
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 1.5\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "nan"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 3 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 3.0
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 3.0\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "-inf"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 3.0
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 3.0\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": "usage: hermes pets scale [-h] factor\nhermes pets scale: error: the following arguments are required: factor\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "1.23456789"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 1.23457 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 1.23456789
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 1.23456789\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "abc"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 1.23456789
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 1.23456789\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": "✗ not a number: 'abc' — try a value like 0.5\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "0x10"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 1.23456789
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 1.23456789\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": "✗ not a number: '0x10' — try a value like 0.5\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "scale",
+     ""
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "scale": 1.23456789
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    scale: 1.23456789\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": null
+    },
+    "stderr": "✗ not a number: '' — try a value like 0.5\n"
+   }
+  ]
+ },
+ {
+  "name": "scale_missing_arg",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "scale"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "usage: hermes pets scale [-h] factor\nhermes pets scale: error: the following arguments are required: factor\n"
+   }
+  ]
+ },
+ {
+  "name": "scale_keeps_other_keys",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "config.yaml": "model:\n  default: x\ndisplay:\n  pet:\n    slug: boba\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "scale",
+     "2"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ pet scale set to 2 (display.pet.scale)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "default": "x"
+       },
+       "display": {
+        "pet": {
+         "slug": "boba",
+         "enabled": true,
+         "scale": 2.0
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "model:\n  default: x\ndisplay:\n  pet:\n    slug: boba\n    enabled: true\n    scale: 2.0\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "select_no_pets",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": "✗ no pets installed — run: hermes pets install boba\n"
+   }
+  ]
+ },
+ {
+  "name": "select_picker_default",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "\n",
+    "env": {},
+    "exit": 0,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ✓ active pet set to Boba (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "select_picker_2",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": " 2 \n",
+    "env": {},
+    "exit": 0,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ✓ active pet set to Mochi é (display.pet.slug=mochi, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "mochi"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: mochi\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "select_picker_eof",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ cancelled\n"
+   }
+  ]
+ },
+ {
+  "name": "select_picker_bad",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "two\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ cancelled\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "3\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ invalid selection\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "0\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ invalid selection\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "select"
+    ],
+    "stdin": "-1\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "Installed pets:\n  1. boba                     Boba\n  2. mochi                    Mochi é\nSelect a pet [1]: ",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ invalid selection\n"
+   }
+  ]
+ },
+ {
+  "name": "select_named",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select",
+     "mochi"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ active pet set to Mochi é (display.pet.slug=mochi, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "mochi"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: mochi\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "select",
+     "  boba  "
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ active pet set to Boba (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       2 (boba, mochi)\n  display.pet.enabled:     True\n  display.pet.slug:        boba\n  active (resolved):       boba\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  ✓ ready\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "select_not_installed",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/zed/spritesheet.png": "x",
+   "pets/broken/pet.json": "{not json",
+   "pets/broken/sprite.webp": "x",
+   "pets/empty/pet.json": "{}",
+   "pets/notadir": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "select",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "broken",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken/pet.json",
+       "f",
+       "0o644",
+       "{not json"
+      ],
+      [
+       "broken/sprite.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "empty",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "empty/pet.json",
+       "f",
+       "0o644",
+       "{}"
+      ],
+      [
+       "notadir",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "zed/spritesheet.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ 'ghost' is not installed — run: hermes pets install ghost\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "select",
+     "empty"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "broken",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken/pet.json",
+       "f",
+       "0o644",
+       "{not json"
+      ],
+      [
+       "broken/sprite.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "empty",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "empty/pet.json",
+       "f",
+       "0o644",
+       "{}"
+      ],
+      [
+       "notadir",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "zed/spritesheet.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ 'empty' is not installed — run: hermes pets install empty\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "select",
+     "../boba"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ active pet set to Boba (display.pet.slug=../boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "../boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: ../boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "broken",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken/pet.json",
+       "f",
+       "0o644",
+       "{not json"
+      ],
+      [
+       "broken/sprite.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "empty",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "empty/pet.json",
+       "f",
+       "0o644",
+       "{}"
+      ],
+      [
+       "notadir",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "zed/spritesheet.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_existing",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ installed Boba → <HOME>/.hermes/pets/boba\n✓ Boba is now the active pet (display.pet.slug=boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_existing_while_active",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "mochi"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ installed Mochi é → <HOME>/.hermes/pets/mochi\n  Make it active with: hermes pets select mochi\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "install",
+     "mochi",
+     "--select"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ installed Mochi é → <HOME>/.hermes/pets/mochi\n✓ Mochi é is now the active pet (display.pet.slug=mochi, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "mochi"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: mochi\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "install_invalid_slug",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     ".."
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ install failed: invalid pet slug\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "install",
+     " . "
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "✗ install failed: invalid pet slug\n"
+   }
+  ]
+ },
+ {
+  "name": "install_missing_arg",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "usage: hermes pets install [-h] [--force] [--select] slug\nhermes pets install: error: the following arguments are required: slug\n"
+   }
+  ]
+ },
+ {
+  "name": "install_path_slug_existing",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "install",
+     "x/boba"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ installed Boba → <HOME>/.hermes/pets/boba\n✓ Boba is now the active pet (display.pet.slug=x/boba, enabled)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "x/boba"
+        }
+       },
+       "_config_version": 56
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: x/boba\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "remove",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x",
+   "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "remove",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ removed boba\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       ".thumbs",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "remove",
+     "boba"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       ".thumbs",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ 'boba' is not installed\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--installed"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "Installed pets (1):\n  mochi                    Mochi é\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       ".thumbs",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "pets",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "petdex doctor\n  pets dir:        <HOME>/.hermes/pets\n  installed:       1 (mochi)\n  display.pet.enabled:     True\n  display.pet.slug:        boba\n  active (resolved):       mochi\n  display.pet.render_mode: auto\n  detected graphics:       unicode\n  effective mode (TTY):    off\n  ✓ ready\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "display": {
+        "pet": {
+         "enabled": true,
+         "slug": "boba"
+        }
+       }
+      },
+      "raw": "display:\n  pet:\n    enabled: true\n    slug: boba\n",
+      "mode": "0o644"
+     },
+     "tree:pets": [
+      [
+       ".thumbs",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "remove_invalid",
+  "files": {
+   "pets/zed/spritesheet.png": "x",
+   "pets/broken/pet.json": "{not json",
+   "pets/broken/sprite.webp": "x",
+   "pets/empty/pet.json": "{}",
+   "pets/notadir": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "remove",
+     ".."
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "broken",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken/pet.json",
+       "f",
+       "0o644",
+       "{not json"
+      ],
+      [
+       "broken/sprite.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "empty",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "empty/pet.json",
+       "f",
+       "0o644",
+       "{}"
+      ],
+      [
+       "notadir",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "zed/spritesheet.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ '..' is not installed\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "remove",
+     "notadir"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       ".thumbs",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "broken/pet.json",
+       "f",
+       "0o644",
+       "{not json"
+      ],
+      [
+       "broken/sprite.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "empty",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "empty/pet.json",
+       "f",
+       "0o644",
+       "{}"
+      ],
+      [
+       "notadir",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "zed",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "zed/spritesheet.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ 'notadir' is not installed\n"
+   }
+  ]
+ },
+ {
+  "name": "remove_missing_arg",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "remove"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "usage: hermes pets remove [-h] slug\nhermes pets remove: error: the following arguments are required: slug\n"
+   }
+  ]
+ },
+ {
+  "name": "show_no_pet",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "show"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": []
+    },
+    "stderr": "✗ no pet to show — run: hermes pets install boba\n"
+   }
+  ]
+ },
+ {
+  "name": "show_not_tty",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x",
+   "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+   "pets/mochi/sprite.png": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "show"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ cannot render here (no TTY / graphics disabled). Effective mode: off.\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "show",
+     "mochi",
+     "--mode",
+     "kitty"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ cannot render here (no TTY / graphics disabled). Effective mode: off.\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "show",
+     "--mode",
+     "off"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ cannot render here (no TTY / graphics disabled). Effective mode: off.\n"
+   },
+   {
+    "argv": [
+     "pets",
+     "show",
+     "--scale",
+     "0.5",
+     "--state",
+     "wave"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ],
+      [
+       "mochi",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "mochi/pet.json",
+       "f",
+       "0o644",
+       "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}"
+      ],
+      [
+       "mochi/sprite.png",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "✗ cannot render here (no TTY / graphics disabled). Effective mode: off.\n"
+   }
+  ]
+ },
+ {
+  "name": "show_bad_scale_arg",
+  "files": {
+   "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+   "pets/boba/spritesheet.webp": "x"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "show",
+     "--scale",
+     "big"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": [
+      [
+       "boba",
+       "d",
+       "0o755",
+       null
+      ],
+      [
+       "boba/pet.json",
+       "f",
+       "0o644",
+       "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}"
+      ],
+      [
+       "boba/spritesheet.webp",
+       "f",
+       "0o644",
+       "x"
+      ]
+     ]
+    },
+    "stderr": "usage: hermes pets show [-h] [--state STATE] [--cycle] [--once] [--mode MODE] [--scale SCALE]\n                        [slug]\nhermes pets show: error: argument --scale: invalid float value: 'big'\n"
+   }
+  ]
+ },
+ {
+  "name": "list_bad_limit",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "tree:pets"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "pets",
+     "list",
+     "--limit",
+     "x"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": null,
+     "tree:pets": null
+    },
+    "stderr": "usage: hermes pets list [-h] [--installed] [--limit LIMIT] [query]\nhermes pets list: error: argument --limit: invalid int value: 'x'\n"
+   }
+  ]
+ }
+]

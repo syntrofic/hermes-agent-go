@@ -1,0 +1,268 @@
+[
+ {
+  "name": "create_empty_name",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4061,
+      "message": "name required",
+      "data": {
+       "type": "ValueError",
+       "message_parts": [
+        "profile name cannot be empty"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {
+      "name": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4061,
+      "message": "name required",
+      "data": {
+       "type": "ValueError",
+       "message_parts": [
+        "profile name cannot be empty"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {
+      "name": "   "
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4061,
+      "message": "name required",
+      "data": {
+       "type": "ValueError",
+       "message_parts": [
+        "profile name cannot be empty"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "create_fresh_ok",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [
+   "profiles"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {
+      "name": "lane08fresh",
+      "no_skills": true,
+      "no_alias": true,
+      "share_auth": false,
+      "mirror_credentials": false
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "name": "lane08fresh",
+      "path": "<HOME>/.hermes/profiles/lane08fresh",
+      "soul_written": false,
+      "model_set": false,
+      "mirrored": {
+       "env": false,
+       "auth": "shared",
+       "model_inherited": false,
+       "voice": false
+      },
+      "warnings": []
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "profiles": [
+    "lane08fresh"
+   ]
+  }
+ },
+ {
+  "name": "create_duplicate",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p profiles/dupme && printf 'name: dupme\\n' > profiles/dupme/profile.yaml"
+  ],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {
+      "name": "dupme",
+      "no_skills": true,
+      "no_alias": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4062,
+      "message": "A profile named 'dupme' already exists. Switch to it with `hermes profile use dupme`, see all profiles with `hermes profile list`, or choose a different name.",
+      "data": {
+       "type": "FileExistsError",
+       "message_parts": [
+        "A profile named 'dupme' already exists. Switch to it with `hermes profile use dupme`, see all profiles with `hermes profile list`, or choose a different name."
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "create_extra_keys",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {
+      "name": "x",
+      "zz": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for profiles.create: zz: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "create_with_report",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.create",
+     "params": {
+      "name": "lane08rpt",
+      "no_skills": true,
+      "no_alias": true,
+      "share_auth": false,
+      "mirror_credentials": false,
+      "report": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "ok": true,
+      "name": "lane08rpt",
+      "path": "<HOME>/.hermes/profiles/lane08rpt",
+      "soul_written": false,
+      "model_set": false,
+      "mirrored": {
+       "env": false,
+       "auth": "shared",
+       "model_inherited": false,
+       "voice": false
+      },
+      "warnings": [],
+      "receipt": {
+       "path": "<HOME>/.hermes/profiles/lane08rpt",
+       "display_path": "~/.hermes/profiles/lane08rpt",
+       "launch_label": "default",
+       "source_label": "default",
+       "skills_synced": 1,
+       "skills_opted_out": true,
+       "alias_path": null,
+       "alias_collision": null,
+       "mirrored": {
+        "env": false,
+        "auth": "shared",
+        "model_inherited": false,
+        "voice": false
+       },
+       "warnings": [],
+       "cloned_plugins": [],
+       "memory_provider": null,
+       "channels_left_behind": [],
+       "shared_channels": [],
+       "served_now": null
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

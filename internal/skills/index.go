@@ -165,7 +165,8 @@ func BuildIndex(opts ScanOpts) string {
 	if opts.SafeMode {
 		return ""
 	}
-	if !HasLiveTree(opts) {
+	pluginRows := pluginEntries(opts, true)
+	if !HasLiveTree(opts) && len(pluginRows) == 0 {
 		return ""
 	}
 	disabled := disabledNames(opts)
@@ -176,7 +177,7 @@ func BuildIndex(opts ScanOpts) string {
 			visible = append(visible, e)
 		}
 	}
-	byCat, unloadable := labelVisible(visible)
+	byCat, unloadable := labelVisible(append(visible, pluginRows...))
 	return RenderIndex(byCat, unloadable, RenderOpts{
 		Oneshot:           opts.Oneshot,
 		ToolNames:         opts.ToolNames,

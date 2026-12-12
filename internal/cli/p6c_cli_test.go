@@ -50,8 +50,8 @@ func TestSlashDebugPrivacyOnScriptablePath(t *testing.T) {
 			t.Fatal("debug output leaked a credential-shaped token")
 		}
 	}
-	code, so, se = run("-z", "/debug upload")
-	if code != 0 || !strings.Contains(so, "Error: /debug is not implemented yet") {
+	code, so, se = run("-z", "/debug do not upload")
+	if code != 0 || !strings.Contains(so, "Nothing was uploaded.") {
 		t.Fatalf("upload: exit %d out=%q err=%q", code, so, se)
 	}
 }

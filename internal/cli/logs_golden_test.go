@@ -113,7 +113,7 @@ func TestLogsFiltersAndErrors(t *testing.T) {
 	})
 
 	t.Run("invalid_since", func(t *testing.T) {
-		_ = logsHome(t)
+		writeAgentLog(t, logsHome(t), body)
 		code, so, se := run("logs", "--since", "yesterday")
 		if code != 1 || se != "" {
 			t.Fatalf("code=%d stderr=%q", code, se)
@@ -125,7 +125,7 @@ func TestLogsFiltersAndErrors(t *testing.T) {
 	})
 
 	t.Run("invalid_level", func(t *testing.T) {
-		_ = logsHome(t)
+		writeAgentLog(t, logsHome(t), body)
 		code, so, se := run("logs", "--level", "verbose")
 		if code != 1 || se != "" {
 			t.Fatalf("code=%d stderr=%q", code, se)
@@ -137,7 +137,7 @@ func TestLogsFiltersAndErrors(t *testing.T) {
 	})
 
 	t.Run("unknown_component", func(t *testing.T) {
-		_ = logsHome(t)
+		writeAgentLog(t, logsHome(t), body)
 		code, so, se := run("logs", "--component", "foo")
 		if code != 1 || se != "" {
 			t.Fatalf("code=%d stderr=%q", code, se)
@@ -202,14 +202,11 @@ func TestLogsFiltersAndErrors(t *testing.T) {
 		}
 	})
 
-	t.Run("follow_unported", func(t *testing.T) {
-		_ = logsHome(t)
-		code, _, se := run("logs", "-f")
-		if code != 70 {
-			t.Fatalf("code=%d stderr=%q", code, se)
-		}
-		if !strings.Contains(se, "not implemented yet") {
-			t.Errorf("stderr %q", se)
+	t.Run("follow_missing", func(t *testing.T) {
+		h := logsHome(t)
+		code, so, se := run("logs", "-f")
+		if code != 1 || se != "" || !strings.Contains(so, "Log file not found: "+filepath.Join(h, "logs", "agent.log")) {
+			t.Fatalf("code=%d stdout=%q stderr=%q", code, so, se)
 		}
 	})
 }

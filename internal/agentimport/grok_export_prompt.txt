@@ -1,0 +1,36 @@
+I'm moving to another assistant and need a complete, machine-readable copy of your setup. Do not change, pause or delete anything.
+
+Write one JSON document with exactly this shape, then save it as grok-bot-export-<your name>.json (your name in lowercase, spaces as hyphens): in my Downloads folder if you can write to my computer, otherwise in your workspace, and attach it to your reply. If you cannot attach files, put the whole document in a single ```json code block instead.
+
+{
+  "format": "grok-bot-export",
+  "version": 1,
+  "bots": [
+    {
+      "name": "your name",
+      "title": "your label/job title, or empty",
+      "instructions": "your full role, job description and lasting rules, verbatim where you can",
+      "memories": ["each thing you remember about the work, one string per fact"],
+      "user_facts": ["each fact you know about me (name, time zone, preferences), one per string"],
+      "skills": [
+        {"name": "skill name", "description": "when to use it",
+         "instructions": "the COMPLETE skill text, every step, rule and output format, verbatim"}
+      ],
+      "routines": [
+        {"name": "routine name",
+         "instruction": "the COMPLETE instruction the routine runs, verbatim",
+         "trigger": "schedule | slack | github | linear | sentry | pagerduty | email | webhook | other",
+         "schedule_cron": "5-field cron expression in the routine's time zone, e.g. 0 8 * * 1-5 (empty when not on a schedule)",
+         "schedule_text": "When to run, in words, as the app shows it",
+         "timezone": "IANA time zone, e.g. America/New_York",
+         "paused": false,
+         "skills": ["names of skills this routine uses"],
+         "trigger_details": "for event triggers: channel, repository, phrase, senders, etc."}
+      ],
+      "apps": [{"name": "connected app or MCP server name", "mcp_url": "remote MCP URL if any, else empty"}]
+    }
+  ]
+}
+
+Rules: include EVERY routine you own (paused ones too) and EVERY skill enabled for you, with full text, not summaries. If you cannot read something (a routine's schedule, a skill's text), leave it out and tell me in your reply what you left out; never guess or fill it in from memory. Never include passwords, API keys, tokens, webhook keys, cookies or card numbers: leave those out entirely. Output valid JSON only (no comments).
+If it is too long for one message or file, split it: send several documents, each complete and valid in this same shape with the same bot name, each holding the part the others do not. They are imported together.

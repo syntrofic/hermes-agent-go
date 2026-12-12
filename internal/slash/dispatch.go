@@ -4,31 +4,40 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/checkpoints"
+	"github.com/syntrofic/hermes-agent-go/internal/estop"
 	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 )
 
 // Env is the scriptable (non-TUI) slash-command context.
 type Env struct {
-	CLI             bool
-	Profile         string
-	HomeDisplay     string
-	User            string
-	VersionText     string
-	InstallDir      string
-	InstallMethod   string
-	RuntimeLine     string
-	Model           string
-	Provider        string
-	SessionID       string
-	Title           string
-	MessageCount    int
-	HasAgent        bool
-	YOLO            bool
-	YOLOLocked      bool
-	Skills          map[string]string
-	ToolNames       []string
-	ToolsetNames    []string
-	EnabledToolsets map[string]bool
+	LocalDiff         bool
+	SessionDiff       func(bool) string
+	CheckpointManager *checkpoints.Manager
+	Curator           func(string) string
+	SessionCWD        func() string
+	Journey           func(string) string
+	Debug             func(string) string
+	CLI               bool
+	Profile           string
+	HomeDisplay       string
+	User              string
+	VersionText       string
+	InstallDir        string
+	InstallMethod     string
+	RuntimeLine       string
+	Model             string
+	Provider          string
+	SessionID         string
+	Title             string
+	MessageCount      int
+	HasAgent          bool
+	YOLO              bool
+	YOLOLocked        bool
+	Skills            map[string]string
+	ToolNames         []string
+	ToolsetNames      []string
+	EnabledToolsets   map[string]bool
 
 	// Session typography (/status, /config, /history, /new, /clear, /resume).
 	BaseURL       string
@@ -50,7 +59,9 @@ type Env struct {
 	Context       string
 	// SkipDestructiveConfirm is true when approvals.destructive_slash_confirm is off.
 	SkipDestructiveConfirm bool
+	ConfirmDestructive     func(command string) bool
 	HasSessionDB           bool
+	Insights               func(days int, source string) string
 	NowUnix                float64 // for relative_time; 0 means time.Now
 	History                []HistoryMessage
 	Recent                 []RecentSession
@@ -91,6 +102,33 @@ type Env struct {
 	BundledPluginCount int
 	PluginAutoApply    bool
 	PluginCheckHours   float64 // injected check interval for auto-update status read
+
+	// G5 lane 09: classic-REPL display state (seeded from config.yaml by the caller).
+	HermesHome      string         // HERMES_HOME for config writes; empty → home.Dir()
+	StatusBarHidden bool           // /statusbar toggle (official _status_bar_visible, inverted so zero = visible)
+	BatteryVisible  bool           // display.battery
+	BusyInputMode   string         // display.busy_input_mode clamped; empty → interrupt
+	IndicatorStyle  string         // display.tui_status_indicator; empty → kaomoji
+	ReadBattery     func() Battery // nil → ReadBattery (psutil.sensors_battery on Linux)
+	Redraw          func()         // REPL repaint hook for /redraw; nil on the line loop
+
+	// Batch 2 session/display state.
+	Personality        string // display.personality canonical name ("" = none)
+	EphemeralPrompt    string // resolved overlay text (slash layer only until shared: prompt wire)
+	ServiceTier        string // agent.service_tier / session; "" = normal
+	ActiveSkin         string // display.skin; empty → default
+	OnSkinChange       func(string)
+	WakeActive         bool
+	WakeOut            string // last wake announce buffer
+	StartWakeListener  func() bool
+	StopWakeListener   func()
+	STTReady, TTSReady bool
+	ProbeVoice         func() (stt, tts bool)
+	PetSlug            string
+	PetEnabled         bool
+	PetScale           float64
+	FetchPetManifest   func() string
+	ListInstalledPets  func() []installedPet
 }
 
 // HistoryMessage is one conversation row for /history typography.
@@ -111,10 +149,12 @@ type RecentSession struct {
 
 // Result is the dispatch outcome. Output is official typography (no ANSI).
 type Result struct {
-	Output        string
-	Exit          bool
-	DeleteSession bool
-	NotSlash      bool
+	HistoryAction, Argument string
+	Prompt                  string // Submit through the normal turn path, preserving session state.
+	Output                  string
+	Exit                    bool
+	DeleteSession           bool
+	NotSlash                bool
 }
 
 const (
@@ -128,47 +168,99 @@ const (
 )
 
 var implemented = map[string]func(args string, raw string, env *Env) Result{
-	"help":       cmdHelp,
-	"quit":       cmdQuit,
-	"version":    cmdVersion,
-	"profile":    cmdProfile,
-	"whoami":     cmdWhoami,
-	"yolo":       cmdYolo,
-	"compress":   cmdCompress,
-	"title":      cmdTitle,
-	"tools":      cmdTools,
-	"toolsets":   cmdToolsets,
-	"model":      cmdModel,
-	"memory":     cmdMemory,
-	"skills":     cmdSkills,
-	"status":     cmdStatus,
-	"config":     cmdConfig,
-	"history":    cmdHistory,
-	"new":        cmdNew,
-	"clear":      cmdClear,
-	"resume":     cmdResume,
-	"context":    cmdContext,
-	"usage":      cmdUsage,
-	"verbose":    cmdVerbose,
-	"timestamps": cmdTimestamps,
-	"footer":     cmdFooter,
-	"save":       cmdSave,
-	"retry":      cmdRetry,
-	"undo":       cmdUndo,
-	"stop":       cmdStop,
-	"agents":     cmdAgents,
-	"queue":      cmdQueue,
-	"steer":      cmdSteer,
-	"copy":       cmdCopy,
-	"insights":   cmdInsights,
-	"debug":      cmdDebug,
-	"approvals":  cmdApprovals,
-	"bg":         cmdBg,
-	"btw":        cmdBtw,
-	"reasoning":  cmdReasoning,
-	"backup":     cmdBackup,
-	"voice":      cmdVoice,
-	"plugins":    cmdPlugins,
+	"branch": func(args, raw string, env *Env) Result {
+		if len(env.History) == 0 {
+			return textResult("  No conversation to branch — send a message first.")
+		}
+		return Result{HistoryAction: "branch", Argument: args}
+	},
+	"rewind": func(args, raw string, env *Env) Result {
+		if len(env.History) == 0 {
+			fields := strings.Fields(args)
+			if len(fields) > 0 && strings.EqualFold(fields[0], "fork") {
+				if len(fields) == 1 {
+					return textResult("  Usage: /rewind [N | fork N]")
+				}
+				fields = fields[1:]
+			}
+			if len(fields) > 1 || len(fields) > 0 && strings.Trim(fields[0], "0123456789") != "" {
+				return textResult("  Usage: /rewind [N | fork N]")
+			}
+			return textResult("  (._.) No earlier prompts to rewind to.")
+		}
+		return Result{HistoryAction: "rewind", Argument: args}
+	},
+	"diff":     cmdDiff,
+	"rollback": cmdRollback,
+	"curator": func(args, _ string, env *Env) Result {
+		if args == "" {
+			args = "status"
+		}
+		if env.Curator == nil {
+			return textResult("Use hermes curator " + args)
+		}
+		return Result{Output: env.Curator(args)}
+	},
+	"journey": func(args, _ string, env *Env) Result {
+		if env.Journey == nil {
+			return textResult("Use hermes journey " + args)
+		}
+		return Result{Output: env.Journey(args)}
+	},
+	"pause":       func(args, _ string, e *Env) Result { return textResult(estop.CommandAt(e.hermesHome(), args)) },
+	"help":        cmdHelp,
+	"quit":        cmdQuit,
+	"version":     cmdVersion,
+	"profile":     cmdProfile,
+	"whoami":      cmdWhoami,
+	"yolo":        cmdYolo,
+	"compress":    cmdCompress,
+	"title":       cmdTitle,
+	"tools":       cmdTools,
+	"toolsets":    cmdToolsets,
+	"model":       cmdModel,
+	"memory":      cmdMemory,
+	"skills":      cmdSkills,
+	"status":      cmdStatus,
+	"config":      cmdConfig,
+	"history":     cmdHistory,
+	"new":         cmdNew,
+	"clear":       cmdClear,
+	"resume":      cmdResume,
+	"context":     cmdContext,
+	"usage":       cmdUsage,
+	"verbose":     cmdVerbose,
+	"timestamps":  cmdTimestamps,
+	"footer":      cmdFooter,
+	"save":        cmdSave,
+	"retry":       cmdRetry,
+	"undo":        cmdUndo,
+	"stop":        cmdStop,
+	"agents":      cmdAgents,
+	"queue":       cmdQueue,
+	"steer":       cmdSteer,
+	"copy":        cmdCopy,
+	"insights":    cmdInsights,
+	"debug":       cmdDebug,
+	"approvals":   cmdApprovals,
+	"bg":          cmdBg,
+	"btw":         cmdBtw,
+	"reasoning":   cmdReasoning,
+	"backup":      cmdBackup,
+	"voice":       cmdVoice,
+	"plugins":     cmdPlugins,
+	"redraw":      cmdRedraw,
+	"statusbar":   cmdStatusbar,
+	"busy":        cmdBusy,
+	"autoprune":   cmdAutoprune,
+	"personality": cmdPersonality,
+	"fast":        cmdFast,
+	"skin":        cmdSkin,
+	"wake":        cmdWake,
+	"pet":         cmdPet,
+	"bundles":     cmdBundles,
+	"cron":        cmdCron,
+	"kanban":      cmdKanban,
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

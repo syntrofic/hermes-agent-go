@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/modelpicker"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
@@ -106,6 +107,14 @@ func Provision(req Request) (Result, error) {
 				"subscription logins not carried over (%s): the profile uses the default profile's; run `hermes -p %s auth add <provider>` to sign it in separately",
 				strings.Join(kept, ", "), req.Name))
 		}
+	}
+	if req.Model != "" && req.Provider != "" {
+		if err := modelpicker.WriteProfileModel(path, req.Provider, req.Model, hermesHome(), ""); err != nil {
+			res.ModelError = err.Error()
+		} else {
+			res.ModelSet = true
+		}
+	} else if req.MirrorCredentials {
 		step("model inherit", func() error {
 			res.Mirrored["model_inherited"] = inheritLaunchModel(path)
 			return nil
@@ -122,21 +131,11 @@ func Provision(req Request) (Result, error) {
 }
 
 func seedProfileSkills(profileDir string, quiet bool, problems *[]string) (map[string]any, error) {
-	// Official seed_profile_skills runs sync_skills under the profile's HERMES_HOME.
-	prev, had := os.LookupEnv("HERMES_HOME")
-	_ = os.Setenv("HERMES_HOME", profileDir)
-	defer func() {
-		if had {
-			_ = os.Setenv("HERMES_HOME", prev)
-		} else {
-			_ = os.Unsetenv("HERMES_HOME")
-		}
-	}()
 	var say func(string)
 	if !quiet {
 		say = func(line string) { fmt.Println(line) }
 	}
-	res := skills.SyncSkills(say)
+	res := skills.SyncSkillsAt(profileDir, say)
 	_ = problems
 	m := map[string]any{
 		"copied":          append([]string(nil), res.Copied...),

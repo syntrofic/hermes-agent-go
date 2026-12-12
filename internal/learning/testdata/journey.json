@@ -1,0 +1,159 @@
+{
+  "files": {
+    "skills/ops/alpha-task/SKILL.md": "---\nname: alpha-task\ndescription: First\ncategory: operations\nrelated_skills: [beta-task, absent]\n---\nAlpha\n",
+    "skills/web/beta-task/SKILL.md": "---\nname: beta-task\ndescription: Second\nmetadata:\n  hermes:\n    category: web\n    related_skills: alpha-task\n---\nBeta\n",
+    "skills/unused/SKILL.md": "---\nname: unused\ndescription: Third\n---\nUnused\n",
+    "skills/.archive/archived/SKILL.md": "---\nname: archived\n---\nArchived\n",
+    "skills/.usage.json": "{\"alpha-task\": {\"created_by\": \"agent\", \"use_count\": 3, \"last_used_at\": \"2026-03-03T08:00:00+08:00\"}, \"beta-task\": {\"created_by\": \"learn\", \"pinned\": true, \"created_at\": \"1772832000.5\"}, \"archived\": {\"use_count\": 4}}",
+    "memories/MEMORY.md": "﻿## First\r\nalpha-task\r\n§\r\nSecond beta task",
+    "memories/USER.md": "User preferences\n甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲end"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "alpha-task",
+        "label": "alpha-task",
+        "kind": "skill",
+        "timestamp": 1772496000,
+        "category": "operations",
+        "useCount": 3,
+        "state": "active",
+        "createdBy": "agent",
+        "pinned": false
+      },
+      {
+        "id": "beta-task",
+        "label": "beta-task",
+        "kind": "skill",
+        "timestamp": 1772832000,
+        "category": "web",
+        "useCount": 0,
+        "state": "active",
+        "createdBy": "learn",
+        "pinned": true
+      },
+      {
+        "id": "memory:memory:0:1fb81ae654eb",
+        "label": "First",
+        "kind": "memory",
+        "memorySource": "memory",
+        "timestamp": 1773187200,
+        "category": "memory",
+        "useCount": 0,
+        "state": "active",
+        "createdBy": "memory",
+        "pinned": false
+      },
+      {
+        "id": "memory:memory:1:aa636e6dc15d",
+        "label": "Second beta task",
+        "kind": "memory",
+        "memorySource": "memory",
+        "timestamp": 1773187201,
+        "category": "memory",
+        "useCount": 0,
+        "state": "active",
+        "createdBy": "memory",
+        "pinned": false
+      },
+      {
+        "id": "memory:profile:2:f99ea4925039",
+        "label": "User preferences",
+        "kind": "memory",
+        "memorySource": "profile",
+        "timestamp": 1773187200,
+        "category": "memory",
+        "useCount": 0,
+        "state": "active",
+        "createdBy": "memory",
+        "pinned": false
+      }
+    ],
+    "edges": [
+      {
+        "source": "alpha-task",
+        "target": "beta-task"
+      },
+      {
+        "source": "memory:memory:0:1fb81ae654eb",
+        "target": "alpha-task"
+      },
+      {
+        "source": "memory:memory:0:1fb81ae654eb",
+        "target": "beta-task"
+      },
+      {
+        "source": "memory:memory:1:aa636e6dc15d",
+        "target": "beta-task"
+      },
+      {
+        "source": "memory:memory:1:aa636e6dc15d",
+        "target": "alpha-task"
+      }
+    ],
+    "clusters": [
+      {
+        "category": "memory",
+        "count": 3
+      },
+      {
+        "category": "operations",
+        "count": 1
+      },
+      {
+        "category": "web",
+        "count": 1
+      }
+    ],
+    "memory": [
+      {
+        "source": "memory",
+        "timestamp": 1773187200,
+        "title": "First",
+        "body": "## First\nalpha-task",
+        "fingerprint": "1fb81ae654eb"
+      },
+      {
+        "source": "memory",
+        "timestamp": 1773187201,
+        "title": "Second beta task",
+        "body": "Second beta task",
+        "fingerprint": "aa636e6dc15d"
+      },
+      {
+        "source": "profile",
+        "timestamp": 1773187200,
+        "title": "User preferences",
+        "body": "User preferences\n甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲",
+        "fingerprint": "f99ea4925039"
+      }
+    ],
+    "stats": {
+      "nodes": 2,
+      "related_edges": 1,
+      "edges_per_node": 0.5,
+      "linked_nodes": 2,
+      "isolated_pct": 0.0,
+      "categories": 2,
+      "agent_created": 1,
+      "used": 1,
+      "top_categories": [
+        [
+          "operations",
+          1
+        ],
+        [
+          "web",
+          1
+        ]
+      ],
+      "memory_nodes": 3,
+      "memory_skill_edges": 4,
+      "learned_skills": 2
+    }
+  },
+  "frames": {
+    "1.0": "✦ Journey · learned skills & memories over time\n  ● skills (2)   ◆ memories (3)\n  ● operations (1)  ● web (1)\n\n   3 Mar │ 1━━━━━━━━━━━━━━━━━━━━━━                                              1\n   6 Mar │ 2━━━━━━━━━━━━━━━━━━━━━━                                              1\n  11 Mar │ 3◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆  0+3  ◀ now\n          trajectory ··············✦············✦········································✦\n  3 Mar 2026                                                                   11 Mar 2026\n  ◷ 11 Mar 2026   5/5 revealed · 100%\n\n  charted signals\n  1 ● alpha-task  operations · 3 Mar 2026 · x3\n  2 ● beta-task  web · 6 Mar 2026 · pinned\n  3 ◆ Second beta task  memory · 11 Mar 2026\n  2 learned skills · 3 memories · 1 skill links\n  4 memory↔skill links · busiest day 11 Mar · 3 learned\n",
+    "0.5": "✦ Journey · learned skills & memories over time\n  ● skills (2)   ◆ memories (3)\n  ● operations (1)  ● web (1)\n\n   3 Mar │ 1━━━━━━━━━━━━━━━━━━━━━━                                              1\n   6 Mar │ 2━━━━━━━━━━━━━━━━━━━━━━                                              1  ◀ now\n  \n          trajectory ··············✦············✦                                         \n  3 Mar 2026                                                                   11 Mar 2026\n  ◷ 7 Mar 2026   2/5 revealed · 50%\n\n  charted signals\n  1 ● alpha-task  operations · 3 Mar 2026 · x3\n  2 ● beta-task  web · 6 Mar 2026 · pinned\n  2 learned skills · 3 memories · 1 skill links\n  4 memory↔skill links · busiest day 11 Mar · 3 learned\n"
+  }
+}

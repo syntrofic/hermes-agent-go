@@ -1,0 +1,1505 @@
+[
+ {
+  "name": "bare_and_empty_home",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "usage: hermes egress [-h] {install,setup,start,stop,restart,reload,status,disable,config} ...\n\nManage iron-proxy, the optional TLS-intercepting egress firewall that swaps proxy tokens for real\nAPI credentials before outbound requests leave a sandbox. Disabled by default. See:\nhttps://hermes-agent.nousresearch.com/docs/user-guide/egress/iron-proxy\n\npositional arguments:\n  {install,setup,start,stop,restart,reload,status,disable,config}\n    install             Install the PM-pinned iron-proxy binary\n    setup               Interactive wizard: install + CA + mint tokens + write config\n    start               Start the managed iron-proxy\n    stop                Stop the managed iron-proxy\n    restart             Restart the managed iron-proxy (stop if running, then start)\n    reload              Hot-reload the running daemon's ruleset from proxy.yaml (management API —\n                        no restart, no dropped connections)\n    status              Show proxy state and mappings\n    disable             Turn off the proxy integration\n    config              Print the generated proxy.yaml path\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": null
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Enabled           no                                    \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy  \n  Binary version    iron-proxy 0.39.0-TESTONLY            \n  Config            (not generated)                       \n  CA cert           (not generated)                       \n  Tunnel port       9090                                  \n  Process           (stopped)                             \n  Listening         no                                    \n  Credential src    env                                   \n  Docker enforce    yes                                   \n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "config"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "(no config generated — run `hermes egress setup`)\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "disable"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "proxy.enabled was already false.\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "stop"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "iron-proxy was not running\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "proxy.enabled is false — run `hermes egress setup` first.\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "reload"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "✗ reload failed: iron-proxy is not running — nothing to reload.  Run `hermes egress start`.\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "restart"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "proxy.enabled is false — run `hermes egress setup` first.\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status",
+     "--show-tokens"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Enabled           no                                    \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy  \n  Binary version    iron-proxy 0.39.0-TESTONLY            \n  Config            (not generated)                       \n  CA cert           (not generated)                       \n  Tunnel port       9090                                  \n  Process           (stopped)                             \n  Listening         no                                    \n  Credential src    env                                   \n  Docker enforce    yes                                   \n",
+    "files": {
+     "config.yaml": null,
+     "proxy": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "setup_no_keys",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n  No known provider API keys found in env/Bitwarden.\n  Set at least one of these and rerun setup:\n    - DEEPSEEK_API_KEY\n    - GROQ_API_KEY\n    - MISTRAL_API_KEY\n    - NOUS_API_KEY\n    - OPENAI_API_KEY\n    - OPENROUTER_API_KEY\n    - TOGETHER_API_KEY\n    - XAI_API_KEY\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": [
+      "ca.crt",
+      "ca.key"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "setup_bad_port",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✗ --tunnel-port must be between 1 and 65534 (the plain-HTTP listener uses port+1).\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": [
+      "ca.crt",
+      "ca.key"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "65535"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✗ --tunnel-port must be between 1 and 65534 (the plain-HTTP listener uses port+1).\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": [
+      "ca.crt",
+      "ca.key"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "full_lifecycle",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy/audit.log"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Enabled           yes                                          \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy         \n  Binary version    iron-proxy 0.39.0-TESTONLY                   \n  Config            <HOME>/.hermes/proxy/proxy.yaml  \n  CA cert           <HOME>/.hermes/proxy/ca.crt      \n  Tunnel port       47911                                        \n  Process           (stopped)                                    \n  Listening         no                                           \n  Credential src    env                                          \n  Docker enforce    yes                                          \n\nToken mappings\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Real env          ┃ Upstream                          ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "config"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "<HOME>/.hermes/proxy/proxy.yaml\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ iron-proxy running  <SCRUB>  port=47911  listening\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ iron-proxy running  <SCRUB>  port=47911  listening\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Enabled           yes                                          \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy         \n  Binary version    iron-proxy 0.39.0-TESTONLY                   \n  Config            <HOME>/.hermes/proxy/proxy.yaml  \n  CA cert           <HOME>/.hermes/proxy/ca.crt      \n  Tunnel port       47911                                        \n  Process           <SCRUB>                                  \n  Listening         yes                                          \n  Credential src    env                                          \n  Docker enforce    yes                                          \n\nToken mappings\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Real env          ┃ Upstream                          ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status",
+     "--show-tokens"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Enabled           yes                                          \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy         \n  Binary version    iron-proxy 0.39.0-TESTONLY                   \n  Config            <HOME>/.hermes/proxy/proxy.yaml  \n  CA cert           <HOME>/.hermes/proxy/ca.crt      \n  Tunnel port       47911                                        \n  Process           <SCRUB>                                  \n  Listening         yes                                          \n  Credential src    env                                          \n  Docker enforce    yes                                          \n\nToken mappings\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ Real env          ┃ Upstream                          ┃ Proxy token                              ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ <SCRUB>  │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ <SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ <SCRUB>  │\n└───────────────────┴───────────────────────────────────┴──────────────────────────────────────────┘\n⚠  proxy tokens just printed in full — they may persist in your shell history.  Consider clearing it\nafter this command.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "reload"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ iron-proxy ruleset reloaded in-place (no restart, connections preserved)\nNote: new upstream secrets (rotated keys, new providers) still need `hermes egress restart` — the \ndaemon reads real credentials from its environment at spawn time.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "restart"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "stopped the running iron-proxy\n✓ iron-proxy running  <SCRUB>  port=47911  listening\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n  ✓ restarted iron-proxy with the new config (<SCRUB>, port=47911, listening)\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--no-restart"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n  ⚠ stopped the running iron-proxy; config or tokens changed.  Run hermes egress restart (or start) \nbefore launching new Docker sandboxes.\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ iron-proxy running  <SCRUB>  port=47911  listening\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--rotate-tokens",
+     "--restart"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n  backup: <HOME>/.hermes/proxy/mappings.json.<SCRUB>\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n  ✓ restarted iron-proxy with the new config (<SCRUB>, port=47911, listening)\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "disable"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ proxy.enabled set to false\n  iron-proxy is still running — stop it with hermes egress stop if you want it down too.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": false,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: false\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "disable"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "proxy.enabled was already false.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": false,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: false\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "stop"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ iron-proxy stopped\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": false,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: false\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "stop"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "iron-proxy was not running\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": false,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: false\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "proxy.enabled is false — run `hermes egress setup` first.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": false,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: false\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--rotate-tokens"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n  backup: <HOME>/.hermes/proxy/mappings.json.<SCRUB>\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "reload"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "✗ reload failed: iron-proxy is not running — nothing to reload.  Run `hermes egress start`.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy/audit.log": {
+      "text": "",
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "rotate_first_time",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911",
+     "--rotate-tokens"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\nNote: --rotate-tokens is a no-op on first-time setup (no existing tokens to rotate).\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "enabled_without_setup",
+  "files": {
+   "config.yaml": "proxy:\n  enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "✗ failed to start iron-proxy: iron-proxy config not found at \n<HOME>/.hermes/proxy/proxy.yaml. Run `hermes egress setup` first.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true
+       }
+      },
+      "raw": "proxy:\n  enabled: true\n",
+      "mode": "0o644"
+     },
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "config"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "(no config generated — run `hermes egress setup`)\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true
+       }
+      },
+      "raw": "proxy:\n  enabled: true\n",
+      "mode": "0o644"
+     },
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  Enabled           yes                                   \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy  \n  Binary version    iron-proxy 0.39.0-TESTONLY            \n  Config            (not generated)                       \n  CA cert           (not generated)                       \n  Tunnel port       9090                                  \n  Process           (stopped)                             \n  Listening         no                                    \n  Credential src    env                                   \n  Docker enforce    yes                                   \n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true
+       }
+      },
+      "raw": "proxy:\n  enabled: true\n",
+      "mode": "0o644"
+     },
+     "proxy": []
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "disable"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ proxy.enabled set to false\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": false
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: false\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "bitwarden_guards",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911",
+     "--from-bitwarden"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n  ✗ --from-bitwarden requested but secrets.bitwarden.enabled is false.\n  Run `hermes secrets bitwarden setup` first, or omit --from-bitwarden.\n",
+    "files": {
+     "config.yaml": null,
+     "proxy": [
+      "ca.crt",
+      "ca.key"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "bitwarden_start_refusals",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n",
+   "config.yaml": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\nKeeping credential_source=bitwarden from existing config. Pass --no-bitwarden to switch to env-based\ncredentials.\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden"
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "✗ Refusing to start: proxy.credential_source is 'bitwarden' but secrets.bitwarden is disabled or \nmissing.\n  Re-enable it (`secrets.bitwarden.enabled: true`), switch back to env credentials with `hermes \negress setup --no-bitwarden`, or set `proxy.allow_env_fallback: true` to opt into the host-env \nfallback.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden"
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--no-bitwarden"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\nSwitched credential_source from bitwarden to env.\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "env"
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: env\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "stop"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "iron-proxy was not running\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "env"
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: env\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "bitwarden_enabled_missing_token",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n",
+   "config.yaml": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\nsecrets:\n  bitwarden:\n    enabled: true\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "✗ Refusing to start: credential_source=bitwarden but BWS_ACCESS_TOKEN is not set in the environment.\n  Either export the access token, or run `hermes egress setup --no-bitwarden` to switch back to \nenv-based credentials.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden"
+       },
+       "secrets": {
+        "bitwarden": {
+         "enabled": true
+        }
+       }
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\nsecrets:\n  bitwarden:\n    enabled: true\n",
+      "mode": "0o644"
+     },
+     "proxy": null
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911",
+     "--from-bitwarden"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n  ✗ --from-bitwarden requested but BWS_ACCESS_TOKEN is not set in the environment.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden"
+       },
+       "secrets": {
+        "bitwarden": {
+         "enabled": true
+        }
+       }
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\nsecrets:\n  bitwarden:\n    enabled: true\n",
+      "mode": "0o644"
+     },
+     "proxy": [
+      "ca.crt",
+      "ca.key"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {
+     "BWS_ACCESS_TOKEN": "TESTONLY-bws"
+    },
+    "exit": 1,
+    "stdout": "✗ Refusing to start: credential_source=bitwarden but secrets.bitwarden.project_id is empty.\n  Run `hermes secrets bitwarden setup` to configure the project, or switch back via `hermes egress \nsetup --no-bitwarden`.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden"
+       },
+       "secrets": {
+        "bitwarden": {
+         "enabled": true
+        }
+       }
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\nsecrets:\n  bitwarden:\n    enabled: true\n",
+      "mode": "0o644"
+     },
+     "proxy": [
+      "ca.crt",
+      "ca.key"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "bitwarden_env_fallback",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n",
+   "config.yaml": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n  allow_env_fallback: true\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\nKeeping credential_source=bitwarden from existing config. Pass --no-bitwarden to switch to env-based\ncredentials.\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden",
+        "allow_env_fallback": true
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n  allow_env_fallback: true\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "start"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "⚠ credential_source=bitwarden but secrets.bitwarden is disabled or missing — falling back to \nhost-env secrets (allow_env_fallback=true).  Rotated Bitwarden keys will NOT propagate.\n✓ iron-proxy running  <SCRUB>  port=47911  listening\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden",
+        "allow_env_fallback": true
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n  allow_env_fallback: true\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "iron-proxy.log",
+      "iron-proxy.nonce",
+      "iron-proxy.pid",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "stop"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "✓ iron-proxy stopped\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911,
+        "credential_source": "bitwarden",
+        "allow_env_fallback": true
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n  allow_env_fallback: true\n_config_version: 56\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "iron-proxy.log",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "uncovered_providers",
+  "files": {
+   ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pid[= ]\\d+",
+   "\\.\\.\\.[0-9a-f]{4}",
+   "[a-z]+-[0-9a-f]{16,}…?",
+   "rotated-\\d{8}T\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml",
+   "proxy"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "egress",
+     "setup",
+     "--tunnel-port",
+     "47911"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+     "GOOGLE_APPLICATION_CREDENTIALS": "/nonexistent/TESTONLY.json"
+    },
+    "exit": 0,
+    "stdout": "╭───────────────────────────────────────────────────────────────────╮\n│ iron-proxy setup                                                  │\n│                                                                   │\n│ Routes outbound sandbox traffic through a local TLS-intercepting  │\n│ proxy so prompt-injected agents never see real provider API keys. │\n│                                                                   │\n│ Project: https://github.com/ironsh/iron-proxy  (Apache-2.0)       │\n╰───────────────────────────────────────────────────────────────────╯\n\nStep 1  Install the iron-proxy binary\n  ✓ /tmp/hermes-par10-fakebin/iron-proxy  iron-proxy 0.39.0-TESTONLY\n\nStep 2  Generate a CA cert\n  ✓ <HOME>/.hermes/proxy/ca.crt\n\nStep 3  Mint proxy tokens for known providers\n\n  ⚠  Detected provider env vars that the proxy does not yet cover:\n    - AWS_ACCESS_KEY_ID\n    - GOOGLE_APPLICATION_CREDENTIALS\n  These providers use request signing or SDK-minted OAuth (SigV4, service-account files) and will \nhold real credentials inside the sandbox.  Egress isolation is INCOMPLETE for these.\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Provider env      ┃ Upstream hosts                    ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nStep 4  Write config and persist mappings\n  ✓ config:   <HOME>/.hermes/proxy/proxy.yaml\n  ✓ mappings: <HOME>/.hermes/proxy/mappings.json\n  ✓ audit log: <HOME>/.hermes/proxy/audit.log (reserved — not written by iron-proxy \nv0.39; per-request records land in iron-proxy.log)\n\n✓ iron-proxy is configured.  Sandboxes will route outbound traffic through it.\n  Start:   hermes egress start\n  Restart: hermes egress restart  (after any re-setup)\n  Reload:  hermes egress reload   (apply ruleset edits in-place, no restart)\n  Status:  hermes egress status\n  Stop:    hermes egress stop\n  Disable: hermes egress disable\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "egress",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+     "GOOGLE_APPLICATION_CREDENTIALS": "/nonexistent/TESTONLY.json"
+    },
+    "exit": 0,
+    "stdout": "  Enabled           yes                                          \n  Binary            /tmp/hermes-par10-fakebin/iron-proxy         \n  Binary version    iron-proxy 0.39.0-TESTONLY                   \n  Config            <HOME>/.hermes/proxy/proxy.yaml  \n  CA cert           <HOME>/.hermes/proxy/ca.crt      \n  Tunnel port       47911                                        \n  Process           (stopped)                                    \n  Listening         no                                           \n  Credential src    env                                          \n  Docker enforce    yes                                          \n\nToken mappings\n┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓\n┃ Real env          ┃ Upstream                          ┃ Proxy token ┃\n┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩\n│ OPENAI_API_KEY    │ api.openai.com                    │ open<SCRUB> │\n│ ANTHROPIC_API_KEY │ api.anthropic.com                 │ anth<SCRUB> │\n│ GEMINI_API_KEY    │ generativelanguage.googleapis.com │ gemi<SCRUB> │\n└───────────────────┴───────────────────────────────────┴─────────────┘\n\nUncovered providers (real credentials still visible inside the sandbox):\n  - AWS_ACCESS_KEY_ID\n  - GOOGLE_APPLICATION_CREDENTIALS\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "proxy": {
+        "enabled": true,
+        "tunnel_port": 47911
+       },
+       "_config_version": 56
+      },
+      "raw": "proxy:\n  enabled: true\n  tunnel_port: 47911\n_config_version: 56\n\n# ── Security ──────────────────────────────────────────────────────────\n# Secret redaction is ON by default — strings that look like API keys,\n# tokens, and passwords are masked in tool output, logs, and chat\n# responses before the model or user ever sees them. Set redact_secrets\n# to false to disable (e.g. when developing the redactor itself).\n#\n# security:\n#   redact_secrets: true\n\n# ── Fallback Model ────────────────────────────────────────────────────\n# Automatic provider failover when primary is unavailable.\n# Uncomment and configure to enable. Triggers on rate limits (429),\n# overload (529), service errors (503), or connection failures.\n#\n# Supported providers:\n#   openrouter   (OPENROUTER_API_KEY)  — routes to any model\n#   openai-codex (OAuth — hermes auth) — OpenAI Codex\n#   nous         (OAuth — hermes auth) — Nous Portal\n#   zai          (ZAI_API_KEY)         — Z.AI / GLM\n#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot\n#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)\n#   minimax      (MINIMAX_API_KEY)     — MiniMax\n#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)\n#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)\n#\n# For custom OpenAI-compatible endpoints, add base_url and key_env.\n#\n# fallback_model:\n#   provider: openrouter\n#   model: anthropic/claude-sonnet-4\n",
+      "mode": "0o600"
+     },
+     "proxy": [
+      "audit.log",
+      "ca.crt",
+      "ca.key",
+      "management.token",
+      "mappings.json",
+      "proxy.yaml"
+     ]
+    }
+   }
+  ]
+ }
+]

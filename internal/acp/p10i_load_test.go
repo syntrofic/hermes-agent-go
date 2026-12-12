@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/syntrofic/hermes-agent-go/internal/gitprobe"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
 
@@ -230,7 +231,7 @@ func initLocalGit(t *testing.T, dir string) {
 		t.Helper()
 		cmd := exec.Command("git", args...)
 		cmd.Dir = dir
-		cmd.Env = append(isolatedGitEnv(),
+		cmd.Env = append(gitprobe.IsolatedEnv(),
 			"GIT_AUTHOR_NAME=P10i Fixture",
 			"GIT_AUTHOR_EMAIL=p10i@test.invalid",
 			"GIT_COMMITTER_NAME=P10i Fixture",

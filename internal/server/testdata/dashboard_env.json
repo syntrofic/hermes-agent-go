@@ -1,0 +1,235 @@
+{
+  "seed": "TESTONLY_HERMES=TESTONLY-previous\nTESTONLY_SECOND=short\n",
+  "config": "model: {api_key: TESTONLY-previous}\nauxiliary:\n  vision: {api_key: TESTONLY-previous}\n  helper: {api_key: TESTONLY-different}\nproviders:\n  local: {api: https://host.invalid/v1, api_key: TESTONLY-previous}\ncustom_providers:\n  - name: alternate\n    api_key: TESTONLY-previous\n",
+  "cases": [
+    {
+      "method": "GET",
+      "body": {
+        "key": "TESTONLY_HERMES"
+      },
+      "status": 200,
+      "response": {
+        "is_set": true,
+        "redacted_value": "«redacted:TEST...ious»",
+        "description": "",
+        "url": null,
+        "category": "custom",
+        "is_password": true,
+        "tools": [],
+        "advanced": false,
+        "channel_managed": false,
+        "provider": "",
+        "provider_label": "",
+        "provider_profiles": [],
+        "provider_primary": false,
+        "custom": true
+      }
+    },
+    {
+      "method": "GET",
+      "body": {
+        "key": "TESTONLY_SECOND"
+      },
+      "status": 200,
+      "response": {
+        "is_set": true,
+        "redacted_value": "«redacted:***»",
+        "description": "",
+        "url": null,
+        "category": "custom",
+        "is_password": true,
+        "tools": [],
+        "advanced": false,
+        "channel_managed": false,
+        "provider": "",
+        "provider_label": "",
+        "provider_profiles": [],
+        "provider_primary": false,
+        "custom": true
+      }
+    },
+    {
+      "method": "POST",
+      "body": {
+        "key": "TESTONLY_HERMES"
+      },
+      "status": 200,
+      "response": {
+        "key": "TESTONLY_HERMES",
+        "value": "TESTONLY-previous"
+      }
+    },
+    {
+      "method": "POST",
+      "body": {
+        "key": "TESTONLY_MISSING"
+      },
+      "status": 404,
+      "response": {
+        "detail": "TESTONLY_MISSING not found in .env"
+      }
+    },
+    {
+      "method": "PUT",
+      "body": {
+        "key": "TESTONLY_HERMES",
+        "value": "***"
+      },
+      "status": 400,
+      "response": {
+        "detail": "Refusing to save a redacted credential preview; re-enter the full secret to replace it."
+      }
+    },
+    {
+      "method": "PUT",
+      "body": {
+        "key": "TESTONLY_HERMES",
+        "value": "«redacted:***»"
+      },
+      "status": 400,
+      "response": {
+        "detail": "Refusing to save a redacted credential preview; re-enter the full secret to replace it."
+      }
+    },
+    {
+      "method": "PUT",
+      "body": {
+        "key": "TESTONLY_HERMES",
+        "value": "TEST...ONLY"
+      },
+      "status": 400,
+      "response": {
+        "detail": "Refusing to save a redacted credential preview; re-enter the full secret to replace it."
+      }
+    },
+    {
+      "method": "PUT",
+      "body": {
+        "key": "TESTONLY_HERMES",
+        "value": "TESTONLY-replacement"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "key": "TESTONLY_HERMES",
+        "config_updates": [
+          "model.api_key",
+          "auxiliary.vision.api_key",
+          "custom_providers.0.api_key",
+          "providers.local.api_key"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "body": {
+        "key": "TESTONLY_HERMES"
+      },
+      "status": 200,
+      "response": {
+        "is_set": true,
+        "redacted_value": "«redacted:TEST...ment»",
+        "description": "",
+        "url": null,
+        "category": "custom",
+        "is_password": true,
+        "tools": [],
+        "advanced": false,
+        "channel_managed": false,
+        "provider": "",
+        "provider_label": "",
+        "provider_profiles": [],
+        "provider_primary": false,
+        "custom": true
+      }
+    },
+    {
+      "method": "DELETE",
+      "body": {
+        "key": "TESTONLY_HERMES"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "key": "TESTONLY_HERMES",
+        "removed": true,
+        "pool_pruned": [],
+        "providers": [],
+        "config_scrubbed": [
+          "model.api_key",
+          "auxiliary.vision.api_key",
+          "custom_providers.0.api_key",
+          "providers.local.api_key"
+        ],
+        "found": true
+      }
+    },
+    {
+      "method": "DELETE",
+      "body": {
+        "key": "TESTONLY_HERMES"
+      },
+      "status": 404,
+      "response": {
+        "detail": "TESTONLY_HERMES not found in .env"
+      }
+    },
+    {
+      "method": "PUT",
+      "body": {
+        "key": "TESTONLY_HERMES",
+        "value": "TESTONLY-new"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "key": "TESTONLY_HERMES",
+        "config_updates": []
+      }
+    },
+    {
+      "method": "POST",
+      "body": {
+        "key": "TESTONLY_HERMES"
+      },
+      "status": 200,
+      "response": {
+        "key": "TESTONLY_HERMES",
+        "value": "TESTONLY-new"
+      }
+    },
+    {
+      "method": "PUT",
+      "body": {
+        "key": "OPENAI_API_KEY",
+        "value": "TESTONLY-api-value"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "key": "OPENAI_API_KEY",
+        "config_updates": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "body": {
+        "key": "OPENAI_API_KEY"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "key": "OPENAI_API_KEY",
+        "removed": true,
+        "pool_pruned": [
+          "openai-api"
+        ],
+        "providers": [
+          "openai-api"
+        ],
+        "config_scrubbed": [],
+        "found": true
+      }
+    }
+  ]
+}

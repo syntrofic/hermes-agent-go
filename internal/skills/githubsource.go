@@ -22,17 +22,26 @@ func githubAPIBase() string {
 }
 
 func githubAuthToken() string {
-	tok := strings.TrimSpace(os.Getenv("GITHUB_TOKEN"))
+	return githubTokenFrom(os.Getenv)
+}
+
+func githubTokenFrom(getenv func(string) string) string {
+	tok := strings.TrimSpace(getenv("GITHUB_TOKEN"))
 	if tok == "" {
-		tok = strings.TrimSpace(os.Getenv("GH_TOKEN"))
+		tok = strings.TrimSpace(getenv("GH_TOKEN"))
 	}
 	return tok
 }
 
-func githubAuthHeaders() http.Header {
+func githubAuthHeaders() http.Header { return (GitHubSource{}).authHeaders() }
+func (g GitHubSource) authHeaders() http.Header {
+	getenv := g.Getenv
+	if getenv == nil {
+		getenv = os.Getenv
+	}
 	h := http.Header{}
 	h.Set("Accept", "application/vnd.github.v3+json")
-	if tok := githubAuthToken(); tok != "" {
+	if tok := githubTokenFrom(getenv); tok != "" {
 		h.Set("Authorization", "token "+tok)
 	}
 	return h
@@ -40,6 +49,8 @@ func githubAuthHeaders() http.Header {
 
 // GitHubSource fetches skills via the GitHub Contents / Trees API (official skills_hub_github).
 type GitHubSource struct {
+	// Getenv pins credentials to the selected dashboard profile.
+	Getenv    func(string) string
 	treeCache map[string]*githubTree
 }
 
@@ -66,13 +77,26 @@ func (g GitHubSource) Claims(identifier string) bool {
 	if strings.HasPrefix(id, "official/") || strings.HasPrefix(id, "well-known:") {
 		return false
 	}
-	parts := strings.Split(id, "/")
-	return len(parts) >= 3
+	_, _, ok := splitRepoID(id)
+	return ok
 }
 
 func splitRepoID(identifier string) (repo, skillPath string, ok bool) {
 	parts := strings.SplitN(strings.TrimSpace(identifier), "/", 3)
-	if len(parts) < 3 || parts[0] == "" || parts[1] == "" {
+	if len(parts) < 3 || parts[0] == "official" {
+		return "", "", false
+	}
+	for _, part := range parts[:2] {
+		if part == "" || part == "." || part == ".." {
+			return "", "", false
+		}
+		for _, r := range part {
+			if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '.' || r == '-' || r == '_') {
+				return "", "", false
+			}
+		}
+	}
+	if _, err := NormalizeBundlePath(parts[2], "GitHub skill", true); err != nil {
 		return "", "", false
 	}
 	return parts[0] + "/" + parts[1], parts[2], true
@@ -211,7 +235,7 @@ func (g *GitHubSource) getRepoTree(repo string) *githubTree {
 		return t
 	}
 	g.treeCache[repo] = nil
-	repoData, err := githubGETJSON(githubAPIBase() + "/repos/" + repo)
+	repoData, err := g.githubGETJSON(githubAPIBase() + "/repos/" + repo)
 	if err != nil || repoData == nil {
 		return nil
 	}
@@ -219,7 +243,7 @@ func (g *GitHubSource) getRepoTree(repo string) *githubTree {
 	if branch == "" {
 		branch = "main"
 	}
-	treeData, err := githubGETJSON(githubAPIBase() + "/repos/" + repo + "/git/trees/" + url.PathEscape(branch) + "?recursive=1")
+	treeData, err := g.githubGETJSON(githubAPIBase() + "/repos/" + repo + "/git/trees/" + url.PathEscape(branch) + "?recursive=1")
 	if err != nil || treeData == nil {
 		return nil
 	}
@@ -254,10 +278,10 @@ func (g *GitHubSource) fetchFileText(repo, path, ref string) string {
 	if err != nil {
 		return ""
 	}
-	h := githubAuthHeaders()
+	h := g.authHeaders()
 	h.Set("Accept", "application/vnd.github.v3.raw")
 	req.Header = h
-	cl := &http.Client{Timeout: 30 * time.Second}
+	cl := &http.Client{Timeout: 30 * time.Second, CheckRedirect: blockCrossOriginGitHub}
 	resp, err := cl.Do(req)
 	if err != nil {
 		return ""
@@ -285,13 +309,13 @@ func pathEscapeGitHub(p string) string {
 	return strings.Join(parts, "/")
 }
 
-func githubGETJSON(rawURL string) (map[string]any, error) {
+func (g *GitHubSource) githubGETJSON(rawURL string) (map[string]any, error) {
 	req, err := http.NewRequest(http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, err
 	}
-	req.Header = githubAuthHeaders()
-	cl := &http.Client{Timeout: 30 * time.Second}
+	req.Header = g.authHeaders()
+	cl := &http.Client{Timeout: 30 * time.Second, CheckRedirect: blockCrossOriginGitHub}
 	resp, err := cl.Do(req)
 	if err != nil {
 		return nil, err
@@ -305,4 +329,11 @@ func githubGETJSON(rawURL string) (map[string]any, error) {
 		return nil, err
 	}
 	return out, nil
+}
+
+func blockCrossOriginGitHub(next *http.Request, via []*http.Request) error {
+	if len(via) >= 10 || next.URL.Scheme != via[0].URL.Scheme || !strings.EqualFold(next.URL.Host, via[0].URL.Host) {
+		return fmt.Errorf("unsafe GitHub API redirect")
+	}
+	return nil
 }

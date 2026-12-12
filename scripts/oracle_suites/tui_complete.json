@@ -1,0 +1,18 @@
+{"cases": [
+ {"name": "path_empty_and_prefix",
+  "setup": [
+    "mkdir -p \"<TMP>/w/assets/nested\"",
+    "printf x > \"<TMP>/w/alpha.txt\"",
+    "printf y > \"<TMP>/w/apple.md\"",
+    "printf z > \"<TMP>/w/beta.txt\""
+  ],
+  "requests": [
+    {"method": "complete.path", "params": {"word": ""}},
+    {"method": "complete.path", "params": {"word": "a", "cwd": "<TMP>/w"}},
+    {"method": "complete.path", "params": {"word": "al", "cwd": "<TMP>/w"}},
+    {"method": "complete.path", "params": {"word": "assets/", "cwd": "<TMP>/w"}},
+    {"method": "complete.path", "params": {"word": "nope", "cwd": "<TMP>/w"}},
+    {"method": "complete.path", "params": {"word": "a", "extra": 1}},
+    {"method": "complete.slash", "params": {"text": ""}}
+  ]}
+]}

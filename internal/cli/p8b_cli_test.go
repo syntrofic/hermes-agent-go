@@ -89,36 +89,6 @@ func TestAgentStatusCLITypographyAndRedaction(t *testing.T) {
 	}
 }
 
-func TestGatewayLifecycleCommandsStayExit70(t *testing.T) {
-	gatewayHome(t)
-	for _, args := range [][]string{
-		{"gateway"},
-		{"gateway", "run"},
-		{"gateway", "start"},
-		{"gateway", "stop"},
-		{"gateway", "restart"},
-		{"gateway", "install"},
-		{"gateway", "uninstall"},
-		{"gateway", "setup"},
-		{"gateway", "ensure"},
-		{"gateway", "attach"},
-		{"gateway", "tickets", "--probe"},
-		{"gateway", "tickets", "--serve"},
-		{"gateway", "enroll"},
-		{"gateway", "migrate"},
-		{"status", "--deep"},
-		{"gateway", "status", "--deep"},
-	} {
-		code, so, se := run(args...)
-		if code != 70 || !strings.Contains(se, "not implemented yet") {
-			t.Fatalf("%v: exit %d stderr=%q stdout=%q", args, code, se, so)
-		}
-		if strings.Contains(so, "listening") || strings.Contains(se, "listening") {
-			t.Fatalf("%v appeared to start a listener", args)
-		}
-	}
-}
-
 func TestGatewayTicketsBareIsArgparseError(t *testing.T) {
 	gatewayHome(t)
 	code, so, se := run("gateway", "tickets")

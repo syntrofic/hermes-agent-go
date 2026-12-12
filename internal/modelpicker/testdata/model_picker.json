@@ -1,0 +1,1953 @@
+[
+  {
+    "config": {},
+    "env": {},
+    "options": {
+      "providers": [],
+      "model": "",
+      "provider": ""
+    },
+    "explicit": {
+      "providers": [],
+      "model": "",
+      "provider": ""
+    },
+    "info": {
+      "model": "",
+      "provider": "",
+      "auto_context_length": 0,
+      "config_context_length": 0,
+      "effective_context_length": 0,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "",
+        "model": ""
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "config": {
+      "model": {
+        "provider": "openai-api",
+        "default": "gpt-4o",
+        "context_length": 4444
+      }
+    },
+    "env": {},
+    "options": {
+      "providers": [],
+      "model": "gpt-4o",
+      "provider": "openai-api"
+    },
+    "explicit": {
+      "providers": [
+        {
+          "slug": "openai-api",
+          "name": "OpenAI API",
+          "is_current": true,
+          "is_user_defined": false,
+          "models": [
+            "gpt-4o"
+          ],
+          "total_models": 1,
+          "source": "configured-current",
+          "authenticated": false,
+          "auth_type": "api_key",
+          "key_env": "OPENAI_API_KEY",
+          "warning": "Configured provider missing usable credentials; paste OPENAI_API_KEY to reactivate. Showing the saved model only.",
+          "capabilities": {
+            "gpt-4o": {
+              "fast": true,
+              "reasoning": true
+            }
+          },
+          "featured_models": []
+        }
+      ],
+      "model": "gpt-4o",
+      "provider": "openai-api"
+    },
+    "info": {
+      "model": "gpt-4o",
+      "provider": "openai-api",
+      "auto_context_length": 128000,
+      "config_context_length": 4444,
+      "effective_context_length": 4444,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "openai-api",
+        "model": "gpt-4o"
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "config": {
+      "model": {
+        "provider": "anthropic",
+        "default": "claude-sonnet-4-5"
+      }
+    },
+    "env": {
+      "ANTHROPIC_API_KEY": "TESTONLY-anthropic-key-1234567890"
+    },
+    "options": {
+      "providers": [
+        {
+          "slug": "anthropic",
+          "name": "anthropic",
+          "is_current": true,
+          "is_user_defined": false,
+          "models": [
+            "claude-sonnet-4-5",
+            "claude-fable-5-2",
+            "claude-fable-5-1",
+            "claude-fable-5",
+            "claude-opus-5-5",
+            "claude-opus-5",
+            "claude-sonnet-5-5",
+            "claude-sonnet-5",
+            "claude-haiku-5-5",
+            "claude-opus-4-8",
+            "claude-opus-4-7",
+            "claude-opus-4-6",
+            "claude-sonnet-4-6",
+            "claude-opus-4-5-20251101",
+            "claude-sonnet-4-5-20250929",
+            "claude-opus-4-20250514",
+            "claude-sonnet-4-20250514",
+            "claude-haiku-4-5-20251001"
+          ],
+          "total_models": 18,
+          "source": "hermes",
+          "authenticated": true,
+          "capabilities": {
+            "claude-sonnet-4-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-fable-5-2": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-fable-5-1": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-fable-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-5-5": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-opus-5": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-sonnet-5-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-haiku-5-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-8": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-opus-4-7": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-6": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-4-6": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-5-20251101": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-4-5-20250929": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-20250514": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-4-20250514": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-haiku-4-5-20251001": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": []
+        }
+      ],
+      "model": "claude-sonnet-4-5",
+      "provider": "anthropic"
+    },
+    "explicit": {
+      "providers": [
+        {
+          "slug": "anthropic",
+          "name": "anthropic",
+          "is_current": true,
+          "is_user_defined": false,
+          "models": [
+            "claude-sonnet-4-5",
+            "claude-fable-5-2",
+            "claude-fable-5-1",
+            "claude-fable-5",
+            "claude-opus-5-5",
+            "claude-opus-5",
+            "claude-sonnet-5-5",
+            "claude-sonnet-5",
+            "claude-haiku-5-5",
+            "claude-opus-4-8",
+            "claude-opus-4-7",
+            "claude-opus-4-6",
+            "claude-sonnet-4-6",
+            "claude-opus-4-5-20251101",
+            "claude-sonnet-4-5-20250929",
+            "claude-opus-4-20250514",
+            "claude-sonnet-4-20250514",
+            "claude-haiku-4-5-20251001"
+          ],
+          "total_models": 18,
+          "source": "hermes",
+          "authenticated": true,
+          "capabilities": {
+            "claude-sonnet-4-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-fable-5-2": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-fable-5-1": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-fable-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-5-5": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-opus-5": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-sonnet-5-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-haiku-5-5": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-8": {
+              "fast": true,
+              "reasoning": true
+            },
+            "claude-opus-4-7": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-6": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-4-6": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-5-20251101": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-4-5-20250929": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-opus-4-20250514": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-sonnet-4-20250514": {
+              "fast": false,
+              "reasoning": true
+            },
+            "claude-haiku-4-5-20251001": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": []
+        }
+      ],
+      "model": "claude-sonnet-4-5",
+      "provider": "anthropic"
+    },
+    "info": {
+      "model": "claude-sonnet-4-5",
+      "provider": "anthropic",
+      "auto_context_length": 200000,
+      "config_context_length": 0,
+      "effective_context_length": 200000,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5"
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "config": {
+      "model": {
+        "provider": "openai-api",
+        "default": "gpt-4o"
+      }
+    },
+    "env": {
+      "OPENAI_API_KEY": "TESTONLY-openai-key-1234567890"
+    },
+    "options": {
+      "providers": [
+        {
+          "slug": "openai-api",
+          "name": "openai-api",
+          "is_current": true,
+          "is_user_defined": false,
+          "models": [
+            "gpt-6.2-sol",
+            "gpt-6.2-astra",
+            "gpt-6.1-sol",
+            "gpt-6.1-sol-pro",
+            "gpt-6-sol",
+            "gpt-6-sol-pro",
+            "gpt-6-luna",
+            "gpt-6-luna-pro",
+            "gpt-5.6-sol",
+            "gpt-5.6-sol-pro",
+            "gpt-5.6-terra",
+            "gpt-5.6-terra-pro",
+            "gpt-5.6-luna",
+            "gpt-5.6-luna-pro",
+            "gpt-5.5",
+            "gpt-5.5-pro",
+            "gpt-5.4",
+            "gpt-5.4-mini",
+            "gpt-5.4-nano",
+            "gpt-5-mini",
+            "gpt-5.3-codex",
+            "gpt-4.1",
+            "gpt-4o",
+            "gpt-4o-mini"
+          ],
+          "total_models": 24,
+          "source": "hermes",
+          "authenticated": true,
+          "capabilities": {
+            "gpt-6.2-sol": {
+              "fast": true,
+              "reasoning": true,
+              "ultrafast": true
+            },
+            "gpt-6.2-astra": {
+              "fast": true,
+              "reasoning": true,
+              "ultrafast": true
+            },
+            "gpt-6.1-sol": {
+              "fast": true,
+              "reasoning": true,
+              "ultrafast": true
+            },
+            "gpt-6.1-sol-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-sol": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-sol-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-luna": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-luna-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-sol": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-sol-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-terra": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-terra-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-luna": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-luna-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.5": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.5-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.4": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.4-mini": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.4-nano": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5-mini": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.3-codex": {
+              "fast": false,
+              "reasoning": true
+            },
+            "gpt-4.1": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-4o": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-4o-mini": {
+              "fast": true,
+              "reasoning": true
+            }
+          },
+          "featured_models": []
+        }
+      ],
+      "model": "gpt-4o",
+      "provider": "openai-api"
+    },
+    "explicit": {
+      "providers": [
+        {
+          "slug": "openai-api",
+          "name": "openai-api",
+          "is_current": true,
+          "is_user_defined": false,
+          "models": [
+            "gpt-6.2-sol",
+            "gpt-6.2-astra",
+            "gpt-6.1-sol",
+            "gpt-6.1-sol-pro",
+            "gpt-6-sol",
+            "gpt-6-sol-pro",
+            "gpt-6-luna",
+            "gpt-6-luna-pro",
+            "gpt-5.6-sol",
+            "gpt-5.6-sol-pro",
+            "gpt-5.6-terra",
+            "gpt-5.6-terra-pro",
+            "gpt-5.6-luna",
+            "gpt-5.6-luna-pro",
+            "gpt-5.5",
+            "gpt-5.5-pro",
+            "gpt-5.4",
+            "gpt-5.4-mini",
+            "gpt-5.4-nano",
+            "gpt-5-mini",
+            "gpt-5.3-codex",
+            "gpt-4.1",
+            "gpt-4o",
+            "gpt-4o-mini"
+          ],
+          "total_models": 24,
+          "source": "hermes",
+          "authenticated": true,
+          "capabilities": {
+            "gpt-6.2-sol": {
+              "fast": true,
+              "reasoning": true,
+              "ultrafast": true
+            },
+            "gpt-6.2-astra": {
+              "fast": true,
+              "reasoning": true,
+              "ultrafast": true
+            },
+            "gpt-6.1-sol": {
+              "fast": true,
+              "reasoning": true,
+              "ultrafast": true
+            },
+            "gpt-6.1-sol-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-sol": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-sol-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-luna": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-6-luna-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-sol": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-sol-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-terra": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-terra-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-luna": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.6-luna-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.5": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.5-pro": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.4": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.4-mini": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.4-nano": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5-mini": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-5.3-codex": {
+              "fast": false,
+              "reasoning": true
+            },
+            "gpt-4.1": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-4o": {
+              "fast": true,
+              "reasoning": true
+            },
+            "gpt-4o-mini": {
+              "fast": true,
+              "reasoning": true
+            }
+          },
+          "featured_models": []
+        }
+      ],
+      "model": "gpt-4o",
+      "provider": "openai-api"
+    },
+    "info": {
+      "model": "gpt-4o",
+      "provider": "openai-api",
+      "auto_context_length": 128000,
+      "config_context_length": 0,
+      "effective_context_length": 128000,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "openai-api",
+        "model": "gpt-4o"
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "config": {
+      "model": {
+        "provider": "custom:lab-box",
+        "default": "unit-b",
+        "base_url": "https://unit.invalid/v1"
+      },
+      "custom_providers": [
+        {
+          "name": "Lab Box",
+          "base_url": "https://unit.invalid/v1",
+          "models": [
+            "unit-a",
+            "unit-b"
+          ]
+        }
+      ]
+    },
+    "env": {},
+    "options": {
+      "providers": [
+        {
+          "slug": "custom:lab-box",
+          "name": "Lab Box",
+          "is_current": true,
+          "is_user_defined": true,
+          "models": [
+            "unit-a",
+            "unit-b"
+          ],
+          "total_models": 2,
+          "source": "user-config",
+          "api_url": "https://unit.invalid/v1",
+          "native_catalog_empty": false,
+          "authenticated": true,
+          "capabilities": {
+            "unit-a": {
+              "fast": false,
+              "reasoning": true
+            },
+            "unit-b": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": [],
+          "aliases": [
+            "custom:custom:lab-box",
+            "custom:lab-box",
+            "lab box",
+            "lab-box"
+          ]
+        }
+      ],
+      "model": "unit-b",
+      "provider": "custom:lab-box"
+    },
+    "explicit": {
+      "providers": [
+        {
+          "slug": "custom:lab-box",
+          "name": "Lab Box",
+          "is_current": true,
+          "is_user_defined": true,
+          "models": [
+            "unit-a",
+            "unit-b"
+          ],
+          "total_models": 2,
+          "source": "user-config",
+          "api_url": "https://unit.invalid/v1",
+          "native_catalog_empty": false,
+          "authenticated": true,
+          "capabilities": {
+            "unit-a": {
+              "fast": false,
+              "reasoning": true
+            },
+            "unit-b": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": [],
+          "aliases": [
+            "custom:custom:lab-box",
+            "custom:lab-box",
+            "lab box",
+            "lab-box"
+          ]
+        }
+      ],
+      "model": "unit-b",
+      "provider": "custom:lab-box"
+    },
+    "info": {
+      "model": "unit-b",
+      "provider": "custom:lab-box",
+      "auto_context_length": 256000,
+      "config_context_length": 0,
+      "effective_context_length": 256000,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "custom:lab-box",
+        "model": "unit-b"
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "config": {
+      "model": {
+        "provider": "custom",
+        "default": "sample",
+        "base_url": "http://127.0.0.1:1/v1"
+      },
+      "auxiliary": {
+        "vision": {
+          "provider": "openai-api",
+          "model": "other",
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    "env": {},
+    "options": {
+      "providers": [
+        {
+          "slug": "custom",
+          "name": "Custom endpoint",
+          "is_current": true,
+          "is_user_defined": true,
+          "models": [
+            "sample"
+          ],
+          "total_models": 1,
+          "source": "model-config",
+          "api_url": "http://127.0.0.1:1/v1",
+          "native_catalog_empty": false,
+          "authenticated": true,
+          "capabilities": {
+            "sample": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": [],
+          "aliases": [
+            "custom",
+            "custom endpoint",
+            "custom-endpoint",
+            "custom:custom",
+            "custom:custom-endpoint"
+          ]
+        }
+      ],
+      "model": "sample",
+      "provider": "custom"
+    },
+    "explicit": {
+      "providers": [
+        {
+          "slug": "custom",
+          "name": "Custom endpoint",
+          "is_current": true,
+          "is_user_defined": true,
+          "models": [
+            "sample"
+          ],
+          "total_models": 1,
+          "source": "model-config",
+          "api_url": "http://127.0.0.1:1/v1",
+          "native_catalog_empty": false,
+          "authenticated": true,
+          "capabilities": {
+            "sample": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": [],
+          "aliases": [
+            "custom",
+            "custom endpoint",
+            "custom-endpoint",
+            "custom:custom",
+            "custom:custom-endpoint"
+          ]
+        }
+      ],
+      "model": "sample",
+      "provider": "custom"
+    },
+    "info": {
+      "model": "sample",
+      "provider": "custom",
+      "auto_context_length": 256000,
+      "config_context_length": 0,
+      "effective_context_length": 256000,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "openai-api",
+          "model": "other",
+          "base_url": "",
+          "reasoning_effort": "high",
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "custom",
+        "model": "sample"
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  },
+  {
+    "config": {
+      "providers": {
+        "private": {
+          "base_url": "https://fixture.invalid/v1",
+          "models": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    },
+    "env": {},
+    "options": {
+      "providers": [
+        {
+          "slug": "private",
+          "name": "private",
+          "is_current": false,
+          "is_user_defined": true,
+          "models": [
+            "a",
+            "b"
+          ],
+          "total_models": 2,
+          "source": "user-config",
+          "api_url": "https://fixture.invalid/v1",
+          "native_catalog_empty": false,
+          "authenticated": true,
+          "capabilities": {
+            "a": {
+              "fast": false,
+              "reasoning": true
+            },
+            "b": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": [],
+          "aliases": [
+            "custom:private",
+            "private"
+          ]
+        }
+      ],
+      "model": "",
+      "provider": ""
+    },
+    "explicit": {
+      "providers": [
+        {
+          "slug": "private",
+          "name": "private",
+          "is_current": false,
+          "is_user_defined": true,
+          "models": [
+            "a",
+            "b"
+          ],
+          "total_models": 2,
+          "source": "user-config",
+          "api_url": "https://fixture.invalid/v1",
+          "native_catalog_empty": false,
+          "authenticated": true,
+          "capabilities": {
+            "a": {
+              "fast": false,
+              "reasoning": true
+            },
+            "b": {
+              "fast": false,
+              "reasoning": true
+            }
+          },
+          "featured_models": [],
+          "aliases": [
+            "custom:private",
+            "private"
+          ]
+        }
+      ],
+      "model": "",
+      "provider": ""
+    },
+    "info": {
+      "model": "",
+      "provider": "",
+      "auto_context_length": 0,
+      "config_context_length": 0,
+      "effective_context_length": 0,
+      "capabilities": {}
+    },
+    "auxiliary": {
+      "tasks": [
+        {
+          "task": "vision",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "compression",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "approval",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "mcp",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "title_generation",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "review",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "voice_chat",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": "none",
+          "local_endpoint": false
+        },
+        {
+          "task": "triage_specifier",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "kanban_decomposer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "profile_describer",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        },
+        {
+          "task": "curator",
+          "provider": "auto",
+          "model": "",
+          "base_url": "",
+          "reasoning_effort": null,
+          "local_endpoint": false
+        }
+      ],
+      "main": {
+        "provider": "",
+        "model": ""
+      }
+    },
+    "moa": {
+      "default_preset": "default",
+      "active_preset": "",
+      "presets": {
+        "default": {
+          "enabled": true,
+          "reference_models": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.1-sol",
+              "enabled": true
+            },
+            {
+              "provider": "openrouter",
+              "model": "deepseek/deepseek-v4-pro",
+              "enabled": true
+            }
+          ],
+          "aggregator": {
+            "provider": "openrouter",
+            "model": "anthropic/claude-opus-4.8"
+          },
+          "reference_temperature": null,
+          "aggregator_temperature": null,
+          "reference_timeout": null,
+          "degraded_reference_policy": "loud",
+          "fanout": "user_turn"
+        }
+      },
+      "reference_models": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "enabled": true
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4-pro",
+          "enabled": true
+        }
+      ],
+      "aggregator": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-opus-4.8"
+      },
+      "reference_temperature": null,
+      "aggregator_temperature": null,
+      "reference_timeout": null,
+      "degraded_reference_policy": "loud",
+      "fanout": "user_turn",
+      "enabled": true,
+      "privacy_filter": ""
+    }
+  }
+]

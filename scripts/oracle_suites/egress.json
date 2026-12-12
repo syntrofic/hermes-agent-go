@@ -1,0 +1,523 @@
+{
+ "cases": [
+  {
+   "name": "bare_and_empty_home",
+   "files": {},
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "config"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "disable"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "stop"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "reload"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "restart"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "status",
+      "--show-tokens"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "setup_no_keys",
+   "files": {},
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "setup_bad_port",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+   },
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "0"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "65535"
+     ]
+    }
+   ],
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ]
+  },
+  {
+   "name": "full_lifecycle",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy/audit.log"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "config"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "status",
+      "--show-tokens"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "reload"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "restart"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--no-restart"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--rotate-tokens",
+      "--restart"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "disable"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "disable"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "stop"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "stop"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--rotate-tokens"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "reload"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rotate_first_time",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911",
+      "--rotate-tokens"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "enabled_without_setup",
+   "files": {
+    "config.yaml": "proxy:\n  enabled: true\n"
+   },
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "config"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "disable"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bitwarden_guards",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911",
+      "--from-bitwarden"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bitwarden_start_refusals",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n",
+    "config.yaml": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--no-bitwarden"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "stop"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bitwarden_enabled_missing_token",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n",
+    "config.yaml": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\nsecrets:\n  bitwarden:\n    enabled: true\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911",
+      "--from-bitwarden"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ],
+     "env": {
+      "BWS_ACCESS_TOKEN": "TESTONLY-bws"
+     }
+    }
+   ]
+  },
+  {
+   "name": "bitwarden_env_fallback",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n",
+    "config.yaml": "proxy:\n  enabled: true\n  tunnel_port: 47911\n  credential_source: bitwarden\n  allow_env_fallback: true\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "start"
+     ]
+    },
+    {
+     "argv": [
+      "egress",
+      "stop"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "uncovered_providers",
+   "files": {
+    ".env": "OPENAI_API_KEY=TESTONLY-openai-0000000000000000\nANTHROPIC_API_KEY=TESTONLY-anthropic-000000000000\nGOOGLE_API_KEY=TESTONLY-google-00000000000000\n"
+   },
+   "scrub": [
+    "pid[= ]\\d+",
+    "\\.\\.\\.[0-9a-f]{4}",
+    "[a-z]+-[0-9a-f]{16,}\u2026?",
+    "rotated-\\d{8}T\\d{6}"
+   ],
+   "watch": [
+    "config.yaml",
+    "proxy"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "egress",
+      "setup",
+      "--tunnel-port",
+      "47911"
+     ],
+     "env": {
+      "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+      "GOOGLE_APPLICATION_CREDENTIALS": "/nonexistent/TESTONLY.json"
+     }
+    },
+    {
+     "argv": [
+      "egress",
+      "status"
+     ],
+     "env": {
+      "AWS_ACCESS_KEY_ID": "TESTONLY-aws",
+      "GOOGLE_APPLICATION_CREDENTIALS": "/nonexistent/TESTONLY.json"
+     }
+    }
+   ]
+  }
+ ]
+}

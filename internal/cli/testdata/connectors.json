@@ -1,0 +1,457 @@
+{
+  "accounts": [
+    {
+      "connectionId": "mail/work",
+      "connector": "gmail",
+      "alias": "work",
+      "label": "alpha@example.invalid",
+      "status": "active"
+    },
+    {
+      "connectionId": "mail-personal",
+      "connector": "gmail",
+      "alias": null,
+      "label": "beta@example.invalid",
+      "status": "revoked"
+    },
+    {
+      "connectionId": "mail-old",
+      "connector": "gmail",
+      "alias": null,
+      "label": "old@example.invalid",
+      "status": "inactive",
+      "disabled": true
+    },
+    {
+      "connectionId": "repo",
+      "connector": "github",
+      "alias": "office",
+      "label": "dev",
+      "status": "active"
+    }
+  ],
+  "catalog": [
+    {
+      "connector": "googlecalendar",
+      "connected": false
+    },
+    {
+      "connector": "gmail",
+      "connected": true
+    }
+  ],
+  "cases": [
+    {
+      "argv": [
+        "connectors"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "gmail           connected\ngooglecalendar  not connected\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "ls"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "gmail           connected\ngooglecalendar  not connected\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "list"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "gmail           connected\ngooglecalendar  not connected\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "accounts"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "github  office                          active\ngmail   beta@example.invalid (unnamed)  revoked\ngmail   work                            active\n1 retired (use --all to list)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "accounts",
+        "GMAIL",
+        "--all"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "gmail  beta@example.invalid (unnamed)  revoked\ngmail  old@example.invalid (unnamed)   inactive (retired)\ngmail  work                            active\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "accounts",
+        "slack"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "You have no slack account.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "github",
+        "--reconnect"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [],
+      "stdout": "github account office is connected. Nothing to repair; pass --force to sign in again.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "github",
+        "--reconnect",
+        "--force"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "reconnect",
+          "github",
+          "repo"
+        ]
+      ],
+      "stdout": "GitHub account office is connected. Rename it anytime: hermes connectors rename github office --to <new-name>\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "gmail",
+        "--reconnect"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "You have more than one gmail account. Pass --alias to pick one. Its accounts are: beta@example.invalid, work.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "gmail",
+        "--reconnect",
+        "--alias",
+        "beta@example.invalid"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "reconnect",
+          "gmail",
+          "mail-personal"
+        ]
+      ],
+      "stdout": "Gmail account beta@example.invalid is connected. Rename it anytime: hermes connectors rename gmail beta@example.invalid --to <new-name>\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "gmail",
+        "--reconnect",
+        "--alias",
+        "old@example.invalid"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "No gmail account is called 'old@example.invalid'. Its accounts are: beta@example.invalid, work.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "gmail",
+        "--alias",
+        "work"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "connect",
+          "gmail",
+          "work"
+        ]
+      ],
+      "stdout": "Gmail account work is connected. Rename it anytime: hermes connectors rename gmail work --to <new-name>\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "googlecalendar"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "connect",
+          "googlecalendar",
+          ""
+        ]
+      ],
+      "stdout": "Google Calendar is connected.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "gmail",
+        "--alias",
+        "Bad Name"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Invalid name 'Bad Name'. Use 1 to 32 lowercase letters, digits or hyphens, starting with a letter or digit.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "disconnect",
+        "gmail"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "You have more than one gmail account. Pass --alias to pick one. Its accounts are: beta@example.invalid, work.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "disconnect",
+        "github"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Refusing to remove an account without confirmation. Pass --yes to confirm.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "disconnect",
+        "github",
+        "--yes"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "delete",
+          "repo"
+        ]
+      ],
+      "stdout": "Removed github account office.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "disconnect",
+        "gmail",
+        "--alias",
+        "old@example.invalid",
+        "-y"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "delete",
+          "mail-old"
+        ]
+      ],
+      "stdout": "Removed gmail account old@example.invalid.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "disconnect",
+        "gmail",
+        "--alias",
+        "nowhere",
+        "--yes"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "No gmail account is called 'nowhere'. Its accounts are: beta@example.invalid, old@example.invalid, work.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "rename",
+        "gmail",
+        "work",
+        "--to",
+        "home"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "rename",
+          "mail/work",
+          "home"
+        ]
+      ],
+      "stdout": "Renamed gmail account work to home.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "rename",
+        "gmail",
+        "beta@example.invalid",
+        "--to",
+        "personal"
+      ],
+      "enabled": true,
+      "status": 0,
+      "calls": [
+        [
+          "rename",
+          "mail-personal",
+          "personal"
+        ]
+      ],
+      "stdout": "Renamed gmail account beta@example.invalid to personal.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "connectors",
+        "rename",
+        "gmail",
+        "wrong",
+        "--to",
+        "spare"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "No gmail account is called 'wrong'. Its accounts are: beta@example.invalid, old@example.invalid, work.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "rename",
+        "gmail",
+        "work",
+        "--to",
+        "Bad Name"
+      ],
+      "enabled": true,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Invalid name 'Bad Name'. Use 1 to 32 lowercase letters, digits or hyphens, starting with a letter or digit.\n"
+    },
+    {
+      "argv": [
+        "connectors"
+      ],
+      "enabled": false,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Connectors are not available. Run `hermes auth upgrade` to sign in.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "accounts"
+      ],
+      "enabled": false,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Connectors are not available. Run `hermes auth upgrade` to sign in.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "connect",
+        "gmail"
+      ],
+      "enabled": false,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Connectors are not available. Run `hermes auth upgrade` to sign in.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "disconnect",
+        "github",
+        "--yes"
+      ],
+      "enabled": false,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Connectors are not available. Run `hermes auth upgrade` to sign in.\n"
+    },
+    {
+      "argv": [
+        "connectors",
+        "rename",
+        "gmail",
+        "work",
+        "--to",
+        "new"
+      ],
+      "enabled": false,
+      "status": 1,
+      "calls": [],
+      "stdout": "",
+      "stderr": "Connectors are not available. Run `hermes auth upgrade` to sign in.\n"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "model.options",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "providers": [],
+        "model": "z-ai/glm-5.3",
+        "provider": ""
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "model.save_key",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "error": {
+        "code": 4001,
+        "message": "slug and api_key are required"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "model.save_key",
+      "params": {
+        "slug": "missing",
+        "api_key": "TESTONLY-unknown"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "error": {
+        "code": 4002,
+        "message": "unknown provider: missing"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "model.save_key",
+      "params": {
+        "slug": "nous",
+        "api_key": "TESTONLY-ignored"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "error": {
+        "code": 4003,
+        "message": "Nous Portal uses oauth_device_code auth — run `hermes model` to configure"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "model.disconnect",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "error": {
+        "code": 4001,
+        "message": "slug is required"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "model.disconnect",
+      "params": {
+        "slug": "missing"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "error": {
+        "code": 4005,
+        "message": "no credentials found for missing"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "model.save_key",
+      "params": {
+        "slug": "openai-api",
+        "api_key": "TESTONLY-unit-key-123456789"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "result": {
+        "provider": {
+          "slug": "openai-api",
+          "name": "openai-api",
+          "is_current": false,
+          "is_user_defined": false,
+          "models": [
+            "gpt-6.2-sol",
+            "gpt-6.2-astra",
+            "gpt-6.1-sol",
+            "gpt-6.1-sol-pro",
+            "gpt-6-sol",
+            "gpt-6-sol-pro",
+            "gpt-6-luna",
+            "gpt-6-luna-pro",
+            "gpt-5.6-sol",
+            "gpt-5.6-sol-pro",
+            "gpt-5.6-terra",
+            "gpt-5.6-terra-pro",
+            "gpt-5.6-luna",
+            "gpt-5.6-luna-pro",
+            "gpt-5.5",
+            "gpt-5.5-pro",
+            "gpt-5.4",
+            "gpt-5.4-mini",
+            "gpt-5.4-nano",
+            "gpt-5-mini",
+            "gpt-5.3-codex",
+            "gpt-4.1",
+            "gpt-4o",
+            "gpt-4o-mini"
+          ],
+          "total_models": 24,
+          "source": "hermes",
+          "authenticated": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "model.options",
+      "params": {
+        "explicit_only": true
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "result": {
+        "providers": [
+          {
+            "slug": "openai-api",
+            "name": "openai-api",
+            "is_current": false,
+            "is_user_defined": false,
+            "models": [
+              "gpt-6.2-sol",
+              "gpt-6.2-astra",
+              "gpt-6.1-sol",
+              "gpt-6.1-sol-pro",
+              "gpt-6-sol",
+              "gpt-6-sol-pro",
+              "gpt-6-luna",
+              "gpt-6-luna-pro",
+              "gpt-5.6-sol",
+              "gpt-5.6-sol-pro",
+              "gpt-5.6-terra",
+              "gpt-5.6-terra-pro",
+              "gpt-5.6-luna",
+              "gpt-5.6-luna-pro",
+              "gpt-5.5",
+              "gpt-5.5-pro",
+              "gpt-5.4",
+              "gpt-5.4-mini",
+              "gpt-5.4-nano",
+              "gpt-5-mini",
+              "gpt-5.3-codex",
+              "gpt-4.1",
+              "gpt-4o",
+              "gpt-4o-mini"
+            ],
+            "total_models": 24,
+            "source": "hermes",
+            "authenticated": true,
+            "capabilities": {
+              "gpt-6.2-sol": {
+                "fast": true,
+                "reasoning": true,
+                "ultrafast": true
+              },
+              "gpt-6.2-astra": {
+                "fast": true,
+                "reasoning": true,
+                "ultrafast": true
+              },
+              "gpt-6.1-sol": {
+                "fast": true,
+                "reasoning": true,
+                "ultrafast": true
+              },
+              "gpt-6.1-sol-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-6-sol": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-6-sol-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-6-luna": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-6-luna-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.6-sol": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.6-sol-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.6-terra": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.6-terra-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.6-luna": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.6-luna-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.5": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.5-pro": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.4": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.4-mini": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.4-nano": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5-mini": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-5.3-codex": {
+                "fast": false,
+                "reasoning": true
+              },
+              "gpt-4.1": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-4o": {
+                "fast": true,
+                "reasoning": true
+              },
+              "gpt-4o-mini": {
+                "fast": true,
+                "reasoning": true
+              }
+            },
+            "featured_models": []
+          }
+        ],
+        "model": "z-ai/glm-5.3",
+        "provider": ""
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "model.disconnect",
+      "params": {
+        "slug": "openai-api"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "result": {
+        "slug": "openai-api",
+        "name": "OpenAI API",
+        "disconnected": true
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "model.disconnect",
+      "params": {
+        "slug": "openai-api"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "error": {
+        "code": 4005,
+        "message": "no credentials found for openai-api"
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "model.options",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "result": {
+        "providers": [],
+        "model": "z-ai/glm-5.3",
+        "provider": ""
+      }
+    }
+  }
+]

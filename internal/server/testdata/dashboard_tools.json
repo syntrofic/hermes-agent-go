@@ -1,0 +1,2520 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets",
+    "status": 200,
+    "out": [
+      {
+        "name": "web",
+        "label": "Web Search & Scraping",
+        "description": "web_search, web_extract",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "web_extract",
+          "web_search"
+        ]
+      },
+      {
+        "name": "browser",
+        "label": "Browser Automation",
+        "description": "navigate, click, type, scroll",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "browser_cdp",
+          "browser_dialog",
+          "browser_exec",
+          "browser_vault"
+        ]
+      },
+      {
+        "name": "terminal",
+        "label": "Terminal & Processes",
+        "description": "terminal, process",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "process_manage",
+          "terminal"
+        ]
+      },
+      {
+        "name": "file",
+        "label": "File Operations",
+        "description": "read, write, patch, search",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "patch",
+          "read_file",
+          "search_files",
+          "write_file"
+        ]
+      },
+      {
+        "name": "code_execution",
+        "label": "Code Execution",
+        "description": "execute_code",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "execute_code"
+        ]
+      },
+      {
+        "name": "vision",
+        "label": "Vision / Image Analysis",
+        "description": "vision_analyze",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": false,
+        "tools": [
+          "vision_analyze"
+        ]
+      },
+      {
+        "name": "video",
+        "label": "Video Analysis",
+        "description": "video_analyze (requires video-capable model)",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "video_analyze"
+        ]
+      },
+      {
+        "name": "image_gen",
+        "label": "Image Generation",
+        "description": "image_generate",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "image_generate"
+        ]
+      },
+      {
+        "name": "video_gen",
+        "label": "Video Generation",
+        "description": "video_generate (text/image/reference)",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "video_generate",
+          "xai_video_edit",
+          "xai_video_extend"
+        ]
+      },
+      {
+        "name": "x_search",
+        "label": "X (Twitter) Search",
+        "description": "x_search (requires xAI OAuth or XAI_API_KEY)",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "x_search"
+        ]
+      },
+      {
+        "name": "tts",
+        "label": "Text-to-Speech",
+        "description": "text_to_speech",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "text_to_speech"
+        ]
+      },
+      {
+        "name": "stt",
+        "label": "Speech-to-Text",
+        "description": "voice transcription (gateway voice messages + voice mode)",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": []
+      },
+      {
+        "name": "skills",
+        "label": "Skills",
+        "description": "list, view, manage",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "skill_manage",
+          "skill_view",
+          "skills_list"
+        ]
+      },
+      {
+        "name": "todo",
+        "label": "Task Planning",
+        "description": "todo_list",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "todo_list"
+        ]
+      },
+      {
+        "name": "kanban",
+        "label": "Kanban",
+        "description": "opt-in task board tools for this platform",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "kanban_attach",
+          "kanban_attach_url",
+          "kanban_attachments",
+          "kanban_block",
+          "kanban_comment",
+          "kanban_complete",
+          "kanban_create",
+          "kanban_heartbeat",
+          "kanban_link",
+          "kanban_list",
+          "kanban_request_changes",
+          "kanban_request_review",
+          "kanban_show",
+          "kanban_unblock"
+        ]
+      },
+      {
+        "name": "memory",
+        "label": "Memory",
+        "description": "persistent memory across sessions",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "memory"
+        ]
+      },
+      {
+        "name": "context_engine",
+        "label": "Context Engine",
+        "description": "runtime tools from the active context engine",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": []
+      },
+      {
+        "name": "session_search",
+        "label": "Session Search",
+        "description": "search past conversations",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "session_search"
+        ]
+      },
+      {
+        "name": "connections",
+        "label": "Connections",
+        "description": "remote connector tools and account authorization",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "manage_connections"
+        ]
+      },
+      {
+        "name": "clarify",
+        "label": "Clarifying Questions",
+        "description": "clarify",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "clarify"
+        ]
+      },
+      {
+        "name": "delegation",
+        "label": "Task Delegation",
+        "description": "delegate_task",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "delegate_task"
+        ]
+      },
+      {
+        "name": "cronjob",
+        "label": "Cron Jobs",
+        "description": "create/list/update/pause/resume/run, with optional attached skills",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "cronjob_manage"
+        ]
+      },
+      {
+        "name": "discord",
+        "label": "Discord (read/participate)",
+        "description": "fetch messages, search members, create thread",
+        "platform": "discord",
+        "platform_label": "Discord",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "discord"
+        ]
+      },
+      {
+        "name": "discord_admin",
+        "label": "Discord Server Admin",
+        "description": "list channels/roles, pin, assign roles",
+        "platform": "discord",
+        "platform_label": "Discord",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "discord_admin"
+        ]
+      },
+      {
+        "name": "computer_use",
+        "label": "Computer Use (macOS/Windows/Linux)",
+        "description": "background desktop control via cua-driver",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": true,
+        "available": true,
+        "configured": true,
+        "tools": [
+          "computer_use"
+        ]
+      },
+      {
+        "name": "a2a",
+        "label": "A2A",
+        "description": "A2A (Agent-to-Agent) protocol v1.0 support for Hermes Agent — both directions of the open Linux Foundation standard for inter-agent communication.\nOUTBOUND (client tools): a2a_discover, a2a_call, a2a_list, a2a_history, and a2a_orchestrate let the agent fetch another agent's Agent Card and send it tasks over JSON-RPC — works with any A2A-compliant peer (Hermes, LangChain, CrewAI, Google ADK, OpenClaw, ...).\nINBOUND (platform adapter): exposes Hermes as an A2A-discoverable agent. An Agent Card is served at /.well-known/agent-card.json (v1.0 canonical path; legacy agent.json also answers) and incoming tasks are routed into the agent's live gateway session like any other platform — so the agent that replies is the same one talking to its user, with full memory and context, not a throwaway clone.\nSecurity is on by default: no bearer token configured => localhost-only bind. Inbound task text passes through prompt-injection filters; outbound text is scrubbed of credential-shaped strings; every exchange is audit-logged and persisted to disk outside the context-compaction pipeline so conversations survive compaction and restarts.\nPure stdlib transport (http.server + urllib) — no a2a-sdk dependency required.\n",
+        "platform": "cli",
+        "platform_label": "CLI",
+        "enabled": false,
+        "available": false,
+        "configured": true,
+        "tools": [
+          "a2a_call",
+          "a2a_discover",
+          "a2a_history",
+          "a2a_list",
+          "a2a_orchestrate"
+        ]
+      }
+    ],
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/web/config",
+    "status": 200,
+    "out": {
+      "name": "web",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed web search and extract billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "web",
+          "is_active": false,
+          "status": "needs_auth",
+          "web_backend": "firecrawl",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Firecrawl Self-Hosted",
+          "badge": "free · self-hosted",
+          "tag": "Run your own Firecrawl instance (Docker)",
+          "env_vars": [
+            {
+              "key": "FIRECRAWL_API_URL",
+              "prompt": "Your Firecrawl instance URL (e.g., http://localhost:3002)",
+              "url": null,
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "firecrawl",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Brave Search (Free)",
+          "badge": "free",
+          "tag": "Free-tier API key — 2k queries/mo, search only.",
+          "env_vars": [
+            {
+              "key": "BRAVE_SEARCH_API_KEY",
+              "prompt": "Brave Search API key (free tier)",
+              "url": "https://brave.com/search/api/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "brave-free",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "DuckDuckGo (ddgs)",
+          "badge": "free · no key · search only",
+          "tag": "Search via the ddgs Python package — no API key (pair with any extract provider)",
+          "env_vars": [],
+          "post_setup": "ddgs",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup",
+          "web_backend": "ddgs",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "Exa · Free (keyless)",
+          "badge": "free · no key",
+          "tag": "Semantic + neural web search with content extraction on Exa's anonymous free tier. Rate-limited under burst load.",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": true,
+          "status": "ready",
+          "web_backend": "exa",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Exa · Paid (API key)",
+          "badge": "paid",
+          "tag": "Semantic + neural web search with content extraction via the Exa SDK. Unthrottled, guaranteed service.",
+          "env_vars": [
+            {
+              "key": "EXA_API_KEY",
+              "prompt": "Exa API key",
+              "url": "https://exa.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "exa",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Firecrawl",
+          "badge": "keyless/paid · optional gateway",
+          "tag": "Full search + extract; supports keyless cloud, direct API, and Nous tool-gateway routing.",
+          "env_vars": [
+            {
+              "key": "FIRECRAWL_API_KEY",
+              "prompt": "Firecrawl API key (optional; blank = keyless cloud or self-hosted)",
+              "url": "https://docs.firecrawl.dev/introduction",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "firecrawl",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Keenable · Free (keyless)",
+          "badge": "free · no key",
+          "tag": "Independent web index for AI apps — fast search + page fetch on Keenable's anonymous free tier.",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "ready",
+          "web_backend": "keenable",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Keenable · Paid (API key)",
+          "badge": "paid",
+          "tag": "Independent web index for AI apps. Keyed access with higher limits and guaranteed service.",
+          "env_vars": [
+            {
+              "key": "KEENABLE_API_KEY",
+              "prompt": "Keenable API key",
+              "url": "https://keenable.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "keenable",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "OpenAI Native Web Search (Codex Responses)",
+          "badge": "native",
+          "tag": "Search runs on the provider side (needs the Codex Responses transport + an openai-codex login); search only, extraction still uses another backend",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth",
+          "web_backend": "openai-native",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "Parallel · Free (keyless)",
+          "badge": "free · no key",
+          "tag": "Objective-tuned search + page extraction on Parallel's anonymous free tier. Rate-limited under burst load.",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "ready",
+          "web_backend": "parallel",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Parallel · Paid (API key)",
+          "badge": "paid",
+          "tag": "Objective-tuned search + parallel page extraction via the Parallel SDK. Unthrottled, guaranteed service.",
+          "env_vars": [
+            {
+              "key": "PARALLEL_API_KEY",
+              "prompt": "Parallel API key",
+              "url": "https://parallel.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "parallel",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Perplexity",
+          "badge": "paid",
+          "tag": "Perplexity Search API — ranked, date-stamped web results plus query-relevant page snippets for extract.",
+          "env_vars": [
+            {
+              "key": "PERPLEXITY_API_KEY",
+              "prompt": "Perplexity API key",
+              "url": "https://www.perplexity.ai/account/api",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "perplexity",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "SearXNG",
+          "badge": "free · self-hosted",
+          "tag": "Free, privacy-respecting metasearch. Point SEARXNG_URL at your instance.",
+          "env_vars": [
+            {
+              "key": "SEARXNG_URL",
+              "prompt": "SearXNG instance URL (e.g. http://localhost:8080)",
+              "url": "https://searx.space/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "searxng",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "Tavily",
+          "badge": "free · key optional",
+          "tag": "Search + extract. Opt-in keyless; set TAVILY_API_KEY for higher limits.",
+          "env_vars": [
+            {
+              "key": "TAVILY_API_KEY",
+              "prompt": "Tavily API key (optional — keyless works when Tavily is selected)",
+              "url": "https://app.tavily.com/home",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "tavily",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "xAI Web Search (Grok)",
+          "badge": "paid",
+          "tag": "Agentic web search via Grok's web_search tool — uses xAI Grok OAuth or XAI_API_KEY.",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth",
+          "web_backend": "xai",
+          "capabilities": [
+            "search"
+          ]
+        }
+      ],
+      "active_provider": "Exa · Free (keyless)",
+      "active_search_backend": "exa",
+      "active_extract_backend": "exa",
+      "search_via_nous": false,
+      "extract_via_nous": false
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/tts/config",
+    "status": 200,
+    "out": {
+      "name": "tts",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Microsoft Edge TTS",
+          "badge": "★ recommended · free",
+          "tag": "Good quality, no API key needed",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": true,
+          "status": "ready",
+          "tts_provider": "edge"
+        },
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed OpenAI TTS billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "tts",
+          "is_active": false,
+          "status": "needs_auth",
+          "tts_provider": "openai"
+        },
+        {
+          "name": "OpenAI TTS",
+          "badge": "paid",
+          "tag": "High quality voices",
+          "env_vars": [
+            {
+              "key": "VOICE_TOOLS_OPENAI_KEY",
+              "prompt": "OpenAI API key",
+              "url": "https://platform.openai.com/api-keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "openai"
+        },
+        {
+          "name": "xAI TTS",
+          "badge": "",
+          "tag": "Grok voices — uses xAI Grok OAuth or XAI_API_KEY",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth",
+          "tts_provider": "xai"
+        },
+        {
+          "name": "ElevenLabs",
+          "badge": "paid",
+          "tag": "Most natural voices",
+          "env_vars": [
+            {
+              "key": "ELEVENLABS_API_KEY",
+              "prompt": "ElevenLabs API key",
+              "url": "https://elevenlabs.io/app/settings/api-keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "elevenlabs"
+        },
+        {
+          "name": "Mistral (Voxtral TTS)",
+          "badge": "paid",
+          "tag": "Multilingual, native Opus",
+          "env_vars": [
+            {
+              "key": "MISTRAL_API_KEY",
+              "prompt": "Mistral API key",
+              "url": "https://console.mistral.ai/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "mistral"
+        },
+        {
+          "name": "Google Gemini TTS",
+          "badge": "preview",
+          "tag": "30 prebuilt voices, controllable via prompts",
+          "env_vars": [
+            {
+              "key": "GEMINI_API_KEY",
+              "prompt": "Gemini API key",
+              "url": "https://aistudio.google.com/app/apikey",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "gemini"
+        },
+        {
+          "name": "KittenTTS",
+          "badge": "local · free",
+          "tag": "Lightweight local ONNX TTS (~25MB), no API key",
+          "env_vars": [],
+          "post_setup": "kittentts",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup",
+          "tts_provider": "kittentts"
+        },
+        {
+          "name": "Piper",
+          "badge": "local · free",
+          "tag": "Local neural TTS, 44 languages (voices ~20-90MB)",
+          "env_vars": [],
+          "post_setup": "piper",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup",
+          "tts_provider": "piper"
+        },
+        {
+          "name": "DeepInfra TTS",
+          "badge": "paid",
+          "tag": "Chatterbox, Qwen3-TTS, … — live catalog from api.deepinfra.com",
+          "env_vars": [
+            {
+              "key": "DEEPINFRA_API_KEY",
+              "prompt": "DeepInfra API key",
+              "url": "https://deepinfra.com/dash/api_keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "deepinfra"
+        }
+      ],
+      "active_provider": "Microsoft Edge TTS"
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/stt/config",
+    "status": 200,
+    "out": {
+      "name": "stt",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Local Whisper",
+          "badge": "★ recommended · free",
+          "tag": "faster-whisper on-device, no API key",
+          "env_vars": [],
+          "post_setup": "faster_whisper",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": true,
+          "status": "needs_setup"
+        },
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed OpenAI transcription billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "stt",
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "OpenAI",
+          "badge": "paid",
+          "tag": "whisper-1, gpt-4o-transcribe, gpt-transcribe",
+          "env_vars": [
+            {
+              "key": "VOICE_TOOLS_OPENAI_KEY",
+              "prompt": "OpenAI API key",
+              "url": "https://platform.openai.com/api-keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "Groq",
+          "badge": "free tier",
+          "tag": "whisper-large-v3-turbo, whisper-large-v3 — very fast",
+          "env_vars": [
+            {
+              "key": "GROQ_API_KEY",
+              "prompt": "Groq API key",
+              "url": "https://console.groq.com/keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "xAI",
+          "badge": "",
+          "tag": "Grok Voice Transcribe — uses xAI Grok OAuth or XAI_API_KEY",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "ElevenLabs Scribe",
+          "badge": "paid",
+          "tag": "scribe_v2 — diarization + audio-event tagging",
+          "env_vars": [
+            {
+              "key": "ELEVENLABS_API_KEY",
+              "prompt": "ElevenLabs API key",
+              "url": "https://elevenlabs.io/app/settings/api-keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "Mistral Voxtral",
+          "badge": "paid",
+          "tag": "voxtral-mini-latest — multilingual",
+          "env_vars": [
+            {
+              "key": "MISTRAL_API_KEY",
+              "prompt": "Mistral API key",
+              "url": "https://console.mistral.ai/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "DeepInfra",
+          "badge": "paid",
+          "tag": "Live STT catalog from api.deepinfra.com",
+          "env_vars": [
+            {
+              "key": "DEEPINFRA_API_KEY",
+              "prompt": "DeepInfra API key",
+              "url": "https://deepinfra.com/dash/api_keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        }
+      ],
+      "active_provider": "Local Whisper"
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/browser/config",
+    "status": 200,
+    "out": {
+      "name": "browser",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Local Browser",
+          "badge": "★ recommended · free",
+          "tag": "Headless Chromium, no API key needed",
+          "env_vars": [],
+          "post_setup": "chromium",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup"
+        },
+        {
+          "name": "Lightpanda",
+          "badge": "free · local · no Chromium",
+          "tag": "Zig headless browser spawned by Hermes, text-only (no screenshots)",
+          "env_vars": [],
+          "post_setup": "lightpanda",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup"
+        },
+        {
+          "name": "Nous Subscription (Browser Use cloud)",
+          "badge": "subscription",
+          "tag": "Managed Browser Use billed to your subscription",
+          "env_vars": [],
+          "post_setup": "browserbase",
+          "requires_nous_auth": true,
+          "managed_nous_feature": "browser",
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "Browserbase",
+          "badge": "paid",
+          "tag": "Cloud browser with stealth and proxies",
+          "env_vars": [
+            {
+              "key": "BROWSERBASE_API_KEY",
+              "prompt": "Browserbase API key",
+              "url": "https://browserbase.com",
+              "default": null,
+              "is_set": false
+            },
+            {
+              "key": "BROWSERBASE_PROJECT_ID",
+              "prompt": "Browserbase project ID",
+              "url": null,
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "Firecrawl",
+          "badge": "paid",
+          "tag": "Cloud browser with remote execution",
+          "env_vars": [
+            {
+              "key": "FIRECRAWL_API_KEY",
+              "prompt": "Firecrawl API key",
+              "url": "https://firecrawl.dev",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        }
+      ],
+      "active_provider": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/image_gen/config",
+    "status": 200,
+    "out": {
+      "name": "image_gen",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed image generation (FAL, Krea 3 and Krea 2, Nous Portal models) billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "image_gen",
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "DeepInfra",
+          "badge": "paid",
+          "tag": "FLUX, Qwen-Image, … — live catalog from api.deepinfra.com",
+          "env_vars": [
+            {
+              "key": "DEEPINFRA_API_KEY",
+              "prompt": "DeepInfra API key",
+              "url": "https://deepinfra.com/dash/api_keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "FAL.ai",
+          "badge": "paid",
+          "tag": "Pick from flux-2-klein, flux-2-pro, gpt-image, nano-banana-2, nano-banana-pro, etc. — text-to-image & image editing",
+          "env_vars": [
+            {
+              "key": "FAL_KEY",
+              "prompt": "FAL API key",
+              "url": "https://fal.ai/dashboard/keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "Krea",
+          "badge": "paid",
+          "tag": "Krea 3 — generates and edits images ($0.03 at 1K, $0.06 at 2K) — and Krea 2 Medium ($0.03), Large ($0.06), Medium Turbo ($0.015) with style transfer and moodboards. Direct key or managed Nous Subscription gateway.",
+          "env_vars": [
+            {
+              "key": "KREA_API_KEY",
+              "prompt": "Krea API key",
+              "url": "https://www.krea.ai/settings/api-tokens",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "Meta Model API",
+          "badge": "paid",
+          "tag": "Muse Image via Meta Model API (api.meta.ai)",
+          "env_vars": [
+            {
+              "key": "META_MODEL_API_KEY",
+              "prompt": "Meta Model API key (LLM|... token)",
+              "url": "https://api.meta.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "OpenAI",
+          "badge": "paid",
+          "tag": "GPT Image 2 / 2.5 Flare / 2.5 Sunburst — text-to-image & image editing",
+          "env_vars": [
+            {
+              "key": "OPENAI_API_KEY",
+              "prompt": "OpenAI API key",
+              "url": "https://platform.openai.com/api-keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "OpenAI (Codex auth)",
+          "badge": "free",
+          "tag": "gpt-image-2 via ChatGPT/Codex OAuth — no API key required; supports text and image inputs",
+          "env_vars": [],
+          "post_setup": "openai_codex",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "OpenRouter (image)",
+          "badge": "paid",
+          "tag": "Gemini Flash Image, gpt-image-2, Krea 2, Qwen Image 3 & more via OpenRouter; uses OPENROUTER_API_KEY",
+          "env_vars": [
+            {
+              "key": "OPENROUTER_API_KEY",
+              "prompt": "OpenRouter API key",
+              "url": "https://openrouter.ai/keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "xAI Grok Imagine (image)",
+          "badge": "paid",
+          "tag": "grok-imagine-image - text-to-image & image editing; uses xAI Grok OAuth or XAI_API_KEY. xAI Imagine storage is enabled so generated media gets a reusable public URL without an automatic expiry. xAI may bill for stored files and public URL hosting. Disable this with `image_gen.xai.storage.enabled: false` or set `expires_after` to change the retention.",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth"
+        }
+      ],
+      "active_provider": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/video_gen/config",
+    "status": 200,
+    "out": {
+      "name": "video_gen",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed FAL video generation billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "video_gen",
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "DeepInfra",
+          "badge": "paid",
+          "tag": "Wan, p-video, … — live catalog from api.deepinfra.com; text-to-video & image-to-video",
+          "env_vars": [
+            {
+              "key": "DEEPINFRA_API_KEY",
+              "prompt": "DeepInfra API key",
+              "url": "https://deepinfra.com/dash/api_keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "FAL",
+          "badge": "paid",
+          "tag": "LTX 2.3/2.5, Pixverse, Seedance 2.0/2.5/Mini, Veo 3.1, MiniMax H3, FLUX 3, Kling 3.0/4K/O3, Wan 2.7/3.0, Happy Horse, Grok Imagine, Gemini Omni — text-to-video & image-to-video",
+          "env_vars": [
+            {
+              "key": "FAL_KEY",
+              "prompt": "FAL.ai API key",
+              "url": "https://fal.ai/dashboard/keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "OpenRouter",
+          "badge": "paid",
+          "tag": "Veo 3.1, Sora 2 Pro, Kling 3, Seedance 2, Wan 3, Hailuo 3, Grok Imagine & more — live catalog; text-to-video, image-to-video & reference-to-video; uses OPENROUTER_API_KEY",
+          "env_vars": [
+            {
+              "key": "OPENROUTER_API_KEY",
+              "prompt": "OpenRouter API key",
+              "url": "https://openrouter.ai/settings/keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        },
+        {
+          "name": "xAI Grok Imagine",
+          "badge": "paid",
+          "tag": "grok-imagine-video for text/reference; grok-imagine-video-1.5 for image-to-video; edit/extend: pass the stored public HTTPS MP4 (`video` / `public_url` from a prior Imagine result); uses xAI Grok OAuth or XAI_API_KEY. xAI Imagine storage is enabled so generated media gets a reusable public URL without an automatic expiry. xAI may bill for stored files and public URL hosting. Disable this with `video_gen.xai.storage.enabled: false` or set `expires_after` to change the retention.",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth"
+        }
+      ],
+      "active_provider": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/computer_use/config",
+    "status": 200,
+    "out": {
+      "name": "computer_use",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "cua-driver (background)",
+          "badge": "★ recommended · free · local",
+          "tag": "Background computer-use via cua-driver — does NOT steal your cursor or focus. Works with any model.",
+          "env_vars": [],
+          "post_setup": "cua_driver",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup"
+        }
+      ],
+      "active_provider": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/x_search/config",
+    "status": 200,
+    "out": {
+      "name": "x_search",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "xAI Grok OAuth (SuperGrok / Premium+)",
+          "badge": "subscription",
+          "tag": "Browser login at accounts.x.ai — no API key required",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth"
+        },
+        {
+          "name": "xAI API key",
+          "badge": "paid",
+          "tag": "Direct xAI API billing via XAI_API_KEY",
+          "env_vars": [
+            {
+              "key": "XAI_API_KEY",
+              "prompt": "xAI API key",
+              "url": "https://console.x.ai/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys"
+        }
+      ],
+      "active_provider": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/terminal/config",
+    "status": 200,
+    "out": {
+      "name": "terminal",
+      "has_category": false,
+      "providers": [],
+      "active_provider": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/invalid/config",
+    "status": 400,
+    "out": {
+      "detail": "Unknown toolset: invalid"
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/terminal/backends",
+    "status": 200,
+    "out": {
+      "active": "local",
+      "backends": [
+        {
+          "name": "local",
+          "label": "Local",
+          "description": "Run commands directly on this machine. No isolation.",
+          "active": true,
+          "status": "ready",
+          "detail": ""
+        },
+        {
+          "name": "docker",
+          "label": "Docker / Podman",
+          "description": "Run commands in an isolated Docker or Podman container with a persistent workspace.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Docker CLI not found — install Docker Desktop, docker-ce, or Podman."
+        },
+        {
+          "name": "modal",
+          "label": "Modal",
+          "description": "Run commands in a Modal cloud sandbox.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Modal credentials not found — set MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or run `modal setup`)."
+        },
+        {
+          "name": "daytona",
+          "label": "Daytona",
+          "description": "Run commands in a Daytona cloud sandbox.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Set DAYTONA_API_KEY to use the Daytona backend."
+        },
+        {
+          "name": "ssh",
+          "label": "SSH",
+          "description": "Run commands on a remote host over SSH.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Set terminal.ssh_host and terminal.ssh_user in config.yaml (or the matching TERMINAL_SSH_* env vars)."
+        }
+      ]
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/computer-use/status",
+    "status": 200,
+    "out": {
+      "platform": "darwin",
+      "platform_supported": true,
+      "installed": false,
+      "version": null,
+      "ready": null,
+      "can_grant": true,
+      "checks": [],
+      "source": null,
+      "error": null,
+      "accessibility": null,
+      "screen_recording": null,
+      "screen_recording_capturable": null
+    },
+    "body": null
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/terminal/backend",
+    "status": 400,
+    "out": {
+      "detail": "Unknown terminal backend: 'BAD'. Use one of: daytona, docker, local, modal, ssh"
+    },
+    "body": {
+      "backend": "BAD"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/terminal/backend",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "backend": "ssh"
+    },
+    "body": {
+      "backend": "SSH"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/terminal/backends",
+    "status": 200,
+    "out": {
+      "active": "ssh",
+      "backends": [
+        {
+          "name": "local",
+          "label": "Local",
+          "description": "Run commands directly on this machine. No isolation.",
+          "active": false,
+          "status": "ready",
+          "detail": ""
+        },
+        {
+          "name": "docker",
+          "label": "Docker / Podman",
+          "description": "Run commands in an isolated Docker or Podman container with a persistent workspace.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Docker CLI not found — install Docker Desktop, docker-ce, or Podman."
+        },
+        {
+          "name": "modal",
+          "label": "Modal",
+          "description": "Run commands in a Modal cloud sandbox.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Modal credentials not found — set MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or run `modal setup`)."
+        },
+        {
+          "name": "daytona",
+          "label": "Daytona",
+          "description": "Run commands in a Daytona cloud sandbox.",
+          "active": false,
+          "status": "needs_setup",
+          "detail": "Set DAYTONA_API_KEY to use the Daytona backend."
+        },
+        {
+          "name": "ssh",
+          "label": "SSH",
+          "description": "Run commands on a remote host over SSH.",
+          "active": true,
+          "status": "needs_setup",
+          "detail": "Set terminal.ssh_host and terminal.ssh_user in config.yaml (or the matching TERMINAL_SSH_* env vars)."
+        }
+      ]
+    },
+    "body": null
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/invalid",
+    "status": 400,
+    "out": {
+      "detail": "Unknown toolset: invalid"
+    },
+    "body": {
+      "enabled": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/stt",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "stt",
+      "platform": "cli",
+      "enabled": false,
+      "post_setup_started": null
+    },
+    "body": {
+      "enabled": false
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/terminal",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "terminal",
+      "platform": "cli",
+      "enabled": false,
+      "post_setup_started": null
+    },
+    "body": {
+      "enabled": false
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/terminal",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "terminal",
+      "platform": "cli",
+      "enabled": true,
+      "post_setup_started": null
+    },
+    "body": {
+      "enabled": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/tts/env",
+    "status": 400,
+    "out": {
+      "detail": "Unknown env var(s) for toolset tts: BAD"
+    },
+    "body": {
+      "env": {
+        "BAD": "drop",
+        "VOICE_TOOLS_OPENAI_KEY": "TESTONLY-do-not-save"
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/tts/env",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "tts",
+      "saved": [
+        "VOICE_TOOLS_OPENAI_KEY"
+      ],
+      "skipped": [
+        "ELEVENLABS_API_KEY"
+      ],
+      "is_set": {
+        "MISTRAL_API_KEY": false,
+        "VOICE_TOOLS_OPENAI_KEY": true,
+        "GEMINI_API_KEY": false,
+        "ELEVENLABS_API_KEY": false,
+        "DEEPINFRA_API_KEY": false
+      }
+    },
+    "body": {
+      "env": {
+        "VOICE_TOOLS_OPENAI_KEY": "TESTONLY-openai",
+        "ELEVENLABS_API_KEY": " "
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/tts/provider",
+    "status": 400,
+    "out": {
+      "detail": "Unknown provider 'invalid' for toolset 'tts'"
+    },
+    "body": {
+      "provider": "invalid"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/tts/provider",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "tts",
+      "provider": "OpenAI TTS"
+    },
+    "body": {
+      "provider": "OpenAI TTS"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/web/provider",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "web",
+      "provider": "Tavily",
+      "capability": "search"
+    },
+    "body": {
+      "provider": "Tavily",
+      "capability": "search"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/web/provider",
+    "status": 400,
+    "out": {
+      "detail": "Brave Search (Free) does not support extract"
+    },
+    "body": {
+      "provider": "Brave Search (Free)",
+      "capability": "extract"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/web/provider",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "web",
+      "provider": "Exa · Free (keyless)"
+    },
+    "body": {
+      "provider": "Exa · Free (keyless)"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/web/provider",
+    "status": 400,
+    "out": {
+      "detail": "Unknown capability: 'other' (expected 'search' or 'extract')"
+    },
+    "body": {
+      "provider": "Tavily",
+      "capability": "other"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/tts/provider",
+    "status": 400,
+    "out": {
+      "detail": "capability selection is only supported for the web toolset"
+    },
+    "body": {
+      "provider": "OpenAI TTS",
+      "capability": "search"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/image_gen/provider",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "image_gen",
+      "provider": "OpenAI"
+    },
+    "body": {
+      "provider": "OpenAI"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/web/config",
+    "status": 200,
+    "out": {
+      "name": "web",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed web search and extract billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "web",
+          "is_active": false,
+          "status": "needs_auth",
+          "web_backend": "firecrawl",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Firecrawl Self-Hosted",
+          "badge": "free · self-hosted",
+          "tag": "Run your own Firecrawl instance (Docker)",
+          "env_vars": [
+            {
+              "key": "FIRECRAWL_API_URL",
+              "prompt": "Your Firecrawl instance URL (e.g., http://localhost:3002)",
+              "url": null,
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "firecrawl",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Brave Search (Free)",
+          "badge": "free",
+          "tag": "Free-tier API key — 2k queries/mo, search only.",
+          "env_vars": [
+            {
+              "key": "BRAVE_SEARCH_API_KEY",
+              "prompt": "Brave Search API key (free tier)",
+              "url": "https://brave.com/search/api/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "brave-free",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "DuckDuckGo (ddgs)",
+          "badge": "free · no key · search only",
+          "tag": "Search via the ddgs Python package — no API key (pair with any extract provider)",
+          "env_vars": [],
+          "post_setup": "ddgs",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup",
+          "web_backend": "ddgs",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "Exa · Free (keyless)",
+          "badge": "free · no key",
+          "tag": "Semantic + neural web search with content extraction on Exa's anonymous free tier. Rate-limited under burst load.",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": true,
+          "status": "ready",
+          "web_backend": "exa",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Exa · Paid (API key)",
+          "badge": "paid",
+          "tag": "Semantic + neural web search with content extraction via the Exa SDK. Unthrottled, guaranteed service.",
+          "env_vars": [
+            {
+              "key": "EXA_API_KEY",
+              "prompt": "Exa API key",
+              "url": "https://exa.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "exa",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Firecrawl",
+          "badge": "keyless/paid · optional gateway",
+          "tag": "Full search + extract; supports keyless cloud, direct API, and Nous tool-gateway routing.",
+          "env_vars": [
+            {
+              "key": "FIRECRAWL_API_KEY",
+              "prompt": "Firecrawl API key (optional; blank = keyless cloud or self-hosted)",
+              "url": "https://docs.firecrawl.dev/introduction",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "firecrawl",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Keenable · Free (keyless)",
+          "badge": "free · no key",
+          "tag": "Independent web index for AI apps — fast search + page fetch on Keenable's anonymous free tier.",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "ready",
+          "web_backend": "keenable",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Keenable · Paid (API key)",
+          "badge": "paid",
+          "tag": "Independent web index for AI apps. Keyed access with higher limits and guaranteed service.",
+          "env_vars": [
+            {
+              "key": "KEENABLE_API_KEY",
+              "prompt": "Keenable API key",
+              "url": "https://keenable.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "keenable",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "OpenAI Native Web Search (Codex Responses)",
+          "badge": "native",
+          "tag": "Search runs on the provider side (needs the Codex Responses transport + an openai-codex login); search only, extraction still uses another backend",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth",
+          "web_backend": "openai-native",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "Parallel · Free (keyless)",
+          "badge": "free · no key",
+          "tag": "Objective-tuned search + page extraction on Parallel's anonymous free tier. Rate-limited under burst load.",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "ready",
+          "web_backend": "parallel",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Parallel · Paid (API key)",
+          "badge": "paid",
+          "tag": "Objective-tuned search + parallel page extraction via the Parallel SDK. Unthrottled, guaranteed service.",
+          "env_vars": [
+            {
+              "key": "PARALLEL_API_KEY",
+              "prompt": "Parallel API key",
+              "url": "https://parallel.ai",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "parallel",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "Perplexity",
+          "badge": "paid",
+          "tag": "Perplexity Search API — ranked, date-stamped web results plus query-relevant page snippets for extract.",
+          "env_vars": [
+            {
+              "key": "PERPLEXITY_API_KEY",
+              "prompt": "Perplexity API key",
+              "url": "https://www.perplexity.ai/account/api",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "perplexity",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "SearXNG",
+          "badge": "free · self-hosted",
+          "tag": "Free, privacy-respecting metasearch. Point SEARXNG_URL at your instance.",
+          "env_vars": [
+            {
+              "key": "SEARXNG_URL",
+              "prompt": "SearXNG instance URL (e.g. http://localhost:8080)",
+              "url": "https://searx.space/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "web_backend": "searxng",
+          "capabilities": [
+            "search"
+          ]
+        },
+        {
+          "name": "Tavily",
+          "badge": "free · key optional",
+          "tag": "Search + extract. Opt-in keyless; set TAVILY_API_KEY for higher limits.",
+          "env_vars": [
+            {
+              "key": "TAVILY_API_KEY",
+              "prompt": "Tavily API key (optional — keyless works when Tavily is selected)",
+              "url": "https://app.tavily.com/home",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": true,
+          "status": "needs_keys",
+          "web_backend": "tavily",
+          "capabilities": [
+            "search",
+            "extract"
+          ]
+        },
+        {
+          "name": "xAI Web Search (Grok)",
+          "badge": "paid",
+          "tag": "Agentic web search via Grok's web_search tool — uses xAI Grok OAuth or XAI_API_KEY.",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth",
+          "web_backend": "xai",
+          "capabilities": [
+            "search"
+          ]
+        }
+      ],
+      "active_provider": "Exa · Free (keyless)",
+      "active_search_backend": "tavily",
+      "active_extract_backend": "exa",
+      "search_via_nous": false,
+      "extract_via_nous": false
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/tts/config",
+    "status": 200,
+    "out": {
+      "name": "tts",
+      "has_category": true,
+      "providers": [
+        {
+          "name": "Microsoft Edge TTS",
+          "badge": "★ recommended · free",
+          "tag": "Good quality, no API key needed",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "ready",
+          "tts_provider": "edge"
+        },
+        {
+          "name": "Nous Subscription",
+          "badge": "subscription",
+          "tag": "Managed OpenAI TTS billed to your subscription",
+          "env_vars": [],
+          "post_setup": null,
+          "requires_nous_auth": true,
+          "managed_nous_feature": "tts",
+          "is_active": false,
+          "status": "needs_auth",
+          "tts_provider": "openai"
+        },
+        {
+          "name": "OpenAI TTS",
+          "badge": "paid",
+          "tag": "High quality voices",
+          "env_vars": [
+            {
+              "key": "VOICE_TOOLS_OPENAI_KEY",
+              "prompt": "OpenAI API key",
+              "url": "https://platform.openai.com/api-keys",
+              "default": null,
+              "is_set": true
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": true,
+          "status": "ready",
+          "tts_provider": "openai"
+        },
+        {
+          "name": "xAI TTS",
+          "badge": "",
+          "tag": "Grok voices — uses xAI Grok OAuth or XAI_API_KEY",
+          "env_vars": [],
+          "post_setup": "xai_grok",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_auth",
+          "tts_provider": "xai"
+        },
+        {
+          "name": "ElevenLabs",
+          "badge": "paid",
+          "tag": "Most natural voices",
+          "env_vars": [
+            {
+              "key": "ELEVENLABS_API_KEY",
+              "prompt": "ElevenLabs API key",
+              "url": "https://elevenlabs.io/app/settings/api-keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "elevenlabs"
+        },
+        {
+          "name": "Mistral (Voxtral TTS)",
+          "badge": "paid",
+          "tag": "Multilingual, native Opus",
+          "env_vars": [
+            {
+              "key": "MISTRAL_API_KEY",
+              "prompt": "Mistral API key",
+              "url": "https://console.mistral.ai/",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "mistral"
+        },
+        {
+          "name": "Google Gemini TTS",
+          "badge": "preview",
+          "tag": "30 prebuilt voices, controllable via prompts",
+          "env_vars": [
+            {
+              "key": "GEMINI_API_KEY",
+              "prompt": "Gemini API key",
+              "url": "https://aistudio.google.com/app/apikey",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "gemini"
+        },
+        {
+          "name": "KittenTTS",
+          "badge": "local · free",
+          "tag": "Lightweight local ONNX TTS (~25MB), no API key",
+          "env_vars": [],
+          "post_setup": "kittentts",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup",
+          "tts_provider": "kittentts"
+        },
+        {
+          "name": "Piper",
+          "badge": "local · free",
+          "tag": "Local neural TTS, 44 languages (voices ~20-90MB)",
+          "env_vars": [],
+          "post_setup": "piper",
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_setup",
+          "tts_provider": "piper"
+        },
+        {
+          "name": "DeepInfra TTS",
+          "badge": "paid",
+          "tag": "Chatterbox, Qwen3-TTS, … — live catalog from api.deepinfra.com",
+          "env_vars": [
+            {
+              "key": "DEEPINFRA_API_KEY",
+              "prompt": "DeepInfra API key",
+              "url": "https://deepinfra.com/dash/api_keys",
+              "default": null,
+              "is_set": false
+            }
+          ],
+          "post_setup": null,
+          "requires_nous_auth": false,
+          "managed_nous_feature": null,
+          "is_active": false,
+          "status": "needs_keys",
+          "tts_provider": "deepinfra"
+        }
+      ],
+      "active_provider": "OpenAI TTS"
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/tts/models",
+    "status": 200,
+    "out": {
+      "name": "tts",
+      "has_models": false,
+      "models": [],
+      "current": null,
+      "default": null
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/image_gen/models",
+    "status": 200,
+    "out": {
+      "name": "image_gen",
+      "has_models": true,
+      "provider": "OpenAI",
+      "plugin": "openai",
+      "models": [
+        {
+          "id": "gpt-image-2-low",
+          "display": "GPT Image 2 (Low)",
+          "speed": "~15s",
+          "strengths": "Fast iteration, lowest cost",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2-medium",
+          "display": "GPT Image 2 (Medium)",
+          "speed": "~40s",
+          "strengths": "Balanced — default",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2-high",
+          "display": "GPT Image 2 (High)",
+          "speed": "~2min",
+          "strengths": "Highest fidelity, strongest prompt adherence",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-flare",
+          "display": "GPT Image 2.5 Flare (Auto)",
+          "speed": "Fast",
+          "strengths": "Everyday image generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-flare-low",
+          "display": "GPT Image 2.5 Flare (Low)",
+          "speed": "Fast",
+          "strengths": "Everyday image generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-flare-medium",
+          "display": "GPT Image 2.5 Flare (Medium)",
+          "speed": "Fast",
+          "strengths": "Everyday image generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-flare-high",
+          "display": "GPT Image 2.5 Flare (High)",
+          "speed": "Fast",
+          "strengths": "Everyday image generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-flare-xhigh",
+          "display": "GPT Image 2.5 Flare (Xhigh)",
+          "speed": "Fast",
+          "strengths": "Everyday image generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-flare-max",
+          "display": "GPT Image 2.5 Flare (Max)",
+          "speed": "Fast",
+          "strengths": "Everyday image generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-sunburst",
+          "display": "GPT Image 2.5 Sunburst (Auto)",
+          "speed": "Slower",
+          "strengths": "Precision generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-low",
+          "display": "GPT Image 2.5 Sunburst (Low)",
+          "speed": "Slower",
+          "strengths": "Precision generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-medium",
+          "display": "GPT Image 2.5 Sunburst (Medium)",
+          "speed": "Slower",
+          "strengths": "Precision generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-high",
+          "display": "GPT Image 2.5 Sunburst (High)",
+          "speed": "Slower",
+          "strengths": "Precision generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-xhigh",
+          "display": "GPT Image 2.5 Sunburst (Xhigh)",
+          "speed": "Slower",
+          "strengths": "Precision generation and editing",
+          "price": "varies"
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-max",
+          "display": "GPT Image 2.5 Sunburst (Max)",
+          "speed": "Slower",
+          "strengths": "Precision generation and editing",
+          "price": "varies"
+        }
+      ],
+      "current": "gpt-image-2-medium",
+      "default": "gpt-image-2-medium"
+    },
+    "body": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tools/toolsets/video_gen/models",
+    "status": 200,
+    "out": {
+      "name": "video_gen",
+      "has_models": false,
+      "models": [],
+      "current": null,
+      "default": null
+    },
+    "body": null
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/web/model",
+    "status": 400,
+    "out": {
+      "detail": "Toolset has no model catalog: web"
+    },
+    "body": {
+      "model": "a"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/image_gen/model",
+    "status": 400,
+    "out": {
+      "detail": "model is required"
+    },
+    "body": {
+      "model": ""
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/image_gen/model",
+    "status": 400,
+    "out": {
+      "detail": "Unknown model 'invalid' for backend 'openai'"
+    },
+    "body": {
+      "model": "invalid"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tools/toolsets/image_gen/model",
+    "status": 200,
+    "out": {
+      "ok": true,
+      "name": "image_gen",
+      "model": "gpt-image-2-low",
+      "plugin": "openai"
+    },
+    "body": {
+      "model": "gpt-image-2-low"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tools/toolsets/tts/post-setup",
+    "status": 400,
+    "out": {
+      "detail": "Unknown post-setup key: invalid"
+    },
+    "body": {
+      "key": "invalid"
+    }
+  }
+]

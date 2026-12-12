@@ -1,0 +1,1725 @@
+[
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db"
+    ],
+    "code": 2,
+    "stdout": "Error: --output is required unless --inspect-only is used.\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--inspect-only",
+      "--output",
+      "illegal.db"
+    ],
+    "code": 2,
+    "stdout": "Error: --output cannot be used with --inspect-only.\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--inspect-only",
+      "--allow-partial"
+    ],
+    "code": 2,
+    "stdout": "Error: --allow-partial cannot be used with --inspect-only.\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--output",
+      "source.db"
+    ],
+    "code": 1,
+    "stdout": "Recovering canonical session data into a new database…\nError: session recovery failed: The recovery output must not be the source database or one of its journal sidecars.\nThe supplied source database was not replaced or deleted.\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--output",
+      "source.db-wal"
+    ],
+    "code": 1,
+    "stdout": "Recovering canonical session data into a new database…\nError: session recovery failed: The recovery output must not be the source database or one of its journal sidecars.\nThe supplied source database was not replaced or deleted.\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--output",
+      "invalid.db",
+      "--chunk-size",
+      "0"
+    ],
+    "code": 1,
+    "stdout": "Recovering canonical session data into a new database…\nError: session recovery failed: chunk_size must be greater than zero\nThe supplied source database was not replaced or deleted.\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--inspect-only",
+      "--report",
+      "inspection.json"
+    ],
+    "code": 0,
+    "stdout": "Recovery report: $ROOT/inspection.json\n",
+    "report": {
+      "errors": [],
+      "journal_mode": "wal",
+      "operation": "inspect",
+      "recoverable": true,
+      "source": "$ROOT/source.db",
+      "source_bundle": [
+        "source.db"
+      ],
+      "source_unchanged": true,
+      "tables": {
+        "async_delegations": {
+          "available": true,
+          "columns": [
+            "delegation_id",
+            "origin_session",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "state",
+            "dispatched_at",
+            "completed_at",
+            "updated_at",
+            "event_json",
+            "result_json",
+            "delivery_state",
+            "delivery_attempts",
+            "delivered_at",
+            "owner_pid",
+            "owner_started_at",
+            "task_json",
+            "owner_execution_id",
+            "delivery_claim",
+            "delivery_claimed_at",
+            "origin_session_id"
+          ],
+          "rows": 0
+        },
+        "compression_locks": {
+          "available": true,
+          "columns": [
+            "session_id",
+            "holder",
+            "acquired_at",
+            "expires_at"
+          ],
+          "rows": 0
+        },
+        "delivery_obligations": {
+          "available": false,
+          "columns": [],
+          "rows": null
+        },
+        "gateway_routing": {
+          "available": true,
+          "columns": [
+            "scope",
+            "session_key",
+            "entry_json",
+            "updated_at"
+          ],
+          "rows": 0
+        },
+        "messages": {
+          "available": true,
+          "columns": [
+            "id",
+            "session_id",
+            "role",
+            "content",
+            "tool_call_id",
+            "tool_calls",
+            "tool_name",
+            "effect_disposition",
+            "timestamp",
+            "token_count",
+            "finish_reason",
+            "reasoning",
+            "reasoning_content",
+            "reasoning_details",
+            "codex_reasoning_items",
+            "codex_message_items",
+            "platform_message_id",
+            "observed",
+            "_compressed_summary",
+            "active",
+            "compacted",
+            "api_content",
+            "display_kind",
+            "display_metadata",
+            "display_identity",
+            "display_order",
+            "message_uid",
+            "absorbed_message_uids",
+            "tool_call_uids",
+            "tool_call_uid"
+          ],
+          "rows": 7
+        },
+        "runtime_epoch": {
+          "available": true,
+          "columns": [
+            "singleton",
+            "epoch",
+            "instance_id"
+          ],
+          "rows": 0
+        },
+        "session_admissions": {
+          "available": true,
+          "columns": [
+            "seq",
+            "admission_id",
+            "request_id",
+            "principal_id",
+            "target_session_id",
+            "lineage_json",
+            "payload_json",
+            "payload_digest",
+            "intent",
+            "status",
+            "outcome",
+            "owner_epoch",
+            "generation"
+          ],
+          "rows": 0
+        },
+        "session_model_usage": {
+          "available": true,
+          "columns": [
+            "session_id",
+            "model",
+            "billing_provider",
+            "billing_base_url",
+            "billing_mode",
+            "task",
+            "api_call_count",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "reasoning_tokens",
+            "estimated_cost_usd",
+            "actual_cost_usd",
+            "cost_status",
+            "cost_source",
+            "first_seen",
+            "last_seen"
+          ],
+          "rows": 0
+        },
+        "sessions": {
+          "available": true,
+          "columns": [
+            "id",
+            "runtime_revision",
+            "runtime_generation",
+            "source",
+            "created_source",
+            "user_id",
+            "session_key",
+            "chat_id",
+            "chat_type",
+            "thread_id",
+            "display_name",
+            "origin_json",
+            "expiry_finalized",
+            "model",
+            "model_config",
+            "system_prompt",
+            "system_prompt_hash",
+            "parent_session_id",
+            "started_at",
+            "ended_at",
+            "end_reason",
+            "message_count",
+            "tool_call_count",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "reasoning_tokens",
+            "cwd",
+            "git_branch",
+            "git_repo_root",
+            "git_metadata_generation",
+            "billing_provider",
+            "billing_base_url",
+            "billing_mode",
+            "estimated_cost_usd",
+            "actual_cost_usd",
+            "cost_status",
+            "cost_source",
+            "pricing_version",
+            "title",
+            "title_source",
+            "last_activity_at",
+            "last_activity_description",
+            "last_activity_provenance",
+            "api_call_count",
+            "handoff_state",
+            "handoff_platform",
+            "handoff_error",
+            "compression_failure_cooldown_until",
+            "compression_failure_error",
+            "compression_fallback_streak",
+            "compression_ineffective_count",
+            "compression_recovery_deadline",
+            "compression_overload_streak",
+            "profile_name",
+            "transport_profile",
+            "rewind_count",
+            "archived",
+            "auto_archived",
+            "pinned",
+            "hidden",
+            "last_read_at",
+            "tool_names",
+            "transcript_revision",
+            "prompt_cache_clock"
+          ],
+          "rows": 7
+        },
+        "state_meta": {
+          "available": true,
+          "columns": [
+            "key",
+            "value"
+          ],
+          "rows": 7
+        },
+        "system_prompts": {
+          "available": true,
+          "columns": [
+            "hash",
+            "prompt"
+          ],
+          "rows": 0
+        },
+        "telegram_dm_topic_bindings": {
+          "available": false,
+          "columns": [],
+          "rows": null
+        },
+        "telegram_dm_topic_mode": {
+          "available": false,
+          "columns": [],
+          "rows": null
+        },
+        "worker_executions": {
+          "available": true,
+          "columns": [
+            "execution_id",
+            "session_id",
+            "kind",
+            "owner_epoch",
+            "generation",
+            "status",
+            "adoption_digest",
+            "last_sequence"
+          ],
+          "rows": 0
+        },
+        "worker_receipts": {
+          "available": true,
+          "columns": [
+            "execution_id",
+            "sequence",
+            "payload_digest",
+            "result_json"
+          ],
+          "rows": 0
+        }
+      },
+      "warnings": []
+    }
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--inspect-only",
+      "--report",
+      "inspection.json"
+    ],
+    "code": 2,
+    "stdout": "Error: refusing to overwrite existing report: inspection.json\n"
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--output",
+      "rebuilt.db",
+      "--chunk-size",
+      "3"
+    ],
+    "code": 0,
+    "stdout": "Recovering canonical session data into a new database…\n  sessions: \r  sessions: 3/7\r  sessions: 6/7\r  sessions: 7/7\n  messages: \r  messages: 3/7\r  messages: 6/7\r  messages: 7/7\n  state_meta: \r  state_meta: 3/6\r  state_meta: 6/6\nRecovery report: $ROOT/rebuilt.db.recovery.json\n✓ Recovered database verified at: rebuilt.db\n  The active session database was not changed.\n  Review the JSON report before installing this database.\n",
+    "report": {
+      "allow_partial": false,
+      "complete": true,
+      "copy": {
+        "async_delegations": {
+          "columns": [
+            "delegation_id",
+            "origin_session",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "state",
+            "dispatched_at",
+            "completed_at",
+            "updated_at",
+            "event_json",
+            "result_json",
+            "delivery_state",
+            "delivery_attempts",
+            "delivered_at",
+            "owner_pid",
+            "owner_started_at",
+            "task_json",
+            "owner_execution_id",
+            "delivery_claim",
+            "delivery_claimed_at",
+            "origin_session_id"
+          ],
+          "copied_rows": 0,
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "compression_locks": {
+          "columns": [
+            "session_id",
+            "holder",
+            "acquired_at",
+            "expires_at"
+          ],
+          "copied_rows": 0,
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "delivery_obligations": {
+          "copied_rows": 0,
+          "status": "missing"
+        },
+        "gateway_routing": {
+          "columns": [
+            "scope",
+            "session_key",
+            "entry_json",
+            "updated_at"
+          ],
+          "copied_rows": 0,
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "messages": {
+          "columns": [
+            "id",
+            "session_id",
+            "role",
+            "content",
+            "tool_call_id",
+            "tool_calls",
+            "tool_name",
+            "effect_disposition",
+            "timestamp",
+            "token_count",
+            "finish_reason",
+            "reasoning",
+            "reasoning_content",
+            "reasoning_details",
+            "codex_reasoning_items",
+            "codex_message_items",
+            "platform_message_id",
+            "observed",
+            "_compressed_summary",
+            "active",
+            "compacted",
+            "api_content",
+            "display_kind",
+            "display_metadata",
+            "display_identity",
+            "display_order",
+            "message_uid",
+            "absorbed_message_uids",
+            "tool_call_uids",
+            "tool_call_uid"
+          ],
+          "copied_rows": 7,
+          "source_rows": 7,
+          "status": "complete"
+        },
+        "session_model_usage": {
+          "columns": [
+            "session_id",
+            "model",
+            "billing_provider",
+            "billing_base_url",
+            "billing_mode",
+            "task",
+            "api_call_count",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "reasoning_tokens",
+            "estimated_cost_usd",
+            "actual_cost_usd",
+            "cost_status",
+            "cost_source",
+            "first_seen",
+            "last_seen"
+          ],
+          "copied_rows": 0,
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "sessions": {
+          "columns": [
+            "id",
+            "runtime_revision",
+            "runtime_generation",
+            "source",
+            "created_source",
+            "user_id",
+            "session_key",
+            "chat_id",
+            "chat_type",
+            "thread_id",
+            "display_name",
+            "origin_json",
+            "expiry_finalized",
+            "model",
+            "model_config",
+            "system_prompt",
+            "system_prompt_hash",
+            "parent_session_id",
+            "started_at",
+            "ended_at",
+            "end_reason",
+            "message_count",
+            "tool_call_count",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "reasoning_tokens",
+            "cwd",
+            "git_branch",
+            "git_repo_root",
+            "git_metadata_generation",
+            "billing_provider",
+            "billing_base_url",
+            "billing_mode",
+            "estimated_cost_usd",
+            "actual_cost_usd",
+            "cost_status",
+            "cost_source",
+            "pricing_version",
+            "title",
+            "title_source",
+            "last_activity_at",
+            "last_activity_description",
+            "last_activity_provenance",
+            "api_call_count",
+            "handoff_state",
+            "handoff_platform",
+            "handoff_error",
+            "compression_failure_cooldown_until",
+            "compression_failure_error",
+            "compression_fallback_streak",
+            "compression_ineffective_count",
+            "compression_recovery_deadline",
+            "compression_overload_streak",
+            "profile_name",
+            "transport_profile",
+            "rewind_count",
+            "archived",
+            "auto_archived",
+            "pinned",
+            "hidden",
+            "last_read_at",
+            "tool_names",
+            "transcript_revision",
+            "prompt_cache_clock"
+          ],
+          "copied_rows": 7,
+          "source_rows": 7,
+          "status": "complete"
+        },
+        "state_meta": {
+          "columns": [
+            "key",
+            "value"
+          ],
+          "copied_rows": 6,
+          "excluded_keys": [
+            "fts_cjk_rebuild_high_water",
+            "fts_cjk_rebuild_progress",
+            "fts_cjk_stale",
+            "fts_optimize_available",
+            "fts_rebuild_high_water",
+            "fts_rebuild_progress",
+            "fts_storage_version",
+            "fts_tool_full_content_high_water",
+            "telegram_dm_topic_schema_version"
+          ],
+          "source_meta_rows": 7,
+          "status": "complete"
+        },
+        "system_prompts": {
+          "columns": [
+            "hash",
+            "prompt"
+          ],
+          "copied_rows": 0,
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "telegram_dm_topic_bindings": {
+          "copied_rows": 0,
+          "status": "missing"
+        },
+        "telegram_dm_topic_mode": {
+          "copied_rows": 0,
+          "status": "missing"
+        }
+      },
+      "derived_metadata": {
+        "finalized": true,
+        "fts_tables": [
+          "messages_fts",
+          "messages_fts_trigram"
+        ],
+        "model_config_reset": 0,
+        "timestamps_repaired": 0
+      },
+      "inspection": {
+        "errors": [],
+        "journal_mode": "wal",
+        "tables": {
+          "async_delegations": {
+            "available": true,
+            "columns": [
+              "delegation_id",
+              "origin_session",
+              "origin_ui_session_id",
+              "parent_session_id",
+              "state",
+              "dispatched_at",
+              "completed_at",
+              "updated_at",
+              "event_json",
+              "result_json",
+              "delivery_state",
+              "delivery_attempts",
+              "delivered_at",
+              "owner_pid",
+              "owner_started_at",
+              "task_json",
+              "owner_execution_id",
+              "delivery_claim",
+              "delivery_claimed_at",
+              "origin_session_id"
+            ],
+            "rows": 0
+          },
+          "compression_locks": {
+            "available": true,
+            "columns": [
+              "session_id",
+              "holder",
+              "acquired_at",
+              "expires_at"
+            ],
+            "rows": 0
+          },
+          "delivery_obligations": {
+            "available": false,
+            "columns": [],
+            "rows": null
+          },
+          "gateway_routing": {
+            "available": true,
+            "columns": [
+              "scope",
+              "session_key",
+              "entry_json",
+              "updated_at"
+            ],
+            "rows": 0
+          },
+          "messages": {
+            "available": true,
+            "columns": [
+              "id",
+              "session_id",
+              "role",
+              "content",
+              "tool_call_id",
+              "tool_calls",
+              "tool_name",
+              "effect_disposition",
+              "timestamp",
+              "token_count",
+              "finish_reason",
+              "reasoning",
+              "reasoning_content",
+              "reasoning_details",
+              "codex_reasoning_items",
+              "codex_message_items",
+              "platform_message_id",
+              "observed",
+              "_compressed_summary",
+              "active",
+              "compacted",
+              "api_content",
+              "display_kind",
+              "display_metadata",
+              "display_identity",
+              "display_order",
+              "message_uid",
+              "absorbed_message_uids",
+              "tool_call_uids",
+              "tool_call_uid"
+            ],
+            "rows": 7
+          },
+          "runtime_epoch": {
+            "available": true,
+            "columns": [
+              "singleton",
+              "epoch",
+              "instance_id"
+            ],
+            "rows": 0
+          },
+          "session_admissions": {
+            "available": true,
+            "columns": [
+              "seq",
+              "admission_id",
+              "request_id",
+              "principal_id",
+              "target_session_id",
+              "lineage_json",
+              "payload_json",
+              "payload_digest",
+              "intent",
+              "status",
+              "outcome",
+              "owner_epoch",
+              "generation"
+            ],
+            "rows": 0
+          },
+          "session_model_usage": {
+            "available": true,
+            "columns": [
+              "session_id",
+              "model",
+              "billing_provider",
+              "billing_base_url",
+              "billing_mode",
+              "task",
+              "api_call_count",
+              "input_tokens",
+              "output_tokens",
+              "cache_read_tokens",
+              "cache_write_tokens",
+              "reasoning_tokens",
+              "estimated_cost_usd",
+              "actual_cost_usd",
+              "cost_status",
+              "cost_source",
+              "first_seen",
+              "last_seen"
+            ],
+            "rows": 0
+          },
+          "sessions": {
+            "available": true,
+            "columns": [
+              "id",
+              "runtime_revision",
+              "runtime_generation",
+              "source",
+              "created_source",
+              "user_id",
+              "session_key",
+              "chat_id",
+              "chat_type",
+              "thread_id",
+              "display_name",
+              "origin_json",
+              "expiry_finalized",
+              "model",
+              "model_config",
+              "system_prompt",
+              "system_prompt_hash",
+              "parent_session_id",
+              "started_at",
+              "ended_at",
+              "end_reason",
+              "message_count",
+              "tool_call_count",
+              "input_tokens",
+              "output_tokens",
+              "cache_read_tokens",
+              "cache_write_tokens",
+              "reasoning_tokens",
+              "cwd",
+              "git_branch",
+              "git_repo_root",
+              "git_metadata_generation",
+              "billing_provider",
+              "billing_base_url",
+              "billing_mode",
+              "estimated_cost_usd",
+              "actual_cost_usd",
+              "cost_status",
+              "cost_source",
+              "pricing_version",
+              "title",
+              "title_source",
+              "last_activity_at",
+              "last_activity_description",
+              "last_activity_provenance",
+              "api_call_count",
+              "handoff_state",
+              "handoff_platform",
+              "handoff_error",
+              "compression_failure_cooldown_until",
+              "compression_failure_error",
+              "compression_fallback_streak",
+              "compression_ineffective_count",
+              "compression_recovery_deadline",
+              "compression_overload_streak",
+              "profile_name",
+              "transport_profile",
+              "rewind_count",
+              "archived",
+              "auto_archived",
+              "pinned",
+              "hidden",
+              "last_read_at",
+              "tool_names",
+              "transcript_revision",
+              "prompt_cache_clock"
+            ],
+            "rows": 7
+          },
+          "state_meta": {
+            "available": true,
+            "columns": [
+              "key",
+              "value"
+            ],
+            "rows": 7
+          },
+          "system_prompts": {
+            "available": true,
+            "columns": [
+              "hash",
+              "prompt"
+            ],
+            "rows": 0
+          },
+          "telegram_dm_topic_bindings": {
+            "available": false,
+            "columns": [],
+            "rows": null
+          },
+          "telegram_dm_topic_mode": {
+            "available": false,
+            "columns": [],
+            "rows": null
+          },
+          "worker_executions": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "session_id",
+              "kind",
+              "owner_epoch",
+              "generation",
+              "status",
+              "adoption_digest",
+              "last_sequence"
+            ],
+            "rows": 0
+          },
+          "worker_receipts": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "sequence",
+              "payload_digest",
+              "result_json"
+            ],
+            "rows": 0
+          }
+        },
+        "warnings": []
+      },
+      "installed": false,
+      "operation": "recover",
+      "orphan_cleanup": null,
+      "output": "$ROOT/rebuilt.db",
+      "partial": false,
+      "runtime_state": {
+        "excluded_tables": {
+          "runtime_epoch": {
+            "available": true,
+            "columns": [
+              "singleton",
+              "epoch",
+              "instance_id"
+            ],
+            "rows": 0
+          },
+          "session_admissions": {
+            "available": true,
+            "columns": [
+              "seq",
+              "admission_id",
+              "request_id",
+              "principal_id",
+              "target_session_id",
+              "lineage_json",
+              "payload_json",
+              "payload_digest",
+              "intent",
+              "status",
+              "outcome",
+              "owner_epoch",
+              "generation"
+            ],
+            "rows": 0
+          },
+          "worker_executions": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "session_id",
+              "kind",
+              "owner_epoch",
+              "generation",
+              "status",
+              "adoption_digest",
+              "last_sequence"
+            ],
+            "rows": 0
+          },
+          "worker_receipts": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "sequence",
+              "payload_digest",
+              "result_json"
+            ],
+            "rows": 0
+          }
+        },
+        "policy": "transcript-only; runtime ledger excluded; fresh epoch on activation"
+      },
+      "source": "$ROOT/source.db",
+      "source_bundle": [
+        "source.db"
+      ],
+      "source_unchanged": true,
+      "verification": {
+        "complete": true,
+        "errors": [],
+        "foreign_key_check": [],
+        "fts_checks": {
+          "messages_fts": "ok",
+          "messages_fts_trigram": "ok"
+        },
+        "fts_meta": {
+          "fts_storage_version": "3"
+        },
+        "healthy": true,
+        "integrity_check": [
+          "ok"
+        ],
+        "journal_mode": "wal",
+        "loss_detected": false,
+        "opens_cleanly": true,
+        "pending_fts_keys": [],
+        "schema_version": 34,
+        "table_counts": {
+          "async_delegations": 0,
+          "compression_locks": 0,
+          "gateway_routing": 0,
+          "messages": 7,
+          "runtime_epoch": 0,
+          "session_admissions": 0,
+          "session_model_usage": 0,
+          "sessions": 7,
+          "state_meta": 7,
+          "system_prompts": 0,
+          "worker_executions": 0,
+          "worker_receipts": 0
+        },
+        "warnings": []
+      },
+      "verified": true
+    }
+  },
+  {
+    "args": [
+      "recover",
+      "--source",
+      "source.db",
+      "--output",
+      "salvaged.db",
+      "--allow-partial"
+    ],
+    "code": 0,
+    "stdout": "Recovering canonical session data into a new database…\n  sessions: \r  sessions: 7/7\n  messages: \r  messages: 7/7\n  state_meta: \r  state_meta: 6/7\nRecovery report: $ROOT/salvaged.db.recovery.json\n✓ Recovered database verified at: salvaged.db\n  The active session database was not changed.\n  Review the JSON report before installing this database.\n",
+    "report": {
+      "allow_partial": true,
+      "complete": true,
+      "copy": {
+        "async_delegations": {
+          "columns": [
+            "delegation_id",
+            "origin_session",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "state",
+            "dispatched_at",
+            "completed_at",
+            "updated_at",
+            "event_json",
+            "result_json",
+            "delivery_state",
+            "delivery_attempts",
+            "delivered_at",
+            "owner_pid",
+            "owner_started_at",
+            "task_json",
+            "owner_execution_id",
+            "delivery_claim",
+            "delivery_claimed_at",
+            "origin_session_id"
+          ],
+          "copied_rows": 0,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "range_queries": 0,
+          "rowid_bounds": {
+            "empty": true,
+            "errors": [],
+            "fallback_edges": []
+          },
+          "skipped_rowid_ranges": [],
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "compression_locks": {
+          "columns": [
+            "session_id",
+            "holder",
+            "acquired_at",
+            "expires_at"
+          ],
+          "copied_rows": 0,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "range_queries": 0,
+          "rowid_bounds": {
+            "empty": true,
+            "errors": [],
+            "fallback_edges": []
+          },
+          "skipped_rowid_ranges": [],
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "delivery_obligations": {
+          "copied_rows": 0,
+          "status": "missing"
+        },
+        "gateway_routing": {
+          "columns": [
+            "scope",
+            "session_key",
+            "entry_json",
+            "updated_at"
+          ],
+          "copied_rows": 0,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "range_queries": 0,
+          "rowid_bounds": {
+            "empty": true,
+            "errors": [],
+            "fallback_edges": []
+          },
+          "skipped_rowid_ranges": [],
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "messages": {
+          "columns": [
+            "id",
+            "session_id",
+            "role",
+            "content",
+            "tool_call_id",
+            "tool_calls",
+            "tool_name",
+            "effect_disposition",
+            "timestamp",
+            "token_count",
+            "finish_reason",
+            "reasoning",
+            "reasoning_content",
+            "reasoning_details",
+            "codex_reasoning_items",
+            "codex_message_items",
+            "platform_message_id",
+            "observed",
+            "_compressed_summary",
+            "active",
+            "compacted",
+            "api_content",
+            "display_kind",
+            "display_metadata",
+            "display_identity",
+            "display_order",
+            "message_uid",
+            "absorbed_message_uids",
+            "tool_call_uids",
+            "tool_call_uid"
+          ],
+          "copied_rows": 7,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "query_limit_reached": false,
+          "range_queries": 1,
+          "rowid_bounds": {
+            "errors": [],
+            "fallback_edges": [],
+            "high": 7,
+            "low": 1
+          },
+          "skipped_rowid_ranges": [],
+          "skipped_rowid_span": 0,
+          "source_rows": 7,
+          "status": "complete"
+        },
+        "session_model_usage": {
+          "columns": [
+            "session_id",
+            "model",
+            "billing_provider",
+            "billing_base_url",
+            "billing_mode",
+            "task",
+            "api_call_count",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "reasoning_tokens",
+            "estimated_cost_usd",
+            "actual_cost_usd",
+            "cost_status",
+            "cost_source",
+            "first_seen",
+            "last_seen"
+          ],
+          "copied_rows": 0,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "range_queries": 0,
+          "rowid_bounds": {
+            "empty": true,
+            "errors": [],
+            "fallback_edges": []
+          },
+          "skipped_rowid_ranges": [],
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "sessions": {
+          "columns": [
+            "id",
+            "runtime_revision",
+            "runtime_generation",
+            "source",
+            "created_source",
+            "user_id",
+            "session_key",
+            "chat_id",
+            "chat_type",
+            "thread_id",
+            "display_name",
+            "origin_json",
+            "expiry_finalized",
+            "model",
+            "model_config",
+            "system_prompt",
+            "system_prompt_hash",
+            "parent_session_id",
+            "started_at",
+            "ended_at",
+            "end_reason",
+            "message_count",
+            "tool_call_count",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "reasoning_tokens",
+            "cwd",
+            "git_branch",
+            "git_repo_root",
+            "git_metadata_generation",
+            "billing_provider",
+            "billing_base_url",
+            "billing_mode",
+            "estimated_cost_usd",
+            "actual_cost_usd",
+            "cost_status",
+            "cost_source",
+            "pricing_version",
+            "title",
+            "title_source",
+            "last_activity_at",
+            "last_activity_description",
+            "last_activity_provenance",
+            "api_call_count",
+            "handoff_state",
+            "handoff_platform",
+            "handoff_error",
+            "compression_failure_cooldown_until",
+            "compression_failure_error",
+            "compression_fallback_streak",
+            "compression_ineffective_count",
+            "compression_recovery_deadline",
+            "compression_overload_streak",
+            "profile_name",
+            "transport_profile",
+            "rewind_count",
+            "archived",
+            "auto_archived",
+            "pinned",
+            "hidden",
+            "last_read_at",
+            "tool_names",
+            "transcript_revision",
+            "prompt_cache_clock"
+          ],
+          "copied_rows": 7,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "query_limit_reached": false,
+          "range_queries": 1,
+          "rowid_bounds": {
+            "errors": [],
+            "fallback_edges": [],
+            "high": 7,
+            "low": 1
+          },
+          "skipped_rowid_ranges": [],
+          "skipped_rowid_span": 0,
+          "source_rows": 7,
+          "status": "complete"
+        },
+        "state_meta": {
+          "columns": [
+            "key",
+            "value"
+          ],
+          "copied_rows": 6,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_keys": [
+            "fts_cjk_rebuild_high_water",
+            "fts_cjk_rebuild_progress",
+            "fts_cjk_stale",
+            "fts_optimize_available",
+            "fts_rebuild_high_water",
+            "fts_rebuild_progress",
+            "fts_storage_version",
+            "fts_tool_full_content_high_water",
+            "telegram_dm_topic_schema_version"
+          ],
+          "excluded_rows": 1,
+          "mode": "rowid_range_salvage",
+          "query_limit_reached": false,
+          "range_queries": 1,
+          "rowid_bounds": {
+            "errors": [],
+            "fallback_edges": [],
+            "high": 7,
+            "low": 1
+          },
+          "skipped_rowid_ranges": [],
+          "skipped_rowid_span": 0,
+          "source_meta_rows": 7,
+          "status": "complete"
+        },
+        "system_prompts": {
+          "columns": [
+            "hash",
+            "prompt"
+          ],
+          "copied_rows": 0,
+          "destination_rejected_rows": 0,
+          "exact_lookup_recovered": 0,
+          "excluded_rows": 0,
+          "mode": "rowid_range_salvage",
+          "range_queries": 0,
+          "rowid_bounds": {
+            "empty": true,
+            "errors": [],
+            "fallback_edges": []
+          },
+          "skipped_rowid_ranges": [],
+          "source_rows": 0,
+          "status": "complete"
+        },
+        "telegram_dm_topic_bindings": {
+          "copied_rows": 0,
+          "status": "missing"
+        },
+        "telegram_dm_topic_mode": {
+          "copied_rows": 0,
+          "status": "missing"
+        }
+      },
+      "derived_metadata": {
+        "finalized": true,
+        "fts_tables": [
+          "messages_fts",
+          "messages_fts_trigram"
+        ],
+        "model_config_reset": 0,
+        "timestamps_repaired": 0
+      },
+      "inspection": {
+        "errors": [],
+        "journal_mode": "wal",
+        "tables": {
+          "async_delegations": {
+            "available": true,
+            "columns": [
+              "delegation_id",
+              "origin_session",
+              "origin_ui_session_id",
+              "parent_session_id",
+              "state",
+              "dispatched_at",
+              "completed_at",
+              "updated_at",
+              "event_json",
+              "result_json",
+              "delivery_state",
+              "delivery_attempts",
+              "delivered_at",
+              "owner_pid",
+              "owner_started_at",
+              "task_json",
+              "owner_execution_id",
+              "delivery_claim",
+              "delivery_claimed_at",
+              "origin_session_id"
+            ],
+            "rows": 0
+          },
+          "compression_locks": {
+            "available": true,
+            "columns": [
+              "session_id",
+              "holder",
+              "acquired_at",
+              "expires_at"
+            ],
+            "rows": 0
+          },
+          "delivery_obligations": {
+            "available": false,
+            "columns": [],
+            "rows": null
+          },
+          "gateway_routing": {
+            "available": true,
+            "columns": [
+              "scope",
+              "session_key",
+              "entry_json",
+              "updated_at"
+            ],
+            "rows": 0
+          },
+          "messages": {
+            "available": true,
+            "columns": [
+              "id",
+              "session_id",
+              "role",
+              "content",
+              "tool_call_id",
+              "tool_calls",
+              "tool_name",
+              "effect_disposition",
+              "timestamp",
+              "token_count",
+              "finish_reason",
+              "reasoning",
+              "reasoning_content",
+              "reasoning_details",
+              "codex_reasoning_items",
+              "codex_message_items",
+              "platform_message_id",
+              "observed",
+              "_compressed_summary",
+              "active",
+              "compacted",
+              "api_content",
+              "display_kind",
+              "display_metadata",
+              "display_identity",
+              "display_order",
+              "message_uid",
+              "absorbed_message_uids",
+              "tool_call_uids",
+              "tool_call_uid"
+            ],
+            "rows": 7
+          },
+          "runtime_epoch": {
+            "available": true,
+            "columns": [
+              "singleton",
+              "epoch",
+              "instance_id"
+            ],
+            "rows": 0
+          },
+          "session_admissions": {
+            "available": true,
+            "columns": [
+              "seq",
+              "admission_id",
+              "request_id",
+              "principal_id",
+              "target_session_id",
+              "lineage_json",
+              "payload_json",
+              "payload_digest",
+              "intent",
+              "status",
+              "outcome",
+              "owner_epoch",
+              "generation"
+            ],
+            "rows": 0
+          },
+          "session_model_usage": {
+            "available": true,
+            "columns": [
+              "session_id",
+              "model",
+              "billing_provider",
+              "billing_base_url",
+              "billing_mode",
+              "task",
+              "api_call_count",
+              "input_tokens",
+              "output_tokens",
+              "cache_read_tokens",
+              "cache_write_tokens",
+              "reasoning_tokens",
+              "estimated_cost_usd",
+              "actual_cost_usd",
+              "cost_status",
+              "cost_source",
+              "first_seen",
+              "last_seen"
+            ],
+            "rows": 0
+          },
+          "sessions": {
+            "available": true,
+            "columns": [
+              "id",
+              "runtime_revision",
+              "runtime_generation",
+              "source",
+              "created_source",
+              "user_id",
+              "session_key",
+              "chat_id",
+              "chat_type",
+              "thread_id",
+              "display_name",
+              "origin_json",
+              "expiry_finalized",
+              "model",
+              "model_config",
+              "system_prompt",
+              "system_prompt_hash",
+              "parent_session_id",
+              "started_at",
+              "ended_at",
+              "end_reason",
+              "message_count",
+              "tool_call_count",
+              "input_tokens",
+              "output_tokens",
+              "cache_read_tokens",
+              "cache_write_tokens",
+              "reasoning_tokens",
+              "cwd",
+              "git_branch",
+              "git_repo_root",
+              "git_metadata_generation",
+              "billing_provider",
+              "billing_base_url",
+              "billing_mode",
+              "estimated_cost_usd",
+              "actual_cost_usd",
+              "cost_status",
+              "cost_source",
+              "pricing_version",
+              "title",
+              "title_source",
+              "last_activity_at",
+              "last_activity_description",
+              "last_activity_provenance",
+              "api_call_count",
+              "handoff_state",
+              "handoff_platform",
+              "handoff_error",
+              "compression_failure_cooldown_until",
+              "compression_failure_error",
+              "compression_fallback_streak",
+              "compression_ineffective_count",
+              "compression_recovery_deadline",
+              "compression_overload_streak",
+              "profile_name",
+              "transport_profile",
+              "rewind_count",
+              "archived",
+              "auto_archived",
+              "pinned",
+              "hidden",
+              "last_read_at",
+              "tool_names",
+              "transcript_revision",
+              "prompt_cache_clock"
+            ],
+            "rows": 7
+          },
+          "state_meta": {
+            "available": true,
+            "columns": [
+              "key",
+              "value"
+            ],
+            "rows": 7
+          },
+          "system_prompts": {
+            "available": true,
+            "columns": [
+              "hash",
+              "prompt"
+            ],
+            "rows": 0
+          },
+          "telegram_dm_topic_bindings": {
+            "available": false,
+            "columns": [],
+            "rows": null
+          },
+          "telegram_dm_topic_mode": {
+            "available": false,
+            "columns": [],
+            "rows": null
+          },
+          "worker_executions": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "session_id",
+              "kind",
+              "owner_epoch",
+              "generation",
+              "status",
+              "adoption_digest",
+              "last_sequence"
+            ],
+            "rows": 0
+          },
+          "worker_receipts": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "sequence",
+              "payload_digest",
+              "result_json"
+            ],
+            "rows": 0
+          }
+        },
+        "warnings": []
+      },
+      "installed": false,
+      "operation": "recover",
+      "orphan_cleanup": {
+        "compression_locks_removed": 0,
+        "messages_removed": 0,
+        "messages_retained": 0,
+        "session_model_usage_removed": 0,
+        "session_prompt_refs_cleared": 0,
+        "sessions_parent_cleared": 0,
+        "sessions_reconstructed": 0,
+        "system_prompts_removed": 0,
+        "telegram_dm_topic_bindings_removed": 0,
+        "total_removed_or_relinked": 0
+      },
+      "output": "$ROOT/salvaged.db",
+      "partial": false,
+      "runtime_state": {
+        "excluded_tables": {
+          "runtime_epoch": {
+            "available": true,
+            "columns": [
+              "singleton",
+              "epoch",
+              "instance_id"
+            ],
+            "rows": 0
+          },
+          "session_admissions": {
+            "available": true,
+            "columns": [
+              "seq",
+              "admission_id",
+              "request_id",
+              "principal_id",
+              "target_session_id",
+              "lineage_json",
+              "payload_json",
+              "payload_digest",
+              "intent",
+              "status",
+              "outcome",
+              "owner_epoch",
+              "generation"
+            ],
+            "rows": 0
+          },
+          "worker_executions": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "session_id",
+              "kind",
+              "owner_epoch",
+              "generation",
+              "status",
+              "adoption_digest",
+              "last_sequence"
+            ],
+            "rows": 0
+          },
+          "worker_receipts": {
+            "available": true,
+            "columns": [
+              "execution_id",
+              "sequence",
+              "payload_digest",
+              "result_json"
+            ],
+            "rows": 0
+          }
+        },
+        "policy": "transcript-only; runtime ledger excluded; fresh epoch on activation"
+      },
+      "source": "$ROOT/source.db",
+      "source_bundle": [
+        "source.db"
+      ],
+      "source_unchanged": true,
+      "verification": {
+        "complete": true,
+        "errors": [],
+        "foreign_key_check": [],
+        "fts_checks": {
+          "messages_fts": "ok",
+          "messages_fts_trigram": "ok"
+        },
+        "fts_meta": {
+          "fts_storage_version": "3"
+        },
+        "healthy": true,
+        "integrity_check": [
+          "ok"
+        ],
+        "journal_mode": "wal",
+        "loss_detected": false,
+        "opens_cleanly": true,
+        "pending_fts_keys": [],
+        "schema_version": 34,
+        "table_counts": {
+          "async_delegations": 0,
+          "compression_locks": 0,
+          "gateway_routing": 0,
+          "messages": 7,
+          "runtime_epoch": 0,
+          "session_admissions": 0,
+          "session_model_usage": 0,
+          "sessions": 7,
+          "state_meta": 7,
+          "system_prompts": 0,
+          "worker_executions": 0,
+          "worker_receipts": 0
+        },
+        "warnings": []
+      },
+      "verified": true
+    }
+  }
+]

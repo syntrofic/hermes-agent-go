@@ -111,6 +111,8 @@ func (s Set) minus(o Set) Set {
 
 // View is the plugin-dependent registry view for one config (bundled a2a plugin on unless disabled).
 type View struct {
+	// HasXAI isolates dashboard queries from the process profile.
+	HasXAI   func() bool
 	pluginOn bool
 }
 
@@ -421,7 +423,11 @@ func compositeToolsets(v *View, names []string, platform string, explicit bool) 
 	}
 	enabled := configurableSubsetOf(all, platform)
 	off := defaultOffToolsets(platform, explicit)
-	if AllowedForPlatform("x_search", platform) && xaiCredentialsPresent() {
+	hasXAI := v.HasXAI
+	if hasXAI == nil {
+		hasXAI = xaiCredentialsPresent
+	}
+	if AllowedForPlatform("x_search", platform) && hasXAI() {
 		enabled["x_search"] = true
 		delete(off, "x_search")
 	}

@@ -1,0 +1,366 @@
+{
+ "cases": [
+  {
+   "name": "archive_restore_prune",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\b[0-9a-f]{12}\\b",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "restore",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "restore",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--days",
+      "10",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--days",
+      "10"
+     ],
+     "stdin": "no\n"
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--days",
+      "10"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "curator",
+      "prune",
+      "--days",
+      "10",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "status"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger",
+      "--skill",
+      "beta"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger",
+      "--limit",
+      "1"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "1",
+      "--dry-run"
+     ]
+    }
+   ],
+   "watch": [
+    "skills",
+    "skills/.archive",
+    "tree:skills/.archive"
+   ]
+  },
+  {
+   "name": "purge_old_archives",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n",
+    "skills/.archive/oldie/SKILL.md": "---\nname: oldie\ndescription: test skill\n---\n\n# oldie\n\nBody of oldie.\n",
+    "skills/.archive/newer/SKILL.md": "---\nname: newer\ndescription: test skill\n---\n\n# newer\n\nBody of newer.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF",
+    "touch -d '40 days ago' skills/.archive/oldie",
+    "touch -d '2 days ago' skills/.archive/newer"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\b[0-9a-f]{12}\\b",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "30",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "30"
+     ],
+     "stdin": "n\n"
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "30"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "30",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "30",
+      "-y"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "list-archived"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger"
+     ]
+    }
+   ],
+   "watch": [
+    "skills/.archive"
+   ]
+  },
+  {
+   "name": "purge_ttl_config",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n",
+    "config.yaml": "curator:\n  archive_ttl_days: 5\n",
+    "skills/.archive/oldie/SKILL.md": "---\nname: oldie\ndescription: test skill\n---\n\n# oldie\n\nBody of oldie.\n"
+   },
+   "setup": [
+    "touch -d '9 days ago' skills/.archive/oldie"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\b[0-9a-f]{12}\\b",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--dry-run"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "purge",
+      "--days",
+      "0"
+     ]
+    }
+   ],
+   "watch": [
+    "skills/.archive"
+   ]
+  },
+  {
+   "name": "ledger_rollback_entry",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\b[0-9a-f]{12}\\b",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "gamma"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger"
+     ]
+    }
+   ],
+   "watch": [
+    "skills",
+    "tree:skills/devops"
+   ]
+  },
+  {
+   "name": "ledger_disabled",
+   "files": {
+    "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+    "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+    "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+    "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+    "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n",
+    "config.yaml": "skills:\n  ledger: false\n"
+   },
+   "setup": [
+    "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+   ],
+   "scrub": [
+    "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+    "\\d+[smhd] ago *"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "curator",
+      "archive",
+      "gamma"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "restore",
+      "gamma"
+     ]
+    },
+    {
+     "argv": [
+      "curator",
+      "ledger",
+      "--compact"
+     ]
+    }
+   ],
+   "watch": [
+    "skills"
+   ]
+  }
+ ]
+}

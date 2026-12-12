@@ -1,0 +1,632 @@
+{
+  "seed": "# untouched heading\nmodel:\n  provider: custom\n  default: fixture-main\n  context_length: 3072\n  base_url: https://old.invalid/v1\n  api_key: ${TESTONLY_DASHBOARD_CONFIG}\n  api_mode: chat_completions\nagent:\n  personalities:\n    demo: test\nauxiliary:\n  vision:\n    provider: custom\n    base_url: https://vision.invalid/v1\n    key_env: TESTONLY_AUX\n    api_key: ${TESTONLY_DASHBOARD_CONFIG}\ndelegation:\n  provider: custom\n  base_url: https://delegate.invalid/v1\n  api_key: TESTONLY-inline\n",
+  "cases": [
+    {
+      "name": "partial",
+      "body": {
+        "config": {
+          "agent": {
+            "max_turns": 19
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          },
+          "max_turns": 19
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "language",
+      "body": {
+        "config": {
+          "display": {
+            "language": "en"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "preserve",
+      "body": {
+        "config": {
+          "display": {
+            "language": "en"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        },
+        "display": {
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "flat",
+      "body": {
+        "config": {
+          "model": "fixture-main",
+          "_model_meta": {
+            "foo": "virtual"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "context",
+      "body": {
+        "config": {
+          "model_context_length": "16384"
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 16384,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "unset",
+      "body": {
+        "config": {
+          "model_context_length": 0
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "route",
+      "body": {
+        "config": {
+          "model": {
+            "provider": "anthropic"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "anthropic",
+          "default": "fixture-main",
+          "context_length": 3072
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "endpoint",
+      "body": {
+        "config": {
+          "model": {
+            "base_url": "https://else.invalid/v1"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://else.invalid/v1"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "origin",
+      "body": {
+        "config": {
+          "model": {
+            "base_url": "https://OLD.invalid:443/different"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://OLD.invalid:443/different",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "changed_key",
+      "body": {
+        "config": {
+          "model": {
+            "base_url": "https://else.invalid/v1",
+            "api_key": "TESTONLY-changed"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://else.invalid/v1",
+          "api_key": "TESTONLY-changed"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "aux",
+      "body": {
+        "config": {
+          "auxiliary": {
+            "vision": {
+              "provider": "anthropic",
+              "api_key": "TESTONLY-expanded"
+            }
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "anthropic"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "delegation",
+      "body": {
+        "config": {
+          "delegation": {
+            "provider": "anthropic"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "anthropic"
+        }
+      }
+    },
+    {
+      "name": "raw",
+      "body": {
+        "yaml_text": "display:\n  language: fr\n"
+      },
+      "status": 200,
+      "response": {
+        "ok": true
+      },
+      "disk": {
+        "display": {
+          "language": "fr"
+        }
+      }
+    },
+    {
+      "name": "raw_list",
+      "body": {
+        "yaml_text": "- one\n- two\n"
+      },
+      "status": 400,
+      "response": {
+        "detail": "YAML must be a mapping"
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "raw_invalid",
+      "body": {
+        "yaml_text": "model: [\n"
+      },
+      "status": 400,
+      "response": {
+        "detail": "Invalid YAML"
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    },
+    {
+      "name": "raw_empty",
+      "body": {
+        "yaml_text": ""
+      },
+      "status": 400,
+      "response": {
+        "detail": "YAML must be a mapping"
+      },
+      "disk": {
+        "model": {
+          "provider": "custom",
+          "default": "fixture-main",
+          "context_length": 3072,
+          "base_url": "https://old.invalid/v1",
+          "api_key": "${TESTONLY_DASHBOARD_CONFIG}",
+          "api_mode": "chat_completions"
+        },
+        "agent": {
+          "personalities": {
+            "demo": "test"
+          }
+        },
+        "auxiliary": {
+          "vision": {
+            "provider": "custom",
+            "base_url": "https://vision.invalid/v1",
+            "key_env": "TESTONLY_AUX",
+            "api_key": "${TESTONLY_DASHBOARD_CONFIG}"
+          }
+        },
+        "delegation": {
+          "provider": "custom",
+          "base_url": "https://delegate.invalid/v1",
+          "api_key": "TESTONLY-inline"
+        }
+      }
+    }
+  ]
+}

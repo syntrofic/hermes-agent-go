@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -247,16 +248,86 @@ func TestSkillViewExternalWhenLocalDirMissing(t *testing.T) {
 	}
 }
 
-func TestSkillViewPluginStillUnimplemented(t *testing.T) {
+func TestSkillViewPluginQualified(t *testing.T) {
 	env := p5env(t)
-	got := SkillView(map[string]any{"name": "plugin:demo"}, env)
-	err, _ := asMap(t, got)["error"].(string)
-	if !strings.Contains(err, "not implemented") || !strings.Contains(err, "plugin:") {
-		t.Fatalf("plugin typography: %s", got)
+	// Fallthrough: unknown plugin → locate category/skill under skills/
+	os.MkdirAll(filepath.Join(env.HermesHome, "skills", "acme", "widget"), 0o755)
+	writeP7dSkill(t, filepath.Join(env.HermesHome, "skills", "acme", "widget"), "widget", "Acme widget skill", "")
+	got := SkillView(map[string]any{"name": "acme:widget"}, env)
+	m := asMap(t, got)
+	if m["success"] != true {
+		t.Fatalf("fallthrough category/skill: %s", got)
 	}
+	if !strings.Contains(fmt.Sprint(m["content"]), "Acme widget skill") && !strings.Contains(fmt.Sprint(m["description"]), "Acme widget") {
+		// content is full SKILL.md
+		if !strings.Contains(fmt.Sprint(m["content"]), "widget") {
+			t.Fatalf("expected local skill content: %s", got)
+		}
+	}
+
+	// Invalid namespace chars
+	got = SkillView(map[string]any{"name": "bad ns:x"}, env)
+	if !strings.Contains(asMap(t, got)["error"].(string), "Invalid namespace") {
+		t.Fatalf("invalid ns: %s", got)
+	}
+
+	// Enabled plugin skill via filesystem registry
+	plug := filepath.Join(env.HermesHome, "plugins", "demo-plug")
+	os.MkdirAll(filepath.Join(plug, "skills", "hello"), 0o755)
+	os.WriteFile(filepath.Join(plug, "plugin.yaml"), []byte("name: demo-plug\nversion: 0.1.0\ndescription: d\n"), 0o644)
+	os.WriteFile(filepath.Join(plug, "skills", "hello", "SKILL.md"), []byte("---\nname: hello\ndescription: Plugin hello\n---\n# Hello from plugin\n"), 0o644)
+	os.WriteFile(filepath.Join(env.HermesHome, "config.yaml"), []byte("plugins:\n  enabled:\n    - demo-plug\n"), 0o644)
+
+	got = SkillView(map[string]any{"name": "demo-plug:hello"}, env)
+	m = asMap(t, got)
+	if m["success"] != true {
+		t.Fatalf("plugin skill view: %s", got)
+	}
+	if m["name"] != "demo-plug:hello" {
+		t.Fatalf("qualified name: %s", got)
+	}
+	if !strings.Contains(fmt.Sprint(m["content"]), "Hello from plugin") {
+		t.Fatalf("content: %s", got)
+	}
+	if !strings.Contains(fmt.Sprint(m["content"]), "Bundle context") {
+		t.Fatalf("missing bundle banner: %s", got)
+	}
+	if m["readiness_status"] != "available" {
+		t.Fatalf("readiness: %s", got)
+	}
+
+	// Plugin exists but skill missing
+	got = SkillView(map[string]any{"name": "demo-plug:missing"}, env)
+	err := asMap(t, got)["error"].(string)
+	if !strings.Contains(err, "not found in plugin") {
+		t.Fatalf("missing skill in plugin: %s", got)
+	}
+
+	// skill_manage still rejects colon names via validateSkillName
 	got = SkillManage(map[string]any{"action": "edit", "name": "plugin:demo", "content": "x"}, env)
 	err, _ = asMap(t, got)["error"].(string)
-	if !strings.Contains(err, "not implemented") {
-		t.Fatalf("manage plugin typography: %s", got)
+	if !strings.Contains(err, "Invalid skill name") {
+		t.Fatalf("manage colon name: %s", got)
+	}
+}
+
+func TestSkillViewMemoryProviderFilesystemLazy(t *testing.T) {
+	env := p5env(t)
+	// memory.provider = memplug; skills under user plugins/memplug/skills (no Python load)
+	os.WriteFile(filepath.Join(env.HermesHome, "config.yaml"), []byte("memory:\n  provider: memplug\n"), 0o644)
+	dir := filepath.Join(env.HermesHome, "plugins", "memplug", "skills", "recall")
+	os.MkdirAll(dir, 0o755)
+	os.WriteFile(filepath.Join(dir, "SKILL.md"), []byte("---\nname: recall\ndescription: TESTONLY memory skill\n---\n\n# Recall\n"), 0o644)
+
+	got := SkillView(map[string]any{"name": "memplug:recall"}, env)
+	m := asMap(t, got)
+	if m["success"] != true {
+		t.Fatalf("memory provider fs skill: %s", got)
+	}
+	if m["name"] != "memplug:recall" {
+		t.Fatalf("name: %s", got)
+	}
+	if !strings.Contains(fmt.Sprint(m["content"]), "Recall") {
+		t.Fatalf("content: %s", got)
 	}
 }

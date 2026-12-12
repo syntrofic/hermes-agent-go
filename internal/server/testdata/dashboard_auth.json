@@ -1,0 +1,25 @@
+{
+  "providers": [
+    503,
+    {
+      "detail": "no auth providers registered"
+    }
+  ],
+  "me": [
+    200,
+    {
+      "user_id": "local",
+      "email": "",
+      "display_name": "Local",
+      "org_id": "",
+      "provider": "loopback",
+      "expires_at": 0
+    }
+  ],
+  "ws-ticket": [
+    401,
+    {
+      "detail": "Unauthorized"
+    }
+  ]
+}

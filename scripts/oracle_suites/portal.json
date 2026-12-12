@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "name": "info_logged_out",
+      "files": {"config.yaml": "{}\n"},
+      "watch": [],
+      "steps": [
+        {"argv": ["portal", "info"]},
+        {"argv": ["portal", "status"]}
+      ]
+    },
+    {
+      "name": "tools_logged_out",
+      "files": {"config.yaml": "{}\n"},
+      "watch": [],
+      "steps": [{"argv": ["portal", "tools"]}]
+    },
+    {
+      "name": "open_subscription",
+      "files": {},
+      "watch": [],
+      "steps": [{"argv": ["portal", "open"], "env": {"BROWSER": "/bin/true"}}]
+    },
+    {
+      "name": "info_with_provider",
+      "files": {"config.yaml": "model:\n  provider: openai\n  default: TESTONLY-model\n"},
+      "watch": [],
+      "steps": [{"argv": ["portal", "info"]}]
+    },
+    {
+      "name": "info_nous_provider",
+      "files": {"config.yaml": "model:\n  provider: nous\n"},
+      "watch": [],
+      "steps": [{"argv": ["portal", "info"]}]
+    }
+  ]
+}

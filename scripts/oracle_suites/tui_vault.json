@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "sources_default",
+      "requests": [
+        {
+          "method": "vault.sources"
+        },
+        {
+          "method": "vault.list"
+        },
+        {
+          "method": "vault.lock",
+          "params": {}
+        },
+        {
+          "method": "vault.lock",
+          "params": {
+            "name": "bitwarden"
+          }
+        }
+      ]
+    },
+    {
+      "name": "source_set_unknown",
+      "requests": [
+        {
+          "method": "vault.source.set",
+          "params": {
+            "name": "nope",
+            "enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "source_set_bitwarden_off",
+      "requests": [
+        {
+          "method": "vault.source.set",
+          "params": {
+            "name": "bitwarden",
+            "enabled": false
+          }
+        },
+        {
+          "method": "vault.sources"
+        }
+      ]
+    },
+    {
+      "name": "sources_extra",
+      "requests": [
+        {
+          "method": "vault.sources",
+          "params": {
+            "x": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "unlock_not_enabled",
+      "requests": [
+        {
+          "method": "vault.unlock",
+          "params": {
+            "name": "bitwarden",
+            "password": "x"
+          }
+        },
+        {
+          "method": "vault.unlock",
+          "params": {
+            "name": "bitwarden",
+            "password": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "remove_missing_id",
+      "requests": [
+        {
+          "method": "vault.remove",
+          "params": {}
+        },
+        {
+          "method": "vault.remove",
+          "params": {
+            "id": "vault_missing"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -383,6 +383,11 @@ func ConvertMessages(msgs []chatcompletions.Message, includeIDs bool) (contents 
 		if text := coerceText(msg.Content); text != "" {
 			parts = append(parts, map[string]any{"text": text})
 		}
+		if role == "user" {
+			for _, img := range msg.Images {
+				parts = append(parts, map[string]any{"inlineData": map[string]any{"mimeType": img.MIME, "data": img.Base64}})
+			}
+		}
 		for _, tc := range msg.ToolCalls {
 			call := map[string]any{
 				"id": tc.ID,

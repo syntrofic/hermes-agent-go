@@ -1,0 +1,695 @@
+[
+ {
+  "name": "deprecated_login",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "auth.json",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "login"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "The 'hermes login' command has been removed.\nUse 'hermes auth' to manage credentials,\n'hermes model' to select a provider, or 'hermes setup' for full setup.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "login",
+     "--provider",
+     "anthropic",
+     "--no-browser"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "The 'hermes login' command has been removed.\nUse 'hermes auth' to manage credentials,\n'hermes model' to select a provider, or 'hermes setup' for full setup.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "login",
+     "--provider",
+     "unknown-testonly",
+     "--portal-url",
+     "http://127.0.0.1:1"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "The 'hermes login' command has been removed.\nUse 'hermes auth' to manage credentials,\n'hermes model' to select a provider, or 'hermes setup' for full setup.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "logout_without_state",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "auth.json",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "logout"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No provider is currently logged in.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "logout",
+     "--provider",
+     "nous"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No auth state found for Nous Portal.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "logout",
+     "--provider",
+     "openai-codex"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No auth state found for OpenAI Codex.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "logout",
+     "--provider",
+     "xai-oauth"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No auth state found for xAI Grok OAuth (SuperGrok / Premium+).\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "logout_active",
+  "files": {
+   "auth.json": "{\"version\": 1, \"active_provider\": \"openai-codex\", \"providers\": {\"openai-codex\": {\"tokens\": {\"access_token\": \"TESTONLY_stub\", \"refresh_token\": \"TESTONLY_refresh\"}}}, \"credential_pool\": {\"openai-codex\": [{\"id\": \"a1\", \"access_token\": \"TESTONLY_stub\", \"priority\": 0, \"auth_type\": \"oauth\", \"source\": \"manual:device_code\"}]}}",
+   "config.yaml": "model:\n  provider: openai-codex\n  default: test-model\n  base_url: http://127.0.0.1:1\nextra: keep\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:access_token|refresh_token|updated_at)",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "logout"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Logged out of OpenAI Codex.\nRun `hermes model` or configure an API key to use Hermes.\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at)": {
+      "json": {
+       "version": 1,
+       "active_provider": null,
+       "providers": {},
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     },
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "provider": "auto",
+        "default": "test-model",
+        "base_url": "https://openrouter.ai/api/v1"
+       },
+       "extra": "keep"
+      },
+      "raw": "model:\n  provider: auto\n  default: test-model\n  base_url: https://openrouter.ai/api/v1\nextra: keep\n",
+      "mode": "0o640"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "logout"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No provider is currently logged in.\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at)": {
+      "json": {
+       "version": 1,
+       "active_provider": null,
+       "providers": {},
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     },
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "provider": "auto",
+        "default": "test-model",
+        "base_url": "https://openrouter.ai/api/v1"
+       },
+       "extra": "keep"
+      },
+      "raw": "model:\n  provider: auto\n  default: test-model\n  base_url: https://openrouter.ai/api/v1\nextra: keep\n",
+      "mode": "0o640"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "logout_configured",
+  "files": {
+   "config.yaml": "model:\n  provider: openai-codex\n  default: test-model\nextra: keep\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "auth.json",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "logout"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Logged out of OpenAI Codex.\nRun `hermes model` or configure an API key to use Hermes.\n",
+    "files": {
+     "auth.json": null,
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "provider": "auto",
+        "default": "test-model"
+       },
+       "extra": "keep"
+      },
+      "raw": "model:\n  provider: auto\n  default: test-model\nextra: keep\n",
+      "mode": "0o640"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "wizard_nontty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml",
+   "auth.json",
+   "SOUL.md"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "setup"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n☤ Hermes Setup — Non-interactive mode\n\n  Running in a non-interactive environment (no TTY detected).\n  The interactive wizard cannot be used here.\n\n  Configure Hermes using environment variables or config commands:\n    hermes config set model.provider custom\n    hermes config set model.base_url http://localhost:8080/v1\n    hermes config set model.default your-model-name\n\n  Or set OPENROUTER_API_KEY (OpenRouter) / OPENAI_API_KEY (OpenAI) in your environment.\n  Run 'hermes setup' in an interactive terminal to use the full wizard.\n\n",
+    "files": {
+     "config.yaml": null,
+     "auth.json": null,
+     "SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "setup",
+     "--non-interactive"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n☤ Hermes Setup — Non-interactive mode\n\n  Running in a non-interactive environment (no TTY detected).\n  The interactive wizard cannot be used here.\n\n  Configure Hermes using environment variables or config commands:\n    hermes config set model.provider custom\n    hermes config set model.base_url http://localhost:8080/v1\n    hermes config set model.default your-model-name\n\n  Or set OPENROUTER_API_KEY (OpenRouter) / OPENAI_API_KEY (OpenAI) in your environment.\n  Run 'hermes setup' in an interactive terminal to use the full wizard.\n\n",
+    "files": {
+     "config.yaml": null,
+     "auth.json": null,
+     "SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "setup",
+     "terminal"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n☤ Hermes Setup — Non-interactive mode\n\n  Running in a non-interactive environment (no TTY detected).\n  The interactive wizard cannot be used here.\n\n  Configure Hermes using environment variables or config commands:\n    hermes config set model.provider custom\n    hermes config set model.base_url http://localhost:8080/v1\n    hermes config set model.default your-model-name\n\n  Or set OPENROUTER_API_KEY (OpenRouter) / OPENAI_API_KEY (OpenAI) in your environment.\n  Run 'hermes setup' in an interactive terminal to use the full wizard.\n\n",
+    "files": {
+     "config.yaml": null,
+     "auth.json": null,
+     "SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "setup",
+     "model",
+     "--quick"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n☤ Hermes Setup — Non-interactive mode\n\n  Running in a non-interactive environment (no TTY detected).\n  The interactive wizard cannot be used here.\n\n  Configure Hermes using environment variables or config commands:\n    hermes config set model.provider custom\n    hermes config set model.base_url http://localhost:8080/v1\n    hermes config set model.default your-model-name\n\n  Or set OPENROUTER_API_KEY (OpenRouter) / OPENAI_API_KEY (OpenAI) in your environment.\n  Run 'hermes setup' in an interactive terminal to use the full wizard.\n\n",
+    "files": {
+     "config.yaml": null,
+     "auth.json": null,
+     "SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "setup",
+     "--portal"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n☤ Hermes Setup — Non-interactive mode\n\n  Running in a non-interactive environment (no TTY detected).\n  The interactive wizard cannot be used here.\n\n  Configure Hermes using environment variables or config commands:\n    hermes config set model.provider custom\n    hermes config set model.base_url http://localhost:8080/v1\n    hermes config set model.default your-model-name\n\n  Or set OPENROUTER_API_KEY (OpenRouter) / OPENAI_API_KEY (OpenAI) in your environment.\n  Run 'hermes setup' in an interactive terminal to use the full wizard.\n\n",
+    "files": {
+     "config.yaml": null,
+     "auth.json": null,
+     "SOUL.md": {
+      "text": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "wizard_reset",
+  "files": {
+   "config.yaml": "extra: keep\nmodel:\n  provider: custom\n  default: mymodel\n"
+  },
+  "sql": {},
+  "scrub": [
+   "pre-setup\\.\\d{8}-\\d{6}(?:-\\d+)?"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "setup",
+     "--reset",
+     "--non-interactive"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "✓ Configuration reset to defaults.\n  Previous config backed up to: <HOME>/.hermes/backups/config/config.yaml.<SCRUB>\n\n☤ Hermes Setup — Non-interactive mode\n\n  Running in a non-interactive environment (no TTY detected).\n  The interactive wizard cannot be used here.\n\n  Configure Hermes using environment variables or config commands:\n    hermes config set model.provider custom\n    hermes config set model.base_url http://localhost:8080/v1\n    hermes config set model.default your-model-name\n\n  Or set OPENROUTER_API_KEY (OpenRouter) / OPENAI_API_KEY (OpenAI) in your environment.\n  Run 'hermes setup' in an interactive terminal to use the full wizard.\n\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "_config_version": 56
+      },
+      "raw": "_config_version: 56\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "wizard_managed",
+  "files": {
+   ".managed": "nix\n",
+   "config.yaml": "keep: true\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "setup",
+     "--reset"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "keep": true
+      },
+      "raw": "keep: true\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "Cannot run setup wizard: this Hermes installation is managed by nix.\nUse your package manager to upgrade or reinstall Hermes.\n"
+   }
+  ]
+ },
+ {
+  "name": "acknowledgement",
+  "files": {
+   "config.yaml": "custom: preserve\nsecurity:\n  acked_advisories: [existing]\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "doctor",
+     "--ack",
+     "unknown"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "Unknown advisory ID: 'unknown'. Known IDs: shai-hulud-2026-05\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "custom": "preserve",
+       "security": {
+        "acked_advisories": [
+         "existing"
+        ]
+       }
+      },
+      "raw": "custom: preserve\nsecurity:\n  acked_advisories: [existing]\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "doctor",
+     "--ack",
+     "shai-hulud-2026-05"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  ✓ Acknowledged advisory shai-hulud-2026-05. It will no longer trigger startup banners.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "custom": "preserve",
+       "security": {
+        "acked_advisories": [
+         "existing",
+         "shai-hulud-2026-05"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "custom: preserve\nsecurity:\n  acked_advisories: [existing, shai-hulud-2026-05]\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "doctor",
+     "--ack",
+     "shai-hulud-2026-05"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "  ✓ Acknowledged advisory shai-hulud-2026-05. It will no longer trigger startup banners.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "custom": "preserve",
+       "security": {
+        "acked_advisories": [
+         "existing",
+         "shai-hulud-2026-05"
+        ]
+       },
+       "_config_version": 56
+      },
+      "raw": "custom: preserve\nsecurity:\n  acked_advisories: [existing, shai-hulud-2026-05]\n_config_version: 56\n",
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

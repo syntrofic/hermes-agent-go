@@ -1,0 +1,314 @@
+[
+ {
+  "name": "xai_clean",
+  "files": {
+   "config.yaml": "principal:\n  provider: xai\n  model: grok-4.3\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "migrate",
+     "xai"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n◆ xAI Model Retirement Migration (May 15, 2026)\n\n  ✓ No retired xAI models in config — nothing to migrate.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "principal": {
+        "provider": "xai",
+        "model": "grok-4.3"
+       }
+      },
+      "raw": "principal:\n  provider: xai\n  model: grok-4.3\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "xai_dry_and_apply",
+  "files": {
+   "config.yaml": "# Hermes config (sample)\nprincipal:\n  provider: xai             # the main model\n  model: grok-4-1-fast-non-reasoning  # retiring May 15\n  temperature: 0.5\nauxiliary:\n  vision:\n    provider: xai\n    model: grok-4-fast-reasoning  # retiring\n  compression:\n    provider: openai         # not affected\n    model: gpt-4o-mini\ndelegation:\n  model: grok-code-fast-1    # retiring\n"
+  },
+  "sql": {},
+  "scrub": [
+   "config\\.yaml\\.pre-migrate-xai\\.\\d{8}-\\d{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "migrate",
+     "xai"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n◆ xAI Model Retirement Migration (May 15, 2026)\n\n  Found 3 retired xAI model reference(s):\n\n    ⚠ principal.model: 'grok-4-1-fast-non-reasoning' → use 'grok-4.3' (set reasoning_effort: \"none\")\n    ⚠ auxiliary.vision.model: 'grok-4-fast-reasoning' → use 'grok-4.3'\n    ⚠ delegation.model: 'grok-code-fast-1' → use 'grok-4.3'\n\n    → Migration guide: https://docs.x.ai/developers/migration/may-15-retirement\n\nDry-run mode — no changes written.\nRe-run with `hermes migrate xai --apply` to rewrite <HOME>/.hermes/config.yaml in-place (backup created automatically).\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "principal": {
+        "provider": "xai",
+        "model": "grok-4-1-fast-non-reasoning",
+        "temperature": 0.5
+       },
+       "auxiliary": {
+        "vision": {
+         "provider": "xai",
+         "model": "grok-4-fast-reasoning"
+        },
+        "compression": {
+         "provider": "openai",
+         "model": "gpt-4o-mini"
+        }
+       },
+       "delegation": {
+        "model": "grok-code-fast-1"
+       }
+      },
+      "raw": "# Hermes config (sample)\nprincipal:\n  provider: xai             # the main model\n  model: grok-4-1-fast-non-reasoning  # retiring May 15\n  temperature: 0.5\nauxiliary:\n  vision:\n    provider: xai\n    model: grok-4-fast-reasoning  # retiring\n  compression:\n    provider: openai         # not affected\n    model: gpt-4o-mini\ndelegation:\n  model: grok-code-fast-1    # retiring\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "migrate",
+     "xai",
+     "--apply"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n◆ xAI Model Retirement Migration (May 15, 2026)\n\n  Found 3 retired xAI model reference(s):\n\n    ⚠ principal.model: 'grok-4-1-fast-non-reasoning' → use 'grok-4.3' (set reasoning_effort: \"none\")\n    ⚠ auxiliary.vision.model: 'grok-4-fast-reasoning' → use 'grok-4.3'\n    ⚠ delegation.model: 'grok-code-fast-1' → use 'grok-4.3'\n\n    → Migration guide: https://docs.x.ai/developers/migration/may-15-retirement\n\n  ✓ Backup: <HOME>/.hermes/backups/config/<SCRUB>\n  ✓ Updated 3 slot(s) in <HOME>/.hermes/config.yaml\n\nRun `hermes doctor` to confirm no retired xAI models remain.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "principal": {
+        "provider": "xai",
+        "model": "grok-4.3",
+        "temperature": 0.5,
+        "reasoning_effort": "none"
+       },
+       "auxiliary": {
+        "vision": {
+         "provider": "xai",
+         "model": "grok-4.3"
+        },
+        "compression": {
+         "provider": "openai",
+         "model": "gpt-4o-mini"
+        }
+       },
+       "delegation": {
+        "model": "grok-4.3"
+       }
+      },
+      "raw": "# Hermes config (sample)\nprincipal:\n  provider: xai             # the main model\n  model: grok-4.3                     # retiring May 15\n  temperature: 0.5\n  reasoning_effort: none\nauxiliary:\n  vision:\n    provider: xai\n    model: grok-4.3               # retiring\n  compression:\n    provider: openai         # not affected\n    model: gpt-4o-mini\ndelegation:\n  model: grok-4.3            # retiring\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "xai_apply_no_backup",
+  "files": {
+   "config.yaml": "principal:\n  model: grok-3\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "migrate",
+     "xai",
+     "--apply",
+     "--no-backup"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n◆ xAI Model Retirement Migration (May 15, 2026)\n\n  Found 1 retired xAI model reference(s):\n\n    ⚠ principal.model: 'grok-3' → use 'grok-4.3'\n\n    → Migration guide: https://docs.x.ai/developers/migration/may-15-retirement\n\n  ✓ Updated 1 slot(s) in <HOME>/.hermes/config.yaml\n\nRun `hermes doctor` to confirm no retired xAI models remain.\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "principal": {
+        "model": "grok-4.3"
+       }
+      },
+      "raw": "principal:\n  model: grok-4.3\n",
+      "mode": "0o640"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "bare_none_found",
+  "files": {
+   "config.yaml": "principal:\n  provider: xai\n  model: grok-4.3\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "migrate"
+    ],
+    "stdin": "",
+    "env": {
+     "HERMES_NONINTERACTIVE": "1"
+    },
+    "exit": 0,
+    "stdout": "  No other agent setup found on this computer. Import one with: hermes migrate openclaw, hermes migrate claude-code, hermes migrate codex, hermes migrate cursor, hermes migrate grok-bot, hermes migrate openbot\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "relay_empty",
+  "files": {
+   ".env": ""
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   ".env",
+   "relay-plugins.toml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "migrate",
+     "relay"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  <HOME>/.hermes: nothing to migrate (no legacy exporter variables).\n",
+    "files": {
+     ".env": {
+      "text": "",
+      "mode": "0o644"
+     },
+     "relay-plugins.toml": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "relay_migrate",
+  "files": {
+   ".env": "HERMES_NEMO_RELAY_ATIF_ENABLED=1\nOPENAI_API_KEY=TESTONLY-openai\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   ".env",
+   "relay-plugins.toml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "migrate",
+     "relay"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "\n\u001b[1;33m⚠  NeMo Relay exporter configuration migrated\u001b[0m\n   Relay no longer reads the legacy HERMES_NEMO_RELAY_ATIF_*/ATOF_* variables.\n   Each profile below now has a generated relay-plugins.toml selected by\n   HERMES_NEMO_RELAY_PLUGINS_TOML in its .env (legacy lines commented out, not deleted):\n     • default: <HOME>/.hermes/relay-plugins.toml\n   Restart the gateway to apply the migrated exporter settings. Review the file and adjust paths if needed.\n",
+    "files": {
+     ".env": {
+      "text": "# migrated to relay-plugins.toml: HERMES_NEMO_RELAY_ATIF_ENABLED=1\nOPENAI_API_KEY=TESTONLY-openai\nHERMES_NEMO_RELAY_PLUGINS_TOML=<TMP>/u/.hermes/relay-plugins.toml\n",
+      "mode": "0o644"
+     },
+     "relay-plugins.toml": {
+      "text": "# NeMo Relay plugin configuration for Hermes (selected via HERMES_NEMO_RELAY_PLUGINS_TOML in .env).\n# Generated by `hermes update` from the legacy HERMES_NEMO_RELAY_ATIF_*/ATOF_* variables,\n# which Relay no longer reads. Edit this file to change exporters.\nversion = 1\n\n[[components]]\nkind = \"observability\"\nenabled = true\n\n[components.config]\nversion = 4\nenable_full_payloads = false\n\n[components.config.atif]\nenabled = true\nagent_name = \"Hermes Agent\"\nmodel_name = \"unknown\"\nfilename_template = \"hermes-atif-{session_id}.json\"\ninclude_observed_events = true\ninclude_llm_requests = true\n\n[components.config.opentelemetry]\nenabled = false\nendpoints = []\nfile_sinks = []\n\n[components.config.policy]\nunknown_component = \"warn\"\nunknown_field = \"warn\"\nunsupported_value = \"error\"\n",
+      "mode": "0o644"
+     }
+    }
+   },
+   {
+    "argv": [
+     "migrate",
+     "relay"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  <HOME>/.hermes: nothing to migrate (no legacy exporter variables).\n",
+    "files": {
+     ".env": {
+      "text": "# migrated to relay-plugins.toml: HERMES_NEMO_RELAY_ATIF_ENABLED=1\nOPENAI_API_KEY=TESTONLY-openai\nHERMES_NEMO_RELAY_PLUGINS_TOML=<TMP>/u/.hermes/relay-plugins.toml\n",
+      "mode": "0o644"
+     },
+     "relay-plugins.toml": {
+      "text": "# NeMo Relay plugin configuration for Hermes (selected via HERMES_NEMO_RELAY_PLUGINS_TOML in .env).\n# Generated by `hermes update` from the legacy HERMES_NEMO_RELAY_ATIF_*/ATOF_* variables,\n# which Relay no longer reads. Edit this file to change exporters.\nversion = 1\n\n[[components]]\nkind = \"observability\"\nenabled = true\n\n[components.config]\nversion = 4\nenable_full_payloads = false\n\n[components.config.atif]\nenabled = true\nagent_name = \"Hermes Agent\"\nmodel_name = \"unknown\"\nfilename_template = \"hermes-atif-{session_id}.json\"\ninclude_observed_events = true\ninclude_llm_requests = true\n\n[components.config.opentelemetry]\nenabled = false\nendpoints = []\nfile_sinks = []\n\n[components.config.policy]\nunknown_component = \"warn\"\nunknown_field = \"warn\"\nunsupported_value = \"error\"\n",
+      "mode": "0o644"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "relay_all_profiles_noop",
+  "files": {
+   "config.yaml": "{}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "migrate",
+     "relay",
+     "--all-profiles"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "  <HOME>/.hermes: nothing to migrate (no .env).\n",
+    "files": {}
+   }
+  ]
+ }
+]

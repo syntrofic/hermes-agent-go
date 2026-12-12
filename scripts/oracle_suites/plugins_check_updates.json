@@ -1,0 +1,25 @@
+{"cases": [
+ {"name": "check_empty", "stderr": false,
+  "steps": [{"argv": ["plugins", "check-updates"]}],
+  "watch": ["config.yaml"]},
+ {"name": "check_json_empty", "stderr": false,
+  "steps": [{"argv": ["plugins", "check-updates", "--json"]}],
+  "watch": ["config.yaml"]},
+ {"name": "check_manual", "stderr": false,
+  "files": {
+    "plugins/manualplug/plugin.yaml": "name: manualplug\nversion: 0.1.0\ndescription: TESTONLY manual\n",
+    "plugins/manualplug/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "steps": [{"argv": ["plugins", "check-updates"]}],
+  "watch": ["config.yaml"]},
+ {"name": "check_manual_json", "stderr": false,
+  "files": {
+    "plugins/manualplug/plugin.yaml": "name: manualplug\nversion: 0.1.0\ndescription: TESTONLY manual\n",
+    "plugins/manualplug/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "steps": [{"argv": ["plugins", "check-updates", "--json"]}],
+  "watch": ["config.yaml"]},
+ {"name": "check_alias", "stderr": false,
+  "steps": [{"argv": ["plugins", "check"]}],
+  "watch": ["config.yaml"]}
+]}

@@ -1,0 +1,218 @@
+[
+ [
+  "",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "",
+   "status": "ok"
+  }
+ ],
+ [
+  "history",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "No history yet.",
+   "status": "ok"
+  }
+ ],
+ [
+  "help",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "Hermes Console\n\nSupported commands:\n * auth add                         Add a pooled credential\n   auth list                        List pooled credentials\n * auth logout                      Log out a provider and clear stored auth state\n * auth priority                    Move a pooled credential to a priority (0 = tried first under fill_first)\n * auth refresh                     Refresh a pooled OAuth credential's tokens and clear its cooldown\n * auth remove                      Remove a pooled credential by index, id, or label\n * auth reset                       Clear exhaustion status for a provider's credentials (all, or one target)\n   auth status                      Show auth status for a provider\n * backup                           Back up Hermes home directory to a zip file\n * bundles create                   Create a new skill bundle\n * bundles delete                   Delete a skill bundle\n   bundles list                     List installed skill bundles\n * bundles reload                   Re-scan the bundles directory and report changes\n   bundles show                     Show one bundle's contents\n * checkpoints clear                Delete the entire checkpoint base (all /rollback history)\n * checkpoints clear-legacy         Delete only the legacy-<ts>/ archives from v1 migration\n   checkpoints list                 Alias for 'status'\n * checkpoints prune                Delete orphan/stale checkpoints and GC the store\n   checkpoints status               Show total size, project count, and per-project breakdown\n   config check                     Check for missing/outdated config\n   config env-path                  Print .env file path\n * config migrate                   Update config with new options.\n   config path                      Print config.yaml path.\n * config set <key> <value>         Set a configuration value.\n   config show                      Show current configuration.\n * cron create                      Create a scheduled job\n * cron edit                        Edit an existing scheduled job\n   cron list [--all]                List scheduled jobs.\n * cron pause <job>                 Pause a scheduled job.\n * cron remove                      Remove a scheduled job\n * cron resume <job>                Resume a paused cron job.\n * cron run <job>                   Run a job on the next scheduler tick.\n   cron status                      Show cron scheduler status.\n * cron tick                        Run due jobs once and exit\n * curator archive                  Manually archive a skill (move to .archive/, excluded from prompt)\n * curator backup                   Take a manual tar.gz snapshot of ~/.hermes/skills/ (curator also does thi...\n   curator list-archived            List archived skills\n * curator pause                    Pause the curator until resumed\n * curator pin                      Pin a skill so the curator never auto-transitions it\n * curator prune                    Bulk-archive curator-managed skills idle for >= N days (default: curator....\n * curator restore                  Restore an archived skill\n * curator resume                   Resume a paused curator\n * curator rollback                 Restore ~/.hermes/skills/ from a curator snapshot, or a single mutation b...\n * curator run                      Trigger a curator review now\n   curator status                   Show curator status and skill stats\n * curator unpin                    Unpin a skill\n * debug delete                     Delete a paste uploaded by 'hermes debug share'\n * debug share                      Upload an allowlisted debug summary to a public paste (full logs: --nous)\n   doctor                           Run diagnostics without auto-fix.\n   dump                             Dump setup summary for support/debugging\n * hooks doctor                     Check each configured hook: exec bit, allowlist, mtime drift, JSON validi...\n   hooks list                       List configured hooks with matcher, timeout, and consent status\n * hooks revoke                     Remove a command's allowlist entries (a running gateway drops it within a...\n * hooks test                       Fire every hook matching <event> against a synthetic payload\n * import                           Restore a Hermes backup from a zip file\n   insights                         Show usage insights and analytics\n * kanban archive                   Archive one or more tasks\n * kanban assign                    Assign or reassign a task\n   kanban assignments               Run `hermes kanban assignments`.\n * kanban block                     Mark one or more tasks blocked\n * kanban boards create             Create a new board\n   kanban boards current            Run `hermes kanban boards current`.\n   kanban boards list               List all boards with task counts\n * kanban boards rename             Change a board's human-readable display name (slug is immutable)\n * kanban boards rm                 Archive (default) or delete a board\n * kanban boards set-workdir        Run `hermes kanban boards set-workdir`.\n * kanban boards switch             Set the active board for subsequent CLI calls\n * kanban claim                     Atomically claim a ready task (prints resolved workspace path)\n * kanban comment                   Append a comment\n * kanban complete                  Mark one or more tasks done\n   kanban context                   Print the full context a worker sees for a task (title + body + parent re...\n * kanban create                    Create a new task\n   kanban diagnose                  Run `hermes kanban diagnose`.\n * kanban edit                      Edit task fields or recovery fields on an already-completed task\n   kanban heartbeat                 Emit a heartbeat event for a running task (worker liveness signal)\n * kanban init                      Create kanban.db if missing (idempotent)\n * kanban link                      Add a parent->child dependency\n   kanban list                      List tasks\n * kanban promote                   Manually move one or more todo/blocked tasks to ready (recovery path)\n * kanban reassign                  Reassign a task to a different profile, optionally reclaiming first\n * kanban reclaim                   Release an active worker claim on a running task\n   kanban runs                      Show attempt history for a task (one row per run: profile, outcome, elaps...\n * kanban schedule                  Park one or more tasks in Scheduled (waiting on time, not human input)\n   kanban show                      Show a task with comments + events\n   kanban stats                     Per-status + per-assignee counts + oldest-ready age\n * kanban unblock                   Return blocked/scheduled tasks to ready, or todo while parents remain open\n * kanban unlink                    Remove a parent->child dependency\n   logs [name] [-n N]               Show recent Hermes logs.\n * mcp add                          Add an MCP server (discovery-first install)\n   mcp catalog                      List Nous-approved MCPs available for one-click install\n * mcp configure                    Toggle tool selection\n * mcp install                      Install a catalog MCP by name (e.g. `hermes mcp install deepwiki`)\n   mcp list                         List configured MCP servers\n * mcp login                        Force re-authentication for an OAuth-based MCP server\n * mcp picker                       Interactive catalog picker (also the default for `hermes mcp`)\n * mcp reauth                       Re-authenticate one OAuth MCP server, or all of them (--all)\n * mcp remove                       Remove an MCP server\n   mcp test                         Test MCP server connection\n * memory off                       Disable external provider (built-in only)\n * memory reset                     Erase all built-in memory (MEMORY.md and USER.md)\n   memory status                    Show current memory provider config\n * pairing approve                  Approve a pairing request\n * pairing clear-pending            Clear all pending codes\n   pairing list                     Show pending + approved users\n * pairing revoke                   Revoke user access\n   pets doctor                      Check pet setup + terminal graphics support\n * pets install                     Install a pet from the gallery\n   pets list                        Browse the petdex gallery\n * pets off                         Disable the pet display\n * pets remove                      Delete an installed pet\n * pets scale                       Resize the pet everywhere (display.pet.scale)\n * pets select                      Set the active pet (writes display.pet.*)\n   pets show                        Animate the active pet in the terminal\n * plugins disable                  Disable a plugin without removing it\n * plugins enable                   Enable a disabled plugin\n * plugins install                  Install a plugin from the curated catalog, a Git URL, or owner/repo\n   plugins list                     List installed plugins\n * plugins remove                   Remove an installed plugin\n * plugins update                   Update an installed plugin, or with no name every plugin that has an update\n   portal info                      Show Portal auth + Tool Gateway routing summary\n   portal tools                     List Tool Gateway tools and which are routed via Nous\n   profile                          Show active profile status.\n * profile create                   Create a new profile\n * profile delete                   Delete a profile\n * profile describe                 Read or set a profile's description (used by the kanban orchestrator)\n * profile export                   Export a profile to archive\n * profile import                   Import a profile from archive\n   profile info                     Show a profile's distribution manifest (version, requirements, source)\n * profile install                  Install a profile distribution from a git URL or local directory\n   profile list                     List all profiles\n * profile rename                   Rename a profile ('default': sets a display name; id unchanged)\n   profile show                     Show profile details\n * profile update                   Re-pull a distribution and apply updates (user data preserved)\n * profile use                      Set sticky default profile\n * project add-folder               Add a folder to a project\n * project archive                  Archive a project\n * project bind-board               Bind a kanban board to a project\n * project create                   Create a new project\n   project list                     List projects\n * project remove-folder            Remove a folder from a project\n * project rename                   Rename a project\n * project restore                  Restore an archived project\n * project set-primary              Set the primary folder\n   project show                     Show a project's details\n * project use                      Set the active project\n   prompt-size                      Show a byte breakdown of the system prompt + tool schemas\n   security audit                   Run a one-shot supply-chain audit\n * send --to <target> <message>     Send a message to a configured platform.\n * sessions export <output> [--source SOURCE] [--session-id ID] Export sessions to JSONL.\n   sessions list [--limit N]        List recent sessions.\n * sessions optimize [--force]      Optimize the session store.\n * sessions rename <session> <title> Rename a session.\n * sessions repair [--check-only] [--no-backup] Repair a malformed session database schema.\n   sessions stats                   Show session store statistics.\n * skills audit                     Re-scan installed hub skills\n   skills browse                    Browse all available skills (paginated)\n   skills check                     Check installed hub skills for updates\n   skills diff                      Show how your copy of a bundled skill differs from the stock version\n   skills inspect                   Preview a skill without installing\n * skills install                   Install a skill\n   skills list                      List installed skills\n   skills list-modified             List bundled skills you've edited (which `hermes update` keeps)\n * skills opt-in                    Re-enable bundled-skill seeding (undo opt-out)\n * skills opt-out                   Stop bundled skills from being seeded into this profile\n * skills repair-official           Backfill or restore official optional skills from repo source\n * skills reset                     Reset a bundled skill — clears 'user-modified' tracking so updates work a...\n   skills search                    Search skill registries\n * skills snapshot export           Export installed skills to a file\n * skills snapshot import           Import and install skills from a file\n * skills tap add                   Add a GitHub repo as skill source\n   skills tap list                  List configured taps\n * skills tap remove                Remove a tap\n * skills uninstall                 Remove a hub-installed skill\n * skills update                    Update installed hub skills\n   slack manifest                   Print or write a Slack app manifest with every gateway command registered...\n   status                           Show Hermes component status.\n * tools disable                    Disable toolsets or MCP tools\n * tools enable                     Enable toolsets or MCP tools\n   tools list                       Show all tools and their enabled/disabled status\n * tools post-setup                 Run a provider's post-setup install hook (npm/pip/binary)\n   version                          Show Hermes version information.\n   webhook list                     List all dynamic subscriptions\n * webhook remove                   Remove a subscription\n * webhook subscribe                Create a webhook subscription\n   webhook test                     Send a test POST to a webhook route\n\n* requires confirmation\nBuilt-ins: help, help <command>, history, clear, exit, quit",
+   "status": "ok"
+  }
+ ],
+ [
+  "hermes help config set",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "config set <key> <value>\nSet a configuration value.",
+   "status": "ok"
+  }
+ ],
+ [
+  "history",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "1: help\n2: hermes help config set",
+   "status": "ok"
+  }
+ ],
+ [
+  "help sessions list",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "sessions list [--limit N]\nList recent sessions.",
+   "status": "ok"
+  }
+ ],
+ [
+  "hermes config edit",
+  {
+   "command": "hermes config edit",
+   "confirmation_message": "",
+   "output": "`config edit` opens an editor and is not available in Hermes Console.",
+   "status": "error"
+  }
+ ],
+ [
+  "chat hello",
+  {
+   "command": "chat hello",
+   "confirmation_message": "",
+   "output": "`hermes chat` is not available in Hermes Console.",
+   "status": "error"
+  }
+ ],
+ [
+  "status | cat",
+  {
+   "command": "status | cat",
+   "confirmation_message": "",
+   "output": "Hermes Console does not run shell syntax. Use one supported Hermes command at a time.",
+   "status": "error"
+  }
+ ],
+ [
+  "x && y",
+  {
+   "command": "x && y",
+   "confirmation_message": "",
+   "output": "Hermes Console does not run shell syntax. Use one supported Hermes command at a time.",
+   "status": "error"
+  }
+ ],
+ [
+  "help badc",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "Unsupported Hermes Console command: badc. Did you mean: backup?",
+   "status": "error"
+  }
+ ],
+ [
+  "config set foo bar",
+  {
+   "command": "config set foo bar",
+   "confirmation_message": "Update Hermes configuration?",
+   "output": "",
+   "status": "confirm_required"
+  }
+ ],
+ [
+  "cron pause abc",
+  {
+   "command": "cron pause abc",
+   "confirmation_message": "Pause this cron job?",
+   "output": "",
+   "status": "confirm_required"
+  }
+ ],
+ [
+  "send --to nowhere filler",
+  {
+   "command": "send --to nowhere filler",
+   "confirmation_message": "Send this message?",
+   "output": "",
+   "status": "confirm_required"
+  }
+ ],
+ [
+  "plugins install dummy",
+  {
+   "command": "plugins install dummy",
+   "confirmation_message": "Run `hermes plugins install`?",
+   "output": "",
+   "status": "confirm_required"
+  }
+ ],
+ [
+  "sessions delete id",
+  {
+   "command": "sessions delete id",
+   "confirmation_message": "",
+   "output": "`sessions delete` and `sessions prune` are not available in Hermes Console.",
+   "status": "error"
+  }
+ ],
+ [
+  "--version",
+  {
+   "command": "--version",
+   "confirmation_message": "",
+   "output": "--version is not available in Hermes Console.",
+   "status": "error"
+  }
+ ],
+ [
+  "config show '",
+  {
+   "command": "config show '",
+   "confirmation_message": "",
+   "output": "Could not parse command: No closing quotation",
+   "status": "error"
+  }
+ ],
+ [
+  "logs -f",
+  {
+   "command": "logs -f",
+   "confirmation_message": "",
+   "output": "`logs -f` is not available in Hermes Console.",
+   "status": "error"
+  }
+ ],
+ [
+  "logs -n 1000",
+  {
+   "command": "logs -n 1000",
+   "confirmation_message": "",
+   "output": "logs --lines must be between 1 and 500",
+   "status": "error"
+  }
+ ],
+ [
+  "sessions list --limit 201",
+  {
+   "command": "sessions list --limit 201",
+   "confirmation_message": "",
+   "output": "sessions list --limit must be between 1 and 200",
+   "status": "error"
+  }
+ ],
+ [
+  "clear",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "\u001b[2J\u001b[H",
+   "status": "clear"
+  }
+ ],
+ [
+  "history",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "1: help\n2: hermes help config set\n3: help sessions list\n4: help badc",
+   "status": "ok"
+  }
+ ],
+ [
+  "exit",
+  {
+   "command": "",
+   "confirmation_message": "",
+   "output": "",
+   "status": "exit"
+  }
+ ]
+]

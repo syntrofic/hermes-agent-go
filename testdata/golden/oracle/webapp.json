@@ -1,0 +1,108 @@
+[
+  {
+    "args": [],
+    "config": "{}\n",
+    "built": false,
+    "code": 1,
+    "stdout": "The Webapp is off. Set webapp.enabled: true in <HOME>/config.yaml, then run hermes webapp again.\n"
+  },
+  {
+    "args": [
+      "--status"
+    ],
+    "config": "{}\n",
+    "built": false,
+    "code": 1,
+    "stdout": "The Webapp is off. Set webapp.enabled: true in <HOME>/config.yaml, then run hermes webapp.\n"
+  },
+  {
+    "args": [
+      "--build-only"
+    ],
+    "config": "{}\n",
+    "built": false,
+    "code": 1,
+    "stdout": "✗ HERMES_WEBAPP_DIST is set but no Webapp renderer exists at <HOME>/dist\n"
+  },
+  {
+    "args": [
+      "--skip-build"
+    ],
+    "config": "webapp:\n  enabled: true\n",
+    "built": false,
+    "code": 1,
+    "stdout": "✗ HERMES_WEBAPP_DIST is set but no Webapp renderer exists at <HOME>/dist\n"
+  },
+  {
+    "args": [
+      "--build-only"
+    ],
+    "config": "{}\n",
+    "built": true,
+    "code": 0,
+    "stdout": "→ Using Hermes Webapp renderer from HERMES_WEBAPP_DIST: <HOME>/dist\nWebapp bundle ready.\n"
+  },
+  {
+    "args": [
+      "--force-build"
+    ],
+    "config": "webapp:\n  enabled: true\n",
+    "built": true,
+    "code": 1,
+    "stdout": "✗ The Webapp renderer at <HOME>/dist comes from HERMES_WEBAPP_DIST and cannot be rebuilt here\n"
+  },
+  {
+    "args": [
+      "--status"
+    ],
+    "config": "webapp:\n  enabled: true\n",
+    "built": true,
+    "code": 1,
+    "stdout": "The gateway is not running. Run hermes webapp to start it.\n"
+  },
+  {
+    "args": [
+      "--no-open"
+    ],
+    "config": "webapp:\n  enabled: 'true'\n",
+    "built": true,
+    "code": 1,
+    "stdout": "The Webapp is off: webapp.enabled must be true or false in <HOME>/config.yaml. Fix it, then run hermes webapp again.\n"
+  },
+  {
+    "args": [
+      "--status"
+    ],
+    "config": "webapp:\n  enabled: true\n  port: 65536\n",
+    "built": true,
+    "code": 1,
+    "stdout": "The Webapp is off: webapp.port must be a port number (1-65535) in <HOME>/config.yaml. Fix it, then run hermes webapp.\n"
+  },
+  {
+    "args": [
+      "--status"
+    ],
+    "config": "webapp:\n  enabled: true\n  host: not-an-ip\n",
+    "built": true,
+    "code": 1,
+    "stdout": "The Webapp is off: webapp.host must be 127.0.0.1, ::1, localhost, 0.0.0.0, :: or one IP address of this machine in <HOME>/config.yaml. Fix it, then run hermes webapp.\n"
+  },
+  {
+    "args": [
+      "--status"
+    ],
+    "config": "webapp:\n  enabled: true\n  public_url: ftp://bad.example\n",
+    "built": true,
+    "code": 1,
+    "stdout": "The Webapp is off: webapp.public_url must be an http:// or https:// address with no credentials, query or fragment in <HOME>/config.yaml. Fix it, then run hermes webapp.\n"
+  },
+  {
+    "args": [
+      "--sign-out"
+    ],
+    "config": "{}\n",
+    "built": true,
+    "code": 0,
+    "stdout": "No gateway is running for this profile. Replaced the stored Webapp credential: every browser must sign in again when the gateway next serves the Webapp.\n"
+  }
+]

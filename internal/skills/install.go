@@ -15,12 +15,17 @@ import (
 
 // QuarantineBundle writes bundle files under skills/.hub/quarantine/<tmp>/<name>/.
 func QuarantineBundle(b *SkillBundle) (string, error) {
-	EnsureHubDirs()
+	return defaultHub().QuarantineBundle(b)
+}
+func (h ProfileHub) QuarantineBundle(b *SkillBundle) (string, error) {
+	if err := h.Ensure(); err != nil {
+		return "", err
+	}
 	name, err := ValidateSkillName(b.Name)
 	if err != nil {
 		return "", err
 	}
-	qroot := QuarantineDir()
+	qroot := h.QuarantineDir()
 	if isSymlink(qroot) {
 		return "", fmt.Errorf("Unsafe quarantine directory: %s", qroot)
 	}
@@ -54,17 +59,25 @@ func QuarantineBundle(b *SkillBundle) (string, error) {
 
 // DiscardQuarantine removes the staging dir around a quarantined skill path.
 func DiscardQuarantine(qPath string) {
-	root := PyResolve(QuarantineDir())
+	defaultHub().DiscardQuarantine(qPath)
+}
+func (h ProfileHub) DiscardQuarantine(qPath string) {
+	root := PyResolve(h.QuarantineDir())
 	staging := PyResolve(filepath.Dir(qPath))
 	if staging != root && strings.HasPrefix(staging, root+string(os.PathSeparator)) {
 		os.RemoveAll(staging)
 		return
 	}
-	os.RemoveAll(qPath)
+	if filepath.Dir(PyResolve(qPath)) == root && PyResolve(qPath) != root {
+		_ = os.RemoveAll(qPath)
+	}
 }
 
 // InstallFromQuarantine moves a scanned quarantine tree into skills/.
 func InstallFromQuarantine(qPath, skillName, category string, bundle *SkillBundle, scan SkillScanResult, prov map[string]any) (string, error) {
+	return defaultHub().InstallFromQuarantine(qPath, skillName, category, bundle, scan, prov)
+}
+func (h ProfileHub) InstallFromQuarantine(qPath, skillName, category string, bundle *SkillBundle, scan SkillScanResult, prov map[string]any) (string, error) {
 	safeName, err := ValidateSkillName(skillName)
 	if err != nil {
 		return "", err
@@ -77,27 +90,52 @@ func InstallFromQuarantine(qPath, skillName, category string, bundle *SkillBundl
 		}
 	}
 	qResolved := PyResolve(qPath)
-	if !strings.HasPrefix(qResolved, PyResolve(QuarantineDir())+string(os.PathSeparator)) {
+	if !strings.HasPrefix(qResolved, PyResolve(h.QuarantineDir())+string(os.PathSeparator)) {
 		return "", fmt.Errorf("Unsafe quarantine path: %s", qPath)
 	}
 	installRel := safeName
 	if safeCat != "" {
 		installRel = safeCat + "/" + safeName
 	}
-	installDir, err := ResolveLockInstallPath(installRel, safeName)
+	installDir, err := h.ResolveLockInstallPath(installRel, safeName)
 	if err != nil {
 		return "", err
 	}
-	if exists(installDir) {
-		os.RemoveAll(installDir)
+	if strings.EqualFold(strings.Split(installRel, "/")[0], ".hub") {
+		return "", fmt.Errorf("Unsafe install path: %s", installRel)
 	}
-	os.MkdirAll(filepath.Dir(installDir), 0o755)
-	if err := os.Rename(qPath, installDir); err != nil {
+	if err := os.MkdirAll(filepath.Dir(installDir), 0755); err != nil {
 		return "", err
 	}
-	parent := filepath.Dir(qPath)
-	if PyResolve(parent) != PyResolve(QuarantineDir()) {
-		_ = os.Remove(parent)
+	if hash, ok := prov["bundle_hash"].(string); ok && hash != "" {
+		if digest, valid := scanDigest(qPath); !valid || hash != "sha256:"+digest {
+			return "", fmt.Errorf("skill contents changed after scanning")
+		}
+	}
+	// Leave the old installation recoverable through both the final rename
+	// and the lockfile write. A failed reinstall must not delete a user's work.
+	backup := ""
+	if exists(installDir) {
+		backup, err = os.MkdirTemp(filepath.Dir(installDir), ".skill-backup-")
+		if err != nil {
+			return "", err
+		}
+		if err := os.Rename(installDir, filepath.Join(backup, "previous")); err != nil {
+			_ = os.Remove(backup)
+			return "", err
+		}
+	}
+	restore := func(cause error) error {
+		if backup != "" {
+			if err := os.Rename(filepath.Join(backup, "previous"), installDir); err != nil {
+				return fmt.Errorf("%w; prior installation retained in %s: %v", cause, backup, err)
+			}
+			_ = os.Remove(backup)
+		}
+		return cause
+	}
+	if err := os.Rename(qPath, installDir); err != nil {
+		return "", restore(err)
 	}
 	hash := ContentHash(installDir)
 	var files []string
@@ -105,11 +143,20 @@ func InstallFromQuarantine(qPath, skillName, category string, bundle *SkillBundl
 		files = append(files, k)
 	}
 	sort.Strings(files)
-	if err := NewLockFile().RecordInstall(safeName, bundle.Source, bundle.Identifier, bundle.TrustLevel,
+	if err := h.Lock().RecordInstall(safeName, bundle.Source, bundle.Identifier, bundle.TrustLevel,
 		scan.Verdict, hash, installRel, files, bundle.Metadata, prov); err != nil {
-		return "", err
+		if moveErr := os.Rename(installDir, qPath); moveErr != nil {
+			return "", fmt.Errorf("%w; cannot return replacement to quarantine: %v (backup: %s)", err, moveErr, backup)
+		}
+		return "", restore(err)
 	}
-	AppendAuditLog("INSTALL", safeName, bundle.Source, bundle.TrustLevel, scan.Verdict, hash)
+	if backup != "" {
+		_ = os.RemoveAll(backup)
+	}
+	if parent := filepath.Dir(qPath); PyResolve(parent) != PyResolve(h.QuarantineDir()) {
+		_ = os.Remove(parent)
+	}
+	h.AppendAuditLog("INSTALL", safeName, bundle.Source, bundle.TrustLevel, scan.Verdict, hash)
 	return installDir, nil
 }
 
@@ -156,8 +203,20 @@ func SourceURLForBundle(b *SkillBundle) string {
 	if b == nil {
 		return ""
 	}
-	if u, ok := b.Metadata["source_url"].(string); ok && u != "" {
-		return u
+	for _, key := range []string{"source_url", "url"} {
+		if u, ok := b.Metadata[key].(string); ok && u != "" {
+			return u
+		}
+	}
+	if b.Source == "github" {
+		parts := strings.SplitN(b.Identifier, "/", 3)
+		if len(parts) >= 2 {
+			base := "https://github.com/" + parts[0] + "/" + parts[1]
+			if len(parts) == 3 {
+				base += "/tree/main/" + parts[2]
+			}
+			return base
+		}
 	}
 	return b.Identifier
 }
@@ -166,7 +225,17 @@ func SourceURLForBundle(b *SkillBundle) string {
 func BuildScanProvenance(r SkillScanResult, bundleHash, sourceURL string, fresh bool) map[string]any {
 	seen := map[string]bool{}
 	var ruleStrs []string
-	for _, f := range r.Findings {
+	findings := make([]any, len(r.Findings))
+	for i, f := range r.Findings {
+		row := pyval.NewMap()
+		row.Set("pattern_id", f.PatternID)
+		row.Set("severity", f.Severity)
+		row.Set("category", f.Category)
+		row.Set("file", f.File)
+		row.Set("line", int64(f.Line))
+		row.Set("match", f.Match)
+		row.Set("description", f.Description)
+		findings[i] = row
 		if !seen[f.PatternID] {
 			seen[f.PatternID] = true
 			ruleStrs = append(ruleStrs, f.PatternID)
@@ -180,7 +249,7 @@ func BuildScanProvenance(r SkillScanResult, bundleHash, sourceURL string, fresh 
 	return map[string]any{
 		"bundle_hash": bundleHash, "scanner_version": ScannerVersion, "source": r.Source,
 		"source_url": sourceURL, "trust_level": r.TrustLevel, "verdict": r.Verdict,
-		"findings": []any{}, "rules": rules, "scanned_at": r.ScannedAt, "summary": r.Summary, "fresh": fresh,
+		"findings": findings, "rules": rules, "scanned_at": r.ScannedAt, "summary": r.Summary, "fresh": fresh,
 	}
 }
 
@@ -203,4 +272,30 @@ func BundleContentHash(b *SkillBundle) string {
 	}
 	sum := h.Sum(nil)
 	return "sha256:" + hex.EncodeToString(sum)[:16]
+}
+
+// InstalledSkillHash verifies a locked path before hashing the installed tree.
+func InstalledSkillHash(entry LockEntry) (string, bool) {
+	path, err := ResolveLockInstallPath(entry.M.M["install_path"], entry.Name)
+	if err != nil {
+		return "", false
+	}
+	digest, ok := scanDigest(path)
+	if !ok {
+		return "", false
+	}
+	return "sha256:" + digest[:16], true
+}
+
+// ScanBlockMessage renders the shared CLI and gateway install refusal.
+func ScanBlockMessage(r SkillScanResult, identifier string) string {
+	count := "high-risk patterns"
+	if len(r.Findings) > 0 {
+		count = fmt.Sprintf("%d high-risk pattern(s)", len(r.Findings))
+	}
+	policy := "Re-run with --force to install anyway."
+	if r.Verdict == "dangerous" && (r.TrustLevel == "community" || r.TrustLevel == "trusted") {
+		policy = "Hermes never installs unverified skills with high-risk findings, even with --force."
+	}
+	return fmt.Sprintf("the security scan found %s in '%s' (listed above). %s Review the findings or ask the author to fix them; to read the skill without installing, run `hermes skills inspect %s`.", count, identifier, policy, identifier)
 }

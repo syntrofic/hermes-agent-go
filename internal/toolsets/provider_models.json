@@ -1,0 +1,980 @@
+{
+  "terminal": [
+    {
+      "name": "local",
+      "label": "Local",
+      "description": "Run commands directly on this machine. No isolation."
+    },
+    {
+      "name": "docker",
+      "label": "Docker / Podman",
+      "description": "Run commands in an isolated Docker or Podman container with a persistent workspace."
+    },
+    {
+      "name": "modal",
+      "label": "Modal",
+      "description": "Run commands in a Modal cloud sandbox."
+    },
+    {
+      "name": "daytona",
+      "label": "Daytona",
+      "description": "Run commands in a Daytona cloud sandbox."
+    },
+    {
+      "name": "ssh",
+      "label": "SSH",
+      "description": "Run commands on a remote host over SSH."
+    }
+  ],
+  "web": {
+    "firecrawl": [
+      "search",
+      "extract"
+    ],
+    "brave-free": [
+      "search"
+    ],
+    "ddgs": [
+      "search"
+    ],
+    "exa": [
+      "search",
+      "extract"
+    ],
+    "keenable": [
+      "search",
+      "extract"
+    ],
+    "openai-native": [
+      "search"
+    ],
+    "parallel": [
+      "search",
+      "extract"
+    ],
+    "perplexity": [
+      "search",
+      "extract"
+    ],
+    "searxng": [
+      "search"
+    ],
+    "tavily": [
+      "search",
+      "extract"
+    ],
+    "xai": [
+      "search"
+    ]
+  },
+  "models": {
+    "image_gen": {
+      "nous": {
+        "models": [
+          {
+            "id": "fal-ai/flux-2/klein/9b",
+            "display": "FLUX 2 Klein 9B",
+            "speed": "<1s",
+            "strengths": "Fast, crisp text",
+            "price": "$0.006/MP"
+          },
+          {
+            "id": "fal-ai/flux-2-pro",
+            "display": "FLUX 2 Pro",
+            "speed": "~6s",
+            "strengths": "Studio photorealism",
+            "price": "$0.03/MP"
+          },
+          {
+            "id": "fal-ai/z-image/turbo",
+            "display": "Z-Image Turbo",
+            "speed": "~2s",
+            "strengths": "Bilingual EN/CN, 6B",
+            "price": "$0.005/MP"
+          },
+          {
+            "id": "fal-ai/nano-banana-pro",
+            "display": "Nano Banana Pro (Gemini 3 Pro Image)",
+            "speed": "~8s",
+            "strengths": "Gemini 3 Pro, reasoning depth, text rendering",
+            "price": "$0.15/image (1K)"
+          },
+          {
+            "id": "fal-ai/nano-banana-2",
+            "display": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+            "speed": "~3s",
+            "strengths": "Fast reasoning, multilingual text, infographics",
+            "price": "Lower-cost Flash tier"
+          },
+          {
+            "id": "fal-ai/gpt-image-1.5",
+            "display": "GPT Image 1.5",
+            "speed": "~15s",
+            "strengths": "Prompt adherence",
+            "price": "$0.034/image"
+          },
+          {
+            "id": "fal-ai/gpt-image-2",
+            "display": "GPT Image 2",
+            "speed": "~20s",
+            "strengths": "SOTA text rendering + CJK, world-aware photorealism",
+            "price": "$0.04–0.06/image"
+          },
+          {
+            "id": "openai/gpt-image-2.5/flare/text-to-image",
+            "display": "GPT Image 2.5 Flare",
+            "speed": "Fast",
+            "strengths": "Everyday creation, natural lighting and textures",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "openai/gpt-image-2.5/sunburst/text-to-image",
+            "display": "GPT Image 2.5 Sunburst",
+            "speed": "Slower",
+            "strengths": "Precision editing, subject and composition consistency",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "openai/gpt-image-2.6/flare/text-to-image",
+            "display": "GPT Image 2.6 Flare",
+            "speed": "Fast",
+            "strengths": "Latest OpenAI image model, everyday creation and editing",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "openai/gpt-image-2.6/sunburst/text-to-image",
+            "display": "GPT Image 2.6 Sunburst",
+            "speed": "Slower",
+            "strengths": "Latest OpenAI image model, precision editing and consistency",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "fal-ai/ideogram/v3",
+            "display": "Ideogram V3",
+            "speed": "~5s",
+            "strengths": "Best typography",
+            "price": "$0.03-0.09/image"
+          },
+          {
+            "id": "fal-ai/recraft/v4/pro/text-to-image",
+            "display": "Recraft V4 Pro",
+            "speed": "~8s",
+            "strengths": "Design, brand systems, production-ready",
+            "price": "$0.25/image"
+          },
+          {
+            "id": "fal-ai/qwen-image",
+            "display": "Qwen Image",
+            "speed": "~12s",
+            "strengths": "LLM-based, complex text",
+            "price": "$0.02/MP"
+          },
+          {
+            "id": "bytedance/seedream/v5/pro/text-to-image",
+            "display": "Seedream 5.0 Pro",
+            "speed": "~10s",
+            "strengths": "ByteDance flagship, dense layouts, native text in 14 languages",
+            "price": "$0.0675/image (≤1536²)"
+          },
+          {
+            "id": "bytedance/seedream/v5/lite/text-to-image",
+            "display": "Seedream 5.0 Lite",
+            "speed": "~5s",
+            "strengths": "Fast/cheap Seedream tier, high-res output",
+            "price": "$0.035/image"
+          },
+          {
+            "id": "ideogram/v4/instant",
+            "display": "Ideogram V4 (Instant)",
+            "speed": "<1s",
+            "strengths": "Latest Ideogram typography, posters/logos, instant",
+            "price": "$0.0075/MP"
+          },
+          {
+            "id": "ideogram/v4/fast",
+            "display": "Ideogram V4 (Fast)",
+            "speed": "~1s",
+            "strengths": "Ideogram V4 quality tiers via rendering_speed",
+            "price": "$0.005-0.018/MP"
+          },
+          {
+            "id": "alibaba/qwen-image-3/text-to-image",
+            "display": "Qwen Image 3",
+            "speed": "~8s",
+            "strengths": "Complex CN/EN text rendering, prompt-guided resolution",
+            "price": "$0.04 (1K) / $0.075 (2K) per image"
+          },
+          {
+            "id": "microsoft/mai-image-2.5-pro",
+            "display": "MAI Image 2.5 Pro",
+            "speed": "~10s",
+            "strengths": "Microsoft flagship, hero imagery, precise typography",
+            "price": "~$0.17/image"
+          },
+          {
+            "id": "google/nano-banana-2-lite",
+            "display": "Nano Banana 2 Lite",
+            "speed": "<2s",
+            "strengths": "Gemini image family, sub-2s, 14 aspect ratios incl. extreme",
+            "price": "~$0.04/image (1K fixed)"
+          },
+          {
+            "id": "fal-ai/recraft/v4.1/text-to-image",
+            "display": "Recraft V4.1",
+            "speed": "~8s",
+            "strengths": "Design-first raster, brand systems, editorial",
+            "price": "$0.035/image"
+          },
+          {
+            "id": "xai/grok-imagine-image/v2.0/text-to-image",
+            "display": "Grok Imagine Image 2.0",
+            "speed": "~5s",
+            "strengths": "xAI. Design-grade typography/layout, instruction following",
+            "price": "$0.06/image (1K medium)"
+          },
+          {
+            "id": "fal-ai/kling-image/v3/text-to-image",
+            "display": "Kling Image v3",
+            "speed": "~10s",
+            "strengths": "Kuaishou. Realistic detail, cheap native 2K, wide AR set",
+            "price": "$0.028/image"
+          },
+          {
+            "id": "meta/muse-image/text-to-image",
+            "display": "Meta Muse Image",
+            "speed": "~5s",
+            "strengths": "Meta. Realism + typography at commodity price",
+            "price": "$0.01/image"
+          },
+          {
+            "id": "krea-3",
+            "display": "Krea 3",
+            "speed": "~5s (1K) / ~40s (2K, high thinking)",
+            "strengths": "Generates and edits existing images from instructions; keeps products, characters, logos and text consistent.",
+            "price": "$0.03 (1K) / $0.06 (2K), +$0.02 (1K) or $0.07 (2K) per reference image, +$0.02 high thinking"
+          },
+          {
+            "id": "krea-2-medium",
+            "display": "Krea 2 Medium",
+            "speed": "~15-25s",
+            "strengths": "Illustration, anime, painting, expressive styles. Faster + cheaper.",
+            "price": "$0.030 (text) / $0.035 (style refs) / $0.040 (moodboards)"
+          },
+          {
+            "id": "krea-2-large",
+            "display": "Krea 2 Large",
+            "speed": "~25-60s",
+            "strengths": "Photorealism, raw textured looks (motion blur, grain), expressive styles.",
+            "price": "$0.060 (text) / $0.065 (style refs) / $0.070 (moodboards)"
+          },
+          {
+            "id": "krea-2-medium-turbo",
+            "display": "Krea 2 Medium Turbo",
+            "speed": "~8-15s",
+            "strengths": "Fastest Krea 2 — medium quality at lower latency / cost.",
+            "price": "$0.015 (text) / $0.0175 (style refs)"
+          },
+          {
+            "id": "openai/gpt-5.4-image-2",
+            "display": "OpenAI GPT-5.4 Image 2",
+            "speed": "",
+            "strengths": "Highest fidelity; best prompt adherence; slower on OpenRouter",
+            "price": ""
+          }
+        ],
+        "default": "fal-ai/flux-2/klein/9b"
+      },
+      "deepinfra": {
+        "models": [],
+        "default": null
+      },
+      "fal": {
+        "models": [
+          {
+            "id": "fal-ai/flux-2/klein/9b",
+            "display": "FLUX 2 Klein 9B",
+            "speed": "<1s",
+            "strengths": "Fast, crisp text",
+            "price": "$0.006/MP"
+          },
+          {
+            "id": "fal-ai/flux-2-pro",
+            "display": "FLUX 2 Pro",
+            "speed": "~6s",
+            "strengths": "Studio photorealism",
+            "price": "$0.03/MP"
+          },
+          {
+            "id": "fal-ai/z-image/turbo",
+            "display": "Z-Image Turbo",
+            "speed": "~2s",
+            "strengths": "Bilingual EN/CN, 6B",
+            "price": "$0.005/MP"
+          },
+          {
+            "id": "fal-ai/nano-banana-pro",
+            "display": "Nano Banana Pro (Gemini 3 Pro Image)",
+            "speed": "~8s",
+            "strengths": "Gemini 3 Pro, reasoning depth, text rendering",
+            "price": "$0.15/image (1K)"
+          },
+          {
+            "id": "fal-ai/nano-banana-2",
+            "display": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+            "speed": "~3s",
+            "strengths": "Fast reasoning, multilingual text, infographics",
+            "price": "Lower-cost Flash tier"
+          },
+          {
+            "id": "fal-ai/gpt-image-1.5",
+            "display": "GPT Image 1.5",
+            "speed": "~15s",
+            "strengths": "Prompt adherence",
+            "price": "$0.034/image"
+          },
+          {
+            "id": "fal-ai/gpt-image-2",
+            "display": "GPT Image 2",
+            "speed": "~20s",
+            "strengths": "SOTA text rendering + CJK, world-aware photorealism",
+            "price": "$0.04–0.06/image"
+          },
+          {
+            "id": "openai/gpt-image-2.5/flare/text-to-image",
+            "display": "GPT Image 2.5 Flare",
+            "speed": "Fast",
+            "strengths": "Everyday creation, natural lighting and textures",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "openai/gpt-image-2.5/sunburst/text-to-image",
+            "display": "GPT Image 2.5 Sunburst",
+            "speed": "Slower",
+            "strengths": "Precision editing, subject and composition consistency",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "openai/gpt-image-2.6/flare/text-to-image",
+            "display": "GPT Image 2.6 Flare",
+            "speed": "Fast",
+            "strengths": "Latest OpenAI image model, everyday creation and editing",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "openai/gpt-image-2.6/sunburst/text-to-image",
+            "display": "GPT Image 2.6 Sunburst",
+            "speed": "Slower",
+            "strengths": "Latest OpenAI image model, precision editing and consistency",
+            "price": "Token-based pricing"
+          },
+          {
+            "id": "fal-ai/ideogram/v3",
+            "display": "Ideogram V3",
+            "speed": "~5s",
+            "strengths": "Best typography",
+            "price": "$0.03-0.09/image"
+          },
+          {
+            "id": "fal-ai/recraft/v4/pro/text-to-image",
+            "display": "Recraft V4 Pro",
+            "speed": "~8s",
+            "strengths": "Design, brand systems, production-ready",
+            "price": "$0.25/image"
+          },
+          {
+            "id": "fal-ai/qwen-image",
+            "display": "Qwen Image",
+            "speed": "~12s",
+            "strengths": "LLM-based, complex text",
+            "price": "$0.02/MP"
+          },
+          {
+            "id": "fal-ai/krea/v2/medium/text-to-image",
+            "display": "Krea 2 Medium",
+            "speed": "~15-25s",
+            "strengths": "Illustration, anime, painting, expressive/artistic styles",
+            "price": "$0.030 (text) / $0.035 (style refs)"
+          },
+          {
+            "id": "fal-ai/krea/v2/large/text-to-image",
+            "display": "Krea 2 Large",
+            "speed": "~25-60s",
+            "strengths": "Photorealism, raw textured looks (motion blur, grain, film)",
+            "price": "$0.060 (text) / $0.065 (style refs)"
+          },
+          {
+            "id": "bytedance/seedream/v5/pro/text-to-image",
+            "display": "Seedream 5.0 Pro",
+            "speed": "~10s",
+            "strengths": "ByteDance flagship, dense layouts, native text in 14 languages",
+            "price": "$0.0675/image (≤1536²)"
+          },
+          {
+            "id": "bytedance/seedream/v5/lite/text-to-image",
+            "display": "Seedream 5.0 Lite",
+            "speed": "~5s",
+            "strengths": "Fast/cheap Seedream tier, high-res output",
+            "price": "$0.035/image"
+          },
+          {
+            "id": "ideogram/v4/instant",
+            "display": "Ideogram V4 (Instant)",
+            "speed": "<1s",
+            "strengths": "Latest Ideogram typography, posters/logos, instant",
+            "price": "$0.0075/MP"
+          },
+          {
+            "id": "ideogram/v4/fast",
+            "display": "Ideogram V4 (Fast)",
+            "speed": "~1s",
+            "strengths": "Ideogram V4 quality tiers via rendering_speed",
+            "price": "$0.005-0.018/MP"
+          },
+          {
+            "id": "alibaba/qwen-image-3/text-to-image",
+            "display": "Qwen Image 3",
+            "speed": "~8s",
+            "strengths": "Complex CN/EN text rendering, prompt-guided resolution",
+            "price": "$0.04 (1K) / $0.075 (2K) per image"
+          },
+          {
+            "id": "microsoft/mai-image-2.5-pro",
+            "display": "MAI Image 2.5 Pro",
+            "speed": "~10s",
+            "strengths": "Microsoft flagship, hero imagery, precise typography",
+            "price": "~$0.17/image"
+          },
+          {
+            "id": "google/nano-banana-2-lite",
+            "display": "Nano Banana 2 Lite",
+            "speed": "<2s",
+            "strengths": "Gemini image family, sub-2s, 14 aspect ratios incl. extreme",
+            "price": "~$0.04/image (1K fixed)"
+          },
+          {
+            "id": "fal-ai/recraft/v4.1/text-to-image",
+            "display": "Recraft V4.1",
+            "speed": "~8s",
+            "strengths": "Design-first raster, brand systems, editorial",
+            "price": "$0.035/image"
+          },
+          {
+            "id": "xai/grok-imagine-image/v2.0/text-to-image",
+            "display": "Grok Imagine Image 2.0",
+            "speed": "~5s",
+            "strengths": "xAI. Design-grade typography/layout, instruction following",
+            "price": "$0.06/image (1K medium)"
+          },
+          {
+            "id": "fal-ai/kling-image/v3/text-to-image",
+            "display": "Kling Image v3",
+            "speed": "~10s",
+            "strengths": "Kuaishou. Realistic detail, cheap native 2K, wide AR set",
+            "price": "$0.028/image"
+          },
+          {
+            "id": "meta/muse-image/text-to-image",
+            "display": "Meta Muse Image",
+            "speed": "~5s",
+            "strengths": "Meta. Realism + typography at commodity price",
+            "price": "$0.01/image"
+          }
+        ],
+        "default": "fal-ai/flux-2/klein/9b"
+      },
+      "krea": {
+        "models": [
+          {
+            "id": "krea-3",
+            "display": "Krea 3",
+            "speed": "~5s (1K) / ~40s (2K, high thinking)",
+            "strengths": "Generates and edits existing images from instructions; keeps products, characters, logos and text consistent.",
+            "price": "$0.03 (1K) / $0.06 (2K), +$0.02 (1K) or $0.07 (2K) per reference image, +$0.02 high thinking"
+          },
+          {
+            "id": "krea-2-medium",
+            "display": "Krea 2 Medium",
+            "speed": "~15-25s",
+            "strengths": "Illustration, anime, painting, expressive styles. Faster + cheaper.",
+            "price": "$0.030 (text) / $0.035 (style refs) / $0.040 (moodboards)"
+          },
+          {
+            "id": "krea-2-large",
+            "display": "Krea 2 Large",
+            "speed": "~25-60s",
+            "strengths": "Photorealism, raw textured looks (motion blur, grain), expressive styles.",
+            "price": "$0.060 (text) / $0.065 (style refs) / $0.070 (moodboards)"
+          },
+          {
+            "id": "krea-2-medium-turbo",
+            "display": "Krea 2 Medium Turbo",
+            "speed": "~8-15s",
+            "strengths": "Fastest Krea 2 — medium quality at lower latency / cost.",
+            "price": "$0.015 (text) / $0.0175 (style refs)"
+          }
+        ],
+        "default": "krea-2-medium"
+      },
+      "meta-ai": {
+        "models": [
+          {
+            "id": "muse-image-1.0",
+            "display": "Muse Image 1.0",
+            "speed": "~10s",
+            "strengths": "Meta Model API image generation",
+            "price": "$0.01/image"
+          }
+        ],
+        "default": "muse-image-1.0"
+      },
+      "openai": {
+        "models": [
+          {
+            "id": "gpt-image-2-low",
+            "display": "GPT Image 2 (Low)",
+            "speed": "~15s",
+            "strengths": "Fast iteration, lowest cost",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2-medium",
+            "display": "GPT Image 2 (Medium)",
+            "speed": "~40s",
+            "strengths": "Balanced — default",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2-high",
+            "display": "GPT Image 2 (High)",
+            "speed": "~2min",
+            "strengths": "Highest fidelity, strongest prompt adherence",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-flare",
+            "display": "GPT Image 2.5 Flare (Auto)",
+            "speed": "Fast",
+            "strengths": "Everyday image generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-flare-low",
+            "display": "GPT Image 2.5 Flare (Low)",
+            "speed": "Fast",
+            "strengths": "Everyday image generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-flare-medium",
+            "display": "GPT Image 2.5 Flare (Medium)",
+            "speed": "Fast",
+            "strengths": "Everyday image generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-flare-high",
+            "display": "GPT Image 2.5 Flare (High)",
+            "speed": "Fast",
+            "strengths": "Everyday image generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-flare-xhigh",
+            "display": "GPT Image 2.5 Flare (Xhigh)",
+            "speed": "Fast",
+            "strengths": "Everyday image generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-flare-max",
+            "display": "GPT Image 2.5 Flare (Max)",
+            "speed": "Fast",
+            "strengths": "Everyday image generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-sunburst",
+            "display": "GPT Image 2.5 Sunburst (Auto)",
+            "speed": "Slower",
+            "strengths": "Precision generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-sunburst-low",
+            "display": "GPT Image 2.5 Sunburst (Low)",
+            "speed": "Slower",
+            "strengths": "Precision generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-sunburst-medium",
+            "display": "GPT Image 2.5 Sunburst (Medium)",
+            "speed": "Slower",
+            "strengths": "Precision generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-sunburst-high",
+            "display": "GPT Image 2.5 Sunburst (High)",
+            "speed": "Slower",
+            "strengths": "Precision generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-sunburst-xhigh",
+            "display": "GPT Image 2.5 Sunburst (Xhigh)",
+            "speed": "Slower",
+            "strengths": "Precision generation and editing",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2.5-sunburst-max",
+            "display": "GPT Image 2.5 Sunburst (Max)",
+            "speed": "Slower",
+            "strengths": "Precision generation and editing",
+            "price": "varies"
+          }
+        ],
+        "default": "gpt-image-2-medium"
+      },
+      "openai-codex": {
+        "models": [
+          {
+            "id": "gpt-image-2-low",
+            "display": "GPT Image 2 (Low)",
+            "speed": "~15s",
+            "strengths": "Fast iteration, lowest cost",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2-medium",
+            "display": "GPT Image 2 (Medium)",
+            "speed": "~40s",
+            "strengths": "Balanced — default",
+            "price": "varies"
+          },
+          {
+            "id": "gpt-image-2-high",
+            "display": "GPT Image 2 (High)",
+            "speed": "~2min",
+            "strengths": "Highest fidelity, strongest prompt adherence",
+            "price": "varies"
+          }
+        ],
+        "default": "gpt-image-2-medium"
+      },
+      "openrouter": {
+        "models": [
+          {
+            "id": "openai/gpt-5.4-image-2",
+            "display": "OpenAI GPT-5.4 Image 2",
+            "speed": "",
+            "strengths": "Highest fidelity; best prompt adherence; slower on OpenRouter",
+            "price": ""
+          },
+          {
+            "id": "google/gemini-3-pro-image",
+            "display": "Gemini 3 Pro Image",
+            "speed": "",
+            "strengths": "Fast, reliable fallback with good layout adherence",
+            "price": ""
+          },
+          {
+            "id": "google/gemini-3.1-flash-lite-image",
+            "display": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+            "speed": "",
+            "strengths": "Cheap and fast; 14 exact aspect ratios; 14 reference images (Image API)",
+            "price": ""
+          },
+          {
+            "id": "google/gemini-3.1-flash-image",
+            "display": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+            "speed": "",
+            "strengths": "Same ratios as Lite plus resolution control (512/1K/2K/4K) (Image API)",
+            "price": ""
+          },
+          {
+            "id": "openai/gpt-image-2",
+            "display": "OpenAI GPT Image 2",
+            "speed": "",
+            "strengths": "Best editing fidelity; up to 16 references; strongest prompt adherence (Image API)",
+            "price": ""
+          },
+          {
+            "id": "openai/gpt-image-1-mini",
+            "display": "OpenAI GPT Image 1 Mini",
+            "speed": "",
+            "strengths": "The only model here with background=transparent (cut-out PNG) (Image API)",
+            "price": ""
+          },
+          {
+            "id": "microsoft/mai-image-2.5",
+            "display": "Microsoft MAI-Image-2.5",
+            "speed": "",
+            "strengths": "Standard ratios; a good second opinion next to Gemini (Image API)",
+            "price": ""
+          },
+          {
+            "id": "microsoft/mai-image-2.5-pro",
+            "display": "Microsoft MAI-Image-2.5 Pro",
+            "speed": "",
+            "strengths": "Reach for it when gpt-image-2 misses the brief (Image API)",
+            "price": ""
+          },
+          {
+            "id": "x-ai/grok-imagine-image-2.0",
+            "display": "Grok Imagine Image 2.0",
+            "speed": "",
+            "strengths": "Photoreal; widest exotic-ratio set (9:19.5, 20:9, 2:1 …); 1K/2K; low/medium quality (Image API)",
+            "price": ""
+          },
+          {
+            "id": "krea/krea-2-medium",
+            "display": "Krea 2 Medium",
+            "speed": "",
+            "strengths": "Realistic, expressive styles; deterministic via seed (Image API)",
+            "price": ""
+          },
+          {
+            "id": "krea/krea-2-medium-turbo",
+            "display": "Krea 2 Medium Turbo",
+            "speed": "",
+            "strengths": "Cheapest here — bulk content, cards, thumbnails; seed support (Image API)",
+            "price": ""
+          },
+          {
+            "id": "qwen/qwen-image-3-pro",
+            "display": "Qwen Image 3 Pro",
+            "speed": "",
+            "strengths": "Precise small text and detail rendering; n up to 6; 1K/2K; seed (Image API)",
+            "price": ""
+          }
+        ],
+        "default": "openai/gpt-5.4-image-2"
+      },
+      "xai": {
+        "models": [
+          {
+            "id": "grok-imagine-image",
+            "display": "Grok Imagine Image",
+            "speed": "~5-10s",
+            "strengths": "Fast, high-quality",
+            "price": ""
+          },
+          {
+            "id": "grok-imagine-image-2.0",
+            "display": "Grok Imagine Image 2.0",
+            "speed": "~10-20s",
+            "strengths": "Typography/layout-aware; legible small text; strongest quality.",
+            "price": ""
+          },
+          {
+            "id": "grok-imagine-image-quality",
+            "display": "Grok Imagine Image (Quality)",
+            "speed": "~10-20s",
+            "strengths": "Higher fidelity / detail; slower than the standard model.",
+            "price": ""
+          }
+        ],
+        "default": "grok-imagine-image"
+      }
+    },
+    "video_gen": {
+      "fal": {
+        "models": [
+          {
+            "id": "ltx-2.3",
+            "display": "LTX 2.3 (22B)",
+            "speed": "~30-60s",
+            "strengths": "22B model with native audio generation. Affordable.",
+            "price": "cheap"
+          },
+          {
+            "id": "ltx-2.5",
+            "display": "LTX 2.5",
+            "speed": "~30-90s",
+            "strengths": "Lightricks open-source audio-video model. Native audio, up to 20s / 4K (i2v), camera-motion presets.",
+            "price": "cheap"
+          },
+          {
+            "id": "pixverse-v6",
+            "display": "Pixverse v6",
+            "speed": "~30-90s",
+            "strengths": "Affordable. Negative prompts. 1-15s durations.",
+            "price": "cheap"
+          },
+          {
+            "id": "seedance-2.0-mini",
+            "display": "Seedance 2.0 Mini",
+            "speed": "~30-90s",
+            "strengths": "ByteDance. Faster/cheaper Seedance tier, audio + lip-sync, 4-15s.",
+            "price": "cheap"
+          },
+          {
+            "id": "veo3.1",
+            "display": "Veo 3.1",
+            "speed": "~60-120s",
+            "strengths": "Google DeepMind. Cinematic, native audio, strong prompt adherence.",
+            "price": "premium"
+          },
+          {
+            "id": "seedance-2.0",
+            "display": "Seedance 2.0",
+            "speed": "~60-120s",
+            "strengths": "ByteDance. Cinematic, synchronized audio + lip-sync, 4-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "seedance-2.5",
+            "display": "Seedance 2.5",
+            "speed": "~60-180s",
+            "strengths": "ByteDance flagship. Native 30s single-pass, audio in the same latent space, lip-sync.",
+            "price": "premium"
+          },
+          {
+            "id": "minimax-h3",
+            "display": "MiniMax H3",
+            "speed": "~60-180s",
+            "strengths": "MiniMax frontier. Native 2K (up to 4K), 5-15s, seven aspect ratios.",
+            "price": "premium"
+          },
+          {
+            "id": "minimax-h3-max",
+            "display": "MiniMax H3 Max (fal post-train)",
+            "speed": "~5-30s",
+            "strengths": "fal's post-trained MiniMax H3. Top-ranked quality/prompt adherence/aesthetics, 768p in seconds, 5-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "minimax-h3-max-turbo",
+            "display": "MiniMax H3 Max Turbo (fal post-train)",
+            "speed": "~5-20s",
+            "strengths": "fal's throughput-tuned H3 Max variant. Near-Max quality at a fraction of the price/latency, 480P-1080P, 5-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "flux-3",
+            "display": "FLUX 3 (via FAL)",
+            "speed": "~60-120s",
+            "strengths": "Black Forest Labs frontier video. Native audio, 5-20s, 8 aspect ratios.",
+            "price": "premium"
+          },
+          {
+            "id": "grok-imagine-1.5",
+            "display": "Grok Imagine 1.5 (via FAL)",
+            "speed": "~30-90s",
+            "strengths": "xAI. Fast stylized video with audio, 1-15s, cheap per second.",
+            "price": "premium"
+          },
+          {
+            "id": "gemini-omni-flash",
+            "display": "Gemini Omni Flash 1.1 (via FAL)",
+            "speed": "~60-120s",
+            "strengths": "Google. Text & image to video with native audio, physics-grounded motion, up to 4K, 3-10s.",
+            "price": "premium"
+          },
+          {
+            "id": "kling-v3",
+            "display": "Kling 3.0 (Standard)",
+            "speed": "~60-180s",
+            "strengths": "Kuaishou frontier core model. Cinematic motion, native audio, 3-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "kling-v3-pro",
+            "display": "Kling 3.0 Pro",
+            "speed": "~60-180s",
+            "strengths": "Kling 3.0 top quality tier. Cinematic motion, native audio, 3-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "kling-v3-4k",
+            "display": "Kling v3 4K",
+            "speed": "~120-300s",
+            "strengths": "4K output, native audio (Chinese/English), 3-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "kling-o3",
+            "display": "Kling O3 (Standard)",
+            "speed": "~60-180s",
+            "strengths": "Kuaishou frontier. Multi-shot native storytelling, optional audio, 3-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "wan-3.0",
+            "display": "Wan 3.0",
+            "speed": "~60-180s",
+            "strengths": "Alibaba latest gen. 2-30s clips, native audio, up to 1080p, lip-sync.",
+            "price": "premium"
+          },
+          {
+            "id": "wan-3.0-prime",
+            "display": "Wan 3.0 Prime",
+            "speed": "~60-180s",
+            "strengths": "Alibaba premium tier. Faster iteration, higher fidelity, 2-30s, native audio.",
+            "price": "premium"
+          },
+          {
+            "id": "wan-2.7",
+            "display": "Wan 2.7",
+            "speed": "~60-180s",
+            "strengths": "Alibaba. 1080p, auto audio, multi-shot prompts, 2-15s.",
+            "price": "premium"
+          },
+          {
+            "id": "happy-horse",
+            "display": "Happy Horse 1.1",
+            "speed": "~60-120s",
+            "strengths": "Alibaba flagship. 1080p, native audio + multilingual lip-sync, 3-15s, nine aspect ratios.",
+            "price": "premium"
+          }
+        ],
+        "default": "pixverse-v6"
+      },
+      "deepinfra": {
+        "models": [],
+        "default": null
+      },
+      "openrouter": {
+        "models": [
+          {
+            "id": "minimax/hailuo-3-max",
+            "display": "MiniMax: Hailuo 3 Max",
+            "speed": "",
+            "strengths": "5-15s, 768p/480p, i2v",
+            "price": "$0.05–0.08/s"
+          }
+        ],
+        "default": "minimax/hailuo-3-max"
+      },
+      "xai": {
+        "models": [
+          {
+            "id": "grok-imagine-video",
+            "display": "Grok Imagine Video",
+            "speed": "~60-240s",
+            "strengths": "Text-to-video; legacy image-to-video fallback.",
+            "price": "see https://docs.x.ai/developers/models/grok-imagine-video"
+          },
+          {
+            "id": "grok-imagine-video-1.5",
+            "display": "Grok Imagine Video 1.5",
+            "speed": "~60-240s",
+            "strengths": "Latest xAI image-to-video model.",
+            "price": "see https://docs.x.ai/developers/pricing"
+          }
+        ],
+        "default": "grok-imagine-video"
+      }
+    }
+  },
+  "requirements": {
+    "vision": [
+      [
+        "OPENROUTER_API_KEY",
+        "https://openrouter.ai/keys"
+      ]
+    ]
+  }
+}

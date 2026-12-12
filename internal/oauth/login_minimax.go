@@ -17,9 +17,10 @@ import (
 
 // LoginMinimaxOpts configures MiniMax OAuth (official _minimax_oauth_login).
 type LoginMinimaxOpts struct {
-	Store  *Store
-	HTTP   *http.Client
-	Region string // "global" (default) or "cn"
+	Observer DeviceObserver
+	Store    *Store
+	HTTP     *http.Client
+	Region   string // "global" (default) or "cn"
 	// PortalBaseURL overrides the region portal (tests).
 	PortalBaseURL string
 	// InferenceBaseURL overrides inference base (tests).
@@ -104,6 +105,8 @@ func LoginMinimax(ctx context.Context, opt LoginMinimaxOpts) (LoginResult, error
 	}
 	expiredIn, _ := asInt(codeData["expired_in"])
 	intervalMs, _ := asInt(codeData["interval"])
+	nowPrompt := time.Now()
+	opt.Observer.prompt(strOf(codeData["verification_uri"]), strOf(codeData["user_code"]), int(minimaxResolveExpiryUnix(expiredIn, nowPrompt)-nowPrompt.Unix()), max(2, intervalMs/1000))
 	tokenData, err := minimaxPollToken(ctx, minimaxPollOpts{
 		Client: client, Portal: portal, ClientID: clientID,
 		UserCode: strOf(codeData["user_code"]), Verifier: verifier,
@@ -135,7 +138,7 @@ func LoginMinimax(ctx context.Context, opt LoginMinimaxOpts) (LoginResult, error
 	for k, v := range expFields {
 		auth.Set(k, v)
 	}
-	if err := store.SaveActiveProviderState("minimax-oauth", auth); err != nil {
+	if err := opt.Observer.save(store, "minimax-oauth", auth); err != nil {
 		return zero, err
 	}
 	if opt.Out != nil {

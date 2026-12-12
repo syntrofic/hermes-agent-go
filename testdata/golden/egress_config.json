@@ -1,0 +1,241 @@
+[
+ {
+  "name": "bearer_and_header",
+  "mappings": [
+   [
+    "openai-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "OPENAI_API_KEY",
+    [
+     "api.openai.com"
+    ],
+    [
+     "Authorization"
+    ],
+    []
+   ],
+   [
+    "anthropic-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ANTHROPIC_API_KEY",
+    [
+     "api.anthropic.com"
+    ],
+    [
+     "x-api-key",
+     "Authorization"
+    ],
+    []
+   ],
+   [
+    "gemini-cccccccccccccccccccccccccccccccc",
+    "GEMINI_API_KEY",
+    [
+     "generativelanguage.googleapis.com"
+    ],
+    [
+     "x-goog-api-key"
+    ],
+    [
+     "GOOGLE_API_KEY"
+    ]
+   ]
+  ],
+  "kw": {
+   "tunnel_port": 47911,
+   "allowed_hosts": null,
+   "upstream_deny_cidrs": null,
+   "http_listen": [
+    "127.0.0.1:47911"
+   ]
+  },
+  "proxy_yaml": "dns:\n  listen: 127.0.0.1:0\n  proxy_ip: 127.0.0.1\nproxy:\n  tunnel_listen: 127.0.0.1:47911\n  http_listen: 127.0.0.1:47912\n  https_listen: 127.0.0.1:0\n  max_request_body_bytes: 16777216\n  max_response_body_bytes: 0\n  upstream_response_header_timeout: 120s\n  upstream_deny_cidrs:\n    - 127.0.0.0/8\n    - ::1/128\n    - 169.254.0.0/16\n    - fe80::/10\n    - 10.0.0.0/8\n    - 172.16.0.0/12\n    - 192.168.0.0/16\n    - fc00::/7\n    - ::ffff:0:0/96\n    - 100.64.0.0/10\n    - 198.18.0.0/15\nmetrics:\n  listen: 127.0.0.1:0\nmanagement:\n  listen: 127.0.0.1:47913\n  api_key_env: HERMES_IRON_PROXY_MGMT_KEY\ntls:\n  ca_cert: /H/proxy/ca.crt\n  ca_key: /H/proxy/ca.key\n  cert_cache_size: 1000\n  leaf_cert_expiry_hours: 168\ntransforms:\n  - name: allowlist\n    config:\n      domains:\n        - openrouter.ai\n        - '*.openrouter.ai'\n        - api.openai.com\n        - api.anthropic.com\n        - generativelanguage.googleapis.com\n        - api.x.ai\n        - api.mistral.ai\n        - api.groq.com\n        - api.together.xyz\n        - api.deepseek.com\n        - inference.nousresearch.com\n  - name: secrets\n    config:\n      secrets:\n        - source:\n            type: env\n            var: OPENAI_API_KEY\n          replace:\n            proxy_value: openai-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n            match_headers:\n              - Authorization\n            match_query: true\n            match_body: false\n            require: true\n          rules:\n            - host: api.openai.com\n        - source:\n            type: env\n            var: ANTHROPIC_API_KEY\n          replace:\n            proxy_value: anthropic-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n            match_headers:\n              - x-api-key\n              - Authorization\n            match_query: true\n            match_body: false\n            require: true\n          rules:\n            - host: api.anthropic.com\n        - source:\n            type: env\n            var: GEMINI_API_KEY\n          replace:\n            proxy_value: gemini-cccccccccccccccccccccccccccccccc\n            match_headers:\n              - x-goog-api-key\n            match_query: true\n            match_body: false\n            require: true\n          rules:\n            - host: generativelanguage.googleapis.com\nlog:\n  level: info\n",
+  "mappings_json": "{\n  \"version\": 1,\n  \"tokens\": [\n    {\n      \"proxy_token\": \"openai-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"env_name\": \"OPENAI_API_KEY\",\n      \"upstream_hosts\": [\n        \"api.openai.com\"\n      ],\n      \"match_headers\": [\n        \"Authorization\"\n      ],\n      \"alias_env_names\": []\n    },\n    {\n      \"proxy_token\": \"anthropic-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n      \"env_name\": \"ANTHROPIC_API_KEY\",\n      \"upstream_hosts\": [\n        \"api.anthropic.com\"\n      ],\n      \"match_headers\": [\n        \"x-api-key\",\n        \"Authorization\"\n      ],\n      \"alias_env_names\": []\n    },\n    {\n      \"proxy_token\": \"gemini-cccccccccccccccccccccccccccccccc\",\n      \"env_name\": \"GEMINI_API_KEY\",\n      \"upstream_hosts\": [\n        \"generativelanguage.googleapis.com\"\n      ],\n      \"match_headers\": [\n        \"x-goog-api-key\"\n      ],\n      \"alias_env_names\": [\n        \"GOOGLE_API_KEY\"\n      ]\n    }\n  ]\n}",
+  "loaded": [
+   [
+    "openai-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "OPENAI_API_KEY",
+    [
+     "api.openai.com"
+    ],
+    [
+     "Authorization"
+    ],
+    []
+   ],
+   [
+    "anthropic-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ANTHROPIC_API_KEY",
+    [
+     "api.anthropic.com"
+    ],
+    [
+     "x-api-key",
+     "Authorization"
+    ],
+    []
+   ],
+   [
+    "gemini-cccccccccccccccccccccccccccccccc",
+    "GEMINI_API_KEY",
+    [
+     "generativelanguage.googleapis.com"
+    ],
+    [
+     "x-goog-api-key"
+    ],
+    [
+     "GOOGLE_API_KEY"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "extra_hosts_custom_deny",
+  "mappings": [
+   [
+    "openrouter-dddddddddddddddddddddddddddddddd",
+    "OPENROUTER_API_KEY",
+    [
+     "openrouter.ai",
+     "*.openrouter.ai"
+    ],
+    [
+     "Authorization"
+    ],
+    []
+   ],
+   [
+    "azure_openai-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "AZURE_OPENAI_API_KEY",
+    [
+     "*.openai.azure.com",
+     "*.cognitiveservices.azure.com",
+     "*.services.ai.azure.com"
+    ],
+    [
+     "api-key",
+     "Authorization"
+    ],
+    []
+   ]
+  ],
+  "kw": {
+   "tunnel_port": 9090,
+   "allowed_hosts": [
+    "openrouter.ai",
+    "*.openrouter.ai",
+    "api.openai.com",
+    "api.anthropic.com",
+    "generativelanguage.googleapis.com",
+    "api.x.ai",
+    "api.mistral.ai",
+    "api.groq.com",
+    "api.together.xyz",
+    "api.deepseek.com",
+    "inference.nousresearch.com",
+    "example.com",
+    "corp.example.org"
+   ],
+   "upstream_deny_cidrs": [],
+   "http_listen": [
+    "bridge.invalid:9090"
+   ]
+  },
+  "proxy_yaml": "dns:\n  listen: 127.0.0.1:0\n  proxy_ip: 127.0.0.1\nproxy:\n  tunnel_listen: bridge.invalid:9090\n  http_listen: bridge.invalid:9091\n  https_listen: 127.0.0.1:0\n  max_request_body_bytes: 16777216\n  max_response_body_bytes: 0\n  upstream_response_header_timeout: 120s\n  upstream_deny_cidrs: []\nmetrics:\n  listen: 127.0.0.1:0\nmanagement:\n  listen: 127.0.0.1:9092\n  api_key_env: HERMES_IRON_PROXY_MGMT_KEY\ntls:\n  ca_cert: /H/proxy/ca.crt\n  ca_key: /H/proxy/ca.key\n  cert_cache_size: 1000\n  leaf_cert_expiry_hours: 168\ntransforms:\n  - name: allowlist\n    config:\n      domains:\n        - openrouter.ai\n        - '*.openrouter.ai'\n        - api.openai.com\n        - api.anthropic.com\n        - generativelanguage.googleapis.com\n        - api.x.ai\n        - api.mistral.ai\n        - api.groq.com\n        - api.together.xyz\n        - api.deepseek.com\n        - inference.nousresearch.com\n        - example.com\n        - corp.example.org\n        - '*.openai.azure.com'\n        - '*.cognitiveservices.azure.com'\n        - '*.services.ai.azure.com'\n  - name: secrets\n    config:\n      secrets:\n        - source:\n            type: env\n            var: OPENROUTER_API_KEY\n          replace:\n            proxy_value: openrouter-dddddddddddddddddddddddddddddddd\n            match_headers:\n              - Authorization\n            match_query: true\n            match_body: false\n            require: true\n          rules:\n            - host: openrouter.ai\n            - host: '*.openrouter.ai'\n        - source:\n            type: env\n            var: AZURE_OPENAI_API_KEY\n          replace:\n            proxy_value: azure_openai-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n            match_headers:\n              - api-key\n              - Authorization\n            match_query: true\n            match_body: false\n            require: true\n          rules:\n            - host: '*.openai.azure.com'\n            - host: '*.cognitiveservices.azure.com'\n            - host: '*.services.ai.azure.com'\nlog:\n  level: info\n",
+  "mappings_json": "{\n  \"version\": 1,\n  \"tokens\": [\n    {\n      \"proxy_token\": \"openrouter-dddddddddddddddddddddddddddddddd\",\n      \"env_name\": \"OPENROUTER_API_KEY\",\n      \"upstream_hosts\": [\n        \"openrouter.ai\",\n        \"*.openrouter.ai\"\n      ],\n      \"match_headers\": [\n        \"Authorization\"\n      ],\n      \"alias_env_names\": []\n    },\n    {\n      \"proxy_token\": \"azure_openai-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\n      \"env_name\": \"AZURE_OPENAI_API_KEY\",\n      \"upstream_hosts\": [\n        \"*.openai.azure.com\",\n        \"*.cognitiveservices.azure.com\",\n        \"*.services.ai.azure.com\"\n      ],\n      \"match_headers\": [\n        \"api-key\",\n        \"Authorization\"\n      ],\n      \"alias_env_names\": []\n    }\n  ]\n}",
+  "loaded": [
+   [
+    "openrouter-dddddddddddddddddddddddddddddddd",
+    "OPENROUTER_API_KEY",
+    [
+     "openrouter.ai",
+     "*.openrouter.ai"
+    ],
+    [
+     "Authorization"
+    ],
+    []
+   ],
+   [
+    "azure_openai-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "AZURE_OPENAI_API_KEY",
+    [
+     "*.openai.azure.com",
+     "*.cognitiveservices.azure.com",
+     "*.services.ai.azure.com"
+    ],
+    [
+     "api-key",
+     "Authorization"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "name": "no_mappings",
+  "mappings": [],
+  "kw": {
+   "tunnel_port": 1,
+   "allowed_hosts": null,
+   "upstream_deny_cidrs": [
+    "fd00::/8"
+   ],
+   "http_listen": [
+    "127.0.0.1:1"
+   ]
+  },
+  "proxy_yaml": "dns:\n  listen: 127.0.0.1:0\n  proxy_ip: 127.0.0.1\nproxy:\n  tunnel_listen: 127.0.0.1:1\n  http_listen: 127.0.0.1:2\n  https_listen: 127.0.0.1:0\n  max_request_body_bytes: 16777216\n  max_response_body_bytes: 0\n  upstream_response_header_timeout: 120s\n  upstream_deny_cidrs:\n    - fd00::/8\nmetrics:\n  listen: 127.0.0.1:0\nmanagement:\n  listen: 127.0.0.1:3\n  api_key_env: HERMES_IRON_PROXY_MGMT_KEY\ntls:\n  ca_cert: /H/proxy/ca.crt\n  ca_key: /H/proxy/ca.key\n  cert_cache_size: 1000\n  leaf_cert_expiry_hours: 168\ntransforms:\n  - name: allowlist\n    config:\n      domains:\n        - openrouter.ai\n        - '*.openrouter.ai'\n        - api.openai.com\n        - api.anthropic.com\n        - generativelanguage.googleapis.com\n        - api.x.ai\n        - api.mistral.ai\n        - api.groq.com\n        - api.together.xyz\n        - api.deepseek.com\n        - inference.nousresearch.com\n  - name: secrets\n    config:\n      secrets: []\nlog:\n  level: info\n",
+  "mappings_json": "{\n  \"version\": 1,\n  \"tokens\": []\n}",
+  "loaded": []
+ },
+ {
+  "name": "discover",
+  "env": {
+   "OPENAI_API_KEY": "x",
+   "GOOGLE_API_KEY": "y",
+   "AWS_SECRET_ACCESS_KEY": "z",
+   "XAI_API_KEY": "",
+   "NOUS_API_KEY": "n"
+  },
+  "discovered": [
+   [
+    "OPENAI_API_KEY",
+    [
+     "api.openai.com"
+    ],
+    [
+     "Authorization"
+    ],
+    [],
+    "openai"
+   ],
+   [
+    "NOUS_API_KEY",
+    [
+     "inference.nousresearch.com"
+    ],
+    [
+     "Authorization"
+    ],
+    [],
+    "nous"
+   ],
+   [
+    "GEMINI_API_KEY",
+    [
+     "generativelanguage.googleapis.com"
+    ],
+    [
+     "x-goog-api-key"
+    ],
+    [
+     "GOOGLE_API_KEY"
+    ],
+    "gemini"
+   ]
+  ],
+  "uncovered": [
+   "AWS_SECRET_ACCESS_KEY"
+  ]
+ }
+]

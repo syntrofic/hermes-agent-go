@@ -1,0 +1,924 @@
+{
+ "aliases": {
+  "aci": "actual",
+  "actual-computer": "actual",
+  "actualcomputer": "actual",
+  "ai_gateway": "ai-gateway",
+  "aigateway": "ai-gateway",
+  "alibaba-cloud": "alibaba",
+  "alibaba-cloud-cn": "alibaba-cn",
+  "alibaba-coding": "alibaba-coding-plan",
+  "alibaba-coding-cn": "alibaba-coding-plan-cn",
+  "alibaba_coding": "alibaba-coding-plan",
+  "alibaba_coding_plan": "alibaba-coding-plan",
+  "aliyun": "alibaba",
+  "amazon": "bedrock",
+  "amazon-bedrock": "bedrock",
+  "arcee-ai": "arcee",
+  "arceeai": "arcee",
+  "aws": "bedrock",
+  "aws-bedrock": "bedrock",
+  "azure": "azure-foundry",
+  "azure-ai": "azure-foundry",
+  "azure-ai-foundry": "azure-foundry",
+  "build-nvidia": "nvidia",
+  "chatgpt": "openai-codex",
+  "chatgpt-codex": "openai-codex",
+  "claude": "anthropic",
+  "claude-code": "anthropic",
+  "claude-oauth": "anthropic",
+  "codex": "openai-codex",
+  "commandcode-chat": "commandcode",
+  "commandcode-claude": "commandcode-anthropic",
+  "dashscope": "alibaba",
+  "dashscope-cn": "alibaba-cn",
+  "dashscope-coding": "alibaba-coding-plan",
+  "dashscope-coding-cn": "alibaba-coding-plan-cn",
+  "dashscope-token-plan": "alibaba-token-plan",
+  "dashscope-token-plan-cn": "alibaba-token-plan-cn",
+  "deep-infra": "deepinfra",
+  "deep-seek": "deepseek",
+  "deepinfra-ai": "deepinfra",
+  "deepseek-chat": "deepseek",
+  "fireworks-ai": "fireworks",
+  "fw": "fireworks",
+  "gcp-vertex": "vertex",
+  "glm": "zai",
+  "gmi-cloud": "gmi",
+  "gmicloud": "gmi",
+  "go": "opencode-go",
+  "google": "gemini",
+  "google-ai-studio": "gemini",
+  "google-gemini": "gemini",
+  "google-vertex": "vertex",
+  "grok": "xai",
+  "grok-oauth": "xai-oauth",
+  "hf": "huggingface",
+  "hugging-face": "huggingface",
+  "huggingface-hub": "huggingface",
+  "kilo": "kilocode",
+  "kilo-code": "kilocode",
+  "kilo-gateway": "kilocode",
+  "kimi": "kimi-coding",
+  "kimi-cn": "kimi-coding-cn",
+  "kimi-for-coding": "kimi-coding",
+  "llama-cpp": "custom",
+  "llama.cpp": "custom",
+  "llamacpp": "custom",
+  "lm-studio": "lmstudio",
+  "lm_studio": "lmstudio",
+  "lmstudio": "lmstudio",
+  "local": "custom",
+  "meta": "meta-ai",
+  "mimo": "xiaomi",
+  "mini-max": "minimax",
+  "minimax-china": "minimax-cn",
+  "minimax-global": "minimax-oauth",
+  "minimax-oauth-io": "minimax-oauth",
+  "minimax-portal": "minimax-oauth",
+  "minimax_cn": "minimax-cn",
+  "minimax_oauth": "minimax-oauth",
+  "model-api": "meta-ai",
+  "moonshot": "kimi-coding",
+  "moonshot-cn": "kimi-coding-cn",
+  "msl": "meta-ai",
+  "muse": "meta-ai",
+  "muse-spark": "meta-ai",
+  "nebius": "nebius-token-factory",
+  "nebius-tf": "nebius-token-factory",
+  "nebius-tokenfactory": "nebius-token-factory",
+  "nemotron": "nvidia",
+  "nim": "nvidia",
+  "nous-portal": "nous",
+  "nousresearch": "nous",
+  "novita-ai": "novita",
+  "novitaai": "novita",
+  "nvidia-nim": "nvidia",
+  "ollama": "custom",
+  "ollama_cloud": "ollama-cloud",
+  "openai_codex": "openai-codex",
+  "opencode": "opencode-zen",
+  "opencode-go-sub": "opencode-go",
+  "opencode_go": "opencode-go",
+  "opencode_zen": "opencode-zen",
+  "or": "openrouter",
+  "qwen": "qwen-oauth",
+  "qwen-cli": "qwen-oauth",
+  "qwen-dashscope": "alibaba",
+  "qwen-oauth": "qwen-oauth",
+  "qwen-portal": "qwen-oauth",
+  "ramp": "router",
+  "ramp-router": "router",
+  "router.com": "router",
+  "solar": "upstage",
+  "solstice-oauth": "solstice",
+  "step": "stepfun",
+  "stepfun-coding-plan": "stepfun",
+  "tencent": "tencent-tokenhub",
+  "tencent-cloud": "tencent-tokenhub",
+  "tencent-lkeap": "tencent-tokenplan",
+  "tencentmaas": "tencent-tokenhub",
+  "token-factory": "nebius-token-factory",
+  "tokenfactory": "nebius-token-factory",
+  "tokenhub": "tencent-tokenhub",
+  "tokenplan": "tencent-tokenplan",
+  "vercel": "ai-gateway",
+  "vercel-ai-gateway": "ai-gateway",
+  "vertex-ai": "vertex",
+  "vertexai": "vertex",
+  "vllm": "custom",
+  "x-ai": "xai",
+  "x-ai-oauth": "xai-oauth",
+  "x.ai": "xai",
+  "xai-grok-oauth": "xai-oauth",
+  "xai-oauth": "xai-oauth",
+  "xiaomi-mimo": "xiaomi",
+  "z-ai": "zai",
+  "z.ai": "zai",
+  "zen": "opencode-zen",
+  "zhipu": "zai"
+ },
+ "known": [
+  "actual",
+  "ai-gateway",
+  "alibaba",
+  "alibaba-cn",
+  "alibaba-coding-plan",
+  "alibaba-coding-plan-cn",
+  "alibaba-token-plan",
+  "alibaba-token-plan-cn",
+  "anthropic",
+  "arcee",
+  "azure-foundry",
+  "bedrock",
+  "commandcode",
+  "commandcode-anthropic",
+  "deepinfra",
+  "deepseek",
+  "fireworks",
+  "gemini",
+  "gmi",
+  "huggingface",
+  "kilocode",
+  "kimi-coding",
+  "kimi-coding-cn",
+  "lmstudio",
+  "meta-ai",
+  "minimax",
+  "minimax-cn",
+  "minimax-oauth",
+  "nebius-token-factory",
+  "nous",
+  "novita",
+  "nvidia",
+  "ollama-cloud",
+  "openai-api",
+  "openai-codex",
+  "opencode-go",
+  "opencode-zen",
+  "openrouter",
+  "qwen-oauth",
+  "router",
+  "solstice",
+  "stepfun",
+  "tencent-tokenhub",
+  "tencent-tokenplan",
+  "upstage",
+  "vertex",
+  "xai",
+  "xai-oauth",
+  "xiaomi",
+  "zai"
+ ],
+ "listed": [
+  "actual",
+  "ai-gateway",
+  "alibaba",
+  "alibaba-cn",
+  "alibaba-coding-plan",
+  "alibaba-coding-plan-cn",
+  "alibaba-token-plan",
+  "alibaba-token-plan-cn",
+  "anthropic",
+  "arcee",
+  "azure-foundry",
+  "bedrock",
+  "commandcode",
+  "commandcode-anthropic",
+  "deepinfra",
+  "deepseek",
+  "fireworks",
+  "gemini",
+  "gmi",
+  "huggingface",
+  "kilocode",
+  "kimi-coding",
+  "kimi-coding-cn",
+  "lmstudio",
+  "meta-ai",
+  "minimax",
+  "minimax-cn",
+  "minimax-oauth",
+  "nebius-token-factory",
+  "nous",
+  "novita",
+  "nvidia",
+  "ollama-cloud",
+  "openai-api",
+  "openai-codex",
+  "opencode-go",
+  "opencode-zen",
+  "openrouter",
+  "qwen-oauth",
+  "router",
+  "stepfun",
+  "tencent-tokenhub",
+  "tencent-tokenplan",
+  "upstage",
+  "vertex",
+  "xai",
+  "xai-oauth",
+  "xiaomi",
+  "zai"
+ ],
+ "providers": {
+  "actual": {
+   "env": [
+    "ACTUAL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Actual Computer",
+   "url": "https://api.actual.inc/v1"
+  },
+  "ai-gateway": {
+   "env": [
+    "AI_GATEWAY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Vercel AI Gateway",
+   "url": "https://ai-gateway.vercel.sh/v1"
+  },
+  "alibaba": {
+   "env": [
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Qwen Cloud",
+   "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+  },
+  "alibaba-cloud-cn": {
+   "env": [
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud DashScope (China)",
+   "url": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "alibaba-cn": {
+   "env": [
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud DashScope (China)",
+   "url": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "alibaba-coding-cn": {
+   "env": [
+    "ALIBABA_CODING_PLAN_CN_API_KEY",
+    "ALIBABA_CODING_PLAN_API_KEY",
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Coding Plan, China)",
+   "url": "https://coding.dashscope.aliyuncs.com/v1"
+  },
+  "alibaba-coding-plan": {
+   "env": [
+    "ALIBABA_CODING_PLAN_API_KEY",
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Coding Plan)",
+   "url": "https://coding-intl.dashscope.aliyuncs.com/v1"
+  },
+  "alibaba-coding-plan-cn": {
+   "env": [
+    "ALIBABA_CODING_PLAN_CN_API_KEY",
+    "ALIBABA_CODING_PLAN_API_KEY",
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Coding Plan, China)",
+   "url": "https://coding.dashscope.aliyuncs.com/v1"
+  },
+  "alibaba-token-plan": {
+   "env": [
+    "ALIBABA_TOKEN_PLAN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Token Plan)",
+   "url": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "alibaba-token-plan-cn": {
+   "env": [
+    "ALIBABA_TOKEN_PLAN_CN_API_KEY",
+    "ALIBABA_TOKEN_PLAN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Token Plan, China)",
+   "url": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "anthropic": {
+   "env": [
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_TOKEN",
+    "CLAUDE_CODE_OAUTH_TOKEN"
+   ],
+   "kind": "api_key",
+   "name": "Anthropic",
+   "url": "https://api.anthropic.com"
+  },
+  "arcee": {
+   "env": [
+    "ARCEEAI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Arcee AI",
+   "url": "https://api.arcee.ai/api/v1"
+  },
+  "azure-foundry": {
+   "env": [
+    "AZURE_FOUNDRY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Azure Foundry",
+   "url": ""
+  },
+  "bedrock": {
+   "env": [],
+   "kind": "aws_sdk",
+   "name": "AWS Bedrock",
+   "url": "https://bedrock-runtime.us-east-1.amazonaws.com"
+  },
+  "commandcode": {
+   "env": [
+    "COMMANDCODE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "CommandCode",
+   "url": "https://api.commandcode.ai/provider/v1"
+  },
+  "commandcode-anthropic": {
+   "env": [
+    "COMMANDCODE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "CommandCode (Anthropic)",
+   "url": "https://api.commandcode.ai/provider/v1"
+  },
+  "commandcode-chat": {
+   "env": [
+    "COMMANDCODE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "CommandCode",
+   "url": "https://api.commandcode.ai/provider/v1"
+  },
+  "commandcode-claude": {
+   "env": [
+    "COMMANDCODE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "CommandCode (Anthropic)",
+   "url": "https://api.commandcode.ai/provider/v1"
+  },
+  "dashscope-cn": {
+   "env": [
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud DashScope (China)",
+   "url": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "dashscope-coding-cn": {
+   "env": [
+    "ALIBABA_CODING_PLAN_CN_API_KEY",
+    "ALIBABA_CODING_PLAN_API_KEY",
+    "DASHSCOPE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Coding Plan, China)",
+   "url": "https://coding.dashscope.aliyuncs.com/v1"
+  },
+  "dashscope-token-plan": {
+   "env": [
+    "ALIBABA_TOKEN_PLAN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Token Plan)",
+   "url": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "dashscope-token-plan-cn": {
+   "env": [
+    "ALIBABA_TOKEN_PLAN_CN_API_KEY",
+    "ALIBABA_TOKEN_PLAN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Alibaba Cloud (Token Plan, China)",
+   "url": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "deep-infra": {
+   "env": [
+    "DEEPINFRA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "DeepInfra",
+   "url": "https://api.deepinfra.com/v1/openai"
+  },
+  "deepinfra": {
+   "env": [
+    "DEEPINFRA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "DeepInfra",
+   "url": "https://api.deepinfra.com/v1/openai"
+  },
+  "deepinfra-ai": {
+   "env": [
+    "DEEPINFRA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "DeepInfra",
+   "url": "https://api.deepinfra.com/v1/openai"
+  },
+  "deepseek": {
+   "env": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "DeepSeek",
+   "url": "https://api.deepseek.com/v1"
+  },
+  "fireworks": {
+   "env": [
+    "FIREWORKS_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Fireworks AI",
+   "url": "https://api.fireworks.ai/inference/v1"
+  },
+  "fireworks-ai": {
+   "env": [
+    "FIREWORKS_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Fireworks AI",
+   "url": "https://api.fireworks.ai/inference/v1"
+  },
+  "fw": {
+   "env": [
+    "FIREWORKS_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Fireworks AI",
+   "url": "https://api.fireworks.ai/inference/v1"
+  },
+  "gemini": {
+   "env": [
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Google AI Studio",
+   "url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  "gmi": {
+   "env": [
+    "GMI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "GMI Cloud",
+   "url": "https://api.gmi-serving.com/v1"
+  },
+  "google": {
+   "env": [
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Google AI Studio",
+   "url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  "google-ai-studio": {
+   "env": [
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Google AI Studio",
+   "url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  "google-gemini": {
+   "env": [
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Google AI Studio",
+   "url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  "huggingface": {
+   "env": [
+    "HF_TOKEN"
+   ],
+   "kind": "api_key",
+   "name": "Hugging Face",
+   "url": "https://router.huggingface.co/v1"
+  },
+  "kilocode": {
+   "env": [
+    "KILOCODE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Kilo Code",
+   "url": "https://api.kilo.ai/api/gateway"
+  },
+  "kimi-coding": {
+   "env": [
+    "KIMI_API_KEY",
+    "KIMI_CODING_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Kimi / Moonshot",
+   "url": "https://api.moonshot.ai/v1"
+  },
+  "kimi-coding-cn": {
+   "env": [
+    "KIMI_CN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Kimi / Moonshot (China)",
+   "url": "https://api.moonshot.cn/v1"
+  },
+  "lmstudio": {
+   "env": [
+    "LM_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "LM Studio",
+   "url": "http://127.0.0.1:1234/v1"
+  },
+  "meta": {
+   "env": [
+    "MODEL_API_KEY",
+    "META_API_KEY",
+    "META_MODEL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Meta Model API",
+   "url": "https://api.meta.ai/v1"
+  },
+  "meta-ai": {
+   "env": [
+    "MODEL_API_KEY",
+    "META_API_KEY",
+    "META_MODEL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Meta Model API",
+   "url": "https://api.meta.ai/v1"
+  },
+  "minimax": {
+   "env": [
+    "MINIMAX_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "MiniMax",
+   "url": "https://api.minimax.io/anthropic"
+  },
+  "minimax-cn": {
+   "env": [
+    "MINIMAX_CN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "MiniMax (China)",
+   "url": "https://api.minimaxi.com/anthropic"
+  },
+  "minimax-oauth": {
+   "env": [],
+   "kind": "oauth_minimax",
+   "name": "MiniMax (OAuth \u00b7 minimax.io)",
+   "url": "https://api.minimax.io/anthropic"
+  },
+  "model-api": {
+   "env": [
+    "MODEL_API_KEY",
+    "META_API_KEY",
+    "META_MODEL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Meta Model API",
+   "url": "https://api.meta.ai/v1"
+  },
+  "msl": {
+   "env": [
+    "MODEL_API_KEY",
+    "META_API_KEY",
+    "META_MODEL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Meta Model API",
+   "url": "https://api.meta.ai/v1"
+  },
+  "muse": {
+   "env": [
+    "MODEL_API_KEY",
+    "META_API_KEY",
+    "META_MODEL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Meta Model API",
+   "url": "https://api.meta.ai/v1"
+  },
+  "muse-spark": {
+   "env": [
+    "MODEL_API_KEY",
+    "META_API_KEY",
+    "META_MODEL_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Meta Model API",
+   "url": "https://api.meta.ai/v1"
+  },
+  "nebius": {
+   "env": [
+    "NEBIUS_API_KEY",
+    "NEBIUS_TOKEN_FACTORY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Nebius Token Factory",
+   "url": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "nebius-tf": {
+   "env": [
+    "NEBIUS_API_KEY",
+    "NEBIUS_TOKEN_FACTORY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Nebius Token Factory",
+   "url": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "nebius-token-factory": {
+   "env": [
+    "NEBIUS_API_KEY",
+    "NEBIUS_TOKEN_FACTORY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Nebius Token Factory",
+   "url": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "nebius-tokenfactory": {
+   "env": [
+    "NEBIUS_API_KEY",
+    "NEBIUS_TOKEN_FACTORY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Nebius Token Factory",
+   "url": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "nous": {
+   "env": [],
+   "kind": "oauth_device_code",
+   "name": "Nous Portal",
+   "url": "https://inference-api.nousresearch.com/v1"
+  },
+  "novita": {
+   "env": [
+    "NOVITA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "NovitaAI",
+   "url": "https://api.novita.ai/openai/v1"
+  },
+  "novita-ai": {
+   "env": [
+    "NOVITA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "NovitaAI",
+   "url": "https://api.novita.ai/openai/v1"
+  },
+  "novitaai": {
+   "env": [
+    "NOVITA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "NovitaAI",
+   "url": "https://api.novita.ai/openai/v1"
+  },
+  "nvidia": {
+   "env": [
+    "NVIDIA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "NVIDIA NIM",
+   "url": "https://integrate.api.nvidia.com/v1"
+  },
+  "ollama-cloud": {
+   "env": [
+    "OLLAMA_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Ollama Cloud",
+   "url": "https://ollama.com/v1"
+  },
+  "openai-api": {
+   "env": [
+    "OPENAI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "OpenAI API",
+   "url": "https://api.openai.com/v1"
+  },
+  "openai-codex": {
+   "env": [],
+   "kind": "oauth_external",
+   "name": "OpenAI Codex",
+   "url": "https://chatgpt.com/backend-api/codex"
+  },
+  "opencode-go": {
+   "env": [
+    "OPENCODE_GO_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "OpenCode Go",
+   "url": "https://opencode.ai/zen/go/v1"
+  },
+  "opencode-zen": {
+   "env": [
+    "OPENCODE_ZEN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "OpenCode Zen",
+   "url": "https://opencode.ai/zen/v1"
+  },
+  "openrouter": {
+   "env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "OpenRouter",
+   "url": "https://openrouter.ai/api/v1"
+  },
+  "qwen-oauth": {
+   "env": [],
+   "kind": "oauth_external",
+   "name": "Qwen OAuth",
+   "url": "https://portal.qwen.ai/v1"
+  },
+  "ramp": {
+   "env": [
+    "RAMP_ROUTER_API_KEY",
+    "ROUTER_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Ramp Router",
+   "url": "https://api.router.com/v1"
+  },
+  "ramp-router": {
+   "env": [
+    "RAMP_ROUTER_API_KEY",
+    "ROUTER_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Ramp Router",
+   "url": "https://api.router.com/v1"
+  },
+  "router": {
+   "env": [
+    "RAMP_ROUTER_API_KEY",
+    "ROUTER_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Ramp Router",
+   "url": "https://api.router.com/v1"
+  },
+  "router.com": {
+   "env": [
+    "RAMP_ROUTER_API_KEY",
+    "ROUTER_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Ramp Router",
+   "url": "https://api.router.com/v1"
+  },
+  "solar": {
+   "env": [
+    "UPSTAGE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Upstage Solar",
+   "url": "https://api.upstage.ai/v1"
+  },
+  "solstice": {
+   "env": [],
+   "kind": "oauth_external",
+   "name": "Solstice",
+   "url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  "solstice-oauth": {
+   "env": [],
+   "kind": "oauth_external",
+   "name": "Solstice",
+   "url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  "stepfun": {
+   "env": [
+    "STEPFUN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "StepFun Step Plan",
+   "url": "https://api.stepfun.ai/step_plan/v1"
+  },
+  "tencent-tokenhub": {
+   "env": [
+    "TOKENHUB_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Tencent TokenHub",
+   "url": "https://tokenhub.tencentmaas.com/v1"
+  },
+  "tencent-tokenplan": {
+   "env": [
+    "TOKENPLAN_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Tencent TokenPlan",
+   "url": "https://api.lkeap.cloud.tencent.com/plan/anthropic"
+  },
+  "token-factory": {
+   "env": [
+    "NEBIUS_API_KEY",
+    "NEBIUS_TOKEN_FACTORY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Nebius Token Factory",
+   "url": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "tokenfactory": {
+   "env": [
+    "NEBIUS_API_KEY",
+    "NEBIUS_TOKEN_FACTORY_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Nebius Token Factory",
+   "url": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "upstage": {
+   "env": [
+    "UPSTAGE_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Upstage Solar",
+   "url": "https://api.upstage.ai/v1"
+  },
+  "vertex": {
+   "env": [],
+   "kind": "vertex",
+   "name": "Google Vertex AI",
+   "url": ""
+  },
+  "xai": {
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "xAI",
+   "url": "https://api.x.ai/v1"
+  },
+  "xai-oauth": {
+   "env": [],
+   "kind": "oauth_external",
+   "name": "xAI Grok OAuth (SuperGrok / Premium+)",
+   "url": "https://api.x.ai/v1"
+  },
+  "xiaomi": {
+   "env": [
+    "XIAOMI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Xiaomi MiMo",
+   "url": "https://api.xiaomimimo.com/v1"
+  },
+  "zai": {
+   "env": [
+    "GLM_API_KEY",
+    "ZAI_API_KEY",
+    "Z_AI_API_KEY"
+   ],
+   "kind": "api_key",
+   "name": "Z.AI / GLM",
+   "url": "https://api.z.ai/api/paas/v4"
+  }
+ }
+}

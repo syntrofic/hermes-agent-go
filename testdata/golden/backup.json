@@ -1,0 +1,759 @@
+{
+  "paths": [
+    {
+      "rel": ".env",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "gateway.pid",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "gateway_state.json",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cron.pid",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "processes.json",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "gateway.lock",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": ".hermes_history",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "auth.json",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "state.db-wal",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "state.db-shm",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "state.db-journal",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "state.db",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "state.db.replaced-123",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "logs/keep",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "skills/.archive/keep",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "browser-profile/key",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "browser-profiles/key",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "browser_profiles/key",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "models/weights",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "node/npm",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "tools/uv",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "installs/python",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "runtimes/bin",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "skills/one/models/x",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "skills/cache/item",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "lost+found/root",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "portal-recovery/root",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "cache/generated/x",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cache/images/y",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cache/catalog.json",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "cache/screenshots/file",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cache/citations/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cache/audio/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cache/documents/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "cache/videos/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "provider-plugins/runtime/entry",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "provider-plugins/user/entry",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "platforms/whatsapp/bridge.log",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "whatsapp/bridge.log.1",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "whatsapp/bridge.log.2",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "hermes-agent/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "skills/abc/hermes-agent/x",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "site-packages/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "sub/venv/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "sub/.pytest_cache/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "sub/checkpoints/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "skills/__pycache__/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "backups/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "state-snapshots/y",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "sub/a.pyc",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "sub/a.pyo",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "op_cache.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "bws_cache.enc.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "bws_cache.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "photon-sidecar.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "install_id",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "webapp/callback",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "shared/nous_auth.json",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/.env",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/gateway.pid",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/gateway_state.json",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cron.pid",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/processes.json",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/gateway.lock",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/.hermes_history",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/auth.json",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/state.db-wal",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/state.db-shm",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/state.db-journal",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/state.db",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/state.db.replaced-123",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/logs/keep",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/skills/.archive/keep",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/browser-profile/key",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/browser-profiles/key",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/browser_profiles/key",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/models/weights",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/node/npm",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/tools/uv",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/installs/python",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/runtimes/bin",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/skills/one/models/x",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/skills/cache/item",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/lost+found/root",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/portal-recovery/root",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/cache/generated/x",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/images/y",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/catalog.json",
+      "exclude": true,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/screenshots/file",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/citations/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/audio/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/documents/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/cache/videos/data",
+      "exclude": false,
+      "skip": true
+    },
+    {
+      "rel": "profiles/blue/provider-plugins/runtime/entry",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/provider-plugins/user/entry",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/platforms/whatsapp/bridge.log",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/whatsapp/bridge.log.1",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/whatsapp/bridge.log.2",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/hermes-agent/x",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/skills/abc/hermes-agent/x",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/site-packages/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/sub/venv/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/sub/.pytest_cache/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/sub/checkpoints/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/skills/__pycache__/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/backups/x",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/state-snapshots/y",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/sub/a.pyc",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/sub/a.pyo",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/op_cache.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/bws_cache.enc.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/bws_cache.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/photon-sidecar.json",
+      "exclude": true,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/install_id",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/webapp/callback",
+      "exclude": false,
+      "skip": false
+    },
+    {
+      "rel": "profiles/blue/shared/nous_auth.json",
+      "exclude": false,
+      "skip": false
+    }
+  ],
+  "env": [
+    {
+      "archive": "MAIN=yes\nNOUS_A=source\n",
+      "live": "NOUS_A=live\nHERMES_B=live\n",
+      "result": "MAIN=yes\nNOUS_A=live\nHERMES_B=live\n"
+    },
+    {
+      "archive": "NOUS_A=one\nNOUS_A=two\n",
+      "live": "NOUS_A=one\nNOUS_A=two\n",
+      "result": "NOUS_A=one\nNOUS_A=two\n"
+    },
+    {
+      "archive": "# tokens\nexport HERMES_TEST=drop\nREGULAR=yes\n",
+      "live": "API_SERVER_KEY=test\n",
+      "result": "# tokens\nREGULAR=yes\nAPI_SERVER_KEY=test\n"
+    },
+    {
+      "archive": "",
+      "live": "TOOL_GATEWAY_A=a\nTOOL_GATEWAY_A=b\nOTHER=discard\n",
+      "result": "TOOL_GATEWAY_A=b\n"
+    },
+    {
+      "archive": "NOUS_MISSING=drop\n",
+      "live": "",
+      "result": "\n"
+    }
+  ],
+  "bots": [
+    {
+      "cfg": {},
+      "env": "TELEGRAM_BOT_TOKEN=test\nWHATSAPP_ENABLED=false\n",
+      "merged": {
+        "platforms": {
+          "telegram": {
+            "enabled": false
+          }
+        }
+      },
+      "disabled": [
+        "Telegram"
+      ]
+    },
+    {
+      "cfg": {
+        "discord": {
+          "enabled": true,
+          "key": "retained"
+        },
+        "gateway": {
+          "platforms": {
+            "slack": {
+              "enabled": "yes"
+            }
+          }
+        }
+      },
+      "env": "",
+      "merged": {
+        "discord": {
+          "key": "retained"
+        },
+        "gateway": {
+          "platforms": {
+            "slack": {}
+          }
+        },
+        "platforms": {
+          "discord": {
+            "enabled": false
+          },
+          "slack": {
+            "enabled": false
+          }
+        }
+      },
+      "disabled": [
+        "Discord",
+        "Slack"
+      ]
+    },
+    {
+      "cfg": {
+        "platforms": {
+          "telegram": {
+            "enabled": false
+          }
+        }
+      },
+      "env": "TELEGRAM_BOT_TOKEN=test\n",
+      "merged": {
+        "platforms": {
+          "telegram": {
+            "enabled": false
+          }
+        }
+      },
+      "disabled": []
+    },
+    {
+      "cfg": {
+        "gateway": {
+          "whatsapp": {
+            "enabled": 1
+          }
+        },
+        "webhook": {
+          "enabled": true
+        }
+      },
+      "env": "DISCORD_BOT_TOKEN=ok\n",
+      "merged": {
+        "gateway": {
+          "whatsapp": {}
+        },
+        "webhook": {
+          "enabled": true
+        },
+        "platforms": {
+          "discord": {
+            "enabled": false
+          },
+          "whatsapp": {
+            "enabled": false
+          }
+        }
+      },
+      "disabled": [
+        "Discord",
+        "WhatsApp"
+      ]
+    },
+    {
+      "cfg": {
+        "local": {
+          "enabled": true
+        }
+      },
+      "env": "WHATSAPP_ENABLED=yes\n",
+      "merged": {
+        "local": {
+          "enabled": true
+        },
+        "platforms": {
+          "whatsapp": {
+            "enabled": false
+          }
+        }
+      },
+      "disabled": [
+        "WhatsApp"
+      ]
+    }
+  ],
+  "quick": [
+    "state.db",
+    "config.yaml",
+    ".env",
+    "auth.json",
+    "cron/jobs.json",
+    "cron/executions.db",
+    "gateway_state.json",
+    "channel_directory.json",
+    "channel_aliases.json",
+    "processes.json",
+    "gateway/discord_message_recovery.db",
+    "projects.db",
+    "response_store.db",
+    "memory_store.db",
+    "verification_evidence.db",
+    "kanban.db",
+    "kanban/boards",
+    "pairing",
+    "platforms/pairing",
+    "feishu_comment_pairing.json"
+  ]
+}

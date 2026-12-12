@@ -301,3 +301,46 @@ func SanitizeLines(lines []string) []string {
 func FormatAssignment(key, value string) string {
 	return fmt.Sprintf("%s=%s\n", key, Quote(value))
 }
+
+// WithoutAssignments removes whole bindings, including quoted multiline
+// values, without matching assignment-like text inside another value.
+func WithoutAssignments(text string, keys []string) (string, []string) {
+	r := newReader(text)
+	var out strings.Builder
+	out.WriteString(strings.TrimSuffix(text, r.s))
+	matched := map[string]bool{}
+	for r.hasNext() {
+		begin := r.chars
+		binding := parseBinding(r)
+		if r.chars <= begin {
+			out.WriteString(r.s[begin:])
+			break
+		}
+		chunk := r.s[begin:r.chars]
+		remove := false
+		if binding.Key != nil {
+			for _, key := range keys {
+				if *binding.Key == key {
+					matched[key] = true
+					remove = true
+					break
+				}
+			}
+		}
+		if remove {
+			leading := chunk[:len(chunk)-len(strings.TrimLeft(chunk, "\t \r\n"))]
+			if i := strings.LastIndexAny(leading, "\r\n"); i >= 0 {
+				out.WriteString(leading[:i+1])
+			}
+		} else {
+			out.WriteString(chunk)
+		}
+	}
+	var removed []string
+	for _, key := range keys {
+		if matched[key] {
+			removed = append(removed, key)
+		}
+	}
+	return out.String(), removed
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "name": "decompose_validation_and_unavailable",
+  "files": {
+   "config.yaml": "model:\n  default: TESTONLY\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nrows = [\n ('t_dec1', 'Rough idea', None, None, 'triage', 0, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_ready1', 'Already ready', None, None, 'ready', 0, 'user', now, 'scratch', None, None, 'local-only'),\n]\nfor r in rows:\n    c.execute(\n        'INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,'\n        'workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', r)\nc.commit(); c.close()\nPY"
+  ],
+  "copy": {
+   "_schema.sql": "internal/kanban/schema.sql"
+  },
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "kanban",
+     "decompose"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: decompose requires a task id or --all\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "t_dec1",
+     "--all"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: pass either a task id OR --all, not both\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "t_missing"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: decompose t_missing: unknown task id\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "t_ready1"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: decompose t_ready1: task is not in triage (status='ready')\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "--all"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "kanban: decompose t_dec1: LLM error: AuxiliaryClientUnavailable\n"
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "--json",
+     "t_dec1"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\"task_id\": \"t_dec1\", \"ok\": false, \"reason\": \"LLM error: AuxiliaryClientUnavailable\", \"fanout\": false, \"child_ids\": null, \"new_title\": null}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "--all",
+     "--tenant",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No triage tasks for tenant 'ghost'.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "kanban",
+     "decompose",
+     "--json",
+     "--all",
+     "--tenant",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {
+     "OPENAI_API_KEY": "",
+     "ANTHROPIC_API_KEY": "",
+     "OPENROUTER_API_KEY": "",
+     "NOUS_API_KEY": "",
+     "DEEPSEEK_API_KEY": "",
+     "GEMINI_API_KEY": "",
+     "GOOGLE_API_KEY": "",
+     "AZURE_API_KEY": "",
+     "HERMES_API_KEY": "",
+     "XAI_API_KEY": ""
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\"decomposed\": 0, \"total\": 0}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ }
+]

@@ -3,7 +3,11 @@ package cron
 import (
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 // FireClaimTTL is official FIRE_CLAIM_TTL_SECONDS.
@@ -15,6 +19,7 @@ type ClaimOpts struct {
 	Force  bool          // resume paused + claim (manual trigger-now)
 	Manual bool          // off-tick run-now: do not stamp occurrence / do not skip next slot
 	Now    time.Time
+	due    *dispatch
 }
 
 // ClaimJobForFire is official claim_job_for_fire (subset): under WithJobsLock,
@@ -31,7 +36,7 @@ func (s *Store) ClaimJobForFire(jobID string, opt ClaimOpts) (Job, bool, error) 
 	if now.IsZero() {
 		now = s.now()
 	}
-	owner := machineID()
+	owner := machineID() + ":" + newJobID()
 	var out Job
 	var won bool
 	err := s.WithJobsLock(func() error {
@@ -50,10 +55,13 @@ func (s *Store) ClaimJobForFire(jobID string, opt ClaimOpts) (Job, bool, error) 
 			return nil
 		}
 		j := &f.Jobs[idx]
+		if opt.due != nil && !opt.due.matches(*j, now) {
+			return nil
+		}
 		if IsTerminalJob(*j) {
 			return nil
 		}
-		if !opt.Force && !IsRunnable(*j) {
+		if !opt.Force && (!IsRunnable(*j) || asString(j.PausedAt) != "") {
 			return nil
 		}
 		if claimIsLive(j.FireClaim, now, ttl) {
@@ -70,6 +78,7 @@ func (s *Store) ClaimJobForFire(jobID string, opt ClaimOpts) (Job, bool, error) 
 			"at": formatISO(now.UTC()),
 		}
 		j.FireClaim = claim
+		delete(j.Extra, "last_fire_error")
 
 		if !opt.Manual && IsRecurring(*j) && !ExtraFireQueued(*j) {
 			loc := jobLocation(*j, s.loc())
@@ -78,20 +87,17 @@ func (s *Store) ClaimJobForFire(jobID string, opt ClaimOpts) (Job, bool, error) 
 				j.NextRunAt = next
 			}
 		}
-		// Queued run-now: restore the pending slot onto next_run_at and stamp extra_slot.
+		// A manual fire leaves an unconsumed future slot and its repeat
+		// budget intact. Once a slot is due, this run consumes it.
 		if ExtraFireQueued(*j) || opt.Manual {
-			slot := asString(j.ManualRunRestoreAt)
-			if slot == "" && opt.Manual {
-				// pending scheduled instant still in next_run_at if future — leave it
-				slot = JobNextRun(*j)
-			}
+			slot := JobNextRun(*j)
 			if ExtraFireQueued(*j) {
 				slot = asString(j.ManualRunRestoreAt)
-				if slot != "" {
-					claim["extra_slot"] = slot
-					j.NextRunAt = slot
-					j.ManualRunRestoreAt = nil
-				}
+			}
+			if instant, err := parseISO(slot, s.loc()); err == nil && instant.After(now) {
+				claim["extra_slot"] = slot
+				j.NextRunAt = slot
+				j.ManualRunRestoreAt = nil
 			}
 		}
 
@@ -118,7 +124,23 @@ func claimIsLive(claim any, now time.Time, ttl time.Duration) bool {
 	if err != nil {
 		return false
 	}
-	return now.Sub(t) < ttl
+	if age := now.Sub(t); age < 0 || age >= ttl {
+		return false
+	}
+	// A worker that adopts a claim outlives its dispatching gateway. Only
+	// release a same-host claim when the recorded owner is provably dead.
+	owner := asString(m["adopted_by"])
+	if owner == "" {
+		owner = asString(m["by"])
+	}
+	host, pidToken, ok := strings.Cut(owner, ":")
+	if local, err := os.Hostname(); ok && err == nil && local == host {
+		pidText, _, _ := strings.Cut(pidToken, ":")
+		if pid, err := strconv.ParseInt(pidText, 10, 32); err == nil && pid > 0 {
+			return proc.PidExists(int(pid)) && !proc.IsZombie(int(pid))
+		}
+	}
+	return true
 }
 
 func machineID() string {

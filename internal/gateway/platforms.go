@@ -52,11 +52,16 @@ func ConfiguredPlatforms() []PlatformView {
 	if m, err := config.LoadUser(configPath()); err == nil {
 		user = m
 	}
+	return ConfiguredPlatformsAt(user, config.GetEnvValue)
+}
+
+// ConfiguredPlatformsAt resolves one profile without rebinding process state.
+func ConfiguredPlatformsAt(user *pyval.Map, lookup func(string) (string, bool)) []PlatformView {
 	out := make([]PlatformView, 0, len(bundledPlatforms))
 	for _, p := range bundledPlatforms {
 		enabled, explicitOff := platformEnabled(user, p.Name)
 		cfg := PlatformView{Name: p.Name, Label: p.Label, Enabled: enabled}
-		if enabled && (hasYAMLCreds(user, p.Name) || envConfigured(p.Env, p.Name)) {
+		if enabled && (hasYAMLCreds(user, p.Name) || envConfigured(p.Env, p.Name, lookup)) {
 			cfg.Configured = true
 		}
 		if explicitOff {
@@ -138,16 +143,16 @@ func platformBlock(user *pyval.Map, name string) *pyval.Map {
 	return m
 }
 
-func envConfigured(keys []string, platform string) bool {
+func envConfigured(keys []string, platform string, lookup func(string) (string, bool)) bool {
 	if len(keys) == 0 {
 		return false
 	}
 	if platform == "whatsapp" {
-		v, ok := config.GetEnvValue(keys[0])
+		v, ok := lookup(keys[0])
 		return ok && isTruthy(v)
 	}
 	for _, k := range keys {
-		v, ok := config.GetEnvValue(k)
+		v, ok := lookup(k)
 		if !ok || strings.TrimSpace(v) == "" {
 			return false
 		}

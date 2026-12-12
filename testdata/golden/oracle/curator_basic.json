@@ -1,0 +1,1190 @@
+[
+ {
+  "name": "empty_home",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "skills/.curator_state",
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "usage: hermes curator [-h]\n                      {status,usage,run,pause,resume,pin,unpin,lock,unlock,list-unmanaged,adopt,restore,list-archived,archive,prune,backup,rollback,ledger,purge} ...\n\nThe curator is an auxiliary-model background task that periodically reviews agent-created skills,\nprunes stale ones, consolidates overlaps, and archives obsolete skills. Bundled and hub-installed\nskills are never touched. Archives are recoverable; auto-deletion never happens.\n\npositional arguments:\n  {status,usage,run,pause,resume,pin,unpin,lock,unlock,list-unmanaged,adopt,restore,list-archived,archive,prune,backup,rollback,ledger,purge}\n    status              Show curator status and skill stats\n    usage               Show usage telemetry for ALL skills (built-in, hub, agent, plugin) with\n                        provenance\n    run                 Trigger a curator review now\n    pause               Pause the curator until resumed\n    resume              Resume a paused curator\n    pin                 Pin a skill so the curator never auto-transitions it\n    unpin               Unpin a skill\n    lock                Lock a skill so the agent cannot change it (skill_manage, write_file,\n                        patch and terminal refuse; it stays readable and auto-loadable; your own\n                        edits are unaffected)\n    unlock              Lift a content lock\n    list-unmanaged      List curation-eligible skills with no provenance marker\n    adopt               Hand unmanaged skills to the curator (provenance is a user declaration)\n    restore             Restore an archived skill\n    list-archived       List archived skills\n    archive             Manually archive a skill (move to .archive/, excluded from prompt)\n    prune               Bulk-archive curator-managed skills idle for >= N days (default:\n                        curator.archive_after_days)\n    backup              Take a manual tar.gz snapshot of ~/.hermes/skills/ (curator also does this\n                        automatically before every real run)\n    rollback            Restore ~/.hermes/skills/ from a curator snapshot, or a single mutation by\n                        ledger entry id (see `hermes curator ledger`)\n    ledger              List the per-mutation skill audit ledger (all actors: curator/agent/user)\n    purge               Delete archived skills older than curator.archive_ttl_days (explicit only\n                        — never automatic; recorded in the ledger)\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\nno curator-managed skills\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "usage"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no skills found\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "usage",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "[]\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "list-unmanaged"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no unmanaged skills — every eligible skill is managed\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "list-archived"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no archived skills\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "ledger"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ledger is empty (or skills.ledger is disabled).\n",
+    "files": {
+     "skills/.curator_state": null,
+     "skills": []
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "pause"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: paused\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": true,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: PAUSED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\nno curator-managed skills\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": true,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "resume"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: resumed\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\nno curator-managed skills\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "No curator snapshots yet.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: no snapshots exist yet. Take one with `hermes curator backup` or wait for the next curator run.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "--id",
+     "nope"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: no snapshots exist yet. Take one with `hermes curator backup` or wait for the next curator run.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "purge"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: purge disabled (curator.archive_ttl_days is 0). Set the config key or pass --days N to purge archives older than N days.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "purge",
+     "--days",
+     "3"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no archive directory — nothing to purge.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: nothing to prune (no unpinned skills idle >= 30d)\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "prune",
+     "--days",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": "curator: --days must be >= 1 (got 0)\n"
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: name a skill to adopt, or pass --all-unmanaged\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "--all-unmanaged"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no unmanaged skills to adopt\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "pin",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: pinned 'ghost' (recorded; this skill is unmanaged — auto-transitions never consider it. Run `hermes curator adopt ghost` to put it under curator management)\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      ".usage.json.lock"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "lock",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: no skill named 'ghost' in the active profile — nothing to lock. `hermes skills list` shows the names.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      ".usage.json.lock"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: 'ghost' is pinned — unpin first with `hermes curator unpin ghost`\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      ".usage.json.lock"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "restore",
+     "ghost"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: no archive directory\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      ".usage.json.lock"
+     ]
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "curator",
+     "rollback",
+     "deadbeef0000",
+     "-y"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: no ledger entry 'deadbeef0000'. See `hermes curator ledger` for entry ids, or use `--id <snapshot>` for whole-tree snapshot rollback.\n",
+    "files": {
+     "skills/.curator_state": {
+      "text": "{\n  \"last_report_path\": null,\n  \"last_run_at\": null,\n  \"last_run_duration_seconds\": null,\n  \"last_run_summary\": null,\n  \"last_run_summary_shown_at\": null,\n  \"paused\": false,\n  \"run_count\": 0\n}",
+      "mode": "0o644"
+     },
+     "skills": [
+      ".curator_state",
+      ".usage.json",
+      ".usage.json.lock"
+     ]
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "seeded_reports",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 3 total  (agent-created=3  bundled=0)\n  active     3\n  stale      0\n  archived   0\n\nunmanaged (no provenance marker): 2 total\n  pre-dates marker    1\n  foreground-created  1\n  never auto-staled or archived — `hermes curator adopt <name>` hands one over\n\nleast recently active (top 5):\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n\nleast active (top 5):\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "usage"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "skills: 5 total  (agent=5  bundled=0  hub=0  external=0  plugin=0)\n\n  skill                                     origin     use  view  patch   act  last_activity\n  alpha                                     agent        5     2      1     8  <SCRUB>\n  legacy                                    agent        7     0      0     7  <SCRUB>\n  gamma                                     agent        2     0      0     2  <SCRUB>\n  beta                                      agent        1     0      0     1  <SCRUB>\n  fresh                                     agent        0     0      0     0  never\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "usage",
+     "--sort",
+     "name"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "skills: 5 total  (agent=5  bundled=0  hub=0  external=0  plugin=0)\n\n  skill                                     origin     use  view  patch   act  last_activity\n  alpha                                     agent        5     2      1     8  <SCRUB>\n  beta                                      agent        1     0      0     1  <SCRUB>\n  fresh                                     agent        0     0      0     0  never\n  gamma                                     agent        2     0      0     2  <SCRUB>\n  legacy                                    agent        7     0      0     7  <SCRUB>\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "usage",
+     "--sort",
+     "recent"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "skills: 5 total  (agent=5  bundled=0  hub=0  external=0  plugin=0)\n\n  skill                                     origin     use  view  patch   act  last_activity\n  legacy                                    agent        7     0      0     7  <SCRUB>\n  alpha                                     agent        5     2      1     8  <SCRUB>\n  beta                                      agent        1     0      0     1  <SCRUB>\n  gamma                                     agent        2     0      0     2  <SCRUB>\n  fresh                                     agent        0     0      0     0  never\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "usage",
+     "--provenance",
+     "agent"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "skills: 5 total  (agent=5  bundled=0  hub=0  external=0  plugin=0)\n\n  skill                                     origin     use  view  patch   act  last_activity\n  alpha                                     agent        5     2      1     8  <SCRUB>\n  legacy                                    agent        7     0      0     7  <SCRUB>\n  gamma                                     agent        2     0      0     2  <SCRUB>\n  beta                                      agent        1     0      0     1  <SCRUB>\n  fresh                                     agent        0     0      0     0  never\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "usage",
+     "--json",
+     "--sort",
+     "name"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "[\n  {\n    \"name\": \"alpha\",\n    \"created_by\": \"agent\",\n    \"use_count\": 5,\n    \"view_count\": 2,\n    \"patch_count\": 1,\n    \"last_used_at\": \"<SCRUB>\",\n    \"created_at\": \"<SCRUB>\",\n    \"last_viewed_at\": null,\n    \"patch_generation\": 0,\n    \"last_reused_patch_generation\": 0,\n    \"last_patched_at\": null,\n    \"state\": \"active\",\n    \"pinned\": false,\n    \"archived_at\": null,\n    \"first_seen_at\": null,\n    \"provenance\": \"agent\",\n    \"_persisted\": true,\n    \"last_activity_at\": \"<SCRUB>\",\n    \"activity_count\": 8\n  },\n  {\n    \"name\": \"beta\",\n    \"created_by\": \"agent\",\n    \"use_count\": 1,\n    \"last_used_at\": \"<SCRUB>\",\n    \"created_at\": \"<SCRUB>\",\n    \"view_count\": 0,\n    \"last_viewed_at\": null,\n    \"patch_count\": 0,\n    \"patch_generation\": 0,\n    \"last_reused_patch_generation\": 0,\n    \"last_patched_at\": null,\n    \"state\": \"active\",\n    \"pinned\": false,\n    \"archived_at\": null,\n    \"first_seen_at\": null,\n    \"provenance\": \"agent\",\n    \"_persisted\": true,\n    \"last_activity_at\": \"<SCRUB>\",\n    \"activity_count\": 1\n  },\n  {\n    \"name\": \"fresh\",\n    \"created_by\": null,\n    \"use_count\": 0,\n    \"created_at\": \"<SCRUB>\",\n    \"view_count\": 0,\n    \"last_used_at\": null,\n    \"last_viewed_at\": null,\n    \"patch_count\": 0,\n    \"patch_generation\": 0,\n    \"last_reused_patch_generation\": 0,\n    \"last_patched_at\": null,\n    \"state\": \"active\",\n    \"pinned\": false,\n    \"archived_at\": null,\n    \"first_seen_at\": null,\n    \"provenance\": \"agent\",\n    \"_persisted\": true,\n    \"last_activity_at\": null,\n    \"activity_count\": 0\n  },\n  {\n    \"name\": \"gamma\",\n    \"created_by\": \"agent\",\n    \"use_count\": 2,\n    \"last_used_at\": \"<SCRUB>\",\n    \"created_at\": \"<SCRUB>\",\n    \"view_count\": 0,\n    \"last_viewed_at\": null,\n    \"patch_count\": 0,\n    \"patch_generation\": 0,\n    \"last_reused_patch_generation\": 0,\n    \"last_patched_at\": null,\n    \"state\": \"active\",\n    \"pinned\": false,\n    \"archived_at\": null,\n    \"first_seen_at\": null,\n    \"provenance\": \"agent\",\n    \"_persisted\": true,\n    \"last_activity_at\": \"<SCRUB>\",\n    \"activity_count\": 2\n  },\n  {\n    \"name\": \"legacy\",\n    \"use_count\": 7,\n    \"last_used_at\": \"<SCRUB>\",\n    \"created_at\": \"<SCRUB>\",\n    \"created_by\": null,\n    \"view_count\": 0,\n    \"last_viewed_at\": null,\n    \"patch_count\": 0,\n    \"patch_generation\": 0,\n    \"last_reused_patch_generation\": 0,\n    \"last_patched_at\": null,\n    \"state\": \"active\",\n    \"pinned\": false,\n    \"archived_at\": null,\n    \"first_seen_at\": null,\n    \"provenance\": \"agent\",\n    \"_persisted\": true,\n    \"last_activity_at\": \"<SCRUB>\",\n    \"activity_count\": 7\n  }\n]\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-unmanaged"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "unmanaged skills (2):\n  fresh                                        activity=   0  last_activity=never           (created_by:null)\n  legacy                                       activity=   7  last_activity=<SCRUB>(no marker)\n\nadopt one with `hermes curator adopt <name>`, or all with `hermes curator adopt --all-unmanaged`\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "seeded_pin_lock",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "pin",
+     "alpha"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: pinned 'alpha' (will bypass auto-transitions)\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "pin",
+     "legacy"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: pinned 'legacy' (recorded; this skill is unmanaged — auto-transitions never consider it. Run `hermes curator adopt legacy` to put it under curator management)\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "unpin",
+     "legacy"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: unpinned 'legacy' (recorded; this skill is unmanaged — it was never under auto-transitions to begin with)\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "archive",
+     "alpha"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: 'alpha' is pinned — unpin first with `hermes curator unpin alpha`\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 3 total  (agent-created=3  bundled=0)\n  active     3\n  stale      0\n  archived   0\n\npinned (1): alpha\n\nunmanaged (no provenance marker): 2 total\n  pre-dates marker    1\n  foreground-created  1\n  never auto-staled or archived — `hermes curator adopt <name>` hands one over\n\nleast recently active (top 5):\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n\nleast active (top 5):\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "unpin",
+     "alpha"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: unpinned 'alpha'\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "lock",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: locked 'beta'. The agent can no longer change it: skill_manage, write_file, patch and terminal refuse, in normal turns and the background passes alike, and the curator won't archive it. It stays readable and auto-loadable, and you can still edit it yourself. Unlock with `hermes curator unlock beta`.\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "lock",
+     "devops/gamma"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: locked 'gamma'. The agent can no longer change it: skill_manage, write_file, patch and terminal refuse, in normal turns and the background passes alike, and the curator won't archive it. It stays readable and auto-loadable, and you can still edit it yourself. Unlock with `hermes curator unlock gamma`.\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\nlocked (2): beta, gamma  (the agent cannot change these; `hermes curator unlock <skill>` lifts it)\n\ncurator-managed skills: 3 total  (agent-created=3  bundled=0)\n  active     3\n  stale      0\n  archived   0\n\nunmanaged (no provenance marker): 2 total\n  pre-dates marker    1\n  foreground-created  1\n  never auto-staled or archived — `hermes curator adopt <name>` hands one over\n\nleast recently active (top 5):\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n\nleast active (top 5):\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "unlock",
+     "gamma"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: unlocked 'gamma'. The agent may edit it again.\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "unlock",
+     "beta"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: unlocked 'beta'. The agent may edit it again.\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 3 total  (agent-created=3  bundled=0)\n  active     3\n  stale      0\n  archived   0\n\nunmanaged (no provenance marker): 2 total\n  pre-dates marker    1\n  foreground-created  1\n  never auto-staled or archived — `hermes curator adopt <name>` hands one over\n\nleast recently active (top 5):\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n\nmost active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n\nleast active (top 5):\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "seeded_adopt",
+  "files": {
+   "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: test skill\n---\n\n# alpha\n\nBody of alpha.\n",
+   "skills/beta/SKILL.md": "---\nname: beta\ndescription: test skill\n---\n\n# beta\n\nBody of beta.\n",
+   "skills/devops/gamma/SKILL.md": "---\nname: gamma\ndescription: test skill\n---\n\n# gamma\n\nBody of gamma.\n",
+   "skills/legacy/SKILL.md": "---\nname: legacy\ndescription: test skill\n---\n\n# legacy\n\nBody of legacy.\n",
+   "skills/fresh/SKILL.md": "---\nname: fresh\ndescription: test skill\n---\n\n# fresh\n\nBody of fresh.\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?(\\+00:00|Z)?",
+   "\\d+[smhd] ago *"
+  ],
+  "setup": [
+   "mkdir -p skills && cat > skills/.usage.json <<EOF\n{\"alpha\": {\"created_by\": \"agent\",\"use_count\": 5,\"view_count\": 2,\"patch_count\": 1,\"last_used_at\": \"$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '60 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"beta\": {\"created_by\": \"agent\",\"use_count\": 1,\"last_used_at\": \"$(date -u -d '20 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '90 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"gamma\": {\"created_by\": \"agent\",\"use_count\": 2,\"last_used_at\": \"$(date -u -d '45 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '100 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"legacy\": {\"use_count\": 7,\"last_used_at\": \"$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\",\"created_at\": \"$(date -u -d '200 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"},\"fresh\": {\"created_by\": null,\"use_count\": 0,\"created_at\": \"$(date -u -d '1 days ago' +%Y-%m-%dT%H:%M:%S+00:00)\"}}\nEOF"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "skills"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "legacy",
+     "--all-unmanaged"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: pass either skill names or --all-unmanaged, not both\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "--all-unmanaged",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: would adopt 2 skill(s) (dry run):\n  + fresh\n  + legacy\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "--all-unmanaged"
+    ],
+    "stdin": "n\n",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: adopt 2 unmanaged skill(s) into curator management?\n  they become eligible for automatic staleness + archival\n  proceed? [y/N] curator: aborted\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "--all-unmanaged"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: adopt 2 unmanaged skill(s) into curator management?\n  they become eligible for automatic staleness + archival\n  proceed? [y/N] curator: aborted\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "legacy"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: adopted 'legacy' into curator management\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "legacy"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: 'legacy' is already curator-managed\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "adopt",
+     "ghost",
+     "fresh"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 1,
+    "stdout": "curator: skill 'ghost' not found\ncurator: adopted 'fresh' into curator management\ncurator: adopted 1/2\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "list-unmanaged"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: no unmanaged skills — every eligible skill is managed\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   },
+   {
+    "argv": [
+     "curator",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "exit": 0,
+    "stdout": "curator: ENABLED\n  runs:           0\n  last run:       never\n  last summary:   (none)\n  interval:       every 7d\n  stale after:    14d unused\n  archive after:  30d unused\n  consolidate:    off (prune-only; LLM merge pass opt-in)\n\ncurator-managed skills: 5 total  (agent-created=5  bundled=0)\n  active     5\n  stale      0\n  archived   0\n\nleast recently active (top 5):\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n  legacy                                    activity=  7  use=  7  view=  0  patches=  0  last_activity=<SCRUB>\n  fresh                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n\nmost active (top 5):\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n  legacy                                    activity=  7  use=  7  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  fresh                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n\nleast active (top 5):\n  fresh                                     activity=  0  use=  0  view=  0  patches=  0  last_activity=never\n  beta                                      activity=  1  use=  1  view=  0  patches=  0  last_activity=<SCRUB>\n  gamma                                     activity=  2  use=  2  view=  0  patches=  0  last_activity=<SCRUB>\n  legacy                                    activity=  7  use=  7  view=  0  patches=  0  last_activity=<SCRUB>\n  alpha                                     activity=  8  use=  5  view=  2  patches=  1  last_activity=<SCRUB>\n",
+    "files": {
+     "skills": [
+      ".usage.json",
+      ".usage.json.lock",
+      "alpha",
+      "beta",
+      "devops",
+      "fresh",
+      "legacy"
+     ]
+    }
+   }
+  ]
+ }
+]

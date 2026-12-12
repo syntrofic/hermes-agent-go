@@ -170,25 +170,6 @@ func TestListSessionsCursorPagination(t *testing.T) {
 	}
 }
 
-func TestSessionPromptStaysMethodNotFound(t *testing.T) {
-	p10cHome(t)
-	req := `{"jsonrpc":"2.0","id":1,"method":"session/prompt","params":{"sessionId":"x","prompt":[]}}` + "\n"
-	var out bytes.Buffer
-	if err := Serve(strings.NewReader(req), &out); err != nil {
-		t.Fatal(err)
-	}
-	var resp map[string]any
-	if err := json.Unmarshal([]byte(strings.TrimSpace(out.String())), &resp); err != nil {
-		t.Fatal(err)
-	}
-	errObj := resp["error"].(map[string]any)
-	if errObj["code"].(float64) != -32601 || errObj["message"] != "Method not found" {
-		t.Fatalf("error %v", errObj)
-	}
-	if errObj["data"].(map[string]any)["method"] != "session/prompt" {
-		t.Fatalf("data %v", errObj["data"])
-	}
-}
 
 func mustJSON(t *testing.T, v any) string {
 	t.Helper()

@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "name": "no_credentials",
+      "files": {
+        "config.yaml": "nous:\n  guest: false\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "proxy"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "proxy",
+            "providers"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "proxy",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "proxy",
+            "status"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "proxy",
+            "start"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "proxy",
+            "start",
+            "--provider",
+            "xai"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "proxy",
+            "start",
+            "--provider",
+            "bad"
+          ],
+          "stdin": "",
+          "env": {
+            "NOUS_API_KEY": "",
+            "XAI_API_KEY": "",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        "config.yaml"
+      ],
+      "stderr": true
+    }
+  ]
+}

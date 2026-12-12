@@ -1,0 +1,323 @@
+{
+  "cases": [
+    {
+      "name": "browser_usage",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "browser"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "browser",
+            "close-profile",
+            "--browser",
+            "testonly-unsupported"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "computer_usage",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "computer-use"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "permissions"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "screen"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "computer_missing",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "computer-use",
+            "status"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "doctor"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "doctor",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "permissions",
+            "status"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "permissions",
+            "status",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "permissions",
+            "grant"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "install",
+            "--upgrade"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "desktop_darwin",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "computer-use",
+            "screen",
+            "status"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "screen",
+            "status",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "screen",
+            "start"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "screen",
+            "stop"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "screen",
+            "install"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true,
+      "scrub": [
+        "\"since\": [0-9]+\\.[0-9]+"
+      ]
+    },
+    {
+      "name": "computer_backend",
+      "files": {
+        "config.yaml": "computer_use:\n  backend: testonly-unknown\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "computer-use",
+            "status"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "permissions",
+            "status",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        },
+        {
+          "argv": [
+            "computer-use",
+            "doctor"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_CUA_DRIVER_CMD": "/nonexistent/testonly-missing-cua-driver"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    }
+  ]
+}

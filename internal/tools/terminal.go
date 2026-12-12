@@ -13,6 +13,7 @@ import (
 	"unicode"
 
 	"github.com/syntrofic/hermes-agent-go/internal/proc"
+	"github.com/syntrofic/hermes-agent-go/internal/redact"
 )
 
 const (
@@ -37,29 +38,33 @@ var (
 	trailingBackgroundAmp  = regexp.MustCompile(`\s&\s*(?:#.*)?$`)
 )
 
-// Terminal runs a foreground local command with official timeout/workdir/danger guards.
+// Terminal applies the same authorization checks before either execution path.
 func Terminal(args map[string]any, env Env) string {
-	cmdVal, ok := args["command"]
-	if !ok || cmdVal == nil {
-		return terminalBlocked("Invalid command: expected string, got "+typeName(cmdVal), "error")
+	opts, msg := terminalOptions(args)
+	if msg != "" {
+		return officialJSON(map[string]any{"error": msg})
 	}
+	cmdVal := args["command"]
 	command, ok := cmdVal.(string)
 	if !ok {
-		return terminalBlocked("Invalid command: expected string, got "+typeName(cmdVal), "error")
+		return terminalError("Invalid command: expected string, got " + typeName(cmdVal))
 	}
-	background := argBool(args, "background", false)
-	if argBool(args, "pty", false) {
-		return terminalBlocked("pty=true is not implemented yet in hermes-agent-go; the command was NOT started.", "blocked")
+	if opts.timeout <= 0 {
+		return officialJSON(map[string]any{"error": fmt.Sprintf("timeout must be a positive number of seconds (got %d).", opts.timeout)})
 	}
-	timeout := argInt(args, "timeout", defaultTerminalTimeout)
-	if timeout <= 0 {
-		return terminalBlocked("Invalid timeout: must be a positive integer.", "error")
+	if msg := terminalFloor(command, env); msg != "" {
+		return terminalBlocked(msg, "blocked")
 	}
-	if timeout > foregroundMaxTimeout {
-		return terminalBlocked(fmt.Sprintf(
-			"Requested foreground timeout %ds exceeds the %ds cap, and promotion to a tracked background process is not implemented yet in hermes-agent-go. The command was NOT started. Use a timeout of at most %d seconds.",
-			timeout, foregroundMaxTimeout, foregroundMaxTimeout), "blocked")
+	if !opts.background {
+		if stripped, ok := trailingAmpCommand(command); ok {
+			command, opts.background, opts.auto = stripped, true, true
+		} else if msg := rejectInlineBackground(command); msg != "" {
+			return terminalError(msg)
+		} else if args["timeout"] != nil && opts.timeout > opts.cap {
+			opts.background, opts.promote, opts.notify = true, true, true
+		}
 	}
+	timeout := opts.timeout
 	workdir := strings.TrimSpace(argString(args, "workdir", ""))
 	if workdir != "" {
 		if !filepath.IsAbs(workdir) {
@@ -68,9 +73,6 @@ func Terminal(args map[string]any, env Env) string {
 		if msg := validateWorkdir(workdir); msg != "" {
 			return terminalBlocked(msg, "blocked")
 		}
-	}
-	if msg := rejectInlineBackground(command); msg != "" {
-		return terminalBlocked(msg, "blocked")
 	}
 	verdict := detectCommand(command)
 	if verdict.Hardline {
@@ -85,34 +87,27 @@ func Terminal(args map[string]any, env Env) string {
 				"Use the approval prompt to allow it, or rephrase the command.",
 			"blocked")
 	}
-	cwd := workdir
+	state := env.state()
+	state.mu.Lock()
+	cwd := state.TermCWD
+	state.mu.Unlock()
 	if cwd == "" {
-		if env.State != nil && env.State.TermCWD != "" {
-			cwd = env.State.TermCWD
-		} else if env.Cwd != "" {
-			cwd = env.Cwd
-		}
+		cwd = env.Cwd
+	}
+	if workdir != "" {
+		cwd = workdir
 	}
 	if cwd != "" {
 		if st, err := os.Stat(cwd); err != nil || !st.IsDir() {
 			return terminalBlocked("workdir is not a directory: "+cwd, "error")
 		}
 	}
-	extraEnv := env.state().termEnvCopy()
-	if background {
-		p, err := startBackground(command, cwd, env, extraEnv)
-		if err != nil {
-			return officialJSON(map[string]any{"output": "", "exit_code": 1, "error": "Failed to start background process: " + err.Error(), "status": "error"})
-		}
-		return officialJSON(map[string]any{
-			"session_id": p.ID,
-			"status":     "running",
-			"background": true,
-			"output":     "",
-			"cwd":        cwd,
-		})
+	extraEnv := state.termEnvCopy()
+	if opts.background {
+		return launchBackground(command, cwd, env, extraEnv, opts)
 	}
-	script := command + "\nprintf '\\n" + cwdMarkerPrefix + "%s\\n' \"$PWD\"\nprintf '" + envMarkerPrefix + "\\n'\ndeclare -px 2>/dev/null || true"
+	// Save the command status before the cwd/env trailer commands overwrite it.
+	script := command + "\n__HERMES_GO_RC=$?\nprintf '\\n" + cwdMarkerPrefix + "%s\\n' \"$PWD\"\nprintf '" + envMarkerPrefix + "\\n'\ndeclare -px 2>/dev/null || true\nexit \"$__HERMES_GO_RC\""
 	shell, shellArgs := terminalShell(script)
 	r := proc.Run(context.Background(), proc.Cmd{
 		Argv:    append([]string{shell}, shellArgs...),
@@ -121,7 +116,7 @@ func Terminal(args map[string]any, env Env) string {
 		Timeout: time.Duration(timeout) * time.Second,
 	})
 	if r.TimedOut {
-		out, truncated := capOutput(mergeOut(r.Stdout, r.Stderr))
+		out, truncated := capOutput(redact.SensitiveText(mergeOut(r.Stdout, r.Stderr), redact.Options{}))
 		res := map[string]any{
 			"output":    out,
 			"exit_code": 124,
@@ -133,14 +128,14 @@ func Terminal(args map[string]any, env Env) string {
 		}
 		return officialJSON(res)
 	}
-	out := mergeOut(r.Stdout, r.Stderr)
 	observed := cwd
-	out, observedCWD, envBlock := splitTerminalTrailers(out)
+	out, observedCWD, envBlock := splitTerminalTrailers(string(r.Stdout))
+	out = redact.SensitiveText(mergeOut([]byte(out), r.Stderr), redact.Options{})
 	if observedCWD != "" && filepath.IsAbs(observedCWD) {
 		observed = observedCWD
 	}
 	if envBlock != "" {
-		env.state().setTermEnv(parseDeclareX(envBlock))
+		state.setTermEnv(parseDeclareX(envBlock))
 	}
 	out, truncated := capOutput(out)
 	exitCode := toolExitCode(r.ExitCode)
@@ -151,8 +146,10 @@ func Terminal(args map[string]any, env Env) string {
 	} else if r.Err != nil && exitCode != 0 {
 		// non-zero exit from the child — keep exitCode, no separate error string (parity with ExitError path)
 	}
-	if env.State != nil && observed != "" {
-		env.State.TermCWD = observed
+	if workdir == "" && observed != "" {
+		state.mu.Lock()
+		state.TermCWD = observed
+		state.mu.Unlock()
 	}
 	res := map[string]any{"output": out, "exit_code": exitCode, "error": errStr}
 	if observed != "" {
@@ -207,11 +204,8 @@ func validateWorkdir(workdir string) string {
 	return ""
 }
 
-func rejectInlineBackground(command string) string {
-	if shellLevelBackgroundRe.MatchString(command) || inlineBackgroundAmpRe.MatchString(command) || trailingBackgroundAmp.MatchString(command) {
-		return "Blocked: starting a detached or shell-level background process from a foreground terminal call is not implemented in this slice; the command was NOT started."
-	}
-	return ""
+func terminalError(msg string) string {
+	return officialJSON(map[string]any{"output": "", "exit_code": -1, "error": msg, "status": "error"})
 }
 
 func typeName(v any) string {

@@ -8,11 +8,12 @@ import (
 
 // RequestReviewOpts are official request_review kwargs used by the CLI suite.
 type RequestReviewOpts struct {
-	Summary       *string
-	Metadata      map[string]any
-	Reviewer      *string
-	ExpectedRunID *int64
-	Force         bool
+	AttachmentRoot string
+	Summary        *string
+	Metadata       map[string]any
+	Reviewer       *string
+	ExpectedRunID  *int64
+	Force          bool
 }
 
 // RequestReview is official request_review (oracle-visible path; redact/artifacts hooks light).
@@ -35,7 +36,7 @@ func RequestReview(db *sql.DB, taskID string, opts RequestReviewOpts) (bool, str
 	var claimLock sql.NullString
 	var curRun sql.NullInt64
 	var workerPID sql.NullInt64
-	var workerStarted sql.NullInt64
+	var workerStarted any
 	err = tx.QueryRow(`SELECT assignee, status, claim_lock, current_run_id, worker_pid, worker_started_at
 		FROM tasks WHERE id = ?`, taskID).Scan(&assignee, &status, &claimLock, &curRun, &workerPID, &workerStarted)
 	if err == sql.ErrNoRows {
@@ -100,6 +101,12 @@ func RequestReview(db *sql.DB, taskID string, opts RequestReviewOpts) (bool, str
 		return false, "task is not in running/ready (or expected_run_id did not match the current run)", nil
 	}
 
+	var staged stagedCopies
+	defer staged.close()
+	metadata, err = stageHandoff(tx, taskID, opts.AttachmentRoot, "kanban_request_review", metadata, &staged)
+	if err != nil {
+		return false, "", err
+	}
 	synth := summary != nil || metadata != nil
 	runID, err := endOrSynthesizeRunProfile(tx, taskID, "review_requested", "review", summary, metadata, synth, implementer)
 	if err != nil {
@@ -113,7 +120,11 @@ func RequestReview(db *sql.DB, taskID string, opts RequestReviewOpts) (bool, str
 	if err := AppendEvent(tx, taskID, "review_requested", payload, runID); err != nil {
 		return false, "", err
 	}
-	return true, "", tx.Commit()
+	if err := tx.Commit(); err != nil {
+		return false, "", err
+	}
+	staged.committed = true
+	return true, "", nil
 }
 
 const priorReviewerMissing = "MISSING"

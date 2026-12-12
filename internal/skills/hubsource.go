@@ -54,7 +54,20 @@ func (o OfficialSource) localSkillMDs() []string {
 }
 
 func (o OfficialSource) metaFor(md string) *SkillMeta {
-	b, err := os.ReadFile(md)
+	root, err := os.OpenRoot(o.optionalRoot())
+	if err != nil {
+		return nil
+	}
+	defer root.Close()
+	relMD, err := filepath.Rel(o.optionalRoot(), md)
+	if err != nil || !filepath.IsLocal(relMD) {
+		return nil
+	}
+	st, err := root.Stat(relMD)
+	if err != nil || !st.Mode().IsRegular() {
+		return nil
+	}
+	b, err := root.ReadFile(relMD)
 	if err != nil {
 		return nil
 	}
@@ -74,8 +87,20 @@ func (o OfficialSource) metaFor(md string) *SkillMeta {
 		name = filepath.Base(parent)
 	}
 	desc, _ := fm["description"].(string)
+	if runes := []rune(desc); len(runes) > 200 {
+		desc = string(runes[:200])
+	}
+	metadata, _ := fm["metadata"].(map[string]any)
+	hermes, _ := metadata["hermes"].(map[string]any)
+	raw, _ := hermes["tags"].([]any)
+	var tags []string
+	for _, item := range raw {
+		if tag, ok := item.(string); ok {
+			tags = append(tags, tag)
+		}
+	}
 	return &SkillMeta{
-		Name: name, Description: desc, Source: "official",
+		Name: name, Description: desc, Source: "official", Tags: tags,
 		Identifier: "official/" + rel, TrustLevel: "builtin",
 		Repo: "NousResearch/hermes-agent", Path: "optional-skills/" + rel,
 	}
@@ -90,7 +115,7 @@ func (o OfficialSource) Search(query string, limit int) []SkillMeta {
 			continue
 		}
 		if q != "" && !strings.Contains(strings.ToLower(m.Name), q) &&
-			!strings.Contains(strings.ToLower(m.Description), q) {
+			!strings.Contains(strings.ToLower(m.Description), q) && !strings.Contains(strings.ToLower(strings.Join(m.Tags, " ")), q) {
 			continue
 		}
 		out = append(out, *m)
@@ -102,12 +127,15 @@ func (o OfficialSource) Search(query string, limit int) []SkillMeta {
 }
 
 func (o OfficialSource) Inspect(identifier string) *SkillMeta {
-	rel := strings.TrimPrefix(identifier, "official/")
+	rel, err := NormalizeBundlePath(strings.TrimPrefix(identifier, "official/"), "optional skill", true)
+	if err != nil {
+		return nil
+	}
 	root := o.optionalRoot()
 	if strings.Contains(rel, "/") || strings.HasPrefix(identifier, "official/") {
 		md := filepath.Join(root, filepath.FromSlash(rel), "SKILL.md")
-		if isFile(md) {
-			return o.metaFor(md)
+		if m := o.metaFor(md); m != nil {
+			return m
 		}
 	}
 	name := filepath.Base(rel)
@@ -126,16 +154,23 @@ func (o OfficialSource) Fetch(identifier string) *SkillBundle {
 	}
 	rel := strings.TrimPrefix(m.Identifier, "official/")
 	dir := filepath.Join(o.optionalRoot(), filepath.FromSlash(rel))
-	if !isDir(dir) {
+	base, err := os.OpenRoot(o.optionalRoot())
+	if err != nil {
 		return nil
 	}
+	defer base.Close()
+	skill, err := base.OpenRoot(rel)
+	if err != nil {
+		return nil
+	}
+	defer skill.Close()
 	files := map[string]string{}
 	for _, r := range rglobAll(dir) {
-		p := filepath.Join(dir, filepath.FromSlash(r))
-		if !isFile(p) {
+		st, err := skill.Stat(r)
+		if err != nil || !st.Mode().IsRegular() || isRuntimeCache(r, dir) {
 			continue
 		}
-		b, err := os.ReadFile(p)
+		b, err := skill.ReadFile(r)
 		if err != nil {
 			continue
 		}

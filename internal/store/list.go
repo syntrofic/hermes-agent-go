@@ -48,6 +48,7 @@ func (e ListEntry) WorkspaceLabel() string {
 
 // ListOpts is the `sessions list` / `browse` scope.
 type ListOpts struct {
+	Console   bool // use INTERNAL_LISTING_SOURCES and retain empty sessions
 	Source    string
 	All       bool
 	Limit     int // 0 = no cap (Python --limit 0)
@@ -69,6 +70,10 @@ func (db *DB) ListRich(opts ListOpts) ([]ListEntry, bool, error) {
 	}
 	minCount := 1
 	if unfiltered {
+		minCount = 0
+	}
+	if opts.Console {
+		exclude = []string{"kanban", "tool", "oneshot"}
 		minCount = 0
 	}
 	fetch := opts.Limit

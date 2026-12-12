@@ -7,6 +7,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"unicode/utf8"
 
 	"gopkg.in/yaml.v3"
 )
@@ -45,7 +46,7 @@ func validSkillFrontmatter(front map[string]any, directoryName string) string {
 		return "name must match the directory and satisfy Agent Skills constraints"
 	}
 	desc, ok := front["description"].(string)
-	if !ok || len(desc) < 1 || len(desc) > 1024 {
+	if !ok || len(desc) < 1 || utf8.RuneCountInString(desc) > 1024 {
 		return "description must be a non-empty string of at most 1024 characters"
 	}
 	if _, has := front["license"]; has {
@@ -55,7 +56,7 @@ func validSkillFrontmatter(front map[string]any, directoryName string) string {
 	}
 	if _, has := front["compatibility"]; has {
 		c, ok := front["compatibility"].(string)
-		if !ok || len(c) < 1 || len(c) > 500 {
+		if !ok || len(c) < 1 || utf8.RuneCountInString(c) > 500 {
 			return "compatibility must be a string of 1 to 500 characters"
 		}
 	}

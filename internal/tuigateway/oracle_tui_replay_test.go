@@ -14,10 +14,12 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"runtime"
 	"sort"
 	"strings"
 	"testing"
 
+	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"gopkg.in/yaml.v3"
 	_ "modernc.org/sqlite"
 )
@@ -29,17 +31,18 @@ type oracleTUIStep struct {
 }
 
 type oracleTUICase struct {
-	Name       string              `json:"name"`
-	Files      map[string]string   `json:"files"`
-	SQL        map[string][]string `json:"sql"`
-	Setup      []string            `json:"setup"`
-	Env        map[string]string   `json:"env"`
-	Scrub      []string            `json:"scrub"`
-	ScrubMap   [][]string          `json:"scrub_map"`
-	Events     bool                `json:"events"`
-	Watch      []string            `json:"watch"`
-	Steps      []oracleTUIStep     `json:"steps"`
-	FilesAfter map[string]any      `json:"files_after"`
+	SessionsSQL []string            `json:"sessions_sql"`
+	Name        string              `json:"name"`
+	Files       map[string]string   `json:"files"`
+	SQL         map[string][]string `json:"sql"`
+	Setup       []string            `json:"setup"`
+	Env         map[string]string   `json:"env"`
+	Scrub       []string            `json:"scrub"`
+	ScrubMap    [][]string          `json:"scrub_map"`
+	Events      bool                `json:"events"`
+	Watch       []string            `json:"watch"`
+	Steps       []oracleTUIStep     `json:"steps"`
+	FilesAfter  map[string]any      `json:"files_after"`
 }
 
 // oracleTUIEnv is the per-case sandbox handed to a replay hook.
@@ -62,6 +65,18 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 	}
 	if len(cases) == 0 {
 		t.Fatal("empty suite")
+	}
+	// /bin/sh expands braces on macOS and /etc resolves via /private.
+	// Replay responses from the same upstream release on that platform.
+	var native []oracleTUICase
+	if runtime.GOOS == "darwin" && (suite == "tui_shell" || suite == "tui_spawn_tree") {
+		data, err := os.ReadFile("../../testdata/golden/oracle/tui_host_darwin.json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal(data, &native); err != nil {
+			t.Fatal(err)
+		}
 	}
 	for _, tc := range cases {
 		t.Run(tc.Name, func(t *testing.T) {
@@ -108,6 +123,21 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 			for k, v := range tc.Env {
 				t.Setenv(k, sub(v))
 			}
+			if len(tc.SessionsSQL) > 0 {
+				db, err := store.Open(store.DefaultPath(env.HermesHome))
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, q := range tc.SessionsSQL {
+					if _, err = db.SQL.Exec(sub(q)); err != nil {
+						db.Close()
+						t.Fatal(err)
+					}
+				}
+				if err = db.Close(); err != nil {
+					t.Fatal(err)
+				}
+			}
 			for _, cmd := range tc.Setup {
 				c := exec.Command("sh", "-c", sub(cmd))
 				c.Dir = env.HermesHome
@@ -152,6 +182,15 @@ func replayOracleTUISuite(t *testing.T, suite string, prepare func(t *testing.T,
 			conn := Conn{Epoch: "0123456789abcdef0123456789abcdef"}
 			for i, st := range tc.Steps {
 				var line string
+				for _, platform := range native {
+					for _, fixture := range platform.Steps {
+						if reflect.DeepEqual(st.Request, fixture.Request) {
+							resp := fixture.Response.(map[string]any)
+							resp["id"] = float64(i + 1)
+							st.Response = resp
+						}
+					}
+				}
 				if r, ok := st.Request["raw"].(string); ok {
 					line = sub(r)
 				} else {

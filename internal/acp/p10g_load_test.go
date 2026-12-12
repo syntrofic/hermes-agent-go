@@ -243,27 +243,6 @@ func TestSessionLoadSameProcessNewSession(t *testing.T) {
 	}
 }
 
-func TestSessionResumeAndForkStayMethodNotFound(t *testing.T) {
-	p10cHome(t)
-	for _, method := range []string{"session/resume", "session/fork"} {
-		req := `{"jsonrpc":"2.0","id":1,"method":"` + method + `","params":{"sessionId":"x","cwd":"."}}` + "\n"
-		var out bytes.Buffer
-		if err := Serve(strings.NewReader(req), &out); err != nil {
-			t.Fatal(err)
-		}
-		var resp map[string]any
-		if err := json.Unmarshal([]byte(strings.TrimSpace(out.String())), &resp); err != nil {
-			t.Fatal(err)
-		}
-		errObj := resp["error"].(map[string]any)
-		if errObj["code"].(float64) != -32601 || errObj["message"] != "Method not found" {
-			t.Fatalf("%s error %v", method, errObj)
-		}
-		if errObj["data"].(map[string]any)["method"] != method {
-			t.Fatalf("%s data %v", method, errObj["data"])
-		}
-	}
-}
 
 func assertChunk(t *testing.T, frame map[string]any, sid, tag, text string) {
 	t.Helper()

@@ -1,0 +1,23 @@
+{"cases": [
+ {"name": "facts_ok_and_extra",
+  "scrub_map": [
+    ["\"os_release\": \"[^\"]*\"", "\"os_release\": \"Fixture OS\""],
+    ["\"native_arch\": \"[^\"]*\"", "\"native_arch\": \"x86_64\""],
+    ["\"cpu_model\": \"[^\"]*\"", "\"cpu_model\": \"Fixture CPU\""],
+    ["\"ram_gb\": [0-9]+", "\"ram_gb\": 16"],
+    ["\"vendor\": \"[^\"]*\"", "\"vendor\": \"GenuineFixture\""],
+    ["\"gpu_class\": \"[^\"]*\"", "\"gpu_class\": \"REMOVED\""],
+    ["\"locale\": \"[^\"]*\"", "\"locale\": \"en-US\""],
+    ["\"locale\": null", "\"locale\": \"en-US\""],
+    ["\"nvidia_platform\": \"[^\"]*\"", "\"nvidia_platform\": null"],
+    ["\"has_nvidia_gpu\": true", "\"has_nvidia_gpu\": false"],
+    ["\"wsl\": true,?", ""],
+    ["\"container\": true,?", ""],
+    [",\\s*\"gpu_class\": \"REMOVED\"", ""],
+    ["\"gpu_class\": \"REMOVED\",\\s*", ""]
+  ],
+  "requests": [
+    {"method": "machine.facts", "params": {}},
+    {"method": "machine.facts", "params": {"x": 1}}
+  ]}
+]}

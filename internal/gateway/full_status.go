@@ -75,7 +75,9 @@ type FullStatus struct {
 	SessionsLast     string
 	// Platforms is the bundled catalog with Configured set; used for the
 	// Messaging Platforms section. ConnectedLabels is used only by the summary.
-	Platforms []PlatformView
+	Platforms     []PlatformView
+	Authenticated map[string]bool
+	DeepChecks    string
 }
 
 // CollectFullStatus reads local files and env only. It never dials, listens,
@@ -130,7 +132,7 @@ func RedactKey(value string) string {
 
 func firstEnv(keys ...string) string {
 	for _, k := range keys {
-		v, ok := config.GetEnvValue(k)
+		v, ok := config.GetEnvValuePreferDotenv(k)
 		if ok && strings.TrimSpace(v) != "" {
 			return v
 		}
@@ -163,8 +165,7 @@ func envFlag(ok bool) (bool, string) {
 	return false, "not found"
 }
 
-// FormatFullStatus is official `hermes status --full` typography without the
-// Deep Checks section (that path is `--deep` only and stays unimplemented).
+// FormatFullStatus renders the expanded view. Only --deep supplies DeepChecks.
 func FormatFullStatus(s FullStatus) string {
 	var b strings.Builder
 	b.WriteByte('\n')
@@ -200,13 +201,20 @@ func FormatFullStatus(s FullStatus) string {
 	}
 
 	b.WriteString(section("Auth Providers"))
-	// File-only: no OAuth refresh and no portal account fetch. When no local
-	// login is detected, typography is official "not logged in" rows.
-	b.WriteString(row("Nous Portal", false, "not logged in (run: hermes portal)", 12, "  "))
-	b.WriteString(row("OpenAI Codex", false, "not logged in (run: hermes model)", 12, "  "))
-	b.WriteString(row("Qwen OAuth", false, "not logged in (run: hermes model)", 12, "  "))
-	b.WriteString(row("MiniMax OAuth", false, "not logged in (run: hermes auth add minimax-oauth)", 12, "  "))
-	b.WriteString(row("xAI OAuth", false, "not logged in (run: hermes auth add xai-oauth)", 12, "  "))
+	for _, auth := range []struct{ id, label, login string }{
+		{"nous", "Nous Portal", "hermes portal"},
+		{"openai-codex", "OpenAI Codex", "hermes model"},
+		{"qwen-oauth", "Qwen OAuth", "hermes model"},
+		{"minimax-oauth", "MiniMax OAuth", "hermes auth add minimax-oauth"},
+		{"xai-oauth", "xAI OAuth", "hermes auth add xai-oauth"},
+	} {
+		connected := s.Authenticated[auth.id]
+		msg := "not logged in (run: " + auth.login + ")"
+		if connected {
+			msg = "logged in"
+		}
+		b.WriteString(row(auth.label, connected, msg, 12, "  "))
+	}
 
 	b.WriteString(section("API-Key Providers"))
 	for _, r := range apiKeyProviderRows {
@@ -231,7 +239,7 @@ func FormatFullStatus(s FullStatus) string {
 	}
 
 	b.WriteString(section("Gateway Service"))
-	running := s.Gateway.Running
+	running := s.Gateway.Running || s.ServiceRunning
 	on, off := "running", "stopped"
 	b.WriteString(kvFlag("Status:", running, on, off) + "\n")
 	manager := s.Manager
@@ -269,6 +277,10 @@ func FormatFullStatus(s FullStatus) string {
 	}
 
 	b.WriteByte('\n')
+	if s.DeepChecks != "" {
+		b.WriteString(s.DeepChecks)
+		b.WriteByte('\n')
+	}
 	b.WriteString(strings.Repeat("─", 60) + "\n")
 	b.WriteString("  Run 'hermes doctor' for detailed diagnostics\n")
 	b.WriteString("  Run 'hermes setup' to configure\n")

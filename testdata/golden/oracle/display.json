@@ -1,0 +1,53 @@
+{
+  "unsupported": {
+    "profile": "default",
+    "supported": false,
+    "installed": false,
+    "missing": [
+      "Xvnc",
+      "xfwm4",
+      "xfce4-panel",
+      "xfdesktop",
+      "xfsettingsd",
+      "dbus-run-session",
+      "xauth",
+      "xdpyinfo",
+      "setxkbmap",
+      "xprop"
+    ],
+    "running": false,
+    "pid": null,
+    "display": null,
+    "socket": null,
+    "geometry": "1440x900",
+    "install_command": null,
+    "browser": null,
+    "blocker": null,
+    "memory_available_mb": null,
+    "memory_limit_mb": null,
+    "placement": "gateway",
+    "image_switch": null,
+    "lease": {
+      "holder": "agent",
+      "viewer_id": null,
+      "reason": "",
+      "epoch": 0,
+      "viewer_hash": null
+    }
+  },
+  "error": "Bot Desktop runs on Linux gateway hosts only",
+  "holder": {
+    "holder": "human",
+    "viewer_id": null,
+    "reason": "fixture",
+    "epoch": 1,
+    "viewer_hash": "12d65237e8e1"
+  },
+  "returned": {
+    "holder": "agent",
+    "viewer_id": null,
+    "reason": "",
+    "epoch": 2,
+    "viewer_hash": null
+  }
+}

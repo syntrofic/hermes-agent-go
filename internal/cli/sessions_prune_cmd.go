@@ -1,12 +1,9 @@
 package cli
 
 import (
-	"bufio"
 	"errors"
 	"fmt"
-	"io"
 	"math"
-	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -275,23 +272,7 @@ func printTruncated(c *Ctx, more int) {
 }
 
 func confirmOrExitCodeDeclined(c *Ctx, prompt, declined string) int {
-	fmt.Fprint(c.Stdout, prompt)
-	line, err := bufio.NewReader(c.Stdin).ReadString('\n')
-	if err == io.EOF && line == "" {
-		fmt.Fprintln(c.Stdout)
-		if f, ok := c.Stdin.(*os.File); ok && isTTY(f) {
-			fmt.Fprintln(c.Stdout, declined)
-			return 0
-		}
-		fmt.Fprintln(c.Stdout, "No answer on a non-interactive stdin; nothing was changed. Pass --yes to run it unattended.")
-		return 1
-	}
-	ans := strings.ToLower(strings.TrimSpace(line))
-	if ans == "y" || ans == "yes" {
-		return -1
-	}
-	fmt.Fprintln(c.Stdout, declined)
-	return 0
+	return confirmSessionAction(c, prompt, declined, "--yes")
 }
 
 func pluralS(n int64) string {
@@ -321,6 +302,12 @@ func cmdSessionsPruneOrArchive(c *Ctx, prune bool) int {
 		return 1
 	}
 	defer db.Close()
+	if prune && !boolArg(c, "dry_run") && !boolArg(c, "force") {
+		if reason := store.MaintenanceRefusal(db.Path, "prune"); reason != "" {
+			fmt.Fprintln(c.Stdout, reason)
+			return 1
+		}
+	}
 	if prune && boolArg(c, "never_active") {
 		return pruneNeverActive(c, db)
 	}

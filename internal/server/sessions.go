@@ -161,6 +161,10 @@ func fastapiGE(loc string, input, ge int) map[string]any {
 // unimplemented so a serve cannot trigger a model.
 
 func (s *Server) handleSessionDetail(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodPatch || r.Method == http.MethodDelete {
+		s.handleSessionEdit(w, r)
+		return
+	}
 	if !s.requireToken(w, r) {
 		return
 	}

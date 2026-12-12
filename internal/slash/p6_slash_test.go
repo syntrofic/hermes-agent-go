@@ -322,7 +322,10 @@ func TestToolsAndToolsets(t *testing.T) {
 
 func TestUnimplementedRegistered(t *testing.T) {
 	env := &Env{}
-	for _, name := range []string{"/pause", "/rewind", "/branch", "/plan"} {
+	if result := Dispatch("/plan", env); result.Prompt != CommandPrompt("plan", "", "") || result.Prompt == "" || result.Exit || result.NotSlash {
+		t.Fatal("plan must be routed as a prompt")
+	}
+	for _, name := range []string{"/blueprint", "/palette"} {
 		got := Dispatch(name, env)
 		if got.Exit || got.NotSlash {
 			t.Fatalf("%s should stay in dispatch: %+v", name, got)

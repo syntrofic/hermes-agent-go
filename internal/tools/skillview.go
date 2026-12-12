@@ -1,11 +1,14 @@
 package tools
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"unicode"
 
+	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
 
@@ -90,8 +93,9 @@ func skillFailLocate(err *skills.LocateError) string {
 }
 
 // SkillView loads a skill's SKILL.md or a contained linked file from the official
-// search roots (trusted project, local, create_dir, external_dirs). Plugin namespaces,
-// preprocess, and deps install stay deferred.
+// search roots (trusted project, local, create_dir, external_dirs). Qualified
+// "plugin:skill" names resolve via the enabled registry. Unknown plugins fall
+// through to the category/skill tree.
 func SkillView(args map[string]any, env Env) string {
 	name := strings.TrimSpace(argString(args, "name", ""))
 	if name == "" {
@@ -100,13 +104,29 @@ func SkillView(args map[string]any, env Env) string {
 	if err := skillLookupPathError(name); err != "" {
 		return skillFail(err, map[string]any{"hint": skillLookupHint})
 	}
+	localCategory := ""
 	if strings.Contains(name, ":") {
-		return skillFail("Plugin-qualified skill names (plugin:skill) are not implemented yet in hermes-agent-go.",
-			map[string]any{"hint": skillLookupHint})
+		served, fallthroughName := resolvePluginSkill(name, strings.TrimSpace(argString(args, "file_path", "")), env)
+		if served != "" {
+			return served
+		}
+		localCategory = fallthroughName
+		if localCategory != "" {
+			if err := skillLookupPathError(localCategory); err != "" {
+				return skillFail(err, map[string]any{"hint": skillLookupHint})
+			}
+		}
 	}
 	opts := scanOptsFromEnv(env)
-	loc, lerr := skills.Locate(opts, name, true)
+	locateName := name
+	if localCategory != "" {
+		locateName = localCategory
+	}
+	loc, lerr := skills.Locate(opts, locateName, true)
 	if lerr != nil {
+		if localCategory != "" && lerr.Message == skills.NotFoundMessage(localCategory) {
+			lerr.Message = skills.NotFoundMessage(name)
+		}
 		return skillFailLocate(lerr)
 	}
 	skillDir, skillMD := loc.Dir, loc.MD
@@ -114,7 +134,7 @@ func SkillView(args map[string]any, env Env) string {
 	if err != nil {
 		return skillFail("Failed to read skill '"+name+"': "+err.Error(), nil)
 	}
-	text := strings.TrimPrefix(string(content), "\ufeff")
+	text := decodeSkillText(content)
 	fm := parseFrontmatter(text)
 	skillName := strOr(fm["name"], filepath.Base(skillDir))
 	if skillName == "" {
@@ -130,7 +150,7 @@ func SkillView(args map[string]any, env Env) string {
 		return skillFail(skills.DisabledMessage(skillName), nil)
 	}
 	if filePath := strings.TrimSpace(argString(args, "file_path", "")); filePath != "" {
-		return serveSkillFile(skillDir, filePath, name)
+		return serveSkillFile(skillDir, filePath, name, false)
 	}
 	rel := skills.ViewRelPath(skillMD, skillsDir(env))
 	linked := skillLinkedFiles(skillDir)
@@ -140,7 +160,7 @@ func SkillView(args map[string]any, env Env) string {
 		"description":    fm["description"],
 		"tags":           parseTags(fm["tags"]),
 		"related_skills": parseTags(fm["related_skills"]),
-		"content":        text,
+		"content":        preprocessSkillText(text, skillDir, env),
 		"path":           rel,
 		"skill_dir":      skillDir,
 	}
@@ -219,78 +239,62 @@ func fileExists(p string) bool {
 	return err == nil && st.Mode().IsRegular()
 }
 
-func serveSkillFile(skillRoot, filePath, label string) string {
-	hint := "Use a relative path within the skill directory"
+func serveSkillFile(skillRoot, filePath, label string, plugin bool) string {
+	var hint map[string]any
+	if !plugin {
+		hint = map[string]any{"hint": "Use a relative path within the skill directory"}
+	}
 	if hasTraversalComponent(filePath) {
-		return skillFail("Path traversal ('..') is not allowed.", map[string]any{"hint": hint})
+		return skillFail("Path traversal ('..') is not allowed.", hint)
 	}
-	target := filepath.Join(skillRoot, filepath.FromSlash(filePath))
+	target := filepath.FromSlash(filePath)
+	if !filepath.IsAbs(target) {
+		target = filepath.Join(skillRoot, target)
+	}
 	if msg := validateWithinDir(target, skillRoot); msg != "" {
-		return skillFail(msg, map[string]any{"hint": hint})
+		return skillFail(msg, hint)
 	}
-	st, err := os.Lstat(target)
+	notFound := func() string {
+		var extra map[string]any
+		if !plugin {
+			extra = map[string]any{"available_files": availableSkillFiles(skillRoot), "hint": "Use one of the available file paths listed above"}
+		}
+		return skillFail("File '"+filePath+"' not found in skill '"+label+"'.", extra)
+	}
+	root, err := os.OpenRoot(skillRoot)
+	if err != nil {
+		return notFound()
+	}
+	defer root.Close()
+	rel, err := filepath.Rel(skillRoot, target)
+	if err != nil {
+		return notFound()
+	}
+	st, err := root.Stat(rel)
 	if err != nil || !st.Mode().IsRegular() {
-		return skillFail("File '"+filePath+"' not found in skill '"+label+"'.", map[string]any{
-			"available_files": availableSkillFiles(skillRoot),
-			"hint":            "Use one of the available file paths listed above",
-		})
+		return notFound()
 	}
-	// Follow symlink only if the resolved path stays inside the skill dir.
-	if st.Mode()&os.ModeSymlink != 0 {
-		if msg := validateWithinDir(target, skillRoot); msg != "" {
-			return skillFail(msg, map[string]any{"hint": hint})
-		}
-		res, rerr := filepath.EvalSymlinks(target)
-		if rerr != nil {
-			return skillFail("File '"+filePath+"' not found in skill '"+label+"'.", map[string]any{"hint": hint})
-		}
-		if msg := validateWithinDir(res, skillRoot); msg != "" {
-			return skillFail(msg, map[string]any{"hint": hint})
-		}
-	}
-	b, err := os.ReadFile(target)
+	b, err := root.ReadFile(rel)
 	if err != nil {
 		return skillFail("Failed to read '"+filePath+"': "+err.Error(), nil)
 	}
-	return officialJSON(map[string]any{
-		"success":   true,
-		"name":      label,
-		"file":      filePath,
-		"content":   strings.TrimPrefix(string(b), "\ufeff"),
-		"file_type": filepath.Ext(target),
-	})
+	return officialJSON(map[string]any{"success": true, "name": label, "file": filePath, "content": decodeSkillText(b), "file_type": filepath.Ext(target)})
 }
 
 func validateWithinDir(path, root string) string {
-	absRoot, err := filepath.Abs(root)
+	absRoot, err := resolvePotentialPath(root)
 	if err != nil {
 		return "Path escapes allowed directory: " + err.Error()
 	}
-	resolved, err := filepath.EvalSymlinks(path)
+	resolved, err := resolvePotentialPath(path)
 	if err != nil {
-		// if the path doesn't exist yet or is a dangling symlink, still resolve clean
-		resolved, err = filepath.Abs(path)
-		if err != nil {
-			return "Path escapes allowed directory: " + err.Error()
-		}
-		// EvalSymlinks failed — if it's a symlink, treat as escape (official resolve)
-		if st, lerr := os.Lstat(path); lerr == nil && st.Mode()&os.ModeSymlink != 0 {
-			return "Path escapes allowed directory: " + errString(err)
-		}
+		return "Path escapes allowed directory: " + err.Error()
 	}
-	absRoot, _ = filepath.EvalSymlinks(absRoot)
 	rel, err := filepath.Rel(absRoot, resolved)
-	if err != nil || strings.HasPrefix(rel, "..") || rel == ".." {
+	if err != nil || strings.HasPrefix(rel, ".."+string(filepath.Separator)) || rel == ".." {
 		return "Path escapes allowed directory: " + path + " is not inside " + absRoot
 	}
 	return ""
-}
-
-func errString(err error) string {
-	if err != nil {
-		return err.Error()
-	}
-	return "symlink escape"
 }
 
 func skillLinkedFiles(skillDir string) map[string][]string {
@@ -433,4 +437,121 @@ func strOr(v, fallback string) string {
 		return fallback
 	}
 	return v
+}
+
+// resolvePluginSkill returns the plugin response or a category fallback.
+func resolvePluginSkill(name, filePath string, env Env) (served string, localCategory string) {
+	namespace, bare := plugins.ParseQualifiedName(name)
+	if namespace == "plugin" && strings.Contains(bare, ":") {
+		name = bare
+		namespace, bare = plugins.ParseQualifiedName(name)
+	}
+	if !plugins.IsValidNamespace(namespace) {
+		return skillFail(fmt.Sprintf("Invalid namespace '%s' in '%s'. Namespaces must match [a-zA-Z0-9_-]+.", namespace, name), nil), ""
+	}
+	homeDir := env.HermesHome
+	if homeDir == "" {
+		homeDir = strings.TrimSpace(os.Getenv("HERMES_HOME"))
+	}
+	reg := plugins.DiscoverSkills(homeDir)
+	if entry, ok := reg.Resolve(name); ok {
+		namespace, bare = plugins.ParseQualifiedName(entry.Name)
+		return servePluginSkill(entry.Path, namespace, bare, filePath, reg.BareNames(namespace), env), ""
+	}
+	if avail := reg.BareNames(namespace); len(avail) > 0 {
+		availQ := make([]any, 0, len(avail))
+		for _, s := range avail {
+			availQ = append(availQ, namespace+":"+s)
+		}
+		return skillFail(fmt.Sprintf("Skill '%s' not found in plugin '%s'.", bare, namespace), map[string]any{
+			"available_skills": availQ,
+			"hint":             fmt.Sprintf("The '%s' plugin provides %d skill(s).", namespace, len(avail)),
+		}), ""
+	}
+	if bare != "" {
+		return "", namespace + "/" + bare
+	}
+	return "", ""
+}
+
+func servePluginSkill(skillMD, namespace, bare, filePath string, siblings []string, env Env) string {
+	qualified := namespace + ":" + bare
+	skillDir := filepath.Dir(skillMD)
+	content, err := os.ReadFile(skillMD)
+	if err != nil {
+		return skillFail(fmt.Sprintf("Failed to read skill '%s': %s", qualified, err.Error()), nil)
+	}
+	text := decodeSkillText(content)
+	front, _ := skills.ParseFrontmatter(text)
+	opts := scanOptsFromEnv(env)
+	if skills.IsDisabledName(opts, qualified) {
+		return skillFail(fmt.Sprintf("Skill '%s' is disabled.", qualified), nil)
+	}
+	if !skills.MatchesPlatform(skills.SkillPlatforms(front), opts.Platform) {
+		return skillFail(fmt.Sprintf("Skill '%s' is not supported on this platform.", qualified),
+			map[string]any{"readiness_status": skills.PlatformUnsupported})
+	}
+	if filePath != "" {
+		return serveSkillFile(skillDir, filePath, qualified, true)
+	}
+	desc := ""
+	if v, ok := front["description"]; ok && v != nil {
+		desc = strings.TrimSpace(fmt.Sprint(v))
+	}
+	if chars := []rune(desc); len(chars) > 1024 {
+		desc = string(chars[:1021]) + "..."
+	}
+
+	banner := ""
+	var sibNames []string
+	for _, s := range siblings {
+		if s != bare {
+			sibNames = append(sibNames, s)
+		}
+	}
+	if len(sibNames) > 0 {
+		banner = fmt.Sprintf("[Bundle context: This skill is part of the '%s' plugin.\nSibling skills: %s.\nUse qualified form to invoke siblings (e.g. %s:%s).]\n\n",
+			namespace, strings.Join(sibNames, ", "), namespace, sibNames[0])
+	} else {
+		banner = fmt.Sprintf("[Bundle context: This skill is part of the '%s' plugin.]\n\n", namespace)
+	}
+	linked := pluginSkillLinkedFiles(skillDir)
+	res := map[string]any{
+		"success":          true,
+		"name":             qualified,
+		"content":          banner + preprocessSkillText(text, skillDir, env),
+		"description":      desc,
+		"linked_files":     linked,
+		"readiness_status": "available",
+		"skill_dir":        skillDir,
+	}
+	return officialJSON(res)
+}
+
+func pluginSkillLinkedFiles(skillRoot string) any {
+	groups := []string{"references", "templates", "assets", "scripts"}
+	linked := map[string][]string{}
+	for _, cat := range groups {
+		base := filepath.Join(skillRoot, cat)
+		var files []string
+		_ = filepath.Walk(base, func(p string, info os.FileInfo, err error) error {
+			if err != nil || info == nil || info.IsDir() || !fileExists(p) || validateWithinDir(p, skillRoot) != "" {
+				return nil
+			}
+			rel, err := filepath.Rel(skillRoot, p)
+			if err != nil {
+				return nil
+			}
+			files = append(files, filepath.ToSlash(rel))
+			return nil
+		})
+		if len(files) > 0 {
+			sort.Strings(files)
+			linked[cat] = files
+		}
+	}
+	if len(linked) == 0 {
+		return nil
+	}
+	return linked
 }

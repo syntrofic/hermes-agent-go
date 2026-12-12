@@ -1,0 +1,87 @@
+[
+ {
+  "name": "lock_expired_required_extra",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "clarify.lock",
+     "params": {
+      "request_id": "srq-gone",
+      "question_id": "q1",
+      "answer": "a"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "status": "expired"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "clarify.lock",
+     "params": {
+      "request_id": "",
+      "question_id": "q1"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 4002,
+      "message": "request_id and question_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "clarify.lock",
+     "params": {
+      "request_id": "srq-gone",
+      "question_id": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4002,
+      "message": "request_id and question_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "clarify.lock",
+     "params": {
+      "request_id": "srq-gone",
+      "question_id": "q1",
+      "answer": "a",
+      "extra": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for clarify.lock: extra: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

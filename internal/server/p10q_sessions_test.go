@@ -266,7 +266,7 @@ func TestSessionDetailRowTypography(t *testing.T) {
 		t.Fatal("list pinned typography must stay bool")
 	}
 
-	// Writes stay unimplemented (token first, then 405).
+	// A malformed patch is rejected, and an unfenced delete never commits.
 	for _, method := range []string{http.MethodPut, http.MethodPatch, http.MethodDelete, http.MethodPost} {
 		req, err := http.NewRequest(method, base+"/api/sessions/sess-live", nil)
 		if err != nil {
@@ -278,7 +278,14 @@ func TestSessionDetailRowTypography(t *testing.T) {
 			t.Fatal(err)
 		}
 		resp.Body.Close()
-		if resp.StatusCode != http.StatusMethodNotAllowed {
+		expected := http.StatusMethodNotAllowed
+		switch method {
+		case http.MethodPatch:
+			expected = http.StatusUnprocessableEntity
+		case http.MethodDelete:
+			expected = http.StatusConflict
+		}
+		if resp.StatusCode != expected {
 			t.Fatalf("%s typography %d", method, resp.StatusCode)
 		}
 	}

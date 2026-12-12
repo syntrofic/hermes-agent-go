@@ -122,7 +122,11 @@ func cmdMemoryReset(c *Ctx) int {
 
 func isPyMap(v any) bool { _, ok := v.(*pyval.Map); return ok }
 
-func init() { Register("memory status", cmdMemoryStatus) }
+func init() {
+	Register("memory", cmdMemoryStatus)
+	Register("memory status", cmdMemoryStatus)
+	Register("memory setup", cmdMemorySetup)
+}
 
 func memMark(enabled bool) string {
 	if enabled {
@@ -131,9 +135,7 @@ func memMark(enabled bool) string {
 	return "disabled ✗"
 }
 
-// cmdMemoryStatus is hermes_cli/memory_setup.py cmd_status. Memory providers are Python plugins;
-// Go reports a configured provider that has no plugin directory as not installed (official copy),
-// and lists no installed provider plugins (loading provider code is G2 plugin execution).
+// cmdMemoryStatus is hermes_cli/memory_setup.py cmd_status.
 func cmdMemoryStatus(c *Ctx) int {
 	cfg, err := config.LoadForSave(home.ConfigPath())
 	if err != nil {
@@ -172,21 +174,7 @@ func cmdMemoryStatus(c *Ctx) int {
 	} else {
 		fmt.Fprintln(w, "  Provider:  (none — built-in only)")
 	}
-	if providerName != "" {
-		pc, _ := mem.M[providerName].(*pyval.Map)
-		if pc != nil && len(pc.Keys) > 0 {
-			fmt.Fprintf(w, "\n  %s config:\n", providerName)
-			for _, k := range pc.Keys {
-				fmt.Fprintf(w, "    %s: %s\n", k, pyval.Str(pc.M[k]))
-			}
-		}
-		fmt.Fprintln(w, "\n  Plugin:    NOT installed ✗")
-		if memoryPlugins[providerName] && !memoryProviderDirExists(providerName) {
-			fmt.Fprintf(w, "  Install it with: %s\n", installCommand(providerName))
-		} else {
-			fmt.Fprintf(w, "  Install the '%s' memory plugin to ~/.hermes/plugins/\n", providerName)
-		}
-	}
+	renderMemoryPlugins(c, providerName, mem)
 	fmt.Fprintln(w)
 	return 0
 }

@@ -1,7 +1,9 @@
 package tuigateway
 
 import (
+	"context"
 	"crypto/rand"
+	"database/sql"
 	"encoding/hex"
 	"fmt"
 	"os"
@@ -12,6 +14,7 @@ import (
 	"time"
 
 	"github.com/syntrofic/hermes-agent-go/internal/store"
+	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
 
 // Official session.create / session.resume (methods_session.py) — draft create,
@@ -22,15 +25,28 @@ const desktopBackendContract = 8
 var mintedSessionKeyRe = regexp.MustCompile(`^\d{8}_\d{6}_[0-9a-f]{6}$`)
 
 type liveSession struct {
-	RuntimeID   string
-	SessionKey  string
-	Source      string
-	Title       string
-	CWD         string
-	ProfileHome string
-	CreatedAt   float64
-	History     []any
-	Model       string
+	pendingArchive, pendingHidden bool
+	AttachedImages                []string // queued local images, guarded by liveMu
+	ImageCounter                  int
+	RuntimeID                     string
+	SessionKey                    string
+	Source                        string
+	Title                         string
+	CWD                           string
+	ProfileHome                   string
+	CreatedAt                     float64
+	History                       []any
+	Model                         string
+	Hidden                        bool
+	Archived                      bool
+	Running                       bool // guarded by liveMu
+	cancel                        context.CancelFunc
+	options                       map[string]any
+	authoritative                 bool
+	branchNonce, branchParent     string
+	branchTime                    time.Time
+	Cols                          int
+	ToolState                     *tools.SessionState // allocated lazily under liveMu
 }
 
 var (
@@ -57,16 +73,20 @@ func init() {
 		sid := mintRuntimeID()
 		key := mintStoredKey()
 		now := float64(time.Now().UnixNano()) / 1e9
-		model := defaultModelName()
+		model := strOrEmpty(params["model"])
+		if model == "" {
+			model = defaultModelName()
+		}
 		sess := &liveSession{
-			RuntimeID:  sid,
-			SessionKey: key,
-			Source:     source,
-			Title:      title,
-			CWD:        cwd,
-			CreatedAt:  now,
-			History:    []any{},
-			Model:      model,
+			RuntimeID:   sid,
+			SessionKey:  key,
+			Source:      source,
+			Title:       title,
+			ProfileHome: hermesHomeDir(), options: params,
+			CWD:       cwd,
+			CreatedAt: now,
+			History:   []any{},
+			Model:     model,
 		}
 		liveMu.Lock()
 		liveByRuntime[sid] = sess
@@ -86,22 +106,29 @@ func init() {
 		if target == "" {
 			return Err(rid, 4006, "session_id required")
 		}
-		// Live unpersisted (runtime id or stored key).
 		if live := findLive(target); live != nil {
+			liveMu.Lock()
+			defer liveMu.Unlock()
+			if live.authoritative {
+				return Err(rid, 4007, "session not found")
+			}
 			return OK(rid, resumeLivePayload(live, target))
 		}
-		// Minted-but-never-persisted key → materialize empty row + live record.
-		if mintedSessionKeyRe.MatchString(target) {
-			if err := materializeMinted(target, params); err != nil {
-				return Err(rid, 4007, "session not found")
-			}
-			live := findLive(target)
-			if live == nil {
-				return Err(rid, 4007, "session not found")
-			}
-			return OK(rid, resumeMintedPayload(live, target))
+		live, err := materializeSession(target, params)
+		if err != nil {
+			return Err(rid, 4007, "session not found")
 		}
-		return Err(rid, 4007, "session not found")
+		liveMu.Lock()
+		defer liveMu.Unlock()
+		if live.authoritative {
+			return Err(rid, 4007, "session not found")
+		}
+		out := resumeMintedPayload(live, live.SessionKey)
+		if truthy(params["omit_messages"]) {
+			out["messages"] = []any{}
+			out["messages_omitted"] = true
+		}
+		return OK(rid, out)
 	})
 }
 
@@ -138,7 +165,7 @@ func resolveCreateCWD(params map[string]any) string {
 			return raw
 		}
 		// Desktop arm: keep raw path even when host cannot see it.
-		if strings.TrimSpace(strOrEmpty(params["source"])) == "desktop" || false {
+		if strings.TrimSpace(strOrEmpty(params["source"])) == "desktop" {
 			return raw
 		}
 	}
@@ -202,8 +229,8 @@ func resumeMintedPayload(live *liveSession, target string) map[string]any {
 	return map[string]any{
 		"session_id":       live.RuntimeID,
 		"resumed":          target,
-		"message_count":    0,
-		"messages":         []any{},
+		"message_count":    len(live.History),
+		"messages":         live.History,
 		"messages_omitted": false,
 		"info": map[string]any{
 			"cwd":              live.CWD,
@@ -224,61 +251,44 @@ func resumeMintedPayload(live *liveSession, target string) map[string]any {
 	}
 }
 
-func materializeMinted(target string, params map[string]any) error {
-	liveMu.Lock()
-	if s := liveByKey[target]; s != nil {
-		liveMu.Unlock()
-		return nil
-	}
-	liveMu.Unlock()
-
-	hh := os.Getenv("HERMES_HOME")
-	if hh == "" {
-		if home := os.Getenv("HOME"); home != "" {
-			hh = filepath.Join(home, ".hermes")
-		}
-	}
-	db, err := store.Open(store.DefaultPath(hh))
+func materializeSession(target string, params map[string]any) (*liveSession, error) {
+	db, err := openProfileDB()
 	if err != nil {
-		return err
+		return nil, err
 	}
 	defer db.Close()
-	source := strings.TrimSpace(strOrEmpty(params["source"]))
-	if source == "" {
-		source = "tui"
-	}
-	model := defaultModelName()
-	cwd := ""
-	if wd, err := os.Getwd(); err == nil {
-		cwd = wd
-	}
-	_, err = db.CreateSession(store.Session{
-		ID:        target,
-		Source:    source,
-		Title:     "",
-		Model:     model,
-		StartedAt: float64(time.Now().UnixNano()) / 1e9,
-	})
+	row, found, err := db.ResolveResume(target, "", false, true)
 	if err != nil {
-		// Upsert: row may already exist from a prior resume in this process.
-		if !strings.Contains(err.Error(), "UNIQUE") && !strings.Contains(err.Error(), "unique") {
-			return err
+		return nil, err
+	}
+	if !found {
+		if !mintedSessionKeyRe.MatchString(target) {
+			return nil, sql.ErrNoRows
+		}
+		source := strings.TrimSpace(strOrEmpty(params["source"]))
+		if source == "" {
+			source = "tui"
+		}
+		row, err = db.CreateSession(store.Session{ID: target, Source: source, Model: defaultModelName()})
+		if err != nil {
+			return nil, err
 		}
 	}
-	sid := mintRuntimeID()
-	now := float64(time.Now().UnixNano()) / 1e9
-	sess := &liveSession{
-		RuntimeID:  sid,
-		SessionKey: target,
-		Source:     source,
-		CWD:        cwd,
-		CreatedAt:  now,
-		History:    []any{},
-		Model:      model,
+	if row.CWD == "" || strOrEmpty(params["cwd"]) != "" {
+		row.CWD = resolveCreateCWD(params)
 	}
+	history, err := displayHistory(db, row.ID)
+	if err != nil {
+		return nil, err
+	}
+	sess := &liveSession{RuntimeID: mintRuntimeID(), SessionKey: row.ID, Source: row.Source,
+		CWD: row.CWD, CreatedAt: row.StartedAt, History: history, Title: row.Title,
+		Model: row.Model, ProfileHome: hermesHomeDir(), options: params}
 	liveMu.Lock()
-	liveByRuntime[sid] = sess
-	liveByKey[target] = sess
-	liveMu.Unlock()
-	return nil
+	defer liveMu.Unlock()
+	if existing := liveByKey[row.ID]; existing != nil {
+		return existing, nil
+	}
+	liveByRuntime[sess.RuntimeID], liveByKey[row.ID] = sess, sess
+	return sess, nil
 }

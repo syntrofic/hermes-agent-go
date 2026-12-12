@@ -126,10 +126,10 @@ func WSTarget(endpoint Endpoint, ticket string) (url string, protocols []string)
 // Bootstrap is official gateway_bootstrap.bootstrap's success object
 // (stdout JSON keys url, protocols, profile_id, instance_id).
 type Bootstrap struct {
-	URL        string
-	Protocols  []string
-	ProfileID  string
-	InstanceID string
+	URL        string   `json:"url"`
+	Protocols  []string `json:"protocols"`
+	ProfileID  string   `json:"profile_id"`
+	InstanceID string   `json:"instance_id"`
 }
 
 // BootstrapFrom maps an Attach result (or *TicketUnavailable) the same way

@@ -1,0 +1,204 @@
+package server
+
+import (
+    "fmt"
+    "net/http"
+    "path/filepath"
+    "runtime"
+    "slices"
+    "sort"
+    "strings"
+
+    "github.com/syntrofic/hermes-agent-go/internal/config"
+    "github.com/syntrofic/hermes-agent-go/internal/dotenv"
+    "github.com/syntrofic/hermes-agent-go/internal/modelpicker"
+    "github.com/syntrofic/hermes-agent-go/internal/oauth"
+    "github.com/syntrofic/hermes-agent-go/internal/pyval"
+    "github.com/syntrofic/hermes-agent-go/internal/toolsets"
+)
+
+// ToolProbes are local, read-only checks supplied by the native CLI. Dashboard
+// action requests run separately, through the same argv dispatcher as the CLI.
+type ToolProbes struct {
+    Installed func(home,key string)bool
+    ComputerUse func(home,backend string)map[string]any
+}
+type dashboardTools struct{
+    dashboardScope
+    cfg,auth *pyval.Map
+    env map[string]string
+    view *toolsets.View
+    probes ToolProbes
+    args []string
+}
+func (s *Server) registerTools(mux *http.ServeMux){
+    for pattern,op:=range map[string]string{
+        "GET /api/tools/toolsets":"list","PUT /api/tools/toolsets/{name}":"toggle",
+        "GET /api/tools/toolsets/{name}/config":"config","GET /api/tools/toolsets/{name}/models":"models",
+        "PUT /api/tools/toolsets/{name}/model":"model","PUT /api/tools/toolsets/{name}/provider":"provider",
+        "PUT /api/tools/toolsets/{name}/env":"env","POST /api/tools/toolsets/{name}/post-setup":"post-setup",
+        "GET /api/tools/terminal/backends":"backends","PUT /api/tools/terminal/backend":"backend",
+        "GET /api/tools/computer-use/status":"computer","POST /api/tools/computer-use/permissions/grant":"grant",
+    }{
+        mux.HandleFunc(pattern,func(w http.ResponseWriter,r *http.Request){
+            if !s.allowLocalAdmin(w,r,"Tool",false){return}
+            body:=pyval.NewMap()
+            if r.Method=="PUT"||op=="post-setup"{
+                var ok bool
+                body,ok=dashboardRequest(w,r);if !ok{return}
+            }
+            scope,ok:=dashboardRequestScope(w,r,body);if !ok{return}
+            // Keep read-modify-write under the shared profile lock. Every probe
+            // and action, including optional post-setup, runs after releasing it.
+            if r.Method=="PUT"{dashboardConfigLock.Lock()}
+            var after func()
+            func(){
+                if r.Method=="PUT"{defer dashboardConfigLock.Unlock()}
+                for _,key:=range []string{"config.yaml",".env","auth.json"}{if !dashboardFileAllowed(filepath.Join(scope.Home,key)){configWriteFailure(w);return}}
+                cfg,err:=config.LoadForProfileEdit(filepath.Join(scope.Home,"config.yaml"));if err!=nil{configWriteFailure(w);return}
+                auth,_:=oauth.LoadFile(filepath.Join(scope.Home,"auth.json"))
+                t:=dashboardTools{dashboardScope:scope,cfg:cfg,auth:auth,env:dotenv.ParseFile(filepath.Join(scope.Home,".env")),view:toolsets.NewView(cfg),probes:s.toolProbes}
+                t.view.HasXAI=func()bool{return t.env["XAI_API_KEY"]!=""||t.hasToken("xai-oauth")}
+                profile,_:=body.M["profile"].(string)
+                if profile==""{profile=r.URL.Query().Get("profile")}
+                if !isCurrentProfileQuery(profile){t.args=[]string{"-p",scope.Name}}
+                name:=r.PathValue("name")
+                if name!=""&&op!="model"&&op!="models"&&!slices.ContainsFunc(t.view.EffectiveConfigurable(),func(row [3]string)bool{return row[0]==name}){
+                    toolBadRequest(w,"Unknown toolset: "+name);return
+                }
+                switch op{
+                case "list":writeJSON(w,200,t.toolsets())
+                case "config":writeJSON(w,200,t.providerPanel(name))
+                case "models":writeJSON(w,200,t.modelPanel(name,r.URL.Query().Get("provider")))
+                case "model":t.saveModel(w,body,name)
+                case "provider":t.saveProvider(w,body,name)
+                case "env":t.saveToolEnv(w,body,name)
+                case "backends":writeJSON(w,200,t.terminalBackends(r.Context()))
+                case "backend":t.saveBackend(w,body)
+                case "computer":writeJSON(w,200,t.computerStatus())
+                case "grant":
+                    if runtime.GOOS!="darwin"{toolBadRequest(w,"Computer Use permission grants are a macOS concept.");return}
+                    s.startToolAction(w,t,"computer-use-grant","",[]string{"computer-use","permissions","grant"})
+                case "post-setup":
+                    key,valid:=dashboardString(w,body,"key");if !valid{return}
+                    if !slices.Contains(toolsets.Catalog.Keys,key){toolBadRequest(w,"Unknown post-setup key: "+key);return}
+                    s.startToolAction(w,t,"tools-post-setup",key,[]string{"tools","post-setup",key})
+                case "toggle":
+                    enabled,ok:=body.M["enabled"].(bool);if !ok{invalidDashboardField(w,"enabled","bool_type","Input should be a valid boolean");return}
+                    platform:=dashboardToolPlatform(name)
+                    if slices.Contains(toolsets.Data.ConfigOnly,name){t.set(name,"enabled",enabled)}else{
+                        selection:=t.view.PlatformTools(cfg,platform,false)
+                        if enabled{selection[name]=true}else{delete(selection,name)}
+                        t.view.SavePlatformTools(cfg,platform,selection)
+                    }
+                    if !t.persist(w){return}
+                    after=func(){
+                        var setup any
+                        if enabled&&name=="computer_use"&&t.probes.Installed!=nil&&!t.probes.Installed(t.Home,"cua_driver"){
+                            if _,err:=s.gatewayActions.spawn("action-tools-post-setup",append(t.args,"tools","post-setup","cua_driver"));err==nil{setup="cua_driver"}
+                        }
+                        writeJSON(w,200,map[string]any{"ok":true,"name":name,"platform":platform,"enabled":enabled,"post_setup_started":setup})
+                    }
+                }
+            }()
+            if after!=nil{after()}
+        })
+    }
+}
+func toolBadRequest(w http.ResponseWriter,detail string){writeJSON(w,400,map[string]string{"detail":detail})}
+func(s *Server)startToolAction(w http.ResponseWriter,t dashboardTools,action,key string,args []string){
+    pid,err:=s.gatewayActions.spawn("action-"+action,append(t.args,args...))
+    if err!=nil{prefix:="Failed to run post-setup";if key==""{prefix="Failed to request permissions"};writeJSON(w,500,map[string]string{"detail":prefix+": "+err.Error()});return}
+    out:=map[string]any{"ok":true,"pid":pid,"name":action}
+    if key!=""{out["key"]=key}
+    writeJSON(w,200,out)
+}
+func(t dashboardTools)persist(w http.ResponseWriter)bool{
+    if err:=config.SaveWebConfig(filepath.Join(t.Home,"config.yaml"),t.cfg,false);err!=nil{configWriteFailure(w);return false}
+    return true
+}
+func(t dashboardTools)set(group,key string,value any){
+    section,_:=t.cfg.M[group].(*pyval.Map)
+    if section==nil{section=pyval.NewMap();t.cfg.Set(group,section)}
+    section.Set(key,value)
+}
+func(t dashboardTools)str(keys ...string)string{
+    v,_:=config.GetNested(t.cfg,keys);s,_:=v.(string);return strings.TrimSpace(s)
+}
+func(t dashboardTools)hasToken(provider string)bool{
+    if t.auth==nil{return false}
+    for _,keys:=range [][]string{{"providers",provider,"access_token"},{"providers",provider,"tokens","access_token"}}{
+        v,_:=config.GetNested(t.auth,keys)
+        if s,ok:=v.(string);ok&&strings.TrimSpace(s)!=""{return true}
+    }
+    list,_:=config.GetNested(t.auth,[]string{"credential_pool",provider})
+    rows,_:=list.([]any)
+    for _,raw:=range rows{if m,ok:=raw.(*pyval.Map);ok&&endpointString(m,"access_token")!=""{return true}}
+    return false
+}
+func dashboardToolPlatform(name string)string{
+    allowed:=toolsets.Data.Restrictions[name]
+    if len(allowed)==0||slices.Contains(allowed,"cli"){return "cli"}
+    return slices.Min(allowed)
+}
+func toolGUILabel(label string)string{
+    label=strings.TrimSpace(label)
+    fields:=strings.Fields(label)
+    if len(fields)<2{return label}
+    for _,ch:=range fields[0]{if ch>='a'&&ch<='z'||ch>='A'&&ch<='Z'||ch>='0'&&ch<='9'{return label}}
+    return strings.TrimSpace(strings.TrimPrefix(label,fields[0]))
+}
+func(t dashboardTools)toolsets()[]map[string]any{
+    rows:=[]map[string]any{}
+    platforms:=map[string]toolsets.Set{}
+    for _,entry:=range t.view.EffectiveConfigurable(){
+        name:=entry[0]
+        platform:=dashboardToolPlatform(name)
+        if platforms[platform]==nil{platforms[platform]=t.view.PlatformTools(t.cfg,platform,false)}
+        enabled:=platforms[platform][name]
+        if slices.Contains(toolsets.Data.ConfigOnly,name){
+            v,ok:=config.GetNested(t.cfg,[]string{name,"enabled"})
+            enabled=!ok||v==nil||parseOfficialBool(fmt.Sprint(v))
+        }
+        label:=toolsets.Data.Platforms[platform].Label
+        if label==""{label=platform}
+        configured:=true
+        if _,ok:=toolsets.Catalog.Categories[name];ok{
+            configured=slices.ContainsFunc(t.providers(name),t.envReady)
+        }else if name=="vision"{
+            configured=false
+            for _,key:=range []string{"OPENROUTER_API_KEY","OPENAI_API_KEY","ANTHROPIC_API_KEY","GOOGLE_API_KEY","GEMINI_API_KEY"}{if t.env[key]!=""{configured=true;break}}
+        }else{
+            for _,key:=range toolsets.ModelData.Requirements[name]{if len(key)>0&&t.env[key[0]]==""{configured=false}}
+        }
+        names:=append([]string{},t.view.Resolve(name).Sorted()...)
+        rows=append(rows,map[string]any{"name":name,"label":toolGUILabel(entry[1]),"description":entry[2],"platform":platform,"platform_label":toolGUILabel(label),"enabled":enabled,"available":enabled,"configured":configured,"tools":names})
+    }
+    return rows
+}
+func(t dashboardTools)saveToolEnv(w http.ResponseWriter,body *pyval.Map,name string){
+    fields,ok:=body.M["env"].(*pyval.Map)
+    if !ok{invalidDashboardField(w,"env","dict_type","Input should be a valid dictionary");return}
+    status:=map[string]bool{}
+    for _,p:=range t.providers(name){for _,v:=range p.Env{status[v.Key]=t.env[v.Key]!=""}}
+    var unknown []string
+    for _,k:=range fields.Keys{
+        if _,ok:=status[k];!ok{unknown=append(unknown,k)}
+        if _,ok:=fields.M[k].(string);!ok{invalidDashboardField(w,"env","string_type","Input should be a valid string");return}
+    }
+    if len(unknown)>0{sort.Strings(unknown);toolBadRequest(w,"Unknown env var(s) for toolset "+name+": "+strings.Join(unknown,", "));return}
+    saved,skipped:=[]string{},[]string{}
+    for _,k:=range fields.Keys{
+        v:=strings.TrimSpace(fields.M[k].(string))
+        if v==""{skipped=append(skipped,k);continue}
+        if modelpicker.IsPreview(v){toolBadRequest(w,modelpicker.RejectedPreview);return}
+        if strings.ContainsAny(v,"\x00\r\n"){toolBadRequest(w,"Invalid single-line credential");return}
+        if err:=modelpicker.CheckEnv(t.Home,k,"set");err!=nil{toolBadRequest(w,err.Error());return}
+        saved=append(saved,k)
+    }
+    for _,k:=range saved{
+        if _,err:=modelpicker.UpdateEnv(t.Home,k,strings.TrimSpace(fields.M[k].(string)),false);err!=nil{configWriteFailure(w);return}
+        status[k]=true
+    }
+    writeJSON(w,200,map[string]any{"ok":true,"name":name,"saved":saved,"skipped":skipped,"is_set":status})
+}

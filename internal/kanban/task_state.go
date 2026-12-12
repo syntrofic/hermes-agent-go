@@ -15,6 +15,11 @@ const DefaultClaimTTLSeconds = 15 * 60
 // ClaimTask is official claim_task: ready -> running. Returns the claimed task
 // or ok=false when the CAS lost / parents unfinished / missing.
 func ClaimTask(db *sql.DB, taskID string, ttlSeconds int, claimer string) (Task, bool, error) {
+	return ClaimTaskExpect(db, taskID, ttlSeconds, claimer, nil)
+}
+
+// ClaimTaskExpect is claim_task with optional expect_assignee CAS.
+func ClaimTaskExpect(db *sql.DB, taskID string, ttlSeconds int, claimer string, expectAssignee *string) (Task, bool, error) {
 	if ttlSeconds <= 0 {
 		ttlSeconds = resolveClaimTTL(0)
 	} else {
@@ -44,7 +49,7 @@ func ClaimTask(db *sql.DB, taskID string, ttlSeconds int, claimer string) (Task,
 	if err := reclaimDanglingRun(tx, taskID, []string{"ready"}, now, "invariant recovery on re-claim"); err != nil {
 		return Task{}, false, err
 	}
-	runID, err := claimAndOpenRun(tx, taskID, "ready", lock, expires, now, nil)
+	runID, err := claimAndOpenRun(tx, taskID, "ready", lock, expires, now, nil, expectAssignee)
 	if err != nil {
 		return Task{}, false, err
 	}
@@ -52,6 +57,42 @@ func ClaimTask(db *sql.DB, taskID string, ttlSeconds int, claimer string) (Task,
 		if err := tx.Commit(); err != nil {
 			return Task{}, false, err
 		}
+		return Task{}, false, nil
+	}
+	if err := tx.Commit(); err != nil {
+		return Task{}, false, err
+	}
+	t, ok := GetTask(db, taskID)
+	return t, ok, nil
+}
+
+// ClaimReviewTask is official claim_review_task.
+func ClaimReviewTask(db *sql.DB, taskID string, ttlSeconds int, claimer string, expectAssignee *string) (Task, bool, error) {
+	if ttlSeconds <= 0 {
+		ttlSeconds = resolveClaimTTL(0)
+	} else {
+		ttlSeconds = resolveClaimTTL(ttlSeconds)
+	}
+	now := nowUnix()
+	lock := claimer
+	if lock == "" {
+		lock = claimerID()
+	}
+	expires := now + int64(ttlSeconds)
+	tx, err := db.Begin()
+	if err != nil {
+		return Task{}, false, err
+	}
+	defer tx.Rollback()
+	if err := reclaimDanglingRun(tx, taskID, []string{"review"}, now, "invariant recovery on re-claim"); err != nil {
+		return Task{}, false, err
+	}
+	runID, err := claimAndOpenRun(tx, taskID, "review", lock, expires, now, nil, expectAssignee)
+	if err != nil {
+		return Task{}, false, err
+	}
+	if runID == nil {
+		_ = tx.Commit()
 		return Task{}, false, nil
 	}
 	if err := tx.Commit(); err != nil {
@@ -120,11 +161,13 @@ func (e EmptyCompletionError) Error() string {
 
 // CompleteTaskOpts are official complete_task kwargs used by the CLI suite.
 type CompleteTaskOpts struct {
-	Result        *string
-	Summary       *string
-	Metadata      map[string]any
-	ExpectedRunID *int64
-	Force         bool
+	CreatedCards   []string
+	AttachmentRoot string
+	Result         *string
+	Summary        *string
+	Metadata       map[string]any
+	ExpectedRunID  *int64
+	Force          bool
 }
 
 // CompleteTask is official complete_task (oracle-visible path; hooks/PR acceptance no-op for local-only).
@@ -153,7 +196,7 @@ func CompleteTask(db *sql.DB, taskID string, opts CompleteTaskOpts) (bool, error
 	var status string
 	var claimLock sql.NullString
 	var workerPID sql.NullInt64
-	var workerStarted sql.NullInt64
+	var workerStarted any
 	err = tx.QueryRow(`SELECT status, claim_lock, worker_pid, worker_started_at FROM tasks WHERE id = ?`, taskID).
 		Scan(&status, &claimLock, &workerPID, &workerStarted)
 	if err == sql.ErrNoRows {
@@ -183,6 +226,16 @@ func CompleteTask(db *sql.DB, taskID string, opts CompleteTaskOpts) (bool, error
 	if n != 1 {
 		return false, nil
 	}
+	verified, err := verifyCreatedCards(tx, taskID, opts.CreatedCards)
+	if err != nil {
+		return false, err
+	}
+	var staged stagedCopies
+	defer staged.close()
+	opts.Metadata, err = stageHandoff(tx, taskID, opts.AttachmentRoot, "kanban_complete", opts.Metadata, &staged)
+	if err != nil {
+		return false, err
+	}
 	runID, err := endRun(tx, taskID, "completed", "done", handoff, opts.Metadata, nil)
 	if err != nil {
 		return false, err
@@ -206,13 +259,14 @@ func CompleteTask(db *sql.DB, taskID string, opts CompleteTaskOpts) (bool, error
 		note := "Review approved without additional evidence."
 		eventSummary = &note
 	}
-	payload := completedEventPayload(opts.Result, eventSummary, nil, opts.Metadata)
+	payload := completedEventPayload(opts.Result, eventSummary, verified, opts.Metadata)
 	if err := AppendEvent(tx, taskID, "completed", payload, runID); err != nil {
 		return false, err
 	}
 	if err := tx.Commit(); err != nil {
 		return false, err
 	}
+	staged.committed = true
 	_ = clearFailureCounter(db, taskID)
 	_, _ = RecomputeReady(db, 0)
 	cleanupWorkspace(db, taskID)
@@ -434,12 +488,20 @@ func PromoteTask(db *sql.DB, taskID, actor string, reason *string, dryRun bool) 
 
 // ReclaimTask is official reclaim_task.
 func ReclaimTask(db *sql.DB, taskID string, reason *string) (bool, error) {
+	return ReclaimRun(db, taskID, reason, nil)
+}
+
+// ReclaimRun also fences a run-specific request against a newer claim.
+func ReclaimRun(db *sql.DB, taskID string, reason *string, expected *int64) (bool, error) {
 	var status string
 	var claimLock sql.NullString
 	var workerPID sql.NullInt64
-	var workerStarted sql.NullInt64
-	err := db.QueryRow(`SELECT status, claim_lock, worker_pid, worker_started_at FROM tasks WHERE id = ?`, taskID).
-		Scan(&status, &claimLock, &workerPID, &workerStarted)
+	var workerStarted any
+	var previous *int64
+	err := db.QueryRow("SELECT status,claim_lock,worker_pid,worker_started_at,current_run_id FROM tasks WHERE id=?", taskID).Scan(&status, &claimLock, &workerPID, &workerStarted, &previous)
+	if err == nil && expected != nil && (previous == nil || *previous != *expected) {
+		return false, nil
+	}
 	if err == sql.ErrNoRows {
 		return false, nil
 	}
@@ -450,7 +512,6 @@ func ReclaimTask(db *sql.DB, taskID string, reason *string) (bool, error) {
 		return false, nil
 	}
 	prevLock := scanNullString(claimLock)
-	termination := terminateReclaimedWorker(workerPID, prevLock, workerStarted)
 
 	tx, err := db.Begin()
 	if err != nil {
@@ -460,8 +521,8 @@ func ReclaimTask(db *sql.DB, taskID string, reason *string) (bool, error) {
 	retry := retryStatusForRun(tx, taskID, nil)
 	res, err := tx.Exec(`UPDATE tasks SET status = ?, claim_lock = NULL, claim_expires = NULL,
 		worker_pid = NULL, worker_started_at = NULL
-		WHERE id = ? AND status IN ('running', 'ready', 'blocked') AND claim_lock IS ?`,
-		retry, taskID, ptrStr(prevLock))
+		WHERE id = ? AND status IN ('running', 'ready', 'blocked') AND claim_lock IS ? AND current_run_id IS ? AND worker_pid IS ?`,
+		retry, taskID, ptrStr(prevLock), previous, workerPID)
 	if err != nil {
 		return false, err
 	}
@@ -469,6 +530,7 @@ func ReclaimTask(db *sql.DB, taskID string, reason *string) (bool, error) {
 	if n != 1 {
 		return false, nil
 	}
+	termination := terminateReclaimedWorker(taskID, workerPID, prevLock, workerStarted)
 	errMsg := "manual_reclaim lock=" + strOr(prevLock, "")
 	if reason != nil {
 		errMsg = "manual_reclaim: " + *reason
@@ -518,7 +580,7 @@ func ArchiveTask(db *sql.DB, taskID string) (bool, error) {
 	var status string
 	var claimLock sql.NullString
 	var workerPID sql.NullInt64
-	var workerStarted sql.NullInt64
+	var workerStarted any
 	err = tx.QueryRow(`SELECT status, claim_lock, worker_pid, worker_started_at FROM tasks WHERE id = ?`, taskID).
 		Scan(&status, &claimLock, &workerPID, &workerStarted)
 	if err == sql.ErrNoRows {
@@ -551,7 +613,7 @@ func ArchiveTask(db *sql.DB, taskID string) (bool, error) {
 		return false, err
 	}
 	if wasRunning {
-		termination := terminateReclaimedWorker(prevPID, prevLock, prevStarted)
+		termination := terminateReclaimedWorker(taskID, prevPID, prevLock, prevStarted)
 		tx2, err := db.Begin()
 		if err == nil {
 			_ = AppendEvent(tx2, taskID, "archive_worker_termination", termination, runID)
@@ -706,11 +768,16 @@ func parentsSatisfied(db execQuerier, taskID string) bool {
 	return err == sql.ErrNoRows
 }
 
-func claimAndOpenRun(tx *sql.Tx, taskID, sourceStatus, lock string, expires, now int64, eventExtra map[string]any) (*int64, error) {
-	res, err := tx.Exec(fmt.Sprintf(`UPDATE tasks SET status = 'running', claim_lock = ?, claim_expires = ?,
+func claimAndOpenRun(tx *sql.Tx, taskID, sourceStatus, lock string, expires, now int64, eventExtra map[string]any, expectAssignee *string) (*int64, error) {
+	q := fmt.Sprintf(`UPDATE tasks SET status = 'running', claim_lock = ?, claim_expires = ?,
 		started_at = COALESCE(started_at, ?)
-		WHERE id = ? AND status = '%s' AND claim_lock IS NULL`, sourceStatus),
-		lock, expires, now, taskID)
+		WHERE id = ? AND status = '%s' AND claim_lock IS NULL`, sourceStatus)
+	args := []any{lock, expires, now, taskID}
+	if expectAssignee != nil {
+		q += ` AND assignee IS NOT NULL AND assignee = ?`
+		args = append(args, *expectAssignee)
+	}
+	res, err := tx.Exec(q, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -735,7 +802,7 @@ func claimAndOpenRun(tx *sql.Tx, taskID, sourceStatus, lock string, expires, now
 	if _, err := tx.Exec(`UPDATE tasks SET current_run_id = ? WHERE id = ?`, id, taskID); err != nil {
 		return nil, err
 	}
-	payload := map[string]any{"lock": lock, "expires": expires, "run_id": id}
+	payload := map[string]any{"lock": lock, "expires": expires, "run_id": id, "source_status": sourceStatus}
 	for k, v := range eventExtra {
 		payload[k] = v
 	}
@@ -966,26 +1033,8 @@ func substantive(v *string) bool {
 	return v != nil && strings.TrimSpace(*v) != ""
 }
 
-func claimIsLive(status string, claimLock sql.NullString, workerPID, workerStarted sql.NullInt64) bool {
-	// Oracle suite claims have no worker_pid → not live. Full PID liveness deferred.
-	return status == "running" && claimLock.Valid && workerPID.Valid && workerPID.Int64 > 0
-}
-
-func terminateReclaimedWorker(pid sql.NullInt64, claimLock *string, started sql.NullInt64) map[string]any {
-	info := map[string]any{
-		"prev_pid":              nil,
-		"host_local":            false,
-		"termination_attempted": false,
-		"terminated":            false,
-		"sigkill":               false,
-	}
-	if pid.Valid && pid.Int64 > 0 {
-		info["prev_pid"] = int(pid.Int64)
-	}
-	// No host-local kill in this batch (suite has no worker_pid).
-	_ = claimLock
-	_ = started
-	return info
+func claimIsLive(status string, claimLock sql.NullString, workerPID sql.NullInt64, workerStarted any) bool {
+	return status == "running" && claimLock.Valid && workerPID.Valid && workerAlive(workerPID.Int64, workerStarted)
 }
 
 func clearFailureCounter(db *sql.DB, taskID string) error {

@@ -1,0 +1,72 @@
+{
+  "name": "discord",
+  "description": "Read and participate in a Discord server.\n\nAvailable actions:\n  search_members(guild_id, query)  — find members by name prefix\n  fetch_messages(channel_id)  — recent messages; optional before/after snowflakes\n  create_thread(channel_id, name)  — create a public thread; optional message_id anchor\n\nUse the channel_id from the current conversation context. Use search_members to look up user IDs by name prefix.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "search_members",
+          "fetch_messages",
+          "create_thread"
+        ]
+      },
+      "guild_id": {
+        "type": "string",
+        "description": "Discord server (guild) ID."
+      },
+      "channel_id": {
+        "type": "string",
+        "description": "Discord channel ID."
+      },
+      "user_id": {
+        "type": "string",
+        "description": "Discord user ID."
+      },
+      "role_id": {
+        "type": "string",
+        "description": "Discord role ID."
+      },
+      "message_id": {
+        "type": "string",
+        "description": "Discord message ID."
+      },
+      "query": {
+        "type": "string",
+        "description": "Member name prefix to search for (search_members)."
+      },
+      "name": {
+        "type": "string",
+        "description": "New thread name (create_thread)."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Max results (default 50). Applies to fetch_messages, search_members."
+      },
+      "before": {
+        "type": "string",
+        "description": "Snowflake ID for reverse pagination (fetch_messages)."
+      },
+      "after": {
+        "type": "string",
+        "description": "Snowflake ID for forward pagination (fetch_messages)."
+      },
+      "auto_archive_duration": {
+        "type": "integer",
+        "enum": [
+          60,
+          1440,
+          4320,
+          10080
+        ],
+        "description": "Thread archive duration in minutes (create_thread, default 1440)."
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

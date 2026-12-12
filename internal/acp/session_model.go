@@ -1,6 +1,7 @@
 package acp
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"strings"
@@ -94,16 +95,28 @@ func resolveSessionModel(raw, current string) (providerID, model string, err err
 	if modelInput == "" {
 		return "", "", fmt.Errorf("Model name cannot be empty.")
 	}
-	// Local catalog visible without dialing /v1/models: the configured default
-	// and the session's current model. Official switch_model consults the live
-	// listing; unknown names use this typography.
+	// Official switch_model validates against the live OpenAI-compatible /models
+	// listing (probe_api_models). Always keep the configured default and the
+	// session's current model (declared/current survive a failed discovery).
 	known := map[string]struct{}{}
 	if cur := strings.TrimSpace(current); cur != "" {
 		known[strings.ToLower(cur)] = struct{}{}
 	}
-	if cfg, cfgErr := provider.Resolve(provider.Input{Requested: explicit}); cfgErr == nil {
-		if m := strings.TrimSpace(cfg.Model); m != "" {
+	route, routeErr := provider.Resolve(provider.Input{Requested: explicit})
+	if routeErr == nil {
+		if m := strings.TrimSpace(route.Model); m != "" {
 			known[strings.ToLower(m)] = struct{}{}
+		}
+		if strings.TrimSpace(route.BaseURL) != "" {
+			key := ""
+			if provider.HasUsableSecret(route.APIKey) {
+				key = route.APIKey
+			}
+			if live := fetchProviderModels(context.Background(), route.BaseURL, key, route.Headers); live != nil {
+				for _, id := range live {
+					known[strings.ToLower(strings.TrimSpace(id))] = struct{}{}
+				}
+			}
 		}
 	}
 	if _, ok := known[strings.ToLower(modelInput)]; !ok {

@@ -1,0 +1,26 @@
+[
+  {
+    "dry": false,
+    "multi": false,
+    "flag": false,
+    "stdout": "Migration plan\n  default home: <ROOT>\n\n  profile      gateway pid   service\n  default      -             none\n\n\n  Notices:\n    • Only one profile exists: nothing to multiplex.\n"
+  },
+  {
+    "dry": true,
+    "multi": false,
+    "flag": false,
+    "stdout": "Migration plan (dry run — nothing changed)\n  default home: <ROOT>\n\n  profile      gateway pid   service\n  default      -             none\n\n\n  Notices:\n    • Only one profile exists: nothing to multiplex.\n"
+  },
+  {
+    "dry": true,
+    "multi": true,
+    "flag": false,
+    "stdout": "Migration plan (dry run — nothing changed)\n  default home: <ROOT>\n\n  profile      gateway pid   service\n  default      -             none\n  work         -             none\n\n  No secondary profile runs its own gateway; the only step is turning the flag on:\n  - default: set gateway.multiplex_profiles: true in <ROOT>/config.yaml\n  - default: start the gateway (detached), verify it serves 2 profiles\n  - record the previous state in <ROOT>/gateway_migration.json (used to undo a FAILED apply, and to resume this command after a crash)\n\n  Notices:\n    • Profiles created after the migration are served by the running multiplexer as soon as they exist (it rescans profiles/ on create/delete and every 30s).\n"
+  },
+  {
+    "dry": true,
+    "multi": true,
+    "flag": true,
+    "stdout": "Migration plan (dry run — nothing changed)\n  default home: <ROOT>\n\n  profile      gateway pid   service\n  default      -             none\n  work         -             none\n\n  ✓ The default gateway is already multiplexing (flag on).\n"
+  }
+]

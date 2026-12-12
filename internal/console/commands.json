@@ -1,0 +1,1340 @@
+{
+ "blocked": [
+  "acp",
+  "chat",
+  "claw",
+  "completion",
+  "dashboard",
+  "desktop",
+  "fallback",
+  "gateway",
+  "gui",
+  "login",
+  "logout",
+  "moa",
+  "model",
+  "oneshot",
+  "proxy",
+  "serve",
+  "setup",
+  "uninstall",
+  "update",
+  "whatsapp",
+  "whatsapp-cloud"
+ ],
+ "commands": {
+  "auth add": {
+   "confirmation": "Run `hermes auth add`?",
+   "mutating": true,
+   "short": "Add a pooled credential",
+   "summary": "Add a pooled credential",
+   "usage": "auth add"
+  },
+  "auth list": {
+   "confirmation": "Run `hermes auth list`?",
+   "mutating": false,
+   "short": "List pooled credentials",
+   "summary": "List pooled credentials",
+   "usage": "auth list"
+  },
+  "auth logout": {
+   "confirmation": "Run `hermes auth logout`?",
+   "mutating": true,
+   "short": "Log out a provider and clear stored auth state",
+   "summary": "Log out a provider and clear stored auth state",
+   "usage": "auth logout"
+  },
+  "auth priority": {
+   "confirmation": "Run `hermes auth priority`?",
+   "mutating": true,
+   "short": "Move a pooled credential to a priority (0 = tried first under fill_first)",
+   "summary": "Move a pooled credential to a priority (0 = tried first under fill_first)",
+   "usage": "auth priority"
+  },
+  "auth refresh": {
+   "confirmation": "Run `hermes auth refresh`?",
+   "mutating": true,
+   "short": "Refresh a pooled OAuth credential's tokens and clear its cooldown",
+   "summary": "Refresh a pooled OAuth credential's tokens and clear its cooldown",
+   "usage": "auth refresh"
+  },
+  "auth remove": {
+   "confirmation": "Run `hermes auth remove`?",
+   "mutating": true,
+   "short": "Remove a pooled credential by index, id, or label",
+   "summary": "Remove a pooled credential by index, id, or label",
+   "usage": "auth remove"
+  },
+  "auth reset": {
+   "confirmation": "Run `hermes auth reset`?",
+   "mutating": true,
+   "short": "Clear exhaustion status for a provider's credentials (all, or one target)",
+   "summary": "Clear exhaustion status for a provider's credentials (all, or one target)",
+   "usage": "auth reset"
+  },
+  "auth status": {
+   "confirmation": "Run `hermes auth status`?",
+   "mutating": false,
+   "short": "Show auth status for a provider",
+   "summary": "Show auth status for a provider",
+   "usage": "auth status"
+  },
+  "backup": {
+   "confirmation": "Run `hermes backup`?",
+   "mutating": true,
+   "short": "Back up Hermes home directory to a zip file",
+   "summary": "Back up Hermes home directory to a zip file",
+   "usage": "backup"
+  },
+  "bundles create": {
+   "confirmation": "Run `hermes bundles create`?",
+   "mutating": true,
+   "short": "Create a new skill bundle",
+   "summary": "Create a new skill bundle",
+   "usage": "bundles create"
+  },
+  "bundles delete": {
+   "confirmation": "Run `hermes bundles delete`?",
+   "mutating": true,
+   "short": "Delete a skill bundle",
+   "summary": "Delete a skill bundle",
+   "usage": "bundles delete"
+  },
+  "bundles list": {
+   "confirmation": "Run `hermes bundles list`?",
+   "mutating": false,
+   "short": "List installed skill bundles",
+   "summary": "List installed skill bundles",
+   "usage": "bundles list"
+  },
+  "bundles reload": {
+   "confirmation": "Run `hermes bundles reload`?",
+   "mutating": true,
+   "short": "Re-scan the bundles directory and report changes",
+   "summary": "Re-scan the bundles directory and report changes",
+   "usage": "bundles reload"
+  },
+  "bundles show": {
+   "confirmation": "Run `hermes bundles show`?",
+   "mutating": false,
+   "short": "Show one bundle's contents",
+   "summary": "Show one bundle's contents",
+   "usage": "bundles show"
+  },
+  "checkpoints clear": {
+   "confirmation": "Run `hermes checkpoints clear`?",
+   "mutating": true,
+   "short": "Delete the entire checkpoint base (all /rollback history)",
+   "summary": "Delete the entire checkpoint base (all /rollback history)",
+   "usage": "checkpoints clear"
+  },
+  "checkpoints clear-legacy": {
+   "confirmation": "Run `hermes checkpoints clear-legacy`?",
+   "mutating": true,
+   "short": "Delete only the legacy-<ts>/ archives from v1 migration",
+   "summary": "Delete only the legacy-<ts>/ archives from v1 migration",
+   "usage": "checkpoints clear-legacy"
+  },
+  "checkpoints list": {
+   "confirmation": "Run `hermes checkpoints list`?",
+   "mutating": false,
+   "short": "Alias for 'status'",
+   "summary": "Alias for 'status'",
+   "usage": "checkpoints list"
+  },
+  "checkpoints prune": {
+   "confirmation": "Run `hermes checkpoints prune`?",
+   "mutating": true,
+   "short": "Delete orphan/stale checkpoints and GC the store",
+   "summary": "Delete orphan/stale checkpoints and GC the store",
+   "usage": "checkpoints prune"
+  },
+  "checkpoints status": {
+   "confirmation": "Run `hermes checkpoints status`?",
+   "mutating": false,
+   "short": "Show total size, project count, and per-project breakdown",
+   "summary": "Show total size, project count, and per-project breakdown",
+   "usage": "checkpoints status"
+  },
+  "config check": {
+   "confirmation": "Run `hermes config check`?",
+   "mutating": false,
+   "short": "Check for missing/outdated config",
+   "summary": "Check for missing/outdated config",
+   "usage": "config check"
+  },
+  "config env-path": {
+   "confirmation": "Run `hermes config env-path`?",
+   "mutating": false,
+   "short": "Print .env file path",
+   "summary": "Print .env file path",
+   "usage": "config env-path"
+  },
+  "config migrate": {
+   "confirmation": "Update Hermes configuration with missing defaults?",
+   "mutating": true,
+   "short": "Update config with new options.",
+   "summary": "Update config with new options.",
+   "usage": "config migrate"
+  },
+  "config path": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Print config.yaml path.",
+   "summary": "Print config.yaml path.",
+   "usage": "config path"
+  },
+  "config set": {
+   "confirmation": "Update Hermes configuration?",
+   "mutating": true,
+   "short": "Set a configuration value.",
+   "summary": "Set a configuration value.",
+   "usage": "config set <key> <value>"
+  },
+  "config show": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show current configuration.",
+   "summary": "Show current configuration.",
+   "usage": "config show"
+  },
+  "cron create": {
+   "confirmation": "Run `hermes cron create`?",
+   "mutating": true,
+   "short": "Create a scheduled job",
+   "summary": "Create a scheduled job",
+   "usage": "cron create"
+  },
+  "cron edit": {
+   "confirmation": "Run `hermes cron edit`?",
+   "mutating": true,
+   "short": "Edit an existing scheduled job",
+   "summary": "Edit an existing scheduled job",
+   "usage": "cron edit"
+  },
+  "cron list": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "List scheduled jobs.",
+   "summary": "List scheduled jobs.",
+   "usage": "cron list [--all]"
+  },
+  "cron pause": {
+   "confirmation": "Pause this cron job?",
+   "mutating": true,
+   "short": "Pause a scheduled job.",
+   "summary": "Pause a scheduled job.",
+   "usage": "cron pause <job>"
+  },
+  "cron remove": {
+   "confirmation": "Run `hermes cron remove`?",
+   "mutating": true,
+   "short": "Remove a scheduled job",
+   "summary": "Remove a scheduled job",
+   "usage": "cron remove"
+  },
+  "cron resume": {
+   "confirmation": "Resume this cron job?",
+   "mutating": true,
+   "short": "Resume a paused cron job.",
+   "summary": "Resume a paused cron job.",
+   "usage": "cron resume <job>"
+  },
+  "cron run": {
+   "confirmation": "Trigger this cron job?",
+   "mutating": true,
+   "short": "Run a job on the next scheduler tick.",
+   "summary": "Run a job on the next scheduler tick.",
+   "usage": "cron run <job>"
+  },
+  "cron status": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show cron scheduler status.",
+   "summary": "Show cron scheduler status.",
+   "usage": "cron status"
+  },
+  "cron tick": {
+   "confirmation": "Run `hermes cron tick`?",
+   "mutating": true,
+   "short": "Run due jobs once and exit",
+   "summary": "Run due jobs once and exit",
+   "usage": "cron tick"
+  },
+  "curator archive": {
+   "confirmation": "Run `hermes curator archive`?",
+   "mutating": true,
+   "short": "Manually archive a skill (move to .archive/, excluded from prompt)",
+   "summary": "Manually archive a skill (move to .archive/, excluded from prompt)",
+   "usage": "curator archive"
+  },
+  "curator backup": {
+   "confirmation": "Run `hermes curator backup`?",
+   "mutating": true,
+   "short": "Take a manual tar.gz snapshot of ~/.hermes/skills/ (curator also does thi...",
+   "summary": "Take a manual tar.gz snapshot of ~/.hermes/skills/ (curator also does this automatically before every real run)",
+   "usage": "curator backup"
+  },
+  "curator list-archived": {
+   "confirmation": "Run `hermes curator list-archived`?",
+   "mutating": false,
+   "short": "List archived skills",
+   "summary": "List archived skills",
+   "usage": "curator list-archived"
+  },
+  "curator pause": {
+   "confirmation": "Run `hermes curator pause`?",
+   "mutating": true,
+   "short": "Pause the curator until resumed",
+   "summary": "Pause the curator until resumed",
+   "usage": "curator pause"
+  },
+  "curator pin": {
+   "confirmation": "Run `hermes curator pin`?",
+   "mutating": true,
+   "short": "Pin a skill so the curator never auto-transitions it",
+   "summary": "Pin a skill so the curator never auto-transitions it",
+   "usage": "curator pin"
+  },
+  "curator prune": {
+   "confirmation": "Run `hermes curator prune`?",
+   "mutating": true,
+   "short": "Bulk-archive curator-managed skills idle for >= N days (default: curator....",
+   "summary": "Bulk-archive curator-managed skills idle for >= N days (default: curator.archive_after_days)",
+   "usage": "curator prune"
+  },
+  "curator restore": {
+   "confirmation": "Run `hermes curator restore`?",
+   "mutating": true,
+   "short": "Restore an archived skill",
+   "summary": "Restore an archived skill",
+   "usage": "curator restore"
+  },
+  "curator resume": {
+   "confirmation": "Run `hermes curator resume`?",
+   "mutating": true,
+   "short": "Resume a paused curator",
+   "summary": "Resume a paused curator",
+   "usage": "curator resume"
+  },
+  "curator rollback": {
+   "confirmation": "Run `hermes curator rollback`?",
+   "mutating": true,
+   "short": "Restore ~/.hermes/skills/ from a curator snapshot, or a single mutation b...",
+   "summary": "Restore ~/.hermes/skills/ from a curator snapshot, or a single mutation by ledger entry id (see `hermes curator ledger`)",
+   "usage": "curator rollback"
+  },
+  "curator run": {
+   "confirmation": "Run `hermes curator run`?",
+   "mutating": true,
+   "short": "Trigger a curator review now",
+   "summary": "Trigger a curator review now",
+   "usage": "curator run"
+  },
+  "curator status": {
+   "confirmation": "Run `hermes curator status`?",
+   "mutating": false,
+   "short": "Show curator status and skill stats",
+   "summary": "Show curator status and skill stats",
+   "usage": "curator status"
+  },
+  "curator unpin": {
+   "confirmation": "Run `hermes curator unpin`?",
+   "mutating": true,
+   "short": "Unpin a skill",
+   "summary": "Unpin a skill",
+   "usage": "curator unpin"
+  },
+  "debug delete": {
+   "confirmation": "Run `hermes debug delete`?",
+   "mutating": true,
+   "short": "Delete a paste uploaded by 'hermes debug share'",
+   "summary": "Delete a paste uploaded by 'hermes debug share'",
+   "usage": "debug delete"
+  },
+  "debug share": {
+   "confirmation": "Run `hermes debug share`?",
+   "mutating": true,
+   "short": "Upload an allowlisted debug summary to a public paste (full logs: --nous)",
+   "summary": "Upload an allowlisted debug summary to a public paste (full logs: --nous)",
+   "usage": "debug share"
+  },
+  "doctor": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Run diagnostics without auto-fix.",
+   "summary": "Run diagnostics without auto-fix.",
+   "usage": "doctor"
+  },
+  "dump": {
+   "confirmation": "Run `hermes dump`?",
+   "mutating": false,
+   "short": "Dump setup summary for support/debugging",
+   "summary": "Dump setup summary for support/debugging",
+   "usage": "dump"
+  },
+  "hooks doctor": {
+   "confirmation": "Run `hermes hooks doctor`?",
+   "mutating": true,
+   "short": "Check each configured hook: exec bit, allowlist, mtime drift, JSON validi...",
+   "summary": "Check each configured hook: exec bit, allowlist, mtime drift, JSON validity, and synthetic run timing",
+   "usage": "hooks doctor"
+  },
+  "hooks list": {
+   "confirmation": "Run `hermes hooks list`?",
+   "mutating": false,
+   "short": "List configured hooks with matcher, timeout, and consent status",
+   "summary": "List configured hooks with matcher, timeout, and consent status",
+   "usage": "hooks list"
+  },
+  "hooks revoke": {
+   "confirmation": "Run `hermes hooks revoke`?",
+   "mutating": true,
+   "short": "Remove a command's allowlist entries (a running gateway drops it within a...",
+   "summary": "Remove a command's allowlist entries (a running gateway drops it within about 30 seconds)",
+   "usage": "hooks revoke"
+  },
+  "hooks test": {
+   "confirmation": "Run `hermes hooks test`?",
+   "mutating": true,
+   "short": "Fire every hook matching <event> against a synthetic payload",
+   "summary": "Fire every hook matching <event> against a synthetic payload",
+   "usage": "hooks test"
+  },
+  "import": {
+   "confirmation": "Run `hermes import`?",
+   "mutating": true,
+   "short": "Restore a Hermes backup from a zip file",
+   "summary": "Restore a Hermes backup from a zip file",
+   "usage": "import"
+  },
+  "insights": {
+   "confirmation": "Run `hermes insights`?",
+   "mutating": false,
+   "short": "Show usage insights and analytics",
+   "summary": "Show usage insights and analytics",
+   "usage": "insights"
+  },
+  "kanban archive": {
+   "confirmation": "Run `hermes kanban archive`?",
+   "mutating": true,
+   "short": "Archive one or more tasks",
+   "summary": "Archive one or more tasks",
+   "usage": "kanban archive"
+  },
+  "kanban assign": {
+   "confirmation": "Run `hermes kanban assign`?",
+   "mutating": true,
+   "short": "Assign or reassign a task",
+   "summary": "Assign or reassign a task",
+   "usage": "kanban assign"
+  },
+  "kanban assignments": {
+   "confirmation": "Run `hermes kanban assignments`?",
+   "mutating": false,
+   "short": "Run `hermes kanban assignments`.",
+   "summary": "Run `hermes kanban assignments`.",
+   "usage": "kanban assignments"
+  },
+  "kanban block": {
+   "confirmation": "Run `hermes kanban block`?",
+   "mutating": true,
+   "short": "Mark one or more tasks blocked",
+   "summary": "Mark one or more tasks blocked",
+   "usage": "kanban block"
+  },
+  "kanban boards create": {
+   "confirmation": "Run `hermes kanban boards create`?",
+   "mutating": true,
+   "short": "Create a new board",
+   "summary": "Create a new board",
+   "usage": "kanban boards create"
+  },
+  "kanban boards current": {
+   "confirmation": "Run `hermes kanban boards current`?",
+   "mutating": false,
+   "short": "Run `hermes kanban boards current`.",
+   "summary": "Run `hermes kanban boards current`.",
+   "usage": "kanban boards current"
+  },
+  "kanban boards list": {
+   "confirmation": "Run `hermes kanban boards list`?",
+   "mutating": false,
+   "short": "List all boards with task counts",
+   "summary": "List all boards with task counts",
+   "usage": "kanban boards list"
+  },
+  "kanban boards rename": {
+   "confirmation": "Run `hermes kanban boards rename`?",
+   "mutating": true,
+   "short": "Change a board's human-readable display name (slug is immutable)",
+   "summary": "Change a board's human-readable display name (slug is immutable)",
+   "usage": "kanban boards rename"
+  },
+  "kanban boards rm": {
+   "confirmation": "Run `hermes kanban boards rm`?",
+   "mutating": true,
+   "short": "Archive (default) or delete a board",
+   "summary": "Archive (default) or delete a board",
+   "usage": "kanban boards rm"
+  },
+  "kanban boards set-workdir": {
+   "confirmation": "Run `hermes kanban boards set-workdir`?",
+   "mutating": true,
+   "short": "Run `hermes kanban boards set-workdir`.",
+   "summary": "Run `hermes kanban boards set-workdir`.",
+   "usage": "kanban boards set-workdir"
+  },
+  "kanban boards switch": {
+   "confirmation": "Run `hermes kanban boards switch`?",
+   "mutating": true,
+   "short": "Set the active board for subsequent CLI calls",
+   "summary": "Set the active board for subsequent CLI calls",
+   "usage": "kanban boards switch"
+  },
+  "kanban claim": {
+   "confirmation": "Run `hermes kanban claim`?",
+   "mutating": true,
+   "short": "Atomically claim a ready task (prints resolved workspace path)",
+   "summary": "Atomically claim a ready task (prints resolved workspace path)",
+   "usage": "kanban claim"
+  },
+  "kanban comment": {
+   "confirmation": "Run `hermes kanban comment`?",
+   "mutating": true,
+   "short": "Append a comment",
+   "summary": "Append a comment",
+   "usage": "kanban comment"
+  },
+  "kanban complete": {
+   "confirmation": "Run `hermes kanban complete`?",
+   "mutating": true,
+   "short": "Mark one or more tasks done",
+   "summary": "Mark one or more tasks done",
+   "usage": "kanban complete"
+  },
+  "kanban context": {
+   "confirmation": "Run `hermes kanban context`?",
+   "mutating": false,
+   "short": "Print the full context a worker sees for a task (title + body + parent re...",
+   "summary": "Print the full context a worker sees for a task (title + body + parent results + comments).",
+   "usage": "kanban context"
+  },
+  "kanban create": {
+   "confirmation": "Run `hermes kanban create`?",
+   "mutating": true,
+   "short": "Create a new task",
+   "summary": "Create a new task",
+   "usage": "kanban create"
+  },
+  "kanban diagnose": {
+   "confirmation": "Run `hermes kanban diagnose`?",
+   "mutating": false,
+   "short": "Run `hermes kanban diagnose`.",
+   "summary": "Run `hermes kanban diagnose`.",
+   "usage": "kanban diagnose"
+  },
+  "kanban edit": {
+   "confirmation": "Run `hermes kanban edit`?",
+   "mutating": true,
+   "short": "Edit task fields or recovery fields on an already-completed task",
+   "summary": "Edit task fields or recovery fields on an already-completed task",
+   "usage": "kanban edit"
+  },
+  "kanban heartbeat": {
+   "confirmation": "Run `hermes kanban heartbeat`?",
+   "mutating": false,
+   "short": "Emit a heartbeat event for a running task (worker liveness signal)",
+   "summary": "Emit a heartbeat event for a running task (worker liveness signal)",
+   "usage": "kanban heartbeat"
+  },
+  "kanban init": {
+   "confirmation": "Run `hermes kanban init`?",
+   "mutating": true,
+   "short": "Create kanban.db if missing (idempotent)",
+   "summary": "Create kanban.db if missing (idempotent)",
+   "usage": "kanban init"
+  },
+  "kanban link": {
+   "confirmation": "Run `hermes kanban link`?",
+   "mutating": true,
+   "short": "Add a parent->child dependency",
+   "summary": "Add a parent->child dependency",
+   "usage": "kanban link"
+  },
+  "kanban list": {
+   "confirmation": "Run `hermes kanban list`?",
+   "mutating": false,
+   "short": "List tasks",
+   "summary": "List tasks",
+   "usage": "kanban list"
+  },
+  "kanban promote": {
+   "confirmation": "Run `hermes kanban promote`?",
+   "mutating": true,
+   "short": "Manually move one or more todo/blocked tasks to ready (recovery path)",
+   "summary": "Manually move one or more todo/blocked tasks to ready (recovery path)",
+   "usage": "kanban promote"
+  },
+  "kanban reassign": {
+   "confirmation": "Run `hermes kanban reassign`?",
+   "mutating": true,
+   "short": "Reassign a task to a different profile, optionally reclaiming first",
+   "summary": "Reassign a task to a different profile, optionally reclaiming first",
+   "usage": "kanban reassign"
+  },
+  "kanban reclaim": {
+   "confirmation": "Run `hermes kanban reclaim`?",
+   "mutating": true,
+   "short": "Release an active worker claim on a running task",
+   "summary": "Release an active worker claim on a running task",
+   "usage": "kanban reclaim"
+  },
+  "kanban runs": {
+   "confirmation": "Run `hermes kanban runs`?",
+   "mutating": false,
+   "short": "Show attempt history for a task (one row per run: profile, outcome, elaps...",
+   "summary": "Show attempt history for a task (one row per run: profile, outcome, elapsed, summary)",
+   "usage": "kanban runs"
+  },
+  "kanban schedule": {
+   "confirmation": "Run `hermes kanban schedule`?",
+   "mutating": true,
+   "short": "Park one or more tasks in Scheduled (waiting on time, not human input)",
+   "summary": "Park one or more tasks in Scheduled (waiting on time, not human input)",
+   "usage": "kanban schedule"
+  },
+  "kanban show": {
+   "confirmation": "Run `hermes kanban show`?",
+   "mutating": false,
+   "short": "Show a task with comments + events",
+   "summary": "Show a task with comments + events",
+   "usage": "kanban show"
+  },
+  "kanban stats": {
+   "confirmation": "Run `hermes kanban stats`?",
+   "mutating": false,
+   "short": "Per-status + per-assignee counts + oldest-ready age",
+   "summary": "Per-status + per-assignee counts + oldest-ready age",
+   "usage": "kanban stats"
+  },
+  "kanban unblock": {
+   "confirmation": "Run `hermes kanban unblock`?",
+   "mutating": true,
+   "short": "Return blocked/scheduled tasks to ready, or todo while parents remain open",
+   "summary": "Return blocked/scheduled tasks to ready, or todo while parents remain open",
+   "usage": "kanban unblock"
+  },
+  "kanban unlink": {
+   "confirmation": "Run `hermes kanban unlink`?",
+   "mutating": true,
+   "short": "Remove a parent->child dependency",
+   "summary": "Remove a parent->child dependency",
+   "usage": "kanban unlink"
+  },
+  "logs": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show recent Hermes logs.",
+   "summary": "Show recent Hermes logs.",
+   "usage": "logs [name] [-n N]"
+  },
+  "mcp add": {
+   "confirmation": "Run `hermes mcp add`?",
+   "mutating": true,
+   "short": "Add an MCP server (discovery-first install)",
+   "summary": "Add an MCP server (discovery-first install)",
+   "usage": "mcp add"
+  },
+  "mcp catalog": {
+   "confirmation": "Run `hermes mcp catalog`?",
+   "mutating": false,
+   "short": "List Nous-approved MCPs available for one-click install",
+   "summary": "List Nous-approved MCPs available for one-click install",
+   "usage": "mcp catalog"
+  },
+  "mcp configure": {
+   "confirmation": "Run `hermes mcp configure`?",
+   "mutating": true,
+   "short": "Toggle tool selection",
+   "summary": "Toggle tool selection",
+   "usage": "mcp configure"
+  },
+  "mcp install": {
+   "confirmation": "Run `hermes mcp install`?",
+   "mutating": true,
+   "short": "Install a catalog MCP by name (e.g. `hermes mcp install deepwiki`)",
+   "summary": "Install a catalog MCP by name (e.g. `hermes mcp install deepwiki`)",
+   "usage": "mcp install"
+  },
+  "mcp list": {
+   "confirmation": "Run `hermes mcp list`?",
+   "mutating": false,
+   "short": "List configured MCP servers",
+   "summary": "List configured MCP servers",
+   "usage": "mcp list"
+  },
+  "mcp login": {
+   "confirmation": "Run `hermes mcp login`?",
+   "mutating": true,
+   "short": "Force re-authentication for an OAuth-based MCP server",
+   "summary": "Force re-authentication for an OAuth-based MCP server",
+   "usage": "mcp login"
+  },
+  "mcp picker": {
+   "confirmation": "Run `hermes mcp picker`?",
+   "mutating": true,
+   "short": "Interactive catalog picker (also the default for `hermes mcp`)",
+   "summary": "Interactive catalog picker (also the default for `hermes mcp`)",
+   "usage": "mcp picker"
+  },
+  "mcp reauth": {
+   "confirmation": "Run `hermes mcp reauth`?",
+   "mutating": true,
+   "short": "Re-authenticate one OAuth MCP server, or all of them (--all)",
+   "summary": "Re-authenticate one OAuth MCP server, or all of them (--all)",
+   "usage": "mcp reauth"
+  },
+  "mcp remove": {
+   "confirmation": "Run `hermes mcp remove`?",
+   "mutating": true,
+   "short": "Remove an MCP server",
+   "summary": "Remove an MCP server",
+   "usage": "mcp remove"
+  },
+  "mcp test": {
+   "confirmation": "Run `hermes mcp test`?",
+   "mutating": false,
+   "short": "Test MCP server connection",
+   "summary": "Test MCP server connection",
+   "usage": "mcp test"
+  },
+  "memory off": {
+   "confirmation": "Run `hermes memory off`?",
+   "mutating": true,
+   "short": "Disable external provider (built-in only)",
+   "summary": "Disable external provider (built-in only)",
+   "usage": "memory off"
+  },
+  "memory reset": {
+   "confirmation": "Run `hermes memory reset`?",
+   "mutating": true,
+   "short": "Erase all built-in memory (MEMORY.md and USER.md)",
+   "summary": "Erase all built-in memory (MEMORY.md and USER.md)",
+   "usage": "memory reset"
+  },
+  "memory status": {
+   "confirmation": "Run `hermes memory status`?",
+   "mutating": false,
+   "short": "Show current memory provider config",
+   "summary": "Show current memory provider config",
+   "usage": "memory status"
+  },
+  "pairing approve": {
+   "confirmation": "Run `hermes pairing approve`?",
+   "mutating": true,
+   "short": "Approve a pairing request",
+   "summary": "Approve a pairing request",
+   "usage": "pairing approve"
+  },
+  "pairing clear-pending": {
+   "confirmation": "Run `hermes pairing clear-pending`?",
+   "mutating": true,
+   "short": "Clear all pending codes",
+   "summary": "Clear all pending codes",
+   "usage": "pairing clear-pending"
+  },
+  "pairing list": {
+   "confirmation": "Run `hermes pairing list`?",
+   "mutating": false,
+   "short": "Show pending + approved users",
+   "summary": "Show pending + approved users",
+   "usage": "pairing list"
+  },
+  "pairing revoke": {
+   "confirmation": "Run `hermes pairing revoke`?",
+   "mutating": true,
+   "short": "Revoke user access",
+   "summary": "Revoke user access",
+   "usage": "pairing revoke"
+  },
+  "pets doctor": {
+   "confirmation": "Run `hermes pets doctor`?",
+   "mutating": false,
+   "short": "Check pet setup + terminal graphics support",
+   "summary": "Check pet setup + terminal graphics support",
+   "usage": "pets doctor"
+  },
+  "pets install": {
+   "confirmation": "Run `hermes pets install`?",
+   "mutating": true,
+   "short": "Install a pet from the gallery",
+   "summary": "Install a pet from the gallery",
+   "usage": "pets install"
+  },
+  "pets list": {
+   "confirmation": "Run `hermes pets list`?",
+   "mutating": false,
+   "short": "Browse the petdex gallery",
+   "summary": "Browse the petdex gallery",
+   "usage": "pets list"
+  },
+  "pets off": {
+   "confirmation": "Run `hermes pets off`?",
+   "mutating": true,
+   "short": "Disable the pet display",
+   "summary": "Disable the pet display",
+   "usage": "pets off"
+  },
+  "pets remove": {
+   "confirmation": "Run `hermes pets remove`?",
+   "mutating": true,
+   "short": "Delete an installed pet",
+   "summary": "Delete an installed pet",
+   "usage": "pets remove"
+  },
+  "pets scale": {
+   "confirmation": "Run `hermes pets scale`?",
+   "mutating": true,
+   "short": "Resize the pet everywhere (display.pet.scale)",
+   "summary": "Resize the pet everywhere (display.pet.scale)",
+   "usage": "pets scale"
+  },
+  "pets select": {
+   "confirmation": "Run `hermes pets select`?",
+   "mutating": true,
+   "short": "Set the active pet (writes display.pet.*)",
+   "summary": "Set the active pet (writes display.pet.*)",
+   "usage": "pets select"
+  },
+  "pets show": {
+   "confirmation": "Run `hermes pets show`?",
+   "mutating": false,
+   "short": "Animate the active pet in the terminal",
+   "summary": "Animate the active pet in the terminal",
+   "usage": "pets show"
+  },
+  "plugins disable": {
+   "confirmation": "Run `hermes plugins disable`?",
+   "mutating": true,
+   "short": "Disable a plugin without removing it",
+   "summary": "Disable a plugin without removing it",
+   "usage": "plugins disable"
+  },
+  "plugins enable": {
+   "confirmation": "Run `hermes plugins enable`?",
+   "mutating": true,
+   "short": "Enable a disabled plugin",
+   "summary": "Enable a disabled plugin",
+   "usage": "plugins enable"
+  },
+  "plugins install": {
+   "confirmation": "Run `hermes plugins install`?",
+   "mutating": true,
+   "short": "Install a plugin from the curated catalog, a Git URL, or owner/repo",
+   "summary": "Install a plugin from the curated catalog, a Git URL, or owner/repo",
+   "usage": "plugins install"
+  },
+  "plugins list": {
+   "confirmation": "Run `hermes plugins list`?",
+   "mutating": false,
+   "short": "List installed plugins",
+   "summary": "List installed plugins",
+   "usage": "plugins list"
+  },
+  "plugins remove": {
+   "confirmation": "Run `hermes plugins remove`?",
+   "mutating": true,
+   "short": "Remove an installed plugin",
+   "summary": "Remove an installed plugin",
+   "usage": "plugins remove"
+  },
+  "plugins update": {
+   "confirmation": "Run `hermes plugins update`?",
+   "mutating": true,
+   "short": "Update an installed plugin, or with no name every plugin that has an update",
+   "summary": "Update an installed plugin, or with no name every plugin that has an update",
+   "usage": "plugins update"
+  },
+  "portal info": {
+   "confirmation": "Run `hermes portal info`?",
+   "mutating": false,
+   "short": "Show Portal auth + Tool Gateway routing summary",
+   "summary": "Show Portal auth + Tool Gateway routing summary",
+   "usage": "portal info"
+  },
+  "portal tools": {
+   "confirmation": "Run `hermes portal tools`?",
+   "mutating": false,
+   "short": "List Tool Gateway tools and which are routed via Nous",
+   "summary": "List Tool Gateway tools and which are routed via Nous",
+   "usage": "portal tools"
+  },
+  "profile": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show active profile status.",
+   "summary": "Show active profile status.",
+   "usage": "profile"
+  },
+  "profile create": {
+   "confirmation": "Run `hermes profile create`?",
+   "mutating": true,
+   "short": "Create a new profile",
+   "summary": "Create a new profile",
+   "usage": "profile create"
+  },
+  "profile delete": {
+   "confirmation": "Run `hermes profile delete`?",
+   "mutating": true,
+   "short": "Delete a profile",
+   "summary": "Delete a profile",
+   "usage": "profile delete"
+  },
+  "profile describe": {
+   "confirmation": "Run `hermes profile describe`?",
+   "mutating": true,
+   "short": "Read or set a profile's description (used by the kanban orchestrator)",
+   "summary": "Read or set a profile's description (used by the kanban orchestrator)",
+   "usage": "profile describe"
+  },
+  "profile export": {
+   "confirmation": "Run `hermes profile export`?",
+   "mutating": true,
+   "short": "Export a profile to archive",
+   "summary": "Export a profile to archive",
+   "usage": "profile export"
+  },
+  "profile import": {
+   "confirmation": "Run `hermes profile import`?",
+   "mutating": true,
+   "short": "Import a profile from archive",
+   "summary": "Import a profile from archive",
+   "usage": "profile import"
+  },
+  "profile info": {
+   "confirmation": "Run `hermes profile info`?",
+   "mutating": false,
+   "short": "Show a profile's distribution manifest (version, requirements, source)",
+   "summary": "Show a profile's distribution manifest (version, requirements, source)",
+   "usage": "profile info"
+  },
+  "profile install": {
+   "confirmation": "Run `hermes profile install`?",
+   "mutating": true,
+   "short": "Install a profile distribution from a git URL or local directory",
+   "summary": "Install a profile distribution from a git URL or local directory",
+   "usage": "profile install"
+  },
+  "profile list": {
+   "confirmation": "Run `hermes profile list`?",
+   "mutating": false,
+   "short": "List all profiles",
+   "summary": "List all profiles",
+   "usage": "profile list"
+  },
+  "profile rename": {
+   "confirmation": "Run `hermes profile rename`?",
+   "mutating": true,
+   "short": "Rename a profile ('default': sets a display name; id unchanged)",
+   "summary": "Rename a profile ('default': sets a display name; id unchanged)",
+   "usage": "profile rename"
+  },
+  "profile show": {
+   "confirmation": "Run `hermes profile show`?",
+   "mutating": false,
+   "short": "Show profile details",
+   "summary": "Show profile details",
+   "usage": "profile show"
+  },
+  "profile update": {
+   "confirmation": "Run `hermes profile update`?",
+   "mutating": true,
+   "short": "Re-pull a distribution and apply updates (user data preserved)",
+   "summary": "Re-pull a distribution and apply updates (user data preserved)",
+   "usage": "profile update"
+  },
+  "profile use": {
+   "confirmation": "Run `hermes profile use`?",
+   "mutating": true,
+   "short": "Set sticky default profile",
+   "summary": "Set sticky default profile",
+   "usage": "profile use"
+  },
+  "project add-folder": {
+   "confirmation": "Run `hermes project add-folder`?",
+   "mutating": true,
+   "short": "Add a folder to a project",
+   "summary": "Add a folder to a project",
+   "usage": "project add-folder"
+  },
+  "project archive": {
+   "confirmation": "Run `hermes project archive`?",
+   "mutating": true,
+   "short": "Archive a project",
+   "summary": "Archive a project",
+   "usage": "project archive"
+  },
+  "project bind-board": {
+   "confirmation": "Run `hermes project bind-board`?",
+   "mutating": true,
+   "short": "Bind a kanban board to a project",
+   "summary": "Bind a kanban board to a project",
+   "usage": "project bind-board"
+  },
+  "project create": {
+   "confirmation": "Run `hermes project create`?",
+   "mutating": true,
+   "short": "Create a new project",
+   "summary": "Create a new project",
+   "usage": "project create"
+  },
+  "project list": {
+   "confirmation": "Run `hermes project list`?",
+   "mutating": false,
+   "short": "List projects",
+   "summary": "List projects",
+   "usage": "project list"
+  },
+  "project remove-folder": {
+   "confirmation": "Run `hermes project remove-folder`?",
+   "mutating": true,
+   "short": "Remove a folder from a project",
+   "summary": "Remove a folder from a project",
+   "usage": "project remove-folder"
+  },
+  "project rename": {
+   "confirmation": "Run `hermes project rename`?",
+   "mutating": true,
+   "short": "Rename a project",
+   "summary": "Rename a project",
+   "usage": "project rename"
+  },
+  "project restore": {
+   "confirmation": "Run `hermes project restore`?",
+   "mutating": true,
+   "short": "Restore an archived project",
+   "summary": "Restore an archived project",
+   "usage": "project restore"
+  },
+  "project set-primary": {
+   "confirmation": "Run `hermes project set-primary`?",
+   "mutating": true,
+   "short": "Set the primary folder",
+   "summary": "Set the primary folder",
+   "usage": "project set-primary"
+  },
+  "project show": {
+   "confirmation": "Run `hermes project show`?",
+   "mutating": false,
+   "short": "Show a project's details",
+   "summary": "Show a project's details",
+   "usage": "project show"
+  },
+  "project use": {
+   "confirmation": "Run `hermes project use`?",
+   "mutating": true,
+   "short": "Set the active project",
+   "summary": "Set the active project",
+   "usage": "project use"
+  },
+  "prompt-size": {
+   "confirmation": "Run `hermes prompt-size`?",
+   "mutating": false,
+   "short": "Show a byte breakdown of the system prompt + tool schemas",
+   "summary": "Show a byte breakdown of the system prompt + tool schemas",
+   "usage": "prompt-size"
+  },
+  "security audit": {
+   "confirmation": "Run `hermes security audit`?",
+   "mutating": false,
+   "short": "Run a one-shot supply-chain audit",
+   "summary": "Run a one-shot supply-chain audit",
+   "usage": "security audit"
+  },
+  "send": {
+   "confirmation": "Send this message?",
+   "mutating": true,
+   "short": "Send a message to a configured platform.",
+   "summary": "Send a message to a configured platform.",
+   "usage": "send --to <target> <message>"
+  },
+  "sessions export": {
+   "confirmation": "Export session data?",
+   "mutating": true,
+   "short": "Export sessions to JSONL.",
+   "summary": "Export sessions to JSONL.",
+   "usage": "sessions export <output> [--source SOURCE] [--session-id ID]"
+  },
+  "sessions list": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "List recent sessions.",
+   "summary": "List recent sessions.",
+   "usage": "sessions list [--limit N]"
+  },
+  "sessions optimize": {
+   "confirmation": "Optimize the session database?",
+   "mutating": true,
+   "short": "Optimize the session store.",
+   "summary": "Optimize the session store.",
+   "usage": "sessions optimize [--force]"
+  },
+  "sessions rename": {
+   "confirmation": "Rename this session?",
+   "mutating": true,
+   "short": "Rename a session.",
+   "summary": "Rename a session.",
+   "usage": "sessions rename <session> <title>"
+  },
+  "sessions repair": {
+   "confirmation": "Repair the session database?",
+   "mutating": true,
+   "short": "Repair a malformed session database schema.",
+   "summary": "Repair a malformed session database schema.",
+   "usage": "sessions repair [--check-only] [--no-backup]"
+  },
+  "sessions stats": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show session store statistics.",
+   "summary": "Show session store statistics.",
+   "usage": "sessions stats"
+  },
+  "skills audit": {
+   "confirmation": "Run `hermes skills audit`?",
+   "mutating": true,
+   "short": "Re-scan installed hub skills",
+   "summary": "Re-scan installed hub skills",
+   "usage": "skills audit"
+  },
+  "skills browse": {
+   "confirmation": "Run `hermes skills browse`?",
+   "mutating": false,
+   "short": "Browse all available skills (paginated)",
+   "summary": "Browse all available skills (paginated)",
+   "usage": "skills browse"
+  },
+  "skills check": {
+   "confirmation": "Run `hermes skills check`?",
+   "mutating": false,
+   "short": "Check installed hub skills for updates",
+   "summary": "Check installed hub skills for updates",
+   "usage": "skills check"
+  },
+  "skills diff": {
+   "confirmation": "Run `hermes skills diff`?",
+   "mutating": false,
+   "short": "Show how your copy of a bundled skill differs from the stock version",
+   "summary": "Show how your copy of a bundled skill differs from the stock version",
+   "usage": "skills diff"
+  },
+  "skills inspect": {
+   "confirmation": "Run `hermes skills inspect`?",
+   "mutating": false,
+   "short": "Preview a skill without installing",
+   "summary": "Preview a skill without installing",
+   "usage": "skills inspect"
+  },
+  "skills install": {
+   "confirmation": "Run `hermes skills install`?",
+   "mutating": true,
+   "short": "Install a skill",
+   "summary": "Install a skill",
+   "usage": "skills install"
+  },
+  "skills list": {
+   "confirmation": "Run `hermes skills list`?",
+   "mutating": false,
+   "short": "List installed skills",
+   "summary": "List installed skills",
+   "usage": "skills list"
+  },
+  "skills list-modified": {
+   "confirmation": "Run `hermes skills list-modified`?",
+   "mutating": false,
+   "short": "List bundled skills you've edited (which `hermes update` keeps)",
+   "summary": "List bundled skills you've edited (which `hermes update` keeps)",
+   "usage": "skills list-modified"
+  },
+  "skills opt-in": {
+   "confirmation": "Run `hermes skills opt-in`?",
+   "mutating": true,
+   "short": "Re-enable bundled-skill seeding (undo opt-out)",
+   "summary": "Re-enable bundled-skill seeding (undo opt-out)",
+   "usage": "skills opt-in"
+  },
+  "skills opt-out": {
+   "confirmation": "Run `hermes skills opt-out`?",
+   "mutating": true,
+   "short": "Stop bundled skills from being seeded into this profile",
+   "summary": "Stop bundled skills from being seeded into this profile",
+   "usage": "skills opt-out"
+  },
+  "skills repair-official": {
+   "confirmation": "Run `hermes skills repair-official`?",
+   "mutating": true,
+   "short": "Backfill or restore official optional skills from repo source",
+   "summary": "Backfill or restore official optional skills from repo source",
+   "usage": "skills repair-official"
+  },
+  "skills reset": {
+   "confirmation": "Run `hermes skills reset`?",
+   "mutating": true,
+   "short": "Reset a bundled skill — clears 'user-modified' tracking so updates work a...",
+   "summary": "Reset a bundled skill — clears 'user-modified' tracking so updates work again",
+   "usage": "skills reset"
+  },
+  "skills search": {
+   "confirmation": "Run `hermes skills search`?",
+   "mutating": false,
+   "short": "Search skill registries",
+   "summary": "Search skill registries",
+   "usage": "skills search"
+  },
+  "skills snapshot export": {
+   "confirmation": "Run `hermes skills snapshot export`?",
+   "mutating": true,
+   "short": "Export installed skills to a file",
+   "summary": "Export installed skills to a file",
+   "usage": "skills snapshot export"
+  },
+  "skills snapshot import": {
+   "confirmation": "Run `hermes skills snapshot import`?",
+   "mutating": true,
+   "short": "Import and install skills from a file",
+   "summary": "Import and install skills from a file",
+   "usage": "skills snapshot import"
+  },
+  "skills tap add": {
+   "confirmation": "Run `hermes skills tap add`?",
+   "mutating": true,
+   "short": "Add a GitHub repo as skill source",
+   "summary": "Add a GitHub repo as skill source",
+   "usage": "skills tap add"
+  },
+  "skills tap list": {
+   "confirmation": "Run `hermes skills tap list`?",
+   "mutating": false,
+   "short": "List configured taps",
+   "summary": "List configured taps",
+   "usage": "skills tap list"
+  },
+  "skills tap remove": {
+   "confirmation": "Run `hermes skills tap remove`?",
+   "mutating": true,
+   "short": "Remove a tap",
+   "summary": "Remove a tap",
+   "usage": "skills tap remove"
+  },
+  "skills uninstall": {
+   "confirmation": "Run `hermes skills uninstall`?",
+   "mutating": true,
+   "short": "Remove a hub-installed skill",
+   "summary": "Remove a hub-installed skill",
+   "usage": "skills uninstall"
+  },
+  "skills update": {
+   "confirmation": "Run `hermes skills update`?",
+   "mutating": true,
+   "short": "Update installed hub skills",
+   "summary": "Update installed hub skills",
+   "usage": "skills update"
+  },
+  "slack manifest": {
+   "confirmation": "Run `hermes slack manifest`?",
+   "mutating": false,
+   "short": "Print or write a Slack app manifest with every gateway command registered...",
+   "summary": "Print or write a Slack app manifest with every gateway command registered as a native slash (/btw, /stop, /model, ...)",
+   "usage": "slack manifest"
+  },
+  "status": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show Hermes component status.",
+   "summary": "Show Hermes component status.",
+   "usage": "status"
+  },
+  "tools disable": {
+   "confirmation": "Run `hermes tools disable`?",
+   "mutating": true,
+   "short": "Disable toolsets or MCP tools",
+   "summary": "Disable toolsets or MCP tools",
+   "usage": "tools disable"
+  },
+  "tools enable": {
+   "confirmation": "Run `hermes tools enable`?",
+   "mutating": true,
+   "short": "Enable toolsets or MCP tools",
+   "summary": "Enable toolsets or MCP tools",
+   "usage": "tools enable"
+  },
+  "tools list": {
+   "confirmation": "Run `hermes tools list`?",
+   "mutating": false,
+   "short": "Show all tools and their enabled/disabled status",
+   "summary": "Show all tools and their enabled/disabled status",
+   "usage": "tools list"
+  },
+  "tools post-setup": {
+   "confirmation": "Run `hermes tools post-setup`?",
+   "mutating": true,
+   "short": "Run a provider's post-setup install hook (npm/pip/binary)",
+   "summary": "Run a provider's post-setup install hook (npm/pip/binary)",
+   "usage": "tools post-setup"
+  },
+  "version": {
+   "confirmation": "",
+   "mutating": false,
+   "short": "Show Hermes version information.",
+   "summary": "Show Hermes version information.",
+   "usage": "version"
+  },
+  "webhook list": {
+   "confirmation": "Run `hermes webhook list`?",
+   "mutating": false,
+   "short": "List all dynamic subscriptions",
+   "summary": "List all dynamic subscriptions",
+   "usage": "webhook list"
+  },
+  "webhook remove": {
+   "confirmation": "Run `hermes webhook remove`?",
+   "mutating": true,
+   "short": "Remove a subscription",
+   "summary": "Remove a subscription",
+   "usage": "webhook remove"
+  },
+  "webhook subscribe": {
+   "confirmation": "Run `hermes webhook subscribe`?",
+   "mutating": true,
+   "short": "Create a webhook subscription",
+   "summary": "Create a webhook subscription",
+   "usage": "webhook subscribe"
+  },
+  "webhook test": {
+   "confirmation": "Run `hermes webhook test`?",
+   "mutating": false,
+   "short": "Send a test POST to a webhook route",
+   "summary": "Send a test POST to a webhook route",
+   "usage": "webhook test"
+  }
+ },
+ "pairs": {
+  "config edit": "`config edit` opens an editor and is not available in Hermes Console.",
+  "kanban daemon": "`kanban daemon` starts a service and is not available in Hermes Console.",
+  "kanban decompose": "`kanban decompose` starts agent work and is not available in Hermes Console.",
+  "kanban dispatcher": "`kanban dispatcher` starts a worker and is not available in Hermes Console.",
+  "kanban gc": "`kanban gc` is not available in Hermes Console.",
+  "kanban specify": "`kanban specify` starts agent work and is not available in Hermes Console.",
+  "kanban swarm": "`kanban swarm` starts agent work and is not available in Hermes Console.",
+  "kanban tail": "`kanban tail` streams output and is not available in Hermes Console.",
+  "kanban watch": "`kanban watch` streams output and is not available in Hermes Console.",
+  "portal login": "`portal login` is interactive and is not available in Hermes Console.",
+  "portal open": "`portal open` opens a browser and is not available in Hermes Console.",
+  "profile alias": "`profile alias` creates shell wrappers and is not available in Hermes Console.",
+  "sessions delete": "`sessions delete` and `sessions prune` are not available in Hermes Console.",
+  "sessions prune": "`sessions delete` and `sessions prune` are not available in Hermes Console.",
+  "skills config": "`skills config` is interactive and is not available in Hermes Console.",
+  "skills publish": "`skills publish` is not available in Hermes Console."
+ }
+}

@@ -1,12 +1,16 @@
 package cli
 
 import (
+	"context"
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/cron"
+	"github.com/syntrofic/hermes-agent-go/internal/gatewayattach"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 )
 
@@ -26,6 +30,20 @@ func init() {
 func cronStore() *cron.Store {
 	s := cron.NewStore(home.Dir())
 	s.Location = time.Local
+	tz := strings.TrimSpace(os.Getenv("HERMES_TIMEZONE"))
+	if tz == "" {
+		if cfg, err := config.LoadUser(home.ConfigPath()); err == nil {
+			tz, _ = cfg.M["timezone"].(string)
+		}
+	}
+	if tz == "" {
+		tz = strings.TrimSpace(os.Getenv("TZ"))
+	}
+	if tz != "" {
+		if zone, err := time.LoadLocation(tz); err == nil {
+			s.Location = zone
+		}
+	}
 	return s
 }
 
@@ -62,6 +80,12 @@ func cmdCronCreate(c *Ctx) int {
 		MonitorScript: strArg(c, "monitor_script"),
 		MonitorURL:    strArg(c, "monitor_url"),
 	}
+	if skill := strings.TrimSpace(strArg(c, "skill")); skill != "" {
+		opts.Skills = append([]string{skill}, opts.Skills...)
+	}
+	if flag, ok := c.Args["catch_up"].(bool); ok {
+		opts.CatchUp = &flag
+	}
 	if v, ok := intPtrArg(c, "grace_minutes"); ok {
 		opts.GraceMinutes = v
 	}
@@ -87,11 +111,26 @@ func cmdCronRemove(c *Ctx) int {
 }
 
 func cmdCronResume(c *Ctx) int {
-	if strArg(c, "run_at") != "" || boolArg(c, "run_now") {
-		fmt.Fprintln(c.Stderr, "hermes cron resume --at/--run-now: not implemented yet in hermes-agent-go (see PARITY.md)")
-		return 70
-	}
 	ref := strArg(c, "job_id")
+	at, now := strArg(c, "run_at"), boolArg(c, "run_now")
+	if at != "" && now {
+		fmt.Fprintln(c.Stdout, config.Color("Use exactly one of --at or --run-now.", config.ColorRed))
+		return 1
+	}
+	if at != "" || now {
+		job, err := cronStore().RearmOneshot(ref, at)
+		if err != nil {
+			fmt.Fprintln(c.Stdout, config.Color("Failed to re-arm job: "+err.Error(), config.ColorRed))
+			return 1
+		}
+		if job == nil {
+			fmt.Fprintln(c.Stdout, config.Color("Job not found: "+ref, config.ColorRed))
+			return 1
+		}
+		fmt.Fprintln(c.Stdout, config.Color(fmt.Sprintf("Re-armed job: %s (%s)", job.Name, ref), config.ColorGreen))
+		fmt.Fprintf(c.Stdout, "  Next run: %s\n", cron.JobNextRun(*job))
+		return 0
+	}
 	job, err := cronStore().Resume(ref)
 	if err != nil {
 		fmt.Fprint(c.Stdout, cron.FormatActionError("resume", err))
@@ -103,12 +142,28 @@ func cmdCronResume(c *Ctx) int {
 
 func cmdCronTick(c *Ctx) int {
 	s := cronStore()
-	rep, err := s.Tick(time.Now().In(s.Location))
+	err := s.HeadlessTick(context.Background(), func() string {
+		if strings.TrimSpace(os.Getenv("HERMES_TUI_GATEWAY_URL")) != "" {
+			return ""
+		}
+		d, err := gatewayattach.DiscoverEndpoint(s.Home, 5*time.Second)
+		if err == nil && d.State == gatewayattach.StateReady {
+			return ""
+		}
+		if d.State == gatewayattach.StateAbsent || d.State == "" {
+			return cron.GatewayDownHint
+		}
+		reason := string(d.State)
+		if d.ReasonCode != "" {
+			reason += " (" + d.ReasonCode + ")"
+		}
+		return "the gateway is " + reason + ", so agent jobs cannot fire; they run at the next tick once it is ready. Check it with `hermes gateway status`."
+	}, nil)
 	if err != nil {
-		fmt.Fprintf(c.Stderr, "Error: %v\n", err)
+		fmt.Fprintln(c.Stdout, config.Color("✗ Cron tick failed: "+err.Error(), config.ColorRed))
+		fmt.Fprintln(c.Stdout, "  Check `hermes cron status` and the gateway log for details.")
 		return 1
 	}
-	fmt.Fprint(c.Stdout, cron.FormatTick(rep))
 	return 0
 }
 

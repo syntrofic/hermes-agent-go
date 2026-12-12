@@ -101,7 +101,7 @@ func TestToolDescribeAndSkillsList(t *testing.T) {
 		t.Fatalf("describe %s", got)
 	}
 	got = SkillsList(nil)
-	if !strings.Contains(got, "## Skills") {
+	if !strings.Contains(got, `"skills": []`) || !strings.Contains(got, "No skills found in skills/ directory.") {
 		t.Fatalf("skills %s", got)
 	}
 }

@@ -1,32 +1,25 @@
 package cli
 
 import (
-	"strings"
+	"os"
 	"testing"
 )
 
-func TestSetupLoginModelSkillsCheckStayExit70(t *testing.T) {
+func TestSetupLoginLogoutDoctorMatchOfficial(t *testing.T) {
+	isolateAuthTestEnvironment(t)
+	t.Setenv("HERMES_MANAGED", "")
+	t.Setenv("HERMES_SHARED_AUTH_DIR", t.TempDir())
+	replayOracleHomeSuite(t, "setup_login_doctor.json")
+}
+
+func TestModelNonTTYOfficial(t *testing.T) {
 	oneshotHome(t)
-	for _, args := range [][]string{
-		{"setup"},
-		{"login"},
-		{"logout"},
-		{"model"},
-	} {
-		code, so, se := run(args...)
-		if code == 70 {
-			if so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-				t.Fatalf("%v exit70 bad stderr=%q stdout=%q", args, se, so)
-			}
-			continue
-		}
-		if code == 2 && (strings.Contains(se, "unrecognized arguments") ||
-			strings.Contains(se, "the following arguments are required") ||
-			strings.Contains(se, "invalid choice") ||
-			strings.Contains(se, "usage:") ||
-			strings.Contains(se, "error:")) {
-			continue
-		}
-		t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
+	want, err := os.ReadFile("testdata/oracle/acp_setup/setup-nontty.stderr")
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, out, stderr := runWithStdin("", "model")
+	if code != 1 || out != "" || stderr != string(want) {
+		t.Fatalf("model exit %d stdout=%q stderr=%q", code, out, stderr)
 	}
 }

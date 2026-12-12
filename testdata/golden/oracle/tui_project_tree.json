@@ -1,0 +1,873 @@
+[
+ {
+  "sessions_sql": [
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess1','cli','Chat 0','<TMP>/w/code/app','main',100,200,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess1','user','Request 0',300)",
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess2','cli','Chat 1','<TMP>/w/code/app/src','feat',101,201,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess2','user','Request 1',301)",
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess3','cli','Chat 2','<TMP>/w/docs','',102,202,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess3','user','Request 2',302)",
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess4','cli','Chat 3',NULL,'',103,203,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess4','user','Request 3',303)",
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess5','cron','Chat 4','<TMP>/w/excluded','',104,204,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess5','user','Request 4',304)",
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess6','cli','Chat 5','<TMP>/w/code/app','main',105,205,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess6','user','Request 5',305)",
+   "INSERT INTO sessions(id,source,title,cwd,git_branch,started_at,last_activity_at,message_count,model) VALUES('sess7','telegram','Chat 6','<TMP>/w/code/app','',106,206,1,'demo')",
+   "INSERT INTO messages(session_id,role,content,timestamp) VALUES('sess7','user','Request 6',306)"
+  ],
+  "name": "sidebar",
+  "files": {},
+  "sql": {},
+  "setup": [
+   "mkdir -p \"<TMP>/w/code/app/src\" \"<TMP>/w/docs\"; git init -q -b main \"<TMP>/w/code/app\""
+  ],
+  "env": {},
+  "scrub": [
+   "p_[0-9a-f]{8}"
+  ],
+  "scrub_map": [
+   [
+    "[1-9][0-9]{9}",
+    "1000000000"
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "projects.tree",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "projects": [
+       {
+        "id": "__no_project__",
+        "label": "Home",
+        "path": null,
+        "color": null,
+        "icon": null,
+        "isAuto": false,
+        "isNoProject": true,
+        "sessionCount": 1,
+        "lastActive": 303.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "__no_project__",
+          "label": "Home",
+          "path": null,
+          "groups": [
+           {
+            "id": "__no_project__",
+            "label": "Home",
+            "path": null,
+            "isMain": false,
+            "isKanban": false,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 1
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess4",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 3",
+          "preview": "Request 3",
+          "started_at": 103.0,
+          "ended_at": null,
+          "last_active": 303.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": null,
+          "git_branch": "",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess4"
+        ]
+       },
+       {
+        "id": "<TMP>/w/code/app",
+        "label": "app",
+        "path": "<TMP>/w/code/app",
+        "color": null,
+        "icon": null,
+        "isAuto": true,
+        "isNoProject": false,
+        "sessionCount": 3,
+        "lastActive": 305.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "<TMP>/w/code/app",
+          "label": "app",
+          "path": "<TMP>/w/code/app",
+          "groups": [
+           {
+            "id": "<TMP>/w/code/app::branch::main",
+            "label": "main",
+            "path": "<TMP>/w/code/app",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": true,
+            "sessions": []
+           },
+           {
+            "id": "<TMP>/w/code/app::branch::feat",
+            "label": "feat",
+            "path": "<TMP>/w/code/app",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": true,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 3
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess6",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 5",
+          "preview": "Request 5",
+          "started_at": 105.0,
+          "ended_at": null,
+          "last_active": 305.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/code/app",
+          "git_branch": "main",
+          "git_repo_root": null,
+          "profile": "default"
+         },
+         {
+          "id": "sess2",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 1",
+          "preview": "Request 1",
+          "started_at": 101.0,
+          "ended_at": null,
+          "last_active": 301.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/code/app/src",
+          "git_branch": "feat",
+          "git_repo_root": null,
+          "profile": "default"
+         },
+         {
+          "id": "sess1",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 0",
+          "preview": "Request 0",
+          "started_at": 100.0,
+          "ended_at": null,
+          "last_active": 300.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/code/app",
+          "git_branch": "main",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess6",
+         "sess2",
+         "sess1"
+        ]
+       },
+       {
+        "id": "<TMP>/w/docs",
+        "label": "docs",
+        "path": "<TMP>/w/docs",
+        "color": null,
+        "icon": null,
+        "isAuto": true,
+        "isNoProject": false,
+        "sessionCount": 1,
+        "lastActive": 302.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "<TMP>/w/docs",
+          "label": "docs",
+          "path": "<TMP>/w/docs",
+          "groups": [
+           {
+            "id": "<TMP>/w/docs::branch::main",
+            "label": "docs",
+            "path": "<TMP>/w/docs",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": false,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 1
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess3",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 2",
+          "preview": "Request 2",
+          "started_at": 102.0,
+          "ended_at": null,
+          "last_active": 302.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/docs",
+          "git_branch": "",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess3"
+        ]
+       }
+      ],
+      "active_id": null,
+      "scoped_session_ids": [
+       "sess6",
+       "sess2",
+       "sess1",
+       "sess3",
+       "sess4"
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.project_sessions",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 5063,
+      "message": "project_id required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.project_sessions",
+     "params": {
+      "project_id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "project": null
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.create",
+     "params": {
+      "name": "Dev",
+      "folders": [
+       "<TMP>/w/code",
+       "<TMP>/w/empty"
+      ],
+      "use": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "project": {
+       "id": "<SCRUB>",
+       "slug": "dev",
+       "name": "Dev",
+       "description": null,
+       "icon": null,
+       "color": null,
+       "board_slug": null,
+       "primary_path": "<TMP>/w/code",
+       "archived": false,
+       "created_at": 1000000000,
+       "folders": [
+        {
+         "path": "<TMP>/w/code",
+         "label": null,
+         "is_primary": true,
+         "added_at": 1000000000
+        },
+        {
+         "path": "<TMP>/w/empty",
+         "label": null,
+         "is_primary": false,
+         "added_at": 1000000000
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.tree",
+     "params": {
+      "preview_limit": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {
+      "projects": [
+       {
+        "id": "__no_project__",
+        "label": "Home",
+        "path": null,
+        "color": null,
+        "icon": null,
+        "isAuto": false,
+        "isNoProject": true,
+        "sessionCount": 1,
+        "lastActive": 303.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "__no_project__",
+          "label": "Home",
+          "path": null,
+          "groups": [
+           {
+            "id": "__no_project__",
+            "label": "Home",
+            "path": null,
+            "isMain": false,
+            "isKanban": false,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 1
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess4",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 3",
+          "preview": "Request 3",
+          "started_at": 103.0,
+          "ended_at": null,
+          "last_active": 303.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": null,
+          "git_branch": "",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess4"
+        ]
+       },
+       {
+        "id": "<SCRUB>",
+        "label": "Dev",
+        "path": "<TMP>/w/code",
+        "color": null,
+        "icon": null,
+        "isAuto": false,
+        "isNoProject": false,
+        "sessionCount": 3,
+        "lastActive": 305.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "<TMP>/w/code/app",
+          "label": "app",
+          "path": "<TMP>/w/code/app",
+          "groups": [
+           {
+            "id": "<TMP>/w/code/app::branch::main",
+            "label": "main",
+            "path": "<TMP>/w/code/app",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": true,
+            "sessions": []
+           },
+           {
+            "id": "<TMP>/w/code/app::branch::feat",
+            "label": "feat",
+            "path": "<TMP>/w/code/app",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": true,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 3
+         },
+         {
+          "id": "<TMP>/w/code",
+          "label": "code",
+          "path": "<TMP>/w/code",
+          "groups": [],
+          "sessionCount": 0
+         },
+         {
+          "id": "<TMP>/w/empty",
+          "label": "empty",
+          "path": "<TMP>/w/empty",
+          "groups": [],
+          "sessionCount": 0
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess6",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 5",
+          "preview": "Request 5",
+          "started_at": 105.0,
+          "ended_at": null,
+          "last_active": 305.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/code/app",
+          "git_branch": "main",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess6",
+         "sess2",
+         "sess1"
+        ]
+       },
+       {
+        "id": "<TMP>/w/docs",
+        "label": "docs",
+        "path": "<TMP>/w/docs",
+        "color": null,
+        "icon": null,
+        "isAuto": true,
+        "isNoProject": false,
+        "sessionCount": 1,
+        "lastActive": 302.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "<TMP>/w/docs",
+          "label": "docs",
+          "path": "<TMP>/w/docs",
+          "groups": [
+           {
+            "id": "<TMP>/w/docs::branch::main",
+            "label": "docs",
+            "path": "<TMP>/w/docs",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": false,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 1
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess3",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 2",
+          "preview": "Request 2",
+          "started_at": 102.0,
+          "ended_at": null,
+          "last_active": 302.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/docs",
+          "git_branch": "",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess3"
+        ]
+       }
+      ],
+      "active_id": "<SCRUB>",
+      "scoped_session_ids": [
+       "sess6",
+       "sess2",
+       "sess1",
+       "sess3",
+       "sess4"
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.tree",
+     "params": {
+      "session_limit": 2
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "projects": [
+       {
+        "id": "__no_project__",
+        "label": "Home",
+        "path": null,
+        "color": null,
+        "icon": null,
+        "isAuto": false,
+        "isNoProject": true,
+        "sessionCount": 1,
+        "lastActive": 303.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "__no_project__",
+          "label": "Home",
+          "path": null,
+          "groups": [
+           {
+            "id": "__no_project__",
+            "label": "Home",
+            "path": null,
+            "isMain": false,
+            "isKanban": false,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 1
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess4",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 3",
+          "preview": "Request 3",
+          "started_at": 103.0,
+          "ended_at": null,
+          "last_active": 303.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": null,
+          "git_branch": "",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess4"
+        ]
+       },
+       {
+        "id": "<SCRUB>",
+        "label": "Dev",
+        "path": "<TMP>/w/code",
+        "color": null,
+        "icon": null,
+        "isAuto": false,
+        "isNoProject": false,
+        "sessionCount": 1,
+        "lastActive": 305.0,
+        "totalTokens": 0,
+        "totalCostUsd": 0.0,
+        "repos": [
+         {
+          "id": "<TMP>/w/code/app",
+          "label": "app",
+          "path": "<TMP>/w/code/app",
+          "groups": [
+           {
+            "id": "<TMP>/w/code/app::branch::main",
+            "label": "main",
+            "path": "<TMP>/w/code/app",
+            "isMain": true,
+            "isKanban": false,
+            "isGit": true,
+            "sessions": []
+           }
+          ],
+          "sessionCount": 1
+         },
+         {
+          "id": "<TMP>/w/code",
+          "label": "code",
+          "path": "<TMP>/w/code",
+          "groups": [],
+          "sessionCount": 0
+         },
+         {
+          "id": "<TMP>/w/empty",
+          "label": "empty",
+          "path": "<TMP>/w/empty",
+          "groups": [],
+          "sessionCount": 0
+         }
+        ],
+        "previewSessions": [
+         {
+          "id": "sess6",
+          "_lineage_root_id": null,
+          "_lineage_ids": null,
+          "parent_session_id": null,
+          "_reset_from": null,
+          "_branched_from": null,
+          "title": "Chat 5",
+          "preview": "Request 5",
+          "started_at": 105.0,
+          "ended_at": null,
+          "last_active": 305.0,
+          "source": "cli",
+          "archived": false,
+          "message_count": 1,
+          "tool_call_count": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "actual_cost_usd": null,
+          "estimated_cost_usd": null,
+          "model": "demo",
+          "is_active": false,
+          "cwd": "<TMP>/w/code/app",
+          "git_branch": "main",
+          "git_repo_root": null,
+          "profile": "default"
+         }
+        ],
+        "sessionIds": [
+         "sess6"
+        ]
+       }
+      ],
+      "active_id": "<SCRUB>",
+      "scoped_session_ids": [
+       "sess6",
+       "sess4"
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "projects.project_sessions",
+     "params": {
+      "project_id": "__no_project__"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "project": {
+       "id": "__no_project__",
+       "label": "Home",
+       "path": null,
+       "color": null,
+       "icon": null,
+       "isAuto": false,
+       "isNoProject": true,
+       "sessionCount": 1,
+       "lastActive": 303.0,
+       "totalTokens": 0,
+       "totalCostUsd": 0.0,
+       "repos": [
+        {
+         "id": "__no_project__",
+         "label": "Home",
+         "path": null,
+         "groups": [
+          {
+           "id": "__no_project__",
+           "label": "Home",
+           "path": null,
+           "isMain": false,
+           "isKanban": false,
+           "sessions": [
+            {
+             "id": "sess4",
+             "_lineage_root_id": null,
+             "_lineage_ids": null,
+             "parent_session_id": null,
+             "_reset_from": null,
+             "_branched_from": null,
+             "title": "Chat 3",
+             "preview": "Request 3",
+             "started_at": 103.0,
+             "ended_at": null,
+             "last_active": 303.0,
+             "source": "cli",
+             "archived": false,
+             "message_count": 1,
+             "tool_call_count": 0,
+             "input_tokens": 0,
+             "output_tokens": 0,
+             "actual_cost_usd": null,
+             "estimated_cost_usd": null,
+             "model": "demo",
+             "is_active": false,
+             "cwd": null,
+             "git_branch": "",
+             "git_repo_root": null,
+             "profile": "default"
+            }
+           ]
+          }
+         ],
+         "sessionCount": 1
+        }
+       ],
+       "previewSessions": [],
+       "sessionIds": [
+        "sess4"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

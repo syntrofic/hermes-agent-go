@@ -1,0 +1,308 @@
+[
+ {
+  "name": "registered_status",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n",
+   ".env": "DEEPSEEK_API_KEY=TESTONLY_inert_deepseek\nGOOGLE_API_KEY=TESTONLY_inert_gemini\n",
+   "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"or\": [{\"id\": \"ali01\", \"label\": \"alias\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_ali01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}], \"openrouter\": [{\"id\": \"rt01\", \"label\": \"canonical\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_rt01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "id=[0-9a-f]{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "status",
+     "openrouter"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openrouter: logged out\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "or"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openrouter: logged out\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "deepseek: logged in\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "gemini"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "gemini: logged in\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "anthropic"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "anthropic: logged out\nExternal CLI logins (Codex CLI, Claude Code) are not adopted: auth.adopt_external_logins is false. Hermes uses only its own logins; run `hermes auth add <provider>` to add one.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "openai-codex"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openai-codex: logged out (No Codex credentials stored. Run `hermes auth add openai-codex --type oauth` to authenticate.)\nExternal CLI logins (Codex CLI, Claude Code) are not adopted: auth.adopt_external_logins is false. Hermes uses only its own logins; run `hermes auth add <provider>` to add one.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "xai-oauth"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "xai-oauth: logged out (No xAI OAuth credentials stored. Select xAI Grok OAuth (SuperGrok / Premium+) in `hermes model`.)\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "nous"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "nous: logged out\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "pool_strategy",
+  "files": {
+   "config.yaml": "credential_pool_strategies:\n  test-local: least_used\n",
+   "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"test-local\": [{\"id\": \"key01\", \"label\": \"Alpha\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_key01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null, \"metadata\": \"retained\"}, {\"id\": \"key02\", \"label\": \"Beta\", \"auth_type\": \"api_key\", \"priority\": 1, \"source\": \"manual\", \"access_token\": \"TESTONLY_key02_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 401, \"last_error_reason\": \"invalid_token\", \"last_error_message\": null, \"last_error_reset_at\": null, \"failure_reason\": \"invalid_grant\"}, {\"id\": \"key03\", \"label\": \"Gamma\", \"auth_type\": \"api_key\", \"priority\": 2, \"source\": \"manual\", \"access_token\": \"TESTONLY_key03_mock_value\", \"request_count\": 0, \"last_status\": \"dead\", \"last_status_at\": 4102444800, \"last_error_code\": null, \"last_error_reason\": \"invalid_grant\", \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key04\", \"label\": \"Delta\", \"auth_type\": \"api_key\", \"priority\": 3, \"source\": \"manual\", \"access_token\": \"TESTONLY_key04_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 429, \"last_error_reason\": \"usage_limit\", \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "id=[0-9a-f]{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "priority",
+     "test-local",
+     "1",
+     "0"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Set test-local credential \"Alpha\" to priority 0 (#1 in `hermes auth list test-local`)\n",
+    "files": {},
+    "stderr": "note: test-local uses the least_used strategy; priority only orders fill_first selection.\n"
+   }
+  ]
+ },
+ {
+  "name": "dotenv",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n",
+   ".env": "OPENROUTER_API_KEY=TESTONLY_inert_openrouter\n"
+  },
+  "sql": {},
+  "scrub": [
+   "id=[0-9a-f]{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "list",
+     "openrouter"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openrouter (1 credentials):\n  #1  OPENROUTER_API_KEY   api_key <SCRUB> priority=0 env:OPENROUTER_API_KEY ←\n\n",
+    "files": {
+     ".env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY_inert_openrouter\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "openrouter"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openrouter: logged out\n",
+    "files": {
+     ".env": {
+      "text": "OPENROUTER_API_KEY=TESTONLY_inert_openrouter\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "remove",
+     "openrouter",
+     "1"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Removed openrouter credential #1 (OPENROUTER_API_KEY)\nCleared OPENROUTER_API_KEY from .env\nSuppressed env:OPENROUTER_API_KEY — it will not be re-seeded even if the variable is re-exported later.\n",
+    "files": {
+     ".env": {
+      "text": "",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "openrouter"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "",
+    "files": {
+     ".env": {
+      "text": "",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "openrouter"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "openrouter: logged out\n",
+    "files": {
+     ".env": {
+      "text": "",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

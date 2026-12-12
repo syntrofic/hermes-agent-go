@@ -2,9 +2,11 @@ package cron
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -54,10 +56,23 @@ type DefaultRunner struct {
 
 func (r DefaultRunner) Run(ctx context.Context, job Job) (RunResult, error) {
 	if script := JobScript(job); script != "" {
-		return r.runScript(ctx, job, script)
+		res, err := r.runScript(ctx, job, script)
+		if err != nil || job.NoAgent || res.ExitCode != 0 || res.Error != "" {
+			return res, err
+		}
+		job.Prompt += "\n\nScript output:\n" + res.Output
+	}
+	if job.NoAgent {
+		return RunResult{}, fmt.Errorf("%s", NoAgentNeedsScript)
+	}
+	if len(job.Skills) > 0 {
+		job.Prompt = "Use these skills: " + strings.Join(job.Skills, ", ") + "\n\n" + job.Prompt
 	}
 	if strings.TrimSpace(job.Prompt) == "" {
 		return RunResult{ExitCode: 1, Error: "job has neither prompt nor script"}, nil
+	}
+	if err := CheckGatewayLifecycle(job.Prompt, "", r.Home); err != nil {
+		return RunResult{}, err
 	}
 	if PromptRunner == nil {
 		return RunResult{ExitCode: 70, Error: "cron prompt runner not wired (agent loop)"}, nil
@@ -70,13 +85,40 @@ func (r DefaultRunner) runScript(ctx context.Context, job Job, script string) (R
 	if home == "" {
 		home = strings.TrimSpace(os.Getenv("HERMES_HOME"))
 	}
+	if err := ValidateScriptPath(home, script, true); err != nil {
+		return RunResult{}, err
+	}
+	if issue := NewStore(home).scriptIssue(script); issue != "" {
+		return RunResult{}, fmt.Errorf("%s", issue)
+	}
+	if err := CheckGatewayLifecycle(job.Prompt, script, home); err != nil {
+		return RunResult{}, err
+	}
 	abs := filepath.Join(home, "scripts", filepath.FromSlash(script))
+	interpreter := "python3"
+	if ext := strings.ToLower(filepath.Ext(script)); ext == ".sh" || ext == ".bash" {
+		interpreter = "/bin/bash"
+	} else if raw := job.Extra["interpreter"]; len(raw) > 0 {
+		var path string
+		if json.Unmarshal(raw, &path) == nil && path != "" {
+			interpreter = expandUser(path)
+		}
+	}
 	envMap := proc.BuildSubprocessEnv(nil, proc.BuildOptions{})
 	cmd := proc.Cmd{
-		Argv: []string{"/bin/bash", abs},
+		Argv: []string{interpreter, abs},
 		Dir:  JobWorkdir(job),
 		Env:  proc.EnvList(envMap),
 	}
+	timeout, err := strconv.Atoi(strings.TrimSpace(os.Getenv("HERMES_CRON_SCRIPT_TIMEOUT")))
+	if err != nil || timeout <= 0 {
+		timeout = readSettings(home).ScriptTimeout
+	}
+	if timeout <= 0 || timeout > int((1<<63-1)/time.Second) {
+		timeout = 3600
+	}
+	ctx, cancel := context.WithTimeout(ctx, time.Duration(timeout)*time.Second)
+	defer cancel()
 	res := proc.Run(ctx, cmd)
 	out := string(res.Stdout)
 	if len(res.Stderr) > 0 {
@@ -86,7 +128,7 @@ func (r DefaultRunner) runScript(ctx context.Context, job Job, script string) (R
 		out += string(res.Stderr)
 	}
 	rr := RunResult{Output: out, ExitCode: res.ExitCode}
-	if res.Err != nil && res.ExitCode == 0 {
+	if res.Err != nil {
 		rr.Error = res.Err.Error()
 		rr.ExitCode = 1
 	} else if res.ExitCode != 0 {

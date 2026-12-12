@@ -39,7 +39,9 @@ func NormalizeBundlePath(v any, field string, allowNested bool) (string, error) 
 }
 
 // ValidateSkillName is official _validate_skill_name.
-func ValidateSkillName(name string) (string, error) { return NormalizeBundlePath(name, "skill name", false) }
+func ValidateSkillName(name string) (string, error) {
+	return NormalizeBundlePath(name, "skill name", false)
+}
 
 // NormalizeLockInstallPath is official _normalize_lock_install_path.
 func NormalizeLockInstallPath(installPath any, skillName string) (string, error) {
@@ -64,11 +66,14 @@ func isSymlink(p string) bool {
 
 // ResolveLockInstallPath is official _resolve_lock_install_path.
 func ResolveLockInstallPath(installPath any, skillName string) (string, error) {
+	return defaultHub().ResolveLockInstallPath(installPath, skillName)
+}
+func (h ProfileHub) ResolveLockInstallPath(installPath any, skillName string) (string, error) {
 	norm, err := NormalizeLockInstallPath(installPath, skillName)
 	if err != nil {
 		return "", err
 	}
-	target := SkillsDir()
+	target := h.Skills
 	root := PyResolve(target)
 	for _, part := range strings.Split(norm, "/") {
 		target = filepath.Join(target, part)

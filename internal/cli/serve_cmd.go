@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/syntrofic/hermes-agent-go/internal/gateway"
+	"github.com/syntrofic/hermes-agent-go/internal/gatewayattach"
 	"github.com/syntrofic/hermes-agent-go/internal/server"
 )
 
@@ -53,11 +54,7 @@ func cmdServeOrDashboard(c *Ctx, name string) int {
 	if stop {
 		return cmdServeStop(c)
 	}
-	if name == "dashboard" {
-		// SPA / web UI start is leftover; headless serve is the P10b path.
-		return notImplemented(c, name)
-	}
-	return cmdServeStart(c)
+	return cmdServeStart(c, name)
 }
 
 func cmdServeStatus(c *Ctx) int {
@@ -102,7 +99,7 @@ func cmdServeStop(c *Ctx) int {
 	return 0
 }
 
-func cmdServeStart(c *Ctx) int {
+func cmdServeStart(c *Ctx, name string) int {
 	host := strArg(c, "host")
 	if host == "" {
 		host = "127.0.0.1"
@@ -119,19 +116,24 @@ func cmdServeStart(c *Ctx) int {
 	}
 	port := intArg(c, "port", 9119)
 	opts := server.Options{
-		Host:      host,
-		Port:      port,
-		Role:      "serve",
-		ServesSpa: false,
+		GatewayPlan:     dashboardGatewayPlan,
+		ForwardCronFire: gatewayattach.ForwardCronFire,
+		ProfileActions:  profileActions(),
+		MutateSession:   dashboardSessionEdit,
+		RunConsole:      consoleProcess,
+		Host:            host,
+		Port:            port,
+		Role:            name, InitialProfile: strArg(c, "open_profile"),
+		ServesSpa: name == "dashboard",
 		Interrupt: mergeInterrupt(),
 	}
 	srv, err := server.Listen(opts)
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "hermes serve:", err)
+		fmt.Fprintln(c.Stderr, "hermes "+name+":", err)
 		return 1
 	}
 	actual := srv.Port()
-	argv := "hermes serve"
+	argv := "hermes " + name
 	if host != "127.0.0.1" {
 		argv += " --host " + host
 	}
@@ -139,22 +141,25 @@ func cmdServeStart(c *Ctx) int {
 		argv += fmt.Sprintf(" --port %d", port)
 	}
 	if err := server.WriteRecord(server.Record{
-		PID: os.Getpid(), Host: host, Port: actual, Mode: "serve", Argv: argv,
+		PID: os.Getpid(), Host: host, Port: actual, Mode: name, Argv: argv,
 	}); err != nil {
 		_ = srv.Close()
-		fmt.Fprintln(c.Stderr, "hermes serve:", err)
+		fmt.Fprintln(c.Stderr, "hermes "+name+":", err)
 		return 1
 	}
 	_ = server.WriteDesktopReadyFile(actual)
-	if err := server.WriteReadySentinels(c.Stdout, host, actual, true); err != nil {
+	if err := server.WriteReadySentinels(c.Stdout, host, actual, name == "serve"); err != nil {
 		_ = srv.Close()
 		server.RemoveRecord()
 		return 1
 	}
+	if name == "dashboard" && !boolArg(c, "no_open") {
+		openBrowser("http://" + net.JoinHostPort(host, fmt.Sprint(actual)) + "/")
+	}
 	err = srv.Wait()
 	server.RemoveRecord()
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "hermes serve:", err)
+		fmt.Fprintln(c.Stderr, "hermes "+name+":", err)
 		return 1
 	}
 	return 0
@@ -164,12 +169,13 @@ func mergeInterrupt() <-chan struct{} {
 	serveStopMu.Lock()
 	serveStopOnce.Do(func() { serveStopCh = make(chan struct{}) })
 	ch := serveStopCh
+	interrupt := serveInterrupt
 	serveStopMu.Unlock()
 	out := make(chan struct{})
 	go func() {
 		select {
 		case <-ch:
-		case <-serveInterrupt:
+		case <-interrupt:
 		}
 		close(out)
 	}()
@@ -212,12 +218,4 @@ func loopbackHealthOK(host string, port int) bool {
 	}
 	defer resp.Body.Close()
 	return resp.StatusCode == http.StatusOK
-}
-
-func cmdDashboardPassword(c *Ctx) int {
-	return notImplemented(c, "dashboard password")
-}
-
-func cmdDashboardRegister(c *Ctx) int {
-	return notImplemented(c, "dashboard register")
 }

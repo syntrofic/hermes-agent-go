@@ -4,10 +4,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
+	"sync"
+	"unicode/utf8"
 
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"gopkg.in/yaml.v3"
@@ -56,7 +59,7 @@ func validateSkillName(name string) string {
 	if name == "" {
 		return "Skill name is required."
 	}
-	if len(name) > maxSkillNameLength {
+	if utf8.RuneCountInString(name) > maxSkillNameLength {
 		return "Skill name exceeds " + commaInt(maxSkillNameLength) + " characters."
 	}
 	if !validSkillNameRE.MatchString(name) {
@@ -74,7 +77,7 @@ func validateSkillCategory(category string) string {
 	if strings.Contains(category, "/") || strings.Contains(category, `\`) {
 		return invalid
 	}
-	if len(category) > maxSkillNameLength {
+	if utf8.RuneCountInString(category) > maxSkillNameLength {
 		return "Category exceeds " + commaInt(maxSkillNameLength) + " characters."
 	}
 	if !validSkillNameRE.MatchString(category) {
@@ -141,7 +144,7 @@ func validateFrontmatter(content string) string {
 		}
 	}
 	desc := fmt.Sprint(m["description"])
-	if len(desc) > maxSkillDescriptionChars {
+	if utf8.RuneCountInString(desc) > maxSkillDescriptionChars {
 		return "Description exceeds " + commaInt(maxSkillDescriptionChars) + " characters."
 	}
 	body := rest[loc[1]:]
@@ -168,16 +171,28 @@ func descriptionOf(content string) string {
 	return strings.Trim(strings.TrimSpace(fmt.Sprint(parsed["description"])), `'"`)
 }
 
-func descriptionBudgetError(content, before string, hasBefore bool) string {
+func skillDescriptionLimit(env Env) int {
+	limit := skills.LoadOptsFromConfig(scanOptsFromEnv(env)).DescLimit
+	if limit < skillIndexDescLimit {
+		return skillIndexDescLimit
+	}
+	if limit > 1024 {
+		return 1024
+	}
+	return limit
+}
+
+func descriptionBudgetError(content, before string, hasBefore bool, env Env) string {
+	limit := skillDescriptionLimit(env)
 	desc := descriptionOf(content)
-	if len(desc) <= skillIndexDescLimit {
+	if utf8.RuneCountInString(desc) <= limit {
 		return ""
 	}
 	if hasBefore && desc == descriptionOf(before) {
 		return ""
 	}
-	return "Description is " + commaInt(len(desc)) + " chars; a skill description must fit the " +
-		commaInt(skillIndexDescLimit) + "-char skill index (one sentence, trigger first, ends with a " +
+	return "Description is " + commaInt(utf8.RuneCountInString(desc)) + " chars; a skill description must fit the " +
+		commaInt(limit) + "-char skill index (one sentence, trigger first, ends with a " +
 		"period, without repeating the category name). The index clips anything longer. " +
 		"Move detail into the skill body."
 }
@@ -236,6 +251,9 @@ func findSkill(env Env, name string) *skillLoc {
 	for _, r := range roots {
 		for _, md := range skills.IterSkillIndexFiles(r.Dir) {
 			parent := filepath.Dir(md)
+			if validateWithinDir(md, r.Dir) != "" {
+				continue
+			}
 			if filepath.Base(parent) == name {
 				if validateWithinDir(parent, r.Dir) != "" {
 					continue
@@ -335,12 +353,22 @@ func opShapeError(action string, args map[string]any) string {
 	return ""
 }
 
+// Keep validation, snapshots and rollback atomic with respect to calls from
+// other subagents in this process, including aliases for the same skill.
+var skillMutation sync.Mutex
+
 // SkillManage mutates skills under official writable roots: local $HERMES_HOME/skills
 // or skills.create_dir for creates, and local/create_dir/external_dirs for edits.
 // Trusted project skills are not writable through this tool (official find omits them).
-// Plugin/hub install sources stay not-implemented.
+// Qualified plugin names are read-only and never enter the mutation registry.
 func SkillManage(args map[string]any, env Env) string {
-	if ops, ok := asOpList(args["operations"]); ok && args["operations"] != nil {
+	skillMutation.Lock()
+	defer skillMutation.Unlock()
+	if args["operations"] != nil {
+		ops, ok := asOpList(args["operations"])
+		if !ok {
+			return skillShapeErr("operations must be a non-empty array.")
+		}
 		return skillManageBatch(ops, argString(args, "name", ""), env)
 	}
 	action := strings.TrimSpace(argString(args, "action", ""))
@@ -357,6 +385,17 @@ func skillManageBatch(ops []map[string]any, defaultName string, env Env) string 
 	if len(ops) > skillBatchMaxOps {
 		return skillShapeErr("operations is capped at " + commaInt(skillBatchMaxOps) + " ops per call.")
 	}
+	prepared := make([]map[string]any, len(ops))
+	for i, op := range ops {
+		if op == nil {
+			return skillShapeErr("operations[" + commaInt(i) + "] needs an 'action'.")
+		}
+		prepared[i] = maps.Clone(op)
+		if argString(op, "name", "") == "" {
+			prepared[i]["name"] = defaultName
+		}
+	}
+	ops = prepared
 	hasDelete := false
 	for _, op := range ops {
 		if strings.TrimSpace(argString(op, "action", "")) == "delete" {
@@ -405,93 +444,67 @@ func skillManageBatch(ops []map[string]any, defaultName string, env Env) string 
 			}
 		}
 	}
+	touchedFiles := map[[2]string]bool{}
+	for i, op := range ops {
+		act, nm := argString(op, "action", ""), names[i]
+		full := act == "patch" && argString(op, "content", "") != ""
+		target := strings.TrimSpace(argString(op, "file_path", ""))
+		if act == "create" || full || target == "" {
+			target = "SKILL.md"
+		}
+		target = filepath.ToSlash(filepath.Clean(strings.TrimLeft(target, "/")))
+		key := [2]string{nm, target}
+		if (full || act == "create" || act == "write_file" || act == "remove_file") && touchedFiles[key] {
+			return skillShapeErr(fmt.Sprintf("operations[%d]: %s on '%s' of skill '%s' — an earlier op in this batch already touched that file, and this op would silently discard its work. One destructive op (write_file/remove_file/full rewrite) per file per batch; put it first, or fold the change in. Patch chains are fine.", i, act, target, nm))
+		}
+		touchedFiles[key] = true
+	}
 	var results []any
-	// Snapshot existing skills then apply; roll back on first failure.
-	type touch struct {
-		name, dir, snap string
-		created         bool
+	snapshots, base, snapshotErr := snapshotSkills(ops, names, env)
+	if snapshotErr != nil {
+		return skillManageErr(snapshotErr.Error(), nil)
 	}
-	var touched []touch
-	saveSnap := func(name, dir string, isNew bool) error {
-		for _, t := range touched {
-			if t.name == name {
-				return nil
-			}
+	keep := false
+	defer func() {
+		if !keep {
+			_ = os.RemoveAll(base)
 		}
-		if isNew {
-			touched = append(touched, touch{name: name, dir: dir, created: true})
-			return nil
-		}
-		tmp, err := os.MkdirTemp("", "skill-snap-*")
-		if err != nil {
-			return err
-		}
-		dest := filepath.Join(tmp, filepath.Base(dir))
-		if err := copyDir(dir, dest); err != nil {
-			os.RemoveAll(tmp)
-			return err
-		}
-		touched = append(touched, touch{name: name, dir: dir, snap: dest})
-		return nil
-	}
-	restoreAll := func() {
-		for i := len(touched) - 1; i >= 0; i-- {
-			t := touched[i]
-			if t.created {
-				_ = os.RemoveAll(t.dir)
-				continue
-			}
-			if t.snap != "" && dirExists(t.snap) {
-				_ = os.RemoveAll(t.dir)
-				_ = copyDir(t.snap, t.dir)
-			}
-		}
-		for _, t := range touched {
-			if t.snap != "" {
-				_ = os.RemoveAll(filepath.Dir(t.snap))
-			}
-		}
-	}
+	}()
+	var applied []string
 	for i, op := range ops {
 		act := strings.TrimSpace(argString(op, "action", ""))
 		nm := names[i]
-		loc := findSkill(env, nm)
-		if loc != nil {
-			if err := saveSnap(nm, loc.Dir, false); err != nil {
-				restoreAll()
-				return skillManageErr("Failed to snapshot skill '"+nm+"' for atomic rollback.", nil)
-			}
-		} else if act == "create" {
-			// remember the would-be dir after a successful create
-		}
 		raw := skillManageOne(act, op, env)
 		parsed := map[string]any{}
 		if err := jsonUnmarshalLoose(raw, &parsed); err != nil || parsed["success"] != true {
-			restoreAll()
-			if err == nil {
-				msg, _ := parsed["error"].(string)
-				if msg == "" {
-					msg = raw
+			note, failed := rollbackSkills(snapshots, applied)
+			keep = failed
+			msg, _ := parsed["error"].(string)
+			if msg == "" {
+				msg = "unparseable op result"
+			}
+			extra := map[string]any{"failed_index": i, "completed_before_failure": i}
+			for key, v := range parsed {
+				if key != "success" && key != "error" && v != nil {
+					extra[key] = v
 				}
-				return skillManageErr("operations["+commaInt(i)+"] ("+act+" on '"+nm+"') failed: "+msg, nil)
 			}
-			return raw
+			return skillManageErr("operations["+commaInt(i)+"] ("+act+" on '"+nm+"') failed: "+msg+" — batch aborted, "+note+".", extra)
 		}
+		applied = append(applied, nm)
+		snap := snapshots[nm]
 		if act == "create" {
-			if loc := findSkill(env, nm); loc != nil {
-				_ = saveSnap(nm, loc.Dir, true)
-			}
+			snap.created = true
+		} else if act == "write_file" {
+			snap.written = append(snap.written, argString(op, "file_path", ""))
 		}
-		entry := map[string]any{"name": nm, "action": act, "success": true}
-		if fp := argString(op, "file_path", ""); fp != "" {
-			entry["file_path"] = fp
+		entry := map[string]any{"name": nm, "action": act, "success": true, "file_path": op["file_path"]}
+		for _, key := range []string{"lint_warnings", "lint_hint"} {
+			if parsed[key] != nil {
+				entry[key] = parsed[key]
+			}
 		}
 		results = append(results, entry)
-	}
-	for _, t := range touched {
-		if t.snap != "" {
-			_ = os.RemoveAll(filepath.Dir(t.snap))
-		}
 	}
 	return officialJSON(map[string]any{
 		"success":            true,
@@ -506,9 +519,6 @@ func jsonUnmarshalLoose(s string, dest *map[string]any) error {
 
 func skillManageOne(action string, args map[string]any, env Env) string {
 	name := strings.TrimSpace(argString(args, "name", ""))
-	if strings.Contains(name, ":") {
-		return skillManageErr("Plugin-qualified skill names (plugin:skill) are not implemented yet in hermes-agent-go.", nil)
-	}
 	if err := opShapeError(action, args); err != "" {
 		return skillShapeErr(err)
 	}
@@ -518,6 +528,9 @@ func skillManageOne(action string, args map[string]any, env Env) string {
 	}
 	if err := validateSkillName(checkName); err != "" {
 		return skillManageErr(err, nil)
+	}
+	if msg := lockedSkillRefusal(action, name, env); msg != "" {
+		return msg
 	}
 	switch action {
 	case "create":
@@ -556,7 +569,7 @@ func createSkill(name, content, category string, env Env) string {
 	if err := validateContentSize(content, "SKILL.md"); err != "" {
 		return skillManageErr(err, nil)
 	}
-	if err := descriptionBudgetError(content, "", false); err != "" {
+	if err := descriptionBudgetError(content, "", false, env); err != "" {
 		return skillManageErr(err, nil)
 	}
 	if existing := findSkill(env, name); existing != nil {
@@ -567,17 +580,11 @@ func createSkill(name, content, category string, env Env) string {
 		return skillManageErr("Hermes home is not set; cannot create a skill.", nil)
 	}
 	skillDir := resolveNewSkillDir(env, name, category)
-	// create_dir may not exist yet; lexical UnderRoot is the fence until mkdir.
 	if !skills.UnderRoot(skillDir, root) {
 		return skillManageErr("Path escapes allowed directory: "+skillDir+" is not inside "+root, nil)
 	}
-	if dirExists(root) {
-		if msg := validateWithinDir(skillDir, root); msg != "" && !strings.Contains(msg, "is not inside") {
-			// A dangling symlink at the target is still an escape; a missing path is OK.
-			if st, err := os.Lstat(skillDir); err == nil && st.Mode()&os.ModeSymlink != 0 {
-				return skillManageErr(msg, nil)
-			}
-		}
+	if msg := validateWithinDir(skillDir, root); msg != "" {
+		return skillManageErr(msg, nil)
 	}
 	if err := os.MkdirAll(filepath.Dir(skillDir), 0o755); err != nil {
 		return skillManageErr("Failed to create skill directory.", nil)
@@ -598,10 +605,9 @@ func createSkill(name, content, category string, env Env) string {
 		}
 	}
 	md := filepath.Join(skillDir, "SKILL.md")
-	if err := os.WriteFile(md, []byte(content), 0o644); err != nil {
-		_ = os.Remove(md)
+	if msg := writeGuardedSkill(skillDir, md, content, env); msg != "" {
 		_ = os.Remove(skillDir)
-		return skillManageErr("Failed to write SKILL.md.", nil)
+		return skillManageErr(msg, nil)
 	}
 	display := name
 	if strings.TrimSpace(category) != "" {
@@ -619,6 +625,7 @@ func createSkill(name, content, category string, env Env) string {
 	if strings.TrimSpace(category) != "" {
 		out["category"] = category
 	}
+	attachSkillLint(out, content, skillDir, nil, env)
 	return officialJSON(out)
 }
 
@@ -633,12 +640,8 @@ func editSkill(name, content string, env Env) string {
 	if loc == nil {
 		return skillManageErr(skillNotFoundError(env, name, ""), nil)
 	}
-	before, _ := os.ReadFile(loc.MD)
-	if err := descriptionBudgetError(content, string(before), true); err != "" {
-		return skillManageErr(err, nil)
-	}
-	if err := os.WriteFile(loc.MD, []byte(content), 0o644); err != nil {
-		return skillManageErr("Failed to write SKILL.md.", nil)
+	if msg := writeGuardedSkill(loc.Dir, loc.MD, content, env); msg != "" {
+		return skillManageErr(msg, nil)
 	}
 	return officialJSON(map[string]any{
 		"success": true,
@@ -697,12 +700,12 @@ func patchSkill(name, oldString string, newString *string, filePath string, repl
 		if err := validateFrontmatter(res.Content); err != "" {
 			return skillManageErr("Patch would break SKILL.md structure: "+err, nil)
 		}
-		if err := descriptionBudgetError(res.Content, content, true); err != "" {
+		if err := descriptionBudgetError(res.Content, content, true, env); err != "" {
 			return skillManageErr(err, nil)
 		}
 	}
-	if err := os.WriteFile(target, []byte(res.Content), 0o644); err != nil {
-		return skillManageErr("Failed to write "+targetLabel+".", nil)
+	if msg := writeGuardedSkill(loc.Dir, target, res.Content, env); msg != "" {
+		return skillManageErr(msg, nil)
 	}
 	noun := "replacement"
 	if res.Count > 1 {
@@ -714,6 +717,9 @@ func patchSkill(name, oldString string, newString *string, filePath string, repl
 	}
 	if len(notes) > 0 {
 		out["note"] = strings.Join(notes, "\n")
+	}
+	if filePath == "" {
+		attachSkillLint(out, res.Content, loc.Dir, &content, env)
 	}
 	return officialJSON(out)
 }
@@ -806,17 +812,20 @@ func writeSkillFile(name, filePath, fileContent string, env Env) string {
 	if errMsg != "" {
 		return skillManageErr(errMsg, nil)
 	}
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return skillManageErr("Failed to write '"+filePath+"'.", nil)
+	if msg := writeGuardedSkill(loc.Dir, target, fileContent, env); msg != "" {
+		return skillManageErr(msg, nil)
 	}
-	if err := os.WriteFile(target, []byte(fileContent), 0o644); err != nil {
-		return skillManageErr("Failed to write '"+filePath+"'.", nil)
-	}
-	return officialJSON(map[string]any{
+	out := map[string]any{
 		"success": true,
 		"message": "File '" + filePath + "' written to skill '" + name + "'.",
 		"path":    target,
-	})
+	}
+	if strings.HasPrefix(filePath, "references/") {
+		if md, e := os.ReadFile(loc.MD); e == nil {
+			attachSkillLint(out, string(md), loc.Dir, nil, env)
+		}
+	}
+	return officialJSON(out)
 }
 
 func removeSkillFile(name, filePath string, env Env) string {
@@ -873,7 +882,14 @@ func copyDir(src, dest string) error {
 			return os.MkdirAll(t, info.Mode())
 		}
 		if info.Mode()&os.ModeSymlink != 0 {
-			return nil // do not copy symlinks out of the skill tree
+			link, err := os.Readlink(p)
+			if err != nil {
+				return err
+			}
+			return os.Symlink(link, t)
+		}
+		if !info.Mode().IsRegular() {
+			return fmt.Errorf("cannot snapshot special file %s", rel)
 		}
 		if err := os.MkdirAll(filepath.Dir(t), 0o755); err != nil {
 			return err

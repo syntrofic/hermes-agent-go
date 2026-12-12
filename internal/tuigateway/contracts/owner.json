@@ -1,0 +1,873 @@
+{
+  "x-canonical-methods": {
+    "a2a.forward": {
+      "fields": [
+        "agent",
+        "context_id",
+        "input_id",
+        "peer",
+        "tenant",
+        "text"
+      ],
+      "required": [
+        "agent",
+        "context_id",
+        "input_id",
+        "peer",
+        "tenant",
+        "text"
+      ]
+    },
+    "approval.respond": {
+      "fields": [
+        "choice",
+        "execution_generation",
+        "profile",
+        "prompt_id",
+        "session_id"
+      ],
+      "required": [
+        "choice",
+        "execution_generation",
+        "prompt_id",
+        "session_id"
+      ]
+    },
+    "bot_relay.cancel": {
+      "fields": [
+        "author_id",
+        "id",
+        "profile"
+      ],
+      "required": [
+        "id"
+      ]
+    },
+    "bot_relay.deliver": {
+      "fields": [
+        "author",
+        "id",
+        "message",
+        "notification_category",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "id",
+        "message"
+      ]
+    },
+    "bot_relay.settle": {
+      "fields": [
+        "author",
+        "id",
+        "message",
+        "notification_category",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "id",
+        "message"
+      ]
+    },
+    "clarify.lock": {
+      "fields": [
+        "answer",
+        "profile",
+        "question_id",
+        "request_id"
+      ],
+      "required": [
+        "question_id",
+        "request_id"
+      ]
+    },
+    "clarify.respond": {
+      "fields": [
+        "answer",
+        "execution_generation",
+        "prompt_id",
+        "session_id"
+      ],
+      "required": [
+        "answer",
+        "execution_generation",
+        "prompt_id",
+        "session_id"
+      ]
+    },
+    "command.observe": {
+      "fields": [
+        "arg",
+        "name",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "name",
+        "session_id"
+      ]
+    },
+    "config.get": {
+      "fields": [
+        "cwd",
+        "key",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "key"
+      ]
+    },
+    "config.set": {
+      "fields": [
+        "confirm_expensive_model",
+        "key",
+        "profile",
+        "scope",
+        "session_id",
+        "value"
+      ],
+      "required": [
+        "key"
+      ]
+    },
+    "cron.cancel": {
+      "fields": [
+        "admission_id",
+        "session_id"
+      ],
+      "required": [
+        "admission_id",
+        "session_id"
+      ]
+    },
+    "cron.recover": {
+      "fields": [
+        "extra_prompt",
+        "job_id",
+        "request_id"
+      ],
+      "required": [
+        "extra_prompt",
+        "job_id",
+        "request_id"
+      ]
+    },
+    "cron.status": {
+      "fields": [
+        "admission_id",
+        "session_id"
+      ],
+      "required": [
+        "admission_id",
+        "session_id"
+      ]
+    },
+    "cron.submit": {
+      "fields": [
+        "extra_prompt",
+        "job_id",
+        "request_id"
+      ],
+      "required": [
+        "extra_prompt",
+        "job_id",
+        "request_id"
+      ]
+    },
+    "groups.approve": {
+      "fields": [
+        "choice",
+        "execution_generation",
+        "member_id",
+        "profile",
+        "request_id",
+        "room_id",
+        "task_id"
+      ],
+      "required": [
+        "choice",
+        "execution_generation",
+        "member_id",
+        "request_id",
+        "room_id",
+        "task_id"
+      ]
+    },
+    "groups.attachment.download": {
+      "fields": [
+        "attachment_id",
+        "event_id",
+        "profile",
+        "room_id"
+      ],
+      "required": [
+        "attachment_id",
+        "event_id",
+        "room_id"
+      ]
+    },
+    "groups.attachment.upload": {
+      "fields": [
+        "data_base64",
+        "kind",
+        "mime",
+        "name",
+        "profile",
+        "room_id",
+        "upload_id"
+      ],
+      "required": [
+        "data_base64",
+        "kind",
+        "mime",
+        "name",
+        "room_id",
+        "upload_id"
+      ]
+    },
+    "groups.create": {
+      "fields": [
+        "members",
+        "name",
+        "profile",
+        "room_id"
+      ],
+      "required": [
+        "members",
+        "name",
+        "room_id"
+      ]
+    },
+    "groups.discard": {
+      "fields": [
+        "execution_generation",
+        "member_id",
+        "profile",
+        "room_id",
+        "task_id"
+      ],
+      "required": [
+        "execution_generation",
+        "member_id",
+        "room_id",
+        "task_id"
+      ]
+    },
+    "groups.peer.invite": {
+      "fields": [
+        "authority_epoch",
+        "authority_gateway_id",
+        "home_install_id",
+        "member_id",
+        "profile",
+        "room_id",
+        "status_ttl_seconds",
+        "ttl_seconds"
+      ],
+      "required": [
+        "authority_epoch",
+        "authority_gateway_id",
+        "home_install_id",
+        "member_id",
+        "room_id"
+      ]
+    },
+    "groups.peer.register": {
+      "fields": [
+        "catalog",
+        "grant",
+        "member_id",
+        "profile",
+        "room_id",
+        "target_profile",
+        "target_url"
+      ],
+      "required": [
+        "catalog",
+        "grant",
+        "member_id",
+        "room_id",
+        "target_profile",
+        "target_url"
+      ]
+    },
+    "groups.peer.revoke": {
+      "fields": [
+        "grant",
+        "profile"
+      ],
+      "required": [
+        "grant"
+      ]
+    },
+    "groups.retry": {
+      "fields": [
+        "execution_generation",
+        "member_id",
+        "profile",
+        "room_id",
+        "task_id"
+      ],
+      "required": [
+        "execution_generation",
+        "member_id",
+        "room_id",
+        "task_id"
+      ]
+    },
+    "image.attach_bytes": {
+      "fields": [
+        "content_base64",
+        "data",
+        "ext",
+        "filename",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "inbox.list": {
+      "fields": [
+        "limit",
+        "profile"
+      ],
+      "required": []
+    },
+    "inbox.read": {
+      "fields": [
+        "profile",
+        "read",
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "kanban.run": {
+      "fields": [
+        "board",
+        "claim_lock",
+        "db",
+        "run_id",
+        "task_id"
+      ],
+      "required": [
+        "board",
+        "claim_lock",
+        "run_id",
+        "task_id"
+      ]
+    },
+    "profiles.list": {
+      "fields": [
+        "include_sessions",
+        "profile"
+      ],
+      "required": []
+    },
+    "prompt.cancel": {
+      "fields": [
+        "admission_id",
+        "session_id"
+      ],
+      "required": [
+        "admission_id",
+        "session_id"
+      ]
+    },
+    "prompt.receipt": {
+      "fields": [
+        "admission_id",
+        "include_result",
+        "session_id"
+      ],
+      "required": [
+        "admission_id",
+        "session_id"
+      ]
+    },
+    "prompt.replace_queued": {
+      "fields": [
+        "admission_id",
+        "attachments",
+        "display_kind",
+        "profile",
+        "session_id",
+        "submission_id",
+        "text",
+        "title_preview"
+      ],
+      "required": [
+        "admission_id",
+        "session_id",
+        "submission_id",
+        "text"
+      ]
+    },
+    "prompt.resolve_unknown": {
+      "fields": [
+        "admission_id",
+        "execution_generation",
+        "session_id"
+      ],
+      "required": [
+        "admission_id",
+        "execution_generation",
+        "session_id"
+      ]
+    },
+    "prompt.steer_queued": {
+      "fields": [
+        "admission_id",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "admission_id",
+        "session_id"
+      ]
+    },
+    "prompt.submit": {
+      "fields": [
+        "api_text",
+        "attachments",
+        "clarify_batch",
+        "display_kind",
+        "finite",
+        "input_id",
+        "interrupted",
+        "model_override",
+        "profile",
+        "queued",
+        "session_id",
+        "submission_id",
+        "surface",
+        "text",
+        "title_preview",
+        "turn_author",
+        "unattended",
+        "voice_context",
+        "voice_turn"
+      ],
+      "required": [
+        "session_id",
+        "text"
+      ]
+    },
+    "rollback.session_diff": {
+      "fields": [
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "runtime.describe": {
+      "fields": [],
+      "required": []
+    },
+    "session.account_usage": {
+      "fields": [
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "session.automation": {
+      "fields": [
+        "args",
+        "call",
+        "kind",
+        "kwargs",
+        "session_id"
+      ],
+      "required": [
+        "call",
+        "kind",
+        "session_id"
+      ]
+    },
+    "session.create": {
+      "fields": [
+        "accept_hooks",
+        "api_key",
+        "base_url",
+        "checkpoints",
+        "client",
+        "client_env",
+        "cwd",
+        "cwd_explicit",
+        "editor",
+        "follow_profile_config",
+        "hidden",
+        "ignore_rules",
+        "ignore_user_config",
+        "max_turns",
+        "model",
+        "pass_session_id",
+        "profile",
+        "provider",
+        "reasoning",
+        "request_id",
+        "row_cwd",
+        "run_budget",
+        "safe_mode",
+        "service_tier",
+        "skills",
+        "source",
+        "title",
+        "toolsets",
+        "verbose",
+        "yolo"
+      ],
+      "required": []
+    },
+    "session.detach": {
+      "fields": [
+        "end_reason",
+        "session_id",
+        "subscription_id"
+      ],
+      "required": [
+        "session_id",
+        "subscription_id"
+      ]
+    },
+    "session.events.since": {
+      "fields": [
+        "last_seen",
+        "last_sequence",
+        "profile",
+        "replay_epoch",
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "session.export": {
+      "fields": [
+        "format",
+        "profile",
+        "redact",
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "session.info": {
+      "fields": [
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "session.interrupt": {
+      "fields": [
+        "execution_generation",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "execution_generation",
+        "session_id"
+      ]
+    },
+    "session.list": {
+      "fields": [
+        "cursor",
+        "include_hidden",
+        "limit",
+        "picker",
+        "profile",
+        "query",
+        "scope",
+        "title",
+        "workspace"
+      ],
+      "required": []
+    },
+    "session.mutate": {
+      "fields": [
+        "expected_generation",
+        "expected_revision",
+        "operation",
+        "payload",
+        "request_id",
+        "session_id"
+      ],
+      "required": [
+        "expected_revision",
+        "operation",
+        "payload",
+        "request_id",
+        "session_id"
+      ]
+    },
+    "session.prune": {
+      "fields": [
+        "filters",
+        "never_active_days"
+      ],
+      "required": []
+    },
+    "session.redirect": {
+      "fields": [
+        "execution_generation",
+        "profile",
+        "session_id",
+        "text"
+      ],
+      "required": [
+        "execution_generation",
+        "session_id",
+        "text"
+      ]
+    },
+    "session.resume": {
+      "fields": [
+        "api_key",
+        "cols",
+        "defer_history",
+        "display_projection",
+        "editor",
+        "latest",
+        "omit_messages",
+        "profile",
+        "session_id",
+        "source",
+        "title",
+        "workspace"
+      ],
+      "required": []
+    },
+    "session.stats": {
+      "fields": [
+        "session_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "session.steer": {
+      "fields": [
+        "execution_generation",
+        "profile",
+        "session_id",
+        "text"
+      ],
+      "required": [
+        "execution_generation",
+        "session_id",
+        "text"
+      ]
+    },
+    "session.transcript": {
+      "fields": [
+        "cursor",
+        "inline_images",
+        "limit",
+        "order",
+        "profile",
+        "session_id",
+        "subagent_id"
+      ],
+      "required": [
+        "session_id"
+      ]
+    },
+    "shell.exec": {
+      "fields": [
+        "command",
+        "profile",
+        "session_id"
+      ],
+      "required": [
+        "command",
+        "session_id"
+      ]
+    },
+    "worker.adopt": {
+      "fields": [
+        "birth",
+        "execution_id",
+        "generation",
+        "pid",
+        "profile_id",
+        "secret",
+        "session_id"
+      ],
+      "required": [
+        "birth",
+        "execution_id",
+        "generation",
+        "pid",
+        "profile_id",
+        "secret",
+        "session_id"
+      ]
+    },
+    "worker.persist": {
+      "fields": [
+        "birth",
+        "epoch",
+        "execution_id",
+        "generation",
+        "operation",
+        "payload",
+        "pid",
+        "profile_id",
+        "secret",
+        "sequence",
+        "session_id"
+      ],
+      "required": [
+        "birth",
+        "epoch",
+        "execution_id",
+        "generation",
+        "operation",
+        "payload",
+        "pid",
+        "profile_id",
+        "secret",
+        "sequence",
+        "session_id"
+      ]
+    },
+    "worker.register": {
+      "fields": [
+        "birth",
+        "execution_id",
+        "generation",
+        "kind",
+        "pid",
+        "profile_id",
+        "secret",
+        "session_id"
+      ],
+      "required": [
+        "birth",
+        "execution_id",
+        "generation",
+        "kind",
+        "pid",
+        "profile_id",
+        "secret",
+        "session_id"
+      ]
+    }
+  },
+  "x-canonical-namespaces": [
+    "plugin.{plugin_id}.{name}"
+  ],
+  "x-notifications": [
+    "agent.print",
+    "agent.terminal.output",
+    "approval.cancelled",
+    "background.complete",
+    "billing.step_up.verification",
+    "bot_relay.outbox.pending",
+    "browser.progress",
+    "btw.complete",
+    "connection.request",
+    "connection.update",
+    "cron.changed",
+    "display.install.done",
+    "display.install.log",
+    "display.lease",
+    "display.status",
+    "error",
+    "free_tier.challenge",
+    "gateway.ready",
+    "groups.changed",
+    "message.complete",
+    "message.delta",
+    "message.interim",
+    "message.reaction",
+    "message.start",
+    "moa.aggregating",
+    "moa.phase",
+    "moa.progress",
+    "moa.reference",
+    "notice",
+    "notification.clear",
+    "notification.show",
+    "onboarding.ended",
+    "pairing.changed",
+    "pane.reveal",
+    "pet.changed",
+    "pet.generate.progress",
+    "pet.hatch.progress",
+    "platforms.changed",
+    "plugin.card",
+    "preview.close",
+    "preview.open",
+    "preview.restart.complete",
+    "preview.restart.progress",
+    "projects.changed",
+    "reaction",
+    "reasoning.available",
+    "reasoning.delta",
+    "request.cancel",
+    "review.summary",
+    "session.control.update",
+    "session.info",
+    "session.reclaimed",
+    "session.resume_progress",
+    "session.title",
+    "session.usage",
+    "sessions.changed",
+    "setup.ready",
+    "skills.changed",
+    "skin.changed",
+    "status.update",
+    "subagent.complete",
+    "subagent.progress",
+    "subagent.spawn_requested",
+    "subagent.start",
+    "subagent.thinking",
+    "subagent.tool",
+    "terminal.close",
+    "thinking.delta",
+    "tip.show",
+    "todo.updated",
+    "tool.complete",
+    "tool.generating",
+    "tool.output_risk",
+    "tool.progress",
+    "tool.start",
+    "voice.interrupted",
+    "voice.partial",
+    "voice.status",
+    "voice.transcript",
+    "wake.detected"
+  ],
+  "x-server-requests": [
+    "approval",
+    "clarify",
+    "display.install.sudo",
+    "preview.act",
+    "preview.read",
+    "secret",
+    "setup_beat",
+    "sudo",
+    "terminal.read",
+    "theme.apply",
+    "theme.pick",
+    "tour",
+    "vault.code",
+    "vault.save_login",
+    "vault.unlock_prompt",
+    "window.read"
+  ]
+}

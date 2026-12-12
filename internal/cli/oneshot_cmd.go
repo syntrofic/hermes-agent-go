@@ -19,10 +19,17 @@ func init() {
 }
 
 func cmdRoot(c *Ctx) int {
+	if nsString(c.Args, "oneshot") == "" && useTUI(c) {
+		return launchTUI(c, "")
+	}
+	if resumeRequested(c) {
+		query := nsString(c.Args, "oneshot")
+		return runResumedChat(c, query, query != "")
+	}
 	if q := nsString(c.Args, "oneshot"); q != "" {
 		return runOneshot(c, q)
 	}
-	return notImplemented(c, "")
+	return runScriptableChat(c)
 }
 
 func cmdChat(c *Ctx) int {
@@ -31,18 +38,18 @@ func cmdChat(c *Ctx) int {
 		fmt.Fprintln(c.Stderr, "hermes:", err)
 		return 1
 	}
-	if q == "" {
-		// Piped stdin is a scriptable REPL: slash commands hit Dispatch.
-		// A real TTY still waits for the interactive chat port (P4 long-tail).
-		if !stdinIsTTY(c.Stdin) {
-			return runScriptableChat(c)
-		}
-		return notImplemented(c, "chat")
+	if useTUI(c) {
+		return launchTUI(c, q)
 	}
-	oneshot := nsBool(c.Args, "oneshot_exit") || nsBool(c.Args, "quiet") || !stdoutIsTTY(c.Stdout)
-	if !oneshot {
-		// Interactive chat (TTY + -q without --oneshot/-Q) is P4 long-tail.
-		return notImplemented(c, "chat")
+	if resumeRequested(c) {
+		finite := q != "" && (nsBool(c.Args, "oneshot_exit") || nsBool(c.Args, "quiet") || !stdoutIsTTY(c.Stdout))
+		return runResumedChat(c, q, finite)
+	}
+	if q == "" {
+		return runScriptableChat(c)
+	}
+	if !nsBool(c.Args, "oneshot_exit") && !nsBool(c.Args, "quiet") && stdoutIsTTY(c.Stdout) && stdinIsTTY(c.Stdin) {
+		return runChatLoop(c, q, nil, false)
 	}
 	return runOneshot(c, q)
 }
@@ -51,15 +58,24 @@ func runOneshot(c *Ctx, query string) int {
 	if slash.LooksLikeSlashCommand(strings.TrimSpace(query)) {
 		return runSlashQuery(c, query, nil)
 	}
-	return agent.RunOneshot(context.Background(), c.Stdout, c.Stderr, agent.OneshotOpts{
-		Query:     query,
-		Model:     nsString(c.Args, "model"),
-		Provider:  nsString(c.Args, "provider"),
-		BaseURL:   nsString(c.Args, "base_url"),
-		APIKey:    nsString(c.Args, "api_key"),
-		Reasoning: nsString(c.Args, "reasoning"),
-		Toolsets:  nsString(c.Args, "toolsets"),
-	})
+	return runSessionTurn(c, query, "")
+}
+
+func runSessionTurn(c *Ctx, query, id string) int {
+	return agent.RunOneshot(context.Background(), c.Stdout, c.Stderr, turnOptions(c, query, id))
+}
+func turnOptions(c *Ctx, query, id string) agent.OneshotOpts {
+	return agent.OneshotOpts{
+		ResumeID:    id,
+		Query:       query,
+		Model:       nsString(c.Args, "model"),
+		Provider:    nsString(c.Args, "provider"),
+		BaseURL:     nsString(c.Args, "base_url"),
+		APIKey:      nsString(c.Args, "api_key"),
+		Reasoning:   nsString(c.Args, "reasoning"),
+		Toolsets:    nsString(c.Args, "toolsets"),
+		Checkpoints: nsBool(c.Args, "checkpoints"),
+	}
 }
 
 func chatQuery(c *Ctx) (string, error) {

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/rich"
@@ -233,10 +234,41 @@ func cmdSkillsInstall(c *Ctx) int {
 
 // installSkill is do_install for CLI (skip_confirm when yes). Returns 0/1 like official router.
 func installSkill(c *Ctx, identifier, category string, force, yes bool, nameOverride string) int {
+	return installSkillFrom(c, identifier, category, force, yes, nameOverride, nil)
+}
+
+func installSkillFrom(c *Ctx, identifier, category string, force, yes bool, nameOverride string, update *skillReinstall) int {
 	w := c.Stdout
-	_ = nameOverride
-	skills.EnsureHubDirs()
-	id, _, bundle, src := skills.ResolveIdentifier(identifier, skills.DefaultSources())
+	if err := skills.EnsureHubDirs(); err != nil {
+		hubPrintError(w, err.Error())
+		return 1
+	}
+	if update == nil && nameOverride == "" {
+		if builtin, err := skills.InstallBundled(identifier); err != nil {
+			hubPrintError(w, err.Error())
+			return 1
+		} else if builtin != nil {
+			if builtin.Restored {
+				hubPrint(w, fmt.Sprintf("[bold green]Restored built-in skill:[/] %s [dim](%s)[/]\n", builtin.Name, builtin.Path))
+				if !boolArg(c, "now") {
+					hubPrint(w, "[dim]Skill will be available in your next session.[/]")
+					hubPrint(w, "[dim]Use /reset to start a new session now, or --now to activate immediately (invalidates prompt cache).[/]\n")
+				}
+			} else {
+				where := ""
+				if builtin.Path != "" {
+					where = " at " + builtin.Path
+				}
+				hubPrint(w, fmt.Sprintf("[green]'%s' is a built-in skill and is already available%s.[/]\n", builtin.Name, where))
+			}
+			return 0
+		}
+	}
+	sources := skillInstallSources(c, identifier, update)
+	if len(sources) == 0 {
+		return 1
+	}
+	id, meta, bundle, src := skills.ResolveIdentifier(identifier, sources)
 	if id == "" && bundle == nil {
 		hubPrint(w, "\n[bold]Fetching:[/] "+identifier)
 		hubPrintError(w, fmt.Sprintf("Could not find '%s' in any source.", identifier))
@@ -253,15 +285,25 @@ func installSkill(c *Ctx, identifier, category string, force, yes bool, nameOver
 		hubPrint(w, fmt.Sprintf("Check the name with [bold]hermes skills search %s[/] and check your internet connection. If it keeps failing, run [bold]hermes doctor[/].\n", slug))
 		return 1
 	}
+	if !resolveURLSkillName(c, bundle, meta, nameOverride, yes) {
+		return 1
+	}
+	if update != nil && bundle.Name != update.row.Name {
+		hubPrintError(w, "Downloaded skill name does not match the installed skill.")
+		return 1
+	}
+	if bundle.Source == "url" && category == "" && !yes {
+		category = promptSkillCategory(c)
+	}
 	existing, ok := skills.NewLockFile().Get(bundle.Name)
 	if ok && len(existing.M.Keys) > 0 {
 		hubPrint(w, fmt.Sprintf("[yellow]Warning:[/] '%s' is already installed at %s", bundle.Name, existing.Str("install_path")))
-		if !force {
+		if !force && update == nil {
 			hubPrint(w, "Use --force to reinstall.\n")
 			return 0
 		}
 	}
-	if category == "" && src != nil && src.SourceID() == "official" {
+	if update == nil && category == "" && src != nil && src.SourceID() == "official" {
 		parts := strings.Split(strings.TrimPrefix(bundle.Identifier, "official/"), "/")
 		if len(parts) > 1 {
 			category = strings.Join(parts[:len(parts)-1], "/")
@@ -284,26 +326,28 @@ func installSkill(c *Ctx, identifier, category string, force, yes bool, nameOver
 	}
 	hubPrint(w, "[dim]Quarantined to "+relQ+"[/]")
 	hubPrint(w, "[bold]Running security scan...[/]")
-	scanSrc := "community"
-	scanTrust := ""
-	switch {
-	case src != nil && src.SourceID() == "official" && bundle.TrustLevel == "builtin":
-		scanSrc = "official"
-	case src != nil && src.SourceID() == "url":
-		scanSrc = bundle.Identifier
-	}
-	_ = yes
-	result := skills.ScanSkill(qPath, scanSrc, scanTrust)
+	scanSrc, scanTrust := skills.ScanSourceForInstall(bundle, meta, id, src)
+	result, prov := skills.ScanSkillCached(qPath, scanSrc, skills.SourceURLForBundle(bundle), filepath.Join(skills.HubDir(), "scan-cache"), scanTrust)
 	hubPrint(w, skills.FormatScanReport(result))
 	allowed, _ := skills.ShouldAllowInstall(result, force)
-	bundleHash := "sha256:" + skills.ContentDigest(qPath)
-	prov := skills.BuildScanProvenance(result, bundleHash, skills.SourceURLForBundle(bundle), true)
-	hubPrint(w, fmt.Sprintf("[dim]Scan provenance: fresh; scanner %s; hash %s[/]",
-		skills.ScannerVersion, prov["bundle_hash"]))
+	status := "fresh"
+	if prov["fresh"] == false {
+		status = "cached"
+	}
+	hubPrint(w, fmt.Sprintf("[dim]Scan provenance: %s; scanner %s; hash %s[/]",
+		status, skills.ScannerVersion, prov["bundle_hash"]))
 	hubPrint(w, fmt.Sprintf("[dim]Source: %s; scanned %s; rules: %s[/]",
 		prov["source_url"], prov["scanned_at"], rulesJoin(prov["rules"])))
 	if allowed != 1 {
-		hubPrint(w, "\n[bold red]Not installed:[/] blocked by security scan")
+		hubPrint(w, "\n[bold red]Not installed:[/] "+skills.ScanBlockMessage(result, id))
+		skills.AppendAuditLog("BLOCKED", bundle.Name, bundle.Source, bundle.TrustLevel, result.Verdict, fmt.Sprintf("%d_findings", len(result.Findings)))
+		return 1
+	}
+	if !force && !yes && !confirmSkillInstall(c, bundle, category, src) {
+		return 0
+	}
+	if update != nil && !skillUpdateUnchanged(update) {
+		hubPrintError(w, "Skill changed during update. Please check the installed files.")
 		return 1
 	}
 	installDir, err := skills.InstallFromQuarantine(qPath, bundle.Name, category, bundle, result, prov)
@@ -312,13 +356,30 @@ func installSkill(c *Ctx, identifier, category string, force, yes bool, nameOver
 		return 1
 	}
 	installedOK = true
-	relInst, _ := filepath.Rel(skills.SkillsDir(), installDir)
+	root := skills.SkillsDir()
+	if real, err := filepath.EvalSymlinks(root); err == nil {
+		root = real
+	}
+	relInst, _ := filepath.Rel(root, installDir)
 	hubPrint(w, "[bold green]Installed:[/] "+filepath.ToSlash(relInst))
 	var keys []string
 	for k := range bundle.Files {
 		keys = append(keys, k)
 	}
+	sort.Strings(keys)
+	for i, key := range keys {
+		if key == "SKILL.md" {
+			copy(keys[1:i+1], keys[:i])
+			keys[0] = key
+			break
+		}
+	}
 	hubPrint(w, "[dim]Files: "+strings.Join(keys, ", ")+"[/]")
+	if src != nil && src.SourceID() == "official" && (yes || force) {
+		if repo, _ := bundle.Metadata["upstream_repo"].(string); repo != "" {
+			hubPrint(w, "[yellow]Third-party content:[/] '"+bundle.Name+"' installs the live default branch of [cyan]https://github.com/"+repo+"[/] (not maintained by Nous Research).")
+		}
+	}
 	hubPrint(w, "")
 	return 0
 }
@@ -336,34 +397,15 @@ func rulesJoin(v any) string {
 }
 
 func cmdSkillsUpdate(c *Ctx) int {
-	w := c.Stdout
 	name := strArg(c, "name")
 	force := boolArg(c, "force")
-	_ = force
-	fetch := func(identifier, source string) (string, bool) {
-		for _, s := range skills.DefaultSources() {
-			if source != "" && s.SourceID() != source {
-				continue
-			}
-			b := s.Fetch(identifier)
-			if b != nil {
-				return skills.BundleContentHash(b), true
-			}
-		}
-		return "", false
-	}
 	updates := []skills.CheckRow{}
-	for _, row := range skills.CheckForSkillUpdates(name, fetch) {
+	for _, row := range skills.CheckWithSources(name, skills.DefaultSources()) {
 		if row.Status == "update_available" {
 			updates = append(updates, row)
 		}
 	}
-	if len(updates) == 0 {
-		hubPrint(w, "[dim]No updates available.[/]\n")
-		return 0
-	}
-	hubPrint(w, fmt.Sprintf("[bold green]Updated %d skill(s).[/]", len(updates)))
-	return 0
+	return applySkillUpdates(c, updates, force)
 }
 
 func cmdSkillsPublish(c *Ctx) int {

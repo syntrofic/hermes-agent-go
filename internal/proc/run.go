@@ -155,10 +155,16 @@ type Process struct {
 // Start launches c and returns immediately. Stdout/Stderr pipes are exposed unless the
 // caller wants them discarded; use Run for captured one-shot execution.
 func Start(ctx context.Context, c Cmd) (*Process, error) {
+	return StartWithOutput(ctx, c, nil, nil)
+}
+
+// StartWithOutput streams to the provided writers and drains them during Wait.
+// A nil writer exposes its pipe as in Start. A PTY merges both streams into stdout.
+func StartWithOutput(ctx context.Context, c Cmd, stdout, stderr io.Writer) (*Process, error) {
 	if len(c.Argv) == 0 {
 		return nil, errors.New("proc: empty argv")
 	}
-	p, err := start(c, nil, nil)
+	p, err := start(c, stdout, stderr)
 	if err != nil {
 		return nil, err
 	}

@@ -203,9 +203,18 @@ func (s *stdioServer) handleLine(line []byte, w io.Writer) error {
 	if req.Method == "session/set_model" {
 		return s.handleSetModel(req, w)
 	}
-	// Official unknown methods (including liveness probes ping/health/healthcheck)
-	// and leftover session/prompt, resume, fork. session/cancel is a notification
-	// (handled above when id is missing); a request with an id is method-not-found.
+	if req.Method == "session/prompt" {
+		return s.handlePrompt(req, w)
+	}
+	if req.Method == "session/resume" {
+		return s.handleResume(req, w)
+	}
+	if req.Method == "session/fork" {
+		return s.handleFork(req, w)
+	}
+	// Official unknown methods (including liveness probes ping/health/healthcheck).
+	// session/cancel is a notification (handled above when id is missing); a
+	// request with an id is method-not-found.
 	return writeRPC(w, req.ID, nil, &rpcError{
 		Code:    -32601,
 		Message: "Method not found",

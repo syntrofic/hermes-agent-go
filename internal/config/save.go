@@ -16,6 +16,16 @@ import (
 // canonicalized) and env-expanded. The managed overlay is not applied: save_config strips
 // managed keys before writing anyway.
 func LoadForSave(path string) (*pyval.Map, error) {
+	merged, err := LoadForProfileEdit(path)
+	if err != nil {
+		return nil, err
+	}
+	return ExpandEnvVars(merged).(*pyval.Map), nil
+}
+
+// LoadForProfileEdit leaves substitutions untouched, so a multi-profile worker
+// never copies secrets from the process environment into a different profile.
+func LoadForProfileEdit(path string) (*pyval.Map, error) {
 	user, err := LoadUser(path)
 	if err != nil {
 		return nil, err
@@ -23,8 +33,7 @@ func LoadForSave(path string) (*pyval.Map, error) {
 	migrateRootMaxTurns(user)
 	merged := DeepMerge(deepCopy(Defaults()).(*pyval.Map), user)
 	ApplyUserMoaPresets(merged, user)
-	merged = Canonicalize(merged)
-	return ExpandEnvVars(merged).(*pyval.Map), nil
+	return Canonicalize(merged), nil
 }
 
 // SaveConfig is official hermes_cli.config.save_config for the file backend (v0.23.6):
@@ -36,6 +45,12 @@ func SaveConfig(path string, cfg *pyval.Map) error {
 	if err := home.EnsureSkeleton(); err != nil {
 		return err
 	}
+	return SaveWebConfig(path, cfg, false)
+}
+
+// SaveWebConfig uses the editor's selected profile without touching the
+// process profile. A deliberate language choice survives default stripping.
+func SaveWebConfig(path string, cfg *pyval.Map, preserveLanguage bool) error {
 	src, err := os.ReadFile(path)
 	if err != nil && !os.IsNotExist(err) {
 		return err
@@ -60,6 +75,9 @@ func SaveConfig(path string, cfg *pyval.Map) error {
 		preserveEnvRefs(normalized, Canonicalize(deepCopy(raw).(*pyval.Map)))
 	}
 	explicit := map[string]bool{"_config_version": true}
+	if preserveLanguage {
+		explicit["display"+pathSep+"language"] = true
+	}
 	if raw != nil {
 		explicitPaths(raw, "", explicit)
 	}

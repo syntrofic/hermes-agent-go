@@ -23,7 +23,7 @@ func unsetOptionalEnv(t *testing.T) {
 		if strings.HasSuffix(name, "_API_KEY") || strings.HasSuffix(name, "_TOKEN") ||
 			strings.HasSuffix(name, "_SECRET") || strings.HasSuffix(name, "_BASE_URL") ||
 			strings.HasSuffix(name, "_KEY") || name == "HF_TOKEN" || name == "WHATSAPP_ENABLED" ||
-			name == "WHATSAPP_ALLOWED_USERS" || name == "SLACK_ALLOWED_USERS" {
+			strings.HasSuffix(name, "_ALLOWED_USERS") {
 			t.Cleanup(func(n string) func() {
 				v, ok := os.LookupEnv(n)
 				return func() {

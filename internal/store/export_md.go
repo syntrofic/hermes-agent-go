@@ -1,15 +1,17 @@
 package store
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"unicode"
 
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
-	"path/filepath"
-	"strings"
-	"time"
 )
 
 const (
@@ -30,21 +32,15 @@ func RenderSessionMarkdown(session map[string]any, fmtName string, exportedAt fl
 	return strings.ReplaceAll(body, shaPlaceholder, fmt.Sprintf("%x", sum)), nil
 }
 
+var invalidSlug = regexp.MustCompile(`[^A-Za-z0-9._-]+`)
+
 // SafeSessionFilename is safe_session_filename.
 func SafeSessionFilename(session map[string]any, fmtName string) string {
 	title := "session"
 	if t, _ := session["title"].(string); t != "" {
 		title = t
 	}
-	var b strings.Builder
-	for _, r := range title {
-		if (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '.' || r == '_' || r == '-' {
-			b.WriteRune(r)
-		} else {
-			b.WriteByte('-')
-		}
-	}
-	slug := strings.Trim(strings.ToLower(b.String()), ".-_")
+	slug := strings.ToLower(strings.Trim(invalidSlug.ReplaceAllString(title, "-"), ".-_"))
 	if slug == "" {
 		slug = "session"
 	}
@@ -88,46 +84,47 @@ func isoTimestamp(value any) string {
 	if !ok {
 		return stringify(value)
 	}
-	sec := int64(ts)
-	nsec := int64((ts - float64(sec)) * 1e9)
-	t := time.Unix(sec, nsec).UTC()
-	if t.Nanosecond() == 0 {
-		return t.Format("2006-01-02T15:04:05Z")
-	}
-	return t.Format("2006-01-02T15:04:05.000000Z")
+	return strings.TrimSuffix(isoUTC(ts), "+00:00") + "Z"
 }
 
 func frontmatterLine(key string, value any) string {
-	var shown string
-	switch value.(type) {
-	case nil:
-		shown = "null"
-	case bool:
-		if value.(bool) {
-			shown = "true"
-		} else {
-			shown = "false"
-		}
+	switch v := value.(type) {
+	case int:
+		value = int64(v)
+	case nil, bool, int64, float64, string, []any:
 	default:
-		// json.dumps for int/float/list as-is, else str then dumps
-		var enc any
-		switch value.(type) {
-		case int, int64, float64, []any:
-			enc = value
-		default:
-			enc = stringify(value)
-		}
-		b, _ := json.Marshal(enc)
-		// json.Marshal has no spaces; official json.dumps has no spaces for scalars either.
-		shown = string(b)
+		value = stringify(v)
 	}
-	return key + ": " + shown
+	return key + ": " + pyval.JSONDumps(value)
 }
 
 func jsonBlock(value any) string {
-	b, _ := json.MarshalIndent(value, "", "  ")
-	// Official ensure_ascii=False; Marshal escapes non-ASCII as \uXXXX. Use pyval if needed.
-	return "```json\n" + string(b) + "\n```"
+	// pyval preserves nested tool argument key order. Also support callers
+	// supplying plain maps decoded via encoding/json.
+	var b bytes.Buffer
+	var pretty bytes.Buffer
+	switch v := value.(type) {
+	case *pyval.Map:
+		b.WriteString(pyval.JSONDumps(v))
+	case []any:
+		plain := false
+		for _, elem := range v {
+			if _, ok := elem.(map[string]any); ok {
+				plain = true
+				break
+			}
+		}
+		if !plain {
+			b.WriteString(pyval.JSONDumps(v))
+		}
+	}
+	if b.Len() == 0 {
+		encoder := json.NewEncoder(&b)
+		encoder.SetEscapeHTML(false)
+		_ = encoder.Encode(value)
+	}
+	_ = json.Indent(&pretty, bytes.TrimSpace(b.Bytes()), "", "  ")
+	return "```json\n" + pretty.String() + "\n```"
 }
 
 func messageHeading(message map[string]any) string {
@@ -135,46 +132,46 @@ func messageHeading(message map[string]any) string {
 	if role == "" {
 		role = "message"
 	}
-	var name any
-	if message["name"] != nil {
-		name = message["name"]
-	} else {
-		name = message["tool_name"]
-	}
-	label := strings.ToUpper(role[:1]) + role[1:]
+	name := firstNonEmpty(message["name"], message["tool_name"])
+	labelRunes := []rune(strings.ToLower(role))
+	labelRunes[0] = unicode.ToTitle(labelRunes[0])
+	label := string(labelRunes)
 	if role == "tool" && name != nil && stringify(name) != "" {
 		label = "Tool — " + stringify(name)
 	}
-	ts := isoTimestamp(firstNonNil(message["created_at"], message["timestamp"]))
+	ts := isoTimestamp(firstNonEmpty(message["created_at"], message["timestamp"]))
 	if ts != "" {
 		return "### " + label + " — " + ts
 	}
 	return "### " + label
 }
 
-func firstNonNil(vals ...any) any {
-	for _, v := range vals {
-		if v != nil {
+func firstNonEmpty(vals ...any) any {
+	for i, v := range vals {
+		if i == len(vals)-1 || (v != nil && v != "" && !isFalsyNumber(v)) {
 			return v
 		}
 	}
 	return nil
 }
 
-func segments(session map[string]any) []map[string]any {
-	raw, ok := session["segments"]
-	if ok {
-		if list, ok := raw.([]any); ok && len(list) > 0 {
-			var out []map[string]any
-			for _, item := range list {
-				if m, ok := item.(map[string]any); ok {
-					out = append(out, m)
-				}
-			}
-			if len(out) > 0 {
-				return out
-			}
+func markdownRows(value any) []map[string]any {
+	list, _ := value.([]any)
+	out := make([]map[string]any, 0, len(list))
+	for _, elem := range list {
+		switch row := elem.(type) {
+		case map[string]any:
+			out = append(out, row)
+		case *pyval.Map:
+			out = append(out, row.M)
 		}
+	}
+	return out
+}
+
+func segments(session map[string]any) []map[string]any {
+	if rows := markdownRows(session["segments"]); len(rows) != 0 {
+		return rows
 	}
 	return []map[string]any{session}
 }
@@ -182,27 +179,10 @@ func segments(session map[string]any) []map[string]any {
 func messageCount(session map[string]any) int {
 	n := 0
 	for _, seg := range segments(session) {
-		n += len(messagesOf(seg))
+		rows, _ := seg["messages"].([]any)
+		n += len(rows)
 	}
 	return n
-}
-
-func messagesOf(session map[string]any) []map[string]any {
-	raw, ok := session["messages"]
-	if !ok || raw == nil {
-		return nil
-	}
-	switch list := raw.(type) {
-	case []any:
-		var out []map[string]any
-		for _, item := range list {
-			if m, ok := item.(map[string]any); ok {
-				out = append(out, m)
-			}
-		}
-		return out
-	}
-	return nil
 }
 
 func renderMessages(session map[string]any) string {
@@ -216,13 +196,13 @@ func renderMessages(session map[string]any) string {
 		if len(segs) > 1 {
 			parts = append(parts, "## Compression segment: "+sessionID(segment)+"\n")
 		}
-		for _, message := range messagesOf(segment) {
+		for _, message := range markdownRows(segment["messages"]) {
 			parts = append(parts, messageHeading(message)+"\n")
 			content := message["content"]
 			rendered := ""
 			if content != nil {
 				if s, ok := content.(string); ok {
-					rendered = strings.TrimRight(s, " \t\n\r")
+					rendered = strings.TrimRightFunc(s, unicode.IsSpace)
 				} else {
 					rendered = jsonBlock(content)
 				}
@@ -270,11 +250,11 @@ func exportBodyWithoutHash(session map[string]any, fmtName string, exportedAt fl
 		{"session_id", sid},
 		{"title", session["title"]},
 		{"source", session["source"]},
-		{"created_at", isoTimestamp(firstNonNil(session["started_at"], session["created_at"]))},
-		{"updated_at", isoTimestamp(firstNonNil(session["last_active"], session["updated_at"]))},
+		{"created_at", isoTimestamp(firstNonEmpty(session["started_at"], session["created_at"]))},
+		{"updated_at", isoTimestamp(firstNonEmpty(session["last_active"], session["updated_at"]))},
 		{"ended_at", isoTimestamp(session["ended_at"])},
 		{"model", session["model"]},
-		{"provider", firstNonNil(session["billing_provider"], session["provider"])},
+		{"provider", firstNonEmpty(session["billing_provider"], session["provider"])},
 		{"cwd", session["cwd"]},
 		{"archived", archived},
 		{"message_count", mc},
@@ -362,20 +342,49 @@ func isFalsyNumber(v any) bool {
 
 // WriteSessionMarkdown writes the official filename into outputDir.
 func WriteSessionMarkdown(session map[string]any, outputDir, fmtName string, exportedAt float64, force bool) (string, error) {
-	if err := os.MkdirAll(outputDir, 0o755); err != nil {
-		return "", err
-	}
-	path := filepath.Join(outputDir, SafeSessionFilename(session, fmtName))
-	if !force {
-		if _, err := os.Stat(path); err == nil {
-			return "", &os.PathError{Op: "create", Path: path, Err: os.ErrExist}
-		}
-	}
 	text, err := RenderSessionMarkdown(session, fmtName, exportedAt)
 	if err != nil {
 		return "", err
 	}
-	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+	return writeMarkdownFile(session, outputDir, fmtName, text, force)
+}
+
+func writeMarkdownFile(session map[string]any, outputDir, fmtName, text string, force bool) (string, error) {
+	name := SafeSessionFilename(session, fmtName)
+	if !filepath.IsLocal(name) || strings.ContainsAny(name, "/\\") {
+		return "", fmt.Errorf("invalid session id for Markdown filename")
+	}
+	if err := os.MkdirAll(outputDir, 0o700); err != nil {
+		return "", err
+	}
+	path := filepath.Join(outputDir, name)
+	// --force may replace a path, never follow a symlink to another file.
+	var file *os.File
+	var err error
+	if force {
+		file, err = os.CreateTemp(outputDir, ".session-export-*")
+	} else {
+		file, err = os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	}
+	if err != nil {
+		return "", err
+	}
+	defer func() {
+		if err != nil {
+			_ = os.Remove(file.Name())
+		}
+	}()
+	_, err = file.WriteString(text)
+	if err == nil {
+		err = file.Sync()
+	}
+	if closeErr := file.Close(); err == nil {
+		err = closeErr
+	}
+	if err == nil && force {
+		err = os.Rename(file.Name(), path)
+	}
+	if err != nil {
 		return "", err
 	}
 	return path, nil
@@ -383,7 +392,7 @@ func WriteSessionMarkdown(session map[string]any, outputDir, fmtName string, exp
 
 // AppendManifestEntry writes one official manifest.jsonl row (keys sorted).
 func AppendManifestEntry(outputDir string, session map[string]any, path, fmtName string, exportedAt float64) error {
-	if err := os.MkdirAll(outputDir, 0o755); err != nil {
+	if err := os.MkdirAll(outputDir, 0o700); err != nil {
 		return err
 	}
 	sum, err := fileSHA256(path)
@@ -392,30 +401,28 @@ func AppendManifestEntry(outputDir string, session map[string]any, path, fmtName
 	}
 	sid := sessionID(session)
 	lineage := session["lineage_session_ids"]
-	if lineage == nil {
+	if isEmpty(lineage) {
 		lineage = []any{sid}
-	}
-	ids := lineage
-	if ids == nil {
-		ids = []any{sid}
 	}
 	m := pyval.NewMap()
 	// sort_keys=True official order
 	m.Set("exported_at", exportedAt)
 	m.Set("format", fmtName)
-	m.Set("lineage_session_ids", ids)
+	m.Set("lineage_session_ids", lineage)
 	m.Set("message_count", int64(messageCount(session)))
 	m.Set("path", path)
 	m.Set("session_id", sid)
 	m.Set("sha256", sum)
 	line := pyval.JSONDumps(m) + "\n"
-	f, err := os.OpenFile(filepath.Join(outputDir, "manifest.jsonl"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile(filepath.Join(outputDir, "manifest.jsonl"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	_, err = f.WriteString(line)
-	return err
+	if _, err = f.WriteString(line); err != nil {
+		f.Close()
+		return err
+	}
+	return f.Close()
 }
 
 func fileSHA256(path string) (string, error) {

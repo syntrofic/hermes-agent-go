@@ -5,25 +5,10 @@ import (
 	"testing"
 )
 
-func TestSkillsInspectSnapshotAndMCPRemoveStayExit70(t *testing.T) {
+func TestMCPRemoveMissingServer(t *testing.T) {
 	oneshotHome(t)
-	for _, args := range [][]string{
-		{"mcp", "remove", "TESTONLY-server"},
-	} {
-		code, so, se := run(args...)
-		if code == 70 {
-			if so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-				t.Fatalf("%v exit70 bad stderr=%q stdout=%q", args, se, so)
-			}
-			continue
-		}
-		if code == 2 && (strings.Contains(se, "unrecognized arguments") ||
-			strings.Contains(se, "the following arguments are required") ||
-			strings.Contains(se, "invalid choice") ||
-			strings.Contains(se, "usage:") ||
-			strings.Contains(se, "error:")) {
-			continue
-		}
-		t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
+	code, so, se := run("mcp", "remove", "TESTONLY-server")
+	if code != 0 || !strings.Contains(so, "Server 'TESTONLY-server' not found in config.") || se != "" {
+		t.Fatalf("exit %d stdout=%q stderr=%q", code, so, se)
 	}
 }

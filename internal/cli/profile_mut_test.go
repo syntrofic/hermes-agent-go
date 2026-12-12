@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -72,7 +73,12 @@ func TestProfileRenameRekeysCheckpointProjects(t *testing.T) {
 		t.Fatalf("stdout %q", so)
 	}
 	newHome := filepath.Join(hh, "profiles", "b")
-	newWD := filepath.Join(newHome, "work", "proj")
+	// Official _normalize_path resolves the absolute workdir before writing
+	// both the migrated metadata and its ledger keys.
+	newWD, err := filepath.EvalSymlinks(filepath.Join(newHome, "work", "proj"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	newHash := ckptProjectHash(newWD)
 	store = filepath.Join(newHome, "checkpoints", "store")
 	if got := git("rev-parse", "refs/hermes/"+newHash); got != tip {
@@ -148,17 +154,26 @@ func TestProfileRenameRemovesOwnedUserUnit(t *testing.T) {
 // delete stops backends bound to the profile (by HERMES_HOME or -p) and leaves others alone,
 // like profiles._stop_profile_backends.
 func TestProfileDeleteStopsBoundBackends(t *testing.T) {
+	if os.Getenv("HERMES_TEST_PROFILE_BACKEND") == "1" {
+		time.Sleep(30 * time.Second)
+		return
+	}
 	tmp := t.TempDir()
 	hh := filepath.Join(tmp, ".hermes")
 	t.Setenv("HOME", tmp)
 	t.Setenv("HERMES_HOME", hh)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, "xdg"))
-	dir := filepath.Join(hh, "profiles", "victim")
+	profile := "victim-" + strconv.Itoa(os.Getpid())
+	dir := filepath.Join(hh, "profiles", profile)
 	os.MkdirAll(dir, 0o755)
 	os.WriteFile(filepath.Join(dir, "config.yaml"), []byte("{}\n"), 0o644)
 	spawn := func(env string, extra ...string) *exec.Cmd {
-		cmd := &exec.Cmd{Path: "/bin/bash", Args: append([]string{"hermes-test", "-c", "sleep 30; true"}, extra...)}
-		cmd.Env = append(os.Environ(), env)
+		// macOS hides the environment of protected binaries such as /bin/bash.
+		// Run our own executable as a stand-in for the user-installed backend.
+		cmd := exec.Command(os.Args[0], "-test.run=^TestProfileDeleteStopsBoundBackends$", "--")
+		cmd.Args[0] = "hermes-test"
+		cmd.Args = append(cmd.Args, extra...)
+		cmd.Env = append(os.Environ(), "HERMES_TEST_PROFILE_BACKEND=1", env)
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)
 		}
@@ -166,18 +181,18 @@ func TestProfileDeleteStopsBoundBackends(t *testing.T) {
 		return cmd
 	}
 	byHome := spawn("HERMES_HOME="+dir, "serve")
-	byFlag := spawn("HERMES_HOME=/elsewhere", "gateway", "-p", "Victim")
+	byFlag := spawn("HERMES_HOME=/elsewhere", "gateway", "-p", strings.ToUpper(profile))
 	other := spawn("HERMES_HOME=/elsewhere", "serve")
 	chat := spawn("HERMES_HOME="+dir, "chat")
 	time.Sleep(200 * time.Millisecond)
 	got := map[int]bool{}
-	for _, p := range profileBoundBackendPIDs("victim", dir) {
+	for _, p := range profileBoundBackendPIDs(profile, dir) {
 		got[p] = true
 	}
 	if !got[byHome.Process.Pid] || !got[byFlag.Process.Pid] || got[other.Process.Pid] || got[chat.Process.Pid] {
 		t.Fatalf("bound pids %v (home %d flag %d other %d chat %d)", got, byHome.Process.Pid, byFlag.Process.Pid, other.Process.Pid, chat.Process.Pid)
 	}
-	code, so, _ := run("profile", "delete", "victim", "-y")
+	code, so, _ := run("profile", "delete", profile, "-y")
 	if code != 0 || !strings.Contains(so, "✓ Stopped 2 profile backend process(es)\n") {
 		t.Fatalf("%d %q", code, so)
 	}

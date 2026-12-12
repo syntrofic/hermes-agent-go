@@ -59,6 +59,7 @@ func TestPortableBadEndpointPathFails(t *testing.T) {
 }
 
 func TestPortableListLocationAvailability(t *testing.T) {
+	host, _ := portableFixtureOS()
 	root := t.TempDir()
 	missing := filepath.Join(root, "TESTONLY-missing")
 	present := filepath.Join(root, "TESTONLY-tool")
@@ -68,7 +69,7 @@ func TestPortableListLocationAvailability(t *testing.T) {
 	}, map[string]any{
 		"worker": map[string]any{
 			"app": map[string]any{
-				"linux": map[string]any{
+				host: map[string]any{
 					"presence": "executable",
 					"location": []any{missing, present},
 				},

@@ -1,0 +1,826 @@
+{
+  "seed": "model:\n  default: initial\n  provider: custom\n  base_url: https://old.invalid/v1\n  api_key: TESTONLY-old-key\nproviders:\n  Mixed.Id:\n    name: Editor\n    base_url: https://fixture.invalid/v1\n    model: local\n    key_env: TESTONLY_EDITOR\n    context_length: 3072\ncustom_providers:\n  - name: Old box\n    base_url: https://oldbox.invalid/v1\n    model: legacy\n    api_key: TESTONLY-box-key\n",
+  "cases": [
+    {
+      "method": "GET",
+      "suffix": "",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "custom",
+            "name": "Custom",
+            "base_url": "https://old.invalid/v1",
+            "model": "initial",
+            "models": [
+              "initial"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": true,
+            "source": "direct-config"
+          },
+          {
+            "id": "Mixed.Id",
+            "name": "Editor",
+            "base_url": "https://fixture.invalid/v1",
+            "model": "local",
+            "models": [
+              "local"
+            ],
+            "api_mode": "",
+            "context_length": 3072,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "${TESTONLY_EDITOR}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "custom",
+          "model": "initial",
+          "base_url": "https://old.invalid/v1"
+        }
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "/missing/activate",
+      "body": null,
+      "status": 404,
+      "response": {
+        "detail": "custom endpoint not found"
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "",
+        "model": "unit",
+        "base_url": "https://provider.invalid/v1/",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false
+      },
+      "status": 400,
+      "response": {
+        "detail": "name required"
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "Test panel",
+        "model": "unit",
+        "base_url": "host",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false
+      },
+      "status": 400,
+      "response": {
+        "detail": "base_url must include scheme and host"
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "Test panel",
+        "model": " ",
+        "base_url": "https://provider.invalid/v1/",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false
+      },
+      "status": 400,
+      "response": {
+        "detail": "model required"
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "Test panel",
+        "model": "unit",
+        "base_url": "https://provider.invalid/v1/",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false,
+        "api_key": "***"
+      },
+      "status": 400,
+      "response": {
+        "detail": "Refusing to save a redacted credential preview; re-enter the full secret to replace it."
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "Test panel",
+        "model": "unit",
+        "base_url": "https://provider.invalid/v1/",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false,
+        "api_key": "TESTONLY-panel-key"
+      },
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "custom",
+            "name": "Custom",
+            "base_url": "https://old.invalid/v1",
+            "model": "initial",
+            "models": [
+              "initial"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": true,
+            "source": "direct-config"
+          },
+          {
+            "id": "Mixed.Id",
+            "name": "Editor",
+            "base_url": "https://fixture.invalid/v1",
+            "model": "local",
+            "models": [
+              "local"
+            ],
+            "api_mode": "",
+            "context_length": 3072,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "${TESTONLY_EDITOR}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "test-panel",
+            "name": "Test panel",
+            "base_url": "https://provider.invalid/v1",
+            "model": "unit",
+            "models": [
+              "unit",
+              "one",
+              "two"
+            ],
+            "api_mode": "chat_completions",
+            "context_length": 8192,
+            "discover_models": false,
+            "has_api_key": true,
+            "api_key_preview": "${HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "custom",
+          "model": "initial",
+          "base_url": "https://old.invalid/v1"
+        },
+        "ok": true,
+        "id": "test-panel"
+      },
+      "model": {
+        "default": "initial",
+        "provider": "custom",
+        "base_url": "https://old.invalid/v1",
+        "api_key": "TESTONLY-old-key"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "POST",
+      "suffix": "/test-panel/activate",
+      "body": null,
+      "status": 200,
+      "response": {
+        "ok": true,
+        "provider": "test-panel",
+        "model": "unit"
+      },
+      "model": {
+        "default": "unit",
+        "provider": "test-panel",
+        "base_url": "https://provider.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "GET",
+      "suffix": "",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "Mixed.Id",
+            "name": "Editor",
+            "base_url": "https://fixture.invalid/v1",
+            "model": "local",
+            "models": [
+              "local"
+            ],
+            "api_mode": "",
+            "context_length": 3072,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "${TESTONLY_EDITOR}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "test-panel",
+            "name": "Test panel",
+            "base_url": "https://provider.invalid/v1",
+            "model": "unit",
+            "models": [
+              "unit",
+              "one",
+              "two"
+            ],
+            "api_mode": "chat_completions",
+            "context_length": 8192,
+            "discover_models": false,
+            "has_api_key": true,
+            "api_key_preview": "${HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY}",
+            "is_current": true,
+            "source": "providers"
+          },
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "test-panel",
+          "model": "unit",
+          "base_url": "https://provider.invalid/v1"
+        }
+      },
+      "model": {
+        "default": "unit",
+        "provider": "test-panel",
+        "base_url": "https://provider.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "Test panel",
+        "model": "unit",
+        "base_url": "https://another.invalid/v1",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false
+      },
+      "status": 400,
+      "response": {
+        "detail": "The saved API key is for https://provider.invalid/v1, not https://another.invalid/v1. Enter the API key for the new address to save this change."
+      },
+      "model": {
+        "default": "unit",
+        "provider": "test-panel",
+        "base_url": "https://provider.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "POST",
+      "suffix": "",
+      "body": {
+        "name": "Test panel",
+        "model": "unit",
+        "base_url": "https://another.invalid/v1",
+        "api_mode": "chat_completions",
+        "models": [
+          "one",
+          "two",
+          "unit"
+        ],
+        "context_length": 8192,
+        "discover_models": false,
+        "api_key": "TESTONLY-new-key",
+        "make_default": true
+      },
+      "status": 400,
+      "response": {
+        "detail": "refusing to overwrite HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY: another endpoint in config.yaml reads it and it holds a different key"
+      },
+      "model": {
+        "default": "unit",
+        "provider": "test-panel",
+        "base_url": "https://provider.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "GET",
+      "suffix": "",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "Mixed.Id",
+            "name": "Editor",
+            "base_url": "https://fixture.invalid/v1",
+            "model": "local",
+            "models": [
+              "local"
+            ],
+            "api_mode": "",
+            "context_length": 3072,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "${TESTONLY_EDITOR}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "test-panel",
+            "name": "Test panel",
+            "base_url": "https://provider.invalid/v1",
+            "model": "unit",
+            "models": [
+              "unit",
+              "one",
+              "two"
+            ],
+            "api_mode": "chat_completions",
+            "context_length": 8192,
+            "discover_models": false,
+            "has_api_key": true,
+            "api_key_preview": "${HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY}",
+            "is_current": true,
+            "source": "providers"
+          },
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "test-panel",
+          "model": "unit",
+          "base_url": "https://provider.invalid/v1"
+        }
+      },
+      "model": {
+        "default": "unit",
+        "provider": "test-panel",
+        "base_url": "https://provider.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "POST",
+      "suffix": "/Mixed.Id/activate",
+      "body": null,
+      "status": 200,
+      "response": {
+        "ok": true,
+        "provider": "Mixed.Id",
+        "model": "local"
+      },
+      "model": {
+        "default": "local",
+        "provider": "Mixed.Id",
+        "base_url": "https://fixture.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "TESTONLY_EDITOR"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "GET",
+      "suffix": "",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "Mixed.Id",
+            "name": "Editor",
+            "base_url": "https://fixture.invalid/v1",
+            "model": "local",
+            "models": [
+              "local"
+            ],
+            "api_mode": "",
+            "context_length": 3072,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "${TESTONLY_EDITOR}",
+            "is_current": true,
+            "source": "providers"
+          },
+          {
+            "id": "test-panel",
+            "name": "Test panel",
+            "base_url": "https://provider.invalid/v1",
+            "model": "unit",
+            "models": [
+              "unit",
+              "one",
+              "two"
+            ],
+            "api_mode": "chat_completions",
+            "context_length": 8192,
+            "discover_models": false,
+            "has_api_key": true,
+            "api_key_preview": "${HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "Mixed.Id",
+          "model": "local",
+          "base_url": "https://fixture.invalid/v1"
+        }
+      },
+      "model": {
+        "default": "local",
+        "provider": "Mixed.Id",
+        "base_url": "https://fixture.invalid/v1",
+        "api_mode": "chat_completions",
+        "key_env": "TESTONLY_EDITOR"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/Mixed.Id",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "test-panel",
+            "name": "Test panel",
+            "base_url": "https://provider.invalid/v1",
+            "model": "unit",
+            "models": [
+              "unit",
+              "one",
+              "two"
+            ],
+            "api_mode": "chat_completions",
+            "context_length": 8192,
+            "discover_models": false,
+            "has_api_key": true,
+            "api_key_preview": "${HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY}",
+            "is_current": false,
+            "source": "providers"
+          },
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "",
+          "model": "local",
+          "base_url": ""
+        },
+        "ok": true
+      },
+      "model": {
+        "default": "local",
+        "api_mode": "chat_completions"
+      },
+      "env": [
+        "HERMES_PROVIDER_TEST_PANEL_6450FE40_API_KEY"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/test-panel",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": false,
+            "source": "custom_providers"
+          }
+        ],
+        "current": {
+          "provider": "",
+          "model": "local",
+          "base_url": ""
+        },
+        "ok": true
+      },
+      "model": {
+        "default": "local",
+        "api_mode": "chat_completions"
+      },
+      "env": []
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/test-panel",
+      "body": null,
+      "status": 404,
+      "response": {
+        "detail": "custom endpoint not found"
+      },
+      "model": {
+        "default": "local",
+        "api_mode": "chat_completions"
+      },
+      "env": []
+    },
+    {
+      "method": "POST",
+      "suffix": "/old-box/activate",
+      "body": null,
+      "status": 200,
+      "response": {
+        "ok": true,
+        "provider": "old-box",
+        "model": "legacy"
+      },
+      "model": {
+        "default": "legacy",
+        "api_mode": "chat_completions",
+        "provider": "old-box",
+        "base_url": "https://oldbox.invalid/v1",
+        "api_key": "TESTONLY-box-key"
+      },
+      "env": []
+    },
+    {
+      "method": "GET",
+      "suffix": "",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [
+          {
+            "id": "old-box",
+            "name": "Old box",
+            "base_url": "https://oldbox.invalid/v1",
+            "model": "legacy",
+            "models": [
+              "legacy"
+            ],
+            "api_mode": "",
+            "context_length": null,
+            "discover_models": true,
+            "has_api_key": true,
+            "api_key_preview": "\u00abredacted:TEST...-key\u00bb",
+            "is_current": true,
+            "source": "providers"
+          }
+        ],
+        "current": {
+          "provider": "old-box",
+          "model": "legacy",
+          "base_url": "https://oldbox.invalid/v1"
+        }
+      },
+      "model": {
+        "default": "legacy",
+        "api_mode": "chat_completions",
+        "provider": "old-box",
+        "base_url": "https://oldbox.invalid/v1",
+        "api_key": "TESTONLY-box-key"
+      },
+      "env": []
+    },
+    {
+      "method": "DELETE",
+      "suffix": "/old-box",
+      "body": null,
+      "status": 200,
+      "response": {
+        "endpoints": [],
+        "current": {
+          "provider": "",
+          "model": "legacy",
+          "base_url": ""
+        },
+        "ok": true
+      },
+      "model": {
+        "default": "legacy",
+        "api_mode": "chat_completions"
+      },
+      "env": []
+    }
+  ]
+}

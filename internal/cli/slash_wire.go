@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"bufio"
 	"fmt"
 	"io"
 	"os"
@@ -9,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/checkpoints"
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/plugins"
@@ -28,6 +28,9 @@ func runSlashQuery(c *Ctx, query string, env *slash.Env) int {
 		env = buildSlashEnv(c)
 	}
 	res := slash.Dispatch(query, env)
+	if res.Prompt != "" {
+		return runSessionTurn(c, res.Prompt, "")
+	}
 	if res.NotSlash {
 		return -1
 	}
@@ -36,34 +39,6 @@ func runSlashQuery(c *Ctx, query string, env *slash.Env) int {
 	}
 	if res.Exit {
 		return 0
-	}
-	return 0
-}
-
-func runScriptableChat(c *Ctx) int {
-	env := buildSlashEnv(c)
-	sc := bufio.NewScanner(c.Stdin)
-	// Official slash lines can include a long /help dump request; 1MiB is plenty
-	// and avoids a 64KiB default cut mid-command.
-	sc.Buffer(make([]byte, 0, 64*1024), 1<<20)
-	for sc.Scan() {
-		line := strings.TrimRight(sc.Text(), "\r")
-		if strings.TrimSpace(line) == "" {
-			continue
-		}
-		if slash.LooksLikeSlashCommand(strings.TrimSpace(line)) {
-			if code := runSlashQuery(c, line, env); code != 0 {
-				return code
-			}
-			continue
-		}
-		if code := runOneshot(c, line); code != 0 {
-			return code
-		}
-	}
-	if err := sc.Err(); err != nil && err != io.EOF {
-		fmt.Fprintln(c.Stderr, "hermes:", err)
-		return 1
 	}
 	return 0
 }
@@ -77,7 +52,10 @@ func stdinIsTTY(r io.Reader) bool {
 }
 
 func buildSlashEnv(c *Ctx) *slash.Env {
-	env := &slash.Env{CLI: true}
+	env := &slash.Env{CLI: true, Journey: func(args string) string { return slashJourney(c, args) }}
+	env.LocalDiff = true
+	env.Curator = func(args string) string { return slashCurator(c, args) }
+	env.Debug = func(args string) string { return slashDebug(c, args) }
 	env.Profile = strings.TrimSpace(os.Getenv("HERMES_PROFILE"))
 	if env.Profile == "" {
 		env.Profile = "default"
@@ -101,7 +79,19 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 	cfg, _ := config.Load(home.ConfigPath())
 	env.VoiceRecordKey = voice.RecordKeyFromConfig(cfg)
 	if env.Model == "" && cfg != nil {
-		env.Model = cfgScalar(cfg, "model")
+		if v, ok := config.GetNested(cfg, []string{"model", "default"}); ok {
+			env.Model = strings.TrimSpace(pyval.Str(v))
+		} else if v, ok := cfg.Get("model"); ok {
+			// Legacy root string model (pre-canonicalize).
+			if _, isMap := v.(*pyval.Map); !isMap {
+				env.Model = strings.TrimSpace(pyval.Str(v))
+			}
+		}
+	}
+	if env.Provider == "" && cfg != nil {
+		if v, ok := config.GetNested(cfg, []string{"model", "provider"}); ok {
+			env.Provider = strings.TrimSpace(pyval.Str(v))
+		}
 	}
 	if env.BaseURL == "" {
 		env.BaseURL = strings.TrimSpace(os.Getenv("OPENAI_BASE_URL"))
@@ -126,6 +116,7 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 	} else if wd, err := os.Getwd(); err == nil {
 		env.WorkingDir = wd
 	}
+	env.CheckpointManager = checkpoints.New(home.Dir(), env.WorkingDir, nsBool(c.Args, "checkpoints"))
 	timeout := "180"
 	if cfg != nil {
 		if v, ok := config.GetNested(cfg, []string{"terminal", "timeout"}); ok {
@@ -159,7 +150,80 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 	}
 	fillSlashSessions(env)
 	fillSlashPlugins(env, cfg)
+	fillSlashDisplay(env, cfg)
 	return env
+}
+
+// fillSlashDisplay seeds the classic-REPL display state the way HermesCLI.__init__ does
+// from CLI_CONFIG["display"] (defaults merged).
+func fillSlashDisplay(env *slash.Env, cfg *pyval.Map) {
+	env.HermesHome = home.Dir()
+	var display *pyval.Map
+	if cfg != nil {
+		display, _ = cfg.M["display"].(*pyval.Map)
+	}
+	if display == nil {
+		display = pyval.NewMap()
+	}
+	sb, ok := display.Get("statusbar")
+	if !ok {
+		sb, ok = display.Get("tui_statusbar")
+	}
+	env.StatusBarHidden = !slash.StatusBarVisibleFromDisplay(sb, ok)
+	if v, ok := display.Get("battery"); ok {
+		env.BatteryVisible = slash.PyTruthy(v)
+	}
+	bim, ok := display.Get("busy_input_mode")
+	env.BusyInputMode = slash.BusyInputModeFromConfig(bim, ok)
+	if v, ok := display.Get("tui_status_indicator"); ok && v != nil {
+		env.IndicatorStyle = pyval.Str(v)
+	}
+	if v, ok := display.Get("skin"); ok && v != nil {
+		if s := strings.TrimSpace(pyval.Str(v)); s != "" {
+			env.ActiveSkin = s
+		}
+	}
+	if env.ActiveSkin == "" {
+		env.ActiveSkin = "default"
+	}
+	if v, ok := display.Get("personality"); ok {
+		env.Personality = strings.ToLower(strings.TrimSpace(pyval.Str(v)))
+		if env.Personality == "none" || env.Personality == "default" || env.Personality == "neutral" {
+			env.Personality = ""
+		}
+	}
+	if cfg != nil {
+		if a, ok := cfg.M["agent"].(*pyval.Map); ok {
+			if v, ok := a.Get("service_tier"); ok && v != nil {
+				s := strings.TrimSpace(pyval.Str(v))
+				switch strings.ToLower(s) {
+				case "", "normal", "none", "null":
+					env.ServiceTier = ""
+				case "fast":
+					env.ServiceTier = "priority"
+				default:
+					env.ServiceTier = s
+				}
+			}
+		}
+	}
+	if env.Model == "" && cfg != nil {
+		if m, ok := cfg.M["model"].(*pyval.Map); ok {
+			if v, ok := m.Get("default"); ok {
+				env.Model = strings.TrimSpace(pyval.Str(v))
+			}
+			if v, ok := m.Get("provider"); ok {
+				env.Provider = strings.TrimSpace(pyval.Str(v))
+			}
+			if env.BaseURL == "" {
+				if v, ok := m.Get("base_url"); ok {
+					env.BaseURL = strings.TrimSpace(pyval.Str(v))
+				}
+			}
+		} else if v, ok := cfg.Get("model"); ok {
+			env.Model = strings.TrimSpace(pyval.Str(v))
+		}
+	}
 }
 
 func yoloLockedFromEnv() bool {
@@ -276,7 +340,6 @@ func isExplicitFalse(v any) bool {
 	}
 }
 
-
 // fillSlashPlugins binds /plugins glance rows from already-used DiscoverAll
 // (same disk scan as `hermes plugins list`). No plugin manager / no apply.
 func fillSlashPlugins(env *slash.Env, cfg *pyval.Map) {
@@ -318,6 +381,9 @@ func coerceScalar(v any) any {
 
 func fillSlashSessions(env *slash.Env) {
 	path := store.DefaultPath(home.Dir())
+	env.Insights = func(days int, source string) string {
+		return sessionInsightsText(path, days, source)
+	}
 	if !store.Exists(path) {
 		env.HasSessionDB = false
 		return

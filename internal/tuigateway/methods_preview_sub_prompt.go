@@ -27,9 +27,7 @@ func init() {
 		})
 	})
 
-	Register("prompt.submit", func(c Conn, rid any, params map[string]any) any {
-		return Err(rid, 4001, "session not found")
-	})
+	Register("prompt.submit", submitLivePrompt)
 	Register("prompt.btw", func(c Conn, rid any, params map[string]any) any {
 		return Err(rid, 4001, "session not found")
 	})

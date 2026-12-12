@@ -2,11 +2,14 @@ package proc
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 	"syscall"
@@ -88,14 +91,32 @@ func readPid(t *testing.T, path string) int {
 }
 
 func TestRunTimeoutKillsWholeGroupAndEscapees(t *testing.T) {
+	// Use a helper subprocess so this actually exercises setsid on macOS, where
+	// there is no setsid executable. Record the PID only after a successful spawn.
+	if os.Getenv("HERMES_TEST_SPAWN_TREE") == "1" {
+		for _, name := range []string{"grand", "escaped"} {
+			cmd := exec.Command("sleep", "60")
+			cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: name == "escaped"}
+			if err := cmd.Start(); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(name, []byte(strconv.Itoa(cmd.Process.Pid)+"\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		time.Sleep(60 * time.Second)
+		return
+	}
 	dir := t.TempDir()
 	grand := filepath.Join(dir, "grand")
 	escaped := filepath.Join(dir, "escaped")
-	script := "sleep 60 & echo $! > " + grand + "; setsid sleep 60 & echo $! > " + escaped + "; wait"
 	t0 := time.Now()
 	done := make(chan Result)
 	go func() {
-		done <- Run(context.Background(), Cmd{Argv: []string{"sh", "-c", script}, Timeout: 700 * time.Millisecond})
+		done <- Run(context.Background(), Cmd{
+			Argv: []string{os.Args[0], "-test.run=^TestRunTimeoutKillsWholeGroupAndEscapees$"},
+			Dir:  dir, Env: append(os.Environ(), "HERMES_TEST_SPAWN_TREE=1"), Timeout: 700 * time.Millisecond,
+		})
 	}()
 	g, e := readPid(t, grand), readPid(t, escaped)
 	r := <-done
@@ -211,4 +232,67 @@ func TestPidHelpers(t *testing.T) {
 		t.Fatal("nonpositive")
 	}
 	_ = json.Valid
+}
+
+func TestChildProcessInfo(t *testing.T) {
+	if os.Getenv("HERMES_TEST_PROC_INFO") == "1" {
+		var b [1]byte
+		os.Stdin.Read(b[:])
+		return
+	}
+	cmd := exec.Command(os.Args[0], "-test.run=^TestChildProcessInfo$", "--", "two words", "", "end")
+	cmd.Env = []string{"HERMES_TEST_PROC_INFO=1", "HERMES_HOME=/tmp/space and=equals"}
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	stdin, err := cmd.StdinPipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	defer func() { stdin.Close(); cmd.Process.Kill(); cmd.Wait() }()
+	pid := cmd.Process.Pid
+	if got := ProcessArgv(pid); !slices.Equal(got, cmd.Args) {
+		t.Fatalf("child argv = %q, want %q", got, cmd.Args)
+	}
+	if got := ProcessEnv(pid, "HERMES_HOME"); got != "/tmp/space and=equals" {
+		t.Fatalf("child HERMES_HOME = %q", got)
+	}
+	if !slices.Contains(Descendants(os.Getpid()), pid) || !slices.Contains(GroupMembers(pid), pid) {
+		t.Fatal("child missing from descendants or its group")
+	}
+	peers := PeerPIDs()
+	if !slices.Contains(peers, pid) || slices.Contains(peers, os.Getpid()) || slices.Contains(peers, os.Getppid()) {
+		t.Fatal("unexpected self, ancestor or child filtering")
+	}
+	stdin.Close()
+	deadline := time.Now().Add(3 * time.Second)
+	for !IsZombie(pid) {
+		if time.Now().After(deadline) {
+			t.Fatal("exited child was not identified as a zombie before wait")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+func TestStartWithOutputDrainsBeforeWaitReturns(t *testing.T) {
+	for _, pty := range []bool{false, true} {
+		var stdout, stderr bytes.Buffer
+		p, err := StartWithOutput(context.Background(), Cmd{
+			Argv: []string{"sh", "-c", "printf out; printf err >&2"}, PTY: pty,
+		}, &stdout, &stderr)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if code, err := p.Wait(); err != nil || code != 0 {
+			t.Fatalf("wait: %d, %v", code, err)
+		}
+		wantOut, wantErr := "out", "err"
+		if pty {
+			wantOut, wantErr = "outerr", ""
+		}
+		if stdout.String() != wantOut || stderr.String() != wantErr {
+			t.Fatalf("PTY=%v: stdout %q, stderr %q", pty, stdout.String(), stderr.String())
+		}
+	}
 }

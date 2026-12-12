@@ -1,0 +1,206 @@
+{
+  "cases": [
+    {
+      "name": "rearm_at",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}]}\n",
+        "config.yaml": "timezone: Asia/Shanghai\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "sAmPle",
+            "--at",
+            "2099-05-12T17:21:01+08:00"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "ex01",
+            "--at",
+            "2099-04-30T12:01:07.123Z"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "Sample",
+            "--at",
+            "2099-01-30T10:20"
+          ]
+        }
+      ],
+      "watch": [
+        "jsonmask:cron/jobs.json|updated_at"
+      ]
+    },
+    {
+      "name": "rearm_now",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}]}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "ex01",
+            "--run-now"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "Sample",
+            "--at",
+            "in 30m"
+          ]
+        }
+      ],
+      "watch": [
+        "jsonmask:cron/jobs.json|updated_at|run_at|next_run_at|display|schedule_display"
+      ],
+      "scrub": [
+        "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{6})?[+-]\\d\\d:\\d\\d"
+      ]
+    },
+    {
+      "name": "rearm_refused",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}, {\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}, {\"id\": \"ex03\", \"name\": \"daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}]}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "Sample",
+            "--run-now",
+            "--at",
+            "in 30m"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "missing",
+            "--run-now"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "daily",
+            "--at",
+            "2099-01-02"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "ex02",
+            "--run-now"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "ex01",
+            "--at",
+            "30m"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "ex01",
+            "--at",
+            "2020-02-01T10:03:00Z"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "resume",
+            "ex01",
+            "--at",
+            "bogus"
+          ]
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "no_jobs",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "doctor"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "status"
+          ]
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "healthy",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}, {\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}]}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "doctor"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "status"
+          ]
+        }
+      ],
+      "watch": []
+    },
+    {
+      "name": "unhealthy",
+      "files": {
+        "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}, {\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}, {\"id\": \"ex03\", \"name\": \"Broken\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"broken\", \"last_status\": \"error\", \"last_error\": \"provider failed\", \"last_delivery_error\": \"invalid  target\\nsecond line\", \"last_delivery_unverified\": [\"bot\", \"inbox\"], \"last_dispatch\": {\"kind\": \"catch_up\", \"lateness_seconds\": 9070, \"scheduled_at\": \"test-scheduled\", \"dispatched_at\": \"test-dispatched\"}, \"last_fire_error\": {\"at\": \"yesterday\", \"detail\": \"not running\"}, \"no_agent\": true, \"timezone\": \"Not/Anywhere\", \"grace_minutes\": 1441}, {\"id\": \"ex04\", \"name\": \"Missing\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": null, \"script\": \"missing.sh\", \"workdir\": \"/not/a/real/path/to/cron/workdir\", \"grace_minutes\": 15}]}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "cron",
+            "doctor"
+          ]
+        },
+        {
+          "argv": [
+            "cron",
+            "status"
+          ]
+        }
+      ],
+      "watch": []
+    }
+  ]
+}

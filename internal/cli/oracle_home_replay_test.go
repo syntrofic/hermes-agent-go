@@ -1,27 +1,30 @@
 package cli
 
 import (
-	"time"
-	"sync"
 	"bytes"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/syntrofic/hermes-agent-go/internal/pyval"
+	"gopkg.in/yaml.v3"
 	"math/rand"
 	_ "modernc.org/sqlite"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"reflect"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 	"unicode/utf8"
-	"github.com/syntrofic/hermes-agent-go/internal/pyval"
-	"gopkg.in/yaml.v3"
 )
 
 // oracleHomeCase is one case recorded by scripts/oracle_home_cases.py from official v0.23.6.
@@ -35,16 +38,16 @@ type oracleHomeCase struct {
 	Err   bool                `json:"stderr"`
 	Watch []string            `json:"watch"`
 	Steps []struct {
-		Argv              []string          `json:"argv"`
-		Stdin             string            `json:"stdin"`
-		Env               map[string]string `json:"env"`
-		InterruptAfter    *float64          `json:"interrupt_after"`
-		InterruptWaitFor  string            `json:"interrupt_wait_for"`
-		InterruptSQL      []string          `json:"interrupt_sql"`
-		Exit              int               `json:"exit"`
-		Stdout            string            `json:"stdout"`
-		Stderr            string            `json:"stderr"`
-		Files             map[string]any    `json:"files"`
+		Argv             []string          `json:"argv"`
+		Stdin            string            `json:"stdin"`
+		Env              map[string]string `json:"env"`
+		InterruptAfter   *float64          `json:"interrupt_after"`
+		InterruptWaitFor string            `json:"interrupt_wait_for"`
+		InterruptSQL     []string          `json:"interrupt_sql"`
+		Exit             int               `json:"exit"`
+		Stdout           string            `json:"stdout"`
+		Stderr           string            `json:"stderr"`
+		Files            map[string]any    `json:"files"`
 	} `json:"steps"`
 }
 
@@ -181,7 +184,7 @@ func oracleWatched(t *testing.T, hh, rel string) any {
 func tmpMasked(v any, tmp string) any {
 	switch x := v.(type) {
 	case string:
-		return strings.ReplaceAll(x, tmp, "<TMP>")
+		return strings.ReplaceAll(oraclePath(x, tmp), tmp, "<TMP>")
 	case []any:
 		out := make([]any, len(x))
 		for i, e := range x {
@@ -207,7 +210,53 @@ func normJSON(v any) any {
 
 // replayOracleHomeSuite runs every recorded case against the Go CLI in a fresh home
 // (HOME=<tmp>/u, HERMES_HOME=<tmp>/u/.hermes) and compares stdout, exit and watched files.
+// Resolve only aliases of the per-test directory. Comparisons still include
+// every relative component, byte of file content, permission and symlink.
+func oraclePath(s, tmp string) string {
+	if real, err := filepath.EvalSymlinks(tmp); err == nil && real != tmp {
+		return strings.ReplaceAll(s, real, tmp)
+	}
+	return s
+}
+
+var touchPast = regexp.MustCompile(`^touch -d '([0-9]+) days ago' ([a-zA-Z0-9._/-]+)$`)
+var fixtureDate = regexp.MustCompile(`\$\(date -u -d '([0-9]+) days ago' \+%Y-%m-%dT%H:%M:%S\+00:00\)`)
+
+func runMCPDeviceMock(t *testing.T, hh, tmp string) {
+	t.Helper()
+	portFile := filepath.Join(tmp, "base.txt")
+	cmd := exec.Command("python3", "fixtures/mcp_oauth_device_mock.py", portFile)
+	cmd.Dir = hh
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + os.Getenv("HOME"), "HERMES_HOME=" + hh}
+	var se bytes.Buffer
+	cmd.Stderr = &se
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	deferCleanup := make(chan struct{})
+	go func() { cmd.Wait(); close(deferCleanup) }()
+	t.Cleanup(func() { cmd.Process.Kill(); <-deferCleanup })
+	deadline := time.After(10 * time.Second)
+	for {
+		if b, err := os.ReadFile(portFile); err == nil && strings.HasPrefix(string(b), "http://127.0.0.1:") {
+			return
+		}
+		select {
+		case <-deferCleanup:
+			t.Fatalf("mock died: %s", se.String())
+		case <-deadline:
+			t.Fatal("MCP mock did not become ready")
+		case <-time.After(20 * time.Millisecond):
+		}
+	}
+}
+
 func replayOracleHomeSuite(t *testing.T, golden string) {
+	t.Helper()
+	replayOracleHomeSuiteWithSetup(t, golden, nil)
+}
+
+func replayOracleHomeSuiteWithSetup(t *testing.T, golden string, setup func(*testing.T, *oracleHomeCase)) {
 	raw, err := os.ReadFile(filepath.Join("..", "..", "testdata", "golden", "oracle", golden))
 	if err != nil {
 		t.Fatal(err)
@@ -228,6 +277,9 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 			t.Setenv("TZ", "UTC")
 			t.Setenv("NO_COLOR", "1")
 			t.Setenv("COLUMNS", "100")
+			if setup != nil {
+				setup(t, &tc)
+			}
 			for rel, text := range tc.Files {
 				p := filepath.Join(hh, rel)
 				os.MkdirAll(filepath.Dir(p), 0o755)
@@ -256,10 +308,40 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				}
 				db.Close()
 			}
+			skillAddr := "<SKILL_HTTP>"
 			for _, line := range tc.Setup {
+				switch line {
+				case "@serve-skills":
+					srv := httptest.NewServer(http.FileServer(http.Dir(filepath.Join(tmp, "serve"))))
+					t.Cleanup(srv.Close)
+					skillAddr = strings.TrimPrefix(srv.URL, "http://")
+					continue
+				case "@serve-mcp-device":
+					runMCPDeviceMock(t, hh, tmp)
+					continue
+				}
+				if fields := touchPast.FindStringSubmatch(line); fields != nil && filepath.IsLocal(fields[2]) {
+					days, _ := strconv.Atoi(fields[1])
+					stamp := time.Now().UTC().AddDate(0, 0, -days)
+					if err := os.Chtimes(filepath.Join(hh, fields[2]), stamp, stamp); err != nil {
+						t.Fatal(err)
+					}
+					continue
+				}
+				line = fixtureDate.ReplaceAllStringFunc(line, func(expr string) string {
+					days, _ := strconv.Atoi(fixtureDate.FindStringSubmatch(expr)[1])
+					return time.Now().UTC().AddDate(0, 0, -days).Format("2006-01-02T15:04:05+00:00")
+				})
 				cmd := exec.Command("sh", "-c", strings.ReplaceAll(line, "<TMP>", tmp))
 				cmd.Dir = hh
 				cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + h, "HERMES_HOME=" + hh, "TZ=UTC", "LANG=C.UTF-8"}
+				// The Go fixtures have no external dependencies. Reuse the toolchain's
+				// standard library cache across isolated HOME directories.
+				for _, key := range []string{"GOCACHE", "GOMAXPROCS"} {
+					if value := os.Getenv(key); value != "" {
+						cmd.Env = append(cmd.Env, key+"="+value)
+					}
+				}
 				if out, err := cmd.CombinedOutput(); err != nil {
 					t.Fatalf("setup %q: %v\n%s", line, err, out)
 				}
@@ -273,12 +355,13 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				runStdin = strings.NewReader(st.Stdin)
 				argv := make([]string, len(st.Argv))
 				for k, a := range st.Argv {
-					argv[k] = strings.ReplaceAll(a, "<TMP>", tmp)
+					argv[k] = strings.ReplaceAll(strings.ReplaceAll(a, "<TMP>", tmp), "<SKILL_HTTP>", skillAddr)
 				}
 				// The recorder runs each official step with cwd=<TMP> (scripts/oracle_home_cases.py);
 				// cwd-sensitive commands (project-root discovery, relative output paths) need the same.
 				prevWD, _ := os.Getwd()
 				os.Chdir(tmp)
+				t.Setenv("PWD", tmp)
 				var code int
 				var so, se string
 				if len(st.InterruptSQL) > 0 || st.InterruptWaitFor != "" {
@@ -288,12 +371,13 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				}
 				os.Chdir(prevWD)
 				runStdin = prev
+				so = strings.ReplaceAll(oraclePath(so, tmp), skillAddr, "<SKILL_HTTP>")
 				so = strings.ReplaceAll(strings.ReplaceAll(so, h, "<HOME>"), tmp, "<TMP>")
 				for _, pat := range tc.Scrub {
 					so = regexp.MustCompile(pat).ReplaceAllString(so, "<SCRUB>")
 				}
 				if tc.Err {
-					se = strings.ReplaceAll(strings.ReplaceAll(se, h, "<HOME>"), tmp, "<TMP>")
+					se = strings.ReplaceAll(strings.ReplaceAll(oraclePath(se, tmp), h, "<HOME>"), tmp, "<TMP>")
 					for _, pat := range tc.Scrub {
 						se = regexp.MustCompile(pat).ReplaceAllString(se, "<SCRUB>")
 					}
@@ -304,12 +388,27 @@ func replayOracleHomeSuite(t *testing.T, golden string) {
 				if code != st.Exit {
 					t.Errorf("step %d %v: exit %d, want %d (stderr %q)", i, st.Argv, code, st.Exit, se)
 				}
+				if golden == "egress.json" {
+					// PID width affects only this padded cell after redaction.
+					paddedPID := regexp.MustCompile(`(?m)^(  Process +<SCRUB>) +$`)
+					so = paddedPID.ReplaceAllString(so, "$1")
+					st.Stdout = paddedPID.ReplaceAllString(st.Stdout, "$1")
+				}
 				if so != st.Stdout {
 					t.Errorf("step %d %v stdout\n got: %q\nwant: %q", i, st.Argv, so, st.Stdout)
 				}
 				got := map[string]any{}
 				for _, rel := range tc.Watch {
 					got[rel] = oracleWatched(t, hh, rel)
+				}
+				if skillAddr != "<SKILL_HTTP>" {
+					b, err := json.Marshal(got)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := json.Unmarshal(bytes.ReplaceAll(b, []byte(skillAddr), []byte("<SKILL_HTTP>")), &got); err != nil {
+						t.Fatal(err)
+					}
 				}
 				if g, w := tmpMasked(normJSON(got), tmp), normJSON(st.Files); !reflect.DeepEqual(g, w) {
 					t.Errorf("step %d %v files\n got: %v\nwant: %v", i, st.Argv, g, w)
@@ -348,18 +447,18 @@ func pyTempDir(t *testing.T) string {
 func TestCronLedgerMatchOfficial(t *testing.T)  { replayOracleHomeSuite(t, "cron_ledger.json") }
 func TestCheckpointsMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "checkpoints.json") }
 func TestCheckpointsPruneMatchOfficial(t *testing.T) {
-	replayOracleHomeSuite(t, "checkpoints_prune.json")
+	replayOracleHomeSuite(t, checkpointPruneGolden())
 }
 func TestProfileReadMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "profile_read.json") }
 func TestProfileInfoAliasMatchOfficial(t *testing.T) {
-	replayOracleHomeSuite(t, "profile_info_alias.json")
+	replayOracleHomeSuiteWithSetup(t, "profile_info_alias.json", profilePlatformFixture)
 }
 func TestProfileDescribeRenameIdentityMatchOfficial(t *testing.T) {
-	replayOracleHomeSuite(t, "profile_rename.json")
+	replayOracleHomeSuiteWithSetup(t, "profile_rename.json", profilePlatformFixture)
 }
 func TestProfileDeleteMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "profile_delete.json") }
 func TestProfileExportImportMatchOfficial(t *testing.T) {
-	replayOracleHomeSuite(t, "profile_archive.json")
+	replayOracleHomeSuiteWithSetup(t, "profile_archive.json", profilePlatformFixture)
 }
 
 // oracleJSONMask mirrors the "jsonmask:<relpath>|<key-regex>" watch of scripts/oracle_home_cases.py:
@@ -403,14 +502,20 @@ func oracleJSONMask(hh, spec string) any {
 }
 func TestSkillsLocalStateMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_local.json") }
 func TestSkillsBundledOpsMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_bundled.json") }
-func TestSkillsUninstallMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_uninstall.json") }
-func TestSkillsAuditConfigMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_audit_config.json") }
+func TestSkillsUninstallMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "skills_uninstall.json")
+}
+func TestSkillsAuditConfigMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "skills_audit_config.json")
+}
 
 func TestProfileExportRedactMatchOfficial(t *testing.T) {
 	replayOracleHomeSuite(t, "profile_archive_redact.json")
 }
 func TestSkillsCheckMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_check.json") }
-func TestSkillsHubOfflineMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_offline.json") }
+func TestSkillsHubOfflineMatchOfficial(t *testing.T) {
+	replayOracleHomeSuite(t, "skills_hub_offline.json")
+}
 func TestSkillsHubNetMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "skills_hub_net.json") }
 
 // concurrentBuf is a mutex-protected buffer for watching stdout while Run executes.
@@ -475,3 +580,7 @@ func runWithInterruptSQL(t *testing.T, hermesHome string, argv []string, waitFor
 		return -1, outB.String(), errB.String()
 	}
 }
+
+func TestSlackMatchOfficial(t *testing.T)      { replayOracleHomeSuite(t, "slack.json") }
+func TestMcpTestMatchOfficial(t *testing.T)    { replayOracleHomeSuite(t, "mcp_test.json") }
+func TestMcpCatalogMatchOfficial(t *testing.T) { replayOracleHomeSuite(t, "mcp_catalog.json") }

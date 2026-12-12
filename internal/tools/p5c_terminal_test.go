@@ -27,7 +27,7 @@ func TestProcessManageBackgroundPollWaitKill(t *testing.T) {
 	got := Terminal(map[string]any{"command": "sleep 30", "background": true}, env)
 	m := asMap(t, got)
 	sid, _ := m["session_id"].(string)
-	if m["background"] != true || !strings.HasPrefix(sid, "proc_") {
+	if m["output"] != "Background process started" || !strings.HasPrefix(sid, "proc_") {
 		t.Fatalf("start %s", got)
 	}
 	// prefix lookup
@@ -40,9 +40,9 @@ func TestProcessManageBackgroundPollWaitKill(t *testing.T) {
 	if asMap(t, blocked)["status"] != "blocked" {
 		t.Fatalf("bg hardline %s", blocked)
 	}
-	// pty still refused
+	// PTYs require a tracked background process.
 	pty := Terminal(map[string]any{"command": "echo x", "pty": true}, env)
-	if asMap(t, pty)["status"] != "blocked" || !strings.Contains(asMap(t, pty)["error"].(string), "pty=true is not implemented") {
+	if !strings.Contains(asMap(t, pty)["error"].(string), "pty requires background=true") {
 		t.Fatalf("pty %s", pty)
 	}
 	killed := ProcessManage(map[string]any{"action": "kill", "session_id": sid[5:9]}, env) // prefix
@@ -66,7 +66,7 @@ func TestProcessManageBackgroundPollWaitKill(t *testing.T) {
 func TestProcessManageUnknownAndMissing(t *testing.T) {
 	env := p5env(t)
 	got := ProcessManage(map[string]any{"action": "handoff", "session_id": "proc_nope"}, env)
-	if !strings.Contains(asMap(t, got)["error"].(string), "not implemented yet") {
+	if !strings.Contains(asMap(t, got)["error"].(string), "handoff is only available to a running subagent") {
 		t.Fatalf("handoff %s", got)
 	}
 	got = ProcessManage(map[string]any{"action": "poll"}, env)

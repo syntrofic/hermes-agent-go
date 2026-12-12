@@ -1,0 +1,130 @@
+[
+  {
+    "platform": "linux",
+    "system": false,
+    "verb": "start",
+    "state": "installed",
+    "calls": [
+      "systemctl --user start hermes-gateway-work"
+    ],
+    "installed": true,
+    "stdout": "✓ User service started\n"
+  },
+  {
+    "platform": "linux",
+    "system": false,
+    "verb": "stop",
+    "state": "installed",
+    "calls": [
+      "systemctl --user stop hermes-gateway-work"
+    ],
+    "installed": true,
+    "stdout": "✓ User service stopped\n"
+  },
+  {
+    "platform": "linux",
+    "system": false,
+    "verb": "uninstall",
+    "state": "installed",
+    "calls": [
+      "systemctl --user stop hermes-gateway-work",
+      "systemctl --user disable hermes-gateway-work",
+      "systemctl --user daemon-reload"
+    ],
+    "installed": false,
+    "stdout": "✓ Removed <UNIT>\n✓ User service uninstalled\n"
+  },
+  {
+    "platform": "linux",
+    "system": true,
+    "verb": "start",
+    "state": "installed",
+    "calls": [
+      "systemctl start hermes-gateway-work"
+    ],
+    "installed": true,
+    "stdout": "✓ System service started\n"
+  },
+  {
+    "platform": "linux",
+    "system": true,
+    "verb": "stop",
+    "state": "installed",
+    "calls": [
+      "systemctl stop hermes-gateway-work"
+    ],
+    "installed": true,
+    "stdout": "✓ System service stopped\n"
+  },
+  {
+    "platform": "linux",
+    "system": true,
+    "verb": "uninstall",
+    "state": "installed",
+    "calls": [
+      "systemctl stop hermes-gateway-work",
+      "systemctl disable hermes-gateway-work",
+      "systemctl daemon-reload"
+    ],
+    "installed": false,
+    "stdout": "✓ Removed <UNIT>\n✓ System service uninstalled\n"
+  },
+  {
+    "platform": "darwin",
+    "system": false,
+    "verb": "start",
+    "state": "installed",
+    "calls": [
+      "launchctl kickstart gui/501/ai.hermes.gateway-work"
+    ],
+    "installed": true,
+    "stdout": "✓ Service started\n"
+  },
+  {
+    "platform": "darwin",
+    "system": false,
+    "verb": "stop",
+    "state": "installed",
+    "calls": [
+      "launchctl bootout gui/501/ai.hermes.gateway-work"
+    ],
+    "installed": true,
+    "stdout": "✓ Service stopped\n"
+  },
+  {
+    "platform": "darwin",
+    "system": false,
+    "verb": "uninstall",
+    "state": "installed",
+    "calls": [
+      "launchctl bootout gui/501/ai.hermes.gateway-work"
+    ],
+    "installed": false,
+    "stdout": "✓ Removed <UNIT>\n✓ Service uninstalled\n"
+  },
+  {
+    "platform": "darwin",
+    "system": false,
+    "verb": "start",
+    "state": "missing",
+    "calls": [
+      "launchctl bootstrap gui/501 <UNIT>",
+      "launchctl kickstart gui/501/ai.hermes.gateway-work"
+    ],
+    "installed": true,
+    "stdout": "↻ launchd plist missing; regenerating service definition\n✓ Service started\n"
+  },
+  {
+    "platform": "darwin",
+    "system": false,
+    "verb": "start",
+    "state": "unloaded",
+    "calls": [
+      "launchctl kickstart gui/501/ai.hermes.gateway-work",
+      "launchctl bootstrap gui/501 <UNIT>",
+      "launchctl kickstart gui/501/ai.hermes.gateway-work"
+    ],
+    "installed": true,
+    "stdout": "↻ launchd job was unloaded; reloading service definition\n✓ Service started\n"
+  }
+]

@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
@@ -17,6 +18,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/gateway"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/profiledesc"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -186,10 +188,41 @@ func cmdProfileDescribe(c *Ctx) int {
 	return profileDescribeAuto(c, name, all, boolArg(c, "overwrite"))
 }
 
-// profileDescribeAuto is the --auto path (profile_describer over the auxiliary LLM client), which
-// waits on the G0 auxiliary client; it is listed as a partial flag in REMAINING.
 func profileDescribeAuto(c *Ctx, name string, all, overwrite bool) int {
-	return notImplemented(c, "profile describe --auto")
+	targets := []string{name}
+	if all {
+		targets = nil
+		for _, p := range listProfiles() {
+			if !profiledesc.UserAuthored(p.Path) {
+				targets = append(targets, p.Name)
+			}
+		}
+		if len(targets) == 0 {
+			fmt.Fprintln(c.Stderr, "All profiles already have descriptions.")
+			return 0
+		}
+	}
+	exit := 1
+	for _, target := range targets {
+		canon, err := home.NormalizeProfileName(target)
+		if err != nil {
+			fmt.Fprintf(c.Stderr, "profile describe %s: %v\n", target, err)
+			continue
+		}
+		dir, err := describeTargetDir(canon)
+		if err != nil {
+			fmt.Fprintf(c.Stderr, "profile describe %s: %v\n", canon, err)
+			continue
+		}
+		out := profiledesc.Describe(context.Background(), canon, dir, overwrite)
+		if out.OK {
+			fmt.Fprintf(c.Stdout, "Described '%s': %s\n", canon, *out.Description)
+			exit = 0
+		} else {
+			fmt.Fprintf(c.Stderr, "profile describe %s: %s\n", canon, out.Reason)
+		}
+	}
+	return exit
 }
 
 // ---- rename ----
@@ -248,6 +281,10 @@ func setProfileDisplayName(name, display string) (string, error) {
 
 // renameProfile is profiles.rename_profile.
 func renameProfile(out, errw io.Writer, oldName, newName string) (string, error) {
+	return renameProfileMode(out, errw, oldName, newName, false)
+}
+
+func renameProfileMode(out, errw io.Writer, oldName, newName string, idleOnly bool) (string, error) {
 	oldCanon, err := home.CanonValid(oldName)
 	if err != nil {
 		return "", err
@@ -279,9 +316,16 @@ func renameProfile(out, errw io.Writer, oldName, newName string) (string, error)
 	}
 	gwRunning := gateway.ProbeHome(oldDir).Running
 	unfinished := lexists(profileTombstone(oldDir))
-	serviceRemoved := cleanupGatewayService(out, oldCanon, oldDir)
-	if gwRunning {
-		stopGatewayProcess(out, oldDir)
+	serviceRemoved := false
+	if idleOnly {
+		if gwRunning || !waitGatewayLockFree(oldDir, 0) {
+			return "", errors.New("Profile is in use")
+		}
+	} else {
+		serviceRemoved = cleanupGatewayService(out, oldCanon, oldDir)
+		if gwRunning {
+			stopGatewayProcess(out, oldDir)
+		}
 	}
 	liveMux := liveDefaultMultiplexer()
 	if liveMux && !unfinished {
@@ -1047,7 +1091,9 @@ func relUnder(p, root string) (string, bool) {
 }
 
 func migrateCheckpointIdentity(out, errw io.Writer, old, newName string) bool {
-	oldRoot, newRoot := resolvePath(profileDir(old)), resolvePath(profileDir(newName))
+	// The old directory has already moved. Resolve its surviving ancestors
+	// even when the final path no longer exists (e.g. /var on macOS).
+	oldRoot, newRoot := pyRealpath(profileDir(old)), pyRealpath(profileDir(newName))
 	store := filepath.Join(newRoot, "checkpoints", "store")
 	migrated, errs := 0, 0
 	if _, err := os.Stat(filepath.Join(store, "HEAD")); err == nil {
@@ -1059,7 +1105,7 @@ func migrateCheckpointIdentity(out, errw io.Writer, old, newName string) bool {
 				if wd == "" {
 					continue
 				}
-				oldWD := resolvePath(wd)
+				oldWD := pyRealpath(resolvePath(wd))
 				rel, ok := relUnder(oldWD, oldRoot)
 				if !ok {
 					continue
@@ -1068,7 +1114,7 @@ func migrateCheckpointIdentity(out, errw io.Writer, old, newName string) bool {
 				if !isDir(newWD) {
 					continue
 				}
-				if err := rekeyCkptProject(store, pm.Hash, oldWD, newWD); err != nil {
+				if err := rekeyCkptProject(store, pm.Hash, resolvePath(wd), newWD); err != nil {
 					errs++
 				} else {
 					migrated++

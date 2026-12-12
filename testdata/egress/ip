@@ -1,0 +1,3 @@
+#!/bin/sh
+# TESTONLY: no docker bridge, so the generated proxy.yaml binds loopback only.
+exit 1

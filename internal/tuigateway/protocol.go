@@ -1,16 +1,18 @@
 // Package tuigateway implements the official v0.23.6 tui_gateway JSON-RPC
-// handshake and capability probes (stdio and the /api/ws wire). This slice
-// does not dial a model or serve prompt/session/OAuth methods.
+// protocol over standard input/output and authenticated WebSockets.
 package tuigateway
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"strings"
+	"sync"
 
 	"github.com/google/uuid"
+	"github.com/syntrofic/hermes-agent-go/internal/mcpadmin"
 )
 
 // ServerRequests is official contracts.SERVER_REQUESTS, sorted the way
@@ -47,7 +49,7 @@ func invalidParamsMessage(method, loc, msg string) string {
 
 // ReadyPayload is official GatewayReadyPayload. heartbeat is set only on the
 // WebSocket transport; session_authority is set only when a session authority
-// is attached (this serve slice has none, so it stays unset).
+// is attached.
 type ReadyPayload struct {
 	Skin             SkinPayload `json:"skin"`
 	ChangeEvents     bool        `json:"change_events"`
@@ -58,10 +60,19 @@ type ReadyPayload struct {
 
 // Conn is one JSON-RPC peer (stdio or WebSocket).
 type Conn struct {
-	Epoch          string
-	Heartbeat      bool // official WS ready payload only
-	ClientActivity bool // official WSTransport has ClientPresence; stdio does not
-	GatewayPing    bool // official /api/ws reader answers gateway.ping inline
+	Authority *Authority
+	// Only stdio and native same-user tickets grant host-local operations.
+	// Browser sessions cannot request host package installs or microphone use.
+	LocalOperator bool
+	// OwnerCapabilities may narrow the authenticated interactive ticket.
+	// It is supplied by the transport and never read from RPC parameters.
+	OwnerCapabilities map[string]bool
+	peer              *ownerPeer
+	transport         *transport
+	Epoch             string
+	Heartbeat         bool // official WS ready payload only
+	ClientActivity    bool // official WSTransport has ClientPresence; stdio does not
+	GatewayPing       bool // official /api/ws reader answers gateway.ping inline
 }
 
 type eventParams struct {
@@ -109,7 +120,7 @@ func NewReplayEpoch() string {
 	return fmt.Sprintf("%x", u[:])
 }
 
-// Serve writes official stdio gateway.ready, then answers handshake RPCs until stdin EOF.
+// Serve writes official stdio gateway.ready, then dispatches RPCs until stdin EOF.
 // It does not listen on a port. A broken write is reported to the caller.
 func Serve(r io.Reader, w io.Writer) error {
 	return ServeWithEpoch(r, w, NewReplayEpoch())
@@ -120,11 +131,13 @@ func ServeWithEpoch(r io.Reader, w io.Writer, epoch string) error {
 	return (Conn{Epoch: epoch}).Serve(r, w)
 }
 
-// Serve writes official gateway.ready for this connection, then answers handshake RPCs until EOF.
+// Serve writes official gateway.ready for this connection, then dispatches RPCs until EOF.
 func (c Conn) Serve(r io.Reader, w io.Writer) error {
+	c.LocalOperator = true
 	if err := writeJSON(w, c.ReadyNotification()); err != nil {
 		return err
 	}
+	defer c.bindTransport(context.Background(), func(v any) error { return writeJSON(w, v) })()
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, 64*1024), 4*1024*1024)
 	for sc.Scan() {
@@ -132,13 +145,63 @@ func (c Conn) Serve(r io.Reader, w io.Writer) error {
 		if line == "" {
 			continue
 		}
-		if resp := c.HandleLine(line); resp != nil {
-			if err := writeJSON(w, resp); err != nil {
-				return err
-			}
+		if err := c.respond(line); err != nil {
+			return err
 		}
 	}
 	return sc.Err()
+}
+
+// One write lock per connection ensures the RPC receipt is flushed before
+// streaming events from its turn. Only legacy turns are tied to a transport.
+type transport struct {
+	mcpPool  mcpadmin.Pool
+	mcpFlows mcpadmin.Flows
+	ctx      context.Context
+	write    func(any) error
+	order    sync.Mutex
+	workers  sync.WaitGroup
+	viewerMu sync.Mutex
+	viewers  map[string]struct{}
+}
+
+func (c *Conn) bindTransport(parent context.Context, write func(any) error) func() {
+	ctx, cancel := context.WithCancel(parent)
+	t := &transport{ctx: ctx, write: write}
+	c.transport = t
+	c.peer = &ownerPeer{send: func(v any) error {
+		t.order.Lock()
+		defer t.order.Unlock()
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		err := write(v)
+		if err != nil {
+			cancel()
+		}
+		return err
+	}}
+	unwatchChanges := watchGatewayChanges(*c)
+	return func() {
+		cancel()
+		unwatchChanges()
+		t.mcpFlows.Close()
+		t.mcpPool.Close()
+		if c.Authority != nil {
+			c.Authority.dropPeer(c.peer)
+		}
+		t.workers.Wait()
+	}
+}
+
+func (c Conn) respond(line string) error {
+	t := c.transport
+	t.order.Lock()
+	defer t.order.Unlock()
+	if resp := c.HandleLine(line); resp != nil {
+		return t.write(resp)
+	}
+	return nil
 }
 
 // ReadyNotification is official gateway.ready for this connection's transport.
@@ -164,8 +227,7 @@ func (c Conn) ReadyNotification() readyFrame {
 }
 
 // SessionAuthority reports whether this connection advertises a session authority.
-// This slice never attaches one (hermes serve has no app.state.session_authority).
-func (c Conn) SessionAuthority() bool { return false }
+func (c Conn) SessionAuthority() bool { return c.Authority != nil }
 
 // HandleLine dispatches one NDJSON request (or returns a parse/invalid-request error).
 func HandleLine(line string) any { return (Conn{}).HandleLine(line) }
@@ -221,6 +283,11 @@ func (c Conn) handleRequest(raw any, ord *ordered) any {
 	params, err := normalizeParams(obj["params"])
 	if err != nil {
 		return errResp(rid, -32602, "invalid params: expected an object")
+	}
+	if c.Authority != nil {
+		if resp, ok := c.ownerRequest(method, rid, params); ok {
+			return resp
+		}
 	}
 	h, ok := Lookup(method)
 	if !ok {

@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "name": "host_specific",
+      "requests": [
+        {
+          "method": "shell.exec",
+          "params": {
+            "command": "printf 'a%.0s' {1..10}"
+          }
+        },
+        {
+          "method": "spawn_tree.load",
+          "params": {
+            "path": "/etc/passwd"
+          }
+        }
+      ]
+    }
+  ]
+}

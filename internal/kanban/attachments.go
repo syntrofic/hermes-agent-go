@@ -50,6 +50,12 @@ func TaskAttachmentsDir(taskID, board string) string {
 
 // StoreAttachmentBytes is official store_attachment_bytes.
 func StoreAttachmentBytes(db *sql.DB, taskID, filename string, data []byte, contentType, uploadedBy *string) (int64, error) {
+	return StoreBoardAttachment(db, AttachmentsRoot(CurrentBoard()), taskID, filename, data, contentType, uploadedBy)
+}
+
+// StoreBoardAttachment uses an exclusive, rooted file creation so a collision
+// or a symlink cannot overwrite another task's data.
+func StoreBoardAttachment(db *sql.DB, root, taskID, filename string, data []byte, contentType, uploadedBy *string) (int64, error) {
 	if len(data) > AttachmentMaxBytes {
 		return 0, AttachmentTooLarge{LimitMB: AttachmentMaxBytes / (1024 * 1024)}
 	}
@@ -57,24 +63,70 @@ func StoreAttachmentBytes(db *sql.DB, taskID, filename string, data []byte, cont
 	if err != nil {
 		return 0, err
 	}
-	destDir := TaskAttachmentsDir(taskID, "")
-	if err := os.MkdirAll(destDir, 0o755); err != nil {
-		return 0, err
+	if !filepath.IsLocal(taskID) || taskID == "." || filepath.Base(taskID) != taskID || strings.ContainsAny(taskID, "/\\") {
+		return 0, fmt.Errorf("invalid task id")
 	}
-	destPath := collisionFreePath(destDir, safe)
-	if err := os.WriteFile(destPath, data, 0o644); err != nil {
-		return 0, err
-	}
-	abs, err := filepath.Abs(destPath)
+	abs, err := filepath.Abs(root)
 	if err != nil {
-		abs = destPath
-	}
-	id, err := AddAttachment(db, taskID, filepath.Base(destPath), abs, contentType, int64(len(data)), uploadedBy)
-	if err != nil {
-		_ = os.Remove(destPath)
 		return 0, err
 	}
-	return id, nil
+	if err = os.MkdirAll(abs, 0755); err != nil {
+		return 0, err
+	}
+	dir, err := os.OpenRoot(abs)
+	if err != nil {
+		return 0, err
+	}
+	defer dir.Close()
+	if err = dir.Mkdir(taskID, 0755); err != nil && !os.IsExist(err) {
+		return 0, err
+	}
+	st, err := dir.Lstat(taskID)
+	if err != nil {
+		return 0, err
+	}
+	if !st.IsDir() {
+		return 0, fmt.Errorf("invalid task attachment directory")
+	}
+	taskDir, err := dir.OpenRoot(taskID)
+	if err != nil {
+		return 0, err
+	}
+	defer taskDir.Close()
+	// The CLI leaves an empty task directory on a missing ID. Check before
+	// writing any file, then recheck in AddAttachment under the transaction.
+	if err := requireTask(db, taskID); err != nil {
+		return 0, err
+	}
+	stem, suffix, _ := strings.Cut(safe, ".")
+	if suffix != "" {
+		suffix = "." + suffix
+	}
+	for i := 0; ; i++ {
+		name := safe
+		if i > 0 {
+			name = fmt.Sprintf("%s (%d)%s", stem, i, suffix)
+		}
+		f, err := taskDir.OpenFile(name, os.O_CREATE|os.O_WRONLY|os.O_EXCL, 0644)
+		if os.IsExist(err) {
+			continue
+		}
+		if err != nil {
+			return 0, err
+		}
+		_, err = f.Write(data)
+		if closeErr := f.Close(); err == nil {
+			err = closeErr
+		}
+		var id int64
+		if err == nil {
+			id, err = AddAttachment(db, taskID, name, filepath.Join(abs, taskID, name), contentType, int64(len(data)), uploadedBy)
+		}
+		if err != nil {
+			_ = taskDir.Remove(name)
+		}
+		return id, err
+	}
 }
 
 // AddAttachment is official add_attachment.
@@ -137,6 +189,12 @@ func ListAttachments(db *sql.DB, taskID string) ([]Attachment, error) {
 
 // DeleteAttachment is official delete_attachment.
 func DeleteAttachment(db *sql.DB, attachmentID int64) (*Attachment, error) {
+	return DeleteBoardAttachment(db, AttachmentsRoot(CurrentBoard()), attachmentID)
+}
+
+// DeleteBoardAttachment never follows stored_path to an arbitrary location.
+// Imported boards can contain absolute paths from a different machine.
+func DeleteBoardAttachment(db *sql.DB, root string, attachmentID int64) (*Attachment, error) {
 	tx, err := db.Begin()
 	if err != nil {
 		return nil, err
@@ -155,6 +213,9 @@ func DeleteAttachment(db *sql.DB, attachmentID int64) (*Attachment, error) {
 	var one int
 	err = tx.QueryRow(`SELECT 1 FROM task_attachments WHERE stored_path = ? LIMIT 1`, att.StoredPath).Scan(&one)
 	hasRef := err == nil
+	if err != nil && err != sql.ErrNoRows {
+		return nil, err
+	}
 	if err := AppendEvent(tx, att.TaskID, "attachment_removed", map[string]any{"filename": att.Filename}, nil); err != nil {
 		return nil, err
 	}
@@ -162,9 +223,43 @@ func DeleteAttachment(db *sql.DB, attachmentID int64) (*Attachment, error) {
 		return nil, err
 	}
 	if !hasRef {
-		_ = os.Remove(att.StoredPath)
+		if rel, ok := AttachmentRelativePath(root, att.TaskID, att.Filename, att.StoredPath); ok {
+			if dir, e := os.OpenRoot(root); e == nil {
+				defer dir.Close()
+				if st, e := dir.Lstat(rel); e == nil && st.Mode().IsRegular() {
+					_ = dir.Remove(rel)
+				}
+			}
+		}
 	}
 	return att, nil
+}
+
+// AttachmentRelativePath only accepts an ordinary file under this task.
+func AttachmentRelativePath(root, taskID, name, stored string) (string, bool) {
+	for _, part := range []string{taskID, name} {
+		if part == "." || !filepath.IsLocal(part) || strings.ContainsAny(part, "/\\") {
+			return "", false
+		}
+	}
+	root, err := filepath.Abs(root)
+	if err != nil {
+		return "", false
+	}
+	rel := filepath.Join(taskID, name)
+	target := filepath.Join(root, rel)
+	if filepath.Clean(stored) != target {
+		real, err := filepath.EvalSymlinks(root)
+		if err != nil || filepath.Join(real, rel) != filepath.Clean(stored) {
+			return "", false
+		}
+	}
+	for _, dir := range []string{root, filepath.Join(root, taskID)} {
+		if info, e := os.Lstat(dir); e != nil || !info.IsDir() {
+			return "", false
+		}
+	}
+	return rel, true
 }
 
 func getAttachmentTx(db execQuerier, id int64) (*Attachment, error) {
@@ -205,27 +300,4 @@ func safeAttachmentName(raw string) (string, error) {
 		name = name[:200]
 	}
 	return name, nil
-}
-
-func collisionFreePath(destDir, safeName string) string {
-	stem, ext, ok := strings.Cut(safeName, ".")
-	if !ok {
-		stem, ext = safeName, ""
-	} else {
-		// partition only on first dot like Python
-		rest := safeName[len(stem)+1:]
-		ext = "." + rest
-	}
-	candidate := safeName
-	for n := 1; ; n++ {
-		p := filepath.Join(destDir, candidate)
-		if _, err := os.Stat(p); os.IsNotExist(err) {
-			return p
-		}
-		if ext == "" {
-			candidate = fmt.Sprintf("%s (%d)", stem, n)
-		} else {
-			candidate = fmt.Sprintf("%s (%d)%s", stem, n, ext)
-		}
-	}
 }

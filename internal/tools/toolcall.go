@@ -196,6 +196,11 @@ func ToolCall(args map[string]any, env Env) string {
 			return result
 		}
 	}
+	// Core tools explicitly deferred by this prompt's catalog are reachable
+	// only through its bridge. Never infer grants from schema availability.
+	if allowedDeferred(env, name) {
+		return callDeferred(name, entries[0].Args, env)
+	}
 	listed := listedToolSet(session)
 	if hermesCoreTools[name] || listed[name] || !isDeferrableName(name, listed) {
 		return toolCallError(notDeferrableError(name, session))

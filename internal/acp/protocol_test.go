@@ -93,7 +93,7 @@ func TestServeInitializeHandshake(t *testing.T) {
 func TestServeUnknownMethodIsMinus32601(t *testing.T) {
 	var out bytes.Buffer
 	in := `{"jsonrpc":"2.0","id":1,"method":"ping","params":{}}` + "\n" +
-		`{"jsonrpc":"2.0","id":2,"method":"session/prompt","params":{"sessionId":"x","prompt":[]}}` + "\n"
+		`{"jsonrpc":"2.0","id":2,"method":"healthcheck","params":{}}` + "\n"
 	if err := Serve(strings.NewReader(in), &out); err != nil {
 		t.Fatal(err)
 	}
@@ -101,7 +101,7 @@ func TestServeUnknownMethodIsMinus32601(t *testing.T) {
 	if len(lines) != 2 {
 		t.Fatalf("lines %q", out.String())
 	}
-	for i, method := range []string{"ping", "session/prompt"} {
+	for i, method := range []string{"ping", "healthcheck"} {
 		var resp map[string]any
 		if err := json.Unmarshal([]byte(lines[i]), &resp); err != nil {
 			t.Fatal(err)

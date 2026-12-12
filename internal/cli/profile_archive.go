@@ -387,6 +387,10 @@ func cmdProfileExport(c *Ctx) int {
 
 // exportProfile is profiles.export_profile.
 func exportProfile(name, output string) (string, error) {
+	return exportProfileWithExtras(name, output, nil, false)
+}
+
+func exportProfileWithExtras(name, output string, files map[string]string, exclusive bool) (string, error) {
 	canon, err := home.CanonValid(name)
 	if err != nil {
 		return "", err
@@ -437,13 +441,39 @@ func exportProfile(name, output string) (string, error) {
 	if err := copytreeFiltered(dir, staged, ignore); err != nil {
 		return "", err
 	}
+	if len(files) > 0 {
+		root, e := os.OpenRoot(staged)
+		if e != nil {
+			return "", e
+		}
+		defer root.Close()
+		for rel, text := range files {
+			parts, e := normalizeArchiveParts(rel)
+			if e != nil {
+				return "", e
+			}
+			dest := filepath.Join(parts...)
+			if profilePathIsPrivate(parts) || exportCredentialEntry(parts[:len(parts)-1], parts[len(parts)-1]) {
+				return "", fmt.Errorf("Unsafe archive member path: %s", rel)
+			}
+			if e = root.MkdirAll(filepath.Dir(dest), 0700); e != nil {
+				return "", e
+			}
+			if st, err := root.Lstat(dest); err == nil && !st.Mode().IsRegular() {
+				return "", fmt.Errorf("Unsafe archive member path: %s", rel)
+			}
+			if e = root.WriteFile(dest, []byte(text), 0600); e != nil {
+				return "", e
+			}
+		}
+	}
 	scrubExportSecrets(staged)
-	return makeTarGz(base, tmp, canon, dir)
+	return makeTarGz(base, tmp, canon, dir, exclusive)
 }
 
 // makeTarGz is archive_safe.make_targz (GNU format, sorted recursion, absolute links into the
 // source rewritten relative).
-func makeTarGz(base, rootDir, baseDir, linkSource string) (string, error) {
+func makeTarGz(base, rootDir, baseDir, linkSource string, exclusive bool) (string, error) {
 	archive := base + ".tar.gz"
 	destDir := filepath.Dir(archive)
 	source := ""
@@ -532,6 +562,13 @@ func makeTarGz(base, rootDir, baseDir, linkSource string) (string, error) {
 		return fail(err)
 	}
 	f.Close()
+	if exclusive {
+		defer os.Remove(tmpPath)
+		if err := os.Link(tmpPath, archive); err != nil {
+			return "", err
+		}
+		return archive, nil
+	}
 	if err := os.Rename(tmpPath, archive); err != nil {
 		os.Remove(tmpPath)
 		return "", err

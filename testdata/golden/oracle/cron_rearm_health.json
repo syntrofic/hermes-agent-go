@@ -1,0 +1,537 @@
+[
+ {
+  "name": "rearm_at",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}]}\n",
+   "config.yaml": "timezone: Asia/Shanghai\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:cron/jobs.json|updated_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "sAmPle",
+     "--at",
+     "2099-05-12T17:21:01+08:00"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Re-armed job: Sample (sAmPle)\n  Next run: 2099-05-12T17:21:01+08:00\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex01",
+         "name": "Sample",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-05-12T17:21:01+08:00",
+          "display": "once at 2099-05-12 17:21"
+         },
+         "state": "scheduled",
+         "enabled": true,
+         "paused_at": null,
+         "repeat": {
+          "times": 1,
+          "completed": 0
+         },
+         "fire_claim": null,
+         "marker": "must retain",
+         "schedule_display": "once at 2099-05-12 17:21",
+         "run_claim": null,
+         "paused_reason": null,
+         "next_run_at": "2099-05-12T17:21:01+08:00"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "ex01",
+     "--at",
+     "2099-04-30T12:01:07.123Z"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Re-armed job: Sample (ex01)\n  Next run: 2099-04-30T12:01:07.123000+00:00\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex01",
+         "name": "Sample",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-04-30T12:01:07.123000+00:00",
+          "display": "once at 2099-04-30 12:01"
+         },
+         "state": "scheduled",
+         "enabled": true,
+         "paused_at": null,
+         "repeat": {
+          "times": 1,
+          "completed": 0
+         },
+         "fire_claim": null,
+         "marker": "must retain",
+         "schedule_display": "once at 2099-04-30 12:01",
+         "run_claim": null,
+         "paused_reason": null,
+         "next_run_at": "2099-04-30T12:01:07.123000+00:00"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "Sample",
+     "--at",
+     "2099-01-30T10:20"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Re-armed job: Sample (Sample)\n  Next run: 2099-01-30T10:20:00+08:00\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex01",
+         "name": "Sample",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-01-30T10:20:00+08:00",
+          "display": "once at 2099-01-30 10:20"
+         },
+         "state": "scheduled",
+         "enabled": true,
+         "paused_at": null,
+         "repeat": {
+          "times": 1,
+          "completed": 0
+         },
+         "fire_claim": null,
+         "marker": "must retain",
+         "schedule_display": "once at 2099-01-30 10:20",
+         "run_claim": null,
+         "paused_reason": null,
+         "next_run_at": "2099-01-30T10:20:00+08:00"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "rearm_now",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}]}\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{6})?[+-]\\d\\d:\\d\\d"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:cron/jobs.json|updated_at|run_at|next_run_at|display|schedule_display"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "ex01",
+     "--run-now"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Re-armed job: Sample (ex01)\n  Next run: <SCRUB>\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at|run_at|next_run_at|display|schedule_display": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex01",
+         "name": "Sample",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "once",
+          "run_at": "<MASK>",
+          "display": "<MASK>"
+         },
+         "state": "scheduled",
+         "enabled": true,
+         "paused_at": null,
+         "repeat": {
+          "times": 1,
+          "completed": 0
+         },
+         "fire_claim": null,
+         "marker": "must retain",
+         "schedule_display": "<MASK>",
+         "run_claim": null,
+         "paused_reason": null,
+         "next_run_at": "<MASK>"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "Sample",
+     "--at",
+     "in 30m"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Re-armed job: Sample (Sample)\n  Next run: <SCRUB>\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at|run_at|next_run_at|display|schedule_display": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex01",
+         "name": "Sample",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "once",
+          "run_at": "<MASK>",
+          "display": "<MASK>"
+         },
+         "state": "scheduled",
+         "enabled": true,
+         "paused_at": null,
+         "repeat": {
+          "times": 1,
+          "completed": 0
+         },
+         "fire_claim": null,
+         "marker": "must retain",
+         "schedule_display": "<MASK>",
+         "run_claim": null,
+         "paused_reason": null,
+         "next_run_at": "<MASK>"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "rearm_refused",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}, {\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}, {\"id\": \"ex03\", \"name\": \"daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}]}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "Sample",
+     "--run-now",
+     "--at",
+     "in 30m"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Use exactly one of --at or --run-now.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "missing",
+     "--run-now"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Job not found: missing\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "daily",
+     "--at",
+     "2099-01-02"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to re-arm job: Job name 'daily' is ambiguous — matches 2 jobs: ex02, ex03. Use the job ID instead.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "ex02",
+     "--run-now"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to re-arm job: Cannot re-arm recurring jobs: re-arm is one-shot-only; use plain resume or cron run.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "ex01",
+     "--at",
+     "30m"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to re-arm job: Cannot re-arm recurring jobs: re-arm is one-shot-only; use plain resume or cron run.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "ex01",
+     "--at",
+     "2020-02-01T10:03:00Z"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to re-arm job: Requested one-shot time 2020-02-01T10:03:00+00:00 is more than 120s in the past and cannot be scheduled.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "resume",
+     "ex01",
+     "--at",
+     "bogus"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to re-arm job: Invalid schedule 'bogus'. Use:\n  - Interval: '30m', 'every 30m', 'every 2h' (recurring)\n  - One-shot delay: 'in 30m', 'in 2h' (fires once)\n  - Weekly/daily: 'every monday 9am', 'weekdays at 9am' (recurring)\n  - Cron: '0 9 * * *' (cron expression)\n  - Timestamp: '2026-02-03T14:00:00' (one-shot at time)\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "no_jobs",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "✓ Cron doctor found no issues\n  No active jobs configured.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n✗ No scheduler is serving profile 'default' — its cron jobs will NOT fire\n\n  Start the ONE host gateway (it multiplexes every profile, this one included):\n    hermes --profile default gateway install   # user service\n    sudo hermes --profile default gateway install --system  # Linux servers: boot-time service\n    hermes --profile default gateway run       # Or run in foreground\n\n  No active jobs\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "healthy",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}, {\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}]}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "✓ Cron doctor found no issues\n  Checked 1 active job(s).\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n✗ No scheduler is serving profile 'default' — its cron jobs will NOT fire\n\n  Start the ONE host gateway (it multiplexes every profile, this one included):\n    hermes --profile default gateway install   # user service\n    sudo hermes --profile default gateway install --system  # Linux servers: boot-time service\n    hermes --profile default gateway run       # Or run in foreground\n\n  1 active job(s)\n  Next run: 2099-04-30T12:00:00+00:00\n\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "unhealthy",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\"}, {\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}, {\"id\": \"ex03\", \"name\": \"Broken\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"broken\", \"last_status\": \"error\", \"last_error\": \"provider failed\", \"last_delivery_error\": \"invalid  target\\nsecond line\", \"last_delivery_unverified\": [\"bot\", \"inbox\"], \"last_dispatch\": {\"kind\": \"catch_up\", \"lateness_seconds\": 9070, \"scheduled_at\": \"test-scheduled\", \"dispatched_at\": \"test-dispatched\"}, \"last_fire_error\": {\"at\": \"yesterday\", \"detail\": \"not running\"}, \"no_agent\": true, \"timezone\": \"Not/Anywhere\", \"grace_minutes\": 1441}, {\"id\": \"ex04\", \"name\": \"Missing\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": null, \"script\": \"missing.sh\", \"workdir\": \"/not/a/real/path/to/cron/workdir\", \"grace_minutes\": 15}]}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "doctor"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Cron doctor found 13 issue(s) across 2 job(s):\n\n  ex03 Broken\n    - last run failed: provider failed\n    - last run finished but the result was not delivered (invalid target). Check the target with `hermes cron status` or change it with `hermes cron edit ex03 --deliver <target>`.\n    - last delivery unverified (adapter acked without evidence): bot, inbox\n    - last fire was catch-up after missed fire (scheduled test-scheduled, 2h 31m late). This warning clears at the next on-time fire.\n    - missed scheduled fire at yesterday: not running. The messaging gateway was unreachable. Run `hermes gateway restart`, then `hermes cron run ex03` to run it now.\n    - next_run_at is not a valid timestamp: 'broken'\n    - no-agent job has no script\n    - timezone 'Not/Anywhere' is not a valid IANA zone; the job falls back to the profile timezone\n    - grace_minutes is unusable (grace_minutes must be between 0 and 1440 (0 = never catch up), got 1441.)\n  ex04 Missing\n    - active job has no next_run_at\n    - script not found: <HOME>/.hermes/scripts/missing.sh\n    - workdir not found: /not/a/real/path/to/cron/workdir\n    - grace_minutes has no effect on a non-cron schedule\n\nReview the findings above, then run `hermes cron doctor` again.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "status"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n✗ No scheduler is serving profile 'default' — its cron jobs will NOT fire\n\n  Start the ONE host gateway (it multiplexes every profile, this one included):\n    hermes --profile default gateway install   # user service\n    sudo hermes --profile default gateway install --system  # Linux servers: boot-time service\n    hermes --profile default gateway run       # Or run in foreground\n\n  3 active job(s)\n  Next run: 2099-04-30T12:00:00+00:00\n\n  ⚠ 1 job(s) last fired late:\n    ex03  Broken: catch-up after missed fire, scheduled test-scheduled, ran test-dispatched (2h 31m late)\n\n",
+    "files": {}
+   }
+  ]
+ }
+]

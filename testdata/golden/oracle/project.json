@@ -1,0 +1,2115 @@
+[
+ {
+  "argv": [
+   "project"
+  ],
+  "code": 0,
+  "stdout": "usage: hermes project [-h]\n                      {create,list,ls,show,add-folder,remove-folder,rename,set-primary,use,archive,restore,bind-board} ...\n\nProjects are human-named workspaces that can span multiple folders / repos. They anchor desktop\nsession grouping and, when bound to a kanban board, give tasks a deterministic worktree + branch\nconvention. State is per-profile.\n\npositional arguments:\n  {create,list,ls,show,add-folder,remove-folder,rename,set-primary,use,archive,restore,bind-board}\n    create              Create a new project\n    list (ls)           List projects\n    show                Show a project's details\n    add-folder          Add a folder to a project\n    remove-folder       Remove a folder from a project\n    rename              Rename a project\n    set-primary         Set the primary folder\n    use                 Set the active project\n    archive             Archive a project\n    restore             Restore an archived project\n    bind-board          Bind a kanban board to a project\n\noptions:\n  -h, --help            show this help message and exit\n",
+  "stderr": "",
+  "state": {}
+ },
+ {
+  "argv": [
+   "project",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "No projects yet. Create one with `hermes project create <name>`.\n",
+  "stderr": "",
+  "state": {
+   "projects": [],
+   "project_folders": [],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "show",
+   "missing"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "project: no such project: missing\n",
+  "state": {
+   "projects": [],
+   "project_folders": [],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "create",
+   "  "
+  ],
+  "code": 2,
+  "stdout": "",
+  "stderr": "project: project name must not be empty\n",
+  "state": {
+   "projects": [],
+   "project_folders": [],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "create",
+   "Example",
+   "--slug",
+   "_bad"
+  ],
+  "code": 2,
+  "stdout": "",
+  "stderr": "project: invalid project slug '_bad': must be 1-64 chars, lowercase alphanumerics / hyphens / underscores, not starting with '-' or '_'\n",
+  "state": {
+   "projects": [],
+   "project_folders": [],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "create",
+   "Alpha Tools",
+   "/tmp/proj/a",
+   "/tmp/proj/b",
+   "/tmp/proj/a",
+   "--board",
+   "DEFAULT",
+   "--description",
+   "About Alpha",
+   "--use"
+  ],
+  "code": 0,
+  "stdout": "Created project alpha-tools (<ID0>)\nalpha-tools  [<ID0>]\n  name:    Alpha Tools\n  about:   About Alpha\n  board:   default\n  primary: /tmp/proj/a\n  folders:\n    * /tmp/proj/a\n      /tmp/proj/b\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "ls"
+  ],
+  "code": 0,
+  "stdout": "* alpha-tools              Alpha Tools  [2 folder(s)]\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "show",
+   "ALPHA-TOOLS"
+  ],
+  "code": 0,
+  "stdout": "alpha-tools  [<ID0>]\n  name:    Alpha Tools\n  about:   About Alpha\n  board:   default\n  primary: /tmp/proj/a\n  folders:\n    * /tmp/proj/a\n      /tmp/proj/b\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "create",
+   "Clash",
+   "/tmp/proj/a"
+  ],
+  "code": 2,
+  "stdout": "",
+  "stderr": "project: folder already belongs to project 'alpha-tools' (<ID0>); switch to it instead of creating a duplicate\n",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "create",
+   "Alpha Tools",
+   "/tmp/proj/c",
+   "--primary",
+   "/tmp/proj/d",
+   "--icon",
+   "cli",
+   "--color",
+   "green"
+  ],
+  "code": 0,
+  "stdout": "Created project alpha-tools-2 (<ID1>)\nalpha-tools-2  [<ID1>]\n  name:    Alpha Tools\n  primary: /tmp/proj/d\n  folders:\n    * /tmp/proj/d\n      /tmp/proj/c\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "add-folder",
+   "alpha-tools",
+   "/tmp/proj/e",
+   "--label",
+   "extra",
+   "--primary"
+  ],
+  "code": 0,
+  "stdout": "Added /tmp/proj/e to alpha-tools\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/e",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "extra",
+     1
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "add-folder",
+   "alpha-tools",
+   "/tmp/proj/e",
+   "--label",
+   "new label"
+  ],
+  "code": 0,
+  "stdout": "Added /tmp/proj/e to alpha-tools\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/e",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     1
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "set-primary",
+   "alpha-tools",
+   "/tmp/proj/other"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "project: '/tmp/proj/other' is not a folder of alpha-tools; add it first with `hermes project add-folder`.\n",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/e",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     1
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "show",
+   "alpha-tools"
+  ],
+  "code": 0,
+  "stdout": "alpha-tools  [<ID0>]\n  name:    Alpha Tools\n  about:   About Alpha\n  board:   default\n  primary: /tmp/proj/e\n  folders:\n    * /tmp/proj/e (new label)\n      /tmp/proj/a\n      /tmp/proj/b\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/e",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     0
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     1
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "set-primary",
+   "alpha-tools",
+   "/tmp/proj/b"
+  ],
+  "code": 0,
+  "stdout": "Set primary of alpha-tools -> /tmp/proj/b\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/b",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/b",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "remove-folder",
+   "alpha-tools",
+   "/tmp/proj/b"
+  ],
+  "code": 0,
+  "stdout": "Removed /tmp/proj/b from alpha-tools\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "remove-folder",
+   "alpha-tools",
+   "/tmp/proj/b"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "project: folder not in project: /tmp/proj/b\n",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "Alpha Tools",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "rename",
+   "alpha-tools",
+   "  New Title   "
+  ],
+  "code": 0,
+  "stdout": "Renamed alpha-tools ->   New Title   \n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "rename",
+   "alpha-tools",
+   " "
+  ],
+  "code": 2,
+  "stdout": "",
+  "stderr": "project: project name must not be empty\n",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "bind-board",
+   "alpha-tools",
+   "default"
+  ],
+  "code": 0,
+  "stdout": "Bound alpha-tools -> board default\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "bind-board",
+   "alpha-tools",
+   "bad/slug"
+  ],
+  "code": 2,
+  "stdout": "",
+  "stderr": "project: invalid project slug 'bad/slug': must be 1-64 chars, lowercase alphanumerics / hyphens / underscores, not starting with '-' or '_'\n",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     "default",
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "bind-board",
+   "alpha-tools"
+  ],
+  "code": 0,
+  "stdout": "Unbound board from alpha-tools\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID0>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "use",
+   "alpha-tools-2"
+  ],
+  "code": 0,
+  "stdout": "Active project: alpha-tools-2\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID1>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "archive",
+   "alpha-tools-2"
+  ],
+  "code": 0,
+  "stdout": "Archived alpha-tools-2\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     1
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID1>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "  alpha-tools              New Title  [2 folder(s)]\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     1
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID1>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "list",
+   "--all"
+  ],
+  "code": 0,
+  "stdout": "  alpha-tools              New Title  [2 folder(s)]\n* alpha-tools-2            Alpha Tools (archived)  [2 folder(s)]\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     1
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID1>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "show",
+   "alpha-tools-2"
+  ],
+  "code": 0,
+  "stdout": "alpha-tools-2  [<ID1>] (archived)\n  name:    Alpha Tools\n  primary: /tmp/proj/d\n  folders:\n    * /tmp/proj/d\n      /tmp/proj/c\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     1
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID1>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "restore",
+   "alpha-tools-2"
+  ],
+  "code": 0,
+  "stdout": "Restored alpha-tools-2\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID1>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "use"
+  ],
+  "code": 0,
+  "stdout": "Cleared active project\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "use",
+   "unknown"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "project: no such project: unknown\n",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "  alpha-tools              New Title  [2 folder(s)]\n  alpha-tools-2            Alpha Tools  [2 folder(s)]\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": []
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "create",
+   "非拉丁",
+   "--use"
+  ],
+  "code": 0,
+  "stdout": "Created project project (<ID2>)\nproject  [<ID2>]\n  name:    非拉丁\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ],
+    [
+     "<ID2>",
+     "project",
+     "非拉丁",
+     null,
+     null,
+     null,
+     null,
+     null,
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID2>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "add-folder",
+   "project",
+   "~/repo"
+  ],
+  "code": 0,
+  "stdout": "Added <HOME>/repo to project\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ],
+    [
+     "<ID2>",
+     "project",
+     "非拉丁",
+     null,
+     null,
+     null,
+     null,
+     "<HOME>/repo",
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ],
+    [
+     "<ID2>",
+     "<HOME>/repo",
+     null,
+     1
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID2>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "remove-folder",
+   "project",
+   "~/repo"
+  ],
+  "code": 0,
+  "stdout": "Removed ~/repo from project\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ],
+    [
+     "<ID2>",
+     "project",
+     "非拉丁",
+     null,
+     null,
+     null,
+     null,
+     null,
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID2>"
+    ]
+   ]
+  }
+ },
+ {
+  "argv": [
+   "project",
+   "show",
+   "project"
+  ],
+  "code": 0,
+  "stdout": "project  [<ID2>]\n  name:    非拉丁\n",
+  "stderr": "",
+  "state": {
+   "projects": [
+    [
+     "<ID0>",
+     "alpha-tools",
+     "New Title",
+     "About Alpha",
+     null,
+     null,
+     null,
+     "/tmp/proj/a",
+     0
+    ],
+    [
+     "<ID1>",
+     "alpha-tools-2",
+     "Alpha Tools",
+     null,
+     "cli",
+     "green",
+     null,
+     "/tmp/proj/d",
+     0
+    ],
+    [
+     "<ID2>",
+     "project",
+     "非拉丁",
+     null,
+     null,
+     null,
+     null,
+     null,
+     0
+    ]
+   ],
+   "project_folders": [
+    [
+     "<ID0>",
+     "/tmp/proj/a",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/d",
+     null,
+     1
+    ],
+    [
+     "<ID1>",
+     "/tmp/proj/c",
+     null,
+     0
+    ],
+    [
+     "<ID0>",
+     "/tmp/proj/e",
+     "new label",
+     0
+    ]
+   ],
+   "project_meta": [
+    [
+     "active_id",
+     "<ID2>"
+    ]
+   ]
+  }
+ }
+]

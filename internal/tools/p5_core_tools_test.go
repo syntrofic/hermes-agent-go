@@ -363,7 +363,7 @@ func TestTerminalGuards(t *testing.T) {
 	// background starts a tracked process (hardline still blocked below)
 	got = Terminal(map[string]any{"command": "echo p5c-bg", "background": true}, env)
 	m = asMap(t, got)
-	if m["background"] != true || m["status"] != "running" || m["session_id"] == nil || m["session_id"] == "" {
+	if m["output"] != "Background process started" || m["exit_code"] != float64(0) || m["pid"] == nil || m["session_id"] == nil || m["session_id"] == "" {
 		t.Fatalf("bg start %s", got)
 	}
 	sid, _ := m["session_id"].(string)
@@ -371,11 +371,15 @@ func TestTerminalGuards(t *testing.T) {
 	if !strings.Contains(asMap(t, waited)["output"].(string), "p5c-bg") {
 		t.Fatalf("bg wait %s", waited)
 	}
-	// timeout > 600 refused (not silently run, not auto-bg)
-	got = Terminal(map[string]any{"command": "echo should-not-run", "timeout": 601}, env)
+	// A requested foreground timeout above the cap runs once under process management.
+	got = Terminal(map[string]any{"command": "echo promoted", "timeout": 601}, env)
 	m = asMap(t, got)
-	if m["status"] != "blocked" || !strings.Contains(m["error"].(string), "exceeds the 600s cap") {
+	if m["notify_on_complete"] != true || !strings.Contains(m["promoted_from_foreground"].(string), "exceeds the 600s cap") {
 		t.Fatalf("cap %s", got)
+	}
+	waited = ProcessManage(map[string]any{"action": "wait", "session_id": m["session_id"], "timeout": 5}, env)
+	if asMap(t, waited)["output"] != "promoted\n" {
+		t.Fatalf("promotion %s", waited)
 	}
 	// hardline never runs, even with yolo
 	env.Yolo = true

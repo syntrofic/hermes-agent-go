@@ -2,13 +2,15 @@ package kanban
 
 import (
 	"fmt"
+	"math"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
-	"syscall"
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -117,61 +119,55 @@ func pyToPlain(v any) any {
 }
 
 func pidAlive(pid int64) bool {
+	if pid <= 0 || pid > 1<<31-1 {
+		return false
+	}
+	return proc.PidExists(int(pid)) && !proc.IsZombie(int(pid))
+}
+
+// The start ticks in Linux /proc are relative to boot. Match the Python
+// boot ID and PID 1 witness so a persisted claim cannot match a recycled PID.
+func processFingerprint(pid int) string {
 	if pid <= 0 {
-		return false
+		return ""
 	}
-	// POSIX existence probe (Linux box). Zombie → dead via /proc status.
-	if err := syscall.Kill(int(pid), 0); err != nil {
-		return false
+	start, err := proc.ProcessStartTime(pid)
+	if err != nil || start == 0 {
+		return ""
 	}
-	data, err := os.ReadFile(fmt.Sprintf("/proc/%d/status", pid))
-	if err != nil {
-		// proc gone after kill(0) race → dead
-		if os.IsNotExist(err) {
-			return false
+	epoch := ""
+	if runtime.GOOS == "linux" {
+		b, _ := os.ReadFile("/proc/sys/kernel/random/boot_id")
+		bootID := strings.TrimSpace(string(b))
+		initStart := ""
+		if n, err := proc.ProcessStartTime(1); err == nil {
+			initStart = strconv.FormatUint(n, 10)
 		}
-		return true
-	}
-	for _, line := range strings.Split(string(data), "\n") {
-		if strings.HasPrefix(line, "State:") {
-			rest := strings.TrimSpace(strings.TrimPrefix(line, "State:"))
-			if strings.Contains(rest, "Z") {
-				return false
-			}
-			break
+		if bootID != "" || initStart != "" {
+			epoch = bootID + ":" + initStart
 		}
 	}
-	return true
+	return epoch + "|" + strconv.FormatUint(start, 10)
 }
 
 func workerAlive(pid any, startedAt any) bool {
 	p := asInt64(pid)
-	if p == nil || *p <= 0 {
+	if p == nil || !pidAlive(*p) {
 		return false
 	}
-	if !pidAlive(*p) {
-		return false
-	}
-	if startedAt == nil {
-		return true // legacy row: existence answer
-	}
-	if s, ok := startedAt.(string); ok && s == UnverifiedWorkerFingerprint {
+	if startedAt == nil || startedAt == UnverifiedWorkerFingerprint {
 		return true
 	}
-	// Fingerprint match leftover for `|` boot-witness rows: if we cannot verify,
-	// treat as recycled (not our worker) so we do not suppress stale_running.
-	if s, ok := startedAt.(string); ok && strings.Contains(s, "|") {
+	if raw, ok := startedAt.(string); ok && strings.Contains(raw, "|") {
+		return raw == processFingerprint(int(*p))
+	}
+	// Older rows only carry the start time. Reject unreadable or invalid values.
+	current, err := proc.ProcessStartTime(int(*p))
+	if err != nil || current == 0 {
 		return false
 	}
-	// Integer start-time fingerprints: without process start-time probe, do not
-	// claim the live pid is ours (same fail-closed posture as unverifiable `|` rows).
-	if _, ok := startedAt.(int64); ok {
-		return false
-	}
-	if _, ok := startedAt.(int); ok {
-		return false
-	}
-	return true
+	recorded, err := strconv.ParseFloat(strings.TrimSpace(fmt.Sprint(startedAt)), 64)
+	return err == nil && recorded > 0 && math.Abs(float64(current)-recorded) <= .001
 }
 
 func asInt64(v any) *int64 {

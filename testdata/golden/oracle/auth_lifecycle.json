@@ -1,0 +1,1234 @@
+[
+ {
+  "name": "add_refresh_logout",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "id=[0-9a-f]{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "add",
+     "deepseek",
+     "--type",
+     "api-key",
+     "--api-key",
+     "TESTONLY_inert_deepseek_first",
+     "--label",
+     "first"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Added deepseek credential #1: \"first\"\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "add",
+     "deepseek",
+     "--api-key",
+     "TESTONLY_inert_deepseek_second",
+     "--priority",
+     "0"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Added deepseek credential #2: \"api-key-2\"\nPlaced deepseek credential \"api-key-2\" at priority 0 (#1 in `hermes auth list deepseek`)\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "deepseek (2 credentials):\n  #1  api-key-2            api_key <SCRUB> priority=0 manual ←\n  #2  first                api_key <SCRUB> priority=1 manual\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "deepseek: logged in\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "refresh",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "deepseek has 2 credentials; pass an index, entry id, or exact label (see `hermes auth list deepseek`).\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "refresh",
+     "deepseek",
+     "first"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "deepseek credential #2 (first) is not a refreshable OAuth credential.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "refresh",
+     "deepseek",
+     "9"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "No credential #9. Provider: deepseek.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "logout",
+     "deepseek",
+     "--sub",
+     "synthetic"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Provider 'deepseek' does not support targeted logout with --sub 'synthetic'; nothing was changed. Use `hermes auth remove deepseek <target>` to remove one credential, or run `hermes auth logout deepseek` without --sub to log out entirely.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "disconnect",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "deepseek": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-2",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         },
+         {
+          "id": "<MASK>",
+          "label": "first",
+          "auth_type": "api_key",
+          "priority": 1,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "https://api.deepseek.com/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Provider 'deepseek' does not support remote account disconnection via `hermes auth disconnect`. Use `hermes auth logout deepseek` instead.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "logout",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Logged out of DeepSeek.\nModel provider configuration was unchanged.\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "logout",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No auth state found for DeepSeek.\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "refresh",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "No deepseek credentials in the pool.\n"
+   }
+  ]
+ },
+ {
+  "name": "custom_add",
+  "files": {
+   "config.yaml": "providers:\n  sample-local:\n    name: Sample Local\n    base_url: http://127.0.0.1:1/v1\ncustom_providers:\n- name: local\n  base_url: http://127.0.0.1:1/v1\n"
+  },
+  "sql": {},
+  "scrub": [
+   "id=[0-9a-f]{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "add",
+     "custom:local",
+     "--type",
+     "api-key",
+     "--api-key",
+     "TESTONLY_custom_one",
+     "--priority",
+     "9"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Added custom:local credential #1: \"api-key-1\"\nPlaced custom:local credential \"api-key-1\" at priority 0 (#1 in `hermes auth list custom:local`)\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "custom:local": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-1",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "note: requested priority 9; effective priority is 0 because the pool has 1 credentials, so it was clamped.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "list",
+     "custom:local"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "custom:local (1 credentials):\n  #1  api-key-1            api_key <SCRUB> priority=0 manual ←\n\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "custom:local": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-1",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "add",
+     "sample-local",
+     "--type",
+     "api-key",
+     "--api-key",
+     "TESTONLY_custom_two",
+     "--label",
+     "test"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Added sample-local credential #1: \"test\"\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "custom:local": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-1",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ],
+        "sample-local": [
+         {
+          "id": "<MASK>",
+          "label": "test",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "logout",
+     "unknown-testonly"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Unknown provider: unknown-testonly\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "custom:local": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-1",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ],
+        "sample-local": [
+         {
+          "id": "<MASK>",
+          "label": "test",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "disconnect",
+     "unknown-testonly"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "custom:local": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-1",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ],
+        "sample-local": [
+         {
+          "id": "<MASK>",
+          "label": "test",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Provider 'unknown-testonly' does not support remote account disconnection via `hermes auth disconnect`. Use `hermes auth logout unknown-testonly` instead.\n"
+   },
+   {
+    "argv": [
+     "auth",
+     "add",
+     "deepsekk",
+     "--type",
+     "api-key",
+     "--api-key",
+     "TESTONLY_custom_three"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "credential_pool": {
+        "custom:local": [
+         {
+          "id": "<MASK>",
+          "label": "api-key-1",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ],
+        "sample-local": [
+         {
+          "id": "<MASK>",
+          "label": "test",
+          "auth_type": "api_key",
+          "priority": 0,
+          "source": "manual",
+          "access_token": "<MASK>",
+          "last_status": null,
+          "last_status_at": null,
+          "last_error_code": null,
+          "last_error_reason": null,
+          "last_error_message": null,
+          "last_error_reset_at": null,
+          "base_url": "http://127.0.0.1:1/v1",
+          "request_count": 0
+         }
+        ]
+       },
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    },
+    "stderr": "Unknown provider 'deepsekk'. Did you mean deepseek? Run `hermes auth` to see the provider list, or `hermes model` to pick one interactively.\n"
+   }
+  ]
+ },
+ {
+  "name": "logout_active",
+  "files": {
+   "config.yaml": "model:\n  provider: deepseek\n  base_url: http://127.0.0.1:1/v1\n  default: test-only\nextra: keep\n",
+   "auth.json": "{\"version\": 1, \"providers\": {\"deepseek\": {\"access_token\": \"TESTONLY_ignored_value\"}}, \"active_provider\": \"deepseek\", \"credential_pool\": {}}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)",
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "logout",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Logged out of DeepSeek.\nRun `hermes model` or configure an API key to use Hermes.\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "active_provider": null,
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     },
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "provider": "auto",
+        "base_url": "https://openrouter.ai/api/v1",
+        "default": "test-only"
+       },
+       "extra": "keep"
+      },
+      "raw": "model:\n  provider: auto\n  base_url: https://openrouter.ai/api/v1\n  default: test-only\nextra: keep\n",
+      "mode": "0o640"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "auth",
+     "status",
+     "deepseek"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "deepseek: logged out\n",
+    "files": {
+     "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)": {
+      "json": {
+       "version": 1,
+       "providers": {},
+       "active_provider": null,
+       "credential_pool": {},
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     },
+     "config.yaml": {
+      "yaml": {
+       "model": {
+        "provider": "auto",
+        "base_url": "https://openrouter.ai/api/v1",
+        "default": "test-only"
+       },
+       "extra": "keep"
+      },
+      "raw": "model:\n  provider: auto\n  base_url: https://openrouter.ai/api/v1\n  default: test-only\nextra: keep\n",
+      "mode": "0o640"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "pool_menu",
+  "files": {
+   "config.yaml": "auth:\n  adopt_external_logins: false\n"
+  },
+  "sql": {},
+  "scrub": [
+   "id=[0-9a-f]{6}"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "auth"
+    ],
+    "stdin": "5\n",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Credential Pool Status\n==================================================\nExternal CLI logins (Codex CLI, Claude Code) are not adopted: auth.adopt_external_logins is false. Hermes uses only its own logins; run `hermes auth add <provider>` to add one.\n\nWhat would you like to do?\n  1. Add a credential\n  2. Remove a credential\n  3. Reset cooldowns for a provider\n  4. Set rotation strategy for a provider\n  5. Exit\n\nChoice: ",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "interactive_required",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "model"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "Error: 'hermes model' requires an interactive terminal.\nIt cannot be run through a pipe or non-interactive subprocess.\nRun it directly in your terminal instead.\n"
+   },
+   {
+    "argv": [
+     "fallback",
+     "add"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "Error: 'hermes fallback add' requires an interactive terminal.\nIt cannot be run through a pipe or non-interactive subprocess.\nRun it directly in your terminal instead.\n"
+   }
+  ]
+ }
+]

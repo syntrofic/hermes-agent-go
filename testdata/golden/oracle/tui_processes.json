@@ -1,0 +1,223 @@
+[
+ {
+  "name": "restore-bundled-skill",
+  "files": {
+   "stock/topics/journal/SKILL.md": "---\nname: journal\ndescription: local journal\n---\n# Journal\n",
+   "stock/topics/journal/tip.txt": "default\n",
+   "profiles/work/config.yaml": "{}\n",
+   "profiles/work/skills/.curator_suppressed": "journal\nnotes\n",
+   "profiles/work/skills/topics/journal/tip.txt": "user edits\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {
+   "HERMES_BUNDLED_SKILLS": "<TMP>/u/.hermes/stock"
+  },
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [
+   "profiles/work/skills/.bundled_manifest",
+   "profiles/work/skills/.curator_suppressed",
+   "profiles/work/skills/topics/journal/SKILL.md",
+   "profiles/work/skills/topics/journal/tip.txt"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "install",
+      "profile": "work",
+      "query": "journal"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "installed": true,
+      "name": "journal"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "install",
+      "profile": "work",
+      "query": "NousResearch/hermes-agent/skills/topics/journal"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "installed": true,
+      "name": "NousResearch/hermes-agent/skills/topics/journal"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "install",
+      "profile": "work",
+      "query": "skills-sh/nousresearch/hermes-agent/journal"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "installed": true,
+      "name": "skills-sh/nousresearch/hermes-agent/journal"
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "profiles/work/skills/.bundled_manifest": {
+    "text": "journal:18983ac6e29e371d6bb39b9bae838bd8\n",
+    "mode": "0o644"
+   },
+   "profiles/work/skills/.curator_suppressed": {
+    "text": "notes\n",
+    "mode": "0o600"
+   },
+   "profiles/work/skills/topics/journal/SKILL.md": {
+    "text": "---\nname: journal\ndescription: local journal\n---\n# Journal\n",
+    "mode": "0o644"
+   },
+   "profiles/work/skills/topics/journal/tip.txt": {
+    "text": "user edits\n",
+    "mode": "0o644"
+   }
+  }
+ },
+ {
+  "name": "process-guards",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "agents.list",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "processes": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "process.stop",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "killed": 0
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "process.list",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "process.list",
+     "params": {
+      "session_id": "missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "process.kill",
+     "params": {
+      "session_id": "missing",
+      "process_id": "unavailable"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "terminal.resize",
+     "params": {
+      "session_id": "missing",
+      "cols": 42
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": 4001,
+      "message": "session not found"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "shell.exec",
+     "params": {
+      "command": "printf \"客厅\\r\\n\"; printf \"desk\\r\\n\" >&2; exit 7"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "stdout": "客厅\n",
+      "stderr": "desk\n",
+      "code": 7
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

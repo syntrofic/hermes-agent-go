@@ -6,6 +6,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/projects"
+	"path/filepath"
 	"strings"
 )
 
@@ -14,6 +17,8 @@ var validWorkspaceKinds = map[string]bool{"scratch": true, "worktree": true, "di
 
 // CreateOpts are official create_task kwargs used by the CLI.
 type CreateOpts struct {
+	Board              string
+	ReasoningEffort    *string
 	Title              string
 	Body               *string
 	Assignee           *string
@@ -82,14 +87,33 @@ func CreateTask(db *sql.DB, opts CreateOpts) (string, error) {
 	if branch != nil && wsKind != "worktree" {
 		return "", fmt.Errorf("branch_name is only valid for worktree workspaces")
 	}
-	// project link: unresolvable ids drop to ordinary scratch (no projects.db in this port)
+	effort, err := normalizeReasoning(opts.ReasoningEffort)
+	if err != nil {
+		return "", err
+	}
+	board := opts.Board
+	if board == "" {
+		board = CurrentBoard()
+	}
+	if opts.ProjectID == nil && (opts.WorkspaceKind == nil || wsKind != "scratch") {
+		if id, ok := ReadMetadata(board).ProjectID.(string); ok {
+			opts.ProjectID = &id
+		}
+	}
 	var projectID *string
-	if opts.ProjectID != nil {
-		p := strings.TrimSpace(*opts.ProjectID)
-		if p != "" {
-			// Without projects.db we drop the link, matching official unresolvable behavior.
-			projectID = nil
-			_ = p
+	var project *projects.Project
+	if opts.ProjectID != nil && strings.TrimSpace(*opts.ProjectID) != "" {
+		id := strings.TrimSpace(*opts.ProjectID)
+		all, _ := projects.DashboardList(home.Dir())
+		for _, item := range all {
+			if item.ID == id || item.Slug == id {
+				projectID = &item.ID
+				project = &item
+				if wsKind == "scratch" && item.Primary != nil && *item.Primary != "" {
+					wsKind = "worktree"
+				}
+				break
+			}
 		}
 	}
 	parents := make([]string, 0, len(opts.Parents))
@@ -116,9 +140,9 @@ func CreateTask(db *sql.DB, opts CreateOpts) (string, error) {
 		}
 	}
 	wsPath := opts.WorkspacePath
-	if wsPath == nil && wsKind != "scratch" {
+	if wsPath == nil && wsKind != "scratch" && !(project != nil && project.Primary != nil && wsKind == "worktree") {
 		// board default_workdir for dir/worktree when no project repo
-		meta := ReadMetadata(CurrentBoard())
+		meta := ReadMetadata(board)
 		if meta.DefaultWorkdir != nil {
 			if s, ok := meta.DefaultWorkdir.(string); ok && s != "" {
 				wsPath = &s
@@ -129,6 +153,16 @@ func CreateTask(db *sql.DB, opts CreateOpts) (string, error) {
 	var taskID string
 	for attempt := 0; attempt < 2; attempt++ {
 		taskID = newTaskID()
+		if project != nil && wsKind == "worktree" {
+			if opts.WorkspacePath == nil && project.Primary != nil && *project.Primary != "" {
+				path := filepath.Join(*project.Primary, ".worktrees", taskID)
+				wsPath = &path
+			}
+			if opts.BranchName == nil {
+				value := project.Branch(taskID, title)
+				branch = &value
+			}
+		}
 		tx, err := db.Begin()
 		if err != nil {
 			return "", err
@@ -149,14 +183,14 @@ func CreateTask(db *sql.DB, opts CreateOpts) (string, error) {
 				created_by, created_at, workspace_kind, workspace_path,
 				branch_name, project_id, tenant, idempotency_key,
 				max_runtime_seconds, skills, max_retries, model_override, provider_override,
-				goal_mode, goal_max_turns, session_id, completion_contract
-			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				reasoning_effort,goal_mode, goal_max_turns, session_id, completion_contract
+			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			taskID, title, ptrStr(opts.Body), ptrStr(assignee), status, opts.Priority,
 			ptrStr(opts.CreatedBy), now, wsKind, ptrStr(wsPath),
 			ptrStr(branch), ptrStr(projectID), ptrStr(tenant), ptrStr(opts.IdempotencyKey),
 			optIntPtr(opts.MaxRuntimeSeconds), skillsJSON, optIntPtr(opts.MaxRetries),
 			ptrStr(opts.ModelOverride), ptrStr(opts.ProviderOverride),
-			boolInt(opts.GoalMode), optIntPtr(opts.GoalMaxTurns), ptrStr(opts.SessionID), contract,
+			ptrStr(effort), boolInt(opts.GoalMode), optIntPtr(opts.GoalMaxTurns), ptrStr(opts.SessionID), contract,
 		)
 		if err != nil {
 			tx.Rollback()

@@ -1,0 +1,893 @@
+[
+  {
+    "name": "kanban_show",
+    "args": {},
+    "save": null,
+    "result": {
+      "current_task": null,
+      "hint": "No dispatcher-assigned task in this session, so there is no task to show by default. Call kanban_list to see task ids on the board, then kanban_show(task_id=<id>) for full state."
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {},
+    "save": null,
+    "result": {
+      "tasks": [],
+      "count": 0,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_create",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "title is required"
+    }
+  },
+  {
+    "name": "kanban_link",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "both parent_id and child_id are required"
+    }
+  },
+  {
+    "name": "kanban_comment",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: comments are per-task and this session has no dispatcher-assigned task to default to. Discover task ids with kanban_list, or pass the task id you mean."
+    }
+  },
+  {
+    "name": "kanban_unblock",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required"
+    }
+  },
+  {
+    "name": "kanban_block",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_schedule",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_heartbeat",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_request_review",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_request_changes",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_complete",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_attach",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_attach_url",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_attachments",
+    "args": {},
+    "save": null,
+    "result": {
+      "error": "task_id is required: this session has no dispatcher-assigned task to default to. Pass an explicit task_id; discover task ids with kanban_list."
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "limit": 0
+    },
+    "save": null,
+    "result": {
+      "error": "limit must be >= 1"
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "limit": "invalid"
+    },
+    "save": null,
+    "result": {
+      "error": "limit must be an integer"
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "limit": 201
+    },
+    "save": null,
+    "result": {
+      "error": "limit must be <= 200"
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "include_archived": "xyz"
+    },
+    "save": null,
+    "result": {
+      "error": "include_archived must be a boolean or 'true'/'false'"
+    }
+  },
+  {
+    "name": "kanban_show",
+    "args": {
+      "task_id": "unknown"
+    },
+    "save": null,
+    "result": {
+      "error": "task unknown not found"
+    }
+  },
+  {
+    "name": "kanban_show",
+    "args": {
+      "task_id": "test",
+      "board": "../other"
+    },
+    "save": null,
+    "result": {
+      "error": "kanban_show: invalid board slug '../other': must be 1-64 chars, lowercase alphanumerics / hyphens / underscores, not starting with '-' or '_'"
+    }
+  },
+  {
+    "name": "kanban_create",
+    "args": {
+      "title": "Unassigned"
+    },
+    "save": null,
+    "result": {
+      "error": "assignee is required — name the profile that should execute this task (the dispatcher will only spawn tasks with an assignee)"
+    }
+  },
+  {
+    "name": "kanban_create",
+    "args": {
+      "title": "x",
+      "assignee": "builder",
+      "provider": "provider"
+    },
+    "save": null,
+    "result": {
+      "error": "'provider' requires 'model' to be set as well"
+    }
+  },
+  {
+    "name": "kanban_comment",
+    "args": {
+      "task_id": "unknown",
+      "body": "body",
+      "author": "somebody"
+    },
+    "save": null,
+    "result": {
+      "error": "kanban_comment: unknown parameter(s): author. Valid parameters: board, body, task_id. Nothing changed."
+    }
+  },
+  {
+    "name": "kanban_create",
+    "args": {
+      "title": "First",
+      "assignee": "builder",
+      "priority": 10,
+      "body": "sample"
+    },
+    "save": "<FIRST>",
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "status": "ready",
+      "workspace_kind": "scratch",
+      "workspace_path": null,
+      "project_id": null,
+      "gated": false,
+      "subscribed": false
+    }
+  },
+  {
+    "name": "kanban_create",
+    "args": {
+      "title": "Second",
+      "assignee": "builder",
+      "priority": 1
+    },
+    "save": "<SECOND>",
+    "result": {
+      "ok": true,
+      "task_id": "<SECOND>",
+      "status": "ready",
+      "workspace_kind": "scratch",
+      "workspace_path": null,
+      "project_id": null,
+      "gated": false,
+      "subscribed": false
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "limit": 1
+    },
+    "save": null,
+    "result": {
+      "tasks": [
+        {
+          "id": "<FIRST>",
+          "title": "First",
+          "assignee": "builder",
+          "status": "ready",
+          "priority": 10,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [],
+          "children": [],
+          "parent_count": 0,
+          "child_count": 0
+        }
+      ],
+      "count": 1,
+      "limit": 1,
+      "truncated": true,
+      "next_limit": 2,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "assignee": "builder",
+      "include_archived": "false"
+    },
+    "save": null,
+    "result": {
+      "tasks": [
+        {
+          "id": "<FIRST>",
+          "title": "First",
+          "assignee": "builder",
+          "status": "ready",
+          "priority": 10,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [],
+          "children": [],
+          "parent_count": 0,
+          "child_count": 0
+        },
+        {
+          "id": "<SECOND>",
+          "title": "Second",
+          "assignee": "builder",
+          "status": "ready",
+          "priority": 1,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [],
+          "children": [],
+          "parent_count": 0,
+          "child_count": 0
+        }
+      ],
+      "count": 2,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_show",
+    "args": {
+      "task_id": "<FIRST>"
+    },
+    "save": null,
+    "result": {
+      "task": {
+        "id": "<FIRST>",
+        "title": "First",
+        "body": "sample",
+        "assignee": "builder",
+        "status": "ready",
+        "tenant": null,
+        "priority": 10,
+        "workspace_kind": "scratch",
+        "workspace_path": null,
+        "created_by": "default",
+        "created_at": "<TIME>",
+        "started_at": null,
+        "completed_at": null,
+        "result": null,
+        "current_run_id": null,
+        "model_override": null,
+        "provider_override": null,
+        "completion_contract": "local-only",
+        "last_failure_error": null
+      },
+      "parents": [],
+      "unsatisfied_parents": [],
+      "children": [],
+      "comments": [],
+      "events": [
+        {
+          "kind": "created",
+          "payload": {
+            "assignee": "builder",
+            "status": "ready",
+            "parents": [],
+            "creator_task_id": null,
+            "tenant": null,
+            "workspace_kind": "scratch",
+            "workspace_path": null,
+            "branch_name": null,
+            "project_id": null,
+            "skills": null,
+            "goal_mode": null,
+            "model_override": null,
+            "provider_override": null
+          },
+          "created_at": "<TIME>",
+          "run_id": null
+        }
+      ],
+      "runs": [],
+      "worker_context": "# Kanban task <FIRST>: First\n\nAssignee: builder\nStatus:   ready\nWorkspace: scratch @ (unresolved)\n\n## Body\nsample\n"
+    }
+  },
+  {
+    "name": "kanban_link",
+    "args": {
+      "parent_id": "<FIRST>",
+      "child_id": "<SECOND>"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "parent_id": "<FIRST>",
+      "child_id": "<SECOND>",
+      "gated": true,
+      "gated_by": "<FIRST>"
+    }
+  },
+  {
+    "name": "kanban_link",
+    "args": {
+      "parent_id": "<SECOND>",
+      "child_id": "<FIRST>"
+    },
+    "save": null,
+    "result": {
+      "error": "kanban_link: linking <SECOND> -> <FIRST> would create a cycle"
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "status": "todo"
+    },
+    "save": null,
+    "result": {
+      "tasks": [
+        {
+          "id": "<SECOND>",
+          "title": "Second",
+          "assignee": "builder",
+          "status": "todo",
+          "priority": 1,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [
+            "<FIRST>"
+          ],
+          "children": [],
+          "parent_count": 1,
+          "child_count": 0
+        }
+      ],
+      "count": 1,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_comment",
+    "args": {
+      "task_id": "<FIRST>",
+      "body": "sample note"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "comment_id": 1
+    }
+  },
+  {
+    "name": "kanban_comment",
+    "args": {
+      "task_id": "<FIRST>",
+      "body": "  "
+    },
+    "save": null,
+    "result": {
+      "error": "body is required"
+    }
+  },
+  {
+    "name": "kanban_heartbeat",
+    "args": {
+      "task_id": "<FIRST>",
+      "note": "test"
+    },
+    "save": null,
+    "result": {
+      "error": "could not heartbeat <FIRST> (unknown id or not running)"
+    }
+  },
+  {
+    "name": "kanban_block",
+    "args": {
+      "task_id": "<FIRST>",
+      "reason": "input needed",
+      "kind": "bogus"
+    },
+    "save": null,
+    "result": {
+      "error": "kind must be one of ['capability', 'dependency', 'needs_input', 'transient'] (or omit it)"
+    }
+  },
+  {
+    "name": "kanban_block",
+    "args": {
+      "task_id": "<FIRST>",
+      "reason": "input needed",
+      "kind": "dependency"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "run_id": 1,
+      "status": "blocked",
+      "block_kind": "needs_input",
+      "requested_kind": "dependency",
+      "note": "kind='dependency' only waits on an incomplete parent; no parent is open, so this was recorded as needs_input (sticky until a human unblocks) instead of parking in todo where the dispatcher would respawn it."
+    }
+  },
+  {
+    "name": "kanban_unblock",
+    "args": {
+      "task_id": "<FIRST>"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "status": "ready"
+    }
+  },
+  {
+    "name": "kanban_schedule",
+    "args": {
+      "task_id": "<SECOND>",
+      "reason": "  later  "
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<SECOND>",
+      "run_id": 2,
+      "status": "scheduled",
+      "reason": "later"
+    }
+  },
+  {
+    "name": "kanban_attach",
+    "args": {
+      "task_id": "<FIRST>",
+      "filename": "sample.txt",
+      "content_base64": "dGVzdA==",
+      "content_type": "text/plain"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "attachment_id": 1,
+      "size": 4
+    }
+  },
+  {
+    "name": "kanban_attachments",
+    "args": {
+      "task_id": "<FIRST>"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "attachments": [
+        {
+          "id": 1,
+          "filename": "sample.txt",
+          "content_type": "text/plain",
+          "size": 4,
+          "uploaded_by": "agent",
+          "stored_path": "<ROOT>/kanban/attachments/<FIRST>/sample.txt",
+          "created_at": "<TIME>"
+        }
+      ]
+    }
+  },
+  {
+    "name": "kanban_attach_url",
+    "args": {
+      "task_id": "<FIRST>",
+      "url": "file:///etc/passwd"
+    },
+    "save": null,
+    "result": {
+      "error": "kanban_attach_url: unsupported URL scheme 'file'; only http/https are allowed"
+    }
+  },
+  {
+    "name": "kanban_request_changes",
+    "args": {
+      "task_id": "<FIRST>",
+      "reason": "Try again"
+    },
+    "save": null,
+    "result": {
+      "error": "could not request changes for <FIRST>: task is not in an active review run"
+    }
+  },
+  {
+    "name": "kanban_request_review",
+    "args": {
+      "task_id": "<FIRST>",
+      "summary": "Please review"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "run_id": 3,
+      "status": "review"
+    }
+  },
+  {
+    "name": "kanban_complete",
+    "args": {
+      "task_id": "<FIRST>",
+      "summary": "Done"
+    },
+    "save": null,
+    "result": {
+      "ok": true,
+      "task_id": "<FIRST>",
+      "run_id": 4,
+      "attachments": [
+        {
+          "id": 1,
+          "filename": "sample.txt",
+          "content_type": "text/plain",
+          "size": 4,
+          "uploaded_by": "agent",
+          "stored_path": "<ROOT>/kanban/attachments/<FIRST>/sample.txt",
+          "created_at": "<TIME>"
+        }
+      ]
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {},
+    "save": null,
+    "result": {
+      "tasks": [
+        {
+          "id": "<FIRST>",
+          "title": "First",
+          "assignee": "builder",
+          "status": "done",
+          "priority": 10,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": "<TIME>",
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [],
+          "children": [
+            "<SECOND>"
+          ],
+          "parent_count": 0,
+          "child_count": 1
+        },
+        {
+          "id": "<SECOND>",
+          "title": "Second",
+          "assignee": "builder",
+          "status": "scheduled",
+          "priority": 1,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [
+            "<FIRST>"
+          ],
+          "children": [],
+          "parent_count": 1,
+          "child_count": 0
+        }
+      ],
+      "count": 2,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "board": "missing"
+    },
+    "save": null,
+    "result": {
+      "error": "kanban_list: kanban board 'missing' does not exist; create it with `hermes kanban boards create missing`"
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "board": "other"
+    },
+    "save": null,
+    "result": {
+      "tasks": [],
+      "count": 0,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_create",
+    "args": {
+      "title": "Other board",
+      "assignee": "builder",
+      "board": "other"
+    },
+    "save": "<OTHER>",
+    "result": {
+      "ok": true,
+      "task_id": "<OTHER>",
+      "status": "ready",
+      "workspace_kind": "scratch",
+      "workspace_path": null,
+      "project_id": null,
+      "gated": false,
+      "subscribed": false
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "board": "other"
+    },
+    "save": null,
+    "result": {
+      "tasks": [
+        {
+          "id": "<OTHER>",
+          "title": "Other board",
+          "assignee": "builder",
+          "status": "ready",
+          "priority": 0,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [],
+          "children": [],
+          "parent_count": 0,
+          "child_count": 0
+        }
+      ],
+      "count": 1,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  },
+  {
+    "name": "kanban_attachments",
+    "args": {
+      "task_id": "<OTHER>"
+    },
+    "save": null,
+    "result": {
+      "error": "task <OTHER> not found"
+    }
+  },
+  {
+    "name": "kanban_list",
+    "args": {
+      "limit": "50"
+    },
+    "save": null,
+    "result": {
+      "tasks": [
+        {
+          "id": "<FIRST>",
+          "title": "First",
+          "assignee": "builder",
+          "status": "done",
+          "priority": 10,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": "<TIME>",
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [],
+          "children": [
+            "<SECOND>"
+          ],
+          "parent_count": 0,
+          "child_count": 1
+        },
+        {
+          "id": "<SECOND>",
+          "title": "Second",
+          "assignee": "builder",
+          "status": "scheduled",
+          "priority": 1,
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null,
+          "project_id": null,
+          "created_by": "default",
+          "created_at": "<TIME>",
+          "started_at": null,
+          "completed_at": null,
+          "current_run_id": null,
+          "model_override": null,
+          "provider_override": null,
+          "parents": [
+            "<FIRST>"
+          ],
+          "children": [],
+          "parent_count": 1,
+          "child_count": 0
+        }
+      ],
+      "count": 2,
+      "limit": 50,
+      "truncated": false,
+      "next_limit": null,
+      "promoted": 0
+    }
+  }
+]

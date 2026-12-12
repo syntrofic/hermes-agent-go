@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -14,6 +15,17 @@ const (
 	pluginSchema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 	mcpSchema    = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 )
+
+func portableFixtureOS() (host, other string) {
+	switch runtime.GOOS {
+	case "darwin":
+		return "darwin", "linux"
+	case "windows":
+		return "win32", "darwin"
+	default:
+		return "linux", "darwin"
+	}
+}
 
 func writePortableMCP(t *testing.T, name string, servers, declarations map[string]any) string {
 	t.Helper()
@@ -143,8 +155,12 @@ func TestPortableAvailabilityUnsupportedOrMissing(t *testing.T) {
 			if !c.OK {
 				t.Fatalf("avail should be ok-with-state: %q", c.Detail)
 			}
-			if c.Detail != "missing_app" && c.Detail != "unsupported_os" {
-				t.Fatalf("want missing_app|unsupported_os, got %q", c.Detail)
+			want := "unsupported_os"
+			if runtime.GOOS == "darwin" {
+				want = "missing_app, path " + app
+			}
+			if c.Detail != want {
+				t.Fatalf("want %q, got %q", want, c.Detail)
 			}
 		}
 	}

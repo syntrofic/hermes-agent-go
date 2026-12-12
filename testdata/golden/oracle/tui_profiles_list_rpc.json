@@ -1,0 +1,57 @@
+[
+ {
+  "name": "list_default",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "scrub_map": [
+   [
+    "\"path\":\\s*\"[^\"]+\"",
+    "\"path\": \"<HOME>/.hermes\""
+   ],
+   [
+    "\"install_id\":\\s*\"[0-9a-f]+\"",
+    "\"install_id\": \"<SCRUB>\""
+   ]
+  ],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "profiles.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "profiles": [
+       {
+        "name": "default",
+        "path": "<HOME>/.hermes",
+        "is_default": true,
+        "model": null,
+        "provider": null,
+        "description": "",
+        "display_name": "",
+        "skill_count": 0,
+        "previous_names": [],
+        "last_session": null,
+        "worker_session": null,
+        "canonical_session": null,
+        "ui_meta_revisions": {},
+        "has_avatar": false
+       }
+      ],
+      "bot_mode_protocol": true,
+      "install_id": "<SCRUB>"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

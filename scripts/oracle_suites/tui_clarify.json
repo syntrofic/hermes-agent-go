@@ -1,0 +1,9 @@
+{"cases": [
+ {"name": "lock_expired_required_extra",
+  "requests": [
+    {"method": "clarify.lock", "params": {"request_id": "srq-gone", "question_id": "q1", "answer": "a"}},
+    {"method": "clarify.lock", "params": {"request_id": "", "question_id": "q1"}},
+    {"method": "clarify.lock", "params": {"request_id": "srq-gone", "question_id": ""}},
+    {"method": "clarify.lock", "params": {"request_id": "srq-gone", "question_id": "q1", "answer": "a", "extra": 1}}
+  ]}
+]}

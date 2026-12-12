@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/syntrofic/hermes-agent-go/internal/checkpoints"
 )
 
 // InvalidArgsJSON is the official parse-error tool result (json.dumps spacing).
@@ -17,6 +19,8 @@ const MaxIterationsSummaryRequest = "You've reached the maximum number of tool-c
 
 // Env is the execution context for a tool call (cwd / home, available names).
 type Env struct {
+	// NonDispatcher prevents scheduled work inheriting a parent worker identity.
+	NonDispatcher         bool
 	Cwd, Home, HermesHome string
 	ValidNames            []string
 	TaskID                string
@@ -41,10 +45,17 @@ type Env struct {
 	Plugin PluginCaller
 	// Connectors dispatches connectors__ batches via tool_call (optional).
 	Connectors ConnectorCaller
+	// Vision is the current session’s auxiliary image model.
+	Vision VisionAnalyzer
 	// Clarify presents interactive questions (CLI/TUI/gateway).
 	Clarify ClarifyCallback
 	// Desktop bridges desktop_ui pane/terminal tools.
 	Desktop DesktopUI
+	// ProjectWorkspace belongs to this turn. A scoped empty workspace has
+	// no active project, even when the profile has a global selection.
+	ProjectWorkspace *string
+	MoveProject      ProjectMover
+	Checkpoints      *checkpoints.Manager
 }
 
 // PluginCaller is the optional plugin host hook for tool_call.
@@ -205,25 +216,38 @@ func Dispatch(name, rawArgs string, env Env) string {
 	if perr != "" {
 		return perr
 	}
+	checkpointBefore(name, args, env)
+	if strings.HasPrefix(name, "kanban_") && nameIn(name, env.ValidNames) {
+		return kanbanTool(name, args, env)
+	}
 	switch name {
+	case "desktop_project":
+		if !nameIn(name, env.ValidNames) {
+			return InvalidNameResult(name, env.ValidNames)
+		}
+		return DesktopProject(args, env)
 	case "read_file":
 		return ReadFile(args, env)
 	case "search_files":
 		return SearchFiles(args, env)
 	case "write_file":
-		return WriteFile(args, env)
+		result := WriteFile(args, env)
+		checkpointAfter(name, env, result)
+		return result
 	case "patch":
-		return Patch(args, env)
+		result := Patch(args, env)
+		checkpointAfter(name, env, result)
+		return result
 	case "terminal":
 		return Terminal(args, env)
 	case "process_manage":
 		return ProcessManage(args, env)
 	case "tool_describe":
-		return ToolDescribe(args)
+		return describeDeferred(args, env)
 	case "tool_search":
-		return ToolSearch(args)
+		return ToolSearch(args, env)
 	case "skills_list":
-		return SkillsList(args)
+		return SkillsList(args, env)
 	case "skill_view":
 		return SkillView(args, env)
 	case "memory":
@@ -242,6 +266,20 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return BrowserExec(args, env)
 	case "vision_analyze":
 		return VisionAnalyze(args, env)
+	case "session_search":
+		return SessionSearch(args, env)
+	case "image_generate":
+		return ImageGenerate(args, env)
+	case "text_to_speech":
+		return TextToSpeech(args, env)
+	case "video_analyze":
+		return VideoAnalyze(args, env)
+	case "video_generate":
+		return VideoGenerate(args, env)
+	case "set_theme":
+		return SetTheme(args, env)
+	case "cronjob_manage":
+		return CronjobManage(args, env)
 	case "delegate_task":
 		return DelegateTask(args, env)
 	case "todo_list":

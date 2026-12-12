@@ -1,0 +1,173 @@
+[
+ {
+  "name": "empty_check",
+  "files": {},
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "check"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n  No fallback providers configured. Add one with: hermes fallback add\n\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "fallback",
+     "check",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"profile\": \"default\",\n  \"live\": false,\n  \"ready\": true,\n  \"checked_at\": \"<SCRUB>\",\n  \"results\": []\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "fallback",
+     "check",
+     "--live",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"profile\": \"default\",\n  \"live\": true,\n  \"ready\": true,\n  \"checked_at\": \"<SCRUB>\",\n  \"results\": []\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "local_ready",
+  "files": {
+   "config.yaml": "fallback_providers:\n  - provider: custom\n    model: test-local\n    base_url: http://127.0.0.1:1/v1\n    api_key: TESTONLY_local\n  - provider: custom\n    model: no-key\n    base_url: http://localhost:1/v1\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "check"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "\n  #  Provider / model                            Config  Auth    Live    Latency   Status\n  1  custom / test-local                         ok      ok      —       —         ready (static)\n  2  custom / no-key                             ok      ok      —       —         ready (static)\n\n  Static check only (no inference request sent). Use --live to send one minimal request per entry.\n\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "fallback",
+     "check",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"profile\": \"default\",\n  \"live\": false,\n  \"ready\": true,\n  \"checked_at\": \"<SCRUB>\",\n  \"results\": [\n    {\n      \"provider\": \"custom\",\n      \"model\": \"test-local\",\n      \"base_url\": \"http://127.0.0.1:1/v1\",\n      \"api_mode\": \"chat_completions\",\n      \"auth_source\": \"direct-alias\",\n      \"configured\": true,\n      \"auth_ready\": true,\n      \"inference_ready\": null,\n      \"latency_ms\": null,\n      \"model_returned\": \"\",\n      \"error_class\": \"\",\n      \"error\": \"\",\n      \"ready\": true,\n      \"status\": \"ready (static)\"\n    },\n    {\n      \"provider\": \"custom\",\n      \"model\": \"no-key\",\n      \"base_url\": \"http://localhost:1/v1\",\n      \"api_mode\": \"chat_completions\",\n      \"auth_source\": \"direct-alias\",\n      \"configured\": true,\n      \"auth_ready\": true,\n      \"inference_ready\": null,\n      \"latency_ms\": null,\n      \"model_returned\": \"\",\n      \"error_class\": \"\",\n      \"error\": \"\",\n      \"ready\": true,\n      \"status\": \"ready (static)\"\n    }\n  ]\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "mixed_check",
+  "files": {
+   "config.yaml": "fallback_providers:\n  - provider: deepseek\n    model: test-a\n  - provider: gemini\n    model: test-b\n  - provider: unknown-testonly\n    model: test-c\n",
+   ".env": "DEEPSEEK_API_KEY=TESTONLY_never_send\n"
+  },
+  "sql": {},
+  "scrub": [
+   "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?\\+00:00"
+  ],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "fallback",
+     "check"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "\n  #  Provider / model                            Config  Auth    Live    Latency   Status\n  1  deepseek / test-a                           ok      ok      —       —         ready (static)\n  2  gemini / test-b                             ok      FAIL    —       —         auth\n     No usable credentials found for provider 'gemini'. Set GOOGLE_API_KEY, GEMINI_API_KEY.\n  3  unknown-testonly / test-c                   FAIL    —       —       —         config\n     Unknown provider 'unknown-testonly'. Check 'hermes model' for available providers, or run 'hermes doctor' to diagnose config issues.\n\n  Static check only (no inference request sent). Use --live to send one minimal request per entry.\n\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "fallback",
+     "check",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"profile\": \"default\",\n  \"live\": false,\n  \"ready\": false,\n  \"checked_at\": \"<SCRUB>\",\n  \"results\": [\n    {\n      \"provider\": \"deepseek\",\n      \"model\": \"test-a\",\n      \"base_url\": \"https://api.deepseek.com/v1\",\n      \"api_mode\": \"chat_completions\",\n      \"auth_source\": \"env:DEEPSEEK_API_KEY\",\n      \"configured\": true,\n      \"auth_ready\": true,\n      \"inference_ready\": null,\n      \"latency_ms\": null,\n      \"model_returned\": \"\",\n      \"error_class\": \"\",\n      \"error\": \"\",\n      \"ready\": true,\n      \"status\": \"ready (static)\"\n    },\n    {\n      \"provider\": \"gemini\",\n      \"model\": \"test-b\",\n      \"base_url\": \"\",\n      \"api_mode\": \"\",\n      \"auth_source\": \"\",\n      \"configured\": true,\n      \"auth_ready\": false,\n      \"inference_ready\": null,\n      \"latency_ms\": null,\n      \"model_returned\": \"\",\n      \"error_class\": \"auth\",\n      \"error\": \"No usable credentials found for provider 'gemini'. Set GOOGLE_API_KEY, GEMINI_API_KEY.\",\n      \"ready\": false,\n      \"status\": \"auth\"\n    },\n    {\n      \"provider\": \"unknown-testonly\",\n      \"model\": \"test-c\",\n      \"base_url\": \"\",\n      \"api_mode\": \"\",\n      \"auth_source\": \"\",\n      \"configured\": false,\n      \"auth_ready\": false,\n      \"inference_ready\": null,\n      \"latency_ms\": null,\n      \"model_returned\": \"\",\n      \"error_class\": \"config\",\n      \"error\": \"Unknown provider 'unknown-testonly'. Check 'hermes model' for available providers, or run 'hermes doctor' to diagnose config issues.\",\n      \"ready\": false,\n      \"status\": \"config\"\n    }\n  ]\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ }
+]

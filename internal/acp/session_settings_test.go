@@ -1,6 +1,7 @@
 package acp
 
 import (
+	"context"
 	"encoding/json"
 	"strings"
 	"testing"
@@ -66,6 +67,12 @@ func TestSetModeMissingParamsTypography(t *testing.T) {
 func TestSetModelConfiguredAndRejectsUnknown(t *testing.T) {
 	home := p10cHome(t)
 	writeOpenRouterFixture(t, home)
+	// Keep this case offline: live catalog is covered by httpxtest in model_catalog_test.go.
+	prev := fetchProviderModels
+	fetchProviderModels = func(ctx context.Context, baseURL, apiKey string, headers map[string]string) []string {
+		return nil
+	}
+	t.Cleanup(func() { fetchProviderModels = prev })
 	s := &stdioServer{}
 	frames := serveOn(t, s, `{"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"."}}`+"\n")
 	sid := frames[0]["result"].(map[string]any)["sessionId"].(string)
@@ -152,14 +159,6 @@ func TestCancelWithRequestIdIsMethodNotFound(t *testing.T) {
 	}
 }
 
-func TestSessionPromptStillMethodNotFound(t *testing.T) {
-	p10cHome(t)
-	frames := rpcFrames(t, `{"jsonrpc":"2.0","id":1,"method":"session/prompt","params":{"sessionId":"x","prompt":[]}}`+"\n")
-	errObj := frames[0]["error"].(map[string]any)
-	if errObj["code"].(float64) != -32601 {
-		t.Fatalf("prompt still leftover %#v", errObj)
-	}
-}
 
 func TestSetModeResultJSONHasEmptyObject(t *testing.T) {
 	p10cHome(t)

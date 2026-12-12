@@ -12,6 +12,9 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 var stdioInheritEnv = []string{
@@ -57,12 +60,13 @@ func resolveArgv(command string, args []string) ([]string, error) {
 }
 
 type stdioConn struct {
-	cmd    *exec.Cmd
-	stdin  io.WriteCloser
-	stdout *bufio.Reader
-	mu     sync.Mutex
-	id     atomic.Int64
-	err    error
+	inventory inventory
+	proc      *proc.Process
+	stdin     io.WriteCloser
+	stdout    *bufio.Reader
+	mu        sync.Mutex
+	id        atomic.Int64
+	err       error
 }
 
 func connectStdio(ctx context.Context, s Server) (*Session, error) {
@@ -70,26 +74,20 @@ func connectStdio(ctx context.Context, s Server) (*Session, error) {
 	if err != nil {
 		return nil, err
 	}
-	cmd := exec.Command(argv[0], argv[1:]...)
-	cmd.Env = stdioChildEnv(s.Env)
-	cmd.Stderr = io.Discard
-	stdin, err := cmd.StdinPipe()
+	// Process lifetime is independent of the connect RPC ctx (matches prior exec.Command).
+	p, err := proc.Start(context.Background(), proc.Cmd{
+		Argv: argv, Dir: s.CWD, Env: stdioChildEnv(s.Env), KeepStdin: true, Grace: time.Second, Drain: time.Second,
+	})
 	if err != nil {
-		return nil, err
-	}
-	stdout, err := cmd.StdoutPipe()
-	if err != nil {
-		_ = stdin.Close()
-		return nil, err
-	}
-	if err := cmd.Start(); err != nil {
-		_ = stdin.Close()
 		if os.IsNotExist(err) {
 			return nil, fmt.Errorf("%s", MissingExecutableError(argv[0]))
 		}
 		return nil, err
 	}
-	c := &stdioConn{cmd: cmd, stdin: stdin, stdout: bufio.NewReader(stdout)}
+	if p.Stderr != nil {
+		go func() { _, _ = io.Copy(io.Discard, p.Stderr) }()
+	}
+	c := &stdioConn{proc: p, stdin: p.Stdin, stdout: bufio.NewReader(p.Stdout)}
 	sess := &Session{
 		Name: s.Name,
 		list: func(ctx context.Context) ([]Tool, error) {
@@ -110,22 +108,27 @@ func connectStdio(ctx context.Context, s Server) (*Session, error) {
 		return nil, fmt.Errorf("%s", SanitizeError(err.Error()))
 	}
 	sess.Tools = tools
+	sess.inventory = c.inventory
 	return sess, nil
 }
 
 func (c *stdioConn) Close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	_ = c.stdin.Close()
-	if c.cmd != nil && c.cmd.Process != nil {
-		_ = c.cmd.Process.Kill()
-		_ = c.cmd.Wait()
+	if c.stdin != nil {
+		_ = c.stdin.Close()
+		c.stdin = nil
+	}
+	if c.proc != nil {
+		c.proc.KillTree()
+		_, _ = c.proc.Wait()
+		c.proc = nil
 	}
 	return nil
 }
 
 func (c *stdioConn) initialize(ctx context.Context) error {
-	_, err := c.rpc(ctx, "initialize", map[string]any{
+	err := c.inventory.initialize(ctx, c.rpc, map[string]any{
 		"protocolVersion": "2024-11-05",
 		"capabilities":    map[string]any{},
 		"clientInfo":      map[string]any{"name": "hermes-agent-go", "version": "0.23.6"},
@@ -137,25 +140,7 @@ func (c *stdioConn) initialize(ctx context.Context) error {
 }
 
 func (c *stdioConn) listTools(ctx context.Context) ([]Tool, error) {
-	raw, err := c.rpc(ctx, "tools/list", map[string]any{})
-	if err != nil {
-		return nil, err
-	}
-	var parsed struct {
-		Tools []struct {
-			Name        string         `json:"name"`
-			Description string         `json:"description"`
-			InputSchema map[string]any `json:"inputSchema"`
-		} `json:"tools"`
-	}
-	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return nil, err
-	}
-	out := make([]Tool, 0, len(parsed.Tools))
-	for _, t := range parsed.Tools {
-		out = append(out, Tool{Name: t.Name, Description: t.Description, InputSchema: t.InputSchema})
-	}
-	return out, nil
+	return toolsFromRPC(ctx, c.rpc)
 }
 
 func (c *stdioConn) callTool(ctx context.Context, name string, args map[string]any) (string, error) {

@@ -1,0 +1,342 @@
+[
+  {
+    "name": "none",
+    "entry": null,
+    "response": {
+      "state": "none",
+      "step": "",
+      "steps": [],
+      "message": "",
+      "old_address": "",
+      "new_address": "",
+      "started_at": 0.0,
+      "finished_at": null,
+      "manual_steps": [],
+      "reason": null,
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "done",
+    "entry": {
+      "state": "done",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "gateway": {},
+      "dial": {},
+      "backups": {},
+      "old_backend": {},
+      "started_at": 10.0,
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "finished_at": 100.0
+    },
+    "response": {
+      "state": "done",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "message": "",
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "started_at": 10.0,
+      "finished_at": 100.0,
+      "manual_steps": [],
+      "reason": null,
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "running",
+    "entry": {
+      "state": "running",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "gateway": {},
+      "dial": {},
+      "backups": {},
+      "old_backend": {},
+      "started_at": 10.0,
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "pid": 0
+    },
+    "response": {
+      "state": "running",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "message": "interrupted: the next run rolls it back",
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "started_at": 10.0,
+      "finished_at": null,
+      "manual_steps": [],
+      "alive": false,
+      "reason": null,
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "rolled_back",
+    "entry": {
+      "state": "rolled_back",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "gateway": {},
+      "dial": {},
+      "backups": {},
+      "old_backend": {},
+      "started_at": 10.0,
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "message": "bad address; rolled back"
+    },
+    "response": {
+      "state": "rolled_back",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "message": "bad address; rolled back",
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "started_at": 10.0,
+      "finished_at": null,
+      "manual_steps": [],
+      "reason": "bad address",
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "failed",
+    "entry": {
+      "state": "failed",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "gateway": {},
+      "dial": {},
+      "backups": {},
+      "old_backend": {},
+      "started_at": 10.0,
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "message": "failed check; rollback incomplete"
+    },
+    "response": {
+      "state": "failed",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "message": "failed check; rollback incomplete",
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "started_at": 10.0,
+      "finished_at": null,
+      "manual_steps": [],
+      "reason": "failed check",
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "incomplete",
+    "entry": {
+      "state": "running"
+    },
+    "response": {
+      "state": "failed",
+      "step": "",
+      "steps": [],
+      "message": "$HOME/backend_migration.json is missing steps, old_backend, gateway, backups, dial; nothing can be undone automatically",
+      "old_address": "",
+      "new_address": "",
+      "started_at": 0.0,
+      "finished_at": null,
+      "manual_steps": [],
+      "reason": null,
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "invalid",
+    "entry": {
+      "state": "what"
+    },
+    "response": {
+      "state": "failed",
+      "step": "",
+      "steps": [],
+      "message": "$HOME/backend_migration.json has an unrecognized migration state; nothing can be undone automatically",
+      "old_address": "",
+      "new_address": "",
+      "started_at": 0.0,
+      "finished_at": null,
+      "manual_steps": [],
+      "reason": null,
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  },
+  {
+    "name": "refusal",
+    "entry": {
+      "state": "done",
+      "step": "attach",
+      "steps": [
+        {
+          "name": "start",
+          "state": "done"
+        }
+      ],
+      "gateway": {},
+      "dial": {},
+      "backups": {},
+      "old_backend": {},
+      "started_at": 10.0,
+      "old_address": "http://127.0.0.1:5000",
+      "new_address": "http://127.0.0.1:6000",
+      "finished_at": 100.0
+    },
+    "response": {
+      "state": "failed",
+      "step": "preflight",
+      "steps": [
+        {
+          "name": "preflight",
+          "state": "failed"
+        }
+      ],
+      "message": "the background restore did not start (exit 2): fixture; nothing changed",
+      "old_address": "",
+      "new_address": "",
+      "started_at": 101.0,
+      "finished_at": 101.0,
+      "manual_steps": [],
+      "refused": true,
+      "reason": null,
+      "log_tail": [
+        "test log",
+        "https://***@fixture.invalid"
+      ],
+      "launcher": null,
+      "served_by": "dashboard",
+      "profile": "default",
+      "commands": {
+        "status": "hermes -p default gateway migrate --backends --status",
+        "restore": "hermes -p default gateway migrate --backends --restore",
+        "webapp": "hermes -p default webapp"
+      }
+    }
+  }
+]

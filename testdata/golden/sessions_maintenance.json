@@ -1,0 +1,278 @@
+[
+  {
+    "args": [
+      "clean-markers",
+      "--dry-run"
+    ],
+    "stdin": "",
+    "stdout": "Dry run — scanning for stale tool-call marker rows (#78148)…\nWould clear 2 row(s): ids [100, 101]\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "clean-markers"
+    ],
+    "stdin": "",
+    "stdout": "Scanning for stale tool-call marker rows (#78148)…\n  backup: $HOME/state.db.pre-clean-markers-backup-STAMP\n✓ Cleared 2 row(s).\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "clean-markers",
+      "--no-backup"
+    ],
+    "stdin": "",
+    "stdout": "Scanning for stale tool-call marker rows (#78148)…\n✓ No affected rows found — nothing to clean.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts"
+    ],
+    "stdin": "",
+    "stdout": "  sess-hidden  (10 chars) - skill_manage guidance missing while the tools[] pin carries skill_manage\n  sess-alpha  (7 chars) - skill_manage guidance missing while the tools[] pin carries skill_manage\n\nSkipped 2 unverifiable row(s) without enough tools[] evidence.\n\n2 stored prompt(s) can be repaired. Re-run with --apply to clear them; the next turn rebuilds a healthy prompt (one prefix-cache break per session).\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "--json"
+    ],
+    "stdin": "",
+    "stdout": "{\n  \"findings\": [\n    {\n      \"id\": \"sess-hidden\",\n      \"prompt_chars\": 10,\n      \"reason\": \"skill_manage guidance missing while the tools[] pin carries skill_manage\"\n    },\n    {\n      \"id\": \"sess-alpha\",\n      \"prompt_chars\": 7,\n      \"reason\": \"skill_manage guidance missing while the tools[] pin carries skill_manage\"\n    }\n  ],\n  \"unverifiable\": [\n    {\n      \"id\": \"sess-cron\",\n      \"prompt_chars\": 12,\n      \"reason\": \"skills markers missing but the tools[] pin is unavailable or unreadable\"\n    },\n    {\n      \"id\": \"sess-gamma\",\n      \"prompt_chars\": 12,\n      \"reason\": \"memory-only tools[] pin may be a user toolset; clear explicitly by SESSION_ID\"\n    }\n  ],\n  \"apply\": false,\n  \"cleared\": []\n}\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "--apply"
+    ],
+    "stdin": "",
+    "stdout": "  sess-hidden  (10 chars) - skill_manage guidance missing while the tools[] pin carries skill_manage\n  sess-alpha  (7 chars) - skill_manage guidance missing while the tools[] pin carries skill_manage\n\nSkipped 2 unverifiable row(s) without enough tools[] evidence.\nClear 2 stored prompt(s)? [y/N] \nNo answer on a non-interactive stdin; nothing was changed. Pass --json to run it unattended.\n",
+    "code": 1
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "--apply"
+    ],
+    "stdin": "n\n",
+    "stdout": "  sess-hidden  (10 chars) - skill_manage guidance missing while the tools[] pin carries skill_manage\n  sess-alpha  (7 chars) - skill_manage guidance missing while the tools[] pin carries skill_manage\n\nSkipped 2 unverifiable row(s) without enough tools[] evidence.\nClear 2 stored prompt(s)? [y/N] Aborted - nothing was changed.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "--apply",
+      "--json"
+    ],
+    "stdin": "",
+    "stdout": "{\n  \"findings\": [\n    {\n      \"id\": \"sess-hidden\",\n      \"prompt_chars\": 10,\n      \"reason\": \"skill_manage guidance missing while the tools[] pin carries skill_manage\"\n    },\n    {\n      \"id\": \"sess-alpha\",\n      \"prompt_chars\": 7,\n      \"reason\": \"skill_manage guidance missing while the tools[] pin carries skill_manage\"\n    }\n  ],\n  \"unverifiable\": [\n    {\n      \"id\": \"sess-cron\",\n      \"prompt_chars\": 12,\n      \"reason\": \"skills markers missing but the tools[] pin is unavailable or unreadable\"\n    },\n    {\n      \"id\": \"sess-gamma\",\n      \"prompt_chars\": 12,\n      \"reason\": \"memory-only tools[] pin may be a user toolset; clear explicitly by SESSION_ID\"\n    }\n  ],\n  \"apply\": true,\n  \"cleared\": [\n    \"sess-hidden\",\n    \"sess-alpha\"\n  ]\n}\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts"
+    ],
+    "stdin": "",
+    "stdout": "No degraded stored system prompts found.\n2 row(s) lacked enough tools[] evidence and were left unchanged.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "sess-be",
+      "--json"
+    ],
+    "stdin": "",
+    "stdout": "{\n  \"findings\": [\n    {\n      \"id\": \"sess-beta\",\n      \"reason\": \"targeted clear\",\n      \"prompt_chars\": 20\n    }\n  ],\n  \"unverifiable\": [],\n  \"apply\": false,\n  \"cleared\": []\n}\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "sess-be",
+      "--apply"
+    ],
+    "stdin": "yes\n",
+    "stdout": "  sess-beta  (20 chars) - targeted clear\nClear 1 stored prompt(s)? [y/N] \nCleared 1 stored prompt(s); the next turn for each rebuilds and persists a healthy prompt.\nOne 'Stored system prompt ... is null' warning per repaired session is expected on that rebuild.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "sess-be"
+    ],
+    "stdin": "",
+    "stdout": "sess-beta already has no stored prompt; nothing to clear.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-prompts",
+      "nomatch",
+      "--json"
+    ],
+    "stdin": "",
+    "stdout": "No session matches 'nomatch'.\n",
+    "code": 1
+  },
+  {
+    "args": [
+      "refresh-prompts",
+      "--json"
+    ],
+    "stdin": "",
+    "stdout": "{\"epoch\": 1, \"session_id\": null, \"sessions\": 3}\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "refresh-prompts",
+      "--session",
+      "sess-ga",
+      "--json"
+    ],
+    "stdin": "",
+    "stdout": "{\"epoch\": 2, \"session_id\": \"sess-gamma\", \"sessions\": 1}\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "refresh-prompts",
+      "--session",
+      "sess-be"
+    ],
+    "stdin": "",
+    "stdout": "Requested a system prompt refresh for sess-beta (0 session(s) with a stored prompt).\nEach rebuilds its prompt from the current SOUL.md, skills and context files on its next turn (one prompt-cache miss per session); conversation history is kept.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "refresh-prompts",
+      "--session",
+      "nomatch"
+    ],
+    "stdin": "",
+    "stdout": "No session matches 'nomatch'.\n",
+    "code": 1
+  },
+  {
+    "args": [
+      "refresh-prompts"
+    ],
+    "stdin": "",
+    "stdout": "Requested a system prompt refresh for every session in this profile (3 session(s) with a stored prompt).\nEach rebuilds its prompt from the current SOUL.md, skills and context files on its next turn (one prompt-cache miss per session); conversation history is kept.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-routing",
+      "--max-gap-seconds",
+      "2.5"
+    ],
+    "stdin": "",
+    "stdout": "b  (telegram, 1 messages)\n  ✗ not repairable — no keyed predecessor fell quiet within 2s of this session's start\nd  (discord, 1 messages)\n  → adopt into agent:main:discord:dm:9 (from c, evidence: lineage)\ne  (teams, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\ng  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nh  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nj  (slack, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\n\n1 of 6 orphaned session(s) can be repaired. Re-run with --apply to perform them.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-routing"
+    ],
+    "stdin": "",
+    "stdout": "b  (telegram, 1 messages)\n  → adopt into agent:main:telegram:dm:8 (from a, evidence: contiguity)\nd  (discord, 1 messages)\n  → adopt into agent:main:discord:dm:9 (from c, evidence: lineage)\ne  (teams, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\ng  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nh  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nj  (slack, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\n\n2 of 6 orphaned session(s) can be repaired. Re-run with --apply to perform them.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-routing",
+      "--apply"
+    ],
+    "stdin": "",
+    "stdout": "b  (telegram, 1 messages)\n  → adopt into agent:main:telegram:dm:8 (from a, evidence: contiguity)\nd  (discord, 1 messages)\n  → adopt into agent:main:discord:dm:9 (from c, evidence: lineage)\ne  (teams, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\ng  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nh  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nj  (slack, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\n\nStop the gateway before applying — a running gateway still holds the old routing mapping in memory.\nAdopt 2 orphaned session(s)? [y/N] \nNo answer on a non-interactive stdin; nothing was changed. Run it from an interactive terminal.\n",
+    "code": 1
+  },
+  {
+    "args": [
+      "repair-routing",
+      "--apply"
+    ],
+    "stdin": "no\n",
+    "stdout": "b  (telegram, 1 messages)\n  → adopt into agent:main:telegram:dm:8 (from a, evidence: contiguity)\nd  (discord, 1 messages)\n  → adopt into agent:main:discord:dm:9 (from c, evidence: lineage)\ne  (teams, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\ng  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nh  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nj  (slack, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\n\nStop the gateway before applying — a running gateway still holds the old routing mapping in memory.\nAdopt 2 orphaned session(s)? [y/N] Aborted — nothing was changed.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-routing",
+      "--apply"
+    ],
+    "stdin": "y\n",
+    "stdout": "b  (telegram, 1 messages)\n  → adopt into agent:main:telegram:dm:8 (from a, evidence: contiguity)\nd  (discord, 1 messages)\n  → adopt into agent:main:discord:dm:9 (from c, evidence: lineage)\ne  (teams, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\ng  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nh  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nj  (slack, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\n\nStop the gateway before applying — a running gateway still holds the old routing mapping in memory.\nAdopt 2 orphaned session(s)? [y/N] ✓ b now owns agent:main:telegram:dm:8\n✓ d now owns agent:main:discord:dm:9\n\nRepaired 2 of 2 session(s).\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair-routing"
+    ],
+    "stdin": "",
+    "stdout": "e  (teams, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\ng  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nh  (signal, 1 messages)\n  ✗ not repairable — ambiguous: more than one unkeyed session claims this predecessor\nj  (slack, 1 messages)\n  ✗ not repairable — parent session carries no gateway identity of this source\n\n4 orphaned session(s) found, none unambiguously repairable. Nothing to do.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "optimize-storage",
+      "--no-vacuum",
+      "-y"
+    ],
+    "stdin": "",
+    "stdout": "Search index is already on the compact layout — nothing to do.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "repair",
+      "--check-only"
+    ],
+    "stdin": "",
+    "stdout": "✓ $HOME/state.db opens cleanly — no repair needed.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "set-journal-mode",
+      "wal"
+    ],
+    "stdin": "",
+    "stdout": "✓ $HOME/state.db is already journal_mode=wal.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "set-journal-mode",
+      "delete",
+      "--db",
+      "none.db"
+    ],
+    "stdin": "",
+    "stdout": "No database at none.db (nothing to convert).\n",
+    "code": 1
+  },
+  {
+    "args": [
+      "set-journal-mode",
+      "delete"
+    ],
+    "stdin": "",
+    "stdout": "✓ $HOME/state.db: journal_mode wal → delete (header verified).\n  Note: config.yaml has database.journal_mode: wal — the next open would switch the file back. Set `database.journal_mode: delete` in config.yaml to keep it.\n",
+    "code": 0
+  },
+  {
+    "args": [
+      "set-journal-mode",
+      "delete"
+    ],
+    "stdin": "",
+    "stdout": "✓ $HOME/state.db is already journal_mode=delete.\n",
+    "code": 0
+  }
+]

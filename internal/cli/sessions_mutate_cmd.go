@@ -292,22 +292,30 @@ func cmdSessionsStats(c *Ctx) int {
 
 // confirmOrExitCode is official _confirm_or_exit_code: -1 to proceed, else the exit code.
 func confirmOrExitCode(c *Ctx, prompt string) int {
+	return confirmSessionAction(c, prompt, "Cancelled.", "--yes")
+}
+
+func confirmSessionAction(c *Ctx, prompt, declined, unattended string) int {
 	fmt.Fprint(c.Stdout, prompt)
 	line, err := bufio.NewReader(c.Stdin).ReadString('\n')
 	if err == io.EOF && line == "" {
 		fmt.Fprintln(c.Stdout)
 		if f, ok := c.Stdin.(*os.File); ok && isTTY(f) {
-			fmt.Fprintln(c.Stdout, "Cancelled.")
+			fmt.Fprintln(c.Stdout, declined)
 			return 0
 		}
-		fmt.Fprintln(c.Stdout, "No answer on a non-interactive stdin; nothing was changed. Pass --yes to run it unattended.")
+		hint := "Run it from an interactive terminal."
+		if unattended != "" {
+			hint = "Pass " + unattended + " to run it unattended."
+		}
+		fmt.Fprintln(c.Stdout, "No answer on a non-interactive stdin; nothing was changed.", hint)
 		return 1
 	}
 	ans := strings.ToLower(strings.TrimSpace(line))
 	if ans == "y" || ans == "yes" {
 		return -1
 	}
-	fmt.Fprintln(c.Stdout, "Cancelled.")
+	fmt.Fprintln(c.Stdout, declined)
 	return 0
 }
 

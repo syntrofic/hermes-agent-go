@@ -1,0 +1,236 @@
+[
+  {
+    "id": "a2a",
+    "label": "A2A",
+    "names": []
+  },
+  {
+    "id": "bluebubbles",
+    "label": "BlueBubbles (iMessage)",
+    "names": [
+      "BLUEBUBBLES_PASSWORD",
+      "BLUEBUBBLES_SERVER_URL"
+    ]
+  },
+  {
+    "id": "buzz",
+    "label": "Buzz",
+    "names": [
+      "BUZZ_PRIVATE_KEY",
+      "BUZZ_RELAY_URL"
+    ]
+  },
+  {
+    "id": "dingtalk",
+    "label": "DingTalk",
+    "names": [
+      "DINGTALK_CLIENT_ID",
+      "DINGTALK_CLIENT_SECRET"
+    ]
+  },
+  {
+    "id": "discord",
+    "label": "Discord",
+    "names": [
+      "DISCORD_BOT_TOKEN"
+    ]
+  },
+  {
+    "id": "email",
+    "label": "Email",
+    "names": [
+      "EMAIL_ADDRESS",
+      "EMAIL_IMAP_HOST",
+      "EMAIL_PASSWORD",
+      "EMAIL_SMTP_HOST"
+    ]
+  },
+  {
+    "id": "feishu",
+    "label": "Feishu / Lark",
+    "names": [
+      "FEISHU_APP_ID",
+      "FEISHU_APP_SECRET"
+    ]
+  },
+  {
+    "id": "google_chat",
+    "label": "Google Chat",
+    "names": [
+      "GOOGLE_CHAT_SERVICE_ACCOUNT_JSON"
+    ]
+  },
+  {
+    "id": "homeassistant",
+    "label": "Home Assistant",
+    "names": [
+      "HASS_TOKEN"
+    ]
+  },
+  {
+    "id": "irc",
+    "label": "IRC",
+    "names": [
+      "IRC_CHANNEL",
+      "IRC_NICKNAME",
+      "IRC_SERVER"
+    ]
+  },
+  {
+    "id": "line",
+    "label": "LINE",
+    "names": [
+      "LINE_CHANNEL_ACCESS_TOKEN",
+      "LINE_CHANNEL_SECRET"
+    ]
+  },
+  {
+    "id": "matrix",
+    "label": "Matrix",
+    "names": [
+      "MATRIX_ACCESS_TOKEN",
+      "MATRIX_HOMESERVER",
+      "MATRIX_PASSWORD"
+    ]
+  },
+  {
+    "id": "mattermost",
+    "label": "Mattermost",
+    "names": [
+      "MATTERMOST_TOKEN",
+      "MATTERMOST_URL"
+    ]
+  },
+  {
+    "id": "ntfy",
+    "label": "ntfy",
+    "names": [
+      "NTFY_TOPIC"
+    ]
+  },
+  {
+    "id": "photon",
+    "label": "iMessage via Photon",
+    "names": [
+      "PHOTON_PROJECT_ID",
+      "PHOTON_PROJECT_SECRET"
+    ]
+  },
+  {
+    "id": "qqbot",
+    "label": "QQ Bot",
+    "names": [
+      "QQ_APP_ID",
+      "QQ_CLIENT_SECRET"
+    ]
+  },
+  {
+    "id": "raft",
+    "label": "Raft",
+    "names": [
+      "RAFT_PROFILE"
+    ]
+  },
+  {
+    "id": "relay",
+    "label": "Relay",
+    "names": [
+      "GATEWAY_RELAY_URL"
+    ]
+  },
+  {
+    "id": "signal",
+    "label": "Signal",
+    "names": [
+      "SIGNAL_ACCOUNT",
+      "SIGNAL_HTTP_URL"
+    ]
+  },
+  {
+    "id": "simplex",
+    "label": "SimpleX Chat",
+    "names": [
+      "SIMPLEX_WS_URL"
+    ]
+  },
+  {
+    "id": "slack",
+    "label": "Slack",
+    "names": [
+      "SLACK_APP_TOKEN",
+      "SLACK_BOT_TOKEN"
+    ]
+  },
+  {
+    "id": "sms",
+    "label": "SMS (Twilio)",
+    "names": [
+      "TWILIO_ACCOUNT_SID",
+      "TWILIO_AUTH_TOKEN",
+      "TWILIO_PHONE_NUMBER"
+    ]
+  },
+  {
+    "id": "teams",
+    "label": "Microsoft Teams",
+    "names": [
+      "TEAMS_CLIENT_ID",
+      "TEAMS_CLIENT_SECRET",
+      "TEAMS_TENANT_ID"
+    ]
+  },
+  {
+    "id": "telegram",
+    "label": "Telegram",
+    "names": [
+      "TELEGRAM_BOT_TOKEN"
+    ]
+  },
+  {
+    "id": "wecom",
+    "label": "WeCom",
+    "names": [
+      "WECOM_BOT_ID",
+      "WECOM_SECRET"
+    ]
+  },
+  {
+    "id": "wecom_callback",
+    "label": "WeCom callback",
+    "names": [
+      "WECOM_CALLBACK_CORP_ID",
+      "WECOM_CALLBACK_CORP_SECRET"
+    ]
+  },
+  {
+    "id": "weixin",
+    "label": "Weixin",
+    "names": [
+      "WEIXIN_ACCOUNT_ID",
+      "WEIXIN_TOKEN"
+    ]
+  },
+  {
+    "id": "whatsapp",
+    "label": "WhatsApp",
+    "names": [
+      "WHATSAPP_ENABLED"
+    ]
+  },
+  {
+    "id": "whatsapp_cloud",
+    "label": "WhatsApp Cloud API",
+    "names": [
+      "WHATSAPP_CLOUD_ACCESS_TOKEN",
+      "WHATSAPP_CLOUD_PHONE_NUMBER_ID"
+    ]
+  },
+  {
+    "id": "yuanbao",
+    "label": "Yuanbao",
+    "names": [
+      "YUANBAO_APP_ID",
+      "YUANBAO_APP_SECRET"
+    ]
+  }
+]

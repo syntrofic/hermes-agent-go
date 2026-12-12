@@ -33,6 +33,14 @@ func Register(path string, h Handler) { handlers[path] = h }
 
 // commandPath rebuilds "a b c" from the parsed namespace using the spec tree.
 func commandPath(root *argparse.Parser, argv []string, ns argparse.Namespace) string {
+	// hooks revoke uses a positional argument named "command" which can
+	// overwrite the root command, even when it names another valid subparser.
+	if action, ok := ns["hooks_action"].(string); ok && action != "" {
+		switch action {
+		case "revoke", "remove", "rm":
+			return "hooks revoke"
+		}
+	}
 	var parts []string
 	cur := root
 	for {
@@ -67,11 +75,15 @@ func init() {
 }
 
 func Run(argv []string, stdout, stderr io.Writer) int {
+	if code, handled := codexStdio(argv, stdout, stderr); handled {
+		return code
+	}
 	root, err := Root()
 	if err != nil {
 		fmt.Fprintln(stderr, "hermes: internal error:", err)
 		return 1
 	}
+	original := argv
 	argv, perr := ApplyProfileOverride(argv, root)
 	if perr != nil {
 		if e, ok := perr.(*configExit); ok {
@@ -81,6 +93,9 @@ func Run(argv []string, stdout, stderr io.Writer) int {
 		}
 		fmt.Fprintln(stderr, "Error:", perr)
 		return 1
+	}
+	if code, handled := importAgentPluginCommand(argv, stdout, stderr); handled {
+		return code
 	}
 	ns, ee := root.Parse(argv)
 	if ee != nil {
@@ -92,6 +107,11 @@ func Run(argv []string, stdout, stderr io.Writer) int {
 		return runVersion(&Ctx{Args: ns, Argv: argv, Stdout: stdout, Stderr: stderr})
 	}
 	path := commandPath(root, argv, ns)
+	if path == "desktop" {
+		if name, _, _, _ := ScanProfileFlag(original, root); name != "" {
+			ns["_desktop_explicit_profile"] = name
+		}
+	}
 	stdin := runStdin
 	if stdin == nil {
 		stdin = os.Stdin

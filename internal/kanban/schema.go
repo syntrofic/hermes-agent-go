@@ -18,7 +18,10 @@ var SchemaSQL string
 // then the additive columns official connect() would migrate onto a new file
 // (completion_contract is in _LATER_TASK_COLUMNS but not in SCHEMA_SQL).
 func InitDB(slug string) (string, error) {
-	path := DBPath(slug)
+	return initDBAt(DBPath(slug))
+}
+
+func initDBAt(path string) (string, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return "", err
 	}

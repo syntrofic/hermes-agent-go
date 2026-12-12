@@ -1,0 +1,1116 @@
+{
+  "DELETE /api/credentials/pool/{provider}/{index}": [
+    "web_routers/ops.py:456"
+  ],
+  "DELETE /api/cron/jobs/{job_id}": [
+    "web_routers/cron.py:847"
+  ],
+  "DELETE /api/dashboard/agent-plugins/{name:path}": [
+    "web_routers/dashboard_ui.py:302"
+  ],
+  "DELETE /api/env": [
+    "web_routers/config_env.py:1194"
+  ],
+  "DELETE /api/files": [
+    "web_routers/files.py:1126"
+  ],
+  "DELETE /api/gateway-connections/{connection_id}": [
+    "web_routers/gateway_connections.py:63"
+  ],
+  "DELETE /api/gateway-connections/{connection_id}/oauth": [
+    "web_routers/gateway_connections_reach.py:99"
+  ],
+  "DELETE /api/gateway-connections/{connection_id}/ssh": [
+    "web_routers/gateway_connections_reach.py:143"
+  ],
+  "DELETE /api/learning/node": [
+    "web_routers/status.py:862"
+  ],
+  "DELETE /api/local-models/models/{model_id}": [
+    "web_routers/local_models.py:807"
+  ],
+  "DELETE /api/mcp/oauth/flows/{flow_id}": [
+    "web_routers/mcp.py:324"
+  ],
+  "DELETE /api/mcp/servers/{name}": [
+    "web_routers/mcp.py:183"
+  ],
+  "DELETE /api/messaging/relay/{platform}/accounts/{platform_user_id}": [
+    "web_routers/messaging_relay.py:61"
+  ],
+  "DELETE /api/messaging/telegram/onboarding/{pairing_id}": [
+    "web_routers/messaging.py:989"
+  ],
+  "DELETE /api/messaging/whatsapp/onboarding/{pairing_id}": [
+    "web_routers/messaging.py:822"
+  ],
+  "DELETE /api/ops/hooks": [
+    "web_routers/ops.py:804"
+  ],
+  "DELETE /api/peer/{path:path}": [
+    "web_routers/peer.py:277"
+  ],
+  "DELETE /api/profiles/{name}": [
+    "web_routers/profiles.py:906"
+  ],
+  "DELETE /api/providers/custom-endpoints/{endpoint_id}": [
+    "web_routers/config_env.py:948"
+  ],
+  "DELETE /api/providers/oauth/sessions/{session_id}": [
+    "web_routers/oauth.py:980"
+  ],
+  "DELETE /api/providers/oauth/{provider_id}": [
+    "web_routers/oauth.py:754"
+  ],
+  "DELETE /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "DELETE /api/sessions/empty": [
+    "web_routers/sessions.py:563"
+  ],
+  "DELETE /api/sessions/{session_id}": [
+    "web_routers/sessions.py:920"
+  ],
+  "DELETE /api/webhooks/{name}": [
+    "web_routers/ops.py:272"
+  ],
+  "GET /api/actions/{name}/status": [
+    "web_routers/actions.py:419"
+  ],
+  "GET /api/analytics/models": [
+    "web_routers/analytics.py:332"
+  ],
+  "GET /api/analytics/usage": [
+    "web_routers/analytics.py:115"
+  ],
+  "GET /api/audio/elevenlabs/voices": [
+    "web_routers/audio.py:223"
+  ],
+  "GET /api/audio/voice-config": [
+    "web_routers/audio.py:152"
+  ],
+  "GET /api/audio/voice-live/status": [
+    "web_routers/audio.py:183"
+  ],
+  "GET /api/auth/me": [
+    "dashboard_auth/routes.py:654"
+  ],
+  "GET /api/auth/providers": [
+    "dashboard_auth/routes.py:283"
+  ],
+  "GET /api/chat/workspaces": [
+    "web_routers/chat_workspaces.py:72"
+  ],
+  "GET /api/cloud/agents": [
+    "web_routers/status.py:891"
+  ],
+  "GET /api/config": [
+    "web_routers/config_env.py:82"
+  ],
+  "GET /api/config/defaults": [
+    "web_routers/config_env.py:96"
+  ],
+  "GET /api/config/raw": [
+    "web_routers/analytics.py:33"
+  ],
+  "GET /api/config/schema": [
+    "web_routers/config_env.py:101"
+  ],
+  "GET /api/credentials/pool": [
+    "web_routers/ops.py:365"
+  ],
+  "GET /api/cron/blueprints": [
+    "web_routers/cron.py:969"
+  ],
+  "GET /api/cron/delivery-targets": [
+    "web_routers/cron.py:796"
+  ],
+  "GET /api/cron/jobs": [
+    "web_routers/cron.py:776"
+  ],
+  "GET /api/cron/jobs/{job_id}": [
+    "web_routers/cron.py:781"
+  ],
+  "GET /api/cron/jobs/{job_id}/runs": [
+    "web_routers/cron.py:786"
+  ],
+  "GET /api/curator": [
+    "web_routers/status.py:780"
+  ],
+  "GET /api/dashboard/font": [
+    "web_routers/dashboard_ui.py:92"
+  ],
+  "GET /api/dashboard/plugins": [
+    "web_routers/dashboard_ui.py:111"
+  ],
+  "GET /api/dashboard/plugins/auto-update": [
+    "web_routers/dashboard_ui.py:253"
+  ],
+  "GET /api/dashboard/plugins/catalog": [
+    "web_routers/dashboard_ui.py:161"
+  ],
+  "GET /api/dashboard/plugins/hub": [
+    "web_routers/dashboard_ui.py:132"
+  ],
+  "GET /api/dashboard/plugins/rescan": [
+    "web_routers/dashboard_ui.py:125"
+  ],
+  "GET /api/dashboard/themes": [
+    "web_routers/dashboard_ui.py:53"
+  ],
+  "GET /api/delegation/routing": [
+    "web_routers/delegation.py:92"
+  ],
+  "GET /api/desktop-plugins/list": [
+    "web_routers/desktop_plugins.py:128"
+  ],
+  "GET /api/desktop-plugins/read": [
+    "web_routers/desktop_plugins.py:133"
+  ],
+  "GET /api/desktop-plugins/root": [
+    "web_routers/desktop_plugins.py:115"
+  ],
+  "GET /api/egress/status": [
+    "web_routers/config_env.py:114"
+  ],
+  "GET /api/env": [
+    "web_routers/config_env.py:283"
+  ],
+  "GET /api/files": [
+    "web_routers/files.py:769"
+  ],
+  "GET /api/files/download": [
+    "web_routers/files.py:967"
+  ],
+  "GET /api/files/read": [
+    "web_routers/files.py:827"
+  ],
+  "GET /api/files/stream": [
+    "web_routers/files.py:987"
+  ],
+  "GET /api/fs/default-cwd": [
+    "web_routers/files.py:1603"
+  ],
+  "GET /api/fs/download": [
+    "web_routers/files.py:1559"
+  ],
+  "GET /api/fs/git-root": [
+    "web_routers/files.py:1586"
+  ],
+  "GET /api/fs/list": [
+    "web_routers/files.py:1174"
+  ],
+  "GET /api/fs/read-data-url": [
+    "web_routers/files.py:1388"
+  ],
+  "GET /api/fs/read-text": [
+    "web_routers/files.py:1197"
+  ],
+  "GET /api/gateway-connections": [
+    "web_routers/gateway_connections.py:41"
+  ],
+  "GET /api/gateway-connections/{connection_id}/oauth": [
+    "web_routers/gateway_connections_reach.py:73"
+  ],
+  "GET /api/gateway-connections/{connection_id}/ssh": [
+    "web_routers/gateway_connections_reach.py:133"
+  ],
+  "GET /api/gateway/migrate/backends/plan": [
+    "web_routers/backend_migration.py:577"
+  ],
+  "GET /api/gateway/migrate/backends/status": [
+    "web_routers/backend_migration.py:675"
+  ],
+  "GET /api/gateway/migrate/plan": [
+    "web_routers/actions.py:169"
+  ],
+  "GET /api/git/base-branches": [
+    "web_routers/git.py:120"
+  ],
+  "GET /api/git/branches": [
+    "web_routers/git.py:115"
+  ],
+  "GET /api/git/file-diff": [
+    "web_routers/git.py:141"
+  ],
+  "GET /api/git/gh-auth": [
+    "web_routers/git.py:84"
+  ],
+  "GET /api/git/review/commit-context": [
+    "web_routers/git.py:149"
+  ],
+  "GET /api/git/review/diff": [
+    "web_routers/git.py:130"
+  ],
+  "GET /api/git/review/list": [
+    "web_routers/git.py:125"
+  ],
+  "GET /api/git/review/rev-parse": [
+    "web_routers/git.py:157"
+  ],
+  "GET /api/git/review/ship-info": [
+    "web_routers/git.py:162"
+  ],
+  "GET /api/git/status": [
+    "web_routers/git.py:50"
+  ],
+  "GET /api/git/worktrees": [
+    "web_routers/git.py:110"
+  ],
+  "GET /api/health": [
+    "web_routers/status.py:124"
+  ],
+  "GET /api/health/idle": [
+    "web_routers/status.py:167"
+  ],
+  "GET /api/hermes/update/check": [
+    "web_routers/actions.py:295"
+  ],
+  "GET /api/hermes/update/receipt": [
+    "web_routers/actions.py:527"
+  ],
+  "GET /api/host/identity": [
+    "web_routers/status.py:138"
+  ],
+  "GET /api/learning/graph": [
+    "web_routers/status.py:828"
+  ],
+  "GET /api/learning/node": [
+    "web_routers/status.py:855"
+  ],
+  "GET /api/local-models/catalog": [
+    "web_routers/local_models.py:676"
+  ],
+  "GET /api/local-models/hardware": [
+    "web_routers/local_models.py:597"
+  ],
+  "GET /api/local-models/jobs": [
+    "web_routers/local_models.py:991"
+  ],
+  "GET /api/local-models/jobs/{job_id}": [
+    "web_routers/local_models.py:1001"
+  ],
+  "GET /api/local-models/search": [
+    "web_routers/local_models.py:1011"
+  ],
+  "GET /api/local-models/search/files": [
+    "web_routers/local_models.py:1020"
+  ],
+  "GET /api/local-models/status": [
+    "web_routers/local_models.py:545"
+  ],
+  "GET /api/logs": [
+    "web_routers/status.py:992"
+  ],
+  "GET /api/mcp/catalog": [
+    "web_routers/mcp.py:439"
+  ],
+  "GET /api/mcp/oauth/callback/{server_name:path}": [
+    "web_routers/mcp.py:338"
+  ],
+  "GET /api/mcp/oauth/flows/{flow_id}": [
+    "web_routers/mcp.py:312"
+  ],
+  "GET /api/mcp/servers": [
+    "web_routers/mcp.py:94"
+  ],
+  "GET /api/media": [
+    "web_routers/files.py:558"
+  ],
+  "GET /api/media/proxy": [
+    "web_routers/files.py:625"
+  ],
+  "GET /api/memory": [
+    "web_routers/ops.py:516"
+  ],
+  "GET /api/memory/providers/{name}/config": [
+    "web_routers/memory_providers.py:499"
+  ],
+  "GET /api/memory/providers/{provider}/oauth/status": [
+    "memory_oauth.py:65"
+  ],
+  "GET /api/messaging/platforms": [
+    "web_routers/messaging.py:999"
+  ],
+  "GET /api/messaging/platforms/signature": [
+    "web_routers/messaging.py:1023"
+  ],
+  "GET /api/messaging/relay": [
+    "web_routers/messaging_relay.py:44"
+  ],
+  "GET /api/messaging/relay/link/{code}": [
+    "web_routers/messaging_relay.py:56"
+  ],
+  "GET /api/messaging/telegram/onboarding/{pairing_id}": [
+    "web_routers/messaging.py:910"
+  ],
+  "GET /api/messaging/whatsapp/onboarding/{pairing_id}": [
+    "web_routers/messaging.py:762"
+  ],
+  "GET /api/model/auxiliary": [
+    "web_routers/models.py:242"
+  ],
+  "GET /api/model/info": [
+    "web_routers/models.py:113"
+  ],
+  "GET /api/model/moa": [
+    "web_routers/models.py:296"
+  ],
+  "GET /api/model/options": [
+    "web_routers/models.py:161"
+  ],
+  "GET /api/model/recommended-default": [
+    "web_routers/models.py:199"
+  ],
+  "GET /api/ops/backup/chunk": [
+    "web_routers/transfer.py:83"
+  ],
+  "GET /api/ops/backup/download": [
+    "web_routers/ops.py:636"
+  ],
+  "GET /api/ops/checkpoints": [
+    "web_routers/ops.py:839"
+  ],
+  "GET /api/ops/hooks": [
+    "web_routers/ops.py:704"
+  ],
+  "GET /api/pairing": [
+    "web_routers/ops.py:84"
+  ],
+  "GET /api/peer/{path:path}": [
+    "web_routers/peer.py:277"
+  ],
+  "GET /api/portal": [
+    "web_routers/status.py:884"
+  ],
+  "GET /api/profiles": [
+    "web_routers/profiles.py:760"
+  ],
+  "GET /api/profiles/active": [
+    "web_routers/profiles.py:812"
+  ],
+  "GET /api/profiles/projects/tree": [
+    "web_routers/profiles.py:669"
+  ],
+  "GET /api/profiles/sessions": [
+    "web_routers/profiles.py:397"
+  ],
+  "GET /api/profiles/sessions/sidebar": [
+    "web_routers/profiles.py:469"
+  ],
+  "GET /api/profiles/{name}/desktop-overlay": [
+    "web_routers/profiles.py:1072"
+  ],
+  "GET /api/profiles/{name}/setup-command": [
+    "web_routers/profiles.py:844"
+  ],
+  "GET /api/profiles/{name}/soul": [
+    "web_routers/profiles.py:927"
+  ],
+  "GET /api/providers/custom-endpoints": [
+    "web_routers/config_env.py:847"
+  ],
+  "GET /api/providers/oauth": [
+    "web_routers/oauth.py:683"
+  ],
+  "GET /api/providers/oauth/nous/handoff": [
+    "web_routers/oauth.py:961"
+  ],
+  "GET /api/providers/oauth/{provider_id}/poll/{session_id}": [
+    "web_routers/oauth.py:926"
+  ],
+  "GET /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "GET /api/sessions": [
+    "web_routers/sessions.py:205"
+  ],
+  "GET /api/sessions/empty/count": [
+    "web_routers/sessions.py:555"
+  ],
+  "GET /api/sessions/search": [
+    "web_routers/sessions.py:314"
+  ],
+  "GET /api/sessions/stats": [
+    "web_routers/sessions.py:589"
+  ],
+  "GET /api/sessions/{session_id}": [
+    "web_routers/sessions.py:613"
+  ],
+  "GET /api/sessions/{session_id}/export": [
+    "web_routers/sessions.py:1014"
+  ],
+  "GET /api/sessions/{session_id}/latest-descendant": [
+    "web_routers/sessions.py:659"
+  ],
+  "GET /api/sessions/{session_id}/messages": [
+    "web_routers/sessions.py:807"
+  ],
+  "GET /api/sessions/{session_id}/messages/around": [
+    "web_routers/sessions.py:895"
+  ],
+  "GET /api/sessions/{session_id}/mutation-snapshot": [
+    "web_routers/sessions.py:640"
+  ],
+  "GET /api/sessions/{session_id}/timeline": [
+    "web_routers/sessions.py:870"
+  ],
+  "GET /api/shared-metrics/consent": [
+    "web_routers/shared_metrics.py:34"
+  ],
+  "GET /api/skills": [
+    "web_routers/skills.py:360"
+  ],
+  "GET /api/skills/content": [
+    "web_routers/skills.py:453"
+  ],
+  "GET /api/skills/hub/official": [
+    "web_routers/skills.py:141"
+  ],
+  "GET /api/skills/hub/preview": [
+    "web_routers/skills.py:245"
+  ],
+  "GET /api/skills/hub/scan": [
+    "web_routers/skills.py:283"
+  ],
+  "GET /api/skills/hub/search": [
+    "web_routers/skills.py:203"
+  ],
+  "GET /api/skills/hub/sources": [
+    "web_routers/skills.py:165"
+  ],
+  "GET /api/skills/hub/updates": [
+    "web_routers/skills.py:124"
+  ],
+  "GET /api/ssh/ownership": [
+    "web_routers/status.py:114"
+  ],
+  "GET /api/status": [
+    "web_routers/status.py:591"
+  ],
+  "GET /api/system/stats": [
+    "web_routers/status.py:720"
+  ],
+  "GET /api/tools/computer-use/status": [
+    "web_routers/tools.py:696"
+  ],
+  "GET /api/tools/terminal/backends": [
+    "web_routers/tools.py:645"
+  ],
+  "GET /api/tools/toolsets": [
+    "web_routers/tools.py:224"
+  ],
+  "GET /api/tools/toolsets/{name}/config": [
+    "web_routers/tools.py:338"
+  ],
+  "GET /api/tools/toolsets/{name}/models": [
+    "web_routers/tools.py:424"
+  ],
+  "GET /api/ui-preferences": [
+    "web_routers/ui_preferences.py:30"
+  ],
+  "GET /api/webapp-access/status": [
+    "web_routers/webapp_access.py:172"
+  ],
+  "GET /api/webhooks": [
+    "web_routers/ops.py:159"
+  ],
+  "GET /assets/{filename}.css": [
+    "web_server_dashboard.py:258"
+  ],
+  "GET /auth/callback": [
+    "dashboard_auth/routes.py:456"
+  ],
+  "GET /auth/login": [
+    "dashboard_auth/routes.py:302"
+  ],
+  "GET /auth/native/authorize": [
+    "dashboard_auth/routes.py:381"
+  ],
+  "GET /dashboard-plugins/@{profile}/{plugin_name}/{file_path:path}": [
+    "web_routers/dashboard_ui.py:405"
+  ],
+  "GET /dashboard-plugins/{plugin_name}/{file_path:path}": [
+    "web_routers/dashboard_ui.py:412"
+  ],
+  "GET /login": [
+    "dashboard_auth/routes.py:273"
+  ],
+  "GET /webapp/gateway-connections/oauth/callback": [
+    "web_routers/gateway_connections_reach.py:110"
+  ],
+  "GET /webapp/launch": [
+    "web_routers/webapp.py:338"
+  ],
+  "GET /webapp/window": [
+    "web_routers/webapp.py:403"
+  ],
+  "GET /{full_path:path}": [
+    "web_server_dashboard.py:296",
+    "web_server_dashboard.py:154"
+  ],
+  "HEAD /api/files/stream": [
+    "web_routers/files.py:988"
+  ],
+  "HEAD /api/fs/download": [
+    "web_routers/files.py:1560"
+  ],
+  "HEAD /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "OPTIONS /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "PATCH /api/peer/{path:path}": [
+    "web_routers/peer.py:277"
+  ],
+  "PATCH /api/profiles/{name}": [
+    "web_routers/profiles.py:887"
+  ],
+  "PATCH /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "PATCH /api/sessions/{session_id}": [
+    "web_routers/sessions.py:999"
+  ],
+  "PATCH /api/ui-preferences": [
+    "web_routers/ui_preferences.py:38"
+  ],
+  "POST /api/audio/speak": [
+    "web_routers/audio.py:298"
+  ],
+  "POST /api/audio/stt-lease": [
+    "web_routers/audio.py:492"
+  ],
+  "POST /api/audio/transcribe": [
+    "web_routers/audio.py:89"
+  ],
+  "POST /api/audio/tts-lease": [
+    "web_routers/audio.py:355"
+  ],
+  "POST /api/audio/voice-live/session": [
+    "web_routers/audio.py:193"
+  ],
+  "POST /api/auth/ws-ticket": [
+    "dashboard_auth/routes.py:686"
+  ],
+  "POST /api/chat/file-upload": [
+    "web_routers/uploads.py:22"
+  ],
+  "POST /api/chat/image-upload": [
+    "web_routers/files.py:721"
+  ],
+  "POST /api/credentials/pool": [
+    "web_routers/ops.py:394"
+  ],
+  "POST /api/cron/blueprints/instantiate": [
+    "web_routers/cron.py:988"
+  ],
+  "POST /api/cron/fire": [
+    "web_routers/cron.py:852"
+  ],
+  "POST /api/cron/jobs": [
+    "web_routers/cron.py:791"
+  ],
+  "POST /api/cron/jobs/{job_id}/cancel": [
+    "web_routers/cron.py:842"
+  ],
+  "POST /api/cron/jobs/{job_id}/pause": [
+    "web_routers/cron.py:827"
+  ],
+  "POST /api/cron/jobs/{job_id}/resume": [
+    "web_routers/cron.py:832"
+  ],
+  "POST /api/cron/jobs/{job_id}/trigger": [
+    "web_routers/cron.py:837"
+  ],
+  "POST /api/curator/run": [
+    "web_routers/status.py:819"
+  ],
+  "POST /api/dashboard/agent-plugins/activate": [
+    "web_routers/dashboard_ui.py:308"
+  ],
+  "POST /api/dashboard/agent-plugins/install": [
+    "web_routers/dashboard_ui.py:202"
+  ],
+  "POST /api/dashboard/agent-plugins/update-all": [
+    "web_routers/dashboard_ui.py:236"
+  ],
+  "POST /api/dashboard/agent-plugins/{name:path}/disable": [
+    "web_routers/dashboard_ui.py:278"
+  ],
+  "POST /api/dashboard/agent-plugins/{name:path}/enable": [
+    "web_routers/dashboard_ui.py:271"
+  ],
+  "POST /api/dashboard/agent-plugins/{name:path}/update": [
+    "web_routers/dashboard_ui.py:285"
+  ],
+  "POST /api/dashboard/plugins/{name:path}/visibility": [
+    "web_routers/dashboard_ui.py:367"
+  ],
+  "POST /api/desktop-plugins/reconcile": [
+    "web_routers/desktop_plugins.py:120"
+  ],
+  "POST /api/env/reveal": [
+    "web_routers/config_env.py:1212"
+  ],
+  "POST /api/files/mkdir": [
+    "web_routers/files.py:1115"
+  ],
+  "POST /api/files/ticket": [
+    "web_routers/files.py:920"
+  ],
+  "POST /api/files/upload": [
+    "web_routers/files.py:1035"
+  ],
+  "POST /api/files/upload-stream": [
+    "web_routers/files.py:1094"
+  ],
+  "POST /api/fs/write-text": [
+    "web_routers/files.py:1250"
+  ],
+  "POST /api/gateway-connections": [
+    "web_routers/gateway_connections.py:51"
+  ],
+  "POST /api/gateway-connections/last-used": [
+    "web_routers/gateway_connections.py:80"
+  ],
+  "POST /api/gateway-connections/launch-mode": [
+    "web_routers/gateway_connections.py:75"
+  ],
+  "POST /api/gateway-connections/{connection_id}/oauth/complete": [
+    "web_routers/gateway_connections_reach.py:91"
+  ],
+  "POST /api/gateway-connections/{connection_id}/oauth/start": [
+    "web_routers/gateway_connections_reach.py:78"
+  ],
+  "POST /api/gateway-connections/{connection_id}/primary": [
+    "web_routers/gateway_connections.py:85"
+  ],
+  "POST /api/gateway-connections/{connection_id}/ssh": [
+    "web_routers/gateway_connections_reach.py:138"
+  ],
+  "POST /api/gateway-connections/{connection_id}/test": [
+    "web_routers/gateway_connections.py:90"
+  ],
+  "POST /api/gateway/drain": [
+    "web_routers/actions.py:193"
+  ],
+  "POST /api/gateway/migrate": [
+    "web_routers/actions.py:177"
+  ],
+  "POST /api/gateway/migrate/backends/apply": [
+    "web_routers/backend_migration.py:594"
+  ],
+  "POST /api/gateway/migrate/backends/restore": [
+    "web_routers/backend_migration.py:646"
+  ],
+  "POST /api/gateway/restart": [
+    "web_routers/actions.py:160"
+  ],
+  "POST /api/gateway/start": [
+    "web_routers/ops.py:310"
+  ],
+  "POST /api/gateway/stop": [
+    "web_routers/ops.py:323"
+  ],
+  "POST /api/git/branch/switch": [
+    "web_routers/git.py:219"
+  ],
+  "POST /api/git/review/commit": [
+    "web_routers/git.py:187"
+  ],
+  "POST /api/git/review/create-pr": [
+    "web_routers/git.py:197"
+  ],
+  "POST /api/git/review/pr-list": [
+    "web_routers/git.py:167"
+  ],
+  "POST /api/git/review/push": [
+    "web_routers/git.py:192"
+  ],
+  "POST /api/git/review/revert": [
+    "web_routers/git.py:182"
+  ],
+  "POST /api/git/review/stage": [
+    "web_routers/git.py:172"
+  ],
+  "POST /api/git/review/unstage": [
+    "web_routers/git.py:177"
+  ],
+  "POST /api/git/worktree/add": [
+    "web_routers/git.py:202"
+  ],
+  "POST /api/git/worktree/remove": [
+    "web_routers/git.py:212"
+  ],
+  "POST /api/health/retirement": [
+    "web_routers/status.py:177"
+  ],
+  "POST /api/hermes/update": [
+    "web_routers/actions.py:247"
+  ],
+  "POST /api/local-models/activate": [
+    "web_routers/local_models.py:964"
+  ],
+  "POST /api/local-models/download": [
+    "web_routers/local_models.py:768"
+  ],
+  "POST /api/local-models/download-browsed": [
+    "web_routers/local_models.py:1029"
+  ],
+  "POST /api/local-models/download/pause": [
+    "web_routers/local_models.py:785"
+  ],
+  "POST /api/local-models/download/resume": [
+    "web_routers/local_models.py:798"
+  ],
+  "POST /api/local-models/eject": [
+    "web_routers/local_models.py:946"
+  ],
+  "POST /api/local-models/quickstart": [
+    "web_routers/local_models.py:861"
+  ],
+  "POST /api/local-models/runtime/install": [
+    "web_routers/local_models.py:722"
+  ],
+  "POST /api/local-models/server": [
+    "web_routers/local_models.py:929"
+  ],
+  "POST /api/local-models/sideload": [
+    "web_routers/local_models.py:1052"
+  ],
+  "POST /api/mcp/catalog/install": [
+    "web_routers/mcp.py:471"
+  ],
+  "POST /api/mcp/servers": [
+    "web_routers/mcp.py:110"
+  ],
+  "POST /api/mcp/servers/{name}/auth": [
+    "web_routers/mcp.py:254"
+  ],
+  "POST /api/mcp/servers/{name}/test": [
+    "web_routers/mcp.py:204"
+  ],
+  "POST /api/memory/providers/{name}/setup": [
+    "web_routers/memory_providers.py:520"
+  ],
+  "POST /api/memory/providers/{provider}/oauth/start": [
+    "memory_oauth.py:51"
+  ],
+  "POST /api/memory/reset": [
+    "web_routers/ops.py:553"
+  ],
+  "POST /api/messaging/catalog/{name}/install": [
+    "web_routers/messaging.py:1036"
+  ],
+  "POST /api/messaging/platforms/{platform_id}/test": [
+    "web_routers/messaging.py:1348"
+  ],
+  "POST /api/messaging/relay/{platform}/link": [
+    "web_routers/messaging_relay.py:50"
+  ],
+  "POST /api/messaging/telegram/onboarding/start": [
+    "web_routers/messaging.py:887"
+  ],
+  "POST /api/messaging/telegram/onboarding/{pairing_id}/apply": [
+    "web_routers/messaging.py:949"
+  ],
+  "POST /api/messaging/whatsapp/onboarding/start": [
+    "web_routers/messaging.py:711"
+  ],
+  "POST /api/messaging/whatsapp/onboarding/{pairing_id}/apply": [
+    "web_routers/messaging.py:771"
+  ],
+  "POST /api/model/set": [
+    "web_routers/models.py:400"
+  ],
+  "POST /api/ops/backup": [
+    "web_routers/ops.py:601"
+  ],
+  "POST /api/ops/checkpoints/prune": [
+    "web_routers/ops.py:869"
+  ],
+  "POST /api/ops/config-migrate": [
+    "web_routers/status.py:955"
+  ],
+  "POST /api/ops/debug-share": [
+    "web_routers/status.py:960"
+  ],
+  "POST /api/ops/doctor": [
+    "web_routers/ops.py:581"
+  ],
+  "POST /api/ops/dump": [
+    "web_routers/status.py:950"
+  ],
+  "POST /api/ops/hooks": [
+    "web_routers/ops.py:753"
+  ],
+  "POST /api/ops/import": [
+    "web_routers/ops.py:660"
+  ],
+  "POST /api/ops/import-upload": [
+    "web_routers/ops.py:679"
+  ],
+  "POST /api/ops/prompt-size": [
+    "web_routers/status.py:945"
+  ],
+  "POST /api/ops/security-audit": [
+    "web_routers/ops.py:587"
+  ],
+  "POST /api/ops/transfer/chunk": [
+    "web_routers/transfer.py:126"
+  ],
+  "POST /api/ops/transfer/restore": [
+    "web_routers/transfer.py:154"
+  ],
+  "POST /api/pairing/approve": [
+    "web_routers/ops.py:91"
+  ],
+  "POST /api/pairing/clear-pending": [
+    "web_routers/ops.py:131"
+  ],
+  "POST /api/pairing/revoke": [
+    "web_routers/ops.py:120"
+  ],
+  "POST /api/peer/{path:path}": [
+    "web_routers/peer.py:277"
+  ],
+  "POST /api/profiles": [
+    "web_routers/profiles.py:765"
+  ],
+  "POST /api/profiles/active": [
+    "web_routers/profiles.py:833"
+  ],
+  "POST /api/profiles/import": [
+    "web_routers/profiles.py:1043"
+  ],
+  "POST /api/profiles/sessions/pull-requests": [
+    "web_routers/profiles.py:722"
+  ],
+  "POST /api/profiles/{name}/describe-auto": [
+    "web_routers/profiles.py:994"
+  ],
+  "POST /api/profiles/{name}/export": [
+    "web_routers/profiles.py:1025"
+  ],
+  "POST /api/profiles/{name}/open-terminal": [
+    "web_routers/profiles.py:865"
+  ],
+  "POST /api/providers/custom-endpoints": [
+    "web_routers/config_env.py:860"
+  ],
+  "POST /api/providers/custom-endpoints/validate": [
+    "web_routers/config_env.py:980"
+  ],
+  "POST /api/providers/custom-endpoints/{endpoint_id}/activate": [
+    "web_routers/config_env.py:894"
+  ],
+  "POST /api/providers/oauth/{provider_id}/start": [
+    "web_routers/oauth.py:828"
+  ],
+  "POST /api/providers/oauth/{provider_id}/submit": [
+    "web_routers/oauth.py:886"
+  ],
+  "POST /api/providers/validate": [
+    "web_routers/config_env.py:1125"
+  ],
+  "POST /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "POST /api/sessions/bulk-delete": [
+    "web_routers/sessions.py:499"
+  ],
+  "POST /api/sessions/import": [
+    "web_routers/sessions.py:536"
+  ],
+  "POST /api/sessions/owner-backfill": [
+    "web_routers/sessions.py:963"
+  ],
+  "POST /api/sessions/prune": [
+    "web_routers/sessions.py:1049"
+  ],
+  "POST /api/skills": [
+    "web_routers/skills.py:474"
+  ],
+  "POST /api/skills/hub/install": [
+    "web_routers/skills.py:96"
+  ],
+  "POST /api/skills/hub/uninstall": [
+    "web_routers/skills.py:106"
+  ],
+  "POST /api/skills/hub/update": [
+    "web_routers/skills.py:116"
+  ],
+  "POST /api/tools/computer-use/permissions/grant": [
+    "web_routers/tools.py:705"
+  ],
+  "POST /api/tools/toolsets/{name}/post-setup": [
+    "web_routers/tools.py:621"
+  ],
+  "POST /api/webapp-access/restart": [
+    "web_routers/webapp_access.py:252"
+  ],
+  "POST /api/webapp-access/start": [
+    "web_routers/webapp_access.py:198"
+  ],
+  "POST /api/webapp-access/stop": [
+    "web_routers/webapp_access.py:238"
+  ],
+  "POST /api/webapp/socket-ticket": [
+    "web_routers/webapp.py:228"
+  ],
+  "POST /api/webapp/window-ticket": [
+    "web_routers/webapp.py:155"
+  ],
+  "POST /api/webhooks": [
+    "web_routers/ops.py:207"
+  ],
+  "POST /api/webhooks/enable": [
+    "web_routers/ops.py:177"
+  ],
+  "POST /auth/logout": [
+    "dashboard_auth/routes.py:618"
+  ],
+  "POST /auth/native/refresh": [
+    "dashboard_auth/routes.py:729"
+  ],
+  "POST /auth/native/token": [
+    "dashboard_auth/routes.py:708"
+  ],
+  "POST /auth/password-login": [
+    "dashboard_auth/routes.py:568"
+  ],
+  "POST /webapp/window-session": [
+    "web_routers/webapp.py:254"
+  ],
+  "PUT /api/config": [
+    "web_routers/config_env.py:140"
+  ],
+  "PUT /api/config/raw": [
+    "web_routers/analytics.py:56"
+  ],
+  "PUT /api/cron/jobs/{job_id}": [
+    "web_routers/cron.py:822"
+  ],
+  "PUT /api/curator/paused": [
+    "web_routers/status.py:800"
+  ],
+  "PUT /api/dashboard/font": [
+    "web_routers/dashboard_ui.py:102"
+  ],
+  "PUT /api/dashboard/plugin-providers": [
+    "web_routers/dashboard_ui.py:339"
+  ],
+  "PUT /api/dashboard/plugins/auto-update": [
+    "web_routers/dashboard_ui.py:260"
+  ],
+  "PUT /api/dashboard/theme": [
+    "web_routers/dashboard_ui.py:73"
+  ],
+  "PUT /api/delegation/backend": [
+    "web_routers/delegation.py:119"
+  ],
+  "PUT /api/delegation/backends/model_map": [
+    "web_routers/delegation.py:228"
+  ],
+  "PUT /api/delegation/backends/profile_routes": [
+    "web_routers/delegation.py:250"
+  ],
+  "PUT /api/env": [
+    "web_routers/config_env.py:352"
+  ],
+  "PUT /api/learning/node": [
+    "web_routers/status.py:873"
+  ],
+  "PUT /api/mcp/servers": [
+    "web_routers/mcp.py:160"
+  ],
+  "PUT /api/mcp/servers/{name}/enabled": [
+    "web_routers/mcp.py:371"
+  ],
+  "PUT /api/memory/provider": [
+    "web_routers/ops.py:532"
+  ],
+  "PUT /api/memory/providers/{name}/config": [
+    "web_routers/memory_providers.py:543"
+  ],
+  "PUT /api/messaging/platforms/{platform_id}": [
+    "web_routers/messaging.py:1091"
+  ],
+  "PUT /api/model/moa": [
+    "web_routers/models.py:327"
+  ],
+  "PUT /api/profiles/{name}/description": [
+    "web_routers/profiles.py:964"
+  ],
+  "PUT /api/profiles/{name}/model": [
+    "web_routers/profiles.py:978"
+  ],
+  "PUT /api/profiles/{name}/soul": [
+    "web_routers/profiles.py:942"
+  ],
+  "PUT /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:189"
+  ],
+  "PUT /api/shared-metrics/consent": [
+    "web_routers/shared_metrics.py:39"
+  ],
+  "PUT /api/skills/content": [
+    "web_routers/skills.py:489"
+  ],
+  "PUT /api/skills/lock": [
+    "web_routers/skills.py:412"
+  ],
+  "PUT /api/skills/toggle": [
+    "web_routers/skills.py:435"
+  ],
+  "PUT /api/tools/terminal/backend": [
+    "web_routers/tools.py:672"
+  ],
+  "PUT /api/tools/toolsets/{name}": [
+    "web_routers/tools.py:274"
+  ],
+  "PUT /api/tools/toolsets/{name}/env": [
+    "web_routers/tools.py:581"
+  ],
+  "PUT /api/tools/toolsets/{name}/model": [
+    "web_routers/tools.py:464"
+  ],
+  "PUT /api/tools/toolsets/{name}/provider": [
+    "web_routers/tools.py:496"
+  ],
+  "PUT /api/webhooks/{name}/enabled": [
+    "web_routers/ops.py:288"
+  ],
+  "WEBSOCKET /api/audio/speak-stream": [
+    "web_routers/audio.py:610"
+  ],
+  "WEBSOCKET /api/audio/transcribe-stream": [
+    "web_routers/audio.py:527"
+  ],
+  "WEBSOCKET /api/console": [
+    "web_routers/chat_ws.py:241"
+  ],
+  "WEBSOCKET /api/display/ws": [
+    "web_routers/display.py:76"
+  ],
+  "WEBSOCKET /api/events": [
+    "web_routers/chat_ws.py:740"
+  ],
+  "WEBSOCKET /api/host-terminal": [
+    "web_routers/webapp.py:41"
+  ],
+  "WEBSOCKET /api/pty": [
+    "web_routers/chat_ws.py:475"
+  ],
+  "WEBSOCKET /api/pub": [
+    "web_routers/chat_ws.py:728"
+  ],
+  "WEBSOCKET /api/relay/{connection_id}/{path:path}": [
+    "web_routers/webapp_relay_proxy.py:293"
+  ],
+  "WEBSOCKET /api/ws": [
+    "web_routers/chat_ws.py:650"
+  ]
+}

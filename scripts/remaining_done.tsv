@@ -40,7 +40,7 @@ profile use	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatch
 profile show	D302: testdata/golden/oracle/profile_read.json (TestProfileReadMatchOfficial)
 profile alias	D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
 profile info	D303: testdata/golden/oracle/profile_info_alias.json (TestProfileInfoAliasMatchOfficial)
-profile describe	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial; --auto still partial)
+profile describe	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial; TestProfileDescribeAuto, TestDashboardKanbanAuxiliary)
 profile rename	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial, TestProfileRenameRekeysCheckpointProjects, TestProfileRenameRemovesOwnedUserUnit)
 profile migrate-identity	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
 profile purge-identity	D306: testdata/golden/oracle/profile_rename.json (TestProfileDescribeRenameIdentityMatchOfficial)
@@ -105,7 +105,6 @@ profile create	D-00-003: testdata/golden/oracle/profile_create.json (TestProfile
 tui spawn_tree.save	D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 tui spawn_tree.list	D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
 tui spawn_tree.load	D-08-011: oracle/tui_spawn_tree.json (TestOracleTUISpawnTree)
- Stashed changes
 kanban claim	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 kanban heartbeat	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
 kanban complete	D-02-005: testdata/golden/oracle/kanban_task_state.json (TestKanbanTaskStateMatchOfficial)
@@ -150,15 +149,15 @@ plugins pack install	D-04-006: testdata/golden/oracle/plugins_pack.json (TestPlu
 skills check	D-04-108: testdata/golden/oracle/skills_check.json (TestSkillsCheckMatchOfficial; offline orphaned/invalid/empty; network fetch via SkillFetcher later)
 skills browse	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
 skills inspect	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
-skills install	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; official optional offline via HERMES_OPTIONAL_SKILLS)
-skills publish	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; missing-path error path; full publish still later)
+skills install	D-04-109: offline/net + GitHub Contents fetch (HERMES_GITHUB_API_BASE; TestGitHubSourceFetchContentsAPI)
+skills publish	D-04-109: offline/net + GitHub PR flow (HERMES_GITHUB_API_BASE mock; TestGitHubPublish*/TestSkillsPublishGitHubPRFlowMock)
 skills search	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial)
-skills snapshot import	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; taps-only / empty skills)
+skills snapshot import	D-04-109: skills_hub_offline.json + skills_hub_net.json (taps-only / empty / import with skills)
 skills update	D-04-109: testdata/golden/oracle/skills_hub_offline.json (TestSkillsHubOfflineMatchOfficial; no-updates path)
 kanban swarm	D-02-011: testdata/golden/oracle/kanban_swarm.json (TestKanbanSwarmMatchOfficial)
 kanban tail	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
 kanban watch	D-02-012: testdata/golden/oracle/kanban_poll.json (TestKanbanPollMatchOfficial; bounded via HERMES_KANBAN_MAX_POLL_TICKS / interrupt harness)
-kanban dispatch	D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanbanDispatchMatchOfficial; empty/dry-run/skip/promote/default_assignee; real spawn deferred)
+kanban dispatch	D-02-013: testdata/golden/oracle/kanban_dispatch.json (TestKanbanDispatchMatchOfficial; TestKanbanWorkerClientScope, TestKanbanWorkerReceiptReconnect, TestAuthorityKanbanAttempt, TestDashboardKanbanRunFencing)
 plugins pack consent/seed	D-04: InstallPackPlugins capability consent + SeedPluginConfig (unit: TestInstallPackPluginsSeedsAndConsentFailClosed)
 plugins update surface-widen	D-04: RepinCatalogPlugin preview surface delta + ErrRepinConsentRequired (TestRepinWideningRequiresConsent)
 Cron tick execution (fire jobs, advance schedule)	D-01-014: TickExec+WithJobsLock+advance/claim/mark+output (cron suites)
@@ -167,3 +166,606 @@ tui onboarding.set_run	D-08-009
 tui onboarding.skip	D-08-009 (4001 without live session; start follow-up)
 tui shared_metrics.status	D-08-006: oracle/tui_shared_metrics.json (TestOracleTUISharedMetrics)
 tui shared_metrics.set	D-08-006: oracle/tui_shared_metrics.json (TestOracleTUISharedMetrics)
+slash /redraw	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1; Env.Redraw / actual UI repaint still partial)
+slash /statusbar	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1, TestReadBatteryPsutilParity)
+slash /busy	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+slash /autoprune	D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
+webhook	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook list	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook remove	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook subscribe	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+webhook test	D-06-003: testdata/golden/oracle/webhook.json (TestWebhookMatchOfficial)
+egress	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress config	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress disable	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress reload	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress restart	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress setup	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress start	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress status	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+egress stop	D-10-001: testdata/golden/oracle/egress.json (TestEgressMatchOfficial)
+slack	D-06-005: testdata/golden/oracle/slack.json (TestSlackMatchOfficial)
+slack manifest	D-06-005: testdata/golden/oracle/slack.json (TestSlackMatchOfficial)
+slash /personality	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; personality.ApplyEphemeral)
+slash /fast	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+slash /skin	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+slash /wake	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
+slash /pet	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; SSRF fail-closed, no public dial)
+theme switching at runtime	D-09-005: /skin slash + set_theme desktop-only tool_error (TestOracleSlashBatch2, TestSetThemeDesktopOnly); desktop renderer callback still absent
+acp --setup-browser	D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp
+pets	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets doctor	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestPetsQuotedFalseDisablesAndToggleEnables
+pets install	D-05-002: testdata/golden/oracle/pets.json + pets_net.json (TestPetsMatchOfficial, TestPetsNetMatchOfficial)
+pets list	D-05-002: testdata/golden/oracle/pets.json + pets_net.json (TestPetsMatchOfficial, TestPetsNetMatchOfficial)
+pets off	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets remove	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets scale	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestSetPetScaleWritesClampedValue
+pets select	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
+pets show	D-05-003: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); testdata/golden/pets_render.json (TestRendererMatchesOfficial)
+migrate	D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
+migrate xai	D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
+migrate relay	D-10-005: testdata/golden/oracle/migrate.json (TestMigrateMatchOfficial)
+gateway attach	D-06-004: internal/gatewayattach Attach/Bootstrap + TestGatewayAttach* / TestAttach*
+prompt-size	D-03-001: testdata/golden/oracle/prompt_size.json (TestPromptSizeMatchOfficial)
+slash /bundles	D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; list-only like official CLI /bundles)
+slash /cron	D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; overview/list/add/pause/resume/remove against cron.Store)
+slash /kanban	D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; bare help + boards list/create/switch/show/rm + task list; other verbs still missing Go backends)
+portal info	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+portal status	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+portal tools	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+portal open	D-10-006: testdata/golden/oracle/portal.json (TestPortalMatchOfficial)
+curator	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator status	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator usage	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator pause	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator resume	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator pin	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator unpin	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator lock	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator unlock	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator list-unmanaged	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator adopt	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator list-archived	D-04-201: curator_basic.json (TestCuratorBasicMatchOfficial)
+curator archive	D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+curator restore	D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+curator prune	D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+curator purge	D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+curator ledger	D-04-201: curator_archive.json (TestCuratorArchiveMatchOfficial)
+curator backup	D-04-203: curator_backup.json (TestCuratorBackupMatchOfficial)
+curator rollback	D-04-203: curator_backup.json (TestCuratorBackupMatchOfficial)
+curator run	D-04-204: curator_run.json (TestCuratorRunMatchOfficial)
+hooks	D-05-007..011: testdata/golden/oracle/hooks.json (TestHooksMatchOfficial); SpawnShellHook→proc.Run
+hooks doctor	D-05-007..011: TestHooksMatchOfficial (mtime drift + unallowlisted skip)
+hooks list	D-05-007..011: TestHooksMatchOfficial (consent + drift scrub)
+hooks revoke	D-05-007..011: TestHooksMatchOfficial + TestHooksRevokeRemovesEntry
+hooks test	D-05-007..011: TestHooksMatchOfficial + TestHooksFailClosedVsFailOpen
+profile install	D-00-004: internal/profile dist install + cli TestProfileInstallCLI
+profile update	D-00-005: internal/profile UpdateDistribution + cli TestProfileUpdateCLI
+plugins capabilities	D-04-007: testdata/golden/oracle/plugins_capabilities.json (TestPluginsCapabilitiesMatchOfficial)
+plugins idle-tasks	D-04-008: testdata/golden/oracle/plugins_idle_tasks.json (TestPluginsIdleTasksMatchOfficial)
+plugins check-updates	D-04-009: testdata/golden/oracle/plugins_check_updates.json (TestPluginsCheckUpdatesMatchOfficial; pip checks leftover)
+plugins doctor	D-04-010: testdata/golden/oracle/plugins_doctor.json (TestPluginsDoctorMatchOfficial; static subset, no Python import)
+mcp add	D-05-013: testdata/golden/oracle/mcp_add_remove.json (TestMcpAddRemoveMatchOfficial)
+mcp remove	D-05-013: testdata/golden/oracle/mcp_add_remove.json (TestMcpAddRemoveMatchOfficial)
+mcp configure	D-05-013: testdata/golden/oracle/mcp_add_remove.json (TestMcpAddRemoveMatchOfficial)
+plugin:skill	D-04-G0: FindPluginSkillMD + memory FS lazy (TestSkillViewMemoryProviderFilesystemLazy); live PM register() deferred (needs Python)
+tui profiles.create	D-08-007: oracle/tui_profiles_create.json (TestOracleTUIProfilesCreate); wraps profile.Provision (#49)
+tui vault.sources	D-08-008: oracle/tui_vault.json (TestOracleTUIVault)
+tui vault.source.set	D-08-008
+tui vault.lock	D-08-008
+tui vault.unlock	D-08-008 (enabled-gate)
+tui vault.list	D-08-008 (empty store)
+tui vault.remove	D-08-008 (missing id)
+mcp test	D-05-014: testdata/golden/oracle/mcp_test.json (TestMcpTestMatchOfficial); stdio+HTTP/SSE e2e via mcp.Connect
+mcp	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial; bare → picker + usage)
+mcp catalog	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+mcp install	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+mcp picker	D-05-015: testdata/golden/oracle/mcp_catalog.json (TestMcpCatalogMatchOfficial)
+kanban specify	D-02-015: testdata/golden/oracle/kanban_specify.json (TestKanbanSpecifyMatchOfficial; validation + AuxiliaryClientUnavailable; success via unit mock)
+kanban decompose	D-02-016: testdata/golden/oracle/kanban_decompose.json (TestKanbanDecomposeMatchOfficial; validation + AuxiliaryClientUnavailable; fanout/single via unit mock)
+mcp login	D-05-016: testdata/golden/oracle/mcp_login.json (TestMcpLoginMatchOfficial; device success via 127.0.0.1 mock; uses internal/oauth+httpx)
+mcp reauth	D-05-016: testdata/golden/oracle/mcp_login.json (TestMcpLoginMatchOfficial; --all empty + named reauth success)
+acp session/prompt	D-07-007: TestPromptRunsAgentLoopAgainstMock, TestPromptAgainstMockOpenAIScript, TestPromptUnknownSessionIsRefusal, TestPromptEmptyIsEndTurn, TestPromptCancelNotificationYieldsCancelled
+acp session/resume	D-07-008: TestResumeReplaysHistoryAndCreatesWhenMissing
+acp session/fork	D-07-009: TestForkCopiesHistoryAndUnknownIsEmpty
+approvals	D-02-019: testdata/golden/oracle/approvals.json (TestApprovalsMatchOfficial; bare usage)
+approvals suggest	D-02-019: testdata/golden/oracle/approvals.json (missing DB + empty proposals path)
+approvals test	D-02-019: testdata/golden/oracle/approvals.json (allow/hardline-deny via DetectCommand; deny/allowlist/yolo gates)
+acp session/set_model	D-07-003: TestSetModelConfiguredAndRejectsUnknown, TestSetModelBusyAndMissingSession, TestSetModelLiveCatalogHTTPTest, TestSetModelLiveCatalogInjectedFetch (live /v1/models via httpx + httpxtest)
+acp session/set_model live model catalog	D-07-003: TestSetModelLiveCatalogHTTPTest, TestFetchProviderModelsHTTPParsesListing (httpx GET /models)
+lsp	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; bare ≡ status)
+lsp status	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+lsp list	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; --installed-only)
+lsp install	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; already/manual/unknown; proc.Run for npm/go)
+lsp install-all	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial; already-installed path)
+lsp restart	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+lsp which	D-05-017: testdata/golden/oracle/lsp.json (TestLspMatchOfficial)
+tui machine.facts	D-07-004: oracle/tui_machine.json (TestOracleTUIMachine); hostfacts.Read strips full_name
+tui clarify.lock	D-07-005: oracle/tui_clarify.json (TestOracleTUIClarify); LockAnswer batch remaining/expire/unknown-qid
+tui config.set	D-07-006: oracle/tui_config_set.json (TestOracleTUIConfigSet); word/toggle setters + sessionless model 4001
+tui complete.path	D-07-007: oracle/tui_complete.json (TestOracleTUIComplete); local dir prefix listing (max 30)
+partial logs -f	TestFollowFiltersAndInterrupt, TestTailChunkBoundaries
+partial sessions export --format html	TestSessionsTranscriptExportsMatchOfficial
+partial sessions export --format trace	TestSessionsTranscriptExportsMatchOfficial, TestSessionsTraceUploadLoopback, TestSessionsTraceLFSMultipart
+partial cron resume --at	TestCronRearmHealthMatchOfficial
+partial cron resume --run-now	TestCronRearmHealthMatchOfficial
+sessions browse	TestSessionsBrowseFallbackOfficial, TestSessionsBrowseKeys, TestSessionsBrowseConfirmedDelete
+partial insights (non-empty)	TestInsightsCLIMatchesSlash
+cron status	TestCronRearmHealthMatchOfficial
+cron doctor	TestCronRearmHealthMatchOfficial
+cron edit	TestCronActionsMatchOfficial
+cron run	TestCronActionsMatchOfficial, TestCronManualPromptLocalMock
+cron cancel	TestCronActionsMatchOfficial, TestManualRunCancelPreservesNextRun
+cron tick	TestCronTickMatchOfficial
+tool cronjob_manage	TestCronjobManageEditRunAndCancel, TestCronjobManageCreateListRemove
+tool kanban_show	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_list	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_complete	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_block	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_schedule	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_request_review	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_request_changes	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_heartbeat	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_comment	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_attach	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_attach_url	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_attachments	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_create	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_unblock	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+tool kanban_link	TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
+project	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project add-folder	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project archive	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project bind-board	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project create	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project list	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project remove-folder	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project rename	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project restore	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project set-primary	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project show	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+project use	TestProjectMatchOfficial (35 steps, CLI and projects.db)
+auth list	TestAuthPoolMatchOfficial (41 steps, local credentials and environment)
+auth status	TestAuthPoolMatchOfficial (41 steps, local credentials and environment)
+auth priority	TestAuthPoolMatchOfficial (41 steps, local credentials and environment)
+auth remove	TestAuthPoolMatchOfficial (41 steps, local credentials and environment)
+auth reset	TestAuthPoolMatchOfficial (41 steps, local credentials and environment)
+tui projects.list	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.get	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.create	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.update	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.add_folder	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.remove_folder	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.set_primary	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.set_active	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.archive	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.delete	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+tui projects.for_cwd	TestOracleTUIProjects (33 requests, profile-scoped projects.db)
+sessions clean-markers	TestSessionsMaintenanceMatchesOfficial (30 cases, SQLite and backups)
+sessions repair-prompts	TestSessionsMaintenanceMatchesOfficial (30 cases, SQLite and backups)
+sessions refresh-prompts	TestSessionsMaintenanceMatchesOfficial (30 cases, SQLite and backups)
+sessions repair-routing	TestSessionsMaintenanceMatchesOfficial (30 cases, SQLite and backups)
+sessions set-journal-mode	TestSessionsMaintenanceMatchesOfficial, TestSessionsOfflineJournal
+sessions optimize	TestSessionsMaintenanceMatchesOfficial, TestSessionsFTSResumeAndCompact
+sessions optimize-storage	TestSessionsMaintenanceMatchesOfficial, TestSessionsFTSResumeAndCompact
+sessions repair	TestSessionsMaintenanceMatchesOfficial, TestSessionsRepairSnapshot
+tui projects.tree	TestOracleTUIProjectTree (overview, session limit and hydrated Home)
+tui projects.project_sessions	TestOracleTUIProjectTree (overview, session limit and hydrated Home)
+tui projects.discover_repos	TestOracleTUIRepos (4 cases, profile policy and git metadata)
+tui projects.record_repos	TestOracleTUIRepos (4 cases, profile policy and git metadata)
+auth	TestAuthLifecycleMatchOfficial, TestAuthRefreshPinnedTarget, TestAuthOpenRouterLoginBoundToPool (built-in providers)
+auth add	TestAuthLifecycleMatchOfficial, TestAuthRefreshPinnedTarget, TestAuthOpenRouterLoginBoundToPool (built-in providers)
+auth logout	TestAuthLifecycleMatchOfficial, TestAuthRefreshPinnedTarget, TestAuthOpenRouterLoginBoundToPool (built-in providers)
+auth refresh	TestAuthLifecycleMatchOfficial, TestAuthRefreshPinnedTarget, TestAuthOpenRouterLoginBoundToPool (built-in providers)
+auth disconnect	TestAuthLifecycleMatchOfficial, TestAuthRefreshPinnedTarget, TestAuthOpenRouterLoginBoundToPool (built-in providers)
+tool desktop_project	TestDesktopProjectMatchOfficial (19 steps, session-scoped workspace callback)
+model	TestModelPickerSwitchDoesNotCarryKey, TestModelNonTTYOfficial (local model picker)
+fallback add	TestFallbackPickerPreservesPrimary (local model picker)
+moa configure	TestMoaConfigureLocalPreset
+fallback check	TestFallbackCheckMatchOfficial, TestFallbackCheckLiveOneAttempt (HTTP, loopback only)
+auth upgrade	TestAuthUpgradeMatchOfficial, TestAuthUpgradeClaimsGuestOnce, TestAuthUpgradeFailureRetainsGuest
+sessions repair-profiles	TestSessionsRepairProfilesMatchesOfficial
+sessions recover	TestSessionsRecoverMatchesOfficial, TestSessionsRecoverySalvage, TestSessionsRecoverySafety
+sessions import	TestSessionsImportOffline
+sessions adopt	TestSessionsOwnerMutations (client RPC and dry run)
+sessions discard	TestSessionsOwnerMutations (client RPC and dry run)
+gateway ensure	TestGatewayEnsureLifecycle, TestEnsureRuntimeRoundTrip (local control socket)
+gateway run	TestGatewayEnsureLifecycle, TestEnsureRuntimeRoundTrip (local ticketed WebSocket)
+doctor	TestSetupLoginLogoutDoctorMatchOfficial, TestDoctorReadOnlyAndSafeFix, TestDoctorLiveMetadataOnly
+setup	TestSetupLoginLogoutDoctorMatchOfficial, TestSetupSectionPersistence, TestSetupAgentInteractiveAndBackup
+portal	TestSetupPortalUsesExistingGrant
+portal login	TestSetupPortalUsesExistingGrant
+login	TestSetupLoginLogoutDoctorMatchOfficial
+logout	TestSetupLoginLogoutDoctorMatchOfficial
+tui shell.exec	TestOracleTUIShell, TestOracleTUIProcesses
+tui tools.list	TestOracleTUIToolsSkills, TestGatewayToolSessionScopeAndBusy
+tui tools.show	TestOracleTUIToolsSkills, TestGatewayToolSessionScopeAndBusy
+tui tools.configure	TestOracleTUIToolsSkills, TestGatewayToolSessionScopeAndBusy
+tui toolsets.list	TestOracleTUIToolsSkills, TestGatewayToolSessionScopeAndBusy
+tui skills.manage	TestOracleTUIToolsSkills, TestGatewayToolSessionScopeAndBusy
+tui skills.reload	TestOracleTUIToolsSkills, TestGatewayToolSessionScopeAndBusy
+tui agents.list	TestOracleTUIProcesses, TestGatewayProcessScopeAndCompression
+tui process.list	TestOracleTUIProcesses, TestGatewayProcessScopeAndCompression
+tui process.kill	TestOracleTUIProcesses, TestGatewayProcessScopeAndCompression
+tui process.stop	TestOracleTUIProcesses, TestGatewayProcessScopeAndCompression
+tui terminal.resize	TestOracleTUIProcesses, TestGatewayProcessScopeAndCompression
+gateway	TestTicketChannel (foreground gateway and owner exclusion)
+gateway tickets	TestTicketChannel (probe and bounded JSONL stream)
+gateway setup	TestGatewaySetupDoesNotInstallWithoutConsent
+partial status --deep	TestStatusDeepLocal
+dashboard	TestDashboardBundleAndTokenBoundary, TestDashboardReportsMissingBundle (loopback SPA)
+sessions retitle-skills	TestSessionsRetitleSkillsMatchesOfficial, TestGeneratedTitle
+tui commands.catalog	TestOracleTUICommands (registry, quick commands, local skills)
+tui command.resolve	TestOracleTUICommands (registered and unknown names)
+tui complete.slash	TestOracleTUICommands (prefix, description ranking and static arguments)
+owner session.mutate	TestAuthorityImportOwnership (import, rename, visibility)
+owner prompt.resolve_unknown	TestAuthorityUnknownResolution
+event gateway.ready	TestAuthorityConversation, TestEnsureRuntimeRoundTrip
+owner runtime.describe	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner session.create	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner session.detach	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner session.resume	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner session.interrupt	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner session.events.since	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner prompt.submit	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+owner prompt.receipt	TestAuthorityConversation (local single-profile WebSocket, persisted text turns)
+event message.start	TestAuthorityConversation (SSE fragments, receipt and interrupt)
+event message.delta	TestAuthorityConversation (SSE fragments, receipt and interrupt)
+event message.complete	TestAuthorityConversation (SSE fragments, receipt and interrupt)
+worktree	TestWorktreeMatchOfficial, TestWorktreeArchiveRawRoundtrip, TestWorktreeNoRemovalOfForeignPaths
+worktree list	TestWorktreeMatchOfficial, TestWorktreeArchiveRawRoundtrip, TestWorktreeNoRemovalOfForeignPaths
+worktree restore	TestWorktreeMatchOfficial, TestWorktreeArchiveRawRoundtrip, TestWorktreeNoRemovalOfForeignPaths
+worktree prune	TestWorktreeMatchOfficial, TestWorktreeArchiveRawRoundtrip, TestWorktreeNoRemovalOfForeignPaths
+gateway install	TestGatewayServiceCLIMock, TestGatewayServiceMatchOfficial (isolated service managers)
+gateway uninstall	TestGatewayServiceCLIMock, TestGatewayServiceMatchOfficial (isolated service managers)
+gateway start	TestGatewayServiceCLIMock, TestGatewayServiceMatchOfficial (isolated service managers)
+gateway stop	TestGatewayServiceCLIMock, TestGatewayServiceMatchOfficial (isolated service managers)
+gateway restart	TestGatewayServiceCLIMock, TestGatewayServiceMatchOfficial (isolated service managers)
+partial gateway status --system	TestGatewayStatusDeepLoopback, TestGatewayServiceCLIMock
+partial gateway status --full	TestGatewayStatusDeepLoopback, TestGatewayServiceCLIMock
+partial gateway status --deep	TestGatewayStatusDeepLoopback, TestGatewayServiceCLIMock
+peer	TestPeerMatchOfficial (offline validation and configuration)
+peer list	TestPeerMatchOfficial (offline validation and configuration)
+peer status	TestPeerMatchOfficial (offline validation and configuration)
+peer add	TestPeerMatchOfficial (offline validation and configuration)
+peer remove	TestPeerMatchOfficial (offline validation and configuration)
+peer run	TestPeerMatchOfficial (offline validation and configuration)
+peer stop	TestPeerMatchOfficial (offline validation and configuration)
+peer dm	TestPeerMatchOfficial (offline validation and configuration)
+dashboard password	TestDashboardPasswordRotatesHash, TestDashboardInvalidPasswordNoWrite
+dashboard register	TestDashboardRegisterReusesClient (isolated issuer and OAuth registration)
+clipboard image	TestClipboardCLIAndInk (mock clipboard)
+tui prompt.submit	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.create	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.resume	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.close	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.interrupt	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.branch	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.cwd.set	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.save	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.history	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+tui session.undo	TestLegacyConversation (stdio and WebSocket, local streamed text turns)
+http GET /api/health	TestHealthPublicAndStatusPublic
+http GET /api/status	TestHealthPublicAndStatusPublic
+http GET /api/host/identity	TestIdentityAndIdleRequireToken
+http GET /api/health/idle	TestIdentityAndIdleRequireToken
+http GET /api/config/defaults	TestConfigDefaultsMatchesShippedDEFAULT_CONFIG
+http GET /api/config/schema	TestConfigSchemaShapeTypography
+http GET /api/config	TestConfigDefaultedRecordTypography
+http GET /api/sessions	TestSessionsListsOfficialCatalog
+http GET /api/sessions/search	TestSessionSearchResultTypography
+http GET /api/sessions/stats	TestSessionStatsCountTypography
+http GET /api/sessions/{session_id}	TestSessionDetailRowTypography
+http GET /api/sessions/{session_id}/timeline	TestSessionTimelineBodyTypography
+http GET /api/sessions/{session_id}/messages	TestSessionMessagesBodyTypography
+http GET /api/sessions/{session_id}/messages/around	TestSessionAroundBodyTypography
+http WEBSOCKET /api/ws	TestAPIWSHandshakeAndCapabilities
+http GET /{full_path:path}	TestDashboardBundleAndTokenBoundary
+http GET /api/ui-preferences	TestPreferencesStore
+http PATCH /api/ui-preferences	TestPreferencesStore, TestPreferencesConcurrentWriters
+http GET /api/sessions/empty/count	TestDashboardSessionRead
+http GET /api/sessions/{session_id}/mutation-snapshot	TestDashboardSessionRead
+http GET /api/sessions/{session_id}/latest-descendant	TestDashboardSessionRead
+http GET /api/sessions/{session_id}/export	TestDashboardSessionRead
+http POST /api/sessions/import	TestDashboardSessionEdits (offline and live owner)
+http PATCH /api/sessions/{session_id}	TestDashboardSessionEdits (receipt retry, revision conflict)
+http DELETE /api/sessions/{session_id}	TestDashboardSessionEdits (active lease guards and idempotent deletion)
+vault	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+vault list	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+vault add	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+vault rm	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+vault key	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+vault key migrate	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+vault sources	TestVaultLocalCommands, TestVaultPythonFixture, TestVaultMigrationVerified (local Fernet and simulated keychain)
+pause	TestPauseResumeProfile (root/profile stop, one-shot and kanban dispatch)
+resume	TestPauseResumeProfile (global and profile sentinel cleanup, idempotent resume)
+slash /pause	TestPauseResumeProfile (pause, reason, resume, repeated calls)
+monitoring	TestMonitoringStatus (disabled default)
+monitoring status	TestMonitoringStatus (profile health export and OTLP settings)
+journey	TestJourneyLocal, TestGraphOracle, TestFramesOracle (graph JSON and 50% / 100% text frames)
+journey list	TestJourneyLocal (skill and memory IDs and dates)
+journey edit	TestJourneyLocal, TestChangedMemoryIDs, TestLearningSkillMutation
+journey delete	TestJourneyLocal, TestChangedMemoryIDs, TestLearningSkillMutation (stale IDs, backup, pin and archive)
+slash /journey	TestJourneyLocal (journey, learning and memory-graph aliases)
+http GET /api/learning/graph	TestLearningEndpoints, TestGraphOracle
+http GET /api/learning/node	TestLearningEndpoints, TestChangedMemoryIDs
+http PUT /api/learning/node	TestLearningEndpoints (named profile, stale ID)
+http DELETE /api/learning/node	TestLearningEndpoints (body profile precedence, missing token, stale ID)
+backup	TestBackupCLIRoundTrip, TestBackupFullRestoreLiveWAL, TestBackupQuickAndRetention, TestBackupPolicyMatchesOfficial
+import	TestBackupCLIRoundTrip, TestBackupKeepHostUndo, TestBackupImportProtection
+migrate claude-code	TestMigrateNativeImporters, TestAgentImportPolicyMatchesOfficial
+migrate codex	TestMigrateNativeImporters, TestAgentImportPolicyMatchesOfficial
+migrate cursor	TestMigrateNativeImporters, TestAgentImportPolicyMatchesOfficial
+migrate openclaw	TestOpenClawPlanBackupAndApply
+migrate grok-bot	TestGrokImportAndRoutines, TestBotSecretFiltering
+migrate openbot	TestOpenBotReadOnlyWAL, TestBotSecretFiltering
+codex-runtime	TestCodexRuntimeCommands
+codex-runtime migrate	TestCodexProjectionMatchesOfficial, TestCodexProjectionOwnedAndIdempotent, TestCodexRuntimeCommands, TestCodexToolsStdio
+memory	TestMemoryAliasStatus, TestMemoryStatusMatchOfficial
+memory setup	TestMemorySetupEmpty, TestMemorySetupPicker, TestMemorySetupNamedAndDisabled, TestMemorySetupDynamicHook (static schemas only)
+verify	TestVerifyDetectOnlyOracle (19 projects), TestVerifyCLI, TestVerifyRunnerOutputAndFailure, TestVerifyStartPollAndTeardown, TestVerifyComposeKeepsExistingWorkloads, TestVerifyEvidenceEnabledOnlyAndScope
+tool web_search	TestWebProviderOracle, TestWebVendorHTTP, TestWebSearchCoalescesAndSlices, TestWebAnonymousFailoverAndRecovery (offline HTTP/SSE)
+tool web_extract	TestWebProviderOracle, TestWebExtractAdapters, TestWebExtractCacheIntegrityAndPolicy, TestWebExtractPreservesURLIdentityAndErrors, TestWebExtractTruncationAndStorageSafety
+tool process_manage	TestProcessPipeStdinAndWait, TestProcessHandoffOwnership, TestProcessCheckpointRecovery, TestProcessOutputConcurrentReads
+tool terminal	TestTerminalBackgroundMatchesOfficial, TestTerminalPTYInteract, TestTerminalBackgroundPromotionRunsOnce
+tool text_to_speech	TestOracleSpeech, TestSpeechSelectionAndChunkDelivery, TestSpeechServiceRequests (offline HTTP and WebSocket)
+tool vision_analyze	TestOneshotVisionTool, TestVisionUnsafeSources, TestVisionDownloadPolicy, TestVisionSourceCropAndEmptyRetry, TestVisionScaleDisclosure
+tool skill_view	TestPluginSkillsOfficial, TestPluginSkillsBoundaries
+tool skill_manage	TestSkillManageIdentifierAndPathGuards, TestSkillManageCreateFrontmatterAndCRUD
+tool tool_call	TestLoopDeferredBackgroundProcess, TestDeferredProcessScope
+tool tool_search	TestDeferredOfficialCatalog, TestDeferredProcessScope
+tool tool_describe	TestDeferredOfficialCatalog, TestDeferredProcessScope
+usage	TestAccountUsageMatchesOfficial, TestAccountUsageSafeErrors, TestUsageFailuresAndUnavailable, TestUsageCodexRefreshSelection, TestUsageOpenRouterCredits
+console	TestConsoleOracle, TestConsoleLocal (24 upstream transcript steps, non-interactive refusal, confirmed local config)
+http WEBSOCKET /api/console	TestConsoleWebSocket (profile, token, origin, cancellation and exact confirmation)
+tools	TestToolsRequiresTerminal, TestToolWizardPTY, TestToolWizardOfflineOracle, TestToolWizardPlatformAndPrivacy, TestToolWizardBackendSelection
+tools post-setup	TestToolWizardOfflineOracle, TestToolWizardBoundedInstallers (local, no external installs)
+secrets	TestSecretSourcesMatchOfficial, TestSecretsBareGroupHelp (isolated profile)
+secrets bitwarden	TestSecretSourcesMatchOfficial, TestSecretsBareGroupHelp (isolated profile)
+secrets bitwarden disable	TestSecretSourcesMatchOfficial, TestSecretsBitwardenOffline (fake bws, no live credentials)
+secrets bitwarden install	TestSecretsBWSInstallOffline (pinned archive checksum and isolated binary)
+secrets bitwarden setup	TestSecretSourcesMatchOfficial, TestSecretsBitwardenOffline (fake bws, no live credentials)
+secrets bitwarden status	TestSecretSourcesMatchOfficial, TestSecretsBitwardenOffline (fake bws, no live credentials)
+secrets bitwarden sync	TestSecretSourcesMatchOfficial, TestSecretsBitwardenOffline (fake bws, no live credentials)
+secrets bitwarden token	TestSecretSourcesMatchOfficial, TestSecretsBitwardenOffline (fake bws, no live credentials)
+secrets onepassword	TestSecretSourcesMatchOfficial, TestSecretsBareGroupHelp (isolated profile)
+secrets onepassword disable	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+secrets onepassword remove	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+secrets onepassword set	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+secrets onepassword setup	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+secrets onepassword status	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+secrets onepassword sync	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+secrets onepassword token	TestSecretSourcesMatchOfficial, TestSecretsOnePasswordOffline (fake op, no live credentials)
+connectors	TestConnectorsMatchOfficial, TestConnectorsGuestAndWatcher, TestConnectorsRejectRedirectAndConflict (mock Portal and loopback gateway)
+connectors accounts	TestConnectorsMatchOfficial, TestConnectorsGuestAndWatcher, TestConnectorsRejectRedirectAndConflict (mock Portal and loopback gateway)
+connectors connect	TestConnectorsMatchOfficial, TestConnectorsGuestAndWatcher, TestConnectorsRejectRedirectAndConflict (mock Portal and loopback gateway)
+connectors disconnect	TestConnectorsMatchOfficial, TestConnectorsGuestAndWatcher, TestConnectorsRejectRedirectAndConflict (mock Portal and loopback gateway)
+connectors list	TestConnectorsMatchOfficial, TestConnectorsGuestAndWatcher, TestConnectorsRejectRedirectAndConflict (mock Portal and loopback gateway)
+connectors rename	TestConnectorsMatchOfficial, TestConnectorsGuestAndWatcher, TestConnectorsRejectRedirectAndConflict (mock Portal and loopback gateway)
+proxy	TestProxyMatchOfficial, TestProxyDecisionsMatchOfficial (offline adapters and local request policy)
+proxy providers	TestProxyMatchOfficial, TestProxyDecisionsMatchOfficial (offline adapters and local request policy)
+proxy start	TestProxyNousLoopback, TestProxyXAIQuotaRotation, TestProxyNoRedirect, TestProxyDecisionsMatchOfficial
+proxy status	TestProxyMatchOfficial, TestProxyDecisionsMatchOfficial (offline adapters and local request policy)
+egress install	TestEgressInstallOffline (four pinned release assets, fake signature verification and existing install preservation)
+security	TestSecurityAuditMatchOfficial, TestSecurityAuditBatchAndFailure (synthetic managed venv, plugin and MCP pins, loopback advisories)
+security audit	TestSecurityAuditMatchOfficial, TestSecurityAuditBatchAndFailure (synthetic managed venv, plugin and MCP pins, loopback advisories)
+uninstall	TestUninstallDryRunMatchOfficial, TestUninstallFakeInstallation, TestUninstallRefusesUnsafeTarget, TestUninstallRequiresConfirmation (temporary user-owned installs only)
+computer-use	TestComputerUseMatchOfficial, TestComputerUseDriverOffline (isolated driver)
+computer-use doctor	TestComputerUseMatchOfficial, TestComputerUseDriverOffline (isolated driver)
+computer-use install	TestComputerUseInstallChecksumAndPaths (offline archives)
+computer-use permissions	TestComputerUseMatchOfficial, TestComputerUseDriverOffline (isolated driver)
+computer-use permissions grant	TestComputerUseMatchOfficial, TestComputerUseDriverOffline (isolated driver)
+computer-use permissions status	TestComputerUseMatchOfficial, TestComputerUseDriverOffline (isolated driver)
+computer-use screen	TestComputerUseScreenOffline (fake local display lifecycle)
+computer-use screen install	TestComputerUseScreenOffline (fake local display lifecycle)
+computer-use screen start	TestComputerUseScreenOffline (fake local display lifecycle)
+computer-use screen status	TestComputerUseScreenOffline (fake local display lifecycle)
+computer-use screen stop	TestComputerUseScreenOffline (fake local display lifecycle)
+computer-use status	TestComputerUseMatchOfficial, TestComputerUseDriverOffline (isolated driver)
+browser	TestComputerUseMatchOfficial (browser help and missing profile)
+browser close-profile	TestBrowserCloseProfileMock (fake process ownership)
+gateway enroll	TestGatewayEnrollMatchOfficial, TestGatewayEnrollLoopback
+gateway migrate	TestGatewayMigrationMatchOfficial, TestGatewayMigratePreflight, TestGatewayBackendReportOffline (migration preview and state checks)
+gateway migrate-legacy	TestGatewayMigrateLegacyOffline (isolated old service units)
+gateway list	TestGatewayCLIStatusAndListNotRunning
+gateway status	TestGatewayCLIStatusRunningFromPidFile, TestGatewayCLIStatusAndListNotRunning, TestGatewayStatusDeepLoopback
+send	TestSendMatchOfficial, TestSendLoopback (text delivery to mock adapters)
+whatsapp	TestSendMatchOfficial, TestWhatsAppSetupLocal (isolated profile)
+whatsapp-cloud	TestSendMatchOfficial, TestWhatsAppSetupLocal (isolated profile)
+desktop	TestDesktopLauncher, TestDesktopTicketBridge (source and packaged launch arguments, profile ticket validation, build only)
+dump	TestDumpNativeReport (native Go version, allowlisted fallback fields)
+debug	TestDebugOfflineAndConsent, TestSlashDebugPrivacyOnScriptablePath
+debug share	TestDebugSupportMatchesOfficial, TestDebugSummaryMatchesOfficial, TestDebugBoundedSnapshot, TestDebugSharePublicAndDelete, TestDebugDpasteFallback, TestDebugPrivateLoopback
+debug delete	TestDebugSharePublicAndDelete, TestDebugDeleteSweepConcurrentUpdate, TestDebugGatewaySweepStop
+update	TestUpdateStandalone, TestUpdateChannel, TestStagedSourceUpdate (Git fast-forward, local rebuild, metadata, safe failure and unchanged dirty checkout)
+http PUT /api/config	TestDashboardConfigMatchOfficial, TestDashboardConfigProfiles, TestDashboardConfigAutosave, TestDashboardConfigRejectsUnsafeWrites (scoped file backend, offline route guard)
+http GET /api/config/raw	TestDashboardConfigProfiles (profile path, missing file, BOM and newline handling)
+http PUT /api/config/raw	TestDashboardConfigMatchOfficial, TestDashboardConfigProfiles, TestDashboardConfigRejectsUnsafeWrites (file backend)
+http GET /api/auth/me	TestDashboardAuthMatchOfficial, TestDashboardAuthSingleUse (loopback and middleware claims)
+http GET /api/auth/providers	TestDashboardAuthMatchOfficial (no registered session providers)
+http POST /api/auth/ws-ticket	TestDashboardAuthMatchOfficial, TestDashboardAuthSingleUse (verified middleware session only, listener-scoped, no external login)
+http GET /api/env	TestDashboardEnvMatchOfficial, TestDashboardEnvScopeAndAuthority (339 built-in rows, masked custom keys)
+http PUT /api/env	TestDashboardEnvMatchOfficial, TestDashboardEnvRotation (profile-local .env, config mirrors and borrowed fingerprints)
+http DELETE /api/env	TestDashboardEnvMatchOfficial, TestDashboardEnvRotation (provider cache, pool and config reconciliation)
+http POST /api/env/reveal	TestDashboardEnvMatchOfficial, TestDashboardEnvScopeAndAuthority (session required, disk-only, five per 30s)
+tui learning.detail	TestLearningRPC, TestStructuredFramesOracle, TestChangedMemoryIDs (profile, timeline, mutations and stale identifiers)
+tui learning.edit	TestLearningRPC, TestStructuredFramesOracle, TestChangedMemoryIDs (profile, timeline, mutations and stale identifiers)
+tui learning.delete	TestLearningRPC, TestStructuredFramesOracle, TestChangedMemoryIDs (profile, timeline, mutations and stale identifiers)
+tui learning.frames	TestLearningRPC, TestStructuredFramesOracle, TestChangedMemoryIDs (profile, timeline, mutations and stale identifiers)
+webapp	TestWebappOfflineOracle (12 launch cases), TestWebappControlAndPrivateLaunch, TestWebappGatewayRoundTrip (-race; offline v0.23.6 renderer, private loopback only)
+http POST /api/gateway/start	TestDashboardGatewayMatchOfficial, TestDashboardGatewayGuards (isolated child process, no live controller)
+http POST /api/gateway/stop	TestDashboardGatewayMatchOfficial, TestDashboardGatewayGuards (active-work Unix socket and interrupt flag)
+http POST /api/gateway/restart	TestDashboardGatewayMatchOfficial, TestDashboardGatewayGuards (fixed gateway restart --interrupt argv)
+http GET /api/gateway/migrate/plan	TestDashboardGatewayPlanMatchOfficial, TestDashboardGatewayMatchOfficial (CLI preflight, no apply)
+http POST /api/gateway/migrate	TestDashboardGatewayMatchOfficial (launch contract only, same CLI migration limitations)
+http POST /api/gateway/drain	TestDashboardGatewayMatchOfficial (atomic begin/cancel marker and response only)
+tui file.attach	TestFileAttachRPC (workspace references, outside copies, inline bytes, collisions and symlinks)
+tui input.detect_drop	TestDropRPC (text, image metadata and leading paths)
+tui pdf.attach	TestPDFAttachRPC, TestOracleTUISlashPDF, TestPDFAttachPoppler (actual renderer, inline and file, limits and ordered pages)
+tui clipboard.paste	TestImageQueue (empty clipboard and pngpaste/xclip fixtures)
+tui image.attach	TestImageQueue, TestImageQueueReplacedFile (metadata, escaping, replacement)
+tui image.attach_bytes	TestImageQueue, TestImageDirectoryRace (bounded uploads and private staging)
+tui image.detach	TestImageQueue (duplicate paths and repeated detach)
+owner image.attach_bytes	TestAuthorityImageUploadAndRetry, TestAdmissionImageBoundary, TestImageDirectoryRace
+event skills.changed	TestSkillsChangedAcrossTransports (-race; multiple scopes and profile settings)
+http GET /api/egress/status	TestDashboardEgressMatchOfficial (profile-local state, masked mappings, loopback listeners only)
+http GET /api/providers/custom-endpoints	TestDashboardEndpointsMatchOfficial (legacy, direct and v12 provider rows)
+http POST /api/providers/custom-endpoints	TestDashboardEndpointsMatchOfficial, TestDashboardEndpointScope (secret references, origin check, model aliases)
+http POST /api/providers/custom-endpoints/{endpoint_id}/activate	TestDashboardEndpointsMatchOfficial (active endpoint mirror and legacy migration)
+http DELETE /api/providers/custom-endpoints/{endpoint_id}	TestDashboardEndpointsMatchOfficial (detach model and remove unreferenced key)
+slash /learn	TestCommandPromptOracle, TestSlashPromptTurns (generated upstream text and ordinary chat turn)
+slash /init	TestCommandPromptOracle, TestCommandPromptScope, TestSlashPromptTurns (create, merge and active workspace)
+slash /plan	TestCommandPromptOracle, TestSlashPromptTurns (with and without task, REPL and single query)
+tui voice.toggle	TestOracleTUIVoice, TestVoiceCaptureTransport, TestVoiceLocalCommand, TestVoiceOfflineMultipart (-race; simulated audio)
+tui voice.record	TestOracleTUIVoice, TestVoiceCaptureTransport, TestVoiceLocalCommand, TestVoiceOfflineMultipart (-race; simulated audio)
+event voice.status	TestOracleTUIVoice, TestVoiceCaptureTransport, TestVoiceLocalCommand, TestVoiceOfflineMultipart (-race; simulated audio)
+event voice.transcript	TestOracleTUIVoice, TestVoiceCaptureTransport, TestVoiceLocalCommand, TestVoiceOfflineMultipart (-race; simulated audio)
+tui voice.tts	TestOracleTUIVoice, TestVoiceTTSTransport (-race; local mock provider and private playback)
+http POST /api/providers/custom-endpoints/validate	TestDashboardProbeMatchOfficial, TestDashboardProbeLoopback (local models fallback, transport checks, redirects refused)
+http POST /api/providers/validate	TestDashboardProbeMatchOfficial, TestDashboardProbeLoopback (fixed provider transports mocked offline)
+tui command.dispatch	TestDispatchProfileCommands, TestDispatchSession (quick commands, bundles, skills, prompt handoff, undo and retry; plugin dispatch and live controls remain partial)
+tui slash.exec	TestDispatchSession, TestDispatchProfileCommands, TestOracleTUISlashPDF (native dispatch, history and session state; remaining slash branches tracked in G5)
+http GET /api/credentials/pool	TestDashboardPoolMatchOfficial, TestDashboardPoolRefusesAmbiguousRemoval (manual and env rows, safe previews)
+http POST /api/credentials/pool	TestDashboardPoolMatchOfficial (manual API keys in selected profile only)
+http DELETE /api/credentials/pool/{provider}/{index}	TestDashboardPoolMatchOfficial, TestDashboardPoolRefusesAmbiguousRemoval (manual and env only, other sources fail closed)
+http GET /api/gateway/migrate/backends/status	TestDashboardBackendStatusMatchOfficial (read-only manifests, interrupted and refused moves, scrubbed logs)
+tui session.archive	TestSessionMetadataPersistence, TestSessionMutatorsLive, TestOracleTUISessionMutators (draft materialization, stored rows and separate profiles)
+tui session.set_hidden	TestSessionMetadataPersistence, TestSessionMutatorsLive, TestOracleTUISessionMutators (draft materialization, stored rows and separate profiles)
+tui session.title	TestSessionMetadataPersistence, TestSessionMutatorsLive, TestOracleTUISessionMutators (draft materialization, stored rows and separate profiles)
+tui session.workspace.move	TestSessionMetadataPersistence, TestSessionMutatorsLive, TestOracleTUISessionMutators (draft materialization, stored rows and separate profiles)
+tui session.delete	TestSessionMetadataPersistence, TestSessionMutatorsLive, TestOracleTUISessionMutators (draft materialization, stored rows and separate profiles)
+tui display.status	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.start	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.stop	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.install	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.observe	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.lease.acquire	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.lease.release	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.thumbnail	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+tui display.switchSandboxImage	TestDisplayRPCOwnership, TestDisplayStatusOracle, TestDisplayPrivateStateAndSandbox (-race; host controls and offline guards only)
+event display.lease	TestDisplayRPCOwnership (-race; two transports)
+http WEBSOCKET /api/display/ws	TestDisplayBridgeLocalOnly, TestDisplayRFBLeaseFilter (-race; synthetic RFB over real local WS)
+http GET /webapp/launch	TestWebappGatewayRoundTrip (-race; private loopback, offline pinned renderer)
+http GET /webapp/window	TestWebappGatewayRoundTrip (-race; private loopback, offline pinned renderer)
+http POST /api/webapp/socket-ticket	TestWebappGatewayRoundTrip (-race; private loopback, offline pinned renderer)
+http POST /api/webapp/window-ticket	TestWebappGatewayRoundTrip (-race; private loopback, offline pinned renderer)
+http POST /webapp/window-session	TestWebappGatewayRoundTrip (-race; private loopback, offline pinned renderer)
+slash /branch	TestBranchConversation, TestChatBranchAndRewind (named and automatic titles, copied tools and provider sidecars, independent child history)
+slash /rewind	TestBranchConversation, TestChatBranchAndRewind, TestRewindPrefillControlCharacters (numbered edits, cancel, forks, stale selection rejection; picker navigation partial)
+http GET /api/providers/oauth	TestProviderOAuthMatchOfficial, TestProviderOAuthDeviceLogin (7 built-in cards and local Hermes grants, no external CLI keychain or custom plugins)
+http DELETE /api/providers/oauth/{provider_id}	TestProviderOAuthMatchOfficial, TestProviderOAuthDeviceLogin (profile-scoped disconnect and refusal for external credentials)
+http POST /api/providers/oauth/{provider_id}/start	TestProviderOAuthDeviceLogin, TestProviderOAuthMatchOfficial (4 built-in device providers, mock Nous approval, external cards require CLI, no plugin PKCE)
+http GET /api/providers/oauth/{provider_id}/poll/{session_id}	TestProviderOAuthDeviceLogin (-race, pending, approval, error, profile replacement, no private device code in responses)
+http DELETE /api/providers/oauth/sessions/{session_id}	TestProviderOAuthDeviceLogin (-race, profile ownership and cancellation during a simulated late approval)
+http GET /api/providers/oauth/nous/handoff	TestProviderOAuthMatchOfficial, TestProviderOAuthDeviceLogin (offline guest transfer, canonical profile and public progress only)
+http GET /api/fs/default-cwd	TestFSListGuard (loopback, local profile working directory)
+http GET /api/fs/git-root	TestFSListGuard (local file under a repository)
+http GET /api/fs/list	TestFSListGuard (sorting, filtered entries and missing directory)
+http GET /api/fs/read-text	TestFSPreviewMatchOfficial, TestFSTextWrite, TestFSListGuard (six upstream previews, sizes, paths and sensitivity)
+http GET /api/fs/read-data-url	TestFSDownloads, TestFSTextWrite (inline previews, size and conditional responses)
+http POST /api/fs/write-text	TestFSTextWrite, TestFSListGuard (mode preservation, protected paths, new and existing files)
+http GET /api/fs/download	TestFSDownloads, TestFSListGuard (loopback, ranges and sensitive paths)
+http HEAD /api/fs/download	TestFSDownloads (length and headers)
+http GET /api/files	TestManagedFilesMatchOfficial, TestManagedRootSafety (local managed files, protected roots)
+http GET /api/files/read	TestManagedFilesMatchOfficial, TestManagedRootSafety (local managed files, protected roots)
+http POST /api/files/mkdir	TestManagedFilesMatchOfficial, TestManagedRootSafety (local managed files, protected roots)
+http POST /api/files/upload	TestManagedFilesMatchOfficial, TestManagedRootSafety (local managed files, protected roots)
+http DELETE /api/files	TestManagedFilesMatchOfficial, TestManagedRootSafety (local managed files, protected roots)
+http POST /api/files/upload-stream	TestManagedUploadStreaming, TestManagedRootSafety (local managed files, protected roots)
+http GET /api/files/download	TestManagedUploadStreaming, TestManagedRootSafety (local managed files, protected roots)
+http POST /api/files/ticket	TestFileTicketGeneration (local managed files, protected roots)
+http GET /api/files/stream	TestFileTicketGeneration (local managed files, protected roots)
+http HEAD /api/files/stream	TestFileTicketGeneration (local managed files, protected roots)
+http GET /api/media	TestDashboardImageUpload (permitted roots, symlink and MIME)
+http POST /api/chat/image-upload	TestDashboardImageUpload (profile cache, content sniffing, private files)
+http GET /api/media/proxy	TestDashboardMediaRedirects (injected HTTP transport, redirects and header isolation)
+http GET /api/gateway-connections	TestWebappGatewayConnectionsOfficial, TestWebappGatewayNormalizeOfficial (Webapp only, machine root, 29 shared normalization cases, no token/header values)
+http POST /api/gateway-connections	TestWebappGatewayConnectionsOfficial, TestWebappGatewayRegistryTransactions, TestWebappGatewayConnectionIsolation (-race, 0600, concurrent saves, corruption backup, no credential carry to changed target)
+http DELETE /api/gateway-connections/{connection_id}	TestWebappGatewayConnectionsOfficial (local refusal, missing id, primary/last-used fallback)
+http POST /api/gateway-connections/last-used	TestWebappGatewayConnectionsOfficial (valid and unknown ids)
+http POST /api/gateway-connections/launch-mode	TestWebappGatewayConnectionsOfficial (last-used and invalid mode)
+http POST /api/gateway-connections/{connection_id}/primary	TestWebappGatewayConnectionsOfficial (no-op revision, unknown id)
+http POST /api/gateway-connections/{connection_id}/test	TestWebappGatewayConnectionIsolation, TestWebappGatewayOAuthAndProbe (-race, local/token/OAuth, no redirects or managed SSH tunnels)
+http GET /api/gateway-connections/{connection_id}/oauth	TestWebappGatewayConnectionsOfficial, TestWebappGatewayOAuthAndProbe (URL-bound redacted status and pending sign-in)
+http POST /api/gateway-connections/{connection_id}/oauth/start	TestWebappGatewayOAuthAndProbe (-race, simulated native_pkce and duplicate request reuse)
+http POST /api/gateway-connections/{connection_id}/oauth/complete	TestWebappGatewayOAuthAndProbe (-race, single-use PKCE and wrong/replaced connection guards)
+http GET /webapp/gateway-connections/oauth/callback	TestWebappGatewayOAuthAndProbe, TestWebappGatewayConnectionIsolation (simulated authorization exchange, invalid state, sanitized callback)
+http DELETE /api/gateway-connections/{connection_id}/oauth	TestWebappGatewayOAuthAndProbe (sign-out supersedes an in-flight token response)
+tui mcp.catalog	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.add	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.list	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.remove	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.set_api_key	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.status	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.test	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.oauth.start	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.oauth.poll	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.oauth.cancel	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui mcp.servers.oauth.callback	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+tui reload.mcp	TestOracleTUIMCP, TestMCPRPCPermissions, TestPoolReloadLeaseAndCredentials, TestOAuthFlowProfilePKCE (28 v0.23.6 RPC fixtures, 66 bundled catalog entries, local PKCE + DCR, -race)
+http DELETE /api/mcp/oauth/flows/{flow_id}	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http DELETE /api/mcp/servers/{name}	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http GET /api/mcp/catalog	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http GET /api/mcp/oauth/callback/{server_name:path}	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http GET /api/mcp/oauth/flows/{flow_id}	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http GET /api/mcp/servers	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http POST /api/mcp/catalog/install	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http POST /api/mcp/servers	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http POST /api/mcp/servers/{name}/auth	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http POST /api/mcp/servers/{name}/test	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http PUT /api/mcp/servers	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+http PUT /api/mcp/servers/{name}/enabled	TestMCPDashboardLocal, TestMCPDashboardGuards, TestOAuthFlowProfilePKCE (-race; token-gated loopback, mock OAuth, config-only catalog install)
+tui model.options	TestModelRPCMatchOfficial, TestModelPickerMatchOfficial (7 profile fixtures, 50 built-in provider cards, local configuration and disk cache, no live pricing)
+tui model.save_key	TestModelRPCMatchOfficial, TestModelRPCProfileAuthority (local operator, session-scoped credential rotation and preview refusal)
+tui model.disconnect	TestModelRPCMatchOfficial, TestModelRPCProfileAuthority (isolated .env and credential pool, no external logout)
+http GET /api/git/base-branches	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/branches	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/file-diff	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/review/commit-context	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/review/diff	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/review/list	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/review/rev-parse	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/status	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http GET /api/git/worktrees	TestDashboardGitMatchOfficial, TestDashboardGitBoundaries (12 pinned responses and path checks)
+http POST /api/git/branch/switch	TestDashboardGitLocalEdits (temporary repositories, staged and implicit commits)
+http POST /api/git/review/commit	TestDashboardGitLocalEdits (temporary repositories, staged and implicit commits)
+http POST /api/git/review/revert	TestDashboardGitLocalEdits (temporary repositories, staged and implicit commits)
+http POST /api/git/review/stage	TestDashboardGitLocalEdits (temporary repositories, staged and implicit commits)
+http POST /api/git/review/unstage	TestDashboardGitLocalEdits (temporary repositories, staged and implicit commits)
+http GET /api/git/gh-auth	TestDashboardGitHubMock (simulated gh executable)
+http GET /api/git/review/ship-info	TestDashboardGitHubMock (simulated gh executable)
+http POST /api/git/review/create-pr	TestDashboardGitHubMock (simulated transport and gh executable)
+http POST /api/git/review/pr-list	TestDashboardGitHubMock (simulated transport and gh executable)
+http POST /api/git/review/push	TestDashboardGitHubMock (simulated transport and gh executable)
+http POST /api/git/worktree/add	TestDashboardGitLinkedWorktreeMock (simulated Git worktree operations)
+http POST /api/git/worktree/remove	TestDashboardGitLinkedWorktreeMock (simulated Git worktree operations)
+http GET /api/model/auxiliary	TestDashboardModelReadOfficial (11 built-in task slots and reason overrides, no dynamic plugin slots)
+http GET /api/model/info	TestDashboardModelReadOfficial (disk config, static context metadata and configured override, no online models.dev lookup)
+http GET /api/model/moa	TestDashboardModelReadOfficial, TestDashboardModelUpdatesOfficial (normalized preset readback)
+http GET /api/model/options	TestDashboardModelReadOfficial, TestModelPickerMatchOfficial (same local inventory as model.options, no online catalog, usage or pricing probes)
+http GET /api/model/recommended-default	TestDashboardModelProfileAndGuards (pinned provider catalog and configured profile, no live tier refresh)
+http POST /api/model/set	TestDashboardModelUpdatesOfficial, TestDashboardModelProfileAndGuards (main, auxiliary, reset, endpoint-scoped refs, credential rollback, offline confirmation rules)
+http PUT /api/model/moa	TestDashboardModelUpdatesOfficial (legacy and named presets, reject incomplete and recursive slots, remove missing presets)
+http PUT /api/profiles/{name}/model	TestDashboardModelProfileAndGuards (target profile only, clear stale endpoint secret and context pin)
+slash /curator	TestCuratorSlashRoutes (native CLI registry, isolated profile)
+http GET /api/skills	TestDashboardSkillsMatchOfficial, TestDashboardSkillActionsScoped (profile isolation, user-authored edits and locks)
+http GET /api/skills/content	TestDashboardSkillsMatchOfficial, TestDashboardSkillActionsScoped (profile isolation, user-authored edits and locks)
+http POST /api/skills	TestDashboardSkillsMatchOfficial, TestDashboardSkillActionsScoped (profile isolation, user-authored edits and locks)
+http PUT /api/skills/content	TestDashboardSkillsMatchOfficial, TestDashboardSkillActionsScoped (profile isolation, user-authored edits and locks)
+http PUT /api/skills/lock	TestDashboardSkillsMatchOfficial, TestDashboardSkillActionsScoped (profile isolation, user-authored edits and locks)
+http PUT /api/skills/toggle	TestDashboardSkillsMatchOfficial, TestDashboardSkillActionsScoped (profile isolation, user-authored edits and locks)
+http GET /api/skills/hub/search	TestDashboardSkillsMatchOfficial (offline catalog, quarantine and guard policy, official source fixture only)
+http GET /api/skills/hub/official	TestDashboardSkillsMatchOfficial (offline catalog, quarantine and guard policy, official source fixture only)
+http GET /api/skills/hub/updates	TestDashboardSkillsMatchOfficial (offline catalog, quarantine and guard policy, official source fixture only)
+http GET /api/skills/hub/preview	TestDashboardSkillsMatchOfficial (offline catalog, quarantine and guard policy, official source fixture only)
+http GET /api/skills/hub/scan	TestDashboardSkillsMatchOfficial (offline catalog, quarantine and guard policy, official source fixture only)
+http GET /api/skills/hub/sources	TestDashboardSkillActionsScoped (local official, URL and GitHub adapters only)
+http POST /api/skills/hub/install	TestDashboardSkillActionsScoped (profile-specific argv and mock subprocess)
+http POST /api/skills/hub/uninstall	TestDashboardSkillActionsScoped (profile-specific argv and mock subprocess)
+http POST /api/skills/hub/update	TestDashboardSkillActionsScoped (profile-specific argv and mock subprocess)
+tui i18n.catalog	TestI18nLanguageRPC, TestCatalogsMatchOfficial, TestLocaleLayers (68 digests, file-based plugins)
+tui i18n.languages	TestI18nLanguageRPC, TestCatalogsMatchOfficial, TestLocaleLayers (17 bundled languages, profile overlays)
+tui rollback.list	TestRollbackRPCsListDiffRestoreAndRewind (profile-scoped shadow store, enabled and disabled states)
+tui rollback.diff	TestRollbackRPCsListDiffRestoreAndRewind (checkpoint diff and required-hash validation)
+tui rollback.restore	TestRollbackRPCsListDiffRestoreAndRewind, TestRollbackRewindsOnlyNewestTurn, TestRollbackRPCRejectsBusyWholeTreeRestore (safe restore, file scope, transcript lease and timestamp-based rewind)
+slash /rollback	TestSlashRollbackListsDiffsAndRestores, TestSlashRollbackDisabledMessage (list, diff, single-file restore and opt-in)

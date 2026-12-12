@@ -14,6 +14,7 @@ import (
 
 // LoginNousOpts configures Nous Portal device-code login.
 type LoginNousOpts struct {
+	Observer         DeviceObserver
 	Store            *Store
 	HTTP             *http.Client
 	PortalBaseURL    string // default DefaultNousPortalURL
@@ -59,6 +60,7 @@ func LoginNous(ctx context.Context, opt LoginNousOpts) (LoginResult, error) {
 	if err != nil {
 		return zero, NewAuthError(err.Error(), "nous", "device_code_request_failed", false)
 	}
+	opt.Observer.prompt(dc.VerificationURL(), dc.UserCode, dc.ExpiresIn, dc.Interval)
 	if opt.Out != nil {
 		_, _ = io.WriteString(opt.Out, FormatDeviceInstructions(dc.VerificationURL(), dc.UserCode))
 		fmt.Fprintf(opt.Out, "Waiting for approval (polling every %ds)...\n", maxInt(1, dc.Interval))
@@ -125,7 +127,7 @@ func LoginNous(ctx context.Context, opt LoginNousOpts) (LoginResult, error) {
 	state.Set("grant_obtained_at", UTCNowZ(now))
 	state.Set("expires_at", UTCNowZ(now.Add(time.Duration(expiresIn)*time.Second)))
 	state.Set("expires_in", expiresIn)
-	if err := store.SaveActiveProviderState("nous", state); err != nil {
+	if err := opt.Observer.save(store, "nous", state); err != nil {
 		return zero, err
 	}
 	return LoginResult{Provider: "nous", Source: "device_code", BaseURL: inference}, nil

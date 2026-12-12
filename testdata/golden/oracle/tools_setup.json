@@ -1,0 +1,25 @@
+{
+  "post_setup": [
+    {
+      "key": "unknown",
+      "output": "✗ Unknown post-setup key: 'unknown'. Valid keys: browserbase, chromium, cua_driver, ddgs, faster_whisper, kittentts, lightpanda, openai_codex, piper, xai_grok\n",
+      "code": 2
+    },
+    {
+      "key": "lightpanda",
+      "output": "  Running post-setup hook: lightpanda\n⚠     browser-harness is missing from Hermes's Python environment\n      Re-sync it with: hermes update\n⚠     lightpanda binary not found on PATH, ~/.lightpanda or ~/.local/bin\n      Install Lightpanda from https://lightpanda.io/docs/run-locally/installation/one-liner and make sure `lightpanda` is on PATH\n✓ Post-setup 'lightpanda' complete\n",
+      "code": 0
+    },
+    {
+      "key": "browserbase",
+      "output": "  Running post-setup hook: browserbase\n⚠     browser-harness is missing from Hermes's Python environment\n      Re-sync it with: hermes update\n✓ Post-setup 'browserbase' complete\n",
+      "code": 0
+    },
+    {
+      "key": "openai_codex",
+      "output": "  Running post-setup hook: openai_codex\n      OpenAI (Codex auth) needs credentials.\n      No terminal to sign in from. Run: hermes auth add openai-codex\n✓ Post-setup 'openai_codex' complete\n",
+      "code": 0
+    }
+  ],
+  "summary": "\n☤ Tool Summary\n\n  🖥️  CLI  (17/26)\n    ✓ 🌐 Browser Automation\n    ✓ ❓ Clarifying Questions\n    ✓ ⚡ Code Execution\n    ✓ 🖱️  Computer Use (macOS/Windows/Linux)\n    ✓ 🔌 Connections\n    ✓ ⏰ Cron Jobs\n    ✓ 👥 Task Delegation\n    ✓ 📁 File Operations\n    ✓ 🎨 Image Generation\n    ✓ 💾 Memory\n    ✓ 🔎 Session Search\n    ✓ 📚 Skills\n    ✓ 💻 Terminal & Processes\n    ✓ 📋 Task Planning\n    ✓ 🔊 Text-to-Speech\n    ✓ 👁️  Vision / Image Analysis\n    ✓ 🔍 Web Search & Scraping\n\n"
+}

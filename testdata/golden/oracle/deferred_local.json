@@ -1,0 +1,663 @@
+[
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": [
+        "process_manage",
+        "background processes",
+        "poll",
+        "terminal"
+      ]
+    },
+    "result": {
+      "queries": [
+        "process_manage",
+        "background processes",
+        "poll",
+        "terminal"
+      ],
+      "total_available": 7,
+      "results": [
+        {
+          "query": "process_manage",
+          "matches": [
+            "process_manage"
+          ]
+        },
+        {
+          "query": "background processes",
+          "matches": [
+            "process_manage"
+          ]
+        },
+        {
+          "query": "poll",
+          "matches": [
+            "process_manage",
+            "cronjob_manage"
+          ]
+        },
+        {
+          "query": "terminal",
+          "matches": [
+            "process_manage",
+            "manage_connections"
+          ]
+        }
+      ],
+      "tools": {
+        "process_manage": {
+          "source": "plugin",
+          "source_name": "terminal",
+          "description": "Poll, wait on, send input to, or kill terminal(background=true) processes. Completed results remain retrievable by session_id when resuming their owning conversation (up to 7 days, newest 64 results per profile; rolling output tail). poll: status + new output. log: full output, paged. wait: block until exit or timeout (partial output on timeout). write vs submit: submit appends Enter — use it to answer prompts; write sends raw bytes, no newline. close: EOF stdin. kill: terminate. handoff (subage…",
+          "required": [
+            "action"
+          ]
+        },
+        "cronjob_manage": {
+          "source": "plugin",
+          "source_name": "cronjob",
+          "description": "Schedule recurring or one-off agent tasks (cron jobs): create, list, edit, run. action='create' schedules a job from a prompt and/or skills; 'list' inspects jobs; 'update'/'pause'/'resume'/'remove' manage one by job_id (always list first — never guess job IDs); 'run' fires a job immediately in the BACKGROUND (returns a handle at once, outcome re-enters the conversation when done — do not wait or poll; optional 'prompt' adds transient context for that fire only); 'cancel' stops a job's LIVE run w…",
+          "required": [
+            "action"
+          ]
+        },
+        "manage_connections": {
+          "source": "plugin",
+          "source_name": "connections",
+          "description": "Connect the user's app accounts and install MCP servers. Two kinds: a hosted connector account (Gmail, Notion, ...) served through the tool gateway, and a local MCP server from the bundled catalog. Many names exist on both sides, so the user's own words decide: a target is MCP only when the user asks for an MCP server, a local server or an install, or when the name exists only as a catalog entry; otherwise it is hosted. A target the other side owns is refused with the call that does work. Hosted…",
+          "required": []
+        }
+      }
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": [
+        "speech",
+        "todo",
+        "session_search",
+        "unknownword"
+      ]
+    },
+    "result": {
+      "queries": [
+        "speech",
+        "todo",
+        "session_search",
+        "unknownword"
+      ],
+      "total_available": 7,
+      "results": [
+        {
+          "query": "speech",
+          "matches": [
+            "text_to_speech"
+          ]
+        },
+        {
+          "query": "todo",
+          "matches": [
+            "todo_list"
+          ]
+        },
+        {
+          "query": "session_search",
+          "matches": [
+            "session_search"
+          ]
+        },
+        {
+          "query": "unknownword",
+          "matches": [],
+          "available_sources": [
+            {
+              "name": "browser",
+              "tool_count": 1
+            },
+            {
+              "name": "connections",
+              "tool_count": 1
+            },
+            {
+              "name": "cronjob",
+              "tool_count": 1
+            },
+            {
+              "name": "session_search",
+              "tool_count": 1
+            },
+            {
+              "name": "terminal",
+              "tool_count": 1
+            },
+            {
+              "name": "todo",
+              "tool_count": 1
+            },
+            {
+              "name": "tts",
+              "tool_count": 1
+            }
+          ],
+          "hint": "This query returned no lexical matches, but the sources above are connected and their tools remain available. Retry tool_search with the service name plus a concrete action or object before concluding the capability is unavailable."
+        }
+      ],
+      "tools": {
+        "text_to_speech": {
+          "source": "plugin",
+          "source_name": "tts",
+          "description": "Convert text to speech audio. Returns a MEDIA: path that the platform delivers as native audio. Compatible providers render as a voice bubble on Telegram; otherwise audio is sent as a regular attachment. In CLI mode, saves to ~/voice-memos/. Voice and provider are user-configured (built-in providers like edge/openai or custom command providers under tts.providers.<name>), not model-selected.",
+          "required": [
+            "text"
+          ]
+        },
+        "todo_list": {
+          "source": "plugin",
+          "source_name": "todo",
+          "description": "Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel…",
+          "required": []
+        },
+        "session_search": {
+          "source": "plugin",
+          "source_name": "session_search",
+          "description": "Search or read past Hermes conversations (FTS5), or scroll inside one. Five shapes, picked by args: `query` = discovery (top-N matching sessions, top result fully hydrated); `session_id` + `around_message_id` = scroll (window of messages around an anchor); `query` + `session_id` = search inside that session's compression lineage (matching messages, with ids to scroll around); `session_id` alone = read a whole session — how you resolve an `@session:<profile>/<id>` link (split on '/' into profile …",
+          "required": []
+        }
+      }
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": [
+        "task",
+        "list",
+        "search",
+        "compare",
+        "running processes",
+        "show recent tasks"
+      ],
+      "limit": 2
+    },
+    "result": {
+      "queries": [
+        "task",
+        "list",
+        "search",
+        "compare",
+        "running processes",
+        "show recent tasks"
+      ],
+      "total_available": 7,
+      "results": [
+        {
+          "query": "task",
+          "matches": [
+            "todo_list",
+            "cronjob_manage"
+          ]
+        },
+        {
+          "query": "list",
+          "matches": [
+            "todo_list",
+            "cronjob_manage"
+          ]
+        },
+        {
+          "query": "search",
+          "matches": [
+            "session_search"
+          ]
+        },
+        {
+          "query": "compare",
+          "matches": [],
+          "available_sources": [
+            {
+              "name": "browser",
+              "tool_count": 1
+            },
+            {
+              "name": "connections",
+              "tool_count": 1
+            },
+            {
+              "name": "cronjob",
+              "tool_count": 1
+            },
+            {
+              "name": "session_search",
+              "tool_count": 1
+            },
+            {
+              "name": "terminal",
+              "tool_count": 1
+            },
+            {
+              "name": "todo",
+              "tool_count": 1
+            },
+            {
+              "name": "tts",
+              "tool_count": 1
+            }
+          ],
+          "hint": "This query returned no lexical matches, but the sources above are connected and their tools remain available. Retry tool_search with the service name plus a concrete action or object before concluding the capability is unavailable."
+        },
+        {
+          "query": "running processes",
+          "matches": [
+            "process_manage"
+          ]
+        },
+        {
+          "query": "show recent tasks",
+          "matches": [
+            "session_search"
+          ]
+        }
+      ],
+      "tools": {
+        "todo_list": {
+          "source": "plugin",
+          "source_name": "todo",
+          "description": "Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel…",
+          "required": []
+        },
+        "cronjob_manage": {
+          "source": "plugin",
+          "source_name": "cronjob",
+          "description": "Schedule recurring or one-off agent tasks (cron jobs): create, list, edit, run. action='create' schedules a job from a prompt and/or skills; 'list' inspects jobs; 'update'/'pause'/'resume'/'remove' manage one by job_id (always list first — never guess job IDs); 'run' fires a job immediately in the BACKGROUND (returns a handle at once, outcome re-enters the conversation when done — do not wait or poll; optional 'prompt' adds transient context for that fire only); 'cancel' stops a job's LIVE run w…",
+          "required": [
+            "action"
+          ]
+        },
+        "session_search": {
+          "source": "plugin",
+          "source_name": "session_search",
+          "description": "Search or read past Hermes conversations (FTS5), or scroll inside one. Five shapes, picked by args: `query` = discovery (top-N matching sessions, top result fully hydrated); `session_id` + `around_message_id` = scroll (window of messages around an anchor); `query` + `session_id` = search inside that session's compression lineage (matching messages, with ids to scroll around); `session_id` alone = read a whole session — how you resolve an `@session:<profile>/<id>` link (split on '/' into profile …",
+          "required": []
+        },
+        "process_manage": {
+          "source": "plugin",
+          "source_name": "terminal",
+          "description": "Poll, wait on, send input to, or kill terminal(background=true) processes. Completed results remain retrievable by session_id when resuming their owning conversation (up to 7 days, newest 64 results per profile; rolling output tail). poll: status + new output. log: full output, paged. wait: block until exit or timeout (partial output on timeout). write vs submit: submit appends Enter — use it to answer prompts; write sends raw bytes, no newline. close: EOF stdin. kill: terminate. handoff (subage…",
+          "required": [
+            "action"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": [
+        "browser",
+        "connect",
+        "scheduling",
+        "session_id",
+        "action",
+        "中文"
+      ]
+    },
+    "result": {
+      "queries": [
+        "browser",
+        "connect",
+        "scheduling",
+        "session_id",
+        "action",
+        "中文"
+      ],
+      "total_available": 7,
+      "results": [
+        {
+          "query": "browser",
+          "matches": [
+            "browser_vault",
+            "manage_connections"
+          ]
+        },
+        {
+          "query": "connect",
+          "matches": [
+            "manage_connections"
+          ]
+        },
+        {
+          "query": "scheduling",
+          "matches": [
+            "cronjob_manage",
+            "manage_connections"
+          ]
+        },
+        {
+          "query": "session_id",
+          "matches": [
+            "session_search",
+            "process_manage",
+            "cronjob_manage"
+          ]
+        },
+        {
+          "query": "action",
+          "matches": [
+            "browser_vault",
+            "cronjob_manage",
+            "process_manage",
+            "manage_connections"
+          ]
+        },
+        {
+          "query": "中文",
+          "matches": [],
+          "available_sources": [
+            {
+              "name": "browser",
+              "tool_count": 1
+            },
+            {
+              "name": "connections",
+              "tool_count": 1
+            },
+            {
+              "name": "cronjob",
+              "tool_count": 1
+            },
+            {
+              "name": "session_search",
+              "tool_count": 1
+            },
+            {
+              "name": "terminal",
+              "tool_count": 1
+            },
+            {
+              "name": "todo",
+              "tool_count": 1
+            },
+            {
+              "name": "tts",
+              "tool_count": 1
+            }
+          ],
+          "hint": "This query returned no lexical matches, but the sources above are connected and their tools remain available. Retry tool_search with the service name plus a concrete action or object before concluding the capability is unavailable."
+        }
+      ],
+      "tools": {
+        "browser_vault": {
+          "source": "plugin",
+          "source_name": "browser",
+          "description": "Fill saved logins, 2FA codes, cards and addresses on the CURRENT browser page. Secrets never enter the conversation. Actions: list (call first: saved logins/cards/addresses as handles; locked password managers appear under `locked`); fill (handle: a login writes the identifier and the password, card fields after the user confirms, address fields; refused unless the page origin matches the item); save_login (nothing saved for this site: the user enters it in a masked prompt, Hermes saves and fill…",
+          "required": [
+            "action"
+          ]
+        },
+        "manage_connections": {
+          "source": "plugin",
+          "source_name": "connections",
+          "description": "Connect the user's app accounts and install MCP servers. Two kinds: a hosted connector account (Gmail, Notion, ...) served through the tool gateway, and a local MCP server from the bundled catalog. Many names exist on both sides, so the user's own words decide: a target is MCP only when the user asks for an MCP server, a local server or an install, or when the name exists only as a catalog entry; otherwise it is hosted. A target the other side owns is refused with the call that does work. Hosted…",
+          "required": []
+        },
+        "cronjob_manage": {
+          "source": "plugin",
+          "source_name": "cronjob",
+          "description": "Schedule recurring or one-off agent tasks (cron jobs): create, list, edit, run. action='create' schedules a job from a prompt and/or skills; 'list' inspects jobs; 'update'/'pause'/'resume'/'remove' manage one by job_id (always list first — never guess job IDs); 'run' fires a job immediately in the BACKGROUND (returns a handle at once, outcome re-enters the conversation when done — do not wait or poll; optional 'prompt' adds transient context for that fire only); 'cancel' stops a job's LIVE run w…",
+          "required": [
+            "action"
+          ]
+        },
+        "session_search": {
+          "source": "plugin",
+          "source_name": "session_search",
+          "description": "Search or read past Hermes conversations (FTS5), or scroll inside one. Five shapes, picked by args: `query` = discovery (top-N matching sessions, top result fully hydrated); `session_id` + `around_message_id` = scroll (window of messages around an anchor); `query` + `session_id` = search inside that session's compression lineage (matching messages, with ids to scroll around); `session_id` alone = read a whole session — how you resolve an `@session:<profile>/<id>` link (split on '/' into profile …",
+          "required": []
+        },
+        "process_manage": {
+          "source": "plugin",
+          "source_name": "terminal",
+          "description": "Poll, wait on, send input to, or kill terminal(background=true) processes. Completed results remain retrievable by session_id when resuming their owning conversation (up to 7 days, newest 64 results per profile; rolling output tail). poll: status + new output. log: full output, paged. wait: block until exit or timeout (partial output on timeout). write vs submit: submit appends Enter — use it to answer prompts; write sends raw bytes, no newline. close: EOF stdin. kill: terminate. handoff (subage…",
+          "required": [
+            "action"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": " process_manage "
+    },
+    "result": {
+      "queries": [
+        "process_manage"
+      ],
+      "total_available": 7,
+      "results": [
+        {
+          "query": "process_manage",
+          "matches": [
+            "process_manage"
+          ]
+        }
+      ],
+      "tools": {
+        "process_manage": {
+          "source": "plugin",
+          "source_name": "terminal",
+          "description": "Poll, wait on, send input to, or kill terminal(background=true) processes. Completed results remain retrievable by session_id when resuming their owning conversation (up to 7 days, newest 64 results per profile; rolling output tail). poll: status + new output. log: full output, paged. wait: block until exit or timeout (partial output on timeout). write vs submit: submit appends Enter — use it to answer prompts; write sends raw bytes, no newline. close: EOF stdin. kill: terminate. handoff (subage…",
+          "required": [
+            "action"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": []
+    },
+    "result": {
+      "error": "queries is required and must contain at least one non-empty string"
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {},
+    "result": {
+      "error": "queries is required and must be an array of strings"
+    }
+  },
+  {
+    "name": "tool_search",
+    "args": {
+      "queries": [
+        "abc",
+        "abc",
+        "abc",
+        "abc",
+        "abc",
+        "abc",
+        "abc",
+        "abc"
+      ]
+    },
+    "result": {
+      "error": "too many queries: 8 > max 7. Retry with fewer, more targeted queries."
+    }
+  },
+  {
+    "name": "tool_describe",
+    "args": {
+      "names": [
+        "process_manage",
+        "terminal",
+        "process_manage",
+        "does_not_exist"
+      ]
+    },
+    "result": {
+      "tools": {
+        "process_manage": {
+          "description": "Poll, wait on, send input to, or kill terminal(background=true) processes. Completed results remain retrievable by session_id when resuming their owning conversation (up to 7 days, newest 64 results per profile; rolling output tail). poll: status + new output. log: full output, paged. wait: block until exit or timeout (partial output on timeout). write vs submit: submit appends Enter — use it to answer prompts; write sends raw bytes, no newline. close: EOF stdin. kill: terminate. handoff (subagents only): transfer a running process you started to your parent agent, which then receives its completion; `data` = one sentence on its purpose. Subagent-owned processes are otherwise killed when the subagent finishes and their notifications never reach the parent.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "list",
+                  "poll",
+                  "log",
+                  "wait",
+                  "kill",
+                  "write",
+                  "submit",
+                  "close",
+                  "handoff"
+                ]
+              },
+              "session_id": {
+                "type": "string",
+                "description": "From terminal background output; any unique prefix works ('4dae' for proc_4dae56ca81f6). Required except for 'list'."
+              },
+              "data": {
+                "type": "string",
+                "description": "Stdin text for write/submit; purpose sentence for handoff."
+              },
+              "timeout": {
+                "type": "integer",
+                "description": "Max seconds for 'wait'.",
+                "minimum": 1
+              },
+              "offset": {
+                "type": "integer",
+                "description": "Log line offset (default: last 200)."
+              },
+              "acknowledge": {
+                "type": "boolean",
+                "description": "'poll' on an exited process: you handled its result, so skip its notify_on_complete turn."
+              },
+              "limit": {
+                "type": "integer",
+                "description": "Max log lines.",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        }
+      },
+      "not_found": [
+        "does_not_exist"
+      ],
+      "hint": "Names in not_found are not currently available. Re-run tool_search to refresh.",
+      "errors": {
+        "terminal": "'terminal' is a directly-listed tool, not a deferred one. Call it directly instead of via tool_call."
+      }
+    }
+  },
+  {
+    "name": "tool_describe",
+    "args": {
+      "names": "todo_list"
+    },
+    "result": {
+      "tools": {
+        "todo_list": {
+          "description": "Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel it and add a revised item. Always returns the full current list.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "todos": {
+                "type": "array",
+                "description": "Task items to write.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "Task description"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "in_progress",
+                        "completed",
+                        "cancelled"
+                      ]
+                    },
+                    "parent": {
+                      "type": "string",
+                      "description": "Optional id of another item, making this a nested subtask. Omit for top-level."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "content",
+                    "status"
+                  ]
+                }
+              },
+              "merge": {
+                "type": "boolean",
+                "description": "true: update existing items by id, add new ones. false: replace the entire list with a fresh plan.",
+                "default": false
+              }
+            },
+            "required": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "tool_describe",
+    "args": {
+      "names": []
+    },
+    "result": {
+      "error": "names is required and must contain at least one non-empty string"
+    }
+  },
+  {
+    "name": "tool_describe",
+    "args": {},
+    "result": {
+      "error": "names is required and must be an array of strings"
+    }
+  },
+  {
+    "name": "tool_describe",
+    "args": {
+      "names": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ]
+    },
+    "result": {
+      "error": "too many names: 11 > max 10. Retry with fewer names per call."
+    }
+  }
+]

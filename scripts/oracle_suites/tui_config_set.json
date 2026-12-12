@@ -1,0 +1,14 @@
+{"cases": [
+ {"name": "word_toggle_unknown_model",
+  "watch": ["config.yaml"],
+  "requests": [
+    {"method": "config.set", "params": {"key": "theme", "value": "dark"}},
+    {"method": "config.set", "params": {"key": "busy", "value": "steer"}},
+    {"method": "config.set", "params": {"key": "density", "value": "on"}},
+    {"method": "config.set", "params": {"key": "theme", "value": "neon"}},
+    {"method": "config.set", "params": {"key": "nope", "value": "x"}},
+    {"method": "config.set", "params": {"key": "model", "value": "gpt-test"}},
+    {"method": "config.set", "params": {"key": "model", "value": "gpt-test", "session_id": "missing"}},
+    {"method": "config.set", "params": {"key": "theme", "value": "dark", "extra": 1}}
+  ]}
+]}

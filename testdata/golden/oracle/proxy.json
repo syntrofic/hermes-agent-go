@@ -1,0 +1,238 @@
+[
+ {
+  "name": "no_credentials",
+  "files": {
+   "config.yaml": "nous:\n  guest: false\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "config.yaml"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "proxy"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "hermes proxy — local OpenAI-compatible proxy that attaches your\nOAuth-authenticated provider credentials to outbound requests.\n\nSubcommands:\n  hermes proxy start [--provider nous|xai] [--host 127.0.0.1] [--port 8645]\n      Run the proxy in the foreground.\n  hermes proxy status\n      Show which upstream adapters are ready.\n  hermes proxy providers\n      List available upstream providers.\n\n"
+   },
+   {
+    "argv": [
+     "proxy",
+     "providers"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Available proxy upstream providers:\n  nous  — Nous Portal\n  xai  — xAI Grok OAuth\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "proxy",
+     "list"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "hermes proxy: 'list' is not a `hermes proxy` command.\nRun `hermes proxy --help` to see all commands.\n"
+   },
+   {
+    "argv": [
+     "proxy",
+     "status"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Hermes proxy upstream adapters\n\n  [nous    ] Nous Portal — not logged in\n  [xai     ] xAI Grok OAuth — not logged in\n\nStart the proxy with: hermes proxy start [--provider <name>]\n",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "proxy",
+     "start"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "Not logged into Nous Portal. Run `hermes auth add nous` first.\n"
+   },
+   {
+    "argv": [
+     "proxy",
+     "start",
+     "--provider",
+     "xai"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "Not logged into xAI Grok OAuth. Run `hermes auth add xai-oauth --type oauth` first.\n"
+   },
+   {
+    "argv": [
+     "proxy",
+     "start",
+     "--provider",
+     "bad"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_API_KEY": "",
+     "XAI_API_KEY": "",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     "config.yaml": {
+      "yaml": {
+       "nous": {
+        "guest": false
+       }
+      },
+      "raw": "nous:\n  guest: false\n",
+      "mode": "0o644"
+     }
+    },
+    "stderr": "Error: Unknown proxy upstream provider: 'bad'. Available: nous, xai\n"
+   }
+  ]
+ }
+]

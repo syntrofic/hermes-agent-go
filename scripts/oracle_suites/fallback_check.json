@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "name": "empty_check",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "fallback",
+            "check"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "fallback",
+            "check",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "fallback",
+            "check",
+            "--live",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true,
+      "scrub": [
+        "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?\\+00:00"
+      ]
+    },
+    {
+      "name": "local_ready",
+      "files": {
+        "config.yaml": "fallback_providers:\n  - provider: custom\n    model: test-local\n    base_url: http://127.0.0.1:1/v1\n    api_key: TESTONLY_local\n  - provider: custom\n    model: no-key\n    base_url: http://localhost:1/v1\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "fallback",
+            "check"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "fallback",
+            "check",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true,
+      "scrub": [
+        "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?\\+00:00"
+      ]
+    },
+    {
+      "name": "mixed_check",
+      "files": {
+        "config.yaml": "fallback_providers:\n  - provider: deepseek\n    model: test-a\n  - provider: gemini\n    model: test-b\n  - provider: unknown-testonly\n    model: test-c\n",
+        ".env": "DEEPSEEK_API_KEY=TESTONLY_never_send\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "fallback",
+            "check"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "fallback",
+            "check",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true,
+      "scrub": [
+        "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?\\+00:00"
+      ]
+    }
+  ]
+}

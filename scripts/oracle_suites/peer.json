@@ -1,0 +1,419 @@
+{
+  "cases": [
+    {
+      "name": "peer_empty",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "peer"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "remove",
+            "unknown"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "dm",
+            "missing",
+            "hello"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "run",
+            "missing/task",
+            "hello"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "stop",
+            "missing",
+            "run_id"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "status",
+            "missing",
+            "run_id"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "dm",
+            "/invalid",
+            "hello"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "dm",
+            "missing/../../invalid",
+            "hello"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "peer_add",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "peer",
+            "add",
+            " Bad Name ",
+            "--url",
+            "http://localhost"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "add",
+            "bad",
+            "--url",
+            "ftp://localhost"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "set",
+            "Hello-Test",
+            "--url",
+            "http://127.0.0.1:1/",
+            "--note",
+            " sample case "
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "ls"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "status",
+            "hello-test",
+            "x"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "add",
+            "beta",
+            "--url",
+            "http://127.0.0.1:2",
+            "--key",
+            "TESTONLY_fixture"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "dm",
+            "beta"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "run",
+            "beta"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "status",
+            "beta",
+            " "
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "run",
+            "beta",
+            "message",
+            "--idempotency-key",
+            " "
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "rm",
+            "HELLO-Test"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "remove",
+            "beta"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        "config.yaml",
+        ".env"
+      ],
+      "stderr": true
+    },
+    {
+      "name": "peer_update",
+      "files": {
+        "config.yaml": "bot_peers:\n  sample:\n    url: http://127.0.0.1:2\nother: keep\n",
+        ".env": "HERMES_PEER_SAMPLE_KEY=TESTONLY_fixture\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "peer",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "add",
+            "sample",
+            "--url",
+            "http://127.0.0.1:1",
+            "--note",
+            "changed"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "remove",
+            "sample"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "peer",
+            "list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        "config.yaml",
+        ".env"
+      ],
+      "stderr": true
+    }
+  ]
+}

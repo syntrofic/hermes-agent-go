@@ -1,0 +1,1075 @@
+[
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "stale",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": false,
+          "status": "needs_config",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        },
+        {
+          "name": "stale",
+          "description": "Configured provider was not found.",
+          "available": false,
+          "configured": false,
+          "status": "missing",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 18,
+        "user": 16
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": "stale"
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Memory provider 'stale' is not ready (missing). Configure it in the dashboard first."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": "nonexistent"
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Unknown memory provider 'nonexistent'."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": "fixture"
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Memory provider 'fixture' is not ready (needs config). Configure it in the dashboard first."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": " BUILT-IN "
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "active": ""
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": "default"
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "active": ""
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": "NONE"
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "active": ""
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/nonexistent/config",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "name": "nonexistent",
+      "label": "nonexistent",
+      "fields": [],
+      "setup": {
+        "pip_dependencies": [],
+        "python_dependencies_declared": false,
+        "external_dependencies": [],
+        "required_env": [],
+        "dependencies_installed": true
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/nonexistent/config?surface=declared",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "name": "nonexistent",
+      "label": "nonexistent",
+      "docs_url": "",
+      "fields": []
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/nonexistent/config?surface=declared",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: nonexistent"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/nonexistent/setup",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: nonexistent"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/nonexistent/oauth/status",
+    "body": null,
+    "status": 404,
+    "reply": {
+      "detail": "nonexistent does not support OAuth connect"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/nonexistent/oauth/start",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "nonexistent does not support OAuth connect"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/fixture/config",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "name": "fixture",
+      "label": "Fixture",
+      "fields": [
+        {
+          "key": "access_key",
+          "label": "Access Key",
+          "kind": "secret",
+          "description": "",
+          "placeholder": "",
+          "required": true,
+          "value": "",
+          "is_set": false,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "limit",
+          "label": "Limit",
+          "kind": "integer",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "3",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": 1,
+          "maximum": 8,
+          "step": 1
+        },
+        {
+          "key": "sync",
+          "label": "Sync",
+          "kind": "boolean",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": false,
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "kind": "select",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "local",
+          "is_set": true,
+          "options": [
+            {
+              "value": "local",
+              "label": "local",
+              "description": ""
+            },
+            {
+              "value": "team",
+              "label": "team",
+              "description": ""
+            }
+          ],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "team_id",
+          "label": "Team Id",
+          "kind": "text",
+          "description": "",
+          "placeholder": "",
+          "required": true,
+          "value": "",
+          "is_set": false,
+          "options": [],
+          "url": "",
+          "when": {
+            "mode": "team"
+          },
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "kind": "number",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "0.25",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        }
+      ],
+      "setup": {
+        "pip_dependencies": [],
+        "python_dependencies_declared": false,
+        "external_dependencies": [],
+        "required_env": [],
+        "dependencies_installed": true
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/fixture/config?surface=declared",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "name": "fixture",
+      "label": "fixture",
+      "docs_url": "",
+      "fields": []
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config?surface=declared",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: fixture"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/fixture/setup",
+    "body": {},
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "provider": "fixture",
+      "results": [
+        {
+          "kind": "setup",
+          "name": "fixture",
+          "status": "no_declared_steps",
+          "command": "",
+          "returncode": null,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "status": {
+        "name": "fixture",
+        "description": "",
+        "available": true,
+        "configured": false,
+        "status": "needs_config",
+        "setup": {
+          "pip_dependencies": [],
+          "python_dependencies_declared": false,
+          "external_dependencies": [],
+          "required_env": [],
+          "dependencies_installed": true
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/fixture/oauth/status",
+    "body": null,
+    "status": 404,
+    "reply": {
+      "detail": "fixture does not support OAuth connect"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/fixture/oauth/start",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "fixture does not support OAuth connect"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/bad.name/config",
+    "body": null,
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: bad.name"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/bad.name/config?surface=declared",
+    "body": null,
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: bad.name"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/bad.name/config?surface=declared",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: bad.name"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/bad.name/setup",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "Unknown memory provider: bad.name"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/bad.name/oauth/status",
+    "body": null,
+    "status": 404,
+    "reply": {
+      "detail": "unknown memory provider 'bad.name'"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/bad.name/oauth/start",
+    "body": {},
+    "status": 404,
+    "reply": {
+      "detail": "unknown memory provider 'bad.name'"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "limit": 0
+      }
+    },
+    "status": 400,
+    "reply": {
+      "detail": "'limit' must be at least 1"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "limit": 10
+      }
+    },
+    "status": 400,
+    "reply": {
+      "detail": "'limit' must be at most 8"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "limit": 4.2
+      }
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Invalid numeric value for 'limit'"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "weight": "NaN"
+      }
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Invalid numeric value for 'weight'"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "mode": "unknown"
+      }
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Invalid value for 'mode'"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "sync": "never"
+      }
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Invalid boolean value: never"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {}
+    },
+    "status": 400,
+    "reply": {
+      "detail": "Memory provider 'fixture' is not ready (needs config). Configure it in the dashboard first."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/providers/fixture/setup",
+    "body": {
+      "values": {
+        "mode": "team",
+        "access_key": "TESTONLYfixture",
+        "limit": "6",
+        "sync": "on"
+      }
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "provider": "fixture",
+      "results": [
+        {
+          "kind": "setup",
+          "name": "fixture",
+          "status": "no_declared_steps",
+          "command": "",
+          "returncode": null,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "status": {
+        "name": "fixture",
+        "description": "",
+        "available": true,
+        "configured": false,
+        "status": "needs_config",
+        "setup": {
+          "pip_dependencies": [],
+          "python_dependencies_declared": false,
+          "external_dependencies": [],
+          "required_env": [],
+          "dependencies_installed": true
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/fixture/config",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "name": "fixture",
+      "label": "Fixture",
+      "fields": [
+        {
+          "key": "access_key",
+          "label": "Access Key",
+          "kind": "secret",
+          "description": "",
+          "placeholder": "",
+          "required": true,
+          "value": "",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "limit",
+          "label": "Limit",
+          "kind": "integer",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "6",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": 1,
+          "maximum": 8,
+          "step": 1
+        },
+        {
+          "key": "sync",
+          "label": "Sync",
+          "kind": "boolean",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": true,
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "kind": "select",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "team",
+          "is_set": true,
+          "options": [
+            {
+              "value": "local",
+              "label": "local",
+              "description": ""
+            },
+            {
+              "value": "team",
+              "label": "team",
+              "description": ""
+            }
+          ],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "team_id",
+          "label": "Team Id",
+          "kind": "text",
+          "description": "",
+          "placeholder": "",
+          "required": true,
+          "value": "",
+          "is_set": false,
+          "options": [],
+          "url": "",
+          "when": {
+            "mode": "team"
+          },
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "kind": "number",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "0.25",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        }
+      ],
+      "setup": {
+        "pip_dependencies": [],
+        "python_dependencies_declared": false,
+        "external_dependencies": [],
+        "required_env": [],
+        "dependencies_installed": true
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": false,
+          "status": "needs_config",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 18,
+        "user": 16
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/providers/fixture/config",
+    "body": {
+      "values": {
+        "team_id": " alpha ",
+        "weight": "0.5",
+        "access_key": "",
+        "noise": 123
+      }
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "active": "fixture"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/providers/fixture/config",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "name": "fixture",
+      "label": "Fixture",
+      "fields": [
+        {
+          "key": "access_key",
+          "label": "Access Key",
+          "kind": "secret",
+          "description": "",
+          "placeholder": "",
+          "required": true,
+          "value": "",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "limit",
+          "label": "Limit",
+          "kind": "integer",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "6",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": 1,
+          "maximum": 8,
+          "step": 1
+        },
+        {
+          "key": "sync",
+          "label": "Sync",
+          "kind": "boolean",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": true,
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "kind": "select",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "team",
+          "is_set": true,
+          "options": [
+            {
+              "value": "local",
+              "label": "local",
+              "description": ""
+            },
+            {
+              "value": "team",
+              "label": "team",
+              "description": ""
+            }
+          ],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "team_id",
+          "label": "Team Id",
+          "kind": "text",
+          "description": "",
+          "placeholder": "",
+          "required": true,
+          "value": "alpha",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": {
+            "mode": "team"
+          },
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "kind": "number",
+          "description": "",
+          "placeholder": "",
+          "required": false,
+          "value": "0.5",
+          "is_set": true,
+          "options": [],
+          "url": "",
+          "when": null,
+          "minimum": null,
+          "maximum": null,
+          "step": null
+        }
+      ],
+      "setup": {
+        "pip_dependencies": [],
+        "python_dependencies_declared": false,
+        "external_dependencies": [],
+        "required_env": [],
+        "dependencies_installed": true
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "fixture",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": true,
+          "status": "ready",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 18,
+        "user": 16
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/provider",
+    "body": {
+      "provider": "fixture"
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "active": "fixture"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reset",
+    "body": {
+      "target": "bad"
+    },
+    "status": 400,
+    "reply": {
+      "detail": "target must be all, memory, or user"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "fixture",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": true,
+          "status": "ready",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 18,
+        "user": 16
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reset",
+    "body": {
+      "target": " USER "
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "deleted": [
+        "USER.md"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "fixture",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": true,
+          "status": "ready",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 18,
+        "user": 0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reset",
+    "body": {},
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "deleted": [
+        "MEMORY.md"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "fixture",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": true,
+          "status": "ready",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 0,
+        "user": 0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reset",
+    "body": {
+      "target": "memory"
+    },
+    "status": 200,
+    "reply": {
+      "ok": true,
+      "deleted": []
+    }
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "body": null,
+    "status": 200,
+    "reply": {
+      "active": "fixture",
+      "providers": [
+        {
+          "name": "fixture",
+          "description": "",
+          "available": true,
+          "configured": true,
+          "status": "ready",
+          "setup": {
+            "pip_dependencies": [],
+            "python_dependencies_declared": false,
+            "external_dependencies": [],
+            "required_env": [],
+            "dependencies_installed": true
+          }
+        }
+      ],
+      "builtin_files": {
+        "memory": 0,
+        "user": 0
+      }
+    }
+  }
+]

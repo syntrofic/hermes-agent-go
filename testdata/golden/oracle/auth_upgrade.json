@@ -1,0 +1,108 @@
+[
+ {
+  "name": "account_already_signed_in",
+  "files": {
+   "auth.json": "{\"version\":1,\"active_provider\":\"nous\",\"providers\":{\"nous\":{\"auth_method\":\"device_code\",\"access_token\":\"TESTONLY_opaque\",\"portal_base_url\":\"http://127.0.0.1:1\"}}}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:access_token|refresh_token|updated_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "upgrade",
+     "--no-browser"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_PORTAL_BASE_URL": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Already signed in.\n",
+    "files": {
+     "jsonmask:auth.json|(?:access_token|refresh_token|updated_at)": {
+      "json": {
+       "version": 1,
+       "active_provider": "nous",
+       "providers": {
+        "nous": {
+         "auth_method": "device_code",
+         "access_token": "<MASK>",
+         "portal_base_url": "http://127.0.0.1:1"
+        }
+       }
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "guest_logout_keeps_state",
+  "files": {
+   "auth.json": "{\"version\":1,\"active_provider\":\"nous\",\"providers\":{\"nous\":{\"auth_method\":\"anonymous\",\"anon_token\":\"TESTONLY_guest\",\"portal_base_url\":\"http://127.0.0.1:1\"}}}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   "jsonmask:auth.json|(?:anon_token|access_token|refresh_token|updated_at)"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "auth",
+     "logout",
+     "nous"
+    ],
+    "stdin": "",
+    "env": {
+     "NOUS_PORTAL_BASE_URL": "http://127.0.0.1:1",
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "ALL_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "You're not signed in. Free inference and connectors are always on. Run `hermes auth` to sign in with a Nous account.\n",
+    "files": {
+     "jsonmask:auth.json|(?:anon_token|access_token|refresh_token|updated_at)": {
+      "json": {
+       "version": 1,
+       "active_provider": "nous",
+       "providers": {
+        "nous": {
+         "auth_method": "anonymous",
+         "anon_token": "<MASK>",
+         "portal_base_url": "http://127.0.0.1:1"
+        }
+       }
+      },
+      "mode": "0o644"
+     }
+    },
+    "stderr": ""
+   }
+  ]
+ }
+]

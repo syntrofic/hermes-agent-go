@@ -11,14 +11,22 @@ import (
 // WriteRunOutput writes official cron/output/{job_id}/{timestamp}.md.
 // Timestamp uses UTC compact form YYYYMMDDTHHMMSSZ. Delivery must NOT own this.
 func (s *Store) WriteRunOutput(jobID, body string, at time.Time) (string, error) {
+	if !safeComponent(jobID) {
+		return "", fmt.Errorf("Invalid cron job id for output path: %q", jobID)
+	}
 	if at.IsZero() {
 		at = s.now()
 	}
 	if err := s.EnsureDirs(); err != nil {
 		return "", err
 	}
-	dir := filepath.Join(s.Dir(), "output", jobID)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	root, err := os.OpenRoot(s.Dir())
+	if err != nil {
+		return "", err
+	}
+	defer root.Close()
+	dir := filepath.Join("output", jobID)
+	if err := root.MkdirAll(dir, 0o700); err != nil {
 		return "", err
 	}
 	stamp := at.UTC().Format("20060102T150405Z")
@@ -27,10 +35,10 @@ func (s *Store) WriteRunOutput(jobID, body string, at time.Time) (string, error)
 	if !strings.HasSuffix(text, "\n") {
 		text += "\n"
 	}
-	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+	if err := root.WriteFile(path, []byte(text), 0o600); err != nil {
 		return "", err
 	}
-	return path, nil
+	return filepath.Join(s.Dir(), path), nil
 }
 
 // OutputDir is <cron>/output.

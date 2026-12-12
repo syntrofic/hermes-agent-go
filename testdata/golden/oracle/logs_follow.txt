@@ -1,0 +1,6 @@
+--- ~/.hermes/logs/agent.log [level>=WARNING, session=123, component=tools] (Ctrl+C to stop) ---
+2026-12-01 07:11:04 ERROR tools.file: before id=123
+2026-12-01 07:11:05 WARNING tools.file: new id=123
+ traceback
+
+--- stopped ---

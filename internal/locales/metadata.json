@@ -1,0 +1,249 @@
+{
+  "aliases": {
+    "af-za": "af",
+    "afrikaans": "af",
+    "ar-ae": "ar",
+    "ar-dz": "ar",
+    "ar-eg": "ar",
+    "ar-ma": "ar",
+    "ar-sa": "ar",
+    "arabic": "ar",
+    "brasileiro": "pt",
+    "brazilian": "pt",
+    "chinese": "zh",
+    "de-at": "de",
+    "de-ch": "de",
+    "de-de": "de",
+    "deutsch": "de",
+    "en-gb": "en",
+    "en-us": "en",
+    "english": "en",
+    "es-ar": "es",
+    "es-es": "es",
+    "es-mx": "es",
+    "espanol": "es",
+    "español": "es",
+    "fr-be": "fr",
+    "fr-ca": "fr",
+    "fr-ch": "fr",
+    "fr-fr": "fr",
+    "france": "fr",
+    "français": "fr",
+    "french": "fr",
+    "ga-ie": "ga",
+    "gaeilge": "ga",
+    "german": "de",
+    "hu-hu": "hu",
+    "hungarian": "hu",
+    "irish": "ga",
+    "it-ch": "it",
+    "it-it": "it",
+    "italian": "it",
+    "italiano": "it",
+    "ja-jp": "ja",
+    "japanese": "ja",
+    "jp": "ja",
+    "ko-kr": "ko",
+    "korean": "ko",
+    "magyar": "hu",
+    "mandarin": "zh",
+    "portugues": "pt",
+    "portuguese": "pt",
+    "português": "pt",
+    "pt-br": "pt",
+    "pt-pt": "pt",
+    "ru-ru": "ru",
+    "russian": "ru",
+    "spanish": "es",
+    "tr-tr": "tr",
+    "traditional-chinese": "zh-hant",
+    "traditional_chinese": "zh-hant",
+    "turkish": "tr",
+    "türkçe": "tr",
+    "ua": "uk",
+    "uk-ua": "uk",
+    "ukrainian": "uk",
+    "ukrainisch": "uk",
+    "zh-cn": "zh",
+    "zh-hans": "zh",
+    "zh-hk": "zh-hant",
+    "zh-mo": "zh-hant",
+    "zh-sg": "zh",
+    "zh-tw": "zh-hant",
+    "русский": "ru",
+    "українська": "uk",
+    "العربية": "ar",
+    "한국어": "ko"
+  },
+  "options": [
+    {
+      "endonym": "English",
+      "id": "en",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core"
+      ]
+    },
+    {
+      "endonym": "Afrikaans",
+      "id": "af",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "العربية",
+      "id": "ar",
+      "rtl": true,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Deutsch",
+      "id": "de",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Español",
+      "id": "es",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Français",
+      "id": "fr",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Gaeilge",
+      "id": "ga",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Magyar",
+      "id": "hu",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Italiano",
+      "id": "it",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "日本語",
+      "id": "ja",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "한국어",
+      "id": "ko",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Português",
+      "id": "pt",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Русский",
+      "id": "ru",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Türkçe",
+      "id": "tr",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "Українська",
+      "id": "uk",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "简体中文",
+      "id": "zh",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    },
+    {
+      "endonym": "繁體中文",
+      "id": "zh-hant",
+      "rtl": false,
+      "source": "bundled",
+      "surfaces": [
+        "core",
+        "tui"
+      ]
+    }
+  ]
+}

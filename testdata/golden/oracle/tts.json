@@ -1,0 +1,585 @@
+{
+  "voices": [
+    {
+      "find": {},
+      "provider": "edge",
+      "key": true,
+      "request": {},
+      "status": 200,
+      "body": {},
+      "result": {
+        "error": "find_voices needs tts.provider: elevenlabs",
+        "success": false
+      }
+    },
+    {
+      "find": [],
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {},
+      "status": 200,
+      "body": {},
+      "result": {
+        "error": "find_voices must be an object, e.g. {\"query\": \"orc\"}",
+        "success": false
+      }
+    },
+    {
+      "find": {},
+      "provider": "elevenlabs",
+      "key": false,
+      "request": {},
+      "status": 200,
+      "body": {},
+      "result": {
+        "error": "ELEVENLABS_API_KEY not set. Get one at https://elevenlabs.io/",
+        "success": false
+      }
+    },
+    {
+      "find": {
+        "source": "unknown"
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {},
+      "status": 200,
+      "body": {},
+      "result": {
+        "error": "find_voices.source must be one of library, account",
+        "success": false
+      }
+    },
+    {
+      "find": {
+        "page": "-1"
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {},
+      "status": 200,
+      "body": {},
+      "result": {
+        "error": "Invalid library page '-1': pass next_page from the previous result.",
+        "success": false
+      }
+    },
+    {
+      "find": {
+        "sort": "bad"
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {},
+      "status": 200,
+      "body": {},
+      "result": {
+        "error": "find_voices.sort must be one of usage_character_count_1y, trending, cloned_by_count, created_date",
+        "success": false
+      }
+    },
+    {
+      "find": {},
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {
+        "path": "/v1/shared-voices",
+        "params": {
+          "page_size": "20",
+          "sort": "usage_character_count_1y",
+          "page": "0"
+        }
+      },
+      "status": 200,
+      "body": {
+        "voices": [
+          null,
+          {
+            "name": "Test",
+            "voice_id": "12345678",
+            "labels": {
+              "use case": "story",
+              "age": "old",
+              "accent": "British"
+            },
+            "category": "premade",
+            "description": "   test \n\t audio  ",
+            "rate": 1,
+            "preview_url": "https://example.invalid/demo.mp3"
+          },
+          {
+            "name": "Second",
+            "voice_id": "abcdef99",
+            "labels": 2,
+            "gender": "female",
+            "description": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+            "rate": 1.5
+          }
+        ],
+        "has_more": true,
+        "next_page_token": "token=123/",
+        "total_count": 11
+      },
+      "result": {
+        "success": true,
+        "source": "library",
+        "count": 2,
+        "voices": [
+          {
+            "voice_id": "12345678",
+            "name": "Test",
+            "age": "old",
+            "accent": "British",
+            "use_case": "story",
+            "category": "premade",
+            "description": "test audio",
+            "preview_url": "https://example.invalid/demo.mp3"
+          },
+          {
+            "voice_id": "abcdef99",
+            "name": "Second",
+            "gender": "female",
+            "description": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文…",
+            "credit_rate": 1.5
+          }
+        ],
+        "next_page": "1",
+        "configured_voice_id": "configured9",
+        "total": 11
+      }
+    },
+    {
+      "find": {
+        "query": "  hello ",
+        "gender": "FEMALE",
+        "age": "Old",
+        "language": "EN",
+        "accent": "British",
+        "use_case": "STORY",
+        "sort": "Trending",
+        "page": "002",
+        "page_size": 500
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {
+        "path": "/v1/shared-voices",
+        "params": {
+          "page_size": "100",
+          "gender": "female",
+          "age": "old",
+          "accent": "british",
+          "language": "en",
+          "search": "hello",
+          "sort": "trending",
+          "use_cases": "story",
+          "page": "2"
+        }
+      },
+      "status": 200,
+      "body": {
+        "voices": [
+          null,
+          {
+            "name": "Test",
+            "voice_id": "12345678",
+            "labels": {
+              "use case": "story",
+              "age": "old",
+              "accent": "British"
+            },
+            "category": "premade",
+            "description": "   test \n\t audio  ",
+            "rate": 1,
+            "preview_url": "https://example.invalid/demo.mp3"
+          },
+          {
+            "name": "Second",
+            "voice_id": "abcdef99",
+            "labels": 2,
+            "gender": "female",
+            "description": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+            "rate": 1.5
+          }
+        ],
+        "has_more": true,
+        "next_page_token": "token=123/",
+        "total_count": 11
+      },
+      "result": {
+        "success": true,
+        "source": "library",
+        "count": 2,
+        "voices": [
+          {
+            "voice_id": "12345678",
+            "name": "Test",
+            "age": "old",
+            "accent": "British",
+            "use_case": "story",
+            "category": "premade",
+            "description": "test audio",
+            "preview_url": "https://example.invalid/demo.mp3"
+          },
+          {
+            "voice_id": "abcdef99",
+            "name": "Second",
+            "gender": "female",
+            "description": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文…",
+            "credit_rate": 1.5
+          }
+        ],
+        "next_page": "3",
+        "configured_voice_id": "configured9",
+        "total": 11
+      }
+    },
+    {
+      "find": {
+        "source": "ACCOUNT",
+        "page": "token=123/",
+        "page_size": -1,
+        "query": "张",
+        "sort": "bad"
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {
+        "path": "/v2/voices",
+        "params": {
+          "page_size": "1",
+          "search": "张",
+          "include_total_count": "false",
+          "next_page_token": "token=123/"
+        }
+      },
+      "status": 200,
+      "body": {
+        "voices": [
+          null,
+          {
+            "name": "Test",
+            "voice_id": "12345678",
+            "labels": {
+              "use case": "story",
+              "age": "old",
+              "accent": "British"
+            },
+            "category": "premade",
+            "description": "   test \n\t audio  ",
+            "rate": 1,
+            "preview_url": "https://example.invalid/demo.mp3"
+          },
+          {
+            "name": "Second",
+            "voice_id": "abcdef99",
+            "labels": 2,
+            "gender": "female",
+            "description": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+            "rate": 1.5
+          }
+        ],
+        "has_more": true,
+        "next_page_token": "token=123/",
+        "total_count": 11
+      },
+      "result": {
+        "success": true,
+        "source": "account",
+        "count": 2,
+        "voices": [
+          {
+            "voice_id": "12345678",
+            "name": "Test",
+            "age": "old",
+            "accent": "British",
+            "use_case": "story",
+            "category": "premade",
+            "description": "test audio",
+            "preview_url": "https://example.invalid/demo.mp3"
+          },
+          {
+            "voice_id": "abcdef99",
+            "name": "Second",
+            "gender": "female",
+            "description": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文…",
+            "credit_rate": 1.5
+          }
+        ],
+        "next_page": "token=123/",
+        "configured_voice_id": "configured9"
+      }
+    },
+    {
+      "find": {
+        "source": "account",
+        "page_size": "bad"
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {
+        "path": "/v2/voices",
+        "params": {
+          "page_size": "20",
+          "include_total_count": "false"
+        }
+      },
+      "status": 200,
+      "body": {
+        "voices": []
+      },
+      "result": {
+        "success": true,
+        "source": "account",
+        "count": 0,
+        "voices": [],
+        "next_page": null,
+        "configured_voice_id": "configured9"
+      }
+    },
+    {
+      "find": {
+        "page_size": 0
+      },
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {
+        "path": "/v1/shared-voices",
+        "params": {
+          "page_size": "20",
+          "sort": "usage_character_count_1y",
+          "page": "0"
+        }
+      },
+      "status": 403,
+      "body": "denied",
+      "result": {
+        "error": "ElevenLabs voice search failed (HTTP 403): denied",
+        "success": false
+      }
+    },
+    {
+      "find": {},
+      "provider": "elevenlabs",
+      "key": true,
+      "request": {
+        "path": "/v1/shared-voices",
+        "params": {
+          "page_size": "20",
+          "sort": "usage_character_count_1y",
+          "page": "0"
+        }
+      },
+      "status": 200,
+      "body": "not json",
+      "result": {
+        "error": "ElevenLabs voice search returned a non-JSON body",
+        "success": false
+      }
+    }
+  ],
+  "schema": {
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text to convert to speech. Provider-specific per-request character caps apply automatically (OpenAI 4096, xAI 15000, MiniMax 10000, ElevenLabs 5k-40k depending on model); longer input is split into ordered chunks without silent truncation."
+        },
+        "output_path": {
+          "type": "string",
+          "description": "Optional custom file path to save the audio. Defaults to <HOME>/audio_cache/<timestamp>.mp3"
+        },
+        "speed": {
+          "type": "number",
+          "description": "Playback speed multiplier. 1.0 = normal, 0.5 = very slow (language learning), 2.0 = fast. Overrides the speed configured in config.yaml.",
+          "minimum": 0.25,
+          "maximum": 4.0
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Optional voice-design guidance: tone, emotion, pacing, accent, whispering, impressions (e.g. 'Speak in a cheerful, excited whisper'). Forwarded to the OpenAI backend (gpt-4o-mini-tts and OpenAI-compatible voice-design servers). Silently ignored by backends that don't support it."
+        },
+        "voice_id": {
+          "type": "string",
+          "description": "ElevenLabs voice for this audio (a voice_id from find_voices). Omit to use the user's configured voice."
+        },
+        "find_voices": {
+          "type": "object",
+          "description": "Search voices instead of speaking (text is then not needed). Returns a page of voices with voice_id, labels, description and preview_url; pass next_page back as page. source 'library' (default) = the public Voice Library, thousands of community voices, most-used first, usable directly by voice_id; 'account' = the user's own voices. The library search matches words in names and descriptions literally: when a role word ('dwarf', 'blacksmith') finds nothing, describe the sound instead ('gravelly old', 'deep growl') with gender/age and use_case 'characters_animation'. You can't hear voices: choose from labels and description, and give the user preview_url links when the pick matters.",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Free-text search, e.g. 'orc' or 'gravelly old'."
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "library",
+                "account"
+              ]
+            },
+            "gender": {
+              "type": "string",
+              "description": "e.g. male, female, neutral."
+            },
+            "age": {
+              "type": "string",
+              "description": "e.g. young, middle_aged, old."
+            },
+            "accent": {
+              "type": "string",
+              "description": "e.g. british, american, scottish."
+            },
+            "language": {
+              "type": "string",
+              "description": "ISO 639-1 code, e.g. en."
+            },
+            "use_case": {
+              "type": "string",
+              "description": "Library only, e.g. characters_animation, narrative_story, conversational."
+            },
+            "sort": {
+              "type": "string",
+              "enum": [
+                "usage_character_count_1y",
+                "trending",
+                "cloned_by_count",
+                "created_date"
+              ],
+              "description": "Library only; default usage_character_count_1y (most used)."
+            },
+            "page": {
+              "type": "string",
+              "description": "next_page from the previous result."
+            },
+            "page_size": {
+              "type": "integer",
+              "description": "1-100, default 20."
+            }
+          }
+        }
+      },
+      "required": []
+    },
+    "description": "Convert text to speech audio. Returns a MEDIA: path that the platform delivers as native audio. Compatible providers render as a voice bubble on Telegram; otherwise audio is sent as a regular attachment. In CLI mode, saves to ~/voice-memos/. The provider is user-configured (ElevenLabs); pick a voice per call with voice_id, found with find_voices (one character per voice, e.g. for game NPCs)."
+  },
+  "split": [
+    {
+      "text": "",
+      "size": 8,
+      "chunks": []
+    },
+    {
+      "text": "one two. Three and four",
+      "size": 10,
+      "chunks": [
+        "one two.",
+        "Three and",
+        "four"
+      ]
+    },
+    {
+      "text": "abcdeff 1 2",
+      "size": 3,
+      "chunks": [
+        "abc",
+        "def",
+        "f",
+        "1 2"
+      ]
+    },
+    {
+      "text": "hello 世界!",
+      "size": 6,
+      "chunks": [
+        "hello",
+        "世界!"
+      ]
+    },
+    {
+      "text": "wow!!! test:   etc, what?  yes",
+      "size": 10,
+      "chunks": [
+        "wow!!!",
+        "test: etc,",
+        "what? yes"
+      ]
+    },
+    {
+      "text": "你好𐀀abcde!",
+      "size": 2,
+      "chunks": [
+        "你好",
+        "𐀀a",
+        "bc",
+        "de",
+        "!"
+      ]
+    },
+    {
+      "text": "  split \t with \n spaces  ",
+      "size": 16,
+      "chunks": [
+        "split with",
+        "spaces"
+      ]
+    },
+    {
+      "text": "a,b;c 1 2: 3!?1234",
+      "size": 5,
+      "chunks": [
+        "a,b;c",
+        "1 2:",
+        "3!?12",
+        "34"
+      ]
+    }
+  ],
+  "cleaned": [
+    {
+      "text": "Hello world",
+      "output": "Hello world"
+    },
+    {
+      "text": "abc <think>secret</think> answer",
+      "output": "abc answer"
+    },
+    {
+      "text": "### **Title**\n- item 1\n- item 2",
+      "output": "Title, item 1. item 2."
+    },
+    {
+      "text": "see [the docs](https://example.invalid/docs) now",
+      "output": "see the docs now"
+    },
+    {
+      "text": "Hello, 👋 world!",
+      "output": "Hello, world!"
+    },
+    {
+      "text": "Try `abc` and ~~old~~",
+      "output": "Try abc and old"
+    },
+    {
+      "text": "A\n\nparagraph\nwithout punctuation",
+      "output": "A. paragraph. without punctuation."
+    },
+    {
+      "text": "Visit https://example.invalid/demo/123 today",
+      "output": "Visit today"
+    },
+    {
+      "text": "3 kg and 50%",
+      "output": "3 kg and 50 percent"
+    },
+    {
+      "text": "Example:\n```go\ncode\n```\nafter",
+      "output": "Example. after."
+    },
+    {
+      "text": "![image](path.png) text",
+      "output": "image text"
+    }
+  ]
+}

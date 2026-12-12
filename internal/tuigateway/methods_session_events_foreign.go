@@ -39,6 +39,45 @@ var controlValidActions = map[string]struct{}{
 	"heartbeat.pause": {}, "heartbeat.resume": {}, "heartbeat.clear": {},
 }
 
+
+func emptySessionControl() map[string]any {
+	return map[string]any{
+		"goal": nil, "loop": nil, "heartbeat": nil, "revision": "", "updated_at": 0,
+	}
+}
+
+func controlDispatchOutput(action string) (string, string) {
+	switch action {
+	case "goal.pause":
+		return "No goal set.", ""
+	case "goal.resume":
+		return "No goal to resume.", ""
+	case "goal.clear":
+		return "No active goal.", ""
+	case "goal.unwait":
+		return "No wait barrier set.", ""
+	case "loop.pause":
+		return "No loop set.", ""
+	case "loop.resume":
+		return "No loop to resume.", ""
+	case "loop.stop":
+		return "No active loop.", ""
+	case "heartbeat.pause", "heartbeat.clear":
+		return "No heartbeat set.", ""
+	case "heartbeat.resume":
+		return "No heartbeat to resume.", ""
+	case "subgoal.add":
+		return "", "/goal add: no active goal"
+	case "subgoal.clear":
+		return "", "/goal remove all: no active goal"
+	case "subgoal.remove":
+		return "", "/goal remove: no active goal"
+	default:
+		return "ok", ""
+	}
+}
+
+
 func init() {
 	Register("session.events.since", func(c Conn, rid any, params map[string]any) any {
 		if _, ok := params["last_seen"]; ok {
@@ -111,7 +150,11 @@ func init() {
 	})
 
 	Register("session.control.read", func(c Conn, rid any, params map[string]any) any {
-		return Err(rid, 4001, "session not found")
+		sid := strings.TrimSpace(strOrEmpty(params["session_id"]))
+		if findLive(sid) == nil {
+			return Err(rid, 4001, "session not found")
+		}
+		return OK(rid, map[string]any{"control": emptySessionControl()})
 	})
 
 	Register("session.control", func(c Conn, rid any, params map[string]any) any {
@@ -141,7 +184,20 @@ func init() {
 				return Err(rid, 4004, "subgoal text is required")
 			}
 		}
-		return Err(rid, 4001, "session not found")
+		sid := strings.TrimSpace(strOrEmpty(params["session_id"]))
+		if findLive(sid) == nil {
+			return Err(rid, 4001, "session not found")
+		}
+		if out, errMsg := controlDispatchOutput(action); errMsg != "" {
+			return Err(rid, 4004, errMsg)
+		} else {
+			return OK(rid, map[string]any{
+				"control": emptySessionControl(),
+				"dispatch": map[string]any{
+					"type": "exec", "output": out, "notice": nil, "message": nil, "display": nil,
+				},
+			})
+		}
 	})
 }
 

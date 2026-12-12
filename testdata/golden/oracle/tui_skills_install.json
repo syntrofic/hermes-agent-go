@@ -1,0 +1,174 @@
+[
+ {
+  "name": "optional-skill-install",
+  "files": {
+   "optional/example/sunrise/SKILL.md": "---\nname: sunrise\ndescription: morning reading\nmetadata:\n  hermes:\n    tags: [dawn, time]\n---\n# Sunrise\n",
+   "optional/example/sunrise/refs/display.txt": "Sunrise!\n",
+   "profiles/work/config.yaml": "{}\n"
+  },
+  "sql": {},
+  "setup": [],
+  "env": {
+   "HTTPS_PROXY": "http://127.0.0.1:1",
+   "HTTP_PROXY": "http://127.0.0.1:1",
+   "ALL_PROXY": "http://127.0.0.1:1",
+   "HERMES_BUNDLED_SKILLS": "<TMP>/u/.hermes/bundled",
+   "HERMES_OPTIONAL_SKILLS": "<TMP>/u/.hermes/optional"
+  },
+  "scrub": [],
+  "scrub_map": [],
+  "events": false,
+  "watch": [
+   "profiles/work/skills/example/sunrise/SKILL.md",
+   "profiles/work/skills/example/sunrise/refs/display.txt"
+  ],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "inspect",
+      "query": "official/example/sunrise",
+      "profile": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "info": {
+       "name": "sunrise",
+       "description": "morning reading",
+       "source": "official",
+       "identifier": "official/example/sunrise",
+       "tags": [
+        "dawn",
+        "time"
+       ],
+       "skill_md_preview": "---\nname: sunrise\ndescription: morning reading\nmetadata:\n  hermes:\n    tags: [dawn, time]\n---\n# Sunrise\n"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "install",
+      "query": "official/example/sunrise",
+      "profile": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "installed": true,
+      "name": "official/example/sunrise"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "install",
+      "query": "official/example/sunrise",
+      "profile": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": 5031,
+      "message": "Use --force to reinstall.",
+      "data": {
+       "installed": false,
+       "name": "official/example/sunrise",
+       "log": "[bold]Fetching:[/] official/example/sunrise\n[yellow]Warning:[/] 'sunrise' is already installed at example/sunrise\nUse --force to reinstall."
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "list",
+      "query": "",
+      "profile": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "skills": {
+       "example": [
+        "sunrise"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "search",
+      "query": "sunrise",
+      "profile": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": 5024,
+      "message": "'SkillMeta' object has no attribute 'describe'"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "skills.manage",
+     "params": {
+      "action": "browse",
+      "query": "",
+      "profile": "work"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "items": [
+       {
+        "name": "sunrise",
+        "description": "morning reading",
+        "source": "official",
+        "trust": "builtin",
+        "identifier": "official/example/sunrise"
+       }
+      ],
+      "page": 1,
+      "total_pages": 1,
+      "total": 1
+     }
+    }
+   }
+  ],
+  "files_after": {
+   "profiles/work/skills/example/sunrise/SKILL.md": {
+    "text": "---\nname: sunrise\ndescription: morning reading\nmetadata:\n  hermes:\n    tags: [dawn, time]\n---\n# Sunrise\n",
+    "mode": "0o644"
+   },
+   "profiles/work/skills/example/sunrise/refs/display.txt": {
+    "text": "Sunrise!\n",
+    "mode": "0o644"
+   }
+  }
+ }
+]

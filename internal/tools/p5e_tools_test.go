@@ -224,19 +224,21 @@ func TestSkillManageAtomicBatchAndDeleteSole(t *testing.T) {
 	}
 }
 
-func TestSkillManagePluginNameUnimplemented(t *testing.T) {
+func TestSkillManagePluginNameRejected(t *testing.T) {
 	env := p5env(t)
 	got := SkillManage(map[string]any{
 		"action": "create", "name": "demo:skill",
 		"content": validSkillMD("demo-skill", "Use when testing.", "Body."),
 	}, env)
-	if !strings.Contains(asMap(t, got)["error"].(string), "Plugin-qualified skill names") {
-		t.Fatalf("plugin typography: %s", got)
+	err, _ := asMap(t, got)["error"].(string)
+	if !strings.Contains(err, "Invalid skill name") {
+		t.Fatalf("colon name should fail validateSkillName: %s", got)
 	}
 }
 
 func TestWebSearchOfficialErrorsAndMock(t *testing.T) {
 	env := p5env(t)
+	clearWebTestCredentials(t, env)
 	got := WebSearch(map[string]any{}, env)
 	if asMap(t, got)["error"] != webSearchEmptyQuery || asMap(t, got)["success"] != false {
 		t.Fatalf("empty typography: %s", got)
@@ -286,6 +288,7 @@ func TestWebSearchOfficialErrorsAndMock(t *testing.T) {
 
 func TestWebExtractURLPolicyAndMock(t *testing.T) {
 	env := p5env(t)
+	clearWebTestCredentials(t, env)
 	t.Cleanup(func() { webExtractHook = nil })
 	called := false
 	webExtractHook = func(urls []string, charLimit int) []map[string]any {

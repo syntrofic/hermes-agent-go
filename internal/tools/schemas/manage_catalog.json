@@ -1,0 +1,61 @@
+{
+  "name": "manage_catalog",
+  "description": "Find and install Hermes catalog plugins and hub skills for the user. 'search' lists matches (id, kind, display, tier, platforms, installed) and changes nothing. 'install' shows the user one approval card with a row per item and blocks until every row is installed, skipped or failed, or the card is closed; the host installs each approved row into this chat's profile at the catalog's reviewed version, and turns on a catalog plugin that is installed but not enabled. Pass only catalog ids exactly as 'search' returns them; the host decides the source, version, profile and settings, and the user can change them on the card. Offer an install only for something the user asked for or agreed to.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "search",
+          "install"
+        ]
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "plugin",
+          "skill"
+        ],
+        "description": "search only: limit results to plugins or skills."
+      },
+      "query": {
+        "type": "string",
+        "description": "search only: words to match; empty lists plugins."
+      },
+      "items": {
+        "type": "array",
+        "description": "install only: the catalog items to offer, one card row each.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "plugin",
+                "skill"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "description": "Catalog id as 'search' returns it."
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "reason": {
+        "type": "string",
+        "description": "install only: one line on why these are offered."
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  }
+}

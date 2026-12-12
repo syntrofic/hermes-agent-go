@@ -18,6 +18,7 @@ import (
 
 // Message is one chat message (system / user / assistant / tool).
 type Message struct {
+	Images     []Image    `json:"-"`
 	Role       string     `json:"role"`
 	Content    string     `json:"content"`
 	Name       string     `json:"name,omitempty"`
@@ -44,6 +45,10 @@ type Result struct {
 	Content      string
 	ToolCalls    []ToolCall
 	FinishReason string
+	// Some providers place schema-constrained JSON in a separate field.
+	// Keep these out of the serialized conversation and ordinary output.
+	ReasoningContent string `json:"-"`
+	Reasoning        string `json:"-"`
 }
 
 // StreamOptions is the official stream_options object.
@@ -56,6 +61,9 @@ type Request struct {
 	Messages        []Message          `json:"messages"`
 	Model           string             `json:"model"`
 	ReasoningEffort string             `json:"reasoning_effort,omitempty"`
+	Temperature     *float64           `json:"temperature,omitempty"`
+	MaxTokens       *int               `json:"max_tokens,omitempty"`
+	ResponseFormat  json.RawMessage    `json:"response_format,omitempty"`
 	Stream          bool               `json:"stream"`
 	StreamOptions   *StreamOptions     `json:"stream_options,omitempty"`
 	Tools           []tools.OpenAITool `json:"tools,omitempty"`
@@ -95,6 +103,7 @@ func Endpoint(baseURL string) string {
 // Client posts chat completion requests. API keys are sent as Bearer tokens
 // and are never logged.
 type Client struct {
+	OnDelta func(string) // invoked synchronously for each received text fragment
 	HTTP    *http.Client
 	BaseURL string
 	APIKey  string
@@ -143,7 +152,7 @@ func (c *Client) Complete(ctx context.Context, req Request) (Result, error) {
 		return zero, fmt.Errorf("chat completions: HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 	if req.Stream {
-		return readSSE(resp.Body)
+		return streamSSE(resp.Body, c.OnDelta)
 	}
 	return readJSON(resp.Body)
 }
@@ -153,8 +162,10 @@ func readJSON(r io.Reader) (Result, error) {
 		Choices []struct {
 			FinishReason string `json:"finish_reason"`
 			Message      struct {
-				Content   string     `json:"content"`
-				ToolCalls []ToolCall `json:"tool_calls"`
+				Content          string          `json:"content"`
+				ToolCalls        []ToolCall      `json:"tool_calls"`
+				ReasoningContent json.RawMessage `json:"reasoning_content"`
+				Reasoning        json.RawMessage `json:"reasoning"`
 			} `json:"message"`
 		} `json:"choices"`
 	}
@@ -165,7 +176,12 @@ func readJSON(r io.Reader) (Result, error) {
 		return Result{}, fmt.Errorf("chat completions: empty choices")
 	}
 	ch := env.Choices[0]
-	return Result{Content: ch.Message.Content, ToolCalls: ch.Message.ToolCalls, FinishReason: ch.FinishReason}, nil
+	result := Result{Content: ch.Message.Content, ToolCalls: ch.Message.ToolCalls, FinishReason: ch.FinishReason}
+	if result.Content == "" {
+		_ = json.Unmarshal(ch.Message.ReasoningContent, &result.ReasoningContent)
+		_ = json.Unmarshal(ch.Message.Reasoning, &result.Reasoning)
+	}
+	return result, nil
 }
 
 type sseDelta struct {
@@ -181,7 +197,8 @@ type sseDelta struct {
 	} `json:"tool_calls"`
 }
 
-func readSSE(r io.Reader) (Result, error) {
+func readSSE(r io.Reader) (Result, error) { return streamSSE(r, nil) }
+func streamSSE(r io.Reader, onDelta func(string)) (Result, error) {
 	sc := bufio.NewScanner(r)
 	buf := make([]byte, 0, 64*1024)
 	sc.Buffer(buf, 8*1024*1024)
@@ -214,8 +231,14 @@ func readSSE(r io.Reader) (Result, error) {
 		}
 		if ch.Delta.Content != "" {
 			text.WriteString(ch.Delta.Content)
+			if onDelta != nil {
+				onDelta(ch.Delta.Content)
+			}
 		} else if ch.Message.Content != "" && text.Len() == 0 {
 			text.WriteString(ch.Message.Content)
+			if onDelta != nil {
+				onDelta(ch.Message.Content)
+			}
 		}
 		acc.feed(ch.Delta.ToolCalls)
 		if len(ch.Message.ToolCalls) > 0 && acc.empty() {

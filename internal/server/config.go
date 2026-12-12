@@ -14,14 +14,16 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// Official token-gated GET /api/config typography (web_routers.config_env.get_config).
-// Not in PUBLIC_API_PATHS. POST/PUT stay unimplemented so a serve cannot write
-// config or trigger a model. Official GET does not apply redact_config_value
+// Token-gated GET and PUT /api/config. GET does not apply redact_config_value
 // (a dashboard PUT round-trip sends this body back); tests must use TESTONLY
 // fixtures and must not print credential-shaped values.
 
 func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	if !s.requireToken(w, r) {
+		return
+	}
+	if r.Method == http.MethodPut {
+		s.updateDashboardConfig(w, r, false)
 		return
 	}
 	if r.Method != http.MethodGet {
@@ -39,6 +41,10 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path := filepath.Join(scope.Home, "config.yaml")
+	if !dashboardFileAllowed(path) {
+		configWriteFailure(w)
+		return
+	}
 	var raw *pyval.Map
 	if includeDefaults {
 		cfg, err := config.Load(path)

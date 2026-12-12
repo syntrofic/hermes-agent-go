@@ -1,0 +1,175 @@
+{
+  "cases": [
+    {
+      "name": "specify_validation_and_unavailable",
+      "copy": {
+        "_schema.sql": "internal/kanban/schema.sql"
+      },
+      "files": {
+        "config.yaml": "model:\n  default: TESTONLY\n"
+      },
+      "setup": [
+        "python3 - <<'PY'\nimport sqlite3, pathlib, os\nschema = pathlib.Path('_schema.sql').read_text()\nhh = pathlib.Path(os.environ['HERMES_HOME'])\nc = sqlite3.connect(hh / 'kanban.db')\nc.executescript(schema)\ntry:\n    c.execute('ALTER TABLE tasks ADD COLUMN completion_contract TEXT')\nexcept Exception:\n    pass\nnow = 1700000000\nrows = [\n ('t_spec1', 'Rough idea', None, None, 'triage', 0, 'user', now, 'scratch', None, None, 'local-only'),\n ('t_ready1', 'Already ready', None, None, 'ready', 0, 'user', now, 'scratch', None, None, 'local-only'),\n]\nfor r in rows:\n    c.execute(\n        'INSERT INTO tasks (id,title,body,assignee,status,priority,created_by,created_at,'\n        'workspace_kind,workspace_path,claim_lock,completion_contract) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', r)\nc.commit(); c.close()\nPY"
+      ],
+      "stderr": true,
+      "watch": [],
+      "steps": [
+        {
+          "argv": [
+            "kanban",
+            "specify"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "t_spec1",
+            "--all"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "t_missing"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "t_ready1"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "--all"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "--json",
+            "t_spec1"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "t_spec1"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        },
+        {
+          "argv": [
+            "kanban",
+            "specify",
+            "--all",
+            "--tenant",
+            "none"
+          ],
+          "env": {
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "NOUS_API_KEY": "",
+            "DEEPSEEK_API_KEY": "",
+            "GEMINI_API_KEY": "",
+            "GOOGLE_API_KEY": "",
+            "AZURE_API_KEY": "",
+            "HERMES_API_KEY": "",
+            "XAI_API_KEY": ""
+          }
+        }
+      ]
+    }
+  ]
+}

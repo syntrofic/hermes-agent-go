@@ -1,0 +1,585 @@
+[
+ {
+  "name": "send_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "send"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: --to PLATFORM[:channel[:thread]] is required\nExamples:\n  hermes send --to telegram \"hello\"\n  hermes send --to discord:#ops --file report.md\n  hermes send --list      # list available targets\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "discord"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: no message provided. Pass text as a positional argument, use --file PATH, or pipe data via stdin.\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "slack",
+     "--mention",
+     "123",
+     "hi"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: --mention is only supported for WhatsApp targets.\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "whatsapp",
+     "--mention",
+     "invalid-mention",
+     "hi"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: invalid --mention value(s): invalid-mention. Use a phone number or participant JID.\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "telegram",
+     "--file",
+     "missing.md"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: cannot read missing.md: [Errno 2] No such file or directory: 'missing.md'\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No messaging platforms configured or no channels discovered yet.\nSet one up with `hermes gateway setup`, or run the gateway once so\nchannel discovery can populate <HOME>/.hermes/channel_directory.json.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"platforms\": {}\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "telegram"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: no targets found for platform 'telegram'. Configured: (none)\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "invalid",
+     "hi"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: Unknown or unregistered plugin platform: invalid\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "invalid",
+     "hi",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Unknown or unregistered plugin platform: invalid\"\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "telegram",
+     "hi"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: Platform 'telegram' is not configured. Looked in: <HOME>/.hermes/.env (missing), <HOME>/.hermes/config.yaml (missing), environment (TELEGRAM_BOT_TOKEN unset), external secret sources (none configured).\n"
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "discord",
+     "hi",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Platform 'discord' is not configured. Looked in: <HOME>/.hermes/.env (missing), <HOME>/.hermes/config.yaml (missing), environment (DISCORD_BOT_TOKEN unset), external secret sources (none configured).\"\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "slack",
+     "hi",
+     "--quiet"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "telegram:missing",
+     "hi"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: Could not resolve 'missing' on telegram. Run `hermes send --list` to see available targets.\n"
+   }
+  ]
+ },
+ {
+  "name": "send_directory",
+  "files": {
+   "channel_directory.json": "{\"platforms\": {\"telegram\": [{\"id\": \"321\", \"name\": \"Test\", \"type\": \"group\"}], \"discord\": [{\"id\": \"891\", \"name\": \"bots\", \"guild\": \"Remote\"}, {\"id\": \"892\", \"name\": \"dm\"}], \"slack\": []}}",
+   "channel_aliases.json": "{\"telegram\": {\"321\": \"Group\", \"345\": \"Home\"}}"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "send",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Available messaging targets:\n\nDiscord (Remote):\n  discord:#bots\nDiscord (DMs):\n  discord:dm\n\nSlack:\n  (no channels discovered yet — send directly with slack:<chat_id>, or bare 'slack' for the home channel)\n\nTelegram:\n  telegram:Group (group)\n  telegram:Home (dm)\n\nUse these as the \"target\" parameter when sending.\nBare platform name (e.g. \"telegram\") sends to home channel.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "telegram"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "telegram:\n  telegram:Group  [321]\n  telegram:Home  [345]\n\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "DISCORD"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "discord:\n  discord:bots  [891]\n  discord:dm  [892]\n\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "slack"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "slack:\n  (no channels discovered yet)\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"platforms\": {\n    \"telegram\": [\n      {\n        \"id\": \"321\",\n        \"name\": \"Group\",\n        \"type\": \"group\"\n      },\n      {\n        \"id\": \"345\",\n        \"name\": \"Home\",\n        \"thread_id\": null,\n        \"type\": \"dm\"\n      }\n    ],\n    \"discord\": [\n      {\n        \"id\": \"891\",\n        \"name\": \"bots\",\n        \"guild\": \"Remote\"\n      },\n      {\n        \"id\": \"892\",\n        \"name\": \"dm\"\n      }\n    ],\n    \"slack\": []\n  }\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list",
+     "sms"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "hermes send: no targets found for platform 'sms'. Configured: discord, slack, telegram\n"
+   }
+  ]
+ },
+ {
+  "name": "send_no_home",
+  "files": {
+   ".env": "TELEGRAM_BOT_TOKEN=TESTONLY_token\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "send",
+     "--list",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"platforms\": {\n    \"telegram\": []\n  }\n}\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--list"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Available messaging targets:\n\nTelegram:\n  (no channels discovered yet — send directly with telegram:<chat_id>, or bare 'telegram' for the home channel)\n\nUse these as the \"target\" parameter when sending.\nBare platform name (e.g. \"telegram\") sends to home channel.\n",
+    "files": {},
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "send",
+     "--to",
+     "telegram",
+     "hi",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"No home channel set for telegram to determine where to send the message. Either specify a channel directly with 'telegram:CHANNEL_NAME', or set a home channel via: hermes config set TELEGRAM_HOME_CHANNEL <channel_id>\"\n}\n",
+    "files": {},
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "whatsapp_nontty",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "whatsapp"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "Error: 'hermes whatsapp' requires an interactive terminal.\nIt cannot be run through a pipe or non-interactive subprocess.\nRun it directly in your terminal instead.\n"
+   },
+   {
+    "argv": [
+     "whatsapp",
+     "--passkey-browser",
+     "/invalid"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "Error: 'hermes whatsapp' requires an interactive terminal.\nIt cannot be run through a pipe or non-interactive subprocess.\nRun it directly in your terminal instead.\n"
+   },
+   {
+    "argv": [
+     "whatsapp-cloud"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "",
+    "files": {},
+    "stderr": "Error: 'hermes whatsapp-cloud' requires an interactive terminal.\nIt cannot be run through a pipe or non-interactive subprocess.\nRun it directly in your terminal instead.\n"
+   }
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "key": "jlUs5r7_iIPQVpKA8S_ywpHWrI_0fvOkGrgcPSjidCM=",
+  "encrypted": "gAAAAABrHRMSyoOteJhfElLFyT9DThPTiPSu-D-L8TAbhaJ7IGCq6hs_-kKXldZYCmq7O8kRb1ihrvRAxFAnmjOuQqX0rmc2Q8xPS094Mim108zUeig1ZBPanpNc0YRJUSHQdoNX_45EEyQz4d-c2F7cWZJsn4rjXauuS2-MaR-wYbJdg5jqHnAynVtx4y8t-NitpBY5fLhShz8CA_LRdE3tPoXTeTRnG-Gftu3-SZVRpv9HKtatNJfKOsPgOiYrQrdTL9sP1kaTo_kD6LIscEeQLRF7cZYHNBZM7E6Y86kbN1pmXg33ZlBIZCyvDFJ9LA6LVNIsrFFbV7TwsPPIRwj54nQ-xgKd5gM8ZnMBh2uQB5_K7_x2YUObWAh4AlG-rHVmXNe47wZvC45ESO1f99Yghk4AFxbMUE8ycsCix-xOWhTep39h1OT_UTss3aJRhZqV6XiRqmaJHol8GufTNh-iZaciQ7GKXspKpZj-N6Iq8gl-q1VOGec=",
+  "metadata": {
+    "id": "vault_d5669fb1b240",
+    "kind": "login",
+    "label": "Example",
+    "origin": "https://example.invalid",
+    "created_at": "2026-12-12T09:25:37.118595+00:00",
+    "identifier": "test@example.invalid",
+    "identifier_type": "email",
+    "has_otp": true
+  }
+}

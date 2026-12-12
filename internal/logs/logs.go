@@ -3,8 +3,11 @@ package logs
 
 import (
 	"bufio"
+	"bytes"
+	"context"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -91,8 +94,10 @@ type Result struct {
 	Code   int
 }
 
-// Run writes the official logs listing or tail (follow is signalled by Follow=true and no body loop here).
-func Run(opts Options) Result {
+// Run returns the listing or initial tail. Follow also streams new records.
+func Run(opts Options) Result { return prepare(opts, nil) }
+
+func prepare(opts Options, live *lineFilter) Result {
 	name := opts.Name
 	if name == "" {
 		name = "agent"
@@ -107,8 +112,18 @@ func Run(opts Options) Result {
 			Code:   1,
 		}
 	}
-	if opts.NumLines <= 0 {
-		opts.NumLines = 50
+	st, err := os.Stat(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return Result{Stdout: fmt.Sprintf("Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path), Code: 1}
+		}
+		if os.IsPermission(err) {
+			return Result{Stdout: fmt.Sprintf("Permission denied: %s\n", path), Code: 1}
+		}
+		return Result{Stdout: fmt.Sprintf("Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path), Code: 1}
+	}
+	if st.IsDir() {
+		return Result{Stdout: fmt.Sprintf("Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path), Code: 1}
 	}
 
 	var sinceAt *time.Time
@@ -140,20 +155,9 @@ func Run(opts Options) Result {
 		prefixes = p
 	}
 
-	st, err := os.Stat(path)
-	if err != nil {
-		if os.IsNotExist(err) {
-			return Result{Stdout: fmt.Sprintf("Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path), Code: 1}
-		}
-		if os.IsPermission(err) {
-			return Result{Stdout: fmt.Sprintf("Permission denied: %s\n", path), Code: 1}
-		}
-		return Result{Stdout: fmt.Sprintf("Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path), Code: 1}
+	if live != nil {
+		*live = lineFilter{minLevel: minLevel, session: opts.Session, since: sinceAt, prefixes: prefixes}
 	}
-	if st.IsDir() {
-		return Result{Stdout: fmt.Sprintf("Log file not found: %s\n(Logs are created when Hermes runs — try 'hermes chat' first)\n", path), Code: 1}
-	}
-
 	hasFilters := minLevel != "" || opts.Session != "" || sinceAt != nil || prefixes != nil
 	lines, err := readTail(path, opts.NumLines, hasFilters, minLevel, opts.Session, sinceAt, prefixes)
 	if err != nil {
@@ -192,10 +196,65 @@ func Run(opts Options) Result {
 	return Result{Stdout: b.String(), Code: 0}
 }
 
-// FollowPath is the file to watch after a successful Run with Follow set.
-func FollowPath(name string) (string, bool) {
-	_, path, ok := FilePath(name)
-	return path, ok
+// Follow starts a fresh continuation filter after the initial tail, as
+// hermes_cli.logs._follow_log does. A cancellation represents Ctrl+C.
+func Follow(ctx context.Context, out io.Writer, opts Options) int {
+	opts.Follow = true
+	if opts.Name == "" {
+		opts.Name = "agent"
+	}
+	var live lineFilter
+	res := prepare(opts, &live)
+	if res.Code != 0 || opts.Name == "list" {
+		fmt.Fprint(out, res.Stdout)
+		return res.Code
+	}
+	_, path, _ := FilePath(opts.Name)
+	f, err := os.Open(path)
+	if err != nil {
+		fmt.Fprintln(out, err)
+		return 1
+	}
+	defer f.Close()
+	if _, err = f.Seek(0, io.SeekEnd); err != nil {
+		fmt.Fprintln(out, err)
+		return 1
+	}
+	if _, err = io.WriteString(out, res.Stdout); err != nil {
+		return 1
+	}
+	r := bufio.NewReader(f)
+	for ctx.Err() == nil {
+		line, err := r.ReadString('\n')
+		if len(line) > 0 {
+			for _, part := range splitKeep(normalizeText(line)) {
+				if live.keep(part) {
+					if _, e := io.WriteString(out, part); e != nil {
+						return 1
+					}
+				}
+			}
+		}
+		if err == nil {
+			continue
+		}
+		if err != io.EOF {
+			fmt.Fprintln(out, err)
+			return 1
+		}
+		select {
+		case <-ctx.Done():
+		case <-time.After(300 * time.Millisecond):
+		}
+	}
+	fmt.Fprint(out, "\n--- stopped ---\n")
+	return 0
+}
+
+// Text-mode log reads use UTF-8 replacement and universal newlines.
+func normalizeText(s string) string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	return strings.ReplaceAll(string([]rune(s)), "\r", "\n")
 }
 
 func parseSince(s string, now time.Time) (time.Time, error) {
@@ -312,9 +371,11 @@ func readTail(path string, n int, hasFilters bool, minLevel, session string, sin
 		all, err := readLastN(path, n)
 		return all, err
 	}
-	over := n * 20
-	if over < 2000 {
-		over = 2000
+	over := 2000
+	if n > math.MaxInt/20 {
+		over = math.MaxInt
+	} else if n > 100 {
+		over = n * 20
 	}
 	raw, err := readLastN(path, over)
 	if err != nil {
@@ -327,10 +388,7 @@ func readTail(path string, n int, hasFilters bool, minLevel, session string, sin
 			out = append(out, l)
 		}
 	}
-	if len(out) > n {
-		out = out[len(out)-n:]
-	}
-	return out, nil
+	return last(out, n), nil
 }
 
 func readAllLines(path string) ([]string, error) {
@@ -348,7 +406,7 @@ func readAllLines(path string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	return splitKeep(string(data)), nil
+	return splitKeep(normalizeText(string(data))), nil
 }
 
 func readLastN(path string, n int) ([]string, error) {
@@ -359,15 +417,58 @@ func readLastN(path string, n int) ([]string, error) {
 	if st.Size() == 0 {
 		return nil, nil
 	}
-	// Official: files over 1MiB use a from-end chunk reader; tests use small files.
+	if st.Size() > 1<<20 {
+		if lines, err := readChunks(path, st.Size(), n); err == nil {
+			return last(lines, n), nil
+		}
+	}
 	all, err := readAllLines(path)
+	return last(all, n), err
+}
+
+// Python's lines[-n:] also accepts zero (all) and negative values.
+func last(lines []string, n int) []string {
+	if n < 0 {
+		return lines[-max(n, -len(lines)):]
+	}
+	if n > 0 && len(lines) > n {
+		return lines[len(lines)-n:]
+	}
+	return lines
+}
+
+// Read the end in growing blocks, retaining a partial record across blocks.
+// The large-file path strips blank lines and adds a final newline upstream.
+func readChunks(path string, pos int64, n int) ([]string, error) {
+	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
 	}
-	if len(all) > n {
-		return all[len(all)-n:], nil
+	defer f.Close()
+	var chunks [][]byte
+	count := 0
+	for size := int64(8192); pos > 0 && count-1 <= n; size = min(2*size, 65536) {
+		buf := make([]byte, min(size, pos))
+		pos -= int64(len(buf))
+		if _, err = f.ReadAt(buf, pos); err != nil {
+			return nil, err
+		}
+		if len(chunks) == 0 {
+			count = 1
+		}
+		count += bytes.Count(buf, []byte{'\n'})
+		chunks = append(chunks, buf)
 	}
-	return all, nil
+	for lo, hi := 0, len(chunks)-1; lo < hi; lo, hi = lo+1, hi-1 {
+		chunks[lo], chunks[hi] = chunks[hi], chunks[lo]
+	}
+	var lines []string
+	for _, line := range bytes.Split(bytes.Join(chunks, nil), []byte{'\n'}) {
+		if len(bytes.Trim(line, " \t\r\v\f")) != 0 {
+			lines = append(lines, string([]rune(string(line)))+"\n")
+		}
+	}
+	return lines, nil
 }
 
 func splitKeep(s string) []string {

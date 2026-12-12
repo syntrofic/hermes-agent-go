@@ -57,28 +57,29 @@ func TestNonLoopbackServeRequiresAuthProvider(t *testing.T) {
 	}
 }
 
-func TestDashboardStartStaysUnimplemented(t *testing.T) {
+func TestDashboardReportsMissingBundle(t *testing.T) {
 	p9aHome(t)
+	t.Setenv("HERMES_WEB_DIST", t.TempDir())
 	for _, args := range [][]string{
-		{"dashboard"},
-		{"dashboard", "--no-open"},
+		{"dashboard", "--port", "0"},
+		{"dashboard", "--no-open", "--port", "0"},
 	} {
 		code, so, se := run(args...)
-		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
+		if code != 1 || so != "" || !strings.Contains(se, "dashboard bundle unavailable") {
 			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 		}
 	}
 }
 
-func TestDashboardPasswordAndRegisterStayUnimplemented(t *testing.T) {
+func TestDashboardCredentialsNonInteractive(t *testing.T) {
 	p9aHome(t)
-	code, so, se := run("dashboard", "password")
-	if code != 70 || so != "" || !strings.Contains(se, "hermes dashboard password: not implemented yet") {
-		t.Fatalf("password exit %d stdout=%q stderr=%q", code, so, se)
+	isolateAuthTestEnvironment(t)
+	t.Setenv("HERMES_SHARED_AUTH_DIR", t.TempDir())
+	if code, so, se := runWithStdin("", "dashboard", "password"); code != 2 || so != "" || !strings.Contains(se, "--password-stdin") {
+		t.Fatalf("password exit %d %q", code, se)
 	}
-	code, so, se = run("dashboard", "register")
-	if code != 70 || so != "" || !strings.Contains(se, "hermes dashboard register: not implemented yet") {
-		t.Fatalf("register exit %d stdout=%q stderr=%q", code, so, se)
+	if code, so, se := run("dashboard", "register"); code != 1 || se != "" || !strings.Contains(so, "not logged into Nous Portal") {
+		t.Fatalf("register exit %d %q", code, so)
 	}
 }
 
@@ -107,18 +108,6 @@ func TestACPVersionAndCheck(t *testing.T) {
 	code, so, se = run("acp", "--version", "--check")
 	if code != 0 || se != "" || so != version.Version+"\n" {
 		t.Fatalf("both flags exit %d stdout=%q stderr=%q", code, so, se)
-	}
-}
-
-func TestACPSetupStaysUnimplemented(t *testing.T) {
-	p9aHome(t)
-	code, so, se := run("acp", "--setup")
-	if code != 70 || so != "" || !strings.Contains(se, "hermes acp --setup: not implemented yet") {
-		t.Fatalf("setup exit %d stdout=%q stderr=%q", code, so, se)
-	}
-	code, so, se = run("acp", "--setup-browser")
-	if code != 70 || so != "" || !strings.Contains(se, "hermes acp --setup-browser: not implemented yet") {
-		t.Fatalf("setup-browser exit %d stdout=%q stderr=%q", code, so, se)
 	}
 }
 

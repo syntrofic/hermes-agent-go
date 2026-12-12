@@ -1,0 +1,389 @@
+{
+  "cases": [
+    {
+      "name": "send_usage",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "send"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "discord"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "slack",
+            "--mention",
+            "123",
+            "hi"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "whatsapp",
+            "--mention",
+            "invalid-mention",
+            "hi"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "telegram",
+            "--file",
+            "missing.md"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "telegram"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "invalid",
+            "hi"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "invalid",
+            "hi",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "telegram",
+            "hi"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "discord",
+            "hi",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "slack",
+            "hi",
+            "--quiet"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "telegram:missing",
+            "hi"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "send_directory",
+      "files": {
+        "channel_directory.json": "{\"platforms\": {\"telegram\": [{\"id\": \"321\", \"name\": \"Test\", \"type\": \"group\"}], \"discord\": [{\"id\": \"891\", \"name\": \"bots\", \"guild\": \"Remote\"}, {\"id\": \"892\", \"name\": \"dm\"}], \"slack\": []}}",
+        "channel_aliases.json": "{\"telegram\": {\"321\": \"Group\", \"345\": \"Home\"}}"
+      },
+      "steps": [
+        {
+          "argv": [
+            "send",
+            "--list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "telegram"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "DISCORD"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "slack"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list",
+            "sms"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "send_no_home",
+      "files": {
+        ".env": "TELEGRAM_BOT_TOKEN=TESTONLY_token\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "send",
+            "--list",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--list"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "send",
+            "--to",
+            "telegram",
+            "hi",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    },
+    {
+      "name": "whatsapp_nontty",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "whatsapp"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "whatsapp",
+            "--passkey-browser",
+            "/invalid"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "whatsapp-cloud"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+[
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "",
+      "api_key": "TESTONLY-local"
+    },
+    "code": 200,
+    "payload": null,
+    "transport": 200,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "Enter an endpoint URL first.",
+      "models": []
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local"
+    },
+    "code": 401,
+    "payload": null,
+    "transport": 200,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "The endpoint rejected the API key.",
+      "models": []
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local"
+    },
+    "code": 503,
+    "payload": null,
+    "transport": 200,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "Endpoint returned HTTP 503.",
+      "models": []
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local"
+    },
+    "code": 200,
+    "payload": {},
+    "transport": 200,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "Connected to https://endpoint.invalid/v1/models, but its response is not an OpenAI-compatible model list.",
+      "models": [],
+      "model_details": [],
+      "resolved_base_url": "https://endpoint.invalid/v1"
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local"
+    },
+    "code": 200,
+    "payload": [],
+    "transport": 200,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "Connected to https://endpoint.invalid/v1/models, but it advertised no models. Start a model on that endpoint and try again.",
+      "models": [],
+      "model_details": [],
+      "resolved_base_url": "https://endpoint.invalid/v1"
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local"
+    },
+    "code": 200,
+    "payload": {
+      "data": [
+        "one",
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ]
+    },
+    "transport": 200,
+    "custom": true,
+    "response": {
+      "ok": true,
+      "reachable": true,
+      "message": "",
+      "models": [
+        "one",
+        "two"
+      ],
+      "model_details": [
+        {
+          "id": "one"
+        },
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ],
+      "transport_checked": "chat_completions",
+      "resolved_base_url": "https://endpoint.invalid/v1"
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local",
+      "api_mode": "codex_responses"
+    },
+    "code": 200,
+    "payload": {
+      "data": [
+        "one",
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ]
+    },
+    "transport": 404,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "https://endpoint.invalid/v1/models answered, but POST /responses returned HTTP 404: this host does not serve the Responses API API. Pick the API mode it does serve.",
+      "models": [
+        "one",
+        "two"
+      ],
+      "model_details": [
+        {
+          "id": "one"
+        },
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ],
+      "transport_checked": "codex_responses",
+      "resolved_base_url": "https://endpoint.invalid/v1"
+    }
+  },
+  {
+    "body": {
+      "name": "fixture",
+      "model": "one",
+      "base_url": "https://endpoint.invalid/v1",
+      "api_key": "TESTONLY-local",
+      "api_mode": "anthropic_messages"
+    },
+    "code": 200,
+    "payload": {
+      "data": [
+        "one",
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ]
+    },
+    "transport": 405,
+    "custom": true,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "https://endpoint.invalid/v1/models answered, but POST /messages returned HTTP 405: this host does not serve the Anthropic Messages API. Pick the API mode it does serve.",
+      "models": [
+        "one",
+        "two"
+      ],
+      "model_details": [
+        {
+          "id": "one"
+        },
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ],
+      "transport_checked": "anthropic_messages",
+      "resolved_base_url": "https://endpoint.invalid/v1"
+    }
+  },
+  {
+    "body": {
+      "key": "UNKNOWN",
+      "value": "TESTONLY"
+    },
+    "code": 200,
+    "payload": null,
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": true,
+      "reachable": false,
+      "message": ""
+    }
+  },
+  {
+    "body": {
+      "key": "UNKNOWN",
+      "value": ""
+    },
+    "code": 200,
+    "payload": null,
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "Enter a value first."
+    }
+  },
+  {
+    "body": {
+      "key": "OPENAI_BASE_URL",
+      "value": "https://endpoint.invalid/v1"
+    },
+    "code": 200,
+    "payload": {
+      "data": [
+        "one",
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ]
+    },
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": true,
+      "reachable": true,
+      "message": "",
+      "models": [
+        "one",
+        "two"
+      ],
+      "model_details": [
+        {
+          "id": "one"
+        },
+        {
+          "id": "two",
+          "canonical_model": "base",
+          "reasoning_effort": "high"
+        }
+      ],
+      "resolved_base_url": "https://endpoint.invalid/v1"
+    }
+  },
+  {
+    "body": {
+      "key": "OPENAI_BASE_URL",
+      "value": "https://endpoint.invalid/v1"
+    },
+    "code": 404,
+    "payload": null,
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "https://endpoint.invalid/models answered HTTP 404.",
+      "models": []
+    }
+  },
+  {
+    "body": {
+      "key": "OPENAI_API_KEY",
+      "value": "TESTONLY"
+    },
+    "code": 401,
+    "payload": null,
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "That API key was rejected. Double-check it and try again."
+    }
+  },
+  {
+    "body": {
+      "key": "OPENROUTER_API_KEY",
+      "value": "TESTONLY"
+    },
+    "code": 429,
+    "payload": null,
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": true,
+      "reachable": true,
+      "message": ""
+    }
+  },
+  {
+    "body": {
+      "key": "GEMINI_API_KEY",
+      "value": "TESTONLY"
+    },
+    "code": 503,
+    "payload": null,
+    "transport": 200,
+    "custom": false,
+    "response": {
+      "ok": false,
+      "reachable": true,
+      "message": "Provider returned HTTP 503 for this key."
+    }
+  }
+]

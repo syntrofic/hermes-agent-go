@@ -111,27 +111,27 @@ func TestPlanUpdateAdmission(t *testing.T) {
 	}
 }
 
-func TestHermesUpdateMutatorsStayExit70(t *testing.T) {
+func TestUpdateStandalone(t *testing.T) {
 	oneshotHome(t)
-	for _, args := range [][]string{
-		{"update"},
-		{"update", "--check"},
-		{"update", "--plan"},
-		{"update", "--yes"},
-		{"update", "--force"},
+	for _, tc := range []struct {
+		args     []string
+		code     int
+		fragment string
+	}{
+		{[]string{"update"}, 2, "source checkout"},
+		{[]string{"update", "--check"}, 1, "Not a git repository"},
+		{[]string{"update", "--plan"}, 0, "Update plan:"},
+		{[]string{"update", "--list-venv-holders"}, 0, "[]"},
+		{[]string{"update", "--yes"}, 2, "source checkout"},
+		{[]string{"update", "--force"}, 2, "source checkout"},
+		{[]string{"update", "--set-channel", "stable"}, 0, "Update channel for "},
 	} {
-		code, so, se := run(args...)
-		if code == 70 {
-			if so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-				t.Fatalf("%v exit70 bad stderr=%q stdout=%q", args, se, so)
-			}
-			continue
+		code, out, err := run(tc.args...)
+		if code != tc.code || err != "" || !strings.Contains(out, tc.fragment) {
+			t.Fatal(tc.args, code, out, err)
 		}
-		if code == 2 && (strings.Contains(se, "unrecognized arguments") ||
-			strings.Contains(se, "usage:") ||
-			strings.Contains(se, "error:")) {
-			continue
-		}
-		t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
+	}
+	if code, out, err := run("update", "--install-id"); code != 0 || len(strings.TrimSpace(out)) != 16 || err != "" {
+		t.Fatal(code, out, err)
 	}
 }

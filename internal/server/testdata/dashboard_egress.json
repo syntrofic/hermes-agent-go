@@ -1,0 +1,8 @@
+[
+  {
+    "text": "Egress proxy status\n\nEnabled: no\nBinary: (missing)\nBinary version: (unknown)\nConfig: (not generated)\nCA cert: (not generated)\nTunnel port: 9090\nProcess: (stopped)\nListening: no\nCredential src: env\nDocker enforce: yes\nScope: Docker backend only in this release"
+  },
+  {
+    "text": "Egress proxy status\n\nEnabled: yes\nBinary: (missing)\nBinary version: (unknown)\nConfig: (not generated)\nCA cert: (not generated)\nTunnel port: 9090\nProcess: (stopped)\nListening: no\nCredential src: env\nDocker enforce: yes\nScope: Docker backend only in this release\n\nToken mappings:\n  - TESTONLY_VAR: TEST...cret (unit.invalid)\n\nNext: run `hermes egress setup` to mint tokens and write proxy.yaml."
+  }
+]

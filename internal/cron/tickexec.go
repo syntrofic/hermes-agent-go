@@ -6,6 +6,8 @@ import (
 	"os"
 	"strconv"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/estop"
 )
 
 // TickExecOpts configures TickExec.
@@ -48,6 +50,9 @@ func (s *Store) TickExec(ctx context.Context, opt TickExecOpts) (TickExecReport,
 		now = s.now()
 	}
 	rep := TickExecReport{Now: now}
+	if estop.Engaged(s.Home) {
+		return rep, nil
+	}
 	runner := opt.Runner
 	if runner == nil {
 		runner = DefaultRunner{Home: s.Home}

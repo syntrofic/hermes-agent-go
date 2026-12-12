@@ -5,29 +5,17 @@ import (
 	"testing"
 )
 
-func TestToolsProfileWebhookSessionsGatewayStayExit70(t *testing.T) {
+// hermes_cli/main_agent_cmds.py invokes _require_tty for both paths.
+func TestToolsRequiresTerminal(t *testing.T) {
 	oneshotHome(t)
-	for _, args := range [][]string{
-		{"tools"},
-		{"webhook"},
-		{"gateway", "start"},
-		{"mcp", "add", "TESTONLY-server"},
-	} {
+	old := runStdin
+	runStdin = strings.NewReader("")
+	t.Cleanup(func() { runStdin = old })
+	for _, args := range [][]string{{"tools"}, {"tools", "--summary"}} {
 		code, so, se := run(args...)
-		if code == 70 {
-			if so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-				t.Fatalf("%v exit70 bad stderr=%q stdout=%q", args, se, so)
-			}
-			continue
+		const want = "Error: 'hermes tools' requires an interactive terminal.\nIt cannot be run through a pipe or non-interactive subprocess.\nRun it directly in your terminal instead.\n"
+		if code != 1 || so != "" || se != want {
+			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 		}
-		if code == 2 && (strings.Contains(se, "unrecognized arguments") ||
-			strings.Contains(se, "the following arguments are required") ||
-			strings.Contains(se, "invalid choice") ||
-			strings.Contains(se, "is not a") ||
-			strings.Contains(se, "usage:") ||
-			strings.Contains(se, "error:")) {
-			continue
-		}
-		t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
 	}
 }

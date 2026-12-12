@@ -3,7 +3,6 @@
 package pairing
 
 import (
-	"bytes"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
@@ -14,10 +13,10 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/pyjsonfile"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
@@ -119,101 +118,33 @@ func migrateSplitDirs(h, active string) {
 		for _, k := range current.Keys {
 			merged.Set(k, current.M[k])
 		}
-		if !pyEqual(merged, current) {
+		if !pyjsonfile.PyEqual(merged, current) {
 			SaveJSON(dst, merged)
 		}
 	}
 }
 
 // LoadJSON is _load_json_file: a JSON object, {} when missing, malformed or not an object.
-func LoadJSON(path string) *pyval.Map {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return pyval.NewMap()
-	}
-	v, err := pyval.FromJSON(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf")))
-	if m, ok := v.(*pyval.Map); ok && err == nil {
-		return m
-	}
-	return pyval.NewMap()
-}
+func LoadJSON(path string) *pyval.Map { return pyjsonfile.Load(path) }
 
 // readPendingStrict is _read_pending_strict: (pending, readable).
 func readPendingStrict(path string) (*pyval.Map, bool) {
-	b, err := os.ReadFile(path)
-	if errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
 		return pyval.NewMap(), true
 	}
-	if err != nil {
-		return pyval.NewMap(), false
-	}
-	v, err := pyval.FromJSON(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf")))
-	if m, ok := v.(*pyval.Map); ok && err == nil {
-		return m, true
-	}
-	return pyval.NewMap(), false
+	return pyjsonfile.LoadObject(path)
 }
 
-// SaveJSON is atomic_json_write(path, data, mode=0o600): temp file in the same dir, then rename.
-func SaveJSON(path string, data *pyval.Map) error {
-	dir := filepath.Dir(path)
-	stem := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
-	f, err := os.CreateTemp(dir, "."+stem+"_*.tmp")
-	if err != nil {
-		return err
-	}
-	tmp := f.Name()
-	ok := false
-	defer func() {
-		if !ok {
-			os.Remove(tmp)
-		}
-	}()
-	if err := f.Chmod(0o600); err != nil {
-		f.Close()
-		return err
-	}
-	if _, err := f.WriteString(dumpIndent2(data)); err != nil {
-		f.Close()
-		return err
-	}
-	if err := f.Sync(); err != nil {
-		f.Close()
-		return err
-	}
-	if err := f.Close(); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, path); err != nil {
-		return err
-	}
-	ok = true
-	return nil
-}
+// SaveJSON is atomic_json_write(path, data, mode=0o600).
+func SaveJSON(path string, data *pyval.Map) error { return pyjsonfile.SaveAtomic(path, data, 0o600) }
 
 // locked is PairingStore._locked: cross-process flock on <dir>/.lock (10 s timeout).
 func (s *Store) locked(fn func() error) error {
-	f, err := os.OpenFile(filepath.Join(s.dir, ".lock"), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0o666)
-	if err != nil {
-		return err
+	err := pyjsonfile.WithFlock(filepath.Join(s.dir, ".lock"), 10*time.Second, fn)
+	if errors.Is(err, pyjsonfile.ErrLockTimeout) {
+		return fmt.Errorf("Timed out waiting for the pairing store lock (%s)", s.dir)
 	}
-	defer f.Close()
-	deadline := time.Now().Add(10 * time.Second)
-	for {
-		err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB)
-		if err == nil {
-			break
-		}
-		if !errors.Is(err, syscall.EWOULDBLOCK) && !errors.Is(err, syscall.EAGAIN) {
-			return err
-		}
-		if time.Now().After(deadline) {
-			return fmt.Errorf("Timed out waiting for the pairing store lock (%s)", s.dir)
-		}
-		time.Sleep(50 * time.Millisecond)
-	}
-	defer syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
-	return fn()
+	return err
 }
 
 func entryCreatedAt(v any) (float64, bool) {
@@ -221,7 +152,7 @@ func entryCreatedAt(v any) (float64, bool) {
 	if !ok {
 		return 0, false
 	}
-	return num(m.M["created_at"])
+	return pyjsonfile.Num(m.M["created_at"])
 }
 
 func isHashedEntry(v any) bool {
@@ -525,14 +456,14 @@ func (s *Store) IsLockedOut(platform string) bool {
 
 // LockoutUntil is _rate_limits.json["_lockout:<platform>"] (0 when unset).
 func (s *Store) LockoutUntil(platform string) float64 {
-	v, _ := num(s.limits().M["_lockout:"+platform])
+	v, _ := pyjsonfile.Num(s.limits().M["_lockout:"+platform])
 	return v
 }
 
 func (s *Store) recordFailedAttempt(platform string) {
 	l := s.limits()
 	key := "_failures:" + platform
-	prev, _ := num(l.M[key])
+	prev, _ := pyjsonfile.Num(l.M[key])
 	fails := int64(prev) + 1
 	l.Set(key, fails)
 	if fails >= MaxFailedAttempts {

@@ -1,0 +1,349 @@
+{
+  "cases": [
+    {
+      "name": "add_refresh_logout",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "add",
+            "deepseek",
+            "--type",
+            "api-key",
+            "--api-key",
+            "TESTONLY_inert_deepseek_first",
+            "--label",
+            "first"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "add",
+            "deepseek",
+            "--api-key",
+            "TESTONLY_inert_deepseek_second",
+            "--priority",
+            "0"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "refresh",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "refresh",
+            "deepseek",
+            "first"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "refresh",
+            "deepseek",
+            "9"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "logout",
+            "deepseek",
+            "--sub",
+            "synthetic"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "disconnect",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "logout",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "logout",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "refresh",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)"
+      ],
+      "stderr": true,
+      "scrub": [
+        "id=[0-9a-f]{6}"
+      ]
+    },
+    {
+      "name": "custom_add",
+      "files": {
+        "config.yaml": "providers:\n  sample-local:\n    name: Sample Local\n    base_url: http://127.0.0.1:1/v1\ncustom_providers:\n- name: local\n  base_url: http://127.0.0.1:1/v1\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "add",
+            "custom:local",
+            "--type",
+            "api-key",
+            "--api-key",
+            "TESTONLY_custom_one",
+            "--priority",
+            "9"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "custom:local"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "add",
+            "sample-local",
+            "--type",
+            "api-key",
+            "--api-key",
+            "TESTONLY_custom_two",
+            "--label",
+            "test"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "logout",
+            "unknown-testonly"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "disconnect",
+            "unknown-testonly"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "add",
+            "deepsekk",
+            "--type",
+            "api-key",
+            "--api-key",
+            "TESTONLY_custom_three"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)"
+      ],
+      "stderr": true,
+      "scrub": [
+        "id=[0-9a-f]{6}"
+      ]
+    },
+    {
+      "name": "logout_active",
+      "files": {
+        "config.yaml": "model:\n  provider: deepseek\n  base_url: http://127.0.0.1:1/v1\n  default: test-only\nextra: keep\n",
+        "auth.json": "{\"version\": 1, \"providers\": {\"deepseek\": {\"access_token\": \"TESTONLY_ignored_value\"}}, \"active_provider\": \"deepseek\", \"credential_pool\": {}}"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "logout",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "deepseek"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        "jsonmask:auth.json|(?:id|access_token|refresh_token|updated_at|status_cleared_at)",
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": []
+    },
+    {
+      "name": "pool_menu",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth"
+          ],
+          "stdin": "5\n",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true,
+      "scrub": [
+        "id=[0-9a-f]{6}"
+      ]
+    },
+    {
+      "name": "interactive_required",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "model"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "fallback",
+            "add"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [],
+      "stderr": true,
+      "scrub": []
+    }
+  ]
+}

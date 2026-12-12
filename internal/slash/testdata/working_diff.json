@@ -1,0 +1,11 @@
+{
+ "/diff": "\n  Unstaged:\ntracked.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\n  Untracked:\n    + new file.txt\n\ndiff --git a/tracked.txt b/tracked.txt\nindex 90be1f3..294186e 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-before\n+after\ndiff --git a/new file.txt b/new file.txt\nnew file mode 100644\nindex 0000000..9ed40b4\n--- /dev/null\n+++ b/new file.txt\t\n@@ -0,0 +1,2 @@\n+one\n+two\n\\ No newline at end of file\n",
+ "/diff \"new file.txt\"": "  No changes.\n",
+ "/diff --cached": "\n  Staged:\nstaged.txt | 3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)\n\ndiff --git a/staged.txt b/staged.txt\nindex 90be1f3..b577755 100644\n--- a/staged.txt\n+++ b/staged.txt\n@@ -1 +1,2 @@\n-before\n+staged\n+second\n",
+ "/diff --stat": "\n  Unstaged:\ntracked.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\n  Untracked:\n    + new file.txt\n",
+ "/diff all": "\n  All (vs HEAD):\nstaged.txt  | 3 ++-\n tracked.txt | 2 +-\n 2 files changed, 3 insertions(+), 2 deletions(-)\n\n  Untracked:\n    + new file.txt\n\ndiff --git a/staged.txt b/staged.txt\nindex 90be1f3..b577755 100644\n--- a/staged.txt\n+++ b/staged.txt\n@@ -1 +1,2 @@\n-before\n+staged\n+second\ndiff --git a/tracked.txt b/tracked.txt\nindex 90be1f3..294186e 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-before\n+after\ndiff --git a/new file.txt b/new file.txt\nnew file mode 100644\nindex 0000000..9ed40b4\n--- /dev/null\n+++ b/new file.txt\t\n@@ -0,0 +1,2 @@\n+one\n+two\n\\ No newline at end of file\n",
+ "/diff head stat": "\n  All (vs HEAD):\nstaged.txt  | 3 ++-\n tracked.txt | 2 +-\n 2 files changed, 3 insertions(+), 2 deletions(-)\n\n  Untracked:\n    + new file.txt\n",
+ "/diff session": "  No active agent session.\n",
+ "/diff staged --stat": "\n  Staged:\nstaged.txt | 3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)\n",
+ "/diff tracked.txt": "\n  Unstaged:\ntracked.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\ndiff --git a/tracked.txt b/tracked.txt\nindex 90be1f3..294186e 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-before\n+after\n"
+}

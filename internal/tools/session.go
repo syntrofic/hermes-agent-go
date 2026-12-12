@@ -9,14 +9,18 @@ import (
 
 // SessionState is shared across tool calls in one loop (baselines + terminal cwd).
 type SessionState struct {
-	mu           sync.Mutex
-	baselines    map[string]fileBaseline
-	TermCWD      string
-	TermEnv      []string // persisted exported vars (KEY=VAL); never printed
-	dedup        map[dedupKey]dedupRec
-	searchCounts map[string]int
-	procs        map[string]*bgProc
-	Todos        *TodoStore
+	mu            sync.Mutex
+	baselines     map[string]fileBaseline
+	TermCWD       string
+	TermEnv       []string // persisted exported vars (KEY=VAL); never printed
+	dedup         map[dedupKey]dedupRec
+	searchCounts  map[string]int
+	procs         map[string]*bgProc
+	processParent *SessionState
+	parentOwner   string
+	handoffs      int
+	processFinite bool
+	Todos         *TodoStore
 }
 
 type fileBaseline struct {
@@ -196,4 +200,14 @@ func (s *SessionState) bumpSearch(key string) int {
 	}
 	s.searchCounts[key]++
 	return s.searchCounts[key]
+}
+
+// WorkingDirectory returns the last completed terminal command's directory.
+func (s *SessionState) WorkingDirectory() string {
+	if s == nil {
+		return ""
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.TermCWD
 }

@@ -1,0 +1,502 @@
+[
+ {
+  "name": "edit_fields",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\", \"skills\": [\"alpha\", \"old\"], \"skill\": \"alpha\", \"schedule_display\": \"every 5m\", \"repeat\": {\"completed\": 3, \"times\": null}, \"deliver\": \"local\", \"unrelated\": \"preserve\"}]}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:cron/jobs.json|updated_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "daily",
+     "--name",
+     "Morning",
+     "--add-skill",
+     "beta",
+     "--remove-skill",
+     "old",
+     "--repeat",
+     "4",
+     "--model",
+     "mdl"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Updated job: ex02\n  Name: Morning\n  Schedule: every 5m\n  Skills: alpha, beta\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex02",
+         "name": "Morning",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "interval",
+          "minutes": 5,
+          "display": "every 5m"
+         },
+         "enabled": true,
+         "state": "scheduled",
+         "next_run_at": "2099-04-30T12:00:00+00:00",
+         "skills": [
+          "alpha",
+          "beta"
+         ],
+         "skill": "alpha",
+         "schedule_display": "every 5m",
+         "repeat": {
+          "completed": 3,
+          "times": 4
+         },
+         "deliver": "local",
+         "unrelated": "preserve",
+         "model": "mdl"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "ex02",
+     "--schedule",
+     "2099-02-03T18:15:00+08:00",
+     "--clear-skills",
+     "--prompt",
+     "ping"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Updated job: ex02\n  Name: Morning\n  Schedule: once at 2099-02-03 18:15\n  Skills: none\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex02",
+         "name": "Morning",
+         "prompt": "ping",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-02-03T18:15:00+08:00",
+          "display": "once at 2099-02-03 18:15"
+         },
+         "enabled": true,
+         "state": "scheduled",
+         "next_run_at": "2099-02-03T18:15:00+08:00",
+         "skills": [],
+         "skill": null,
+         "schedule_display": "once at 2099-02-03 18:15",
+         "repeat": {
+          "completed": 3,
+          "times": 4
+         },
+         "deliver": "local",
+         "unrelated": "preserve",
+         "model": "mdl"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "ex02",
+     "--schedule",
+     "2000-03-20"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to update job: Requested one-shot time 2000-03-20T00:00:00+00:00 is more than 120s in the past and cannot be scheduled.\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex02",
+         "name": "Morning",
+         "prompt": "ping",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-02-03T18:15:00+08:00",
+          "display": "once at 2099-02-03 18:15"
+         },
+         "enabled": true,
+         "state": "scheduled",
+         "next_run_at": "2099-02-03T18:15:00+08:00",
+         "skills": [],
+         "skill": null,
+         "schedule_display": "once at 2099-02-03 18:15",
+         "repeat": {
+          "completed": 3,
+          "times": 4
+         },
+         "deliver": "local",
+         "unrelated": "preserve",
+         "model": "mdl"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "ex02",
+     "--no-agent"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to update job: Cannot set no_agent=True on a job without a script. Set `script` in the same update, or on the job first.\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex02",
+         "name": "Morning",
+         "prompt": "ping",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-02-03T18:15:00+08:00",
+          "display": "once at 2099-02-03 18:15"
+         },
+         "enabled": true,
+         "state": "scheduled",
+         "next_run_at": "2099-02-03T18:15:00+08:00",
+         "skills": [],
+         "skill": null,
+         "schedule_display": "once at 2099-02-03 18:15",
+         "repeat": {
+          "completed": 3,
+          "times": 4
+         },
+         "deliver": "local",
+         "unrelated": "preserve",
+         "model": "mdl"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   },
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "ex02"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to update job: No updates provided.\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex02",
+         "name": "Morning",
+         "prompt": "ping",
+         "schedule": {
+          "kind": "once",
+          "run_at": "2099-02-03T18:15:00+08:00",
+          "display": "once at 2099-02-03 18:15"
+         },
+         "enabled": true,
+         "state": "scheduled",
+         "next_run_at": "2099-02-03T18:15:00+08:00",
+         "skills": [],
+         "skill": null,
+         "schedule_display": "once at 2099-02-03 18:15",
+         "repeat": {
+          "completed": 3,
+          "times": 4
+         },
+         "deliver": "local",
+         "unrelated": "preserve",
+         "model": "mdl"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "edit_paused",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex03\", \"name\": \"Paused\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": false, \"state\": \"paused\", \"next_run_at\": null, \"skills\": [\"alpha\", \"old\"], \"skill\": \"alpha\", \"schedule_display\": \"every 5m\", \"repeat\": {\"completed\": 3, \"times\": null}, \"deliver\": \"local\", \"unrelated\": \"preserve\"}]}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [
+   "jsonmask:cron/jobs.json|updated_at"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "Paused",
+     "--schedule",
+     "every 2h",
+     "--skill",
+     "x",
+     "--skill",
+     "y",
+     "--timezone",
+     "Asia/Shanghai",
+     "--continuity"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Updated job: ex03\n  Name: Paused\n  Schedule: every 120m\n  Skills: x, y\n  Continuity: on (each run sees the previous run's output)\n  Timezone: Asia/Shanghai (schedule runs on this zone's wall clock)\n",
+    "files": {
+     "jsonmask:cron/jobs.json|updated_at": {
+      "json": {
+       "jobs": [
+        {
+         "id": "ex03",
+         "name": "Paused",
+         "prompt": "hello",
+         "schedule": {
+          "kind": "interval",
+          "minutes": 120,
+          "display": "every 120m"
+         },
+         "enabled": false,
+         "state": "paused",
+         "next_run_at": null,
+         "skills": [
+          "x",
+          "y"
+         ],
+         "skill": "x",
+         "schedule_display": "every 120m",
+         "repeat": {
+          "completed": 3,
+          "times": null
+         },
+         "deliver": "local",
+         "unrelated": "preserve",
+         "context_from": [
+          "self"
+         ],
+         "timezone": "Asia/Shanghai"
+        }
+       ],
+       "updated_at": "<MASK>"
+      },
+      "mode": "0o600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "refusals",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\", \"skills\": [\"alpha\", \"old\"], \"skill\": \"alpha\", \"schedule_display\": \"every 5m\", \"repeat\": {\"completed\": 3, \"times\": null}, \"deliver\": \"local\", \"unrelated\": \"preserve\"}, {\"id\": \"ex01\", \"name\": \"Sample\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"once\", \"run_at\": \"2020-02-01T10:00:00+00:00\", \"display\": \"once at 2020-02-01 10:00\"}, \"state\": \"completed\", \"enabled\": false, \"paused_at\": \"old\", \"repeat\": {\"times\": 1, \"completed\": 1}, \"fire_claim\": {\"at\": \"bad\"}, \"marker\": \"must retain\"}, {\"id\": \"ex03\", \"name\": \"Paused\", \"prompt\": \"hello\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": false, \"state\": \"paused\", \"next_run_at\": null, \"skills\": [\"alpha\", \"old\"], \"skill\": \"alpha\", \"schedule_display\": \"every 5m\", \"repeat\": {\"completed\": 3, \"times\": null}, \"deliver\": \"local\", \"unrelated\": \"preserve\"}]}\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "edit",
+     "missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Job not found: missing\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "run",
+     "missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to run job: Job with ID or name 'missing' not found. Use cronjob(action='list') to inspect jobs.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "cancel",
+     "missing"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Failed to cancel run: Job with ID or name 'missing' not found. Use cronjob(action='list') to inspect jobs.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "cancel",
+     "Daily"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Nothing to cancel for Daily (Daily)\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "run",
+     "Paused"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Triggered job: Paused (Paused)\n  Job is paused/disabled; resume it before running.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "run",
+     "Sample"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Triggered job: Sample (Sample)\n  Job is paused/disabled; resume it before running.\n",
+    "files": {}
+   }
+  ]
+ },
+ {
+  "name": "script_run",
+  "files": {
+   "cron/jobs.json": "{\"jobs\": [{\"id\": \"ex02\", \"name\": \"Daily\", \"prompt\": \"\", \"schedule\": {\"kind\": \"interval\", \"minutes\": 5, \"display\": \"every 5m\"}, \"enabled\": true, \"state\": \"scheduled\", \"next_run_at\": \"2099-04-30T12:00:00+00:00\", \"skills\": [], \"skill\": null, \"schedule_display\": \"every 5m\", \"repeat\": {\"completed\": 3, \"times\": null}, \"deliver\": \"local\", \"unrelated\": \"preserve\", \"script\": \"hello.sh\", \"no_agent\": true}]}\n",
+   "scripts/hello.sh": "#!/bin/sh\nprintf 'cron local test\\n'\n",
+   "config.yaml": "timezone: UTC\n"
+  },
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "cron",
+     "run",
+     "Daily"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Triggered job: Daily (Daily)\n  Next run: 2099-04-30T12:00:00+00:00\n  Ran now: succeeded.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "cron",
+     "cancel",
+     "Daily"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Nothing to cancel for Daily (Daily)\n",
+    "files": {}
+   }
+  ]
+ }
+]

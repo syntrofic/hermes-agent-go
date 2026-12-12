@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "name": "bundles_empty",
+      "steps": [
+        {
+          "cmd": "/bundles"
+        },
+        {
+          "cmd": "/bundles bogon"
+        }
+      ]
+    },
+    {
+      "name": "bundles_with_one",
+      "setup": [
+        "mkdir -p \"$HERMES_HOME/skill-bundles\"",
+        "printf '%s\\n' 'name: demobundle' 'description: Demo bundle for slash.' 'skills: [demo-skill, other-skill]' > \"$HERMES_HOME/skill-bundles/demobundle.yaml\""
+      ],
+      "steps": [
+        {
+          "cmd": "/bundles"
+        }
+      ]
+    },
+    {
+      "name": "cron_empty_overview",
+      "steps": [
+        {
+          "cmd": "/cron"
+        },
+        {
+          "cmd": "/cron list"
+        },
+        {
+          "cmd": "/cron bogon"
+        },
+        {
+          "cmd": "/cron add"
+        },
+        {
+          "cmd": "/cron pause missing-job"
+        },
+        {
+          "cmd": "/cron resume missing-job"
+        },
+        {
+          "cmd": "/cron remove missing-job"
+        }
+      ]
+    },
+    {
+      "name": "cron_add_list_pause",
+      "steps": [
+        {
+          "cmd": "/cron add \"every 2h\" \"Check status\""
+        },
+        {
+          "cmd": "/cron list"
+        },
+        {
+          "cmd": "/cron"
+        }
+      ],
+      "scrub": [
+        "[0-9a-f]{12}",
+        "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})"
+      ]
+    },
+    {
+      "name": "kanban_bare_help",
+      "steps": [
+        {
+          "cmd": "/kanban"
+        },
+        {
+          "cmd": "/kanban help"
+        },
+        {
+          "cmd": "/kanban --help"
+        }
+      ]
+    },
+    {
+      "name": "kanban_boards_and_list",
+      "steps": [
+        {
+          "cmd": "/kanban boards list"
+        },
+        {
+          "cmd": "/kanban list"
+        },
+        {
+          "cmd": "/kanban boards create batch3board"
+        },
+        {
+          "cmd": "/kanban boards list"
+        },
+        {
+          "cmd": "/kanban boards switch batch3board"
+        },
+        {
+          "cmd": "/kanban boards show"
+        },
+        {
+          "cmd": "/kanban boards switch default"
+        },
+        {
+          "cmd": "/kanban boards rm batch3board"
+        }
+      ],
+      "scrub": [
+        "batch3board-\\d+"
+      ]
+    },
+    {
+      "name": "kanban_unknown_sub",
+      "steps": [
+        {
+          "cmd": "/kanban not-a-real-verb"
+        }
+      ]
+    }
+  ]
+}

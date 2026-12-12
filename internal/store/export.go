@@ -2,6 +2,7 @@ package store
 
 import (
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"math"
 	"strings"
@@ -27,15 +28,6 @@ var sessionExportCols = []string{
 	"compression_recovery_deadline", "compression_overload_streak", "profile_name",
 	"transport_profile", "rewind_count", "archived", "auto_archived", "pinned", "hidden",
 	"last_read_at", "tool_names", "transcript_revision", "prompt_cache_clock",
-}
-
-var messageExportCols = []string{
-	"id", "session_id", "role", "content", "tool_call_id", "tool_calls", "tool_name",
-	"effect_disposition", "timestamp", "token_count", "finish_reason", "reasoning",
-	"reasoning_content", "reasoning_details", "codex_reasoning_items", "codex_message_items",
-	"platform_message_id", "observed", "active", "compacted", "api_content",
-	"display_kind", "display_metadata", "message_uid", "absorbed_message_uids",
-	"tool_call_uids", "tool_call_uid",
 }
 
 // ResolveID is sessions.resolve_id: exact id, else a unique prefix.
@@ -73,7 +65,7 @@ func (db *DB) ResolveID(ref string) (string, bool, error) {
 // ExportSessionJSON builds the legacy export dict for one session (jsonl object, no trailing newline).
 // includeLastActive is true for bare export_all (the field is omitted on single-session export_session).
 func (db *DB) ExportSessionJSON(id string, includeLastActive bool) (string, error) {
-	m, err := db.exportSession(id, includeLastActive)
+	m, err := db.ExportSnapshot(id, includeLastActive, false)
 	if err != nil {
 		return "", err
 	}
@@ -108,16 +100,7 @@ func (db *DB) sessionLastActive(id string) (any, error) {
 
 // ListExportIDs is the bare-export session order (last_active DESC, started_at DESC, id DESC).
 func (db *DB) ListExportIDs() ([]string, error) {
-	lastActive := `COALESCE(
-		(SELECT MAX(_v.v) FROM (
-			SELECT s.last_activity_at AS v
-			UNION ALL
-			SELECT MAX(m.timestamp) FROM messages m INDEXED BY idx_messages_session
-			 WHERE m.session_id = s.id AND m.timestamp BETWEEN 0 AND 4200000000.0
-		) _v WHERE _v.v BETWEEN 0 AND 4200000000.0),
-		CASE WHEN s.started_at BETWEEN 0 AND 4200000000.0 THEN s.started_at END
-	)`
-	rows, err := db.SQL.Query(`SELECT s.id FROM sessions s ORDER BY ` + lastActive + ` DESC, s.started_at DESC, s.id DESC`)
+	rows, err := db.SQL.Query(`SELECT s.id FROM sessions s ORDER BY ` + lastActiveSQL + ` DESC, s.started_at DESC, s.id DESC LIMIT 100000`)
 	if err != nil {
 		return nil, err
 	}
@@ -133,8 +116,39 @@ func (db *DB) ListExportIDs() ([]string, error) {
 	return ids, rows.Err()
 }
 
-func (db *DB) exportSession(id string, includeLastActive bool) (*pyval.Map, error) {
-	sel := "SELECT " + strings.Join(sessionExportCols, ", ") + " FROM sessions WHERE id = ?"
+// ExportSnapshot returns the complete transfer projection including every
+// stored message and its visibility flags. The bare export_all variant
+// includes last_active and retains the tool_names hash.
+func (db *DB) ExportSnapshot(id string, includeLastActive, scrub bool) (*pyval.Map, error) {
+	sess, err := db.exportSessionRow(id, includeLastActive)
+	if err != nil || sess == nil {
+		return nil, err
+	}
+	msgs, err := exportMessages(db.SQL, id, false)
+	if err != nil {
+		return nil, err
+	}
+	sess.Set("messages", msgs)
+	sess.Set("timings", exportTimings(msgs, id))
+	if scrub {
+		return redactExportValue(sess).(*pyval.Map), nil
+	}
+	return sess, nil
+}
+
+func (db *DB) exportSessionRow(id string, includeLastActive bool) (*pyval.Map, error) {
+	cols := append([]string(nil), sessionExportCols...)
+	for i, name := range cols {
+		switch name {
+		case "system_prompt":
+			cols[i] = "COALESCE((SELECT prompt FROM system_prompts WHERE hash=s.system_prompt_hash),s.system_prompt)"
+		case "tool_names":
+			if !includeLastActive {
+				cols[i] = "COALESCE((SELECT prompt FROM system_prompts WHERE hash=s.tool_names),s.tool_names)"
+			}
+		}
+	}
+	sel := "SELECT " + strings.Join(cols, ", ") + " FROM sessions s WHERE id = ?"
 	row := db.SQL.QueryRow(sel, id)
 	vals := make([]any, len(sessionExportCols))
 	ptrs := make([]any, len(sessionExportCols))
@@ -160,42 +174,62 @@ func (db *DB) exportSession(id string, includeLastActive bool) (*pyval.Map, erro
 			sess.Set("last_active", sqlToPy(la))
 		}
 	}
-	msgs, err := db.exportMessages(id)
-	if err != nil {
-		return nil, err
+	if raw, ok := sess.M["model_config"].(string); ok && raw != "" {
+		var cfg map[string]any
+		if json.Unmarshal([]byte(raw), &cfg) == nil {
+			for _, k := range []string{"_reset_from", "_branched_from"} {
+				if value, ok := cfg[k].(string); ok && strings.TrimSpace(value) != "" {
+					sess.Set(k, strings.TrimSpace(value))
+				}
+			}
+		}
 	}
-	sess.Set("messages", msgs)
-	sess.Set("timings", exportTimings(msgs, id))
 	return sess, nil
 }
 
-func (db *DB) exportMessages(sessionID string) ([]any, error) {
-	// Bare jsonl export uses include_inactive=True (every stored row).
-	sel := "SELECT " + strings.Join(messageExportCols, ", ") +
-		" FROM messages WHERE session_id = ? ORDER BY timestamp, id"
-	rows, err := db.SQL.Query(sel, sessionID)
+type exportReader interface {
+	Query(string, ...any) (*sql.Rows, error)
+}
+
+// The transfer projection includes all stored rows. The DISPLAY projection
+// needs those same rows to identify tombstones and fold compaction copies.
+// The latter also runs inside the verified-delete transaction.
+func exportMessages(reader exportReader, sessionID string, display bool) ([]any, error) {
+	sel := "SELECT " + strings.Join(messageWireKeys, ", ") +
+		", _compressed_summary, display_order FROM messages WHERE session_id = ? ORDER BY id"
+	rows, err := reader.Query(sel, sessionID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []any
+	out := []any{}
+	var all []Message
+	byID := make(map[int64]*pyval.Map)
+	vals := make([]any, len(messageWireKeys))
+	ptrs := make([]any, len(vals)+2)
+	for i := range vals {
+		ptrs[i] = &vals[i]
+	}
+	var summary any
+	var order sql.NullInt64
+	ptrs[len(vals)], ptrs[len(vals)+1] = &summary, &order
 	for rows.Next() {
-		vals := make([]any, len(messageExportCols))
-		ptrs := make([]any, len(messageExportCols))
-		for i := range vals {
-			ptrs[i] = &vals[i]
-		}
 		if err := rows.Scan(ptrs...); err != nil {
 			return nil, err
 		}
-		m := pyval.NewMap()
-		for i, col := range messageExportCols {
-			m.Set(col, sqlToPy(vals[i]))
+		wire := wireMessageRow(vals, summary)
+		if !display {
+			out = append(out, wire)
+			continue
 		}
-		out = append(out, m)
+		m := displayExportMessage(wire, vals, order)
+		all = append(all, m)
+		byID[m.ID] = wire
 	}
-	if out == nil {
-		out = []any{}
+	if display {
+		for _, m := range dedupeDisplayGenerations(all) {
+			out = append(out, byID[m.ID])
+		}
 	}
 	return out, rows.Err()
 }
@@ -240,7 +274,7 @@ func exportTimings(messages []any, _ string) *pyval.Map {
 		} else {
 			roleCounts.Set(r, int64(1))
 		}
-		if tc, ok := m.Get("tool_calls"); ok && tc != nil {
+		if tc, ok := m.Get("tool_calls"); ok && tc != nil && tc != "" {
 			if arr, ok := tc.([]any); ok {
 				toolCallsEmitted += int64(len(arr))
 			} else {
@@ -273,13 +307,13 @@ func exportTimings(messages []any, _ string) *pyval.Map {
 		first, last := timestamped[0].ts, timestamped[len(timestamped)-1].ts
 		m.Set("first_message_at", isoUTC(first))
 		m.Set("last_message_at", isoUTC(last))
-		m.Set("wall_clock_ms", int64(math.Max(0, math.Round((last-first)*1000))))
+		m.Set("wall_clock_ms", int64(math.Max(0, math.RoundToEven((last-first)*1000))))
 	}
 	var intervals []any
 	var largest int64
 	for i := 1; i < len(timestamped); i++ {
 		prev, nxt := timestamped[i-1], timestamped[i]
-		gap := int64(math.Max(0, math.Round((nxt.ts-prev.ts)*1000)))
+		gap := int64(math.Max(0, math.RoundToEven((nxt.ts-prev.ts)*1000)))
 		if gap > largest {
 			largest = gap
 		}
@@ -313,8 +347,10 @@ func exportTimings(messages []any, _ string) *pyval.Map {
 }
 
 func isoUTC(ts float64) string {
-	sec := int64(ts)
-	nsec := int64(math.Round((ts - float64(sec)) * 1e9))
-	return time.Unix(sec, nsec).UTC().Format("2006-01-02T15:04:05-07:00")
-	// Python isoformat on UTC is +00:00, Go -07:00 with UTC is +00:00. Good.
+	sec, fraction := math.Modf(ts)
+	stamp := time.Unix(int64(sec), int64(math.RoundToEven(fraction*1e6))*1000).UTC()
+	if stamp.Nanosecond() != 0 {
+		return stamp.Format("2006-01-02T15:04:05.000000-07:00")
+	}
+	return stamp.Format("2006-01-02T15:04:05-07:00")
 }

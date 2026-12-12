@@ -1,21 +1,36 @@
 package cli
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 )
 
-func TestBackupCLICommandsStayExit70(t *testing.T) {
-	oneshotHome(t)
-	for _, args := range [][]string{
-		{"backup"},
-		{"import", "TESTONLY-archive.zip"},
-	} {
-		code, so, se := run(args...)
-		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
-		}
+func TestBackupCLIRoundTrip(t *testing.T) {
+	src := oneshotHome(t)
+	file := filepath.Join(t.TempDir(), "sample")
+	cfg := filepath.Join(src, "config.yaml")
+	if code, out, se := run("backup", "-o", file); code != 0 || !strings.Contains(out, "Backup complete: "+file+".zip") || se != "" {
+		t.Fatalf("backup %d %q %q", code, out, se)
+	}
+	if err := os.WriteFile(cfg, []byte("model: new\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if code, out, se := run("import", file+".zip", "-f"); code != 0 || !strings.Contains(out, "Done. Your Hermes configuration has been restored.") || se != "" {
+		t.Fatalf("restore %d %q %q", code, out, se)
+	}
+	if data, e := os.ReadFile(cfg); e != nil || string(data) != "model: mock-model\n" {
+		t.Fatalf("restored %q, %v", data, e)
+	}
+	if code, out, se := run("backup", "-q", "--label", "trial"); code != 0 || !strings.Contains(out, "-trial\n") || se != "" {
+		t.Fatalf("quick %d %q %q", code, out, se)
+	}
+	if code, out, se := run("backup", "-k", "-1"); code != 2 || !strings.Contains(se, "must be a non-negative integer") || out != "" {
+		t.Fatalf("bad keep %d %q %q", code, out, se)
+	}
+	if code, out, se := run("import", file+".missing"); code != 1 || !strings.Contains(out, "Error: File not found:") || se != "" {
+		t.Fatalf("missing %d %q %q", code, out, se)
 	}
 }
 

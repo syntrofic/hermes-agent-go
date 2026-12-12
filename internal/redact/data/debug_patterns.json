@@ -1,0 +1,74 @@
+{
+  "patterns": {
+    "_EMAIL_ADDRESS_RE": [
+      "(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?![A-Za-z0-9.-]+\\.(?:service|slice|scope|socket|mount|timer)(?![A-Za-z0-9._%+-]))[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(?![A-Za-z0-9._%+-])",
+      32
+    ],
+    "_RAW_URL_PARAM_RE": [
+      "(?P<sep>[?#&;])(?P<key>[A-Za-z0-9_.~+%\\-]+)=(?P<value>[^?#&;\\s\\\"'<>]*)",
+      32
+    ],
+    "_ENCODED_URL_PARAM_RE": [
+      "(?P<sep>%(?:25)?(?:3f|23|26|3b))(?P<key>(?:(?!%(?:25)?3d|%(?:25)?(?:3f|23|26|3b))[^\\s\\\"'<>]){1,160}?)(?P<eq>%(?:25)?3d|=)(?P<value>.*?)(?=%(?:25)?(?:3f|23|26|3b)|[\\s\\\"'<>]|$)",
+      34
+    ],
+    "_QUOTED_HEADER_RE": [
+      "(?P<prefix>['\\\"]?(?:authorization|proxy\\-authorization|cookie|set\\-cookie|x\\-api\\-key|x\\-goog\\-api\\-key|api\\-key|apikey|x\\-api\\-token|x\\-auth\\-token|x\\-access\\-token)['\\\"]?\\s*[:=]\\s*)(?P<quote>['\\\"])(?P<value>.*?)(?P=quote)",
+      34
+    ],
+    "_BARE_HEADER_RE": [
+      "(?P<prefix>\\b(?:authorization|proxy\\-authorization|cookie|set\\-cookie|x\\-api\\-key|x\\-goog\\-api\\-key|api\\-key|apikey|x\\-api\\-token|x\\-auth\\-token|x\\-access\\-token)\\b\\s*[:=]\\s*)(?P<value>(?>(?:(?:Bearer|Basic|Digest)\\s+|\\*\\*\\*[ \\t]+(?=[A-Za-z0-9._~+/\\-]{8,}=*(?![A-Za-z0-9._~+/\\-=])|(?!(?-i:[A-Z]?[a-z]{1,19}|[A-Z]{1,19})(?![A-Za-z0-9._~+/\\-=]|:[A-Za-z0-9._~+/\\-]))(?=[^\\s:]{4}|(?=\\S*[A-Za-z])(?=\\S*[0-9])\\S{6})[A-Za-z0-9._~+/\\-]+(?::[A-Za-z0-9._~+/\\-]+)*=*(?![A-Za-z0-9._~+/\\-=]|:[A-Za-z0-9._~+/\\-])|[A-Za-z]{4,7}[ \\t]*(?:[\\r\\n'\\\",;}\\]]|$))(?!(?:authorization|proxy\\-authorization|cookie|set\\-cookie|x\\-api\\-key|x\\-goog\\-api\\-key|api\\-key|apikey|x\\-api\\-token|x\\-auth\\-token|x\\-access\\-token)\\b\\s*[:=]))?)(?!\\[REDACTED\\])[^\\s,}\\]]+)",
+      34
+    ],
+    "_QUOTED_ARGV_RE": [
+      "(?P<flag_quote>['\\\"])(?P<flag>--(?:api[-_]?key|access[-_]?token|refresh[-_]?token|id[-_]?token|auth[-_]?token|client[-_]?secret|private[-_]?key|secret[-_]?key|password|passwd|credential|token|secret))(?P=flag_quote)(?P<sep>\\s*,\\s*)(?P<value_quote>['\\\"])(?P<value>.*?)(?P=value_quote)",
+      34
+    ],
+    "_ARG_EQUALS_RE": [
+      "(?P<flag>--(?:api[-_]?key|access[-_]?token|refresh[-_]?token|id[-_]?token|auth[-_]?token|client[-_]?secret|private[-_]?key|secret[-_]?key|password|passwd|credential|token|secret))(?P<sep>\\s*=\\s*)(?P<quote>['\\\"]?)(?!\\[REDACTED\\])(?P<value>[^\\s,}\\]'\\\"]+)(?P=quote)",
+      34
+    ],
+    "_ARG_OPERAND_RE": [
+      "(?P<flag>--(?:api[-_]?key|access[-_]?token|refresh[-_]?token|id[-_]?token|auth[-_]?token|client[-_]?secret|private[-_]?key|secret[-_]?key|password|passwd|credential|token|secret))(?P<sep>\\s+)(?P<quote>['\\\"]?)(?!\\[REDACTED\\])(?P<value>[^\\s,}\\]'\\\"]+)(?P=quote)",
+      34
+    ],
+    "_HEADER_ARGV_RE": [
+      "(?P<head_quote>['\\\"])--header(?P=head_quote)\\s*,\\s*(?P<name_quote>['\\\"])(?P<name>authorization|proxy\\-authorization|cookie|set\\-cookie|x\\-api\\-key|x\\-goog\\-api\\-key|api\\-key|apikey|x\\-api\\-token|x\\-auth\\-token|x\\-access\\-token)(?P=name_quote)\\s*,\\s*(?:(?P<scheme_quote>['\\\"])(?P<scheme>Bearer|Basic|Digest)(?P=scheme_quote)\\s*,\\s*)?(?P<value_quote>['\\\"])(?P<value>.*?)(?P=value_quote)",
+      34
+    ],
+    "_PLAIN_HEADER_ARG_RE": [
+      "(?P<prefix>--header\\s+(?:authorization|proxy\\-authorization|cookie|set\\-cookie|x\\-api\\-key|x\\-goog\\-api\\-key|api\\-key|apikey|x\\-api\\-token|x\\-auth\\-token|x\\-access\\-token)\\s+)(?>(?:(?:Bearer|Basic|Digest)\\s+|\\*\\*\\*[ \\t]+(?=[A-Za-z0-9._~+/\\-]{8,}=*(?![A-Za-z0-9._~+/\\-=])|(?!(?-i:[A-Z]?[a-z]{1,19}|[A-Z]{1,19})(?![A-Za-z0-9._~+/\\-=]|:[A-Za-z0-9._~+/\\-]))(?=[^\\s:]{4}|(?=\\S*[A-Za-z])(?=\\S*[0-9])\\S{6})[A-Za-z0-9._~+/\\-]+(?::[A-Za-z0-9._~+/\\-]+)*=*(?![A-Za-z0-9._~+/\\-=]|:[A-Za-z0-9._~+/\\-])|[A-Za-z]{4,7}[ \\t]*(?:[\\r\\n'\\\",;}\\]]|$))(?!(?:authorization|proxy\\-authorization|cookie|set\\-cookie|x\\-api\\-key|x\\-goog\\-api\\-key|api\\-key|apikey|x\\-api\\-token|x\\-auth\\-token|x\\-access\\-token)\\b\\s*[:=]))?)(?!\\[REDACTED\\])(?P<value>[^\\s,}\\]]+)",
+      34
+    ],
+    "_SUPPORT_BEARER_RE": [
+      "(?P<prefix>\\bBearer\\s+|\\bBasic\\s+(?!(?-i:[A-Z]?[a-z]{1,19}|[A-Z]{1,19})(?![A-Za-z0-9._~+/\\-=]|:[A-Za-z0-9._~+/\\-])))(?!(?:realm|scope|error|error_description|error_uri)=)(?=[^\\s]{8})[A-Za-z0-9._~+/\\-=]+(?::[A-Za-z0-9._~+/\\-=]+)*",
+      34
+    ]
+  },
+  "params": [
+    "accesstoken",
+    "apikey",
+    "auth",
+    "authtoken",
+    "clientsecret",
+    "code",
+    "idtoken",
+    "jwt",
+    "key",
+    "password",
+    "privatekey",
+    "refreshtoken",
+    "secret",
+    "secretkey",
+    "securitytoken",
+    "session",
+    "sig",
+    "signature",
+    "token",
+    "usertoken",
+    "xamzsecuritytoken",
+    "xamzsignature",
+    "xgoogsignature"
+  ],
+  "unavailable": "[redaction-unavailable]"
+}

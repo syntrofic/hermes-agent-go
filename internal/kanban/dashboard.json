@@ -1,0 +1,210 @@
+{
+  "Task": [
+    "id",
+    "title",
+    "body",
+    "assignee",
+    "status",
+    "priority",
+    "created_by",
+    "created_at",
+    "started_at",
+    "completed_at",
+    "workspace_kind",
+    "workspace_path",
+    "claim_lock",
+    "claim_expires",
+    "tenant",
+    "branch_name",
+    "project_id",
+    "result",
+    "idempotency_key",
+    "consecutive_failures",
+    "worker_pid",
+    "last_failure_error",
+    "max_runtime_seconds",
+    "last_heartbeat_at",
+    "current_run_id",
+    "workflow_template_id",
+    "current_step_key",
+    "skills",
+    "model_override",
+    "provider_override",
+    "reasoning_effort",
+    "max_retries",
+    "goal_mode",
+    "goal_max_turns",
+    "session_id",
+    "block_kind",
+    "block_recurrences",
+    "completion_contract"
+  ],
+  "Run": [
+    "id",
+    "task_id",
+    "profile",
+    "step_key",
+    "status",
+    "claim_lock",
+    "claim_expires",
+    "worker_pid",
+    "max_runtime_seconds",
+    "last_heartbeat_at",
+    "started_at",
+    "ended_at",
+    "outcome",
+    "summary",
+    "metadata",
+    "error"
+  ],
+  "Event": [
+    "id",
+    "task_id",
+    "kind",
+    "payload",
+    "created_at",
+    "run_id"
+  ],
+  "Comment": [
+    "id",
+    "task_id",
+    "author",
+    "body",
+    "created_at"
+  ],
+  "Attachment": [
+    "id",
+    "task_id",
+    "filename",
+    "stored_path",
+    "content_type",
+    "size",
+    "uploaded_by",
+    "created_at"
+  ],
+  "Columns": [
+    "triage",
+    "todo",
+    "scheduled",
+    "ready",
+    "running",
+    "blocked",
+    "review",
+    "done"
+  ],
+  "Workflow": {
+    "columns": [
+      {
+        "key": "triage",
+        "label": "Triage",
+        "icon": "◇",
+        "drag_target": true
+      },
+      {
+        "key": "todo",
+        "label": "Todo",
+        "icon": "◻",
+        "drag_target": true
+      },
+      {
+        "key": "scheduled",
+        "label": "Scheduled",
+        "icon": "⏱",
+        "drag_target": false
+      },
+      {
+        "key": "ready",
+        "label": "Ready",
+        "icon": "▶",
+        "drag_target": true
+      },
+      {
+        "key": "running",
+        "label": "Running",
+        "icon": "●",
+        "drag_target": false
+      },
+      {
+        "key": "blocked",
+        "label": "Blocked",
+        "icon": "⊘",
+        "drag_target": true
+      },
+      {
+        "key": "review",
+        "label": "Review",
+        "icon": "◎",
+        "drag_target": false
+      },
+      {
+        "key": "done",
+        "label": "Done",
+        "icon": "✓",
+        "drag_target": true
+      }
+    ],
+    "manual": {
+      "triage": [
+        "ready",
+        "todo"
+      ],
+      "todo": [
+        "ready",
+        "scheduled",
+        "triage"
+      ],
+      "scheduled": [
+        "ready",
+        "todo",
+        "triage"
+      ],
+      "ready": [
+        "blocked",
+        "done",
+        "review",
+        "scheduled",
+        "todo",
+        "triage"
+      ],
+      "running": [
+        "blocked",
+        "done",
+        "ready",
+        "review",
+        "scheduled",
+        "todo",
+        "triage"
+      ],
+      "blocked": [
+        "done",
+        "ready",
+        "scheduled",
+        "todo",
+        "triage"
+      ],
+      "review": [
+        "done",
+        "ready",
+        "todo",
+        "triage"
+      ],
+      "done": [
+        "ready",
+        "todo",
+        "triage"
+      ],
+      "archived": [
+        "ready",
+        "todo",
+        "triage"
+      ]
+    },
+    "archived": "archived"
+  },
+  "Severity": [
+    "warning",
+    "error",
+    "critical"
+  ],
+  "Estimate": "You estimate how much work an autonomous coding agent will spend on a kanban task. Given the task title and description, respond with STRICT JSON only (no prose, no code fence):\n{\"est_tokens\": <integer total tokens across the whole run>, \"complexity\": \"S\"|\"M\"|\"L\", \"rationale\": \"<one short sentence>\"}\nBase the token figure on a realistic multi-turn agent run (reading files, tool calls, edits, retries) — not a single reply. S≈small/localized, M≈multi-file, L≈broad or ambiguous. Be honest that this is a rough guess."
+}

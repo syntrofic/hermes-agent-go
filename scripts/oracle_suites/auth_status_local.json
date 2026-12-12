@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "name": "registered_status",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n",
+        ".env": "DEEPSEEK_API_KEY=TESTONLY_inert_deepseek\nGOOGLE_API_KEY=TESTONLY_inert_gemini\n",
+        "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"or\": [{\"id\": \"ali01\", \"label\": \"alias\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_ali01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}], \"openrouter\": [{\"id\": \"rt01\", \"label\": \"canonical\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_rt01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "status",
+            "openrouter"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "or"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "deepseek"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "gemini"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "anthropic"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "openai-codex"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "xai-oauth"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "nous"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [],
+      "scrub": [
+        "id=[0-9a-f]{6}"
+      ]
+    },
+    {
+      "name": "pool_strategy",
+      "files": {
+        "config.yaml": "credential_pool_strategies:\n  test-local: least_used\n",
+        "auth.json": "{\"version\": 1, \"providers\": {}, \"credential_pool\": {\"test-local\": [{\"id\": \"key01\", \"label\": \"Alpha\", \"auth_type\": \"api_key\", \"priority\": 0, \"source\": \"manual\", \"access_token\": \"TESTONLY_key01_mock_value\", \"request_count\": 0, \"last_status\": null, \"last_status_at\": null, \"last_error_code\": null, \"last_error_reason\": null, \"last_error_message\": null, \"last_error_reset_at\": null, \"metadata\": \"retained\"}, {\"id\": \"key02\", \"label\": \"Beta\", \"auth_type\": \"api_key\", \"priority\": 1, \"source\": \"manual\", \"access_token\": \"TESTONLY_key02_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 401, \"last_error_reason\": \"invalid_token\", \"last_error_message\": null, \"last_error_reset_at\": null, \"failure_reason\": \"invalid_grant\"}, {\"id\": \"key03\", \"label\": \"Gamma\", \"auth_type\": \"api_key\", \"priority\": 2, \"source\": \"manual\", \"access_token\": \"TESTONLY_key03_mock_value\", \"request_count\": 0, \"last_status\": \"dead\", \"last_status_at\": 4102444800, \"last_error_code\": null, \"last_error_reason\": \"invalid_grant\", \"last_error_message\": null, \"last_error_reset_at\": null}, {\"id\": \"key04\", \"label\": \"Delta\", \"auth_type\": \"api_key\", \"priority\": 3, \"source\": \"manual\", \"access_token\": \"TESTONLY_key04_mock_value\", \"request_count\": 0, \"last_status\": \"exhausted\", \"last_status_at\": 4102444800, \"last_error_code\": 429, \"last_error_reason\": \"usage_limit\", \"last_error_message\": null, \"last_error_reset_at\": null}]}, \"custom_field\": \"preserve\"}\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "priority",
+            "test-local",
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [],
+      "scrub": [
+        "id=[0-9a-f]{6}"
+      ]
+    },
+    {
+      "name": "dotenv",
+      "files": {
+        "config.yaml": "auth:\n  adopt_external_logins: false\n",
+        ".env": "OPENROUTER_API_KEY=TESTONLY_inert_openrouter\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "auth",
+            "list",
+            "openrouter"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "openrouter"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "remove",
+            "openrouter",
+            "1"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "list",
+            "openrouter"
+          ]
+        },
+        {
+          "argv": [
+            "auth",
+            "status",
+            "openrouter"
+          ]
+        }
+      ],
+      "stderr": true,
+      "watch": [
+        ".env"
+      ],
+      "scrub": [
+        "id=[0-9a-f]{6}"
+      ]
+    }
+  ]
+}

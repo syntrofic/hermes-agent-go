@@ -20,8 +20,9 @@ type Tool struct {
 
 // Session is a connected MCP server (stdio, HTTP/SSE, or mock). Close releases the transport.
 type Session struct {
-	Name  string
-	Tools []Tool
+	inventory inventory
+	Name      string
+	Tools     []Tool
 
 	list  func(context.Context) ([]Tool, error)
 	call  func(context.Context, string, map[string]any) (string, error)

@@ -1,0 +1,170 @@
+{
+  "cases": [
+    {
+      "name": "gateway_enroll",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "gateway",
+            "enroll"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "enroll",
+            "--token",
+            "TESTONLY"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "enroll",
+            "--token",
+            "TESTONLY",
+            "--connector-url",
+            "http://127.0.0.1:1/relay"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        ".env"
+      ],
+      "stderr": true
+    },
+    {
+      "name": "gateway_managed",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "gateway",
+            "enroll",
+            "--token",
+            "TESTONLY"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HERMES_MANAGED": "nix"
+          }
+        }
+      ],
+      "watch": [
+        ".env"
+      ],
+      "stderr": true
+    },
+    {
+      "name": "gateway_usage",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "gateway",
+            "migrate",
+            "--json"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "migrate",
+            "--apply"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "migrate",
+            "--restore"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "migrate",
+            "--status"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "migrate",
+            "--address",
+            "127.0.0.1:1"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        },
+        {
+          "argv": [
+            "gateway",
+            "migrate",
+            "--detach"
+          ],
+          "stdin": "",
+          "env": {
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1",
+            "AWS_EC2_METADATA_DISABLED": "true"
+          }
+        }
+      ],
+      "watch": [
+        ".env"
+      ],
+      "stderr": true
+    }
+  ]
+}

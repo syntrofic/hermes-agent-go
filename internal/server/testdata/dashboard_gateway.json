@@ -1,0 +1,174 @@
+{
+  "actions": [
+    {
+      "target": "start?profile=default",
+      "args": [
+        "-p",
+        "default",
+        "gateway",
+        "start"
+      ],
+      "response": {
+        "ok": true,
+        "pid": 1947,
+        "name": "gateway-start"
+      }
+    },
+    {
+      "target": "stop?profile=default",
+      "args": [
+        "-p",
+        "default",
+        "gateway",
+        "stop"
+      ],
+      "response": {
+        "ok": true,
+        "pid": 1947,
+        "name": "gateway-stop"
+      }
+    },
+    {
+      "target": "stop?profile=default&interrupt=true",
+      "args": [
+        "-p",
+        "default",
+        "gateway",
+        "stop",
+        "--interrupt"
+      ],
+      "response": {
+        "ok": true,
+        "pid": 1947,
+        "name": "gateway-stop"
+      }
+    },
+    {
+      "target": "restart?profile=default",
+      "args": [
+        "-p",
+        "default",
+        "gateway",
+        "restart",
+        "--interrupt"
+      ],
+      "response": {
+        "ok": true,
+        "pid": 1947,
+        "name": "gateway-restart"
+      }
+    },
+    {
+      "target": "migrate",
+      "args": [
+        "gateway",
+        "migrate",
+        "--multiplex",
+        "--yes"
+      ],
+      "response": {
+        "ok": true,
+        "pid": 1947,
+        "name": "gateway-migrate"
+      }
+    }
+  ],
+  "drains": [
+    {
+      "body": {},
+      "status": 200,
+      "response": {
+        "ok": true,
+        "action": "drain",
+        "draining": true,
+        "suppress_notification": false
+      }
+    },
+    {
+      "body": {
+        "action": "DRAIN",
+        "suppress_notification": true
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "action": "drain",
+        "draining": true,
+        "suppress_notification": true
+      }
+    },
+    {
+      "body": {
+        "action": "invalid"
+      },
+      "status": 400,
+      "response": {
+        "detail": "Unknown drain action 'invalid'; expected 'drain' or 'cancel'"
+      }
+    },
+    {
+      "body": {
+        "action": "cancel"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "action": "cancel",
+        "was_draining": true
+      }
+    },
+    {
+      "body": {
+        "action": "cancel"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "action": "cancel",
+        "was_draining": false
+      }
+    }
+  ],
+  "plan": {
+    "default_home": "/fixture",
+    "profiles": [
+      {
+        "profile": "default",
+        "home": "/fixture",
+        "pid": null,
+        "service": null,
+        "services": [],
+        "run_as_user": null,
+        "uid": null,
+        "runtime_home": null
+      },
+      {
+        "profile": "office",
+        "home": "/fixture/profiles/office",
+        "pid": 1947,
+        "service": {
+          "kind": "launchd",
+          "system": false
+        },
+        "services": [
+          {
+            "kind": "launchd",
+            "system": false
+          }
+        ],
+        "run_as_user": null,
+        "uid": null,
+        "runtime_home": null
+      }
+    ],
+    "standalone_by_config": [],
+    "multiplex_flag_on": false,
+    "live_served": null,
+    "already_multiplexed": false,
+    "interrupted": false,
+    "blockers": [],
+    "notices": [],
+    "eligible": true,
+    "command": "hermes gateway migrate --multiplex"
+  }
+}

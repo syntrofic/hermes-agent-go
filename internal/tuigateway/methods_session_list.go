@@ -49,7 +49,24 @@ func init() {
 	})
 
 	Register("session.active_list", func(c Conn, rid any, params map[string]any) any {
-		return OK(rid, map[string]any{"sessions": []any{}})
+		liveMu.Lock()
+		out := make([]any, 0, len(liveByRuntime))
+		for _, s := range liveByRuntime {
+			out = append(out, map[string]any{
+				"current":       false,
+				"id":            s.RuntimeID,
+				"last_active":   s.CreatedAt,
+				"message_count": len(s.History),
+				"model":         s.Model,
+				"preview":       "",
+				"session_key":   s.SessionKey,
+				"started_at":    s.CreatedAt,
+				"status":        "starting",
+				"title":         s.Title,
+			})
+		}
+		liveMu.Unlock()
+		return OK(rid, map[string]any{"sessions": out})
 	})
 }
 

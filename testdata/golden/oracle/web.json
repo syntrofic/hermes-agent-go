@@ -1,0 +1,327 @@
+{
+  "search": {
+    "tavily": {
+      "input": {
+        "results": [
+          {
+            "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+            "title": "中文",
+            "snippet": "one",
+            "content": "two"
+          },
+          {
+            "url": "https://8.8.8.8/intro",
+            "snippet": "three"
+          }
+        ]
+      },
+      "result": [
+        {
+          "title": "中文",
+          "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+          "description": "two",
+          "position": 1
+        },
+        {
+          "title": "",
+          "url": "https://8.8.8.8/intro",
+          "description": "",
+          "position": 2
+        }
+      ]
+    },
+    "perplexity": {
+      "input": {
+        "results": [
+          {
+            "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+            "title": "中文",
+            "snippet": "one",
+            "content": "two"
+          },
+          {
+            "url": "https://8.8.8.8/intro",
+            "snippet": "three"
+          }
+        ]
+      },
+      "result": [
+        {
+          "title": "中文",
+          "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+          "description": "one",
+          "position": 1
+        },
+        {
+          "title": "",
+          "url": "https://8.8.8.8/intro",
+          "description": "three",
+          "position": 2
+        }
+      ]
+    },
+    "firecrawl": {
+      "input": {
+        "data": {
+          "web": [
+            {
+              "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+              "title": "Result",
+              "description": "ok",
+              "siteName": "extra"
+            }
+          ]
+        }
+      },
+      "result": [
+        {
+          "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+          "title": "Result",
+          "description": "ok",
+          "siteName": "extra"
+        }
+      ]
+    }
+  },
+  "urls": [
+    "https://1.1.1.1/Bloom-filter/Intro_2",
+    "https://8.8.8.8/intro",
+    "https://9.9.9.9/"
+  ],
+  "query": "bloom filter intro 9.9.9.9",
+  "mcp": [
+    {
+      "input": "data: {\"result\": {\"content\": [{\"text\": \"A 文 B\"}]}}\r\n\r\n",
+      "result": "A 文 B"
+    },
+    {
+      "input": "{\"result\": {\"content\": [{\"text\": \"\\u793a\\u4f8b\"}]}}",
+      "result": "示例"
+    }
+  ],
+  "exa": {
+    "input": "Title: First\nURL: https://1.1.1.1/\nHighlights:\nabc\n世界\nAuthor: B\n---\nTitle: Second\nURL: https://8.8.8.8/",
+    "result": [
+      {
+        "url": "https://1.1.1.1/",
+        "title": "First",
+        "description": "abc 世界",
+        "position": 1
+      },
+      {
+        "url": "https://8.8.8.8/",
+        "title": "Second",
+        "description": "",
+        "position": 2
+      }
+    ]
+  },
+  "excerpts": [
+    {
+      "input": "文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A\nbbbbbbbbbb\ntail",
+      "result": "文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A文🙂A\n\n[... middle omitted — see footer ...]\n\ntail\n\n──────── [TRUNCATED] ────────\nShowing 24 chars (head) + 4 chars (tail) of 52 total clean characters.\nFull text could not be stored; re-run web_extract on a more specific URL or open it in the browser for the complete page.\n─────────────────────────────",
+      "limit": 32,
+      "path": null
+    },
+    {
+      "input": "x\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\n",
+      "result": "x\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\n\n[... middle omitted — see footer ...]\n\nx\nx\nx\n\n\n──────── [TRUNCATED] ────────\nShowing 23 chars (head) + 6 chars (tail) of 60 total clean characters.\nFull text saved to: /tmp/fixture.md\nTo read the omitted middle: read_file path=\"/tmp/fixture.md\" offset=13 limit=200  (the file is the complete page; raise/lower offset to page through it).\n─────────────────────────────",
+      "limit": 32,
+      "path": "/tmp/fixture.md"
+    }
+  ],
+  "pages": [
+    {
+      "input": "![ Hello ](data:image/png;base64,aabb) test",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "[IMAGE: Hello] test",
+        "error": null
+      }
+    },
+    {
+      "input": "![remote](https://1.1.1.1/test.jpg)",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "![remote](https://1.1.1.1/test.jpg)",
+        "error": null
+      }
+    },
+    {
+      "input": "( data:image/jpeg;base64,YWJj )",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "[IMAGE]",
+        "error": null
+      }
+    },
+    {
+      "input": "data:image/png;base64,AABB=",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "[IMAGE]",
+        "error": null
+      }
+    },
+    {
+      "input": "SQLite format 3\u0000blob",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "",
+        "error": "URL returned binary content (SQLite database), not a page. Download it with the terminal (curl -L -o) and use read_file (SQLite/Office/PDF auto-extract) or terminal utilities on the file."
+      }
+    },
+    {
+      "input": "PK\u0003\u0004body",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "",
+        "error": "URL returned binary content (ZIP archive (also docx/xlsx/jar/apk)), not a page. Download it with the terminal (curl -L -o) and use read_file (SQLite/Office/PDF auto-extract) or terminal utilities on the file."
+      }
+    },
+    {
+      "input": "GIF89a",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "",
+        "error": "URL returned binary content (GIF image data), not a page. Download it with the terminal (curl -L -o) and use read_file (SQLite/Office/PDF auto-extract) or terminal utilities on the file."
+      }
+    },
+    {
+      "input": "ELF",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "",
+        "error": "URL returned binary content (ELF executable), not a page. Download it with the terminal (curl -L -o) and use read_file (SQLite/Office/PDF auto-extract) or terminal utilities on the file."
+      }
+    },
+    {
+      "input": "MZ sample",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "MZ sample",
+        "error": null
+      }
+    },
+    {
+      "input": "MM\u0000*",
+      "result": {
+        "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+        "title": "",
+        "content": "",
+        "error": "URL returned binary content (TIFF image data (big-endian)), not a page. Download it with the terminal (curl -L -o) and use read_file (SQLite/Office/PDF auto-extract) or terminal utilities on the file."
+      }
+    }
+  ],
+  "digests": [
+    {
+      "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+      "key": "6665886fd3644014",
+      "slug": "1.1.1.1"
+    },
+    {
+      "url": "https://8.8.8.8/intro",
+      "key": "55e3962472fc2a8c",
+      "slug": "8.8.8.8"
+    },
+    {
+      "url": "https://9.9.9.9/",
+      "key": "611bdc47d50c0f02",
+      "slug": "9.9.9.9"
+    }
+  ],
+  "xai": [
+    {
+      "input": {
+        "citations": [
+          "https://1.1.1.1/Bloom-filter/Intro_2",
+          "https://8.8.8.8/intro",
+          "https://9.9.9.9/"
+        ]
+      },
+      "result": [
+        {
+          "title": "",
+          "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+          "description": "",
+          "position": 1
+        },
+        {
+          "title": "",
+          "url": "https://8.8.8.8/intro",
+          "description": "",
+          "position": 2
+        },
+        {
+          "title": "",
+          "url": "https://9.9.9.9/",
+          "description": "",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "input": {
+        "output": [
+          {
+            "type": "message",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hi [ref]",
+                "annotations": [
+                  {
+                    "type": "url_citation",
+                    "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+                    "start_index": 3,
+                    "end_index": 8
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "result": [
+        {
+          "title": "",
+          "url": "https://1.1.1.1/Bloom-filter/Intro_2",
+          "description": "Hi",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "input": {
+        "output": [
+          {
+            "type": "message",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "body {\"results\":[{\"url\":\"https://1.1.1.1/\",\"title\":\"test\"}]}"
+              }
+            ]
+          }
+        ]
+      },
+      "result": [
+        {
+          "title": "test",
+          "url": "https://1.1.1.1/",
+          "description": "",
+          "position": 1
+        }
+      ]
+    }
+  ]
+}

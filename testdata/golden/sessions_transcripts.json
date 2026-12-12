@@ -1,0 +1,691 @@
+{
+  "sample": {
+    "id": "two/一?#&\" <>",
+    "started_at": 1700000000,
+    "title": "A long title > 50 characters with a <b> and & 'quotes' {script_nonce} 🚀",
+    "system_prompt": "<system> & 'quoted'",
+    "model": "test/model",
+    "source": "cli",
+    "message_count": 6,
+    "messages": [
+      {
+        "role": "system",
+        "content": "persona"
+      },
+      {
+        "role": "user",
+        "id": 2,
+        "timestamp": 1700000001,
+        "platform_message_id": "evt-2",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello 世界"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "data:,ignore"
+            }
+          },
+          {
+            "type": "other",
+            "src": "🍎"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "Listing",
+        "timestamp": 1700000002,
+        "reasoning": "Think & test",
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "function": {
+              "name": "tool<'arg'>",
+              "arguments": "{\"env\":[\"DB_PASSWORD=TESTONLY-passphrase\"],\"safe\":\"keep\"}"
+            }
+          },
+          {
+            "function": {
+              "name": "bad-json",
+              "arguments": "{oops<&>"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_1",
+        "content": "a.txt\n<b>.txt",
+        "timestamp": 1700000003
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "other"
+      },
+      {
+        "role": "session_meta",
+        "content": "transcript metadata"
+      },
+      {
+        "role": "foo\" <script> &",
+        "content": "<b>tool</b>",
+        "timestamp": "<a>"
+      }
+    ]
+  },
+  "sample_html": "68305ce6f7ad14eecf408a54001e5a8f75c6e027a05d1c689fe6a502bb5da2cd",
+  "sample_trace": "{\"parentUuid\": null, \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"two/一?#&\\\" <>\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000001\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"Hello 世界\"}, {\"type\": \"text\", \"text\": \"[image omitted]\"}, {\"type\": \"text\", \"text\": \"{\\\"type\\\": \\\"other\\\", \\\"src\\\": \\\"\\\\ud83c\\\\udf4e\\\"}\"}]}}\n{\"parentUuid\": \"00000000-0000-0000-0000-000000000001\", \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"two/一?#&\\\" <>\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000002\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"model\": \"test/model\", \"content\": [{\"type\": \"text\", \"text\": \"Listing\"}, {\"type\": \"tool_use\", \"id\": \"call_1\", \"name\": \"tool<'arg'>\", \"input\": {\"env\": [\"***\"], \"safe\": \"keep\"}}, {\"type\": \"tool_use\", \"id\": \"toolu_0000000000000000\", \"name\": \"bad-json\", \"input\": {\"_raw\": \"{oops<&>\"}}]}}\n{\"parentUuid\": \"00000000-0000-0000-0000-000000000002\", \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"two/一?#&\\\" <>\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000004\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"call_1\", \"content\": \"a.txt\\n<b>.txt\"}]}}\n{\"parentUuid\": \"00000000-0000-0000-0000-000000000004\", \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"two/一?#&\\\" <>\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000005\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"model\": \"test/model\", \"content\": [{\"type\": \"text\", \"text\": \"\"}]}}\n{\"parentUuid\": \"00000000-0000-0000-0000-000000000005\", \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"two/一?#&\\\" <>\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000006\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"transcript metadata\"}}\n{\"parentUuid\": \"00000000-0000-0000-0000-000000000006\", \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"two/一?#&\\\" <>\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000007\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"<b>tool</b>\"}}\n",
+  "sample_prompts": "{\"session_id\": \"two/一?#&\\\" <>\", \"index\": 1, \"created_at\": \"2023-11-14T22:13:21Z\", \"role\": \"user\", \"text\": \"Hello 世界\\n{\\\"image_url\\\": {\\\"url\\\": \\\"data:,ignore\\\"}, \\\"type\\\": \\\"image_url\\\"}\\n{\\\"src\\\": \\\"🍎\\\", \\\"type\\\": \\\"other\\\"}\", \"message_id\": 2, \"event_id\": \"evt-2\"}\n",
+  "sample_md": "# User prompts for session two/一?#&\" <>\n- Session ID: `two/一?#&\" <>`\n- Source: `cli`\n- Model: `test/model`\n- Title: A long title > 50 characters with a <b> and & 'quotes' {script_nonce} 🚀\n- Started: 2023-11-14T22:13:20Z\n- Messages: 6\n\n## 1. 2023-11-14T22:13:21Z\nMessage ID: `2`\n\nHello 世界\n{\"image_url\": {\"url\": \"data:,ignore\"}, \"type\": \"image_url\"}\n{\"src\": \"🍎\", \"type\": \"other\"}\n",
+  "sample_qmd": "---\nsession_id: \"two/一?#&\\\" <>\"\ntitle: \"A long title > 50 characters with a <b> and & 'quotes' {script_nonce} 🚀\"\nsource: \"cli\"\ncreated_at: \"2023-11-14T22:13:20Z\"\nupdated_at: \"\"\nended_at: \"\"\nmodel: \"test/model\"\nprovider: null\ncwd: null\narchived: false\nmessage_count: 7\ntool_call_count: 0\nformat: \"qmd\"\nexported_at: \"2026-01-02T03:04:05.678000Z\"\nexporter: \"hermes sessions export (md/qmd) v1\"\n---\n\n# A long title > 50 characters with a <b> and & 'quotes' {script_nonce} 🚀\n\nSession ID: `two/一?#&\" <>`\n\nSource: `cli`\n\n## Messages\n\n### System\n\npersona\n\n\n### User — 2023-11-14T22:13:21Z\n\n```json\n[\n  {\n    \"type\": \"text\",\n    \"text\": \"Hello 世界\"\n  },\n  {\n    \"type\": \"image_url\",\n    \"image_url\": {\n      \"url\": \"data:,ignore\"\n    }\n  },\n  {\n    \"type\": \"other\",\n    \"src\": \"🍎\"\n  }\n]\n```\n\n\n### Assistant — 2023-11-14T22:13:22Z\n\nListing\n\n\n\n## Tool calls\n\n```json\n[\n  {\n    \"id\": \"call_1\",\n    \"function\": {\n      \"name\": \"tool<'arg'>\",\n      \"arguments\": \"{\\\"env\\\":[\\\"DB_PASSWORD=TESTONLY-passphrase\\\"],\\\"safe\\\":\\\"keep\\\"}\"\n    }\n  },\n  {\n    \"function\": {\n      \"name\": \"bad-json\",\n      \"arguments\": \"{oops<&>\"\n    }\n  }\n]\n```\n\n\n### Tool — 2023-11-14T22:13:23Z\n\na.txt\n<b>.txt\n\n\n### Assistant\n\n\n### Session_meta\n\ntranscript metadata\n\n\n### Foo\" <script> & — <a>\n\n<b>tool</b>\n\n## Export verification\n\n- Session id: `two/一?#&\" <>`\n- Exported messages: `7`\n- Source DB message count at export: `6`\n- Exported at: `2026-01-02T03:04:05.678000Z`\n- SHA256 of exported body: `202131d9be2970109083417ad6e79abcb1644697f117c29afce003eeb082bda1`\n",
+  "cli": [
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "--session-id",
+        "sess-alp",
+        "html-dir/"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session to html-dir/hermes_session_sess-alpha.html (HTML)\n",
+      "files": {
+        "html-dir/hermes_session_sess-alpha.html": "3485e13eab7dfa638c50602d36f5af1257ae1822460a12b84539e02b91128c28"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "history.html"
+      ],
+      "code": 0,
+      "stdout": "Exported 11 sessions to history.html (HTML)\n",
+      "files": {
+        "history.html": "f327d6a9ec67417ed2628539475ce5ce7727f5027ae13ac2a8ced0d7b4ae1d2c"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "--source",
+        "missing",
+        "empty.html"
+      ],
+      "code": 0,
+      "stdout": "Exported 0 sessions to empty.html (HTML)\n",
+      "files": {
+        "empty.html": "d5f1c3635a834ce8b10e0e2dd8564a397370853c2e9c04d915641a015273d1da"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "--source",
+        "cli",
+        "--dry-run",
+        "unused.html"
+      ],
+      "code": 0,
+      "stdout": "Would export 4 session(s) (source 'cli').\n  sess-alpha  cli\n  sess-gamma  cli\n  sess-empty  cli\n  sess-hidden  cli\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "HTML export requires an output file path.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html"
+      ],
+      "code": 1,
+      "stdout": "HTML export requires an output file path.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "--session-id",
+        "missing",
+        "missing.html"
+      ],
+      "code": 1,
+      "stdout": "No session 'missing'. Run: hermes sessions list to find the id.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "html",
+        "--only",
+        "user-prompts",
+        "unused.html"
+      ],
+      "code": 1,
+      "stdout": "--only user-prompts supports --format jsonl or md.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "--session-id",
+        "sess-alp",
+        "trace-dir/"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session trace to trace-dir/sess-alpha.trace.jsonl\n",
+      "files": {
+        "trace-dir/sess-alpha.trace.jsonl": "4ff383f61527c6eb692f2347a7780ece7b253f0b4411b3dd298b3c9b03ae59a8"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "--session-id",
+        "sess-alpha",
+        "-"
+      ],
+      "code": 0,
+      "stdout": "{\"parentUuid\": null, \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"sess-alpha\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000001\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"Hello from alpha\"}}\n{\"parentUuid\": \"00000000-0000-0000-0000-000000000001\", \"isSidechain\": false, \"userType\": \"external\", \"cwd\": \"/TESTONLY\", \"sessionId\": \"sess-alpha\", \"version\": \"hermes-agent\", \"gitBranch\": \"\", \"uuid\": \"00000000-0000-0000-0000-000000000002\", \"timestamp\": \"2026-01-02T03:04:05.678Z\", \"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"model\": \"unknown\", \"content\": [{\"type\": \"text\", \"text\": \"Hi alpha\"}]}}\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "--source",
+        "cli",
+        "traces/"
+      ],
+      "code": 0,
+      "stdout": "Exported 3 session trace(s) to traces\n",
+      "files": {
+        "traces/sess-alpha.trace.jsonl": "4ff383f61527c6eb692f2347a7780ece7b253f0b4411b3dd298b3c9b03ae59a8",
+        "traces/sess-gamma.trace.jsonl": "7991cc4f9ee3c99002ea70e9208135f02fd42c13932474c85b4f05faeb2b95df",
+        "traces/sess-hidden.trace.jsonl": "71945b47bd4ec7efb9e9ccc8dd60b473bc465b38f3b03eed4e30324810711500"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "--session-id",
+        "sess-empty",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "No transcript to export for session 'sess-empty'.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "--session-id",
+        "missing",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "No session 'missing'. Run: hermes sessions list to find the id.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "No transcript to export for session 'sess-empty'.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "trace",
+        "--upload",
+        "--source",
+        "cli",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "--upload exports one session: pass --session-id (or drop filters to use the most recent).\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--session-id",
+        "sess-alpha",
+        "--only",
+        "user-prompts",
+        "-"
+      ],
+      "code": 0,
+      "stdout": "{\"session_id\": \"sess-alpha\", \"index\": 1, \"created_at\": \"2026-01-15T12:00:01Z\", \"role\": \"user\", \"text\": \"Hello from alpha\", \"message_id\": 1}\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--only",
+        "user-prompts",
+        "--source",
+        "cli",
+        "-"
+      ],
+      "code": 0,
+      "stdout": "# User prompts export\n\n## Session sess-alpha\n- Session ID: `sess-alpha`\n- Source: `cli`\n- Title: Alpha chat\n- Started: 2026-01-15T12:00:00Z\n- Messages: 2\n\n### 1. 2026-01-15T12:00:01Z\nMessage ID: `1`\n\nHello from alpha\n\n## Session sess-gamma\n- Session ID: `sess-gamma`\n- Source: `cli`\n- Title: Gamma title\n- Started: 2026-03-01T12:00:00Z\n- Messages: 1\n\n### 1. 2026-03-01T12:00:01Z\nMessage ID: `4`\n\nGamma prompt\n\n## Session sess-empty\n- Session ID: `sess-empty`\n- Source: `cli`\n- Title: Empty one\n- Started: 2026-05-01T12:00:00Z\n- Messages: 0\n\n_No user prompts found._\n\n## Session sess-hidden\n- Session ID: `sess-hidden`\n- Source: `cli`\n- Title: Hidden\n- Started: 2026-06-01T12:00:00Z\n- Messages: 1\n\n### 1. 2026-06-01T12:00:01Z\nMessage ID: `6`\n\nsecret hidden\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--session-id",
+        "sess-alp",
+        "json-out/"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session to json-out/hermes_session_sess-alpha.jsonl\n",
+      "files": {
+        "json-out/hermes_session_sess-alpha.jsonl": "196b7602dcf17da08d979bc5411695c86841deb2e52e002499bb4adab71862e2"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--source",
+        "cli",
+        "cli-sessions.jsonl"
+      ],
+      "code": 0,
+      "stdout": "Exported 4 sessions to cli-sessions.jsonl\n",
+      "files": {
+        "cli-sessions.jsonl": "a2b2dc653287d5b847a81399d5b85739dc5e57aceee583c3e81e3e87a941b95c"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--source",
+        "cli",
+        "--dry-run",
+        "unused.jsonl"
+      ],
+      "code": 0,
+      "stdout": "Would export 4 session(s) (source 'cli').\n  sess-alpha  cli\n  sess-gamma  cli\n  sess-empty  cli\n  sess-hidden  cli\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--source",
+        "missing",
+        "empty-jsonl/"
+      ],
+      "code": 0,
+      "stdout": "Exported 0 sessions to empty-jsonl/hermes_sessions.jsonl\n",
+      "files": {
+        "empty-jsonl/hermes_sessions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--session-id",
+        "sess-beta",
+        "--redact",
+        "scrubbed.jsonl"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session to scrubbed.jsonl\n",
+      "files": {
+        "scrubbed.jsonl": "ba92a326554583d542f7ef3ba21c4e257bceced3e2218b38e4a5a5e4682bd332"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--session-id",
+        "sess-beta",
+        "raw.jsonl"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session to raw.jsonl\n",
+      "files": {
+        "raw.jsonl": "afd7e5aa269e005278af84cdd5c8936ea7b503a0f82659fcb97126166c4a3b32"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "all-dir/"
+      ],
+      "code": 0,
+      "stdout": "Exported 11 sessions to all-dir/hermes_sessions.jsonl\n",
+      "files": {
+        "all-dir/hermes_sessions.jsonl": "e12e946a07e92403150c525b06b482ce2055ee8c217a630340ba5fc135c782c3"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "jsonl",
+        "--dry-run",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "--dry-run requires at least one filter.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "sess-alpha",
+        "single-md"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (2 messages) to single-md/sess-alpha-alpha-chat.md\n",
+      "files": {
+        "single-md/manifest.jsonl": "65e4ff6a7ee17dd46625e008c45e2ac29b44d7946a21c28191371a43292bc469",
+        "single-md/sess-alpha-alpha-chat.md": "289b24e96786cd0cbd1a5e8cb76d1999d8b86b16958955682d73a806bf2197c8"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "sess-beta",
+        "--redact",
+        "scrub-md"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (3 messages) to scrub-md/sess-beta-db_password.md\n",
+      "files": {
+        "scrub-md/manifest.jsonl": "1f031ab66119c7e0a0117727503dd082dbfd62758e5827d6498db75edab1f32d",
+        "scrub-md/sess-beta-db_password.md": "ee3ae3459bf6a982eb3b21830cc0ef89ceedb520c4151121409ed920089540fe"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "qmd",
+        "--session-id",
+        "sess-beta",
+        "quarto"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (3 messages) to quarto/sess-beta-db_password-testonly-example-credential.qmd\n",
+      "files": {
+        "quarto/manifest.jsonl": "cb527d89f67767fd4bc36badbb5e8cf620988a347f300029d1516d398b3731a8",
+        "quarto/sess-beta-db_password-testonly-example-credential.qmd": "6d4ad993c07844d95b3c94c68d2118012e058ea7d27ab803e168d40b04407a5b"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "qmd",
+        "--session-id",
+        "sess-empty",
+        "empty-quarto"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (0 messages) to empty-quarto/sess-empty-empty-one.qmd\n",
+      "files": {
+        "empty-quarto/manifest.jsonl": "eabfa40735c4725907a1b544220ce48b057e1fb4a08a3ed54f6e675fe3703c02",
+        "empty-quarto/sess-empty-empty-one.qmd": "2636cea9b490526456533acf125b4ffadfbb619cc3fe77c739b920e0b2718e75"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--source",
+        "cli",
+        "bulk-md/"
+      ],
+      "code": 0,
+      "stdout": "Exported 4 session(s) to bulk-md\n",
+      "files": {
+        "bulk-md/manifest.jsonl": "445a0aa7b0ce4d8bde59cde722a40a61ec2b65fbeb04f557bd759dd9d8ab0e0e",
+        "bulk-md/sess-alpha-alpha-chat.md": "289b24e96786cd0cbd1a5e8cb76d1999d8b86b16958955682d73a806bf2197c8",
+        "bulk-md/sess-empty-empty-one.md": "c255581d0923f4cf6fb171ae48b40aa260ae9586377eeac67ef3f9c22862b068",
+        "bulk-md/sess-gamma-gamma-title.md": "ebc84352e9c095eee03a0dfb8edc6a478a9a3ac6b74aa7dcf41585224e323951",
+        "bulk-md/sess-hidden-hidden.md": "7523acc786d32b350ac5d4b7a32d9e91ba11dad1fe8b824506ec04f6f0955a3a"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "qmd",
+        "--source",
+        "cli",
+        "--dry-run",
+        "dry-qmd"
+      ],
+      "code": 0,
+      "stdout": "Would export 4 session(s) (source 'cli').\n  sess-alpha  cli\n  sess-gamma  cli\n  sess-empty  cli\n  sess-hidden  cli\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "lineage-a",
+        "--lineage",
+        "logical",
+        "lineage"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (2 messages) to lineage/lineage-b-last-segment.md\n",
+      "files": {
+        "lineage/lineage-b-last-segment.md": "4898837d0dc31c2d402395f15c7881a02f010eb72704812bc07b716ec9b5130f",
+        "lineage/manifest.jsonl": "d661c9cb9cf6299d662688c253fac68a4b6f81ed02091c4e04f325341af1a985"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "lineage-b",
+        "--lineage",
+        "logical",
+        "tip"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (2 messages) to tip/lineage-b-last-segment.md\n",
+      "files": {
+        "tip/lineage-b-last-segment.md": "4898837d0dc31c2d402395f15c7881a02f010eb72704812bc07b716ec9b5130f",
+        "tip/manifest.jsonl": "5f21b50fe48d497f21adbf93f32eeb3582bb8b798425006ce6e045389fd4a8f1"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "lineage-fork",
+        "--lineage",
+        "logical",
+        "fork"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (1 message) to fork/lineage-fork-fork.md\n",
+      "files": {
+        "fork/lineage-fork-fork.md": "d7564eb7ba4c07186f1fe51f84eb66fad9614937630461fbaeb00c41fd0d508a",
+        "fork/manifest.jsonl": "b140275cbec13f458d952a50b30ae7e23715a10c3fca966844e0e9dd61fcd469"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "qmd",
+        "--session-id",
+        "lineage-reset",
+        "--lineage",
+        "logical",
+        "reset"
+      ],
+      "code": 0,
+      "stdout": "Exported 1 session (1 message) to reset/lineage-reset-reset.qmd\n",
+      "files": {
+        "reset/lineage-reset-reset.qmd": "85868120b251d9829807cc91cb62a34817319c03bcf2f75ea7ca8d253938eacc",
+        "reset/manifest.jsonl": "0de2a615d281ff03c08540680887b35cd081051e8df919b3ac84b83508ad6f2f"
+      }
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md"
+      ],
+      "code": 1,
+      "stdout": "Refusing bulk export without a filter. Pass --session-id or at least one filter (e.g. --older-than 90, --source telegram).\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "sess-alpha",
+        "--delete-after-verified",
+        "none"
+      ],
+      "code": 1,
+      "stdout": "--delete-after-verified requires --yes.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "qmd",
+        "--delete-after-verified",
+        "--yes",
+        "none"
+      ],
+      "code": 1,
+      "stdout": "--delete-after-verified is only supported with --session-id.\n",
+      "files": {}
+    },
+    {
+      "argv": [
+        "sessions",
+        "export",
+        "--format",
+        "md",
+        "--session-id",
+        "missing",
+        "-"
+      ],
+      "code": 1,
+      "stdout": "No session 'missing'. Run: hermes sessions list to find the id.\n",
+      "files": {}
+    }
+  ]
+}

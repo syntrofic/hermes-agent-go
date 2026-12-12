@@ -1,0 +1,63 @@
+[
+ {
+  "can_change_path": false,
+  "entry": {
+   "is_directory": true,
+   "mime_type": null,
+   "name": "sub",
+   "path": "<root>/sub",
+   "size": null
+  },
+  "locked_root": "<root>",
+  "ok": true,
+  "path": "<root>/sub",
+  "root": "<root>"
+ },
+ {
+  "can_change_path": false,
+  "entry": {
+   "is_directory": false,
+   "mime_type": "text/plain",
+   "name": "value.txt",
+   "path": "<root>/sub/value.txt",
+   "size": 5
+  },
+  "locked_root": "<root>",
+  "ok": true,
+  "path": "<root>/sub/value.txt",
+  "root": "<root>"
+ },
+ {
+  "can_change_path": false,
+  "entries": [
+   {
+    "is_directory": false,
+    "mime_type": "text/plain",
+    "name": "value.txt",
+    "path": "<root>/sub/value.txt",
+    "size": 5
+   }
+  ],
+  "locked_root": "<root>",
+  "parent": "<root>",
+  "path": "<root>/sub",
+  "root": "<root>"
+ },
+ {
+  "can_change_path": false,
+  "data_url": "data:text/plain;base64,SGVsbG8=",
+  "locked_root": "<root>",
+  "mime_type": "text/plain",
+  "name": "value.txt",
+  "path": "<root>/sub/value.txt",
+  "root": "<root>",
+  "size": 5
+ },
+ {
+  "can_change_path": false,
+  "locked_root": "<root>",
+  "ok": true,
+  "path": "<root>/sub/value.txt",
+  "root": "<root>"
+ }
+]

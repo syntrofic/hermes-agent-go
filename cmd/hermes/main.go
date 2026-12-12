@@ -4,8 +4,10 @@ import (
 	"os"
 
 	"github.com/syntrofic/hermes-agent-go/internal/cli"
+	"github.com/syntrofic/hermes-agent-go/internal/gatewayattach"
 )
 
 func main() {
-	os.Exit(cli.Run(os.Args[1:], os.Stdout, os.Stderr))
+	gatewayattach.UseProcessLauncher()
+	os.Exit(cli.Main(os.Args[1:]))
 }

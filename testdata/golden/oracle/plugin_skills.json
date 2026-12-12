@@ -1,0 +1,493 @@
+{
+  "files": {
+    "config.yaml": "{\"plugins\": {\"enabled\": [\"orbit.demo\", \"foo.bar\", \"foo-bar\"], \"disabled\": [\"disabled\"]}, \"skills\": {\"disabled\": [\"orbit-demo:hidden\"]}}",
+    "plugins/orbit.demo/plugin.json": "{\"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\", \"name\": \"orbit.demo\"}",
+    "plugins/orbit.demo/skills/run/SKILL.md": "---\nname: run\ndescription: orbit.demo run.\n---\nBody of orbit.demo run.\nFolder ${HERMES_SKILL_DIR}. Session ${HERMES_SESSION_ID}.\n",
+    "plugins/orbit.demo/skills/sibling/SKILL.md": "---\nname: sibling\ndescription: orbit.demo sibling.\n---\nBody of orbit.demo sibling.\nFolder ${HERMES_SKILL_DIR}. Session ${HERMES_SESSION_ID}.\n",
+    "plugins/orbit.demo/skills/hidden/SKILL.md": "---\nname: hidden\ndescription: orbit.demo hidden.\n---\nBody of orbit.demo hidden.\nFolder ${HERMES_SKILL_DIR}. Session ${HERMES_SESSION_ID}.\n",
+    "plugins/foo.bar/plugin.json": "{\"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\", \"name\": \"foo.bar\"}",
+    "plugins/foo.bar/skills/workflow/SKILL.md": "---\nname: workflow\ndescription: foo.bar workflow.\n---\nBody of foo.bar workflow.\nFolder ${HERMES_SKILL_DIR}. Session ${HERMES_SESSION_ID}.\n",
+    "plugins/foo-bar/plugin.json": "{\"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\", \"name\": \"foo-bar\"}",
+    "plugins/foo-bar/skills/workflow/SKILL.md": "---\nname: workflow\ndescription: foo-bar workflow.\n---\nBody of foo-bar workflow.\nFolder ${HERMES_SKILL_DIR}. Session ${HERMES_SESSION_ID}.\n",
+    "plugins/disabled/plugin.json": "{\"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\", \"name\": \"disabled\"}",
+    "plugins/disabled/skills/hidden/SKILL.md": "---\nname: hidden\ndescription: disabled hidden.\n---\nBody of disabled hidden.\nFolder ${HERMES_SKILL_DIR}. Session ${HERMES_SESSION_ID}.\n",
+    "plugins/orbit.demo/skills/run/references/notes.md": "﻿Rêf. 例.\n",
+    "plugins/orbit.demo/skills/run/assets/nested/test.txt": "data\n",
+    "plugins/orbit.demo/skills/run/scripts/example.sh": "echo example\n",
+    "skills/acme/local/SKILL.md": "---\nname: local\ndescription: Local skill\n---\n# Local\n"
+  },
+  "cases": [
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": true,
+        "name": "orbit-demo:run",
+        "content": "[Bundle context: This skill is part of the 'orbit-demo' plugin.\nSibling skills: hidden, sibling.\nUse qualified form to invoke siblings (e.g. orbit-demo:hidden).]\n\n---\nname: run\ndescription: orbit.demo run.\n---\nBody of orbit.demo run.\nFolder <PROFILE>/plugins/orbit.demo/skills/run. Session unit-session.\n",
+        "description": "orbit.demo run.",
+        "linked_files": {
+          "references": [
+            "references/notes.md"
+          ],
+          "assets": [
+            "assets/nested/test.txt"
+          ],
+          "scripts": [
+            "scripts/example.sh"
+          ]
+        },
+        "readiness_status": "available",
+        "skill_dir": "<PROFILE>/plugins/orbit.demo/skills/run"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "plugin:orbit-demo:run",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": true,
+        "name": "orbit-demo:run",
+        "content": "[Bundle context: This skill is part of the 'orbit-demo' plugin.\nSibling skills: hidden, sibling.\nUse qualified form to invoke siblings (e.g. orbit-demo:hidden).]\n\n---\nname: run\ndescription: orbit.demo run.\n---\nBody of orbit.demo run.\nFolder <PROFILE>/plugins/orbit.demo/skills/run. Session unit-session.\n",
+        "description": "orbit.demo run.",
+        "linked_files": {
+          "references": [
+            "references/notes.md"
+          ],
+          "assets": [
+            "assets/nested/test.txt"
+          ],
+          "scripts": [
+            "scripts/example.sh"
+          ]
+        },
+        "readiness_status": "available",
+        "skill_dir": "<PROFILE>/plugins/orbit.demo/skills/run"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "agent-plugin-orbit-demo-25db2c21:run",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": true,
+        "name": "orbit-demo:run",
+        "content": "[Bundle context: This skill is part of the 'orbit-demo' plugin.\nSibling skills: hidden, sibling.\nUse qualified form to invoke siblings (e.g. orbit-demo:hidden).]\n\n---\nname: run\ndescription: orbit.demo run.\n---\nBody of orbit.demo run.\nFolder <PROFILE>/plugins/orbit.demo/skills/run. Session unit-session.\n",
+        "description": "orbit.demo run.",
+        "linked_files": {
+          "references": [
+            "references/notes.md"
+          ],
+          "assets": [
+            "assets/nested/test.txt"
+          ],
+          "scripts": [
+            "scripts/example.sh"
+          ]
+        },
+        "readiness_status": "available",
+        "skill_dir": "<PROFILE>/plugins/orbit.demo/skills/run"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:hidden",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Skill 'orbit-demo:hidden' is disabled."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:absent",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Skill 'absent' not found in plugin 'orbit-demo'.",
+        "available_skills": [
+          "orbit-demo:hidden",
+          "orbit-demo:run",
+          "orbit-demo:sibling"
+        ],
+        "hint": "The 'orbit-demo' plugin provides 3 skill(s)."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "disabled:hidden",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Skill 'disabled:hidden' not found.",
+        "available_skills": [
+          "local"
+        ],
+        "hint": "Use skills_list to see all available skills"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "bad ns:foo",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid namespace 'bad ns' in 'bad ns:foo'. Namespaces must match [a-zA-Z0-9_-]+."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "acme:../bad",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Skill name cannot contain '..' path traversal components.",
+        "hint": "Use a skill name or relative path within the skills directory."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "C:\\test",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Skill name must be a relative path within the skills directory.",
+        "hint": "Use a skill name or relative path within the skills directory."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "foo-bar:workflow",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": true,
+        "name": "foo-bar:workflow",
+        "content": "[Bundle context: This skill is part of the 'foo-bar' plugin.]\n\n---\nname: workflow\ndescription: foo-bar workflow.\n---\nBody of foo-bar workflow.\nFolder <PROFILE>/plugins/foo-bar/skills/workflow. Session unit-session.\n",
+        "description": "foo-bar workflow.",
+        "linked_files": null,
+        "readiness_status": "available",
+        "skill_dir": "<PROFILE>/plugins/foo-bar/skills/workflow"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "agent-plugin-foo-bar-2595d08a:workflow",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": false,
+        "error": "Skill 'agent-plugin-foo-bar-2595d08a:workflow' not found.",
+        "available_skills": [
+          "local"
+        ],
+        "hint": "Use skills_list to see all available skills"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "agent-plugin-foo-bar-7d89c4f5:workflow",
+        "task_id": "unit-session"
+      },
+      "result": {
+        "success": true,
+        "name": "foo-bar:workflow",
+        "content": "[Bundle context: This skill is part of the 'foo-bar' plugin.]\n\n---\nname: workflow\ndescription: foo-bar workflow.\n---\nBody of foo-bar workflow.\nFolder <PROFILE>/plugins/foo-bar/skills/workflow. Session unit-session.\n",
+        "description": "foo-bar workflow.",
+        "linked_files": null,
+        "readiness_status": "available",
+        "skill_dir": "<PROFILE>/plugins/foo-bar/skills/workflow"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "file_path": "references/notes.md"
+      },
+      "result": {
+        "success": true,
+        "name": "orbit-demo:run",
+        "file": "references/notes.md",
+        "content": "Rêf. 例.\n",
+        "file_type": ".md"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "file_path": "assets/nested/test.txt"
+      },
+      "result": {
+        "success": true,
+        "name": "orbit-demo:run",
+        "file": "assets/nested/test.txt",
+        "content": "data\n",
+        "file_type": ".txt"
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "file_path": "references"
+      },
+      "result": {
+        "success": false,
+        "error": "File 'references' not found in skill 'orbit-demo:run'."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "file_path": "missing"
+      },
+      "result": {
+        "success": false,
+        "error": "File 'missing' not found in skill 'orbit-demo:run'."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "file_path": "../secret"
+      },
+      "result": {
+        "success": false,
+        "error": "Path traversal ('..') is not allowed."
+      }
+    },
+    {
+      "tool": "skill_view",
+      "args": {
+        "name": "orbit-demo:run",
+        "file_path": "references/../scripts/example.sh"
+      },
+      "result": {
+        "success": false,
+        "error": "Path traversal ('..') is not allowed."
+      }
+    },
+    {
+      "tool": "skills_list",
+      "args": {},
+      "result": {
+        "success": true,
+        "skills": [
+          {
+            "name": "local",
+            "description": "Local skill",
+            "category": "acme"
+          },
+          {
+            "name": "foo-bar:workflow",
+            "description": "foo-bar workflow.",
+            "category": "plugin"
+          },
+          {
+            "name": "orbit-demo:run",
+            "description": "orbit.demo run.",
+            "category": "plugin"
+          },
+          {
+            "name": "orbit-demo:sibling",
+            "description": "orbit.demo sibling.",
+            "category": "plugin"
+          }
+        ],
+        "categories": [
+          "acme",
+          "plugin"
+        ],
+        "count": 4,
+        "hint": "Use skill_view(name) to see full content, tags, and linked files"
+      }
+    },
+    {
+      "tool": "skills_list",
+      "args": {
+        "category": "plugin"
+      },
+      "result": {
+        "success": true,
+        "skills": [
+          {
+            "name": "foo-bar:workflow",
+            "description": "foo-bar workflow.",
+            "category": "plugin"
+          },
+          {
+            "name": "orbit-demo:run",
+            "description": "orbit.demo run.",
+            "category": "plugin"
+          },
+          {
+            "name": "orbit-demo:sibling",
+            "description": "orbit.demo sibling.",
+            "category": "plugin"
+          }
+        ],
+        "categories": [
+          "plugin"
+        ],
+        "count": 3,
+        "hint": "Use skill_view(name) to see full content, tags, and linked files"
+      }
+    },
+    {
+      "tool": "skills_list",
+      "args": {
+        "category": "acme"
+      },
+      "result": {
+        "success": true,
+        "skills": [
+          {
+            "name": "local",
+            "description": "Local skill",
+            "category": "acme"
+          }
+        ],
+        "categories": [
+          "acme"
+        ],
+        "count": 1,
+        "hint": "Use skill_view(name) to see full content, tags, and linked files"
+      }
+    },
+    {
+      "tool": "skills_list",
+      "args": {
+        "category": "none"
+      },
+      "result": {
+        "success": true,
+        "skills": [],
+        "categories": [],
+        "count": 0,
+        "hint": "Use skill_view(name) to see full content, tags, and linked files"
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "edit",
+        "content": "x"
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit."
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "delete"
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit."
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "create",
+        "content": "x"
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit."
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "patch",
+        "old_string": "x",
+        "new_string": "y"
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit."
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "write_file",
+        "file_path": "references/a",
+        "file_content": "x"
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit."
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "",
+        "operations": [
+          {
+            "action": "delete"
+          }
+        ]
+      },
+      "result": {
+        "success": false,
+        "error": "Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit."
+      }
+    },
+    {
+      "tool": "skill_manage",
+      "args": {
+        "name": "orbit-demo:run",
+        "action": "",
+        "operations": [
+          {
+            "action": "patch",
+            "old_string": "x",
+            "new_string": "y"
+          }
+        ]
+      },
+      "result": {
+        "success": false,
+        "error": "operations[0] (patch on 'orbit-demo:run') failed: Invalid skill name 'orbit-demo:run'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit. — batch aborted, all touched skills rolled back.",
+        "failed_index": 0,
+        "completed_before_failure": 0
+      }
+    }
+  ]
+}

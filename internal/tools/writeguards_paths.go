@@ -85,14 +85,34 @@ func mustReal(p string) string {
 }
 
 func resolveExistingOrJoin(path string) string {
-	if real, err := filepath.EvalSymlinks(path); err == nil {
+	if real, err := resolvePotentialPath(path); err == nil {
 		return real
 	}
-	dir, base := filepath.Dir(path), filepath.Base(path)
-	if realDir, err := filepath.EvalSymlinks(dir); err == nil {
-		return filepath.Join(realDir, base)
-	}
 	return path
+}
+
+// Resolve existing ancestors before appending the missing components.
+// A dangling symlink or an inaccessible path must never count as missing.
+func resolvePotentialPath(path string) (string, error) {
+	p, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	suffix := ""
+	for {
+		real, err := filepath.EvalSymlinks(p)
+		if err == nil {
+			return filepath.Join(real, suffix), nil
+		}
+		if !os.IsNotExist(err) || filepath.Dir(p) == p {
+			return "", err
+		}
+		if _, statErr := os.Lstat(p); !os.IsNotExist(statErr) {
+			return "", err
+		}
+		suffix = filepath.Join(filepath.Base(p), suffix)
+		p = filepath.Dir(p)
+	}
 }
 
 func pathUnder(path, root string) bool {
@@ -192,7 +212,7 @@ func getSafeWriteRoots() []string {
 			home, _ := os.UserHomeDir()
 			p = expandPath(p, "", home)
 		}
-		roots = append(roots, mustReal(p))
+		roots = append(roots, resolveExistingOrJoin(p))
 	}
 	for i := 1; i < len(roots); i++ {
 		for j := i; j > 0 && roots[j] < roots[j-1]; j-- {
@@ -267,9 +287,13 @@ func classifyWriteDenial(resolved string, env Env) string {
 		}
 	}
 	if roots := getSafeWriteRoots(); len(roots) > 0 {
+		target, err := resolvePotentialPath(resolved)
+		if err != nil {
+			return "safe_root"
+		}
 		ok := false
 		for _, r := range roots {
-			if pathUnder(resolved, r) {
+			if pathUnder(target, r) {
 				ok = true
 				break
 			}

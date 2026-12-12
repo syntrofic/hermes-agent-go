@@ -25,8 +25,8 @@ const HandshakeProtocolVersion = "2025-03-26"
 // ConnectHTTP opens a remote MCP server over Streamable HTTP, falling back to
 // legacy SSE when the initial Streamable attempt is rejected the way official
 // tools/mcp/transport.py _run_http does. URLs are validated first; every request
-// goes through internal/httpx (body cap, redirect credential boundary). getenv
-// is reserved for future OAuth token resolution (same signature as Connect).
+// goes through internal/httpx (body cap, redirect credential boundary). OAuth
+// credentials are bound to the original server URL and profile.
 func ConnectHTTP(ctx context.Context, s Server, getenv func(string) string) (*Session, error) {
 	if getenv == nil {
 		getenv = func(string) string { return "" }
@@ -43,7 +43,10 @@ func ConnectHTTP(ctx context.Context, s Server, getenv func(string) string) (*Se
 	if !hasHeaderFold(headers, "mcp-protocol-version") {
 		headers["mcp-protocol-version"] = HandshakeProtocolVersion
 	}
-	strict := false // Agent Plugins v1; wire when Server grows the field.
+	if err := addOAuthToken(rendered, headers); err != nil {
+		return nil, err
+	}
+	strict := rendered.Strict || rendered.Auth == "oauth"
 	c, err := newHTTPConn(ctx, rendered.Name, rawURL, headers, strict)
 	if err != nil {
 		return nil, err
@@ -64,10 +67,12 @@ func ConnectHTTP(ctx context.Context, s Server, getenv func(string) string) (*Se
 		call:  c.callTool,
 		close: c.Close,
 	}
+	sess.inventory = c.inventory
 	return sess, nil
 }
 
 type httpConn struct {
+	inventory inventory
 	name      string
 	base      string
 	headers   map[string]string
@@ -78,11 +83,13 @@ type httpConn struct {
 	mode      string // "streamable" | "sse"
 	sseBody   io.ReadCloser
 	sseReader *httpx.SSEReader
-	mu        sync.Mutex
-	id        atomic.Int64
-	pending   map[int64]chan rpcResult
-	readErr   error
-	closed    bool
+	// A Streamable HTTP peer may rotate its session id on any POST.
+	postMu  sync.Mutex
+	mu      sync.Mutex
+	id      atomic.Int64
+	pending map[int64]chan rpcResult
+	readErr error
+	closed  bool
 }
 
 type rpcResult struct {
@@ -128,7 +135,7 @@ func (c *httpConn) handshake(ctx context.Context) error {
 func (c *httpConn) connectStreamable(ctx context.Context) error {
 	c.mode = "streamable"
 	c.postURL = c.base
-	if _, err := c.rpc(ctx, "initialize", map[string]any{
+	if err := c.inventory.initialize(ctx, c.rpc, map[string]any{
 		"protocolVersion": HandshakeProtocolVersion,
 		"capabilities":    map[string]any{},
 		"clientInfo":      map[string]any{"name": "hermes-agent-go", "version": "0.23.6"},
@@ -179,7 +186,7 @@ func (c *httpConn) connectSSE(ctx context.Context) error {
 	// is fine — rpcViaSSE still accepts JSON bodies on the POST response.
 	go c.ssePump()
 
-	if _, err := c.rpc(ctx, "initialize", map[string]any{
+	if err := c.inventory.initialize(ctx, c.rpc, map[string]any{
 		"protocolVersion": HandshakeProtocolVersion,
 		"capabilities":    map[string]any{},
 		"clientInfo":      map[string]any{"name": "hermes-agent-go", "version": "0.23.6"},
@@ -217,6 +224,10 @@ func (c *httpConn) readSSEEndpoint(ctx context.Context) (string, error) {
 			}
 			if u.Scheme != "http" && u.Scheme != "https" {
 				return "", fmt.Errorf("SSE endpoint must be http(s), got %s", u.Scheme)
+			}
+			base, err := url.Parse(c.base)
+			if err != nil || u.User != nil || u.Scheme != base.Scheme || !strings.EqualFold(u.Host, base.Host) {
+				return "", fmt.Errorf("SSE endpoint must have the same origin as the MCP server")
 			}
 			return u.String(), nil
 		}
@@ -277,6 +288,8 @@ func (c *httpConn) dispatchJSON(raw []byte) {
 }
 
 func (c *httpConn) rpc(ctx context.Context, method string, params any) (json.RawMessage, error) {
+	c.postMu.Lock()
+	defer c.postMu.Unlock()
 	id := c.id.Add(1)
 	reqBody := map[string]any{"jsonrpc": "2.0", "id": id, "method": method}
 	if params != nil {
@@ -429,25 +442,7 @@ func (c *httpConn) notify(ctx context.Context, method string, params any) error 
 }
 
 func (c *httpConn) listTools(ctx context.Context) ([]Tool, error) {
-	raw, err := c.rpc(ctx, "tools/list", map[string]any{})
-	if err != nil {
-		return nil, err
-	}
-	var parsed struct {
-		Tools []struct {
-			Name        string         `json:"name"`
-			Description string         `json:"description"`
-			InputSchema map[string]any `json:"inputSchema"`
-		} `json:"tools"`
-	}
-	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return nil, err
-	}
-	out := make([]Tool, 0, len(parsed.Tools))
-	for _, t := range parsed.Tools {
-		out = append(out, Tool{Name: t.Name, Description: t.Description, InputSchema: t.InputSchema})
-	}
-	return out, nil
+	return toolsFromRPC(ctx, c.rpc)
 }
 
 func (c *httpConn) callTool(ctx context.Context, name string, args map[string]any) (string, error) {
@@ -468,6 +463,7 @@ func (c *httpConn) Close() error {
 		return nil
 	}
 	c.closed = true
+	defer c.client.HTTP.CloseIdleConnections()
 	if c.sseBody != nil {
 		_ = c.sseBody.Close()
 		c.sseBody = nil

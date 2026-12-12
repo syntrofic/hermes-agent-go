@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 	"unicode/utf8"
 )
@@ -235,43 +236,48 @@ func botChatTitleReleased(archived, autoArchived int, tipEndReason string) bool 
 
 // SetUserTitle is official set_session_title (user provenance). Returns whether the row changed.
 func (db *DB) SetUserTitle(id, raw string) (bool, error) {
+	var changed bool
+	err := db.withWrite(func(tx *sql.Tx) error {
+		var e error
+		changed, e = setUserTitleTx(tx, id, raw)
+		return e
+	})
+	return changed, err
+}
+
+func setUserTitleTx(tx *sql.Tx, id, raw string) (bool, error) {
 	title, err := SanitizeTitle(raw)
 	if err != nil {
 		return false, err
 	}
-	var changed bool
-	err = db.withWrite(func(tx *sql.Tx) error {
-		var curTitle, curSource sql.NullString
-		var hidden int
-		err := tx.QueryRow(`SELECT title, title_source, hidden FROM sessions WHERE id = ?`, id).Scan(&curTitle, &curSource, &hidden)
-		if err == sql.ErrNoRows {
-			return nil
+	var curTitle, curSource sql.NullString
+	var hidden int
+	err = tx.QueryRow(`SELECT title, title_source, hidden FROM sessions WHERE id = ?`, id).Scan(&curTitle, &curSource, &hidden)
+	if err == sql.ErrNoRows {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	if curTitle.String == CanonicalBotChatTitle && hidden != 0 && title != CanonicalBotChatTitle {
+		return false, &TitleError{"This is the bot's canonical Bot Chat — its name is its identity, and renaming it would orphan the conversation. To start fresh, create a new bot instead."}
+	}
+	if title != "" {
+		if err := resolveTitleConflictTx(tx, id, title); err != nil {
+			return false, err
 		}
-		if err != nil {
-			return err
-		}
-		if curTitle.String == CanonicalBotChatTitle && hidden != 0 && title != CanonicalBotChatTitle {
-			return &TitleError{"This is the bot's canonical Bot Chat — its name is its identity, and renaming it would orphan the conversation. To start fresh, create a new bot instead."}
-		}
-		if title != "" {
-			if err := resolveTitleConflictTx(tx, id, title); err != nil {
-				return err
-			}
-		}
-		var newTitle, newSource any
-		if title != "" {
-			newTitle, newSource = title, "user"
-		}
-		res, err := tx.Exec(`UPDATE sessions SET title = ?, title_source = ? WHERE id = ? AND title IS ? AND title_source IS ?`,
-			newTitle, newSource, id, nullable(curTitle), nullable(curSource))
-		if err != nil {
-			return err
-		}
-		n, _ := res.RowsAffected()
-		changed = n > 0
-		return nil
-	})
-	return changed, err
+	}
+	var newTitle, newSource any
+	if title != "" {
+		newTitle, newSource = title, "user"
+	}
+	res, err := tx.Exec(`UPDATE sessions SET title = ?, title_source = ? WHERE id = ? AND title IS ? AND title_source IS ?`,
+		newTitle, newSource, id, nullable(curTitle), nullable(curSource))
+	if err != nil {
+		return false, err
+	}
+	n, _ := res.RowsAffected()
+	return n > 0, nil
 }
 
 func nullable(s sql.NullString) any {
@@ -543,8 +549,8 @@ func staleHolder(holder string, expires, now float64) bool {
 	if pid <= 0 || pid == os.Getpid() {
 		return false
 	}
-	_, err := os.Stat(fmt.Sprintf("/proc/%d", pid))
-	return errors.Is(err, os.ErrNotExist)
+	// EPERM (or an indeterminate result) does not establish that the holder died.
+	return errors.Is(syscall.Kill(pid, 0), syscall.ESRCH)
 }
 
 // guardedTx is official _guarded_ids with allow_closed_compression_parent: live compression
@@ -840,8 +846,24 @@ func retireLocalReceiptsTx(tx *sql.Tx, targets map[string]bool) error {
 // cascading delegate children are retired and removed; branch children are orphaned. Returns
 // the removed ids (primary first) or nil when the row does not exist.
 func (db *DB) DeleteSession(id string) ([]string, error) {
+	return db.deleteSession(id, nil)
+}
+
+func (db *DB) deleteSession(id string, exports []*MarkdownExport) ([]string, error) {
 	var removed []string
 	err := db.withWrite(func(tx *sql.Tx) error {
+		var err error
+		removed, err = deleteSessionTx(tx, id, exports, nil)
+		return err
+	})
+	return removed, err
+}
+
+// Both CLI and dashboard deletion retire exactly the same owned records.
+// The gateway supplies an additional principal check inside this transaction.
+func deleteSessionTx(tx *sql.Tx, id string, exports []*MarkdownExport, check func([]string) error) ([]string, error) {
+	var removed []string
+	err := func() error {
 		var one int
 		if err := tx.QueryRow(`SELECT 1 FROM sessions WHERE id = ? LIMIT 1`, id).Scan(&one); err == sql.ErrNoRows {
 			return nil
@@ -858,6 +880,18 @@ func (db *DB) DeleteSession(id string) ([]string, error) {
 		} else if g {
 			return &ErrSessionWriteGuarded{fmt.Sprintf("session '%s' (or a delegate child) has an active turn lease or compression lock", id)}
 		}
+		targets := orderedDeleteTargets(scope, delegates)
+		if check != nil {
+			if err := check(targets); err != nil {
+				return err
+			}
+		}
+		if exports != nil {
+			unchanged, err := checkDisplaySnapshots(tx, targets, exports)
+			if err != nil || !unchanged {
+				return err
+			}
+		}
 		if err := retireSessionsTx(tx, scope); err != nil {
 			return err
 		}
@@ -866,9 +900,15 @@ func (db *DB) DeleteSession(id string) ([]string, error) {
 			return err
 		}
 		for _, d := range delegates {
-			tx.Exec(`DELETE FROM messages WHERE session_id = ?`, d)
-			tx.Exec(`UPDATE sessions SET parent_session_id = NULL WHERE parent_session_id = ?`, d)
-			tx.Exec(`DELETE FROM sessions WHERE id = ?`, d)
+			if _, err := tx.Exec(`DELETE FROM messages WHERE session_id = ?`, d); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(`UPDATE sessions SET parent_session_id = NULL WHERE parent_session_id = ?`, d); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(`DELETE FROM sessions WHERE id = ?`, d); err != nil {
+				return err
+			}
 		}
 		for _, sid := range scope {
 			if _, err := tx.Exec(`UPDATE sessions SET parent_session_id = NULL WHERE parent_session_id = ?`, sid); err != nil {
@@ -886,22 +926,10 @@ func (db *DB) DeleteSession(id string) ([]string, error) {
 		if _, err := tx.Exec(`DELETE FROM system_prompts WHERE NOT EXISTS (SELECT 1 FROM sessions WHERE sessions.system_prompt_hash = system_prompts.hash) AND NOT EXISTS (SELECT 1 FROM sessions WHERE sessions.tool_names = system_prompts.hash)`); err != nil {
 			return err
 		}
-		rest := append([]string{}, scope[1:]...)
-		sortStrings(rest)
-		ds := append([]string{}, delegates...)
-		sortStrings(ds)
-		removed = append(append([]string{id}, rest...), ds...)
+		removed = targets
 		return nil
-	})
+	}()
 	return removed, err
-}
-
-func sortStrings(ss []string) {
-	for i := 1; i < len(ss); i++ {
-		for j := i; j > 0 && ss[j] < ss[j-1]; j-- {
-			ss[j], ss[j-1] = ss[j-1], ss[j]
-		}
-	}
 }
 
 // RemoveSessionFiles is official remove_session_files (SessionArtifacts.remove_for): each id's

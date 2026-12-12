@@ -2,9 +2,11 @@ package tools
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"sort"
 	"strings"
 
-	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 )
 
@@ -26,106 +28,40 @@ func ToolDescribe(args map[string]any) string {
 	return officialJSON(map[string]any{"tools": out})
 }
 
-// ToolSearch matches queries against oneshot + snapshot tool names and descriptions.
-func ToolSearch(args map[string]any, _ ...Env) string {
-	queries := stringList(args["queries"])
-	if len(queries) == 0 {
-		if s := argString(args, "queries", ""); s != "" {
-			queries = []string{s}
+// SkillsList returns the local and enabled plugin catalog for this profile.
+func SkillsList(args map[string]any, envs ...Env) string {
+	opts := skills.DefaultScanOpts()
+	if len(envs) > 0 {
+		opts = scanOptsFromEnv(envs[0])
+	}
+	opts = skills.LoadOptsFromConfig(opts)
+	if err := os.MkdirAll(filepath.Join(opts.HermesHome, "skills"), 0755); err != nil {
+		return skillFail(err.Error(), nil)
+	}
+	rows := skills.ListEntries(opts)
+	if len(rows) == 0 {
+		return officialJSON(map[string]any{"success": true, "skills": []any{}, "categories": []string{}, "message": "No skills found in skills/ directory."})
+	}
+	sort.SliceStable(rows, func(i, j int) bool {
+		a, b := rows[i], rows[j]
+		if a.CategoryName() != b.CategoryName() {
+			return a.CategoryName() < b.CategoryName()
 		}
-	}
-	if len(queries) == 0 {
-		return officialJSON(map[string]any{"error": "queries is required"})
-	}
-	limit := argInt(args, "limit", 5)
-	if limit < 1 {
-		limit = 5
-	}
-	catalog := searchCatalog()
-	type hit struct {
-		Name        string `json:"name"`
-		Description string `json:"description"`
-	}
-	results := map[string][]hit{}
-	for _, q := range queries {
-		words := strings.Fields(strings.ToLower(q))
-		var found []hit
-		for _, c := range catalog {
-			hay := strings.ToLower(c.Name + " " + c.Description)
-			ok := true
-			for _, w := range words {
-				if w != "" && !strings.Contains(hay, w) {
-					ok = false
-					break
-				}
-			}
-			if ok {
-				found = append(found, c)
-			}
-			if len(found) >= limit {
-				break
-			}
-		}
-		results[q] = found
-	}
-	return officialJSON(map[string]any{"results": results})
-}
-
-func searchCatalog() []struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-} {
-	var out []struct {
-		Name        string `json:"name"`
-		Description string `json:"description"`
-	}
-	seen := map[string]bool{}
-	add := func(fn map[string]any) {
-		name, _ := fn["name"].(string)
-		if name == "" || seen[name] {
-			return
-		}
-		seen[name] = true
-		desc, _ := fn["description"].(string)
-		// first paragraph only, keep result small
-		if i := strings.Index(desc, "\n"); i > 0 {
-			desc = desc[:i]
-		}
-		out = append(out, struct {
-			Name        string `json:"name"`
-			Description string `json:"description"`
-		}{name, desc})
-	}
-	for _, n := range DefaultOneshotNames {
-		if t, err := OpenAITools([]string{n}); err == nil {
-			add(t[0].Function)
-		}
-	}
-	for _, n := range Names() {
-		if seen[n] {
+		return a.Name < b.Name
+	})
+	cat := argString(args, "category", "")
+	items, categories := []skills.ListEntry{}, []string{}
+	for _, row := range rows {
+		name := row.CategoryName()
+		if cat != "" && name != cat {
 			continue
 		}
-		fn, err := LoadFunction(n)
-		if err == nil {
-			add(fn)
+		items = append(items, row)
+		if name != "" && (len(categories) == 0 || categories[len(categories)-1] != name) {
+			categories = append(categories, name)
 		}
 	}
-	return out
-}
-
-// SkillsList returns the live official skills index, falling back to the P4a
-// snapshot only when the local skills dir and every extra search root are missing.
-func SkillsList(args map[string]any) string {
-	opts := skills.DefaultScanOpts()
-	idx := skills.IndexForPrompt(opts)
-	if idx == "" && skills.ShouldFallbackToSnapshot(opts) {
-		idx = prompt.DefaultSkillsIndex()
-	}
-	cat := argString(args, "category", "")
-	if cat != "" && !strings.Contains(strings.ToLower(idx), strings.ToLower(cat)) {
-		return officialJSON(map[string]any{"skills": idx, "note": "category filter is a best-effort substring; live category metadata is deferred"})
-	}
-	return officialJSON(map[string]any{"skills": idx})
+	return officialJSON(map[string]any{"success": true, "skills": items, "categories": categories, "count": len(items), "hint": "Use skill_view(name) to see full content, tags, and linked files"})
 }
 
 func stringList(v any) []string {

@@ -1,0 +1,16 @@
+{
+  "darwin": {
+    "docker": "✗ This Hermes runs from a Docker image.\n\nThere is no code to uninstall — remove the container and image:\n  docker rm <container> && docker rmi nousresearch/hermes-agent\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n",
+    "desktop-app": "✗ Hermes is managed by the desktop app.\n\nQuit the app and drag Hermes.app from Applications to the Trash.\nTo delete your Hermes data (chats, configuration, etc),\nOpen Hermes Desktop, go to Settings -> About, and delete your data from there.\n",
+    "nix": "✗ This Hermes was installed by Nix.\n\nThe store path is immutable — uninstall it the same way you\ninstalled it: remove hermes-agent from your flake / profile\n(e.g. `nix profile remove`), then rebuild.\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n",
+    "apt-termux": "✗ This Hermes was installed by a Termux APT package.\n\nThe package manager owns the code tree — uninstall it with:\n  pkg uninstall hermes-agent\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n",
+    "{steward}": "✗ Hermes is managed by {steward}.\n\nThe tree has no git checkout, so the uninstaller will not remove it.\nRemove it with the tool that installed it.\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n"
+  },
+  "linux": {
+    "docker": "✗ This Hermes runs from a Docker image.\n\nThere is no code to uninstall — remove the container and image:\n  docker rm <container> && docker rmi nousresearch/hermes-agent\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n",
+    "desktop-app": "✗ Hermes is managed by the desktop app.\n\nDelete the Hermes AppImage (or app directory) from wherever you\nsaved it.\nTo delete your Hermes data (chats, configuration, etc),\nOpen Hermes Desktop, go to Settings -> About, and delete your data from there.\n",
+    "nix": "✗ This Hermes was installed by Nix.\n\nThe store path is immutable — uninstall it the same way you\ninstalled it: remove hermes-agent from your flake / profile\n(e.g. `nix profile remove`), then rebuild.\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n",
+    "apt-termux": "✗ This Hermes was installed by a Termux APT package.\n\nThe package manager owns the code tree — uninstall it with:\n  pkg uninstall hermes-agent\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n",
+    "{steward}": "✗ Hermes is managed by {steward}.\n\nThe tree has no git checkout, so the uninstaller will not remove it.\nRemove it with the tool that installed it.\n\nTo delete your Hermes data (chats, configuration, etc),\nrun:\n$ hermes uninstall --data\n"
+  }
+}

@@ -1,0 +1,270 @@
+[
+ {
+  "name": "gateway_enroll",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "gateway",
+     "enroll"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "✗ No enrollment token. Pass --token <token> (or set GATEWAY_RELAY_ENROLL_TOKEN).\n  The connector mints this single-use token when your tenant's route is provisioned; it is delivered with your gateway config.\n",
+    "files": {
+     ".env": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "gateway",
+     "enroll",
+     "--token",
+     "TESTONLY"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "✗ No connector URL. Pass --connector-url <url> (or set GATEWAY_RELAY_URL / gateway.relay_url in config.yaml).\n",
+    "files": {
+     ".env": null
+    },
+    "stderr": ""
+   },
+   {
+    "argv": [
+     "gateway",
+     "enroll",
+     "--token",
+     "TESTONLY",
+     "--connector-url",
+     "http://127.0.0.1:1/relay"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "✗ You're not logged into Nous Portal.\n  Run `hermes setup` (or `hermes auth add nous`) first, then retry.\n",
+    "files": {
+     ".env": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "gateway_managed",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "gateway",
+     "enroll",
+     "--token",
+     "TESTONLY"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true",
+     "HERMES_MANAGED": "nix"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "✗ `hermes gateway enroll` is not available in a managed/hosted install.\n  The relay gateway secret is provisioned by the hosting platform.\n",
+    "files": {
+     ".env": null
+    },
+    "stderr": ""
+   }
+  ]
+ },
+ {
+  "name": "gateway_usage",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [],
+  "copy": {},
+  "stderr": true,
+  "watch": [
+   ".env"
+  ],
+  "steps": [
+   {
+    "argv": [
+     "gateway",
+     "migrate",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     ".env": null
+    },
+    "stderr": "✗ --json is only supported with --backends.\n"
+   },
+   {
+    "argv": [
+     "gateway",
+     "migrate",
+     "--apply"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     ".env": null
+    },
+    "stderr": "✗ --apply/--restore/--status and their options go with --backends.\n"
+   },
+   {
+    "argv": [
+     "gateway",
+     "migrate",
+     "--restore"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     ".env": null
+    },
+    "stderr": "✗ --apply/--restore/--status and their options go with --backends.\n"
+   },
+   {
+    "argv": [
+     "gateway",
+     "migrate",
+     "--status"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     ".env": null
+    },
+    "stderr": "✗ --apply/--restore/--status and their options go with --backends.\n"
+   },
+   {
+    "argv": [
+     "gateway",
+     "migrate",
+     "--address",
+     "127.0.0.1:1"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     ".env": null
+    },
+    "stderr": "✗ --apply/--restore/--status and their options go with --backends.\n"
+   },
+   {
+    "argv": [
+     "gateway",
+     "migrate",
+     "--detach"
+    ],
+    "stdin": "",
+    "env": {
+     "HTTP_PROXY": "http://127.0.0.1:1",
+     "HTTPS_PROXY": "http://127.0.0.1:1",
+     "AWS_EC2_METADATA_DISABLED": "true"
+    },
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 2,
+    "stdout": "",
+    "files": {
+     ".env": null
+    },
+    "stderr": "✗ --apply/--restore/--status and their options go with --backends.\n"
+   }
+  ]
+ }
+]

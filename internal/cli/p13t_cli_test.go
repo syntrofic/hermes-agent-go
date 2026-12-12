@@ -5,17 +5,16 @@ import (
 	"testing"
 )
 
-func TestPluginsDoctorRemoveConfigPackExit70(t *testing.T) {
+func TestPluginsStatusCommandsWithEmptyHome(t *testing.T) {
 	oneshotHome(t)
-	for _, args := range [][]string{
-		{"plugins", "doctor"},
-		{"plugins", "check-updates"},
-		{"plugins", "idle-tasks"},
+	for cmd, want := range map[string]string{
+		"doctor":        "Plugin Doctor:",
+		"check-updates": "Plugin updates",
+		"idle-tasks":    "No plugin idle tasks have been seeded in this profile.",
 	} {
-		code, so, se := run(args...)
-		if code != 70 || so != "" || !strings.Contains(se, "not implemented yet in hermes-agent-go") {
-			t.Fatalf("%v exit %d stdout=%q stderr=%q", args, code, so, se)
+		code, so, se := run("plugins", cmd)
+		if code != 0 || !strings.Contains(so, want) || se != "" {
+			t.Errorf("%s exit %d stdout=%q stderr=%q", cmd, code, so, se)
 		}
 	}
 }
-

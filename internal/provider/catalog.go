@@ -15,6 +15,7 @@ const (
 	APIModeChat       = "chat_completions"
 	APIModeAnthropic  = "anthropic_messages"
 	APIModeResponses  = "codex_responses"
+	APIModeBedrock    = "bedrock_converse"
 	AuthAPIKey        = "api_key"
 	AuthOAuth         = "oauth"
 	OpenRouterBaseURL = "https://openrouter.ai/api/v1"
@@ -64,6 +65,8 @@ var bundled = []Spec{
 	{ID: "xai-oauth", DisplayName: "xAI Grok OAuth", APIMode: APIModeResponses, AuthType: AuthOAuth,
 		Aliases: []string{"grok-oauth", "x-ai-oauth"}},
 	{ID: "minimax-oauth", DisplayName: "MiniMax OAuth", APIMode: APIModeAnthropic, AuthType: AuthOAuth},
+	{ID: "bedrock", DisplayName: "AWS Bedrock", APIMode: APIModeBedrock, AuthType: AuthAPIKey,
+		BaseURLEnv: "AWS_BEARER_TOKEN_BEDROCK"},
 	{ID: "vertex", DisplayName: "Google Vertex AI", APIMode: APIModeChat, AuthType: AuthOAuth,
 		Aliases: []string{"google-vertex", "vertex-ai", "gcp-vertex", "vertexai"}},
 }

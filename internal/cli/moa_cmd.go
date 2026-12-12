@@ -9,8 +9,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// Official hermes_cli/moa_cmd.py (v0.23.6). `moa configure` (interactive model picker over the
-// provider inventory) is not ported yet.
+// Official hermes_cli/moa_cmd.py (v0.23.6). Configuration uses model_picker.go.
 func init() {
 	Register("moa", cmdMoa)
 	Register("moa list", cmdMoa)

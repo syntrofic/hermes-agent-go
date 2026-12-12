@@ -1,0 +1,73 @@
+{
+  "now": 1782864000,
+  "browse": [
+    {
+      "source": null,
+      "limit": 500,
+      "all": false,
+      "stdout": "\n  Browse sessions  (enter number to resume, q to cancel)\n\n    1. Local CLI                                           intr       1  2026-03-15  local\n    2. Gamma title                                         intr       1  2026-03-01  cli\n    3. Beta user question about weather                    intr       1  2026-02-01  telegr\n    4. Alpha chat                                          done       2  2026-01-16  cli\n\n  Select [1-4]:   Invalid input. Enter a number or q to cancel.\n\n  Select [1-4]:   Invalid selection. Enter 1-4 or q to cancel.\n\n  Select [1-4]: Cancelled.\n"
+    },
+    {
+      "source": null,
+      "limit": 500,
+      "all": true,
+      "stdout": "\n  Browse sessions  (enter number to resume, q to cancel)\n\n    1. Empty one                                           empty      0  2026-05-01  cli\n    2. Nightly                                             intr       1  2026-04-01  cron\n    3. Local CLI                                           intr       1  2026-03-15  local\n    4. Gamma title                                         intr       1  2026-03-01  cli\n    5. Beta user question about weather                    intr       1  2026-02-01  telegr\n    6. Alpha chat                                          done       2  2026-01-16  cli\n\n  Select [1-6]:   Invalid input. Enter a number or q to cancel.\n\n  Select [1-6]:   Invalid selection. Enter 1-6 or q to cancel.\n\n  Select [1-6]: Cancelled.\n"
+    },
+    {
+      "source": "cli",
+      "limit": 0,
+      "all": false,
+      "stdout": "\n  Browse sessions  (enter number to resume, q to cancel)\n\n    1. Empty one                                           empty      0  2026-05-01  cli\n    2. Local CLI                                           intr       1  2026-03-15  local\n    3. Gamma title                                         intr       1  2026-03-01  cli\n    4. Alpha chat                                          done       2  2026-01-16  cli\n\n  Select [1-4]:   Invalid input. Enter a number or q to cancel.\n\n  Select [1-4]:   Invalid selection. Enter 1-4 or q to cancel.\n\n  Select [1-4]: Cancelled.\n"
+    },
+    {
+      "source": "telegram",
+      "limit": 1,
+      "all": false,
+      "stdout": "\n  Browse sessions  (enter number to resume, q to cancel)\n\n    1. Beta user question about weather                    intr       1  2026-02-01  telegr\n\n  Select [1-1]:   Invalid input. Enter a number or q to cancel.\n\n  Select [1-1]:   Invalid selection. Enter 1-1 or q to cancel.\n\n  Select [1-1]: Cancelled.\n"
+    },
+    {
+      "source": "unknown",
+      "limit": 2,
+      "all": false,
+      "stdout": "No sessions found.\n"
+    }
+  ],
+  "insights": [
+    {
+      "days": 7,
+      "source": null,
+      "terminal": "\n  ╔══════════════════════════════════════════════════════════╗\n  ║                    📊 Hermes Insights                    ║\n  ║                       Last 7 days                        ║\n  ╚══════════════════════════════════════════════════════════╝\n\n  Period: Jun 28, 2026 — Jun 30, 2026\n\n  📋 Overview\n  ────────────────────────────────────────────────────────\n  Sessions:          4             Messages:        1,210\n  Tool calls:        9             User messages:   1\n  Input tokens:      12,577        Output tokens:   580\n  Total tokens:      14,777\n  Active time:       ~1h 2m        Avg session:     ~31m\n  Avg msgs/session:  302.5\n\n  💰 Cost\n  ────────────────────────────────────────────────────────\n  Estimated:          ~$0.36\n  Included:           1 session(s) (subscription — no provider invoice)\n  Unknown:            3 session(s) (no pricing data)\n\n  🤖 Models Used\n  ────────────────────────────────────────────────────────\n  Model                          Sessions       Tokens\n  gpt-4o                                1       14,243\n  unknown                               1          243\n  gpt-5.4                               1          150\n  claude-sonnet-4-5                     1          130\n  custom-model                          1           11\n\n  📱 Platforms\n  ────────────────────────────────────────────────────────\n  Platform       Sessions   Messages         Tokens\n  discord               2          4            254\n  local                 1          6            150\n  cli                   1      1,200         14,373\n\n  🔧 Top Tools\n  ────────────────────────────────────────────────────────\n  Tool                            Calls        %\n  skill_view                          4    66.7%\n  skill_manage                        2    33.3%\n\n  🧠 Top Skills\n  ────────────────────────────────────────────────────────\n  Skill                          Loads   Edits   Last used\n  review                             2       1      Jun 28\n  test                               1       1      Jun 28\n  Distinct skills: 2  Loads: 3  Edits: 2\n\n  📅 Activity Patterns\n  ────────────────────────────────────────────────────────\n  Mon  ███████         1\n  Tue  ███████████████ 2\n  Wed                  0\n  Thu                  0\n  Fri                  0\n  Sat                  0\n  Sun  ███████         1\n\n  Peak hours: 12AM (4)\n  Active days: 3\n  Best streak: 3 consecutive days\n\n  🏆 Notable Sessions\n  ────────────────────────────────────────────────────────\n  Longest session      1h 1m              (Jun 28, test-notable-ses)\n  Most messages        1200 msgs          (Jun 28, test-notable-ses)\n  Most tokens          12,853 tokens      (Jun 28, test-notable-ses)\n  Most tool calls      7 calls            (Jun 28, test-notable-ses)\n",
+      "gateway": "📊 **Hermes Insights** — Last 7 days\n\n**Sessions:** 4 | **Messages:** 1,210 | **Tool calls:** 9\n**Tokens:** 14,777 (in: 12,577 / out: 580)\n**Active time:** ~1h 2m | **Avg session:** ~31m\n\n**Cost:** ~$0.36 estimated | 1 included (subscription) | 3 unknown\n\n**🤖 Models:**\n  gpt-4o — 1 sessions, 14,243 tokens\n  unknown — 1 sessions, 243 tokens\n  gpt-5.4 — 1 sessions, 150 tokens\n  claude-sonnet-4-5 — 1 sessions, 130 tokens\n  custom-model — 1 sessions, 11 tokens\n\n**📱 Platforms:**\n  discord — 2 sessions, 4 msgs\n  local — 1 sessions, 6 msgs\n  cli — 1 sessions, 1,200 msgs\n\n**🔧 Top Tools:**\n  skill_view — 4 calls (66.7%)\n  skill_manage — 2 calls (33.3%)\n\n**🧠 Top Skills:**\n  review — 2 loads, 1 edits, last used Jun 28\n  test — 1 loads, 1 edits, last used Jun 28\n\n**📅 Busiest:** Tues (2 sessions), 12AM (4 sessions)\n**Active days:** 3\n**Best streak:** 3 consecutive days"
+    },
+    {
+      "days": 7,
+      "source": "cli",
+      "terminal": "\n  ╔══════════════════════════════════════════════════════════╗\n  ║                    📊 Hermes Insights                    ║\n  ║                    Last 7 days (cli)                     ║\n  ╚══════════════════════════════════════════════════════════╝\n\n  Period: Jun 28, 2026 — Jun 29, 2026\n\n  📋 Overview\n  ────────────────────────────────────────────────────────\n  Sessions:          2             Messages:        1,206\n  Tool calls:        8             User messages:   1\n  Input tokens:      12,446        Output tokens:   557\n  Total tokens:      14,523\n  Active time:       ~1h 2m        Avg session:     ~31m\n  Avg msgs/session:  603.0\n\n  💰 Cost\n  ────────────────────────────────────────────────────────\n  Estimated:          ~$0.36\n  Included:           1 session(s) (subscription — no provider invoice)\n  Unknown:            1 session(s) (no pricing data)\n\n  🤖 Models Used\n  ────────────────────────────────────────────────────────\n  Model                          Sessions       Tokens\n  gpt-4o                                1       14,243\n  gpt-5.4                               1          150\n  claude-sonnet-4-5                     1          130\n\n  📱 Platforms\n  ────────────────────────────────────────────────────────\n  Platform       Sessions   Messages         Tokens\n  local                 1          6            150\n  cli                   1      1,200         14,373\n\n  🔧 Top Tools\n  ────────────────────────────────────────────────────────\n  Tool                            Calls        %\n  skill_view                          4    66.7%\n  skill_manage                        2    33.3%\n\n  🧠 Top Skills\n  ────────────────────────────────────────────────────────\n  Skill                          Loads   Edits   Last used\n  review                             2       1      Jun 28\n  test                               1       1      Jun 28\n  Distinct skills: 2  Loads: 3  Edits: 2\n\n  📅 Activity Patterns\n  ────────────────────────────────────────────────────────\n  Mon  ███████████████ 1\n  Tue                  0\n  Wed                  0\n  Thu                  0\n  Fri                  0\n  Sat                  0\n  Sun  ███████████████ 1\n\n  Peak hours: 12AM (2)\n  Active days: 2\n  Best streak: 2 consecutive days\n\n  🏆 Notable Sessions\n  ────────────────────────────────────────────────────────\n  Longest session      1h 1m              (Jun 28, test-notable-ses)\n  Most messages        1200 msgs          (Jun 28, test-notable-ses)\n  Most tokens          12,853 tokens      (Jun 28, test-notable-ses)\n  Most tool calls      7 calls            (Jun 28, test-notable-ses)\n",
+      "gateway": "📊 **Hermes Insights** — Last 7 days\n\n**Sessions:** 2 | **Messages:** 1,206 | **Tool calls:** 8\n**Tokens:** 14,523 (in: 12,446 / out: 557)\n**Active time:** ~1h 2m | **Avg session:** ~31m\n\n**Cost:** ~$0.36 estimated | 1 included (subscription) | 1 unknown\n\n**🤖 Models:**\n  gpt-4o — 1 sessions, 14,243 tokens\n  gpt-5.4 — 1 sessions, 150 tokens\n  claude-sonnet-4-5 — 1 sessions, 130 tokens\n\n**📱 Platforms:**\n  local — 1 sessions, 6 msgs\n  cli — 1 sessions, 1,200 msgs\n\n**🔧 Top Tools:**\n  skill_view — 4 calls (66.7%)\n  skill_manage — 2 calls (33.3%)\n\n**🧠 Top Skills:**\n  review — 2 loads, 1 edits, last used Jun 28\n  test — 1 loads, 1 edits, last used Jun 28\n\n**📅 Busiest:** Mons (1 sessions), 12AM (2 sessions)\n**Active days:** 2\n**Best streak:** 2 consecutive days"
+    },
+    {
+      "days": 7,
+      "source": "discord",
+      "terminal": "\n  ╔══════════════════════════════════════════════════════════╗\n  ║                    📊 Hermes Insights                    ║\n  ║                  Last 7 days (discord)                   ║\n  ╚══════════════════════════════════════════════════════════╝\n\n  Period: Jun 30, 2026 — Jun 30, 2026\n\n  📋 Overview\n  ────────────────────────────────────────────────────────\n  Sessions:          2             Messages:        4\n  Tool calls:        1             User messages:   0\n  Input tokens:      131           Output tokens:   23\n  Total tokens:      254\n  Avg msgs/session:  2.0\n\n  💰 Cost\n  ────────────────────────────────────────────────────────\n  Estimated:          ~$<0.0001\n  Unknown:            2 session(s) (no pricing data)\n\n  🤖 Models Used\n  ────────────────────────────────────────────────────────\n  Model                          Sessions       Tokens\n  unknown                               1          243\n  custom-model                          1           11\n\n  📱 Platforms\n  ────────────────────────────────────────────────────────\n  Platform       Sessions   Messages         Tokens\n  discord               2          4            254\n\n  📅 Activity Patterns\n  ────────────────────────────────────────────────────────\n  Mon                  0\n  Tue  ███████████████ 2\n  Wed                  0\n  Thu                  0\n  Fri                  0\n  Sat                  0\n  Sun                  0\n\n  Peak hours: 12AM (2)\n  Active days: 1\n\n  🏆 Notable Sessions\n  ────────────────────────────────────────────────────────\n  Most messages        3 msgs             (Jun 30, tiny-cost)\n  Most tokens          143 tokens         (Jun 30, lost-clock)\n  Most tool calls      1 calls            (Jun 30, tiny-cost)\n",
+      "gateway": "📊 **Hermes Insights** — Last 7 days\n\n**Sessions:** 2 | **Messages:** 4 | **Tool calls:** 1\n**Tokens:** 254 (in: 131 / out: 23)\n\n**Cost:** ~$<0.0001 estimated | 2 unknown\n\n**🤖 Models:**\n  unknown — 1 sessions, 243 tokens\n  custom-model — 1 sessions, 11 tokens\n\n**📅 Busiest:** Tues (2 sessions), 12AM (2 sessions)\n**Active days:** 1"
+    },
+    {
+      "days": 1,
+      "source": "cli",
+      "terminal": "  No sessions found in the last 1 days (source: cli).",
+      "gateway": "No sessions found in the last 1 days."
+    },
+    {
+      "days": 1000,
+      "source": "telegram",
+      "terminal": "\n  ╔══════════════════════════════════════════════════════════╗\n  ║                    📊 Hermes Insights                    ║\n  ║                Last 1000 days (telegram)                 ║\n  ╚══════════════════════════════════════════════════════════╝\n\n  Period: Feb 01, 2026 — Feb 01, 2026\n\n  📋 Overview\n  ────────────────────────────────────────────────────────\n  Sessions:          1             Messages:        1\n  Tool calls:        0             User messages:   1\n  Input tokens:      0             Output tokens:   0\n  Total tokens:      0\n  Avg msgs/session:  1.0\n\n  💰 Cost\n  ────────────────────────────────────────────────────────\n  Unknown:            1 session(s) (no pricing data)\n\n  📱 Platforms\n  ────────────────────────────────────────────────────────\n  Platform       Sessions   Messages         Tokens\n  telegram              1          1              0\n\n  📅 Activity Patterns\n  ────────────────────────────────────────────────────────\n  Mon                  0\n  Tue                  0\n  Wed                  0\n  Thu                  0\n  Fri                  0\n  Sat                  0\n  Sun  ███████████████ 1\n\n  Peak hours: 12PM (1)\n  Active days: 1\n\n  🏆 Notable Sessions\n  ────────────────────────────────────────────────────────\n  Most messages        1 msgs             (Feb 01, sess-beta)\n",
+      "gateway": "📊 **Hermes Insights** — Last 1000 days\n\n**Sessions:** 1 | **Messages:** 1 | **Tool calls:** 0\n**Tokens:** 0 (in: 0 / out: 0)\n\n**Cost:** 1 unknown\n\n**📅 Busiest:** Suns (1 sessions), 12PM (1 sessions)\n**Active days:** 1"
+    },
+    {
+      "days": 0,
+      "source": null,
+      "terminal": "  No sessions found in the last 0 days.",
+      "gateway": "No sessions found in the last 0 days."
+    }
+  ]
+}

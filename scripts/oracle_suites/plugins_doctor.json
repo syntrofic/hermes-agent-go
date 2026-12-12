@@ -1,0 +1,28 @@
+{"cases": [
+ {"name": "doctor_missing", "stderr": false,
+  "steps": [{"argv": ["plugins", "doctor", "<TMP>/nope"]}],
+  "watch": ["config.yaml"]},
+ {"name": "doctor_ci_missing", "stderr": false,
+  "steps": [{"argv": ["plugins", "doctor", "<TMP>/nope", "--ci"]}],
+  "watch": ["config.yaml"]},
+ {"name": "doctor_cwd_empty", "stderr": false,
+  "steps": [{"argv": ["plugins", "doctor"]}],
+  "watch": ["config.yaml"]},
+ {"name": "doctor_unknown_id", "stderr": false,
+  "steps": [{"argv": ["plugins", "doctor", "nosuchplug"]}],
+  "watch": ["config.yaml"]},
+ {"name": "doctor_yaml_only", "stderr": false,
+  "scrub": ["hermes-plugin-doctor-[A-Za-z0-9]+"],
+  "files": {
+    "plugins/yamlonly/plugin.yaml": "name: yamlonly\nversion: 0.1.0\ndescription: TESTONLY\n"
+  },
+  "steps": [{"argv": ["plugins", "doctor", "yamlonly"]}],
+  "watch": ["config.yaml"]},
+ {"name": "doctor_with_init", "stderr": false,
+  "files": {
+    "plugins/docdemo/plugin.yaml": "name: docdemo\nversion: 0.1.0\ndescription: TESTONLY doctor\n",
+    "plugins/docdemo/__init__.py": "def register(ctx):\n    pass\n"
+  },
+  "steps": [{"argv": ["plugins", "doctor", "docdemo"]}],
+  "watch": ["config.yaml"]}
+]}

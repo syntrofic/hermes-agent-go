@@ -1,0 +1,100 @@
+{
+  "rows": [
+    [
+      "work",
+      "Original",
+      "[IMPORTANT: The user has invoked the \"work\" skill. The full skill content is loaded below.]\nContents hidden\nThe user has provided the following instruction alongside the skill invocation: Fix  checkout!\n\n[Runtime note: secret]",
+      "Fix checkout"
+    ],
+    [
+      "team",
+      "Original bundle",
+      "[IMPORTANT: The user has invoked the \"team\" skill bundle,\nUser instruction: improve code\n\n[Loaded as part of the team bundle]",
+      "Fix checkout"
+    ],
+    [
+      "auto",
+      "Original auto",
+      "[IMPORTANT: The \"quick\" skill is auto-loaded. Follow its instructions for this session.]\nsecret then run them with the terminal tool using the absolute path.\n[Skill setup note: done]\n\nTest  report",
+      "$ df -h /"
+    ],
+    [
+      "bare",
+      "Original bare",
+      "[IMPORTANT: The user has invoked the \"quick\" skill. The full skill content is loaded below.]",
+      "Code changes"
+    ]
+  ],
+  "cases": [
+    {
+      "args": [
+        "retitle-skills"
+      ],
+      "code": 0,
+      "stdout": "No sessions were titled from a /skill invocation.\n",
+      "inputs": [],
+      "titles": {}
+    },
+    {
+      "args": [
+        "retitle-skills",
+        "--limit",
+        "2"
+      ],
+      "code": 0,
+      "stdout": "2 session(s) opened with a /skill (dry run — pass --apply to write):\n  auto\n    kept 'Original auto' — got '$ df -h /'\n  every title already reflects the user's request.\n",
+      "inputs": [
+        "/quick",
+        "Test report"
+      ],
+      "titles": {
+        "auto": "Original auto",
+        "bare": "Original bare",
+        "team": "Original bundle",
+        "work": "Original"
+      }
+    },
+    {
+      "args": [
+        "retitle-skills",
+        "--limit",
+        "0"
+      ],
+      "code": 0,
+      "stdout": "4 session(s) opened with a /skill (dry run — pass --apply to write):\n  auto\n    kept 'Original auto' — got '$ df -h /'\n  team\n    'Original bundle'\n    → 'Fix checkout'\n  work\n    'Original'\n    → 'Fix checkout'\n",
+      "inputs": [
+        "/quick",
+        "Test report",
+        "/team — improve code",
+        "/work — Fix checkout!"
+      ],
+      "titles": {
+        "auto": "Original auto",
+        "bare": "Original bare",
+        "team": "Original bundle",
+        "work": "Original"
+      }
+    },
+    {
+      "args": [
+        "retitle-skills",
+        "--apply"
+      ],
+      "code": 0,
+      "stdout": "4 session(s) opened with a /skill:\n  auto\n    kept 'Original auto' — got '$ df -h /'\n  team\n    'Original bundle'\n    → 'Fix checkout'\n  work\n    'Original'\n    → 'Fix checkout'\n    (renamed to 'Fix checkout #2' — title was taken)\n✓ Re-titled 2 session(s).\n",
+      "inputs": [
+        "/quick",
+        "Test report",
+        "/team — improve code",
+        "/work — Fix checkout!"
+      ],
+      "titles": {
+        "auto": "Original auto",
+        "bare": "Original bare",
+        "team": "Fix checkout",
+        "work": "Fix checkout #2"
+      }
+    }
+  ],
+  "prompt": "You name chat sessions. Given the user's opening message, write a title that lets them find this conversation again in a list.\n\nRules:\n- 3 to 7 words, sentence case (capitalize only the first word and proper nouns).\n- Name what the user wants DONE, not that they asked a question.\n- Keep technical terms, filenames, numbers, and error codes exact.\n- Drop filler words: the, this, my, a, an.\n- No trailing punctuation, no quotes, no tool names, no 'Title:' prefix.\n- Never answer the message. Name it.\n- Always produce something, even for a bare greeting.\n- Write the title in the same language as the user's message.\nGood: {\"title\": \"Fix login button on mobile\"}\nGood: {\"title\": \"Postgres connection pool exhaustion\"}\nGood: {\"title\": \"Friendly greeting\"}\nToo vague: {\"title\": \"Code changes\"}\nToo long: {\"title\": \"Investigate and fix the issue where the login button does not respond on mobile devices\"}\n\nReply with JSON only: {\"title\": \"...\"}"
+}

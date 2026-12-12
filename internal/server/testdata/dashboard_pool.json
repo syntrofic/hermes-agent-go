@@ -1,0 +1,253 @@
+[
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": []
+    }
+  },
+  {
+    "method": "POST",
+    "body": {
+      "provider": "",
+      "api_key": "TESTONLY"
+    },
+    "status": 400,
+    "response": {
+      "detail": "provider and api_key are required"
+    }
+  },
+  {
+    "method": "POST",
+    "body": {
+      "provider": " OPENAI-API ",
+      "api_key": "TESTONLY-first"
+    },
+    "status": 200,
+    "response": {
+      "ok": true,
+      "provider": "openai-api",
+      "count": 1
+    }
+  },
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": [
+        {
+          "provider": "openai-api",
+          "entries": [
+            {
+              "index": 1,
+              "id": "<id>",
+              "label": "key #1",
+              "auth_type": "api_key",
+              "source": "manual",
+              "priority": 0,
+              "last_status": null,
+              "request_count": 0,
+              "token_preview": "TEST...irst",
+              "has_refresh": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "body": {
+      "provider": "openai-api",
+      "api_key": "TESTONLY-next",
+      "label": "secondary"
+    },
+    "status": 200,
+    "response": {
+      "ok": true,
+      "provider": "openai-api",
+      "count": 2
+    }
+  },
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": [
+        {
+          "provider": "openai-api",
+          "entries": [
+            {
+              "index": 1,
+              "id": "<id>",
+              "label": "key #1",
+              "auth_type": "api_key",
+              "source": "manual",
+              "priority": 0,
+              "last_status": null,
+              "request_count": 0,
+              "token_preview": "TEST...irst",
+              "has_refresh": false
+            },
+            {
+              "index": 2,
+              "id": "<id>",
+              "label": "secondary",
+              "auth_type": "api_key",
+              "source": "manual",
+              "priority": 1,
+              "last_status": null,
+              "request_count": 0,
+              "token_preview": "TEST...next",
+              "has_refresh": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "method": "DELETE",
+    "body": [
+      "OpenAI-API",
+      5
+    ],
+    "status": 404,
+    "response": {
+      "detail": "No pool entry at that index"
+    }
+  },
+  {
+    "method": "DELETE",
+    "body": [
+      "openai-api",
+      1
+    ],
+    "status": 200,
+    "response": {
+      "ok": true,
+      "provider": "openai-api",
+      "count": 1,
+      "cleaned": [],
+      "hints": []
+    }
+  },
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": [
+        {
+          "provider": "openai-api",
+          "entries": [
+            {
+              "index": 1,
+              "id": "<id>",
+              "label": "secondary",
+              "auth_type": "api_key",
+              "source": "manual",
+              "priority": 0,
+              "last_status": null,
+              "request_count": 0,
+              "token_preview": "TEST...next",
+              "has_refresh": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "method": "DELETE",
+    "body": [
+      "openai-api",
+      1
+    ],
+    "status": 200,
+    "response": {
+      "ok": true,
+      "provider": "openai-api",
+      "count": 0,
+      "cleaned": [],
+      "hints": []
+    }
+  },
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": []
+    }
+  },
+  {
+    "method": "ENV",
+    "body": {
+      "key": "OPENAI_API_KEY",
+      "value": "TESTONLY-one-more"
+    },
+    "status": 200,
+    "response": {
+      "ok": true,
+      "key": "OPENAI_API_KEY",
+      "config_updates": []
+    }
+  },
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": [
+        {
+          "provider": "openai-api",
+          "entries": [
+            {
+              "index": 1,
+              "id": "<id>",
+              "label": "OPENAI_API_KEY",
+              "auth_type": "api_key",
+              "source": "env:OPENAI_API_KEY",
+              "priority": 0,
+              "last_status": null,
+              "request_count": 0,
+              "token_preview": "TEST...more",
+              "has_refresh": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "method": "DELETE",
+    "body": [
+      "openai-api",
+      1
+    ],
+    "status": 200,
+    "response": {
+      "ok": true,
+      "provider": "openai-api",
+      "count": 0,
+      "cleaned": [
+        "Cleared OPENAI_API_KEY from .env"
+      ],
+      "hints": [
+        "Suppressed env:OPENAI_API_KEY \u2014 it will not be re-seeded even if the variable is re-exported later."
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "response": {
+      "providers": []
+    }
+  }
+]

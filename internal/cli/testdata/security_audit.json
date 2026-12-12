@@ -1,0 +1,492 @@
+{
+  "files": {
+    "plugins/demo/requirements.txt": "fixture-lib[extra]==1.2.0 ; python_version >= '3'\nnot-pinned>=3\n-r ignored.txt\n",
+    "plugins/demo/requirements-dev.txt": "fixture-check==2.4\n",
+    "plugins/.ignored/requirements.txt": "invisible==1\n",
+    "plugins/extra/pyproject.toml": "[project]\ndependencies = [\"fixture-report==1.2.3\", \"floating\"]\n[project.optional-dependencies]\ntest = [\"fixture-debug==2\"]\n",
+    "config.yaml": "mcp_servers:\n  npm-demo:\n    command: npx\n    args: ['-y', '@fixture/mcp@0.9.0']\n  python-demo:\n    command: /local/bin/uvx\n    args: ['--with', 'fixture-bridge==0.6.0']\n  floating:\n    command: npx\n    args: ['no-pin']\n"
+  },
+  "venv": [
+    [
+      "fixture-core",
+      "0.4.0"
+    ],
+    [
+      "Fixture-Core",
+      "0.4.0"
+    ],
+    [
+      "hermes-agent",
+      "0.0.0"
+    ]
+  ],
+  "ids": {
+    "fixture-check": [
+      "TEST-02"
+    ],
+    "fixture-lib": [
+      "TEST-01",
+      "TEST-03"
+    ],
+    "fixture-core": [
+      "TEST-01"
+    ],
+    "@fixture/mcp": [
+      "TEST-04"
+    ],
+    "fixture-bridge": [
+      "TEST-05"
+    ]
+  },
+  "records": {
+    "TEST-01": {
+      "summary": "  Fixture package maintenance update.  ",
+      "database_specific": {
+        "severity": "Moderate"
+      },
+      "affected": [
+        {
+          "ranges": [
+            {
+              "events": [
+                {
+                  "fixed": "2"
+                },
+                {
+                  "fixed": "2"
+                },
+                {
+                  "fixed": "3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "TEST-02": {
+      "summary": "Fixture update",
+      "affected": [
+        {
+          "ecosystem_specific": {
+            "severity": "LOW"
+          }
+        }
+      ]
+    },
+    "TEST-03": {
+      "summary": "Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test ",
+      "database_specific": {
+        "severity": "High"
+      }
+    },
+    "TEST-04": {
+      "summary": "Sample — 世界",
+      "database_specific": {
+        "severity": "critical"
+      }
+    },
+    "TEST-05": {
+      "summary": "No assigned severity"
+    }
+  },
+  "cases": [
+    {
+      "argv": [
+        "security"
+      ],
+      "stdout": "Found 6 known vulnerability finding(s) across 8 component(s):\n\n[mcp:npm-demo]\n  CRITICAL  @fixture/mcp==0.9.0  TEST-04\n           Sample — 世界\n[plugin:demo]\n  HIGH      fixture-lib==1.2.0  TEST-03\n           Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixtur...\n  MODERATE  fixture-lib==1.2.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n[venv]\n  MODERATE  fixture-core==0.4.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n[plugin:demo]\n  LOW       fixture-check==2.4  TEST-02\n           Fixture update\n[mcp:python-demo]\n  UNKNOWN   fixture-bridge==0.6.0  TEST-05\n           No assigned severity\n",
+      "stderr": "",
+      "code": 1,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-core",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.0"
+        },
+        {
+          "package": {
+            "name": "hermes-agent",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.23.6"
+        },
+        {
+          "package": {
+            "name": "fixture-lib",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.0"
+        },
+        {
+          "package": {
+            "name": "fixture-check",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.4"
+        },
+        {
+          "package": {
+            "name": "fixture-report",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.3"
+        },
+        {
+          "package": {
+            "name": "fixture-debug",
+            "ecosystem": "PyPI"
+          },
+          "version": "2"
+        },
+        {
+          "package": {
+            "name": "@fixture/mcp",
+            "ecosystem": "npm"
+          },
+          "version": "0.9.0"
+        },
+        {
+          "package": {
+            "name": "fixture-bridge",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.6.0"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit"
+      ],
+      "stdout": "Found 6 known vulnerability finding(s) across 8 component(s):\n\n[mcp:npm-demo]\n  CRITICAL  @fixture/mcp==0.9.0  TEST-04\n           Sample — 世界\n[plugin:demo]\n  HIGH      fixture-lib==1.2.0  TEST-03\n           Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixtur...\n  MODERATE  fixture-lib==1.2.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n[venv]\n  MODERATE  fixture-core==0.4.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n[plugin:demo]\n  LOW       fixture-check==2.4  TEST-02\n           Fixture update\n[mcp:python-demo]\n  UNKNOWN   fixture-bridge==0.6.0  TEST-05\n           No assigned severity\n",
+      "stderr": "",
+      "code": 1,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-core",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.0"
+        },
+        {
+          "package": {
+            "name": "hermes-agent",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.23.6"
+        },
+        {
+          "package": {
+            "name": "fixture-lib",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.0"
+        },
+        {
+          "package": {
+            "name": "fixture-check",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.4"
+        },
+        {
+          "package": {
+            "name": "fixture-report",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.3"
+        },
+        {
+          "package": {
+            "name": "fixture-debug",
+            "ecosystem": "PyPI"
+          },
+          "version": "2"
+        },
+        {
+          "package": {
+            "name": "@fixture/mcp",
+            "ecosystem": "npm"
+          },
+          "version": "0.9.0"
+        },
+        {
+          "package": {
+            "name": "fixture-bridge",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.6.0"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--json"
+      ],
+      "stdout": "{\n  \"total_components_scanned\": 8,\n  \"finding_count\": 6,\n  \"findings\": [\n    {\n      \"package\": \"@fixture/mcp\",\n      \"version\": \"0.9.0\",\n      \"ecosystem\": \"npm\",\n      \"source\": \"mcp:npm-demo\",\n      \"vuln_id\": \"TEST-04\",\n      \"severity\": \"CRITICAL\",\n      \"summary\": \"Sample \\u2014 \\u4e16\\u754c\",\n      \"fixed_versions\": []\n    },\n    {\n      \"package\": \"fixture-lib\",\n      \"version\": \"1.2.0\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"plugin:demo\",\n      \"vuln_id\": \"TEST-03\",\n      \"severity\": \"HIGH\",\n      \"summary\": \"Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test\",\n      \"fixed_versions\": []\n    },\n    {\n      \"package\": \"fixture-lib\",\n      \"version\": \"1.2.0\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"plugin:demo\",\n      \"vuln_id\": \"TEST-01\",\n      \"severity\": \"MODERATE\",\n      \"summary\": \"Fixture package maintenance update.\",\n      \"fixed_versions\": [\n        \"2\",\n        \"3\"\n      ]\n    },\n    {\n      \"package\": \"fixture-core\",\n      \"version\": \"0.4.0\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"venv\",\n      \"vuln_id\": \"TEST-01\",\n      \"severity\": \"MODERATE\",\n      \"summary\": \"Fixture package maintenance update.\",\n      \"fixed_versions\": [\n        \"2\",\n        \"3\"\n      ]\n    },\n    {\n      \"package\": \"fixture-check\",\n      \"version\": \"2.4\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"plugin:demo\",\n      \"vuln_id\": \"TEST-02\",\n      \"severity\": \"LOW\",\n      \"summary\": \"Fixture update\",\n      \"fixed_versions\": []\n    },\n    {\n      \"package\": \"fixture-bridge\",\n      \"version\": \"0.6.0\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"mcp:python-demo\",\n      \"vuln_id\": \"TEST-05\",\n      \"severity\": \"UNKNOWN\",\n      \"summary\": \"No assigned severity\",\n      \"fixed_versions\": []\n    }\n  ]\n}\n",
+      "stderr": "",
+      "code": 1,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-core",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.0"
+        },
+        {
+          "package": {
+            "name": "hermes-agent",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.23.6"
+        },
+        {
+          "package": {
+            "name": "fixture-lib",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.0"
+        },
+        {
+          "package": {
+            "name": "fixture-check",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.4"
+        },
+        {
+          "package": {
+            "name": "fixture-report",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.3"
+        },
+        {
+          "package": {
+            "name": "fixture-debug",
+            "ecosystem": "PyPI"
+          },
+          "version": "2"
+        },
+        {
+          "package": {
+            "name": "@fixture/mcp",
+            "ecosystem": "npm"
+          },
+          "version": "0.9.0"
+        },
+        {
+          "package": {
+            "name": "fixture-bridge",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.6.0"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--skip-venv",
+        "--skip-mcp"
+      ],
+      "stdout": "Found 3 known vulnerability finding(s) across 4 component(s):\n\n[plugin:demo]\n  HIGH      fixture-lib==1.2.0  TEST-03\n           Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixtur...\n  MODERATE  fixture-lib==1.2.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n  LOW       fixture-check==2.4  TEST-02\n           Fixture update\n",
+      "stderr": "",
+      "code": 0,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-lib",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.0"
+        },
+        {
+          "package": {
+            "name": "fixture-check",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.4"
+        },
+        {
+          "package": {
+            "name": "fixture-report",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.3"
+        },
+        {
+          "package": {
+            "name": "fixture-debug",
+            "ecosystem": "PyPI"
+          },
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--skip-mcp",
+        "--fail-on",
+        "high"
+      ],
+      "stdout": "Found 4 known vulnerability finding(s) across 6 component(s):\n\n[plugin:demo]\n  HIGH      fixture-lib==1.2.0  TEST-03\n           Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixture test Fixtur...\n  MODERATE  fixture-lib==1.2.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n[venv]\n  MODERATE  fixture-core==0.4.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n[plugin:demo]\n  LOW       fixture-check==2.4  TEST-02\n           Fixture update\n",
+      "stderr": "",
+      "code": 1,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-core",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.0"
+        },
+        {
+          "package": {
+            "name": "hermes-agent",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.23.6"
+        },
+        {
+          "package": {
+            "name": "fixture-lib",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.0"
+        },
+        {
+          "package": {
+            "name": "fixture-check",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.4"
+        },
+        {
+          "package": {
+            "name": "fixture-report",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.3"
+        },
+        {
+          "package": {
+            "name": "fixture-debug",
+            "ecosystem": "PyPI"
+          },
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--skip-plugins",
+        "--skip-mcp",
+        "--fail-on",
+        "moderate"
+      ],
+      "stdout": "Found 1 known vulnerability finding(s) across 2 component(s):\n\n[venv]\n  MODERATE  fixture-core==0.4.0  TEST-01\n           Fixture package maintenance update.\n           fixed in: 2, 3\n",
+      "stderr": "",
+      "code": 1,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-core",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.0"
+        },
+        {
+          "package": {
+            "name": "hermes-agent",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.23.6"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--skip-plugins",
+        "--json",
+        "--fail-on",
+        "low"
+      ],
+      "stdout": "{\n  \"total_components_scanned\": 4,\n  \"finding_count\": 3,\n  \"findings\": [\n    {\n      \"package\": \"@fixture/mcp\",\n      \"version\": \"0.9.0\",\n      \"ecosystem\": \"npm\",\n      \"source\": \"mcp:npm-demo\",\n      \"vuln_id\": \"TEST-04\",\n      \"severity\": \"CRITICAL\",\n      \"summary\": \"Sample \\u2014 \\u4e16\\u754c\",\n      \"fixed_versions\": []\n    },\n    {\n      \"package\": \"fixture-core\",\n      \"version\": \"0.4.0\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"venv\",\n      \"vuln_id\": \"TEST-01\",\n      \"severity\": \"MODERATE\",\n      \"summary\": \"Fixture package maintenance update.\",\n      \"fixed_versions\": [\n        \"2\",\n        \"3\"\n      ]\n    },\n    {\n      \"package\": \"fixture-bridge\",\n      \"version\": \"0.6.0\",\n      \"ecosystem\": \"PyPI\",\n      \"source\": \"mcp:python-demo\",\n      \"vuln_id\": \"TEST-05\",\n      \"severity\": \"UNKNOWN\",\n      \"summary\": \"No assigned severity\",\n      \"fixed_versions\": []\n    }\n  ]\n}\n",
+      "stderr": "",
+      "code": 1,
+      "queries": [
+        {
+          "package": {
+            "name": "fixture-core",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.0"
+        },
+        {
+          "package": {
+            "name": "hermes-agent",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.23.6"
+        },
+        {
+          "package": {
+            "name": "@fixture/mcp",
+            "ecosystem": "npm"
+          },
+          "version": "0.9.0"
+        },
+        {
+          "package": {
+            "name": "fixture-bridge",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.6.0"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--skip-venv",
+        "--skip-plugins",
+        "--skip-mcp"
+      ],
+      "stdout": "No components discovered (everything skipped, or empty environment).\n",
+      "stderr": "",
+      "code": 0,
+      "queries": []
+    },
+    {
+      "argv": [
+        "security",
+        "audit",
+        "--skip-venv",
+        "--skip-plugins",
+        "--skip-mcp",
+        "--json"
+      ],
+      "stdout": "{\"total_components_scanned\": 0, \"finding_count\": 0, \"findings\": []}\n",
+      "stderr": "",
+      "code": 0,
+      "queries": []
+    }
+  ]
+}

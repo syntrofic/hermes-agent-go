@@ -332,7 +332,7 @@ func ensureLeadingUser(result *[]wireMessage) {
 }
 
 // ConvertMessages is official convert_messages_to_anthropic for the oneshot
-// text / tool_use / tool_result subset (no thinking signatures, cache, or images).
+// text / tool_use / tool_result subset (no thinking signatures or cache).
 func ConvertMessages(msgs []chatcompletions.Message) (system any, out []wireMessage) {
 	for _, m := range msgs {
 		switch m.Role {
@@ -343,7 +343,18 @@ func ConvertMessages(msgs []chatcompletions.Message) (system any, out []wireMess
 		case "tool":
 			appendToolResult(&out, m)
 		default:
-			out = append(out, convertUser(m.Content))
+			if len(m.Images) == 0 {
+				out = append(out, convertUser(m.Content))
+				continue
+			}
+			blocks := []any{}
+			if m.Content != "" {
+				blocks = append(blocks, textBlock(m.Content))
+			}
+			for _, img := range m.Images {
+				blocks = append(blocks, map[string]any{"type": "image", "source": map[string]any{"type": "base64", "media_type": img.MIME, "data": img.Base64}})
+			}
+			out = append(out, wireMessage{Role: "user", Content: blocks})
 		}
 	}
 	stripOrphanedToolBlocks(out)

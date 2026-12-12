@@ -164,9 +164,17 @@ func mustReadP6(t *testing.T, name string) string {
 
 func TestInsightsDebugApprovalsBgReasoning(t *testing.T) {
 	mustEqualGolden(t, Dispatch("/insights", &Env{}), "insights_empty.txt")
-	got := Dispatch("/insights", &Env{HasSessionDB: true})
-	if !strings.Contains(got.Output, "Error: /insights is not implemented yet") {
+	got := Dispatch("/insights 7 --source telegram --days 5", &Env{HasSessionDB: true, Insights: func(days int, source string) string {
+		if days != 5 || source != "telegram" {
+			t.Fatalf("insights arguments: %v %v", days, source)
+		}
+		return "report\n"
+	}})
+	if got.Output != "report\n\n" {
 		t.Fatalf("insights with db: %q", got.Output)
+	}
+	if got := Dispatch("/insights --days bad", &Env{}); got.Output != "  Invalid --days value: bad\n" {
+		t.Fatal(got.Output)
 	}
 
 	mustEqualGolden(t, Dispatch("/debug", &Env{}), "debug_privacy.txt")

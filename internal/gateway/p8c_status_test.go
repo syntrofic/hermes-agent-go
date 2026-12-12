@@ -170,6 +170,7 @@ func TestFullStatusSessionsAndJobs(t *testing.T) {
 
 func TestServiceProbeIsReadOnly(t *testing.T) {
 	root := isolateFull(t)
+	t.Setenv("HERMES_HOME", filepath.Join(os.Getenv("HOME"), ".hermes"))
 	unitDir := filepath.Join(root, "xdg", "systemd", "user")
 	if err := os.MkdirAll(unitDir, 0o755); err != nil {
 		t.Fatal(err)

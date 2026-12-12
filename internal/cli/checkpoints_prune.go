@@ -15,6 +15,8 @@ import (
 	"syscall"
 	"time"
 	"unicode/utf8"
+
+	"github.com/syntrofic/hermes-agent-go/internal/proc"
 )
 
 // Official agent/checkpoints/maintenance.prune_checkpoints, agent/checkpoints/pruning.Pruner,
@@ -226,33 +228,15 @@ func (p ckptPruner) enforceSize(capBytes int64) (bool, error) {
 	return false, nil
 }
 
-// gitProcRunning is gitlock._git_proc_running on Linux (psutil name scan); fails closed.
+// gitProcRunning is gitlock._git_proc_running (psutil name scan); fails closed.
 var gitProcRunning = gitProcRunningProc
 
 func gitProcRunningProc() bool {
-	ents, err := os.ReadDir("/proc")
+	names, err := proc.ProcessNames()
 	if err != nil {
 		return true
 	}
-	self := strconv.Itoa(os.Getpid())
-	for _, e := range ents {
-		if _, err := strconv.Atoi(e.Name()); err != nil || e.Name() == self {
-			continue
-		}
-		comm, err := os.ReadFile(filepath.Join("/proc", e.Name(), "comm"))
-		if err != nil {
-			continue
-		}
-		name := strings.TrimSpace(string(comm))
-		if len(name) >= 15 { // comm is truncated; psutil falls back to the cmdline argv[0]
-			if cl, err := os.ReadFile(filepath.Join("/proc", e.Name(), "cmdline")); err == nil {
-				if a0, _, _ := strings.Cut(string(cl), "\x00"); a0 != "" {
-					if b := filepath.Base(a0); strings.HasPrefix(b, name) {
-						name = b
-					}
-				}
-			}
-		}
+	for _, name := range names {
 		if isGitProgram(name) {
 			return true
 		}

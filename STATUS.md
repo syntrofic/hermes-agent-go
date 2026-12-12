@@ -2,6 +2,18 @@
 
 Upstream baseline: Hermes Agent v0.23.6 (`a6d60eda2aa6d0bf59189a79647ca8e35600a141`). License MIT.
 
+## Integration update, 2026-12-12
+
+The Go executable runs multi-turn terminal conversations and serves a local dashboard and gateway. The Ink, dashboard, browser and Electron clients build from a pinned upstream checkout. The [integration guide](docs/INTEGRATION.md) covers packaging, isolated profiles and verification.
+
+The regression suite exercises streamed turns, conversation forks, transcript edits, profile-scoped attachments, learning timelines, local console confirmations and durable session metadata. Browser and desktop tests exercise local connections and authentication. External service integrations and native UI interactions still need validation.
+
+Filesystem checkpoints now run through a profile-scoped shadow Git store. `hermes --checkpoints`, `checkpoints.enabled`, `/rollback`, and the TUI `rollback.*` methods share capture, listing, diff, safe restore, per-project pruning and the agent-write ledger. Restores preserve later hand edits, reject unsafe paths and nested repositories, save a pre-rollback snapshot, and leave the user's Git HEAD and index unchanged. The checkpoint store interoperates with the pinned Python implementation.
+
+[The migration checklist](docs/REMAINING.md) records tested cases and outstanding work. [The file inventory](docs/UPSTREAM_SCOPE.md) records source scope separately. Neither establishes full behavioral equivalence. Keep production profiles separate from test profiles until the required workflows pass comparison against the original.
+
+## Earlier milestones
+
 **Direction (2026-12-06 23:37 Asia/Tokyo, D286):** the goal is now a full replacement of v0.23.6. The read-only / exit-70 red lines are lifted. Everything still missing is listed in [docs/REMAINING.md](docs/REMAINING.md), and `TestRemainingListsEveryUnimplementedCLIPath` keeps that list in sync with the CLI tree.
 
 - G1 sessions mutators (D287): `sessions rename|pin|unpin|pinned|stats|delete` write state.db like official v0.23.6; 28 official-recorded cases in `TestSessionsMutatorsMatchOfficial`.

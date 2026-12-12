@@ -1,0 +1,109 @@
+[
+  {
+    "provider": "openai-codex",
+    "payload": {
+      "plan_type": "chatgpt_pro",
+      "rate_limit": {
+        "primary_window": {
+          "used_percent": 52.5,
+          "limit_window_seconds": 604800,
+          "reset_at": 1767321000
+        },
+        "secondary_window": {
+          "used_percent": 0,
+          "limit_window_seconds": 18000,
+          "reset_at": 1767225840
+        }
+      },
+      "rate_limit_reset_credits": {
+        "available_count": 1
+      },
+      "credits": {
+        "has_credits": true,
+        "balance": 30.73
+      }
+    },
+    "text": "📈 Account limits\nProvider: openai-codex (Chatgpt Pro)\nWeekly: 48% remaining (52% used) • resets in 1d 2h (2026-01-02 02:30 UTC)\nSession: 100% remaining (0% used) • resets in 4m (2026-01-01 00:04 UTC)\nYou have 1 reset banked - use /usage reset to activate\nCredits balance: $30.73",
+    "document": "{\n  \"provider\": \"openai-codex\",\n  \"source\": \"usage_api\",\n  \"title\": \"Account limits\",\n  \"plan\": \"Chatgpt Pro\",\n  \"fetched_at\": \"2026-01-01T00:00:00+00:00\",\n  \"windows\": [\n    {\n      \"label\": \"Weekly\",\n      \"used_percent\": 52.5,\n      \"resets_at\": \"2026-01-02T02:30:00+00:00\",\n      \"detail\": null\n    },\n    {\n      \"label\": \"Session\",\n      \"used_percent\": 0.0,\n      \"resets_at\": \"2026-01-01T00:04:00+00:00\",\n      \"detail\": null\n    }\n  ],\n  \"details\": [\n    \"You have 1 reset banked - use /usage reset to activate\",\n    \"Credits balance: $30.73\"\n  ],\n  \"unavailable_reason\": null\n}"
+  },
+  {
+    "provider": "openai-codex",
+    "payload": {
+      "rate_limit": {
+        "primary_window": {
+          "used_percent": 123.5
+        }
+      },
+      "credits": {
+        "has_credits": true,
+        "unlimited": true
+      },
+      "rate_limit_reset_credits": {
+        "available_count": 2
+      }
+    },
+    "text": "📈 Account limits\nProvider: openai-codex\nSession: 0% remaining (124% used)\nYou have 2 resets banked - use /usage reset to activate\nCredits balance: unlimited",
+    "document": "{\n  \"provider\": \"openai-codex\",\n  \"source\": \"usage_api\",\n  \"title\": \"Account limits\",\n  \"plan\": null,\n  \"fetched_at\": \"2026-01-01T00:00:00+00:00\",\n  \"windows\": [\n    {\n      \"label\": \"Session\",\n      \"used_percent\": 123.5,\n      \"resets_at\": null,\n      \"detail\": null\n    }\n  ],\n  \"details\": [\n    \"You have 2 resets banked - use /usage reset to activate\",\n    \"Credits balance: unlimited\"\n  ],\n  \"unavailable_reason\": null\n}"
+  },
+  {
+    "provider": "anthropic",
+    "payload": {
+      "five_hour": {
+        "utilization": 0.322,
+        "resets_at": "2026-01-01T02:00:00+00:00"
+      },
+      "seven_day": {
+        "utilization": 0.99,
+        "resets_at": "2025-12-29T12:04:00-08:00"
+      },
+      "seven_day_opus": {
+        "utilization": 10.1
+      },
+      "seven_day_sonnet": {
+        "utilization": 0.0
+      },
+      "extra_usage": {
+        "is_enabled": true,
+        "used_credits": 12.34,
+        "monthly_limit": 25
+      }
+    },
+    "text": "📈 Account limits\nProvider: anthropic\nCurrent session: 68% remaining (32% used) • resets in 2h 0m (2026-01-01 02:00 UTC)\nCurrent week: 1% remaining (99% used) • resets now (2025-12-29 20:04 UTC)\nOpus week: 90% remaining (10% used)\nSonnet week: 100% remaining (0% used)\nExtra usage: 12.34 / 25.00 USD",
+    "document": "{\n  \"provider\": \"anthropic\",\n  \"source\": \"oauth_usage_api\",\n  \"title\": \"Account limits\",\n  \"plan\": null,\n  \"fetched_at\": \"2026-01-01T00:00:00+00:00\",\n  \"windows\": [\n    {\n      \"label\": \"Current session\",\n      \"used_percent\": 32.2,\n      \"resets_at\": \"2026-01-01T02:00:00+00:00\",\n      \"detail\": null\n    },\n    {\n      \"label\": \"Current week\",\n      \"used_percent\": 99.0,\n      \"resets_at\": \"2025-12-29T12:04:00-08:00\",\n      \"detail\": null\n    },\n    {\n      \"label\": \"Opus week\",\n      \"used_percent\": 10.1,\n      \"resets_at\": null,\n      \"detail\": null\n    },\n    {\n      \"label\": \"Sonnet week\",\n      \"used_percent\": 0.0,\n      \"resets_at\": null,\n      \"detail\": null\n    }\n  ],\n  \"details\": [\n    \"Extra usage: 12.34 / 25.00 USD\"\n  ],\n  \"unavailable_reason\": null\n}"
+  },
+  {
+    "provider": "openrouter",
+    "payload": {
+      "credits": {
+        "total_credits": 50,
+        "total_usage": 25.5
+      },
+      "key": {
+        "limit": 10,
+        "limit_remaining": 3,
+        "limit_reset": "monthly",
+        "usage": 17.1,
+        "usage_daily": 1.0,
+        "usage_weekly": 6,
+        "usage_monthly": 10.9
+      }
+    },
+    "text": "📈 Account limits\nProvider: openrouter\nAPI key quota: 30% remaining (70% used) • $3.00 of $10.00 remaining • resets monthly\nCredits balance: $24.50\nAPI key usage: $17.10 total • $1.00 today • $6.00 this week • $10.90 this month",
+    "document": "{\n  \"provider\": \"openrouter\",\n  \"source\": \"credits_api\",\n  \"title\": \"Account limits\",\n  \"plan\": null,\n  \"fetched_at\": \"2026-01-01T00:00:00+00:00\",\n  \"windows\": [\n    {\n      \"label\": \"API key quota\",\n      \"used_percent\": 70.0,\n      \"resets_at\": null,\n      \"detail\": \"$3.00 of $10.00 remaining \\u2022 resets monthly\"\n    }\n  ],\n  \"details\": [\n    \"Credits balance: $24.50\",\n    \"API key usage: $17.10 total \\u2022 $1.00 today \\u2022 $6.00 this week \\u2022 $10.90 this month\"\n  ],\n  \"unavailable_reason\": null\n}"
+  },
+  {
+    "provider": "openrouter",
+    "payload": {
+      "credits": {
+        "total_credits": 5,
+        "total_usage": 7
+      },
+      "key": {
+        "limit": 12,
+        "limit_remaining": -1
+      }
+    },
+    "text": "📈 Account limits\nProvider: openrouter\nCredits balance: $0.00",
+    "document": "{\n  \"provider\": \"openrouter\",\n  \"source\": \"credits_api\",\n  \"title\": \"Account limits\",\n  \"plan\": null,\n  \"fetched_at\": \"2026-01-01T00:00:00+00:00\",\n  \"windows\": [],\n  \"details\": [\n    \"Credits balance: $0.00\"\n  ],\n  \"unavailable_reason\": null\n}"
+  }
+]

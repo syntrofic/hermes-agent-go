@@ -1,0 +1,169 @@
+[
+ {
+  "name": "isolated-worktree-audit",
+  "files": {},
+  "sql": {},
+  "scrub": [],
+  "setup": [
+   "git init --quiet -b main <TMP>/repo",
+   "cd <TMP>/repo && git -c user.name=fixture -c user.email=test@example.invalid commit -q --allow-empty -m initial && git branch merged && git switch -q -c pending && git -c user.name=fixture -c user.email=test@example.invalid commit -q --allow-empty -m pending && git switch -q main"
+  ],
+  "copy": {},
+  "stderr": false,
+  "watch": [],
+  "steps": [
+   {
+    "argv": [
+     "worktree"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "Not inside a git repository (or pass --repo <path>).\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "restore",
+     "missing",
+     "--repo",
+     "<TMP>/repo"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "✗ no archive named missing\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "list",
+     "--older-than",
+     "-1",
+     "--repo",
+     "<TMP>/repo"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 1,
+    "stdout": "--older-than must be a non-negative number of days.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "ls",
+     "--repo",
+     "<TMP>/repo"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "No worktrees under .worktrees/ — nothing to reclaim.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "audit",
+     "--repo",
+     "<TMP>/repo",
+     "--json"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"repo\": \"<TMP>/repo\",\n  \"trees\": [],\n  \"external_trees\": [],\n  \"branches\": [\n    {\n      \"name\": \"main\",\n      \"verdict\": \"keep\",\n      \"reason\": \"protected or checked out\"\n    },\n    {\n      \"name\": \"merged\",\n      \"verdict\": \"delete\",\n      \"reason\": \"fully merged into main\"\n    },\n    {\n      \"name\": \"pending\",\n      \"verdict\": \"keep\",\n      \"reason\": \"1 unique commit(s) not upstream\"\n    }\n  ],\n  \"archives\": []\n}\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "prune",
+     "--repo",
+     "<TMP>/repo",
+     "--json",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "{\n  \"repo\": \"<TMP>/repo\",\n  \"dry_run\": true,\n  \"actions\": [\n    \"would delete branch merged (fully merged into main)\"\n  ],\n  \"preserved\": [],\n  \"sweep\": []\n}\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "prune",
+     "--repo",
+     "<TMP>/repo",
+     "--trees-only",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "TREE                                        IDLE  DECISION             REASON\nSweep totals: nothing to do\n\nNothing to reclaim — all trees/branches carry real work or are in use.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "prune",
+     "--repo",
+     "<TMP>/repo",
+     "--branches-only",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "Attended reclaim (`hermes worktree prune` only; the automatic sweep is the table above):\n  would delete branch merged (fully merged into main)\n1 action(s) planned.\n",
+    "files": {}
+   },
+   {
+    "argv": [
+     "worktree",
+     "prune",
+     "--repo",
+     "<TMP>/repo",
+     "--dry-run"
+    ],
+    "stdin": "",
+    "env": {},
+    "interrupt_after": null,
+    "interrupt_wait_for": null,
+    "interrupt_sql": [],
+    "exit": 0,
+    "stdout": "TREE                                        IDLE  DECISION             REASON\nSweep totals: nothing to do\n\nAttended reclaim (`hermes worktree prune` only; the automatic sweep is the table above):\n  would delete branch merged (fully merged into main)\n1 action(s) planned.\n",
+    "files": {}
+   }
+  ]
+ }
+]

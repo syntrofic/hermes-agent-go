@@ -94,7 +94,10 @@ func GetTaskShow(taskID string, opts ShowTaskOpts) (*TaskShow, bool) {
 		return nil, false
 	}
 	defer db.Close()
+	return ShowOnBoard(db, taskID, opts)
+}
 
+func ShowOnBoard(db *sql.DB, taskID string, opts ShowTaskOpts) (*TaskShow, bool) {
 	t, ok := getTask(db, taskID)
 	if !ok {
 		return nil, false

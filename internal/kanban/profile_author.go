@@ -10,6 +10,12 @@ import (
 
 // ProfileAuthor is official _profile_author / current_profile_name("user").
 func ProfileAuthor() string {
+	return profileIdentity("user")
+}
+
+func WorkerAuthor() string { return profileIdentity("worker") }
+
+func profileIdentity(fallback string) string {
 	// Official skips env pins under a hermes_home override; Go has no override API yet.
 	for _, k := range []string{"HERMES_PROFILE_NAME", "HERMES_PROFILE"} {
 		if v := strings.TrimSpace(os.Getenv(k)); v != "" {
@@ -19,7 +25,7 @@ func ProfileAuthor() string {
 	if name := activeProfileName(); name != "" {
 		return name
 	}
-	return "user"
+	return fallback
 }
 
 // activeProfileName is profiles.get_active_profile_name.

@@ -1,0 +1,110 @@
+{
+  "redaction": [
+    [
+      "hello admin@example.org user@1000.service foo.bar@example.invalid",
+      "hello [REDACTED_EMAIL] user@1000.service [REDACTED_EMAIL]"
+    ],
+    [
+      "see http://a:pw@example.invalid/path?api_key=opaque123&safe=one#privateKey=opaque456",
+      "see http://***:***@example.invalid/path?api_key=***&safe=one#privateKey=***"
+    ],
+    [
+      "https://example.invalid?a=%3FauthToken%3Dopaque123%26b%3Dhi",
+      "https://example.invalid?a=%3FauthToken%3D%2A%2A%2A%26b%3Dhi"
+    ],
+    [
+      "https://example.invalid?a=%253Faccess_token%253Dopaque123%2526b%253Dhi",
+      "https://example.invalid?a=%253Faccess_token%253D%252A%252A%252A%2526b%253Dhi"
+    ],
+    [
+      "X-Api-Key: Basic pass:phrase112\\nAuthorization: Bearer abc.def.ghi",
+      "X-Api-Key: [REDACTED] Bearer ***"
+    ],
+    [
+      "{\"Authorization\":\"Bearer abcde1234\", \"Cookie\":\"opaque123\"}",
+      "{\"Authorization\":\"[REDACTED]\", \"Cookie\":\"[REDACTED]\"}"
+    ],
+    [
+      "script --password opaque123 --api-key=opaque456",
+      "script --password [REDACTED] --api-key=[REDACTED]"
+    ],
+    [
+      "script --header X-Api-Key Basic opaque123",
+      "script --header X-Api-Key [REDACTED]"
+    ],
+    [
+      "['--header', 'Authorization', 'Basic', 'opaque123']",
+      "['--header', 'Authorization', 'Basic', '[REDACTED]']"
+    ],
+    [
+      "[\"--refresh_token\", \"opaque123\"]",
+      "[\"--refresh_token\", \"[REDACTED]\"]"
+    ],
+    [
+      "Basic abcd1234==x and Bearer abcd1234==x",
+      "Basic [REDACTED] and Bearer [REDACTED]"
+    ],
+    [
+      "Bearer realm=example Basic HTTP",
+      "Bearer realm=example Basic HTTP"
+    ],
+    [
+      "2026-12-05 09:01:10 WARNING [abcd123] agent.runner: ValueError: retry",
+      "2026-12-05 09:01:10 WARNING [abcd123] agent.runner: ValueError: retry"
+    ],
+    [
+      "no secrets here",
+      "no secrets here"
+    ]
+  ],
+  "shape": [
+    "  model: {3 entries}",
+    "  tools:",
+    "    (+1 other keys)",
+    "  toolsets: [2 items]",
+    "  (+2 other keys)"
+  ],
+  "config": {
+    "model": {
+      "provider": "fixture",
+      "default": "untrusted",
+      "other": 2
+    },
+    "tools": {
+      "agent": true
+    },
+    "custom_name": "opaque",
+    "toolsets": [
+      "hermes-cli",
+      "unknown"
+    ],
+    "platforms": {}
+  },
+  "toolsets": "hermes-cli, +1 custom",
+  "log": "2026-01-01 00:12:00 INFO agent: example\n2026-01-01 00:13:00 ERROR [fake] agent.private: HTTP 403 httpx.ReadTimeout\n2026-01-01 00:14:00 WARNING unknown.bot: status_code=502 ValueError\n2026-01-01 00:14:00 WARNING gateway.run: user@whatever.org\nMyOwnError: private event\n",
+  "section": [
+    "",
+    "logs (counts from the recent tail; no line text):",
+    "  agent.log                    5 lines scanned; WARNING 2, ERROR 1",
+    "  errors.log                   absent or empty",
+    "  gateway.log                  absent or empty",
+    "  gui.log                      absent or empty",
+    "  desktop.log                  absent or empty",
+    "  update.log                   absent or empty",
+    "  desktop-update-handoff.log   absent or empty",
+    "",
+    "warnings/errors by logger:",
+    "  ERROR    agent.*                                          x1",
+    "  WARNING  (other)                                          x1",
+    "  WARNING  gateway.run                                      x1",
+    "",
+    "exception classes (lines mentioning):",
+    "  httpx.ReadTimeout                                        x1",
+    "  ValueError                                               x1",
+    "  (other)                                                  x1",
+    "",
+    "http status codes (lines mentioning):",
+    "  403  x1",
+    "  502  x1"
+  ]
+}

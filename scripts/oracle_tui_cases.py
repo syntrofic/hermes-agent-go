@@ -102,6 +102,23 @@ for case in suite["cases"]:
             p = os.path.join(hh, rel.replace("<TMP>", tmp))
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "w", encoding="utf-8").write(text.replace("<TMP>", tmp))
+        if case.get("sessions_sql"):
+            bootstrap = """
+import os, sys
+from pathlib import Path
+from persistence_assembly import open_persistence, profile_scope
+open_persistence(profile_scope(home=Path(os.environ["HERMES_HOME"])), eager=True)
+"""
+            subprocess.run([sys.executable, "-c", bootstrap], cwd=cwd, check=True,
+                           env={"PATH":os.environ["PATH"], "PYTHONPATH":SRC, "HOME":home,
+                                "HERMES_HOME":hh, "TZ":"UTC", "PYTHONDONTWRITEBYTECODE":"1"})
+            c = sqlite3.connect(os.path.join(hh, "state.db"))
+            try:
+                for q in case["sessions_sql"]:
+                    c.execute(q.replace("<TMP>", tmp))
+                c.commit()
+            finally:
+                c.close()
         for rel, stmts in case.get("sql", {}).items():
             p = os.path.join(hh, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -146,7 +163,7 @@ for case in suite["cases"]:
         err = gw.close()
         if err.strip():
             print(f"[{case['name']}] stderr: {err.strip()[-300:]}", file=sys.stderr)
-        out.append({"name": case["name"], "files": case.get("files", {}), "sql": case.get("sql", {}),
+        out.append({**({"sessions_sql": case["sessions_sql"]} if case.get("sessions_sql") else {}), "name": case["name"], "files": case.get("files", {}), "sql": case.get("sql", {}),
                     "setup": case.get("setup", []), "env": case.get("env", {}), "scrub": scrub,
                     "scrub_map": case.get("scrub_map") or [],
                     "events": bool(case.get("events")), "watch": case.get("watch", []),

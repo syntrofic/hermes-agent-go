@@ -18,14 +18,6 @@ import (
 // Missing DB → empty (fleet) or not-found handled by caller for --task.
 // Never creates schema / pointer / board.json; never init_db / recompute_ready.
 func ListDiagnostics(opts DiagOpts) (map[string][]Diagnostic, map[string]DiagTask, error) {
-	now := opts.Now
-	if now == 0 {
-		now = time.Now().Unix()
-	}
-	cfg := RuntimeDiagConfig()
-	for k, v := range opts.Config {
-		cfg[k] = v
-	}
 	db, ok := openCurrentBoardRO()
 	if !ok {
 		if strings.TrimSpace(opts.TaskID) != "" {
@@ -34,6 +26,19 @@ func ListDiagnostics(opts DiagOpts) (map[string][]Diagnostic, map[string]DiagTas
 		return map[string][]Diagnostic{}, map[string]DiagTask{}, nil
 	}
 	defer db.Close()
+	return DiagnosticsOnBoard(db, opts)
+}
+
+// DiagnosticsOnBoard keeps a dashboard request bound to its selected board.
+func DiagnosticsOnBoard(db *sql.DB, opts DiagOpts) (map[string][]Diagnostic, map[string]DiagTask, error) {
+	now := opts.Now
+	if now == 0 {
+		now = time.Now().Unix()
+	}
+	cfg := RuntimeDiagConfig()
+	for k, v := range opts.Config {
+		cfg[k] = v
+	}
 
 	out := map[string][]Diagnostic{}
 	meta := map[string]DiagTask{}

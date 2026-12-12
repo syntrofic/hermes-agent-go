@@ -1,0 +1,998 @@
+{
+ "cases": [
+  {
+   "name": "bare",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "-h"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "bad_sub",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "nope"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "list_installed_empty",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "list",
+      "--installed"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "list_installed_many",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x",
+    "pets/zed/spritesheet.png": "x",
+    "pets/broken/pet.json": "{not json",
+    "pets/broken/sprite.webp": "x",
+    "pets/empty/pet.json": "{}",
+    "pets/notadir": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "list",
+      "--installed"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "doctor_empty",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "doctor_empty_kitty",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": "",
+     "env": {
+      "TERM": "xterm-kitty"
+     }
+    }
+   ]
+  },
+  {
+   "name": "doctor_empty_iterm",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": "",
+     "env": {
+      "TERM_PROGRAM": "iTerm.app"
+     }
+    }
+   ]
+  },
+  {
+   "name": "doctor_installed_disabled",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "doctor_active",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x",
+    "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": "",
+     "env": {
+      "TERM": "foot"
+     }
+    }
+   ]
+  },
+  {
+   "name": "doctor_missing_slug",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "config.yaml": "display:\n  pet:\n    enabled: 'yes'\n    slug: ghost\n    render_mode: KITTY\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "doctor_quoted_false",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "config.yaml": "display:\n  pet:\n    enabled: \"false\"\n    slug: boba\n    render_mode: off\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "doctor_pet_not_mapping",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "config.yaml": "display:\n  pet: nope\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "off_empty_home",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "off"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "off_active",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "off"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "scale_values",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "0.5"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "99"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "0"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      " 1_5e-1 "
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "nan"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "-inf"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "1.23456789"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "abc"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "0x10"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "scale",
+      ""
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "scale_missing_arg",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "scale"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "scale_keeps_other_keys",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "config.yaml": "model:\n  default: x\ndisplay:\n  pet:\n    slug: boba\n    enabled: true\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "scale",
+      "2"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "select_no_pets",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "select_picker_default",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": "\n"
+    }
+   ]
+  },
+  {
+   "name": "select_picker_2",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": " 2 \n"
+    }
+   ]
+  },
+  {
+   "name": "select_picker_eof",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "select_picker_bad",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": "two\n"
+    },
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": "3\n"
+    },
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": "0\n"
+    },
+    {
+     "argv": [
+      "pets",
+      "select"
+     ],
+     "stdin": "-1\n"
+    }
+   ]
+  },
+  {
+   "name": "select_named",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select",
+      "mochi"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "select",
+      "  boba  "
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "select_not_installed",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/zed/spritesheet.png": "x",
+    "pets/broken/pet.json": "{not json",
+    "pets/broken/sprite.webp": "x",
+    "pets/empty/pet.json": "{}",
+    "pets/notadir": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "select",
+      "ghost"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "select",
+      "empty"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "select",
+      "../boba"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "install_existing",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "install",
+      "boba"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "install_existing_while_active",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x",
+    "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "install",
+      "mochi"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "install",
+      "mochi",
+      "--select"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "install_invalid_slug",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "install",
+      ".."
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "install",
+      " . "
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "install_missing_arg",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "install"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "install_path_slug_existing",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "install",
+      "x/boba"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "remove",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x",
+    "config.yaml": "display:\n  pet:\n    enabled: true\n    slug: boba\n"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "remove",
+      "boba"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "remove",
+      "boba"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "list",
+      "--installed"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "doctor"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "remove_invalid",
+   "files": {
+    "pets/zed/spritesheet.png": "x",
+    "pets/broken/pet.json": "{not json",
+    "pets/broken/sprite.webp": "x",
+    "pets/empty/pet.json": "{}",
+    "pets/notadir": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "remove",
+      ".."
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "remove",
+      "notadir"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "remove_missing_arg",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "remove"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "show_no_pet",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "show"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "show_not_tty",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x",
+    "pets/mochi/pet.json": "﻿{\"displayName\": \"Mochi é\", \"spritesheetPath\": \"sprite.png\"}",
+    "pets/mochi/sprite.png": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "show"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "show",
+      "mochi",
+      "--mode",
+      "kitty"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "show",
+      "--mode",
+      "off"
+     ],
+     "stdin": ""
+    },
+    {
+     "argv": [
+      "pets",
+      "show",
+      "--scale",
+      "0.5",
+      "--state",
+      "wave"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "show_bad_scale_arg",
+   "files": {
+    "pets/boba/pet.json": "{\n  \"id\": \"boba\",\n  \"displayName\": \"Boba\",\n  \"description\": \"tea\",\n  \"spritesheetPath\": \"spritesheet.webp\"\n}",
+    "pets/boba/spritesheet.webp": "x"
+   },
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "show",
+      "--scale",
+      "big"
+     ],
+     "stdin": ""
+    }
+   ]
+  },
+  {
+   "name": "list_bad_limit",
+   "files": {},
+   "stderr": true,
+   "watch": [
+    "config.yaml",
+    "tree:pets"
+   ],
+   "steps": [
+    {
+     "argv": [
+      "pets",
+      "list",
+      "--limit",
+      "x"
+     ],
+     "stdin": ""
+    }
+   ]
+  }
+ ]
+}

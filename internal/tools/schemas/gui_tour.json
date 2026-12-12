@@ -1,0 +1,98 @@
+{
+  "name": "gui_tour",
+  "description": "Run a guided desktop GUI tour: dim the screen, highlight elements, add popovers. Surfaces: 'app' (Hermes itself) or 'preview' (the page in the preview pane). A general look around the app is ONE call: action='start' with no steps runs the app's built-in tour (preset 'quick' or 'full', default full). For a custom tour, call action='targets' first — prefer targets marked stable:true (their selectors survive re-renders); re-scan if one stops matching. Then narrate with action='show' (one highlight per call, replaces the last — pair each with a chat message) or hand over with action='start' + steps (user gets Next/Prev; 'next'/'prev' also page it). 'stop' clears. Use for how-does-X-work / where-is-Y walkthroughs.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "targets",
+          "show",
+          "start",
+          "next",
+          "prev",
+          "stop"
+        ],
+        "description": "start alone runs the built-in tour; targets first for custom steps."
+      },
+      "surface": {
+        "type": "string",
+        "enum": [
+          "app",
+          "preview"
+        ],
+        "description": "'app' or 'preview'.",
+        "default": "app"
+      },
+      "selector": {
+        "type": "string",
+        "description": "show: selector from targets (prefer stable). Omit = centered narration."
+      },
+      "title": {
+        "type": "string",
+        "description": "show: popover title."
+      },
+      "text": {
+        "type": "string",
+        "description": "show: popover body."
+      },
+      "side": {
+        "type": "string",
+        "enum": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ],
+        "description": "show: popover side; omit to auto-place."
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "selector": {
+              "type": "string",
+              "description": "Element to highlight; omit = centered narration."
+            },
+            "title": {
+              "type": "string",
+              "description": "Popover title."
+            },
+            "text": {
+              "type": "string",
+              "description": "Popover body."
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "top",
+                "right",
+                "bottom",
+                "left"
+              ],
+              "description": "Popover side; omit to auto-place."
+            }
+          }
+        },
+        "description": "start: ordered steps; omit for the built-in tour."
+      },
+      "preset": {
+        "type": "string",
+        "enum": [
+          "quick",
+          "full"
+        ],
+        "description": "start without steps: 'quick' (four essentials) or 'full'."
+      },
+      "step_index": {
+        "type": "integer",
+        "description": "start: 0-indexed first step."
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

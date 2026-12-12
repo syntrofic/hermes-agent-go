@@ -1,0 +1,189 @@
+{
+ "hidden": [
+  ".cache",
+  ".git",
+  ".hg",
+  ".next",
+  ".svn",
+  ".turbo",
+  ".venv",
+  "__pycache__",
+  "build",
+  "dist",
+  "node_modules",
+  "target",
+  "venv"
+ ],
+ "languages": {
+  ".c": "c",
+  ".conf": "ini",
+  ".cpp": "cpp",
+  ".css": "css",
+  ".csv": "csv",
+  ".go": "go",
+  ".graphql": "graphql",
+  ".h": "c",
+  ".hpp": "cpp",
+  ".html": "html",
+  ".java": "java",
+  ".js": "javascript",
+  ".json": "json",
+  ".jsx": "jsx",
+  ".kt": "kotlin",
+  ".lua": "lua",
+  ".md": "markdown",
+  ".mjs": "javascript",
+  ".py": "python",
+  ".rb": "ruby",
+  ".rs": "rust",
+  ".sh": "shell",
+  ".sql": "sql",
+  ".svg": "xml",
+  ".toml": "toml",
+  ".ts": "typescript",
+  ".tsx": "tsx",
+  ".txt": "text",
+  ".xml": "xml",
+  ".yaml": "yaml",
+  ".yml": "yaml",
+  ".zsh": "shell"
+ },
+ "mime": {
+  ".avi": "video/x-msvideo",
+  ".bmp": "image/bmp",
+  ".c": "text/x-c",
+  ".conf": "text/plain",
+  ".cpp": "text/x-c",
+  ".css": "text/css",
+  ".csv": "text/csv",
+  ".flac": "audio/flac",
+  ".gif": "image/gif",
+  ".go": "application/octet-stream",
+  ".graphql": "application/octet-stream",
+  ".h": "text/x-c",
+  ".hpp": "application/octet-stream",
+  ".html": "text/html",
+  ".java": "text/x-java-source",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
+  ".js": "text/javascript",
+  ".json": "application/json",
+  ".jsonl": "application/octet-stream",
+  ".jsx": "application/octet-stream",
+  ".kt": "application/octet-stream",
+  ".lua": "application/octet-stream",
+  ".m4a": "audio/mp4",
+  ".md": "text/markdown",
+  ".mdx": "application/octet-stream",
+  ".mjs": "text/javascript",
+  ".mkv": "video/x-matroska",
+  ".mov": "video/quicktime",
+  ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
+  ".ogg": "audio/ogg",
+  ".opus": "audio/ogg; codecs=opus",
+  ".pdf": "application/pdf",
+  ".png": "image/png",
+  ".py": "text/x-python",
+  ".rb": "application/octet-stream",
+  ".rs": "application/rls-services+xml",
+  ".sh": "application/x-sh",
+  ".sql": "application/x-sql",
+  ".svg": "image/svg+xml",
+  ".toml": "application/octet-stream",
+  ".ts": "video/mp2t",
+  ".tsx": "application/octet-stream",
+  ".txt": "text/plain",
+  ".wasm": "application/wasm",
+  ".wav": "audio/wav",
+  ".webm": "video/webm",
+  ".webp": "image/webp",
+  ".xml": "application/xml",
+  ".yaml": "application/yaml",
+  ".yml": "application/yaml",
+  ".zip": "application/zip",
+  ".zsh": "application/octet-stream"
+ },
+ "sensitive": [
+  ".anthropic_oauth.json",
+  ".env",
+  ".git-credentials",
+  ".netrc",
+  ".npmrc",
+  ".op.env",
+  ".pgpass",
+  ".pypirc",
+  "_netrc",
+  "auth.json",
+  "auth.lock",
+  "bws_cache.enc.json",
+  "bws_cache.json",
+  "config.yaml",
+  "credentials",
+  "google_client_secret.json",
+  "google_oauth.json",
+  "google_oauth_pending.json",
+  "google_token.json",
+  "op_cache.json",
+  "photon-sidecar.json",
+  "vault.json.enc",
+  "vault.key",
+  "webhook_subscriptions.json"
+ ],
+ "sequences": [
+  [
+   ".aws"
+  ],
+  [
+   ".azure"
+  ],
+  [
+   ".config",
+   "gcloud"
+  ],
+  [
+   ".config",
+   "gh"
+  ],
+  [
+   ".docker"
+  ],
+  [
+   ".gnupg"
+  ],
+  [
+   ".kube"
+  ],
+  [
+   ".ssh"
+  ],
+  [
+   "matrix",
+   "store"
+  ],
+  [
+   "mcp-tokens"
+  ],
+  [
+   "pairing"
+  ],
+  [
+   "platforms",
+   "matrix",
+   "store"
+  ],
+  [
+   "platforms",
+   "pairing"
+  ],
+  [
+   "platforms",
+   "whatsapp",
+   "session"
+  ],
+  [
+   "whatsapp",
+   "session"
+  ]
+ ]
+}

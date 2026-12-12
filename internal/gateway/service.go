@@ -3,8 +3,6 @@ package gateway
 import (
 	"os"
 	"os/exec"
-	"path/filepath"
-	"strings"
 )
 
 const serviceBase = "hermes-gateway"
@@ -14,7 +12,9 @@ const serviceBase = "hermes-gateway"
 type ServiceInfo struct {
 	Manager   string
 	Installed bool
-	Running   bool // always false in this slice: we do not call systemctl/launchctl
+	Running   bool
+	Loaded    bool
+	PID       int
 	UnitPath  string
 }
 
@@ -30,11 +30,11 @@ func ProbeService() ServiceInfo {
 		return ServiceInfo{Manager: "manual process"}
 	}
 	if goOS == "darwin" {
-		path := launchdPlistPath()
+		path := NewSupervisor(false).Path()
 		return ServiceInfo{Manager: "launchd", Installed: fileExists(path), UnitPath: path}
 	}
 	if goOS == "linux" && systemdLikely() {
-		path := userSystemdUnitPath()
+		path := NewSupervisor(false).Path()
 		return ServiceInfo{Manager: "systemd (user)", Installed: fileExists(path), UnitPath: path}
 	}
 	return ServiceInfo{Manager: "manual process"}
@@ -50,33 +50,4 @@ func systemdLikely() bool {
 		return false
 	}
 	return true
-}
-
-func userSystemdUnitPath() string {
-	name := serviceUnitName() + ".service"
-	if xdg := strings.TrimSpace(os.Getenv("XDG_CONFIG_HOME")); xdg != "" {
-		return filepath.Join(xdg, "systemd", "user", name)
-	}
-	h, err := os.UserHomeDir()
-	if err != nil || h == "" {
-		h = os.Getenv("HOME")
-	}
-	return filepath.Join(h, ".config", "systemd", "user", name)
-}
-
-func launchdPlistPath() string {
-	// Official get_launchd_plist_path lives under the account LaunchAgents dir.
-	h, err := os.UserHomeDir()
-	if err != nil || h == "" {
-		h = os.Getenv("HOME")
-	}
-	return filepath.Join(h, "Library", "LaunchAgents", "ai.hermes.gateway.plist")
-}
-
-func serviceUnitName() string {
-	name := ActiveProfileName()
-	if name == "" || name == "default" {
-		return serviceBase
-	}
-	return serviceBase + "-" + name
 }

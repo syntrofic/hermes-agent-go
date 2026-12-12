@@ -22,6 +22,9 @@ var tables struct {
 	PlaceholderEnv             string   `json:"placeholder_env"`
 	CredentialPaths            []string `json:"credential_paths"`
 	PMRuntimeRootDirs          []string `json:"pm_runtime_root_dirs"`
+	DefaultExportExcludeRoot   []string `json:"default_export_exclude_root"`
+	StoreCopyRe                string   `json:"store_copy_re"`
+	ExportCredentialFiles      []string `json:"export_credential_files"`
 }
 
 var channelKey struct {
@@ -40,6 +43,7 @@ var (
 	policySet   map[string]bool
 	markerList  []string
 	envLineRe   = regexp.MustCompile(`(?m)^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=`)
+	storeCopyRe *regexp.Regexp
 )
 
 func init() {
@@ -50,6 +54,9 @@ func init() {
 		policySet[k] = true
 	}
 	markerList = channelKey.PolicyMarkers
+	if tables.StoreCopyRe != "" {
+		storeCopyRe = regexp.MustCompile(`^(?:` + tables.StoreCopyRe + `)$`)
+	}
 }
 
 const noBundledSkillsMarker = ".no-bundled-skills"

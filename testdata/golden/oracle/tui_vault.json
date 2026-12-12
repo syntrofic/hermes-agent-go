@@ -1,0 +1,313 @@
+[
+ {
+  "name": "sources_default",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.sources"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "sources": [
+       {
+        "name": "local",
+        "display_name": "Hermes vault",
+        "enabled": true,
+        "needs_unlock": false,
+        "unlocked": true,
+        "installed": true
+       },
+       {
+        "name": "onepassword",
+        "display_name": "1Password",
+        "enabled": false,
+        "needs_unlock": true,
+        "unlocked": false,
+        "installed": false
+       },
+       {
+        "name": "bitwarden",
+        "display_name": "Bitwarden",
+        "enabled": false,
+        "needs_unlock": true,
+        "unlocked": false,
+        "installed": false
+       }
+      ]
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.list"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "items": []
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.lock",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "locked": true
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.lock",
+     "params": {
+      "name": "bitwarden"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "locked": true
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "source_set_unknown",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.source.set",
+     "params": {
+      "name": "nope",
+      "enabled": true
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 5095,
+      "message": "unknown vault source: nope"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "source_set_bitwarden_off",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.source.set",
+     "params": {
+      "name": "bitwarden",
+      "enabled": false
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "name": "bitwarden",
+      "enabled": false
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.sources"
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "sources": [
+       {
+        "name": "local",
+        "display_name": "Hermes vault",
+        "enabled": true,
+        "needs_unlock": false,
+        "unlocked": true,
+        "installed": true
+       },
+       {
+        "name": "onepassword",
+        "display_name": "1Password",
+        "enabled": false,
+        "needs_unlock": true,
+        "unlocked": false,
+        "installed": false
+       },
+       {
+        "name": "bitwarden",
+        "display_name": "Bitwarden",
+        "enabled": false,
+        "needs_unlock": true,
+        "unlocked": false,
+        "installed": false
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "sources_extra",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.sources",
+     "params": {
+      "x": 1
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 4000,
+      "message": "invalid params for vault.sources: x: Extra inputs are not permitted — the client and the Hermes backend are out of sync (different versions); run `hermes update` and restart both"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "unlock_not_enabled",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.unlock",
+     "params": {
+      "name": "bitwarden",
+      "password": "x"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 5095,
+      "message": "bitwarden is not an enabled password manager"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.unlock",
+     "params": {
+      "name": "bitwarden",
+      "password": ""
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": 5095,
+      "message": "bitwarden is not an enabled password manager"
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ },
+ {
+  "name": "remove_missing_id",
+  "files": {},
+  "sql": {},
+  "setup": [],
+  "env": {},
+  "scrub": [],
+  "events": false,
+  "watch": [],
+  "ready": true,
+  "steps": [
+   {
+    "request": {
+     "method": "vault.remove",
+     "params": {}
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": 5095,
+      "message": "id is required"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "vault.remove",
+     "params": {
+      "id": "vault_missing"
+     }
+    },
+    "response": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "removed": false
+     }
+    }
+   }
+  ],
+  "files_after": {}
+ }
+]

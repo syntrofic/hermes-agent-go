@@ -14,7 +14,7 @@ import (
 )
 
 // Official hermes_cli/fallback_cmd.py + fallback_config.get_fallback_chain (v0.23.6).
-// `fallback add` (model picker) and `fallback check` (runtime resolution) are not ported yet.
+// Add and check use model_picker.go and fallback_check.go.
 func init() {
 	Register("fallback", cmdFallbackList)
 	Register("fallback list", cmdFallbackList)

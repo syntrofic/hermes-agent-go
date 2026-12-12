@@ -1,0 +1,359 @@
+{
+  "cases": [
+    {
+      "name": "deprecated_login",
+      "files": {},
+      "watch": [
+        "auth.json",
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "login"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "login",
+            "--provider",
+            "anthropic",
+            "--no-browser"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "login",
+            "--provider",
+            "unknown-testonly",
+            "--portal-url",
+            "http://127.0.0.1:1"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "logout_without_state",
+      "files": {},
+      "watch": [
+        "auth.json",
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "logout"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "logout",
+            "--provider",
+            "nous"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "logout",
+            "--provider",
+            "openai-codex"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "logout",
+            "--provider",
+            "xai-oauth"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "logout_active",
+      "files": {
+        "auth.json": "{\"version\": 1, \"active_provider\": \"openai-codex\", \"providers\": {\"openai-codex\": {\"tokens\": {\"access_token\": \"TESTONLY_stub\", \"refresh_token\": \"TESTONLY_refresh\"}}}, \"credential_pool\": {\"openai-codex\": [{\"id\": \"a1\", \"access_token\": \"TESTONLY_stub\", \"priority\": 0, \"auth_type\": \"oauth\", \"source\": \"manual:device_code\"}]}}",
+        "config.yaml": "model:\n  provider: openai-codex\n  default: test-model\n  base_url: http://127.0.0.1:1\nextra: keep\n"
+      },
+      "watch": [
+        "jsonmask:auth.json|(?:access_token|refresh_token|updated_at)",
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "logout"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "logout"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "logout_configured",
+      "files": {
+        "config.yaml": "model:\n  provider: openai-codex\n  default: test-model\nextra: keep\n"
+      },
+      "watch": [
+        "auth.json",
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "logout"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "wizard_nontty",
+      "files": {},
+      "watch": [
+        "config.yaml",
+        "auth.json",
+        "SOUL.md"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "setup"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "setup",
+            "--non-interactive"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "setup",
+            "terminal"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "setup",
+            "model",
+            "--quick"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "setup",
+            "--portal"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "wizard_reset",
+      "files": {
+        "config.yaml": "extra: keep\nmodel:\n  provider: custom\n  default: mymodel\n"
+      },
+      "watch": [
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [
+        "pre-setup\\.\\d{8}-\\d{6}(?:-\\d+)?"
+      ],
+      "steps": [
+        {
+          "argv": [
+            "setup",
+            "--reset",
+            "--non-interactive"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "wizard_managed",
+      "files": {
+        ".managed": "nix\n",
+        "config.yaml": "keep: true\n"
+      },
+      "watch": [
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "setup",
+            "--reset"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "acknowledgement",
+      "files": {
+        "config.yaml": "custom: preserve\nsecurity:\n  acked_advisories: [existing]\n"
+      },
+      "watch": [
+        "config.yaml"
+      ],
+      "stderr": true,
+      "scrub": [],
+      "steps": [
+        {
+          "argv": [
+            "doctor",
+            "--ack",
+            "unknown"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "doctor",
+            "--ack",
+            "shai-hulud-2026-05"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        },
+        {
+          "argv": [
+            "doctor",
+            "--ack",
+            "shai-hulud-2026-05"
+          ],
+          "stdin": "",
+          "env": {
+            "AWS_EC2_METADATA_DISABLED": "true",
+            "HTTP_PROXY": "http://127.0.0.1:1",
+            "HTTPS_PROXY": "http://127.0.0.1:1"
+          }
+        }
+      ]
+    }
+  ]
+}

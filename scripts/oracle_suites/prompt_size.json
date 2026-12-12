@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "name": "fresh_cli",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "prompt-size"
+          ]
+        }
+      ],
+      "scrub": [
+        "[0-9]{1,3}(?:,[0-9]{3})+",
+        "[0-9]+\\.[0-9]+ KB",
+        "[0-9]+"
+      ]
+    },
+    {
+      "name": "fresh_json",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "prompt-size",
+            "--json"
+          ]
+        }
+      ],
+      "scrub": [
+        "[0-9]{1,3}(?:,[0-9]{3})+",
+        "[0-9]+\\.[0-9]+ KB",
+        "[0-9]+"
+      ]
+    },
+    {
+      "name": "platform_telegram",
+      "files": {},
+      "steps": [
+        {
+          "argv": [
+            "prompt-size",
+            "--platform",
+            "telegram"
+          ]
+        }
+      ],
+      "scrub": [
+        "[0-9]{1,3}(?:,[0-9]{3})+",
+        "[0-9]+\\.[0-9]+ KB",
+        "[0-9]+"
+      ]
+    },
+    {
+      "name": "seeded_skills",
+      "files": {
+        "skills/demo/small-skill/SKILL.md": "---\nname: small-skill\ndescription: short desc\n---\n# small-skill\nbody\n",
+        "skills/demo/big-skill/SKILL.md": "---\nname: big-skill\ndescription: a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description a much longer description \n---\n# big-skill\nbody\n"
+      },
+      "steps": [
+        {
+          "argv": [
+            "prompt-size"
+          ]
+        },
+        {
+          "argv": [
+            "prompt-size",
+            "--json"
+          ]
+        }
+      ],
+      "scrub": [
+        "[0-9]{1,3}(?:,[0-9]{3})+",
+        "[0-9]+\\.[0-9]+ KB",
+        "[0-9]+"
+      ]
+    },
+    {
+      "name": "seeded_memory",
+      "files": {
+        "memories/MEMORY.md": "remember the red notebook",
+        "memories/USER.md": "the user prefers short answers"
+      },
+      "steps": [
+        {
+          "argv": [
+            "prompt-size"
+          ]
+        }
+      ],
+      "scrub": [
+        "[0-9]{1,3}(?:,[0-9]{3})+",
+        "[0-9]+\\.[0-9]+ KB",
+        "[0-9]+"
+      ]
+    }
+  ]
+}
