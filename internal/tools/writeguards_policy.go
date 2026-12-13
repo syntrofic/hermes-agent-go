@@ -213,12 +213,15 @@ func checkApprovalRequiredWrite(raw, resolved string, env Env) string {
 	if key == "" {
 		return ""
 	}
-	if env.YoloEnabled() {
+	if approvalBypassed(env) || approvedForSession(env, key) {
 		return ""
 	}
 	display := raw
 	if display == "" {
 		display = resolved
+	}
+	if choice, answered := requestApproval(env, key, "Write to "+approvalWriteClass(key)+" ("+display+")", "The agent wants to modify a security-sensitive file. Approve only if this change is intended."); approvalGranted(choice, answered) {
+		return ""
 	}
 	return "BLOCKED: write to " + approvalWriteClass(key) + " (" + display + ") " +
 		noHumanWhy + " Do NOT retry it via another path (terminal, execute_code) " +

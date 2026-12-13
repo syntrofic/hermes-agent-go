@@ -31,6 +31,7 @@ type Options struct {
 	ForwardCronFire        CronFireForward
 	GatewayPlan            func() map[string]any
 	RunConsole             console.Runner
+	ToolProbes             ToolProbes
 	MutateSession          SessionMutation
 	WebDir, InitialProfile string
 	Host                   string
@@ -50,6 +51,7 @@ type Server struct {
 	signins         dashboardSignIns
 	gatewayActions  gatewayActions
 	runConsole      console.Runner
+	toolProbes      ToolProbes
 	mutateSession   SessionMutation
 	webDir          string
 	index           []byte
@@ -109,6 +111,7 @@ func Listen(opts Options) (*Server, error) {
 	s := &Server{
 		gatewayActions:  gatewayActions{plan: opts.GatewayPlan},
 		runConsole:      opts.RunConsole,
+		toolProbes:      opts.ToolProbes,
 		forwardCronFire: opts.ForwardCronFire,
 		profiles:        opts.ProfileActions,
 		authRequired:    needAuth,
@@ -161,6 +164,7 @@ func (s *Server) Handler() http.Handler {
 	}
 	mux := http.NewServeMux()
 	s.registerGatewayActions(mux)
+	s.registerTools(mux)
 	s.registerMCP(mux)
 	s.registerSkills(mux)
 	s.registerFS(mux)

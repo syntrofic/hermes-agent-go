@@ -8,10 +8,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/approvals"
 	"github.com/syntrofic/hermes-agent-go/internal/checkpoints"
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/estop"
@@ -24,9 +26,12 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/codexresponses"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/gemininative"
+	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/skills"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	"github.com/syntrofic/hermes-agent-go/internal/toolsets"
+	"github.com/syntrofic/hermes-agent-go/internal/vault"
 )
 
 // OneshotOpts is the non-interactive single-turn path (`hermes -z`, `hermes chat -q`).
@@ -42,6 +47,21 @@ type OneshotOpts struct {
 	// ChatState is owned by the REPL, which releases processes on session switch or exit.
 	ChatState *tools.SessionState
 	Clarify   tools.ClarifyCallback
+	Desktop   tools.DesktopUI
+	// VaultPrompt and VaultApproval belong to the current interactive surface.
+	VaultPrompt      func(string, map[string]any) (map[string]any, bool)
+	VaultApproval    func(string, string) (bool, bool)
+	VaultUnlockOwner string
+	// ComputerApproval is the active surface's desktop-action approval hook.
+	ComputerApproval func(pattern, title, description string) (choice string, answered bool)
+	// Approval is the active surface's dangerous-command/protected-write hook.
+	Approval func(pattern, title, description string) (choice string, answered bool)
+	// Yolo is the session-scoped approval bypass. It never bypasses hard blocks.
+	Yolo bool
+	// Source is the session client surface used for GUI toolset fold-in.
+	Source string
+	// ProfileHome overrides the process-wide HERMES_HOME for this turn.
+	ProfileHome string
 	// ResumeID is the resolved live session, or empty for a fresh turn.
 	ResumeID  string
 	Query     string
@@ -61,8 +81,19 @@ type OneshotOpts struct {
 	RestrictTools bool
 	// Client, when set, is used instead of a new one (tests inject httptest).
 	Client *chatcompletions.Client
-	// Toolsets selects built-in Kanban capabilities and filters MCP servers.
+	// Toolsets is the typed per-session selection. Empty means no pin; use
+	// SelectedToolsets for an explicit zero-tool selection.
 	Toolsets string
+	// SelectedToolsets preserves a typed empty list from session policy.
+	SelectedToolsets []string
+	// ToolsetsSet distinguishes an explicit empty --toolsets value from an
+	// omitted flag at API call sites.
+	ToolsetsSet bool
+}
+
+// ToolsetsProvided reports whether the typed flag was present.
+func (opts OneshotOpts) ToolsetsProvided() bool {
+	return opts.ToolsetsSet || opts.Toolsets != ""
 }
 
 // RunOneshot sends one user query, runs the tool loop if the model emits
@@ -92,7 +123,26 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		fmt.Fprintln(stderr, "anthropic OAuth credentials: not implemented yet in hermes-agent-go (OAuth is deferred; see PARITY.md)")
 		return 70
 	}
+	profileHome := opts.ProfileHome
+	if profileHome == "" {
+		profileHome = home.Dir()
+	}
+	userCfg, _ := config.Load(filepath.Join(profileHome, "config.yaml"))
+	if userCfg == nil {
+		userCfg = pyval.NewMap()
+	}
+	if opts.Source == "" && opts.Desktop != nil {
+		opts.Source = "desktop"
+	}
 	toolNames := opts.ToolNames
+	selectedToolsets := opts.SelectedToolsets
+	if opts.ToolsetsProvided() {
+		selectedToolsets = toolsets.ParseConfigStringList(opts.Toolsets)
+		if selectedToolsets == nil {
+			selectedToolsets = []string{}
+		}
+	}
+	resolvedSelection := viewSelection(userCfg, opts.Source, selectedToolsets)
 	if opts.RestrictTools {
 		toolNames = make([]string, 0, len(opts.ToolNames))
 		for _, name := range opts.ToolNames {
@@ -103,9 +153,14 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 			toolNames = append(toolNames, name)
 		}
 	} else if len(toolNames) == 0 {
-		toolNames = oneshotToolNames(opts.Toolsets)
+		opts.SelectedToolsets = selectedToolsets
+		selected, _ := agentToolNames(opts, userCfg)
+		toolNames = selected
 	}
-	toolList, err := tools.OpenAITools(toolNames)
+	toolNames = applyKanbanWorkerSelection(toolNames, userCfg)
+	toolNames = orderSelectedTools(toolNames)
+	assembly := tools.AssembleToolNames(toolNames, userCfg)
+	toolList, err := tools.OpenAITools(assembly.Names)
 	if err != nil {
 		fmt.Fprintln(stderr, "hermes: tool schemas:", err)
 		return 1
@@ -124,7 +179,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	}
 	userHome, _ := os.UserHomeDir()
 	tzName, loc := localZone(now)
-	skillOpts := skills.ScanOpts{HermesHome: home.Dir(), Home: userHome, Cwd: cwd, Oneshot: opts.ChatState == nil, ToolNames: toolNames}
+	skillOpts := skills.ScanOpts{HermesHome: profileHome, Home: userHome, Cwd: cwd, Oneshot: opts.ChatState == nil, ToolNames: toolNames}
 	skillsIndex := skills.IndexForPrompt(skillOpts)
 	if skillsIndex == "" && skills.ShouldFallbackToSnapshot(skillOpts) {
 		skillsIndex = prompt.DefaultSkillsIndex()
@@ -140,18 +195,24 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		TimezoneName:     tzName,
 		Location:         loc,
 		Home:             userHome,
-		HermesHome:       home.Dir(),
+		HermesHome:       profileHome,
 		Cwd:              cwd,
 		HostOS:           hostOS(),
 		SkipContextFiles: true,
 	})
 	// Official: ephemeral_system_prompt is appended at API time (never cached into the stock tiers).
-	userCfg, _ := config.LoadUser(home.ConfigPath())
 	ephemeral := personality.SessionEphemeral(userCfg)
 	if opts.ResumeID == "" {
 		sys = personality.ApplyEphemeral(sys, ephemeral)
 	}
 	req := chatcompletions.NewOneshotRequest(resolved.Model, sys, opts.Query, resolved.Reasoning, toolList)
+	apiQuery := opts.Query
+	if opts.ResumeID != "" {
+		if notes := reactionNotes(opts.ResumeID, profileHome); notes != "" {
+			apiQuery = notes + "\n\n" + opts.Query
+			req.Messages[len(req.Messages)-1].Content = apiQuery
+		}
+	}
 	req.Messages[len(req.Messages)-1].Images = opts.Images
 	var client Completer
 	if opts.Client != nil {
@@ -169,21 +230,37 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		client = &chatcompletions.Client{OnDelta: opts.OnDelta, BaseURL: resolved.BaseURL, APIKey: resolved.APIKey, Headers: resolved.Headers}
 	}
 	toolEnv := tools.Env{
-		Vision:        bindVision(ctx, resolved, opts),
-		NonDispatcher: opts.RestrictTools,
-		Cwd:           cwd,
-		Home:          userHome,
-		HermesHome:    home.Dir(),
-		ValidNames:    toolNames,
-		State:         opts.ChatState,
-		Clarify:       opts.Clarify,
-		TaskID:        sessionID,
-		Checkpoints:   checkpoints.New(home.Dir(), cwd, opts.Checkpoints),
+		Context:          ctx,
+		Vision:           bindVision(ctx, resolved, opts),
+		VisionNative:     nil,
+		NonDispatcher:    opts.RestrictTools,
+		Cwd:              cwd,
+		Home:             userHome,
+		HermesHome:       profileHome,
+		ValidNames:       assembly.Names,
+		Assembly:         &assembly,
+		State:            opts.ChatState,
+		Clarify:          opts.Clarify,
+		Desktop:          opts.Desktop,
+		VaultPrompt:      opts.VaultPrompt,
+		VaultApproval:    opts.VaultApproval,
+		VaultUnlockOwner: opts.VaultUnlockOwner,
+		ComputerApproval: opts.ComputerApproval,
+		Approval:         opts.Approval,
+		Yolo:             opts.Yolo,
+		TaskID:           sessionID,
+		Checkpoints:      checkpoints.New(profileHome, cwd, opts.Checkpoints),
+	}
+	if allow := toolImageMode(userCfg, resolved.Provider, resolved.Model); allow != nil && *allow {
+		toolEnv.VisionNative = bindNativeVision()
 	}
 	if toolEnv.State == nil {
 		toolEnv.State = tools.NewFiniteSessionState()
 		defer toolEnv.State.ReleaseProcesses()
+		defer tools.ReleaseComputerUse(profileHome, sessionID)
 	}
+	defer approvals.Release(profileHome, sessionID)
+	defer vault.ReleaseProfileSession(profileHome, opts.VaultUnlockOwner)
 	var childTools []string
 	if nameIn("terminal", toolNames) {
 		childTools = append(childTools, "terminal")
@@ -195,7 +272,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	// Standalone CLI turns own their connections. A local gateway may lend
 	// a matching server pool until this turn releases its lease.
 	if !opts.RestrictTools {
-		names := mcp.ParseToolsets(opts.Toolsets)
+		names := mcp.ParseToolsets(strings.Join(resolvedSelection, ","))
 		var runtime *mcp.Runtime
 		if opts.OpenMCP != nil {
 			var release func()
@@ -209,18 +286,23 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		}
 		if runtime != nil && len(runtime.PrefixedNames()) > 0 {
 			toolEnv.MCP = runtime
+			runtime.SetImagePolicy(userCfg, toolEnv.DelegateDepth > 0)
+			runtime.SetSessionID(sessionID)
 		}
 	}
 	loopOpts := LoopOpts{
-		Client:     client,
-		Request:    req,
-		MaxTurns:   resolved.MaxTurns,
-		ToolEnv:    toolEnv,
-		ValidNames: toolNames,
+		Client:            client,
+		Request:           req,
+		MaxTurns:          resolved.MaxTurns,
+		ToolEnv:           toolEnv,
+		ValidNames:        assembly.Names,
+		StoredUserContent: opts.Query,
+		APIUserContent:    apiQuery,
+		AllowToolImages:   toolImageMode(userCfg, resolved.Provider, resolved.Model),
 	}
 	var loop LoopResult
 	if opts.ResumeID != "" {
-		loop, err = runResumedLoop(ctx, loopOpts, sessionID, now, ephemeral, opts.Turn)
+		loop, err = runResumedLoop(ctx, loopOpts, sessionID, now, ephemeral, opts.Turn, profileHome)
 	} else {
 		loop, err = RunLoop(ctx, loopOpts)
 	}
@@ -229,7 +311,7 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 		return 1
 	}
 	if opts.ResumeID == "" {
-		if err := persistSession(sessionID, resolved.Model, loop.Messages, now); err != nil {
+		if err := persistSession(sessionID, resolved.Model, loop.Messages, now, profileHome); err != nil {
 			fmt.Fprintln(stderr, "hermes: persist session:", err)
 		}
 	}
@@ -237,8 +319,30 @@ func RunOneshot(ctx context.Context, stdout, stderr io.Writer, opts OneshotOpts)
 	return 0
 }
 
+func orderSelectedTools(names []string) []string {
+	set := map[string]bool{}
+	for _, name := range names {
+		set[name] = true
+	}
+	out := make([]string, 0, len(names))
+	for _, name := range tools.DefaultOneshotNames {
+		if set[name] {
+			out = append(out, name)
+			delete(set, name)
+		}
+	}
+	for _, name := range names {
+		if set[name] {
+			out = append(out, name)
+			delete(set, name)
+		}
+	}
+	return out
+}
+
 type resolved struct {
 	Model, BaseURL, APIKey, Reasoning, APIMode, Native string
+	Provider                                           string
 	Headers                                            map[string]string
 	MaxTurns                                           int
 }
@@ -262,10 +366,15 @@ func resolve(opts OneshotOpts) (resolved, error) {
 	r.Headers = rt.Headers
 	r.APIMode = rt.APIMode
 	r.Native = rt.Native
+	r.Provider = rt.Provider
 	if r.Reasoning == "" {
 		r.Reasoning = "medium"
 	}
-	cfg, _ := config.Load(home.ConfigPath())
+	configPath := home.ConfigPath()
+	if strings.TrimSpace(opts.ProfileHome) != "" {
+		configPath = filepath.Join(opts.ProfileHome, "config.yaml")
+	}
+	cfg, _ := config.Load(configPath)
 	r.MaxTurns = opts.MaxTurns
 	if r.MaxTurns == 0 && cfg != nil {
 		if v, ok := config.GetNested(cfg, []string{"agent", "max_turns"}); ok {
@@ -275,8 +384,11 @@ func resolve(opts OneshotOpts) (resolved, error) {
 	return r, nil
 }
 
-func persistSession(id, model string, messages []chatcompletions.Message, now time.Time) error {
-	db, err := store.Open(store.DefaultPath(home.Dir()))
+func persistSession(id, model string, messages []chatcompletions.Message, now time.Time, profileHome string) error {
+	if profileHome == "" {
+		profileHome = home.Dir()
+	}
+	db, err := store.Open(store.DefaultPath(profileHome))
 	if err != nil {
 		return err
 	}

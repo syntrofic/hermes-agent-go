@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"os"
@@ -71,6 +72,18 @@ func loadPortalConfig() *pyval.Map {
 	return cfg
 }
 
+func portalSubscriptionFeatures(cfg *pyval.Map) nous.Features {
+	account, _ := nous.LoadAccountFromEnv(context.Background(), home.Dir())
+	env := map[string]string{}
+	for _, entry := range os.Environ() {
+		key, value, ok := strings.Cut(entry, "=")
+		if ok {
+			env[key] = value
+		}
+	}
+	return nous.GetSubscriptionFeatures(cfg, nous.SubscriptionOptions{Account: account, Env: env})
+}
+
 func cmdPortalInfo(c *Ctx) int {
 	auth := nous.GetAuthStatusLocal()
 	cfg := loadPortalConfig()
@@ -114,7 +127,7 @@ func cmdPortalInfo(c *Ctx) int {
 	}
 
 	portalHeading(c.Stdout, "Tool Gateway")
-	feats := nous.GetSubscriptionFeatures(cfg, auth.LoggedIn || auth.FreeTier)
+	feats := portalSubscriptionFeatures(cfg)
 	width := 0
 	for _, f := range feats.Items {
 		if n := utf8.RuneCountInString(f.Label); n > width {
@@ -168,8 +181,7 @@ func openBrowser(url string) bool {
 
 func cmdPortalTools(c *Ctx) int {
 	cfg := loadPortalConfig()
-	auth := nous.GetAuthStatusLocal()
-	feats := nous.GetSubscriptionFeatures(cfg, auth.LoggedIn || auth.FreeTier)
+	feats := portalSubscriptionFeatures(cfg)
 	byKey := map[string]nous.Feature{}
 	for _, f := range feats.Items {
 		byKey[f.Key] = f

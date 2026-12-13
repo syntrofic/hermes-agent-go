@@ -17,11 +17,10 @@ func cmdPlugins(args, _ string, env *Env) Result {
 	bundled := env.BundledPluginCount
 	lines, mutates := plugins.SlashPluginsRoute(parts, rows, bundled, home, env.PluginAutoApply, hours)
 	if mutates {
-		sub := "plugins"
-		if len(parts) > 0 {
-			sub = "plugins " + parts[0]
+		if env.SlashCommand != nil {
+			return env.SlashCommand("plugins", args)
 		}
-		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", sub))
+		return textResult("Error: /plugins is not available in this execution context.")
 	}
 	if lines == nil {
 		// unknown sub-verb under /plugins

@@ -7,6 +7,8 @@ import (
 	"os"
 	"strings"
 	"sync"
+
+	"github.com/syntrofic/hermes-agent-go/internal/approvals"
 )
 
 // Official session.events.*, session.foreign.*, session.control* —
@@ -38,7 +40,6 @@ var controlValidActions = map[string]struct{}{
 	"subgoal.add": {}, "subgoal.remove": {}, "subgoal.clear": {},
 	"heartbeat.pause": {}, "heartbeat.resume": {}, "heartbeat.clear": {},
 }
-
 
 func emptySessionControl() map[string]any {
 	return map[string]any{
@@ -77,7 +78,6 @@ func controlDispatchOutput(action string) (string, string) {
 	}
 }
 
-
 func init() {
 	Register("session.events.since", func(c Conn, rid any, params map[string]any) any {
 		if _, ok := params["last_seen"]; ok {
@@ -96,13 +96,23 @@ func init() {
 				return Err(rid, -32602, "invalid params: last_seen must be an integer")
 			}
 		}
+		sid := strings.TrimSpace(strOrEmpty(params["session_id"]))
+		open := OpenServerRequests(sid)
+		if session := liveByRuntime[sid]; session != nil {
+			for _, pending := range approvals.List(session.ProfileHome, session.SessionKey) {
+				open = append(open, map[string]any{
+					"id": pending.RequestID, "method": "approval",
+					"params": approvalRequestParams(pending),
+				})
+			}
+		}
 		return OK(rid, map[string]any{
 			"events":        []any{},
 			"latest_seq":    0,
 			"truncated":     false,
 			"count":         0,
 			"epoch":         eventsReplayEpoch(),
-			"open_requests": []any{},
+			"open_requests": open,
 		})
 	})
 

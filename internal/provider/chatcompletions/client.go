@@ -18,12 +18,16 @@ import (
 
 // Message is one chat message (system / user / assistant / tool).
 type Message struct {
-	Images     []Image    `json:"-"`
-	Role       string     `json:"role"`
-	Content    string     `json:"content"`
-	Name       string     `json:"name,omitempty"`
-	ToolCallID string     `json:"tool_call_id,omitempty"`
-	ToolCalls  []ToolCall `json:"tool_calls,omitempty"`
+	Images []Image `json:"-"`
+	// ToolSummary is the durable text-only view of a multimodal tool result.
+	// Content keeps every model-visible text part. Empty means Content is
+	// also the summary.
+	ToolSummary string     `json:"-"`
+	Role        string     `json:"role"`
+	Content     string     `json:"content"`
+	Name        string     `json:"name,omitempty"`
+	ToolCallID  string     `json:"tool_call_id,omitempty"`
+	ToolCalls   []ToolCall `json:"tool_calls,omitempty"`
 }
 
 // ToolCall is one OpenAI-style assistant tool_calls[] entry.

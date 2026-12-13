@@ -145,8 +145,10 @@ func TestStopAgentsQueueSteerCopy(t *testing.T) {
 	if !strings.Contains(got.Output, "No agent running; queued as next turn: hello there") || len(env.Queue) != 1 {
 		t.Fatalf("steer idle: %q %#v", got.Output, env.Queue)
 	}
-	got = Dispatch("/steer later", &Env{AgentRunning: true, HasAgent: true})
-	if !strings.Contains(got.Output, "Error: /steer is not implemented yet") {
+	got = Dispatch("/steer later", &Env{AgentRunning: true, HasAgent: true, SlashCommand: func(command, args string) Result {
+		return Result{Output: "steered " + args}
+	}})
+	if !strings.Contains(got.Output, "steered later") {
 		t.Fatalf("steer live: %q", got.Output)
 	}
 
@@ -190,14 +192,16 @@ func TestInsightsDebugApprovalsBgReasoning(t *testing.T) {
 
 	mustEqualGolden(t, Dispatch("/approvals", &Env{}), "approvals_smart.txt")
 	mustEqualGolden(t, Dispatch("/approvals banana", &Env{}), "approvals_usage.txt")
-	got = Dispatch("/approvals off", &Env{})
-	if !strings.Contains(got.Output, "Error: /approvals is not implemented yet") {
-		t.Fatalf("/approvals off must not change the mode: %q", got.Output)
-	}
 	env := &Env{ApprovalMode: "smart"}
-	Dispatch("/approvals off", env)
-	if env.ApprovalMode != "smart" {
-		t.Fatal("/approvals off loosened the mode")
+	got = Dispatch("/approvals off", env)
+	if !strings.Contains(got.Output, "Error: /approvals is not implemented yet") || env.ApprovalMode != "smart" {
+		t.Fatalf("slash package must not implicitly write a profile: %q", got.Output)
+	}
+	var persisted string
+	env.SetApprovalMode = func(mode string) (string, error) { persisted = mode; return mode, nil }
+	got = Dispatch("/approvals off", env)
+	if persisted != "off" || env.ApprovalMode != "off" || !strings.Contains(got.Output, "Approval mode: off") {
+		t.Fatalf("approval mode did not persist: %q %q", persisted, got.Output)
 	}
 
 	mustEqualGolden(t, Dispatch("/bg", &Env{}), "bg_usage.txt")

@@ -21,6 +21,7 @@ type SessionState struct {
 	handoffs      int
 	processFinite bool
 	Todos         *TodoStore
+	onboarding    *OnboardingRunStore
 }
 
 type fileBaseline struct {

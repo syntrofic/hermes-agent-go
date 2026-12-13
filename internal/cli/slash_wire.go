@@ -52,10 +52,11 @@ func stdinIsTTY(r io.Reader) bool {
 }
 
 func buildSlashEnv(c *Ctx) *slash.Env {
-	env := &slash.Env{CLI: true, Journey: func(args string) string { return slashJourney(c, args) }}
+	env := &slash.Env{CLI: true, Journey: func(args string) string { return slashJourney(c, args) }, Browser: func(action, target string) string { return slashBrowser(c, action, target) }}
 	env.LocalDiff = true
 	env.Curator = func(args string) string { return slashCurator(c, args) }
 	env.Debug = func(args string) string { return slashDebug(c, args) }
+	env.SlashCommand = func(command, args string) slash.Result { return slashRuntimeCommand(c, env, command, args) }
 	env.Profile = strings.TrimSpace(os.Getenv("HERMES_PROFILE"))
 	if env.Profile == "" {
 		env.Profile = "default"
@@ -143,6 +144,40 @@ func buildSlashEnv(c *Ctx) *slash.Env {
 			// Official default is on; only an explicit false disables the gate.
 			env.SkipDestructiveConfirm = true
 		}
+		if v, ok := config.GetNested(cfg, []string{"approvals", "mode"}); ok {
+			switch mode := v.(type) {
+			case string:
+				env.ApprovalMode = strings.ToLower(strings.TrimSpace(mode))
+			case bool:
+				if !mode {
+					env.ApprovalMode = "off"
+				}
+			}
+		}
+	}
+	if env.ApprovalMode == "" {
+		env.ApprovalMode = "smart"
+	}
+	env.SetApprovalMode = func(mode string) (string, error) {
+		if config.IsKeyManaged("approvals.mode") {
+			return env.ApprovalMode, fmt.Errorf("Approval mode is managed and cannot be changed.")
+		}
+		if _, err := config.Load(home.ConfigPath()); err != nil {
+			return env.ApprovalMode, err
+		}
+		if err := config.UpdateUserConfig(home.ConfigPath(), config.KV{Key: "approvals.mode", Value: mode}); err != nil {
+			return env.ApprovalMode, err
+		}
+		afterCfg, err := config.Load(home.ConfigPath())
+		if err != nil {
+			return env.ApprovalMode, err
+		}
+		after, _ := config.GetNested(afterCfg, []string{"approvals", "mode"})
+		if strings.EqualFold(fmt.Sprint(after), mode) {
+			env.ApprovalMode = mode
+			return mode, nil
+		}
+		return env.ApprovalMode, nil
 	}
 	if nsBool(c.Args, "yolo") || yoloLockedFromEnv() {
 		env.YOLO = true

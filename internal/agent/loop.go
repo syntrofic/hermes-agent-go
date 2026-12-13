@@ -26,6 +26,16 @@ type LoopOpts struct {
 	// A nil ValidNames infers the request/default names. An explicit empty
 	// slice permits no calls, even if the model fabricates one.
 	ValidNames []string
+	// StoredUserContent is the durable user row for this turn. API-only notes
+	// belong in Request.Messages and must never enter the transcript.
+	StoredUserContent string
+	APIUserContent    string
+	// MultimodalSummary overrides how an envelope's complete text is shown in
+	// the durable transcript. The API message keeps every text part.
+	MultimodalSummary func(toolName, summary string) string
+	// AllowToolImages controls image tool results for this model route. Nil
+	// keeps native images enabled for existing OpenAI-compatible clients.
+	AllowToolImages *bool
 }
 
 // LoopResult is the outcome of the tool-calling loop.
@@ -75,9 +85,13 @@ func RunLoop(ctx context.Context, opts LoopOpts) (LoopResult, error) {
 			msgs = append(msgs, chatcompletions.Message{Role: "user", Content: notice})
 		}
 		req.Messages = msgs
+		req.Messages = append([]chatcompletions.Message(nil), msgs...)
+		EvictStaleOutboundToolImages(req.Messages)
 		res, err := opts.Client.Complete(ctx, req)
 		if err != nil {
-			return LoopResult{Messages: msgs, APICalls: apiCalls, ExitReason: "api_error"}, err
+			if err != nil {
+				return LoopResult{Messages: msgs, APICalls: apiCalls, ExitReason: "api_error"}, err
+			}
 		}
 		if len(res.ToolCalls) == 0 {
 			msgs = append(msgs, chatcompletions.Message{Role: "assistant", Content: res.Content})
@@ -88,12 +102,12 @@ func RunLoop(ctx context.Context, opts LoopOpts) (LoopResult, error) {
 		msgs = append(msgs, asst)
 		for _, tc := range calls {
 			body := runOne(tc, env, valid)
-			msgs = append(msgs, chatcompletions.Message{
-				Role:       "tool",
-				Name:       tc.Function.Name,
-				ToolCallID: tc.ID,
-				Content:    body,
-			})
+			message, _ := toolResultWithSummary(tc, body, nil)
+			if opts.MultimodalSummary != nil {
+				message.ToolSummary = opts.MultimodalSummary(tc.Function.Name, message.ToolSummary)
+			}
+			applyToolImagePolicy(&message, tc.Function.Name, opts.AllowToolImages)
+			msgs = append(msgs, message)
 		}
 	}
 
@@ -113,6 +127,36 @@ func RunLoop(ctx context.Context, opts LoopOpts) (LoopResult, error) {
 	return LoopResult{Final: res.Content, Messages: msgs, APICalls: apiCalls, ExitReason: fmt.Sprintf("max_iterations_reached(%d/%d)", apiCalls-1, maxTurns)}, nil
 }
 
+func toolResultMessage(tc chatcompletions.ToolCall, body string) chatcompletions.Message {
+	message, _ := toolResultWithSummary(tc, body, nil)
+	return message
+}
+
+func toolResultWithSummary(tc chatcompletions.ToolCall, body string, summarize func(string) string) (chatcompletions.Message, string) {
+	text, summary, images, multimodal := chatcompletions.DecodeMultimodalToolResultParts(body)
+	if !multimodal {
+		message := chatcompletions.Message{
+			Role:       "tool",
+			Name:       tc.Function.Name,
+			ToolCallID: tc.ID,
+			Content:    body,
+		}
+		return message, body
+	}
+	if summarize != nil && summary != "" {
+		summary = summarize(summary)
+	}
+	message := chatcompletions.Message{
+		Role:        "tool",
+		Name:        tc.Function.Name,
+		ToolCallID:  tc.ID,
+		Content:     text,
+		ToolSummary: summary,
+		Images:      images,
+	}
+	return message, summary
+}
+
 func errIgnore(err error) error {
 	// Summary failure falls back to the official copy; the turn still completes.
 	return nil
@@ -124,7 +168,7 @@ func maxIterationsNoSummary(limit int) string {
 
 func namesFrom(ts []tools.OpenAITool) []string {
 	if len(ts) == 0 {
-		return append([]string(nil), tools.DefaultOneshotNames...)
+		return nil
 	}
 	out := make([]string, 0, len(ts))
 	for _, t := range ts {

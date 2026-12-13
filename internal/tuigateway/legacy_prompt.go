@@ -11,9 +11,11 @@ import (
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/agent"
+	"github.com/syntrofic/hermes-agent-go/internal/approvals"
 	"github.com/syntrofic/hermes-agent-go/internal/estop"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	"github.com/syntrofic/hermes-agent-go/internal/vault"
 )
 
 // The legacy protocol addresses a runtime ID. A stored key remains stable
@@ -104,6 +106,7 @@ func submitLivePrompt(c Conn, rid any, p map[string]any) any {
 		liveMu.Unlock()
 		return Err(rid, 4009, "session busy")
 	}
+	attachSessionTransportLocked(s, c.transport)
 	if notice := estop.Reply(s.ProfileHome); notice != "" {
 		liveMu.Unlock()
 		return Err(rid, 4009, notice)
@@ -119,7 +122,13 @@ func submitLivePrompt(c Conn, rid any, p map[string]any) any {
 	}
 	opts := agent.OneshotOpts{Query: text, ResumeID: s.SessionKey, ChatState: s.ToolState, CWD: s.CWD, Model: s.Model,
 		Provider: strOrEmpty(s.options["provider"]), Reasoning: strOrEmpty(s.options["reasoning"]), RestrictTools: truthy(s.options["safe_mode"]),
-		Checkpoints: truthy(s.options["checkpoints"])}
+		Source: s.Source, ProfileHome: profile, Checkpoints: truthy(s.options["checkpoints"])}
+	if s.Source == "desktop" {
+		bridge := newDesktopBridge(c, s)
+		opts.Desktop = bridge
+		opts.ComputerApproval = bridge.ComputerApproval
+		opts.Approval = bridge.CommandApproval
+	}
 	c.bindMCP(&opts, profile)
 	if sets, ok := s.options["toolsets"].([]any); ok {
 		var names []string
@@ -129,7 +138,6 @@ func submitLivePrompt(c Conn, rid any, p map[string]any) any {
 			}
 		}
 		opts.Toolsets = strings.Join(names, ",")
-		opts.RestrictTools = opts.RestrictTools || len(names) == 0
 	}
 	liveMu.Unlock()
 	started := false
@@ -214,9 +222,15 @@ func finishLegacy(s *liveSession, history []any) {
 	}
 	closed := liveByRuntime[s.RuntimeID] != s
 	state := s.ToolState
+	profile, sessionID := s.ProfileHome, s.SessionKey
 	liveMu.Unlock()
-	if closed && state != nil {
-		state.ReleaseProcesses()
+	if closed {
+		approvals.ReleaseSession(profile, sessionID)
+		tools.ReleaseComputerUse(profile, sessionID)
+		vault.ReleaseProfileSession(profile, sessionID)
+		if state != nil {
+			state.ReleaseProcesses()
+		}
 	}
 }
 

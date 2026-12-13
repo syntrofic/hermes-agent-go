@@ -13,8 +13,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/approvals"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	"github.com/syntrofic/hermes-agent-go/internal/vault"
 )
 
 //go:embed contracts/owner.json
@@ -112,7 +114,11 @@ func (a *Authority) Close() {
 			delete(liveByRuntime, key)
 		}
 		state := s.live.ToolState
+		profile := s.live.ProfileHome
 		liveMu.Unlock()
+		approvals.ReleaseSession(a.Profile, key)
+		vault.ReleaseProfileSession(a.Profile, key)
+		tools.ReleaseComputerUse(profile, key)
 		if state != nil {
 			state.ReleaseProcesses()
 		}
@@ -150,6 +156,9 @@ func (c Conn) ownerRequest(method string, id any, p map[string]any) (any, bool) 
 	}
 	if !c.ownerAllows(method, p) {
 		return refused(id, "permission_denied", ""), true
+	}
+	if response, handled := c.ownerUtility(method, id, p); handled {
+		return response, true
 	}
 	switch method {
 	case "kanban.run":

@@ -68,6 +68,31 @@ type Env struct {
 	MintSessionID          func() string
 	Histories              map[string][]HistoryMessage
 	FindSession            func(target string) (RecentSession, bool)
+	// Browser sends classic /browser through the same gateway RPC as the
+	// Desktop and interactive TUI. The callback owns connection lifetime.
+	Browser func(action, url string) string
+	// SlashCommand owns runtime mutations and host operations. The slash
+	// layer remains usable by embedders without importing the CLI.
+	SlashCommand func(command, args string) Result
+	// ResetSession starts a fresh classic-REPL session after a tool-policy
+	// change. Nil leaves embedded callers in control of session lifetime.
+	ResetSession func() error
+	// SetWorkingDirectory moves the session's tools without changing the
+	// process working directory of an embedding application.
+	SetWorkingDirectory func(string)
+	// SetModelRuntime applies a resolved route to subsequent turns. The
+	// boolean reports a one-turn override.
+	SetModelRuntime func(route ModelRuntime, once bool)
+	// AttachImage and ComposePrompt are the classic REPL's attachment and
+	// editor callbacks. They return output because embedders may not have a
+	// terminal or clipboard.
+	AttachImage   func(path string) Result
+	PasteImage    func() Result
+	ComposePrompt func(initial string) Result
+	// ConsumeImages returns the images queued for the next turn. MIME and
+	// Base64 mirror provider/chatcompletions.Image without coupling this
+	// package to a provider.
+	ConsumeImages func() []QueuedImage
 
 	// P6c display / queue / usage typography. These are session or display
 	// state only; they must not loosen approvals or call providers.
@@ -87,7 +112,11 @@ type Env struct {
 	ContextUsed      int
 	ContextMax       int
 	SessionDuration  string
-	ApprovalMode     string // display only; never written by /approvals
+	ApprovalMode     string // profile-scoped mode mirrored by the active surface
+	// SetApprovalMode persists an explicit operator choice through the
+	// profile's canonical config writer. Nil keeps tests and embedded users
+	// from mutating a profile implicitly.
+	SetApprovalMode func(string) (string, error)
 	// P12d /voice status (session display only; never probes mic/APIs).
 	VoiceMode        bool
 	VoiceTTS         bool
@@ -129,6 +158,17 @@ type Env struct {
 	PetScale           float64
 	FetchPetManifest   func() string
 	ListInstalledPets  func() []installedPet
+}
+
+// QueuedImage is a fully captured attachment for the next agent turn.
+type QueuedImage struct {
+	MIME   string
+	Base64 string
+}
+
+// ModelRuntime is the provider-independent portion of a model switch.
+type ModelRuntime struct {
+	Model, Provider, BaseURL, APIMode, Reasoning string
 }
 
 // HistoryMessage is one conversation row for /history typography.
@@ -207,41 +247,79 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 		}
 		return Result{Output: env.Journey(args)}
 	},
-	"pause":       func(args, _ string, e *Env) Result { return textResult(estop.CommandAt(e.hermesHome(), args)) },
-	"help":        cmdHelp,
-	"quit":        cmdQuit,
-	"version":     cmdVersion,
-	"profile":     cmdProfile,
-	"whoami":      cmdWhoami,
-	"yolo":        cmdYolo,
-	"compress":    cmdCompress,
-	"title":       cmdTitle,
-	"tools":       cmdTools,
-	"toolsets":    cmdToolsets,
-	"model":       cmdModel,
-	"memory":      cmdMemory,
-	"skills":      cmdSkills,
-	"status":      cmdStatus,
-	"config":      cmdConfig,
-	"history":     cmdHistory,
-	"new":         cmdNew,
-	"clear":       cmdClear,
-	"resume":      cmdResume,
-	"context":     cmdContext,
-	"usage":       cmdUsage,
-	"verbose":     cmdVerbose,
-	"timestamps":  cmdTimestamps,
-	"footer":      cmdFooter,
-	"save":        cmdSave,
-	"retry":       cmdRetry,
-	"undo":        cmdUndo,
-	"stop":        cmdStop,
-	"agents":      cmdAgents,
-	"queue":       cmdQueue,
-	"steer":       cmdSteer,
-	"copy":        cmdCopy,
-	"insights":    cmdInsights,
-	"debug":       cmdDebug,
+	"pause":      func(args, _ string, e *Env) Result { return textResult(estop.CommandAt(e.hermesHome(), args)) },
+	"help":       cmdHelp,
+	"quit":       cmdQuit,
+	"version":    cmdVersion,
+	"profile":    cmdProfile,
+	"whoami":     cmdWhoami,
+	"yolo":       cmdYolo,
+	"compress":   cmdCompress,
+	"title":      cmdTitle,
+	"tools":      cmdTools,
+	"toolsets":   cmdToolsets,
+	"model":      cmdModel,
+	"memory":     cmdMemory,
+	"skills":     cmdSkills,
+	"status":     cmdStatus,
+	"config":     cmdConfig,
+	"history":    cmdHistory,
+	"new":        cmdNew,
+	"clear":      cmdClear,
+	"resume":     cmdResume,
+	"context":    cmdContext,
+	"usage":      cmdUsage,
+	"verbose":    cmdVerbose,
+	"timestamps": cmdTimestamps,
+	"footer":     cmdFooter,
+	"save":       cmdSave,
+	"retry":      cmdRetry,
+	"undo":       cmdUndo,
+	"stop":       cmdStop,
+	"agents":     cmdAgents,
+	"queue":      cmdQueue,
+	"steer":      cmdSteer,
+	"copy":       cmdCopy,
+	"insights":   cmdInsights,
+	"debug":      cmdDebug,
+	"browser": func(args, _ string, env *Env) Result {
+		fields := strings.Fields(strings.TrimSpace(args))
+		action, target := "status", ""
+		if len(fields) > 0 {
+			action = strings.ToLower(fields[0])
+		}
+		if len(fields) > 1 {
+			target = fields[1]
+		}
+		if action == "use" {
+			return textResult("\nUsage: /browser connect|disconnect|status\n")
+		}
+		if action != "status" && action != "connect" && action != "disconnect" {
+			return textResult("\nUsage: /browser connect|disconnect|status\n")
+		}
+		if env.Browser == nil {
+			return textResult("\nError: /browser is not available in this execution context.\n")
+		}
+		return textResult(env.Browser(action, target))
+	},
+	"prompt": func(args, _ string, env *Env) Result {
+		if env.ComposePrompt == nil {
+			return textResult("Error: /prompt is not available in this execution context.\n")
+		}
+		return env.ComposePrompt(args)
+	},
+	"paste": func(_ string, _ string, env *Env) Result {
+		if env.PasteImage == nil {
+			return textResult("Error: /paste is not available in this execution context.\n")
+		}
+		return env.PasteImage()
+	},
+	"image": func(args, _ string, env *Env) Result {
+		if env.AttachImage == nil {
+			return textResult("Error: /image is not available in this execution context.\n")
+		}
+		return env.AttachImage(args)
+	},
 	"approvals":   cmdApprovals,
 	"bg":          cmdBg,
 	"btw":         cmdBtw,
@@ -261,6 +339,90 @@ var implemented = map[string]func(args string, raw string, env *Env) Result{
 	"bundles":     cmdBundles,
 	"cron":        cmdCron,
 	"kanban":      cmdKanban,
+	"goal": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /goal is not available in this execution context.\n")
+		}
+		return env.SlashCommand("goal", args)
+	},
+	"loop": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /loop is not available in this execution context.\n")
+		}
+		return env.SlashCommand("loop", args)
+	},
+	"worktree": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /worktree is not available in this execution context.\n")
+		}
+		return env.SlashCommand("worktree", args)
+	},
+	"suggestions": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /suggestions is not available in this execution context.\n")
+		}
+		return env.SlashCommand("suggestions", args)
+	},
+	"blueprint": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /blueprint is not available in this execution context.\n")
+		}
+		return env.SlashCommand("blueprint", args)
+	},
+	"moa": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /moa is not available in this execution context.\n")
+		}
+		return env.SlashCommand("moa", args)
+	},
+	"reload": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /reload is not available in this execution context.\n")
+		}
+		return env.SlashCommand("reload", args)
+	},
+	"login": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /login is not available in this execution context.\n")
+		}
+		return env.SlashCommand("login", args)
+	},
+	"update": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /update is not available in this execution context.\n")
+		}
+		return env.SlashCommand("update", args)
+	},
+	"billing": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /billing is not available in this execution context.\n")
+		}
+		return env.SlashCommand("billing", args)
+	},
+	"platforms": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /platforms is not available in this execution context.\n")
+		}
+		return env.SlashCommand("platforms", args)
+	},
+	"refine": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /refine is not available in this execution context.\n")
+		}
+		return env.SlashCommand("refine", args)
+	},
+	"review": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /review is not available in this execution context.\n")
+		}
+		return env.SlashCommand("review", args)
+	},
+	"palette": func(args, _ string, env *Env) Result {
+		if env.SlashCommand == nil {
+			return textResult("Error: /palette is not available in this execution context.\n")
+		}
+		return env.SlashCommand("palette", args)
+	},
 }
 
 // Dispatch runs one slash command against env (CLI surface by default).

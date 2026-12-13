@@ -4,7 +4,10 @@ import (
 	"encoding/base64"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
+
+	"github.com/syntrofic/hermes-agent-go/internal/imageutil"
 )
 
 const (
@@ -151,9 +154,6 @@ func VisionAnalyze(args map[string]any, env Env) string {
 	if visionAnalyzeHook != nil {
 		return visionAnalyzeHook(source, question, region)
 	}
-	if env.Vision == nil {
-		return visionErr("No vision provider configured.")
-	}
 	var err error
 	switch {
 	case path != "":
@@ -164,9 +164,38 @@ func VisionAnalyze(args map[string]any, env Env) string {
 	if err != nil {
 		return visionAnalysisError(err)
 	}
+	if env.Vision == nil {
+		return visionErr("No vision provider configured.")
+	}
 	prepared, err := prepareVisionImage(data, region)
 	if err != nil {
 		return visionAnalysisError(err)
+	}
+	if env.VisionNative != nil {
+		profileHome, cfg := loadVisionHistoryConfig(env)
+		bounded, err := imageutil.PrepareImage(prepared.data, resolveVisionEmbedTargetBytes(cfg))
+		if err != nil {
+			return visionAnalysisError(err)
+		}
+		data, err := os.ReadFile(bounded.Path)
+		_ = os.Remove(bounded.Path)
+		_ = os.Remove(filepath.Dir(bounded.Path))
+		if err != nil {
+			return visionAnalysisError(err)
+		}
+		prepared = visionImage{data: data, mime: bounded.MIME, width: bounded.Width, height: bounded.Height, note: bounded.Note}
+		key := visionSourceKey(prepared.mime, prepared.data)
+		release, refusal := reserveVisionEmbed(profileHome, env.TaskID, key, cfg, env.DelegateDepth > 0, env.VisionRepeatCap)
+		if refusal != "" {
+			return visionErr(refusal)
+		}
+		result, err := env.VisionNative(promptForVision(question), prepared.mime, base64.StdEncoding.EncodeToString(prepared.data))
+		if err != nil {
+			release()
+			return visionAnalysisError(err)
+		}
+		release()
+		return result
 	}
 	if prepared.encodedSize() > visionPayloadLimit {
 		prepared, err = resizeVisionImage(prepared, visionResizeTarget)
@@ -200,4 +229,8 @@ func VisionAnalyze(args map[string]any, env Env) string {
 		result["analysis"] = fmt.Sprintf("[%s] %s", prepared.note, answer)
 	}
 	return officialJSONIndent(result)
+}
+
+func promptForVision(question string) string {
+	return "Fully describe and explain everything about this image, then answer the following question:\n\n" + question
 }

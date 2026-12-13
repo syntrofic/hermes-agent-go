@@ -40,16 +40,20 @@ func TestSlashPluginsListEmptyAndRows(t *testing.T) {
 	}
 }
 
-func TestSlashPluginsUpdateAutoUpdateLeftoverAndStatus(t *testing.T) {
+func TestSlashPluginsUpdateAutoUpdateRuntimeAndStatus(t *testing.T) {
 	env := &Env{CLI: true, HomeDisplay: "$HERMES_HOME", PluginAutoApply: true, PluginCheckHours: 24}
+	env.SlashCommand = func(command, args string) Result {
+		return Result{Output: "runtime " + args}
+	}
 	got := Dispatch("/plugins update", env)
-	if !strings.Contains(got.Output, "Error: /plugins update is not implemented yet in hermes-agent-go.") {
+	if got.Output != "runtime update" {
 		t.Fatalf("%q", got.Output)
 	}
 	got = Dispatch("/plugins auto-update on", env)
-	if !strings.Contains(got.Output, "Error: /plugins auto-update is not implemented yet") {
+	if got.Output != "runtime auto-update on" {
 		t.Fatalf("%q", got.Output)
 	}
+	env.SlashCommand = nil
 	got = Dispatch("/plugins auto-update", env)
 	if !strings.Contains(got.Output, "Plugin auto-update: on (gateway check every 24h") {
 		t.Fatalf("%q", got.Output)

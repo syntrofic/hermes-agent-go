@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/agent"
+	"github.com/syntrofic/hermes-agent-go/internal/approvals"
 	"github.com/syntrofic/hermes-agent-go/internal/estop"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 )
@@ -33,7 +34,7 @@ func (a *Authority) receipt(r store.GatewayAdmission) map[string]any {
 }
 func (c Conn) turnRequest(method string, id any, p map[string]any) (any, bool) {
 	switch method {
-	case "prompt.submit", "prompt.receipt", "session.events.since", "session.interrupt":
+	case "prompt.submit", "prompt.receipt", "session.events.since", "session.interrupt", "approval.respond":
 	default:
 		return nil, false
 	}
@@ -64,6 +65,21 @@ func (c Conn) turnRequest(method string, id any, p map[string]any) (any, bool) {
 		return refused(id, "not_attached", "session_id"), true
 	}
 	switch method {
+	case "approval.respond":
+		generation, ok := ownerCounter(p["execution_generation"])
+		if !ok {
+			return refused(id, "invalid_params", "execution_generation"), true
+		}
+		if generation != s.generation {
+			return refused(id, "stale_execution", "execution_generation"), true
+		}
+		promptID := strOrEmpty(p["prompt_id"])
+		choice := strOrEmpty(p["choice"])
+		if approvals.Received(a.Profile, key, promptID) {
+			approvals.Resolve(a.Profile, key, choice, promptID, false, "")
+			return OK(id, map[string]any{"status": "resolved", "prompt_id": promptID}), true
+		}
+		return OK(id, map[string]any{"status": "already_resolved", "prompt_id": promptID}), true
 	case "session.events.since":
 		start := int64(asInt(p["last_sequence"], asInt(p["last_seen"], 0)))
 		if start < 0 {
@@ -76,8 +92,15 @@ func (c Conn) turnRequest(method string, id any, p map[string]any) (any, bool) {
 		if !truncated {
 			events = append(events, s.events[start-oldest:]...)
 		}
+		open := []any{}
+		for _, pending := range approvals.List(a.Profile, key) {
+			open = append(open, map[string]any{
+				"id": pending.RequestID, "method": "approval",
+				"params": approvalRequestParams(pending),
+			})
+		}
 		return OK(id, map[string]any{"events": events, "latest_seq": s.sequence, "last_sequence": s.sequence, "epoch": a.Instance,
-			"replay_epoch": a.Instance, "count": len(events), "truncated": truncated, "snapshot_required": truncated, "open_requests": []any{}}), true
+			"replay_epoch": a.Instance, "count": len(events), "truncated": truncated, "snapshot_required": truncated, "open_requests": open}), true
 	case "session.interrupt":
 		generation := int64(asInt(p["execution_generation"], -1))
 		if generation != s.generation {
@@ -157,8 +180,8 @@ func (a *Authority) submit(s *ownerSession, key string, id any, p map[string]any
 	liveMu.Lock()
 	s.live.Running = true
 	opts := agent.OneshotOpts{
-		Images: images,
-		Turn:   lease, Query: text, ResumeID: key, ChatState: s.live.ToolState, CWD: s.live.CWD, Model: s.live.Model,
+		Images: images, Source: s.live.Source, ProfileHome: a.Profile,
+		Turn: lease, Query: text, ResumeID: key, VaultUnlockOwner: key, ChatState: s.live.ToolState, CWD: s.live.CWD, Model: s.live.Model,
 		Provider: strOrEmpty(s.params["provider"]), BaseURL: strOrEmpty(s.params["base_url"]),
 		APIKey: strOrEmpty(s.params["api_key"]), Reasoning: strOrEmpty(s.params["reasoning"]),
 		Checkpoints: truthy(s.params["checkpoints"]),
@@ -166,6 +189,15 @@ func (a *Authority) submit(s *ownerSession, key string, id any, p map[string]any
 	liveMu.Unlock()
 	if len(conn) > 0 {
 		conn[0].bindMCP(&opts, a.Profile)
+	}
+	attachDesktopOwnerTransport(s, conn)
+	if s.live.Source == "desktop" {
+		bridge := newDesktopBridge(Conn{}, s.live)
+		opts.Desktop = bridge
+		opts.VaultPrompt = bridge.VaultPrompt
+		opts.VaultApproval = bridge.VaultApproval
+		opts.ComputerApproval = bridge.ComputerApproval
+		opts.Approval = bridge.CommandApproval
 	}
 	if turns, err := strconv.Atoi(fmt.Sprint(s.params["max_turns"])); err == nil {
 		opts.MaxTurns = turns
@@ -193,6 +225,15 @@ func (a *Authority) submit(s *ownerSession, key string, id any, p map[string]any
 	a.turns.Add(1)
 	go a.runAdmission(ctx, cancel, s, record, opts, db, runner)
 	return OK(id, a.receipt(record))
+}
+
+func attachDesktopOwnerTransport(s *ownerSession, conn []Conn) {
+	if s == nil || s.live == nil || s.live.Source != "desktop" || len(conn) == 0 {
+		return
+	}
+	liveMu.Lock()
+	defer liveMu.Unlock()
+	attachSessionTransportLocked(s.live, conn[0].transport)
 }
 
 func (a *Authority) runAdmission(ctx context.Context, cancel context.CancelFunc, s *ownerSession, r store.GatewayAdmission, opts agent.OneshotOpts, db *store.DB, runner admissionRunner) {

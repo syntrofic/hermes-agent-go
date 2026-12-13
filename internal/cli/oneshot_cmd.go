@@ -65,6 +65,8 @@ func runSessionTurn(c *Ctx, query, id string) int {
 	return agent.RunOneshot(context.Background(), c.Stdout, c.Stderr, turnOptions(c, query, id))
 }
 func turnOptions(c *Ctx, query, id string) agent.OneshotOpts {
+	rawToolsets, toolsetsPresent := c.Args["toolsets"]
+	toolsetsSet := toolsetsPresent && rawToolsets != nil
 	return agent.OneshotOpts{
 		ResumeID:    id,
 		Query:       query,
@@ -74,7 +76,9 @@ func turnOptions(c *Ctx, query, id string) agent.OneshotOpts {
 		APIKey:      nsString(c.Args, "api_key"),
 		Reasoning:   nsString(c.Args, "reasoning"),
 		Toolsets:    nsString(c.Args, "toolsets"),
+		ToolsetsSet: toolsetsSet,
 		Checkpoints: nsBool(c.Args, "checkpoints"),
+		Yolo:        nsBool(c.Args, "yolo"),
 	}
 }
 

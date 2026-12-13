@@ -242,7 +242,7 @@ for section, count, label, heading in [
     w("")
 w("## G5 — TUI, slash commands, themes, browser\n")
 w("### Full TUI\n")
-w("- [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). Classic chat now has a multi-turn Go REPL and PTY tests. The original Ink client builds separately. Owner RPCs and interactive flows remain under test.")
+w("- [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). The pinned official Ink client builds and the Go gateway launch path exists. Classic chat has a Go runtime. Screen-for-screen PTY parity and remaining owner RPCs are still unproven.")
 w("")
 w("### Slash commands")
 w("Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.\n")
@@ -280,7 +280,7 @@ for c in ["/tools <sub>", "/model switch", "/compress (real)", "/yolo loosening"
 w("")
 w("### Other G5 surfaces\n")
 theme = "Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`."
-browser = "Browser tools with a live backend (`browser_exec` is mock-only; `browser_cdp`, `browser_dialog`, `browser_vault` missing). Official: `tools/browser_*.py`, `browser/`."
+browser = "Browser tools with a live backend (live CDP and profile-scoped browser.manage are implemented; browser_dialog still lacks direct behavior coverage). Official: `tools/browser_*.py`, `browser/`."
 if "theme switching at runtime" in done_ev:
     w(f"- [x] {theme} — {done_ev['theme switching at runtime']}")
 else:

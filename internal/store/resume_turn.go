@@ -197,8 +197,8 @@ func (r *ResumeTurn) Append(rows []Message, model string, apiCalls int) error {
 				}
 				tools += len(calls)
 			}
-			_, err = tx.Exec(`INSERT INTO messages(session_id,role,content,timestamp,active,tool_call_id,tool_name,tool_calls,message_uid)
-				VALUES(?,?,?,?,1,NULLIF(?,''),NULLIF(?,''),NULLIF(?,''),?)`, r.id, m.Role, m.Content, m.Timestamp, m.ToolCallID, m.ToolName, m.ToolCalls, uuid.NewString())
+			_, err = tx.Exec(`INSERT INTO messages(session_id,role,content,api_content,timestamp,active,tool_call_id,tool_name,tool_calls,message_uid)
+				VALUES(?,?,?,NULLIF(?,''),?,1,NULLIF(?,''),NULLIF(?,''),NULLIF(?,''),?)`, r.id, m.Role, m.Content, m.APIContent, m.Timestamp, m.ToolCallID, m.ToolName, m.ToolCalls, uuid.NewString())
 			if err != nil {
 				return err
 			}
@@ -227,7 +227,7 @@ func (r *ResumeTurn) History() ([]Message, error) {
 		if !ok || content == "" {
 			content = coerceMessageText(row.M["content"], false)
 		}
-		m := Message{SessionID: r.id, Role: role, Content: content}
+		m := Message{SessionID: r.id, Role: role, Content: content, APIContent: content}
 		if role == "tool" {
 			m.ToolCallID, _ = row.M["tool_call_id"].(string)
 			m.ToolName, _ = row.M["tool_name"].(string)

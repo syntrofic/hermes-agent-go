@@ -171,10 +171,11 @@ func cmdTitle(args, _ string, env *Env) Result {
 
 func cmdTools(args, _ string, env *Env) Result {
 	sub := strings.Fields(args)
-	// Official also supports disable/enable; those stay explicit not-implemented
-	// so this slice cannot silently change a live tool policy.
 	if len(sub) > 0 && sub[0] != "list" {
-		return textResult("Error: /tools " + sub[0] + " is not implemented yet in hermes-agent-go.")
+		if env.SlashCommand == nil {
+			return textResult("Error: /tools is not available in this execution context.")
+		}
+		return env.SlashCommand("tools", args)
 	}
 	names := append([]string(nil), env.ToolNames...)
 	if len(names) == 0 {
@@ -212,8 +213,10 @@ func cmdToolsets(_ string, _ string, env *Env) Result {
 
 func cmdModel(args, _ string, env *Env) Result {
 	if strings.TrimSpace(args) != "" {
-		// Switching talks to providers or rewrites config; do not fake a successful switch.
-		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "model"))
+		if env.SlashCommand == nil {
+			return textResult("Error: /model is not available in this execution context.")
+		}
+		return env.SlashCommand("model", args)
 	}
 	model := env.Model
 	if model == "" {

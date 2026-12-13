@@ -61,11 +61,13 @@ func ConnectHTTP(ctx context.Context, s Server, getenv func(string) string) (*Se
 		return nil, fmt.Errorf("%s", SanitizeError(err.Error()))
 	}
 	sess := &Session{
-		Name:  rendered.Name,
-		Tools: tools,
-		list:  c.listTools,
-		call:  c.callTool,
-		close: c.Close,
+		Name:        rendered.Name,
+		ProfileHome: rendered.ProfileHome,
+		Tools:       tools,
+		list:        c.listTools,
+		call:        c.callTool,
+		callRaw:     c.callToolRaw,
+		close:       c.Close,
 	}
 	sess.inventory = c.inventory
 	return sess, nil
@@ -446,14 +448,32 @@ func (c *httpConn) listTools(ctx context.Context) ([]Tool, error) {
 }
 
 func (c *httpConn) callTool(ctx context.Context, name string, args map[string]any) (string, error) {
+	result, err := c.callToolRaw(ctx, name, args)
+	if err != nil {
+		return "", err
+	}
+	return renderRawCallResult(result)
+}
+
+func (c *httpConn) callToolRaw(ctx context.Context, name string, args map[string]any) (CallToolRawResult, error) {
+	var zero CallToolRawResult
 	if args == nil {
 		args = map[string]any{}
 	}
 	raw, err := c.rpc(ctx, "tools/call", map[string]any{"name": name, "arguments": args})
 	if err != nil {
-		return "", err
+		return zero, err
 	}
-	return renderCallResult(raw)
+	var result CallToolRawResult
+	if err := json.Unmarshal(raw, &result); err != nil {
+		var text string
+		if json.Unmarshal(raw, &text) == nil {
+			result.Content = []ContentPart{{Type: "text", Text: text}}
+			return result, nil
+		}
+		return zero, err
+	}
+	return result, nil
 }
 
 func (c *httpConn) Close() error {

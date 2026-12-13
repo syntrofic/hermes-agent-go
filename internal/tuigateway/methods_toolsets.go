@@ -11,9 +11,9 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/syntrofic/hermes-agent-go/internal/browser"
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
-	"github.com/syntrofic/hermes-agent-go/internal/mcp"
 	"github.com/syntrofic/hermes-agent-go/internal/plugins"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
@@ -76,49 +76,10 @@ func loadGatewayToolView(params map[string]any) (gatewayToolView, error) {
 	if agent, ok := cfg.M["agent"].(*pyval.Map); ok {
 		result.disabled = toolsets.ParseConfigStringList(agent.M["disabled_toolsets"])
 	}
-	if pin := os.Getenv("HERMES_TUI_TOOLSETS"); strings.TrimSpace(pin) != "" {
-		for _, name := range strings.Split(pin, ",") {
-			name = strings.TrimSpace(name)
-			if name == "*" || name == "all" {
-				result.all = true
-				result.enabled = toolsets.Set{}
-				return result, nil
-			}
-			if view.Validate(name) {
-				result.enabled[name] = true
-				continue
-			}
-			for _, srv := range mcp.ServersFromUserConfig(cfg) {
-				if srv.Name == name && mcp.ServerEnabled(srv) {
-					result.enabled[name] = true
-				}
-			}
-		}
-		if len(result.enabled) > 0 {
-			return result, nil
-		}
-	}
-	result.enabled = view.PlatformTools(cfg, "cli", true)
-	if len(result.enabled) == 0 {
-		pt, _ := cfg.M["platform_toolsets"].(*pyval.Map)
-		if pt == nil {
-			result.all = true
-		} else {
-			_, explicit := toolsets.ParsePlatformToolsetsValue(pt.M["cli"])
-			result.all = !explicit
-		}
-		return result, nil
-	}
-	if !slices.Contains(result.disabled, "project") {
-		result.enabled["project"] = true
-	}
-	if result.desktop {
-		result.enabled["desktop_ui"] = true
-		for _, key := range []string{"catalog", "onboarding"} {
-			if !slices.Contains(result.disabled, key) {
-				result.enabled[key] = true
-			}
-		}
+	selection := view.ResolveSelection(cfg, source, nil)
+	result.all = selection.All
+	for _, name := range selection.Names {
+		result.enabled[name] = true
 	}
 	return result, nil
 }
@@ -155,7 +116,7 @@ func toolsetListHandler(withTools bool, code int) Handler {
 				toolsForName = extra.Sorted()
 			}
 			row := map[string]any{"name": name, "description": descriptions[name], "tool_count": len(toolsForName),
-				"enabled": len(state.enabled) == 0 || state.enabled[name]}
+				"enabled": state.all || state.enabled[name]}
 			if withTools {
 				row["tools"] = toolsForName
 			}
@@ -171,6 +132,8 @@ func gatewayToolsShow(c Conn, rid any, params map[string]any) any {
 		return Err(rid, 5034, err.Error())
 	}
 	toolsInitialized.Store(state.home, true)
+	// tools.show is the upstream catalog view. It includes schemas whose Go
+	// execution paths are still pending, without granting the agent those tools.
 	selection := toolsets.Set{}
 	if state.all {
 		selection = state.view.Resolve("all")
@@ -181,7 +144,7 @@ func gatewayToolsShow(c Conn, rid any, params map[string]any) any {
 	groups := map[string][]any{}
 	total := 0
 	for _, name := range selection.Sorted() {
-		if !gatewayToolAvailable(name, selection, state.desktop) {
+		if !gatewayToolAvailable(name, state.enabled, state.desktop, state.home) {
 			continue
 		}
 		schema, err := tools.LoadFunction(name)
@@ -209,12 +172,14 @@ func gatewayToolsShow(c Conn, rid any, params map[string]any) any {
 
 // Show the pre-deferral catalog, including process_manage and the tools
 // reached through tool_search. Configuration writes never grant execution.
-func gatewayToolAvailable(name string, selection toolsets.Set, desktop bool) bool {
+func gatewayToolAvailable(name string, selection toolsets.Set, desktop bool, profile string) bool {
 	switch name {
 	case "browser_exec":
 		return selection["terminal"]
 	case "browser_cdp", "browser_dialog":
-		return os.Getenv("BROWSER_CDP_URL") != ""
+		return browser.DefaultManager.Raw(profile) != ""
+	case "browser_vault":
+		return selection["browser"]
 	case "web_search", "web_extract":
 		return os.Getenv("FIRECRAWL_API_KEY") != "" || os.Getenv("BRAVE_SEARCH_API_KEY") != "" || os.Getenv("TAVILY_API_KEY") != ""
 	case "vision_analyze", "video_analyze", "image_generate", "video_generate", "xai_video_edit", "xai_video_extend":

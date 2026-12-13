@@ -89,6 +89,15 @@ func OpenAITools(names []string) ([]OpenAITool, error) {
 		if err != nil {
 			return nil, err
 		}
+		if n == "discord" || n == "discord_admin" {
+			if discordBotToken(Env{}) != "" {
+				dynamic, ok := discordDynamicSchema(n == "discord_admin", Env{})
+				if !ok {
+					continue
+				}
+				fn = dynamic
+			}
+		}
 		if n == "text_to_speech" {
 			speechSchema(fn, Env{})
 		}

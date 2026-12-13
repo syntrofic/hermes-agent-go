@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/syntrofic/hermes-agent-go/internal/browser"
 )
 
 func TestExecuteCodeEmptyTypography(t *testing.T) {
@@ -142,6 +144,8 @@ func TestExecuteCodeTruncationTypography(t *testing.T) {
 
 func TestBrowserExecOfficialErrorsAndPolicy(t *testing.T) {
 	env := p5env(t)
+	t.Setenv("HERMES_PYTHON", filepath.Join(env.HermesHome, "missing-python"))
+	browser.DefaultManager.SetLive(env.HermesHome, "ws://127.0.0.1:9222/devtools/browser/remote")
 	got := BrowserExec(map[string]any{"code": ""}, env)
 	if asMap(t, got)["error"] != browserEmptyCode {
 		t.Fatalf("empty typography: %s", got)
@@ -175,6 +179,10 @@ func TestBrowserExecOfficialErrorsAndPolicy(t *testing.T) {
 	}
 	if strings.Contains(got, "is not implemented yet") {
 		t.Fatalf("should not be unimplemented after policy: %s", got)
+	}
+	got = BrowserExec(map[string]any{"code": `new_tab("http://127.0.0.1:3000/")`}, env)
+	if asMap(t, got)["error"] != browserPrivateURL {
+		t.Fatalf("an explicit CDP override must keep the private-page floor: %s", got)
 	}
 }
 

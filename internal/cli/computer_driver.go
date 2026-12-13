@@ -3,7 +3,6 @@ package cli
 import (
 	"archive/tar"
 	"compress/gzip"
-	"context"
 	"crypto/sha256"
 	_ "embed"
 	"encoding/hex"
@@ -15,13 +14,11 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"runtime"
-	"slices"
-	"strconv"
 	"strings"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/computeruse"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 )
 
@@ -41,33 +38,19 @@ var cuaPlatform = runtime.GOOS
 var cuaRun = runCUA
 var cuaFetch = downloadCUA
 
+// cuaEnv keeps the historical CLI test hook while sharing the scrubbed
+// driver environment with the computer_use tool.
 func cuaEnv() []string {
-	env := []string{"CUA_DRIVER_RS_TELEMETRY_ENABLED=0"}
-	for _, k := range []string{"HOME", "USER", "LANG", "PATH", "TERM", "TMPDIR", "DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"} {
-		if value, ok := os.LookupEnv(k); ok {
-			env = append(env, k+"="+value)
-		}
+	env := computeruse.DriverChildEnv(home.Dir(), computeruse.LoadSettings(home.Dir()))
+	out := make([]string, 0, len(env))
+	for key, value := range env {
+		out = append(out, key+"="+value)
 	}
-	return env
+	return out
 }
 
 func runCUA(timeout time.Duration, path string, args ...string) (string, int) {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-	cmd := exec.CommandContext(ctx, path, args...)
-	cmd.Env = cuaEnv()
-	data, err := cmd.CombinedOutput()
-	if ctx.Err() != nil {
-		return "", 124
-	}
-	if err != nil {
-		var ex *exec.ExitError
-		if errors.As(err, &ex) {
-			return string(data), ex.ExitCode()
-		}
-		return "", 2
-	}
-	return string(data), 0
+	return computeruse.RunDriver(timeout, path, args...)
 }
 
 func cuaPinnedDir() string {
@@ -77,78 +60,15 @@ func cuaPinnedDir() string {
 }
 
 func cuaExecutable(dir string) string {
-	if cuaPlatform == "darwin" {
-		return filepath.Join(dir, "CuaDriver.app", "Contents", "MacOS", "cua-driver")
-	}
-	return filepath.Join(dir, "cua-driver")
+	return computeruse.DriverExecutableForPlatform(cuaPlatform, dir)
 }
 
 func resolveCUA() string {
-	if override := strings.TrimSpace(os.Getenv("HERMES_CUA_DRIVER_CMD")); override != "" {
-		if strings.HasPrefix(override, "~/") {
-			if u, err := os.UserHomeDir(); err == nil {
-				override = filepath.Join(u, override[2:])
-			}
-		}
-		path, err := exec.LookPath(override)
-		if err == nil {
-			return path
-		}
-		return ""
-	}
-	for _, root := range []string{cuaPinnedDir(), filepath.Join(home.DefaultRoot(), "tools", "packages", "current", "cua-driver")} {
-		if path, err := exec.LookPath(cuaExecutable(root)); err == nil {
-			return path
-		}
-	}
-	return ""
+	return computeruse.ResolveDriver(home.Dir())
 }
 
 func cuaContract(binary string) (version, reason string) {
-	out, rc := cuaRun(5*time.Second, binary, "manifest")
-	if rc != 0 {
-		return "", "manifest command failed"
-	}
-	var data struct {
-		Version     string                  `json:"binary_version"`
-		Invocation  struct{ Args []string } `json:"mcp_invocation"`
-		Subcommands []struct {
-			Name string
-			Args []struct{ Name string }
-		}
-	}
-	if json.Unmarshal([]byte(out), &data) != nil {
-		return "", "driver manifest is missing or invalid"
-	}
-	version = strings.TrimSpace(data.Version)
-	match := regexp.MustCompile(`^v?([0-9]+)\.([0-9]+)\.([0-9]+)(?:[-+].*)?$`).FindStringSubmatch(version)
-	if len(match) == 0 {
-		return version, "driver manifest does not report a semantic version"
-	}
-	major, _ := strconv.Atoi(match[1])
-	minor, _ := strconv.Atoi(match[2])
-	if major == 0 && minor < 20 {
-		return version, "Hermes computer use requires cua-driver 0.20.0 or newer"
-	}
-	if data.Invocation.Args == nil {
-		return version, "driver manifest does not provide an MCP launch command"
-	}
-	available := map[string]bool{}
-	for _, cmd := range data.Subcommands {
-		for _, arg := range cmd.Args {
-			available[cmd.Name+" "+arg.Name] = true
-		}
-	}
-	var missing []string
-	for _, required := range []string{"mcp --grant", "mcp --socket", "serve --approve-capability-manifest", "serve --capability-manifest", "serve --embedded", "serve --permission-mode", "serve --socket", "stop --socket"} {
-		if !available[required] {
-			missing = append(missing, required)
-		}
-	}
-	if len(missing) > 0 {
-		return version, "driver manifest is missing: " + strings.Join(missing, ", ")
-	}
-	return version, ""
+	return computeruse.Contract(binary, cuaRun)
 }
 
 func downloadCUA(endpoint string, w io.Writer) error {
@@ -235,24 +155,14 @@ func extractCUA(r io.Reader, dir string) error {
 }
 
 func cuaSignedApp(binary string) (string, error) {
+	if err := computeruse.SignedAppForPlatform(cuaPlatform, binary, cuaRun, false); err != nil {
+		return "", err
+	}
 	resolved, err := filepath.EvalSymlinks(binary)
 	if err != nil {
 		return "", err
 	}
-	head, ok := strings.CutSuffix(resolved, ".app/Contents/MacOS/cua-driver")
-	if !ok {
-		return "", errors.New("macOS computer use requires the signed CuaDriver.app, not a bare binary.")
-	}
-	app := head + ".app"
-	if _, rc := cuaRun(15*time.Second, "/usr/bin/codesign", "--verify", "--strict", app); rc != 0 {
-		return "", errors.New("CuaDriver.app failed signature verification")
-	}
-	output, rc := cuaRun(15*time.Second, "/usr/bin/codesign", "-dv", app)
-	fields := strings.Split(output, "\n")
-	if rc != 0 || !slices.Contains(fields, "Identifier=com.trycua.driver") || !(slices.Contains(fields, "TeamIdentifier=4YEC26S9KF") || slices.Contains(fields, "TeamIdentifier=YCK386LBJ7")) {
-		return "", errors.New("unexpected CuaDriver.app signing identity")
-	}
-	return app, nil
+	return strings.TrimSuffix(resolved, "/Contents/MacOS/cua-driver"), nil
 }
 
 func installCUAArtifact(artifact cuaArtifact, dest string) error {

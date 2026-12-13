@@ -22,6 +22,14 @@ var oneshotDeferred = []struct{ name, source string }{
 }
 
 func allowedDeferred(env Env, name string) bool {
+	if env.Assembly != nil {
+		for _, deferred := range env.Assembly.Deferred {
+			if deferred == name {
+				return true
+			}
+		}
+		return false
+	}
 	if !slices.Equal(env.ValidNames, DefaultOneshotNames) {
 		return false
 	}
@@ -114,6 +122,11 @@ func describeDeferred(args map[string]any, env Env) string {
 	tools, errors := map[string]any{}, map[string]string{}
 	var missing []string
 	for _, name := range names {
+		if env.Assembly != nil && !containsString(env.Assembly.Visible, name) &&
+			!containsString(env.Assembly.Deferred, name) && hermesCoreTools[name] {
+			errors[name] = notDeferrableError(name, env.ValidNames)
+			continue
+		}
 		if allowedDeferred(env, name) {
 			if fn, e := deferredFunction(name, env); e == nil {
 				tools[name] = map[string]any{"description": fn["description"], "parameters": fn["parameters"]}
@@ -158,6 +171,16 @@ type searchDocument struct {
 
 func deferredCatalog(env Env) []searchDocument {
 	var docs []searchDocument
+	if env.Assembly != nil {
+		for _, name := range env.Assembly.Deferred {
+			fn, err := deferredFunction(name, env)
+			if err != nil {
+				continue
+			}
+			docs = append(docs, deferredSearchDocument(name, fn))
+		}
+		return docs
+	}
 	for _, entry := range oneshotDeferred {
 		if !allowedDeferred(env, entry.name) {
 			continue
@@ -185,6 +208,54 @@ func deferredCatalog(env Env) []searchDocument {
 		docs = append(docs, searchDocument{entry.name, entry.source, desc, stringList(params["required"]), freq, len(terms)})
 	}
 	return docs
+}
+
+func deferredSearchDocument(name string, fn map[string]any) searchDocument {
+	source := toolsetForDeferredTool(name)
+	desc, _ := fn["description"].(string)
+	params, _ := fn["parameters"].(map[string]any)
+	props, _ := params["properties"].(map[string]any)
+	parts := strings.Split(name, "_")
+	if !slices.Contains(parts, source) {
+		parts = append(parts, source)
+	}
+	parts = append(parts, desc)
+	for property := range props {
+		parts = append(parts, property)
+	}
+	terms := stemSearchTerms(strings.Join(parts, " "))
+	freq := map[string]int{}
+	for _, term := range terms {
+		freq[term]++
+	}
+	return searchDocument{name: name, source: source, desc: desc, required: stringList(params["required"]), tf: freq, size: len(terms)}
+}
+
+func toolsetForDeferredTool(name string) string {
+	switch name {
+	case "process_manage":
+		return "terminal"
+	case "cronjob_manage":
+		return "cronjob"
+	case "session_search":
+		return "session_search"
+	case "todo_list":
+		return "todo"
+	case "text_to_speech":
+		return "tts"
+	case "manage_connections", "browser_vault":
+		return "connections"
+	case "desktop_project":
+		return "project"
+	case "annotate_preview", "close_terminal", "desktop_preview", "drive_preview", "focus_pane", "gui_tour", "react_to_message", "read_terminal", "read_window_below", "set_theme", "show_tip":
+		return "desktop_ui"
+	case "manage_catalog":
+		return "catalog"
+	case "image_generate":
+		return "image_gen"
+	default:
+		return "builtin"
+	}
 }
 
 // rankDeferred implements tools/tool_search_catalog.py: BM25 with the

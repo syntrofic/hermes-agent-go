@@ -1,29 +1,38 @@
 package tuigateway
 
 import (
+	"crypto/sha1"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
 	"os"
+	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
-	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/gitprobe"
+	"github.com/syntrofic/hermes-agent-go/internal/modelpicker"
+	"github.com/syntrofic/hermes-agent-go/internal/personality"
+	"github.com/syntrofic/hermes-agent-go/internal/provider"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
-// Official methods_config.py config.get — display / agent getters used by the TUI.
-// Unknown key → 4002. Live provider/project/mtime/profile follow-ups.
+// config.get resolves each getter against the request profile. Secrets returned
+// by the full getter are structurally masked before they reach the transport.
 
 const defaultIndicatorStyle = "kaomoji"
 
 var (
-	indicatorStyles = map[string]struct{}{"ascii": {}, "emoji": {}, "kaomoji": {}, "unicode": {}}
-	detailModes     = map[string]struct{}{"collapsed": {}, "expanded": {}}
-	thinkingModes   = map[string]struct{}{"collapsed": {}, "truncated": {}, "full": {}}
-	themeModes      = map[string]struct{}{"auto": {}, "light": {}, "dark": {}}
-	statusbarModes  = map[string]struct{}{"top": {}, "bottom": {}, "off": {}}
-	busyModes       = map[string]struct{}{"queue": {}, "steer": {}, "interrupt": {}}
-	approvalModes   = map[string]struct{}{"manual": {}, "smart": {}, "off": {}}
+	indicatorStyles   = map[string]struct{}{"ascii": {}, "emoji": {}, "kaomoji": {}, "unicode": {}}
+	detailModes       = map[string]struct{}{"collapsed": {}, "expanded": {}}
+	thinkingModes     = map[string]struct{}{"collapsed": {}, "truncated": {}, "full": {}}
+	themeModes        = map[string]struct{}{"auto": {}, "light": {}, "dark": {}}
+	statusbarModes    = map[string]struct{}{"top": {}, "bottom": {}, "off": {}}
+	busyModes         = map[string]struct{}{"queue": {}, "steer": {}, "interrupt": {}}
+	approvalModes     = map[string]struct{}{"manual": {}, "smart": {}, "off": {}}
 	toolProgressModes = map[string]struct{}{"off": {}, "new": {}, "all": {}, "verbose": {}}
-	mouseAliases    = map[string]string{
+	mouseAliases      = map[string]string{
 		"0": "off", "1": "all", "all": "all", "any": "all", "button": "buttons", "buttons": "buttons",
 		"click": "buttons", "false": "off", "full": "all", "no": "off", "off": "off", "on": "all",
 		"scroll": "wheel", "true": "all", "wheel": "wheel", "yes": "all",
@@ -32,19 +41,57 @@ var (
 
 func init() {
 	Register("config.get", func(c Conn, rid any, params map[string]any) any {
-		key := strOrEmpty(params["key"])
-		cfg := loadTUIConfig()
+		if bad := RejectExtra(rid, "config.get", params, "profile", "key", "cwd", "session_id"); bad != nil {
+			return bad
+		}
+		key, ok := params["key"].(string)
+		if !ok {
+			return InvalidParams(rid, "config.get", "key", "Input should be a valid string")
+		}
+		profile, cfg, err := configForRPCProfile(c, params["profile"])
+		if err != nil {
+			return Err(rid, 4064, err.Error())
+		}
 		display := mapSection(cfg, "display")
 		agent := mapSection(cfg, "agent")
 
 		switch key {
+		case "provider":
+			model, provider := configModel(cfg)
+			return OK(rid, map[string]any{"model": model, "provider": provider, "providers": availableConfigProviders(profile)})
+		case "profile":
+			return OK(rid, map[string]any{"home": profile, "display": displayProfileHome(profile)})
+		case "project":
+			cwd := strings.TrimSpace(strOrEmpty(params["cwd"]))
+			if cwd == "" {
+				cwd = configTerminalCWD(cfg)
+			}
+			if st, err := os.Stat(cwd); err != nil || !st.IsDir() {
+				cwd, _ = os.Getwd()
+			}
+			return OK(rid, map[string]any{"cwd": cwd, "branch": gitprobe.Branch(cwd)})
+		case "full":
+			return OK(rid, map[string]any{"config": config.RedactValue(cfg, 0)})
+		case "mtime":
+			return OK(rid, configMTime(cfg, profile))
 		case "skin":
 			return OK(rid, map[string]any{"value": displayStr(display, "skin", "default")})
 		case "indicator":
 			return OK(rid, map[string]any{"value": displayWord(display, "tui_status_indicator", defaultIndicatorStyle, indicatorStyles)})
 		case "personality":
-			return OK(rid, map[string]any{"value": "none"})
+			return OK(rid, map[string]any{"value": personalityWord(cfg)})
 		case "reasoning":
+			if session := findLive(strOrEmpty(params["session_id"])); session != nil {
+				if reasoning, ok := session.options["reasoning"].(map[string]any); ok {
+					if asBool(reasoning["enabled"], true) {
+						if value := strings.TrimSpace(strOrEmpty(reasoning["effort"])); value != "" {
+							return OK(rid, map[string]any{"value": value, "display": displayBoolWord(display, "show_reasoning")})
+						}
+					} else {
+						return OK(rid, map[string]any{"value": "none", "display": displayBoolWord(display, "show_reasoning")})
+					}
+				}
+			}
 			effort := "medium"
 			if raw, ok := agent["reasoning_effort"]; ok && raw != nil {
 				switch v := raw.(type) {
@@ -55,6 +102,18 @@ func init() {
 				case string:
 					if strings.TrimSpace(v) != "" {
 						effort = strings.TrimSpace(v)
+					}
+				case map[string]any:
+					if !asBool(v["enabled"], true) {
+						effort = "none"
+					} else if value := strings.TrimSpace(strOrEmpty(v["effort"])); value != "" {
+						effort = value
+					}
+				case *pyval.Map:
+					if !asBool(v.M["enabled"], true) {
+						effort = "none"
+					} else if value := strings.TrimSpace(strOrEmpty(v.M["effort"])); value != "" {
+						effort = value
 					}
 				}
 			}
@@ -68,7 +127,21 @@ func init() {
 			}
 			return OK(rid, map[string]any{"value": effort, "display": disp})
 		case "fast":
-			return OK(rid, map[string]any{"value": "normal"})
+			tierValue := agent["service_tier"]
+			if session := findLive(strOrEmpty(params["session_id"])); session != nil {
+				if value := strings.TrimSpace(strOrEmpty(session.options["service_tier"])); value != "" {
+					tierValue = value
+				}
+			}
+			tier := strings.ToLower(strings.TrimSpace(strOrEmpty(tierValue)))
+			switch tier {
+			case "priority", "fast":
+				return OK(rid, map[string]any{"value": "fast"})
+			case "ultrafast", "ultra_fast":
+				return OK(rid, map[string]any{"value": "ultrafast"})
+			default:
+				return OK(rid, map[string]any{"value": "normal"})
+			}
 		case "daybreak":
 			return OK(rid, map[string]any{"value": asBool(agent["daybreak"], false)})
 		case "busy":
@@ -133,11 +206,138 @@ func init() {
 }
 
 func loadTUIConfig() *pyval.Map {
-	cfg, err := config.Load(home.ConfigPath())
+	cfg, err := config.Load(filepath.Join(hermesHomeDir(), "config.yaml"))
 	if err != nil || cfg == nil {
 		return config.Defaults()
 	}
 	return cfg
+}
+
+func configForRPCProfile(c Conn, raw any) (string, *pyval.Map, error) {
+	profile := strings.TrimSpace(strOrEmpty(raw))
+	if c.Authority != nil {
+		if profile != "" && profile != "default" && profile != c.Authority.Profile {
+			return "", nil, fmt.Errorf("profile mismatch")
+		}
+		profile = c.Authority.Profile
+	} else {
+		dir, ok := projectHome(profile)
+		if !ok {
+			return "", nil, fmt.Errorf("Profile '%s' does not exist.", profile)
+		}
+		profile = dir
+	}
+	cfg, err := config.LoadForProfileEdit(filepath.Join(profile, "config.yaml"))
+	if err != nil {
+		return "", nil, err
+	}
+	return profile, cfg, nil
+}
+
+func displayProfileHome(profile string) string {
+	if user, err := os.UserHomeDir(); err == nil && user != "" && strings.HasPrefix(profile, strings.TrimRight(user, "/")+"/") {
+		return "~/" + strings.TrimPrefix(profile, strings.TrimRight(user, "/")+"/")
+	}
+	return profile
+}
+
+func configModel(cfg *pyval.Map) (string, string) {
+	model := ""
+	provider := "unknown"
+	if m, ok := cfg.M["model"].(*pyval.Map); ok {
+		model = strings.TrimSpace(strOrEmpty(m.M["default"]))
+		p := strings.TrimSpace(strOrEmpty(m.M["provider"]))
+		if p != "" {
+			provider = modelpickerProvider(p)
+		}
+	} else {
+		model = strings.TrimSpace(strOrEmpty(cfg.M["model"]))
+	}
+	if model == "" {
+		model = preferredSilentDefaultModel
+	}
+	return model, provider
+}
+
+func modelpickerProvider(name string) string {
+	return provider.NormalizeProvider(name)
+}
+
+func availableConfigProviders(profile string) []any {
+	inventory, err := modelpicker.Load(profile, modelpicker.Options{IncludeUnconfigured: true, ExplicitOnly: false})
+	if err != nil {
+		return []any{}
+	}
+	payload := inventory.Payload(modelpicker.Options{IncludeUnconfigured: true})
+	rows, _ := payload["providers"].([]map[string]any)
+	out := make([]any, 0, len(rows)+1)
+	seenCustom := false
+	for _, row := range rows {
+		id := strOrEmpty(row["slug"])
+		aliases := rowAliases(row["aliases"])
+		if aliases == nil {
+			aliases = provider.AliasesFor(id)
+		}
+		out = append(out, map[string]any{"id": id, "label": strOrEmpty(row["name"]), "aliases": aliases, "authenticated": asBool(row["authenticated"], false)})
+		seenCustom = seenCustom || id == "custom"
+	}
+	if !seenCustom {
+		out = append(out, map[string]any{"id": "custom", "label": "Custom", "aliases": provider.AliasesFor("custom"), "authenticated": false})
+	}
+	return out
+}
+
+func rowAliases(value any) []string {
+	switch values := value.(type) {
+	case []string:
+		return slices.Clone(values)
+	case []any:
+		out := []string{}
+		for _, raw := range values {
+			if text, ok := raw.(string); ok {
+				out = append(out, text)
+			}
+		}
+		return out
+	default:
+		return nil
+	}
+}
+
+func personalityWord(cfg *pyval.Map) string {
+	if name := personality.ActiveName(cfg); name != "" {
+		return name
+	}
+	return "none"
+}
+
+func configTerminalCWD(cfg *pyval.Map) string {
+	if terminal, ok := cfg.M["terminal"].(*pyval.Map); ok {
+		if cwd := strings.TrimSpace(strOrEmpty(terminal.M["cwd"])); cwd != "" {
+			return cwd
+		}
+	}
+	return ""
+}
+
+func configMTime(cfg *pyval.Map, profile string) map[string]any {
+	info, err := os.Stat(filepath.Join(profile, "config.yaml"))
+	if err != nil {
+		source := map[string]any{}
+		for _, key := range []string{"mcp", "mcp_servers", "tools"} {
+			source[key] = cfg.M[key]
+		}
+		raw, _ := json.Marshal(source)
+		sum := sha1.Sum(raw)
+		return map[string]any{"mtime": 0, "mcp_rev": hex.EncodeToString(sum[:])[:12]}
+	}
+	source := map[string]any{}
+	for _, key := range []string{"mcp", "mcp_servers", "tools"} {
+		source[key] = cfg.M[key]
+	}
+	raw, _ := json.Marshal(source)
+	sum := sha1.Sum(raw)
+	return map[string]any{"mtime": float64(info.ModTime().UnixNano()) / 1e9, "mcp_rev": hex.EncodeToString(sum[:])[:12]}
 }
 
 func mapSection(cfg *pyval.Map, key string) map[string]any {
@@ -265,4 +465,11 @@ func asBool(v any, fallback bool) bool {
 		return x != 0
 	}
 	return fallback
+}
+
+func displayBoolWord(display map[string]any, key string) string {
+	if asBool(display[key], true) {
+		return "show"
+	}
+	return "hide"
 }

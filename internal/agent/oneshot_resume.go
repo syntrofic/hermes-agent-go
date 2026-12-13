@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/syntrofic/hermes-agent-go/internal/home"
@@ -15,9 +16,12 @@ import (
 // runResumedLoop holds the conversation lease only during the turn. The
 // provider receives one current system prompt plus the active transcript.
 // Only the new user prompt and the model/tool responses are written back.
-func runResumedLoop(ctx context.Context, opts LoopOpts, id string, now time.Time, ephemeral string, turn *store.ResumeTurn) (LoopResult, error) {
+func runResumedLoop(ctx context.Context, opts LoopOpts, id string, now time.Time, ephemeral string, turn *store.ResumeTurn, profileHome string) (LoopResult, error) {
 	if turn == nil {
-		path := store.DefaultPath(home.Dir())
+		if profileHome == "" {
+			profileHome = home.Dir()
+		}
+		path := store.DefaultPath(profileHome)
 		if !store.Exists(path) {
 			return LoopResult{}, fmt.Errorf("session '%s' not found", id)
 		}
@@ -48,6 +52,16 @@ func runResumedLoop(ctx context.Context, opts LoopOpts, id string, now time.Time
 	messages = append(messages, opts.Request.Messages[:last]...)
 	for _, row := range history {
 		msg := chatcompletions.Message{Role: row.Role, Content: row.Content, ToolCallID: row.ToolCallID, Name: row.ToolName}
+		if row.Role == "tool" && strings.TrimSpace(row.APIContent) != "" {
+			content, summary, images, multimodal := chatcompletions.DecodeMultimodalToolResultParts(row.APIContent)
+			if multimodal {
+				if err := chatcompletions.ValidateInlineImages(images); err != nil {
+					images = nil
+				}
+				msg.Content, msg.Images = content, images
+				msg.ToolSummary = summary
+			}
+		}
 		if row.ToolCalls != "" {
 			if err = json.Unmarshal([]byte(row.ToolCalls), &msg.ToolCalls); err != nil {
 				return LoopResult{}, fmt.Errorf("cannot replay stored tool calls: %w", err)
@@ -84,6 +98,16 @@ func runResumedLoop(ctx context.Context, opts LoopOpts, id string, now time.Time
 		return loop, err
 	}
 	rows := storedConversationRows(id, loop.Messages[offset:], now)
+	replacedUser := false
+	for i := range rows {
+		if !replacedUser && rows[i].Role == "user" && rows[i].Content == opts.APIUserContent {
+			rows[i].Content = opts.StoredUserContent
+			if opts.APIUserContent != opts.StoredUserContent {
+				rows[i].APIContent = opts.APIUserContent
+			}
+			replacedUser = true
+		}
+	}
 	if err = turn.Append(rows, opts.Request.Model, loop.APICalls); err != nil {
 		return loop, fmt.Errorf("persist resumed session: %w", err)
 	}
@@ -98,6 +122,12 @@ func storedConversationRows(id string, messages []chatcompletions.Message, now t
 			continue
 		}
 		row := store.Message{SessionID: id, Role: m.Role, Content: m.Content, Timestamp: ts + float64(len(rows))*0.001, ToolCallID: m.ToolCallID, ToolName: m.Name}
+		if m.Role == "tool" && (len(m.Images) > 0 || m.ToolSummary != "") {
+			if m.ToolSummary != "" {
+				row.Content = m.ToolSummary
+			}
+			row.APIContent = chatcompletions.EncodeMultimodalToolResultParts(m.Content, row.Content, m.Images)
+		}
 		if len(m.ToolCalls) > 0 {
 			if b, err := json.Marshal(m.ToolCalls); err == nil {
 				row.ToolCalls = string(b)

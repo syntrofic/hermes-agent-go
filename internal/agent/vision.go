@@ -58,3 +58,15 @@ func bindVision(ctx context.Context, r resolved, opts OneshotOpts) tools.VisionA
 		return result.Content, err
 	}
 }
+
+// bindNativeVision routes validated pixels back into the main conversation as
+// a multimodal tool result. It never calls the auxiliary vision model.
+func bindNativeVision() tools.VisionAnalyzer {
+	return func(prompt, mime, encoded string) (string, error) {
+		text := "Image loaded into your context — you can see it natively now. Use your built-in vision to answer the user."
+		if strings.TrimSpace(prompt) != "" {
+			text += "\n\nQuestion: " + strings.TrimSpace(prompt)
+		}
+		return chatcompletions.EncodeMultimodalToolResult(text, []chatcompletions.Image{{MIME: mime, Base64: encoded}}), nil
+	}
+}

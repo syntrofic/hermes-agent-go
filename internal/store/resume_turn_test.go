@@ -42,6 +42,9 @@ func TestResumeLookupAndGuardedAppend(t *testing.T) {
 	if err != nil || len(history) != 1 || history[0].Content != "api-version" {
 		t.Fatalf("history=%#v err=%v", history, err)
 	}
+	if history[0].APIContent != "api-version" {
+		t.Fatalf("API sidecar %#v", history[0])
+	}
 	if err = turn.Renew(); err != nil {
 		t.Fatal(err)
 	}

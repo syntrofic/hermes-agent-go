@@ -43,13 +43,25 @@ func TestVoiceStatusExplicitProvider(t *testing.T) {
 	}
 }
 
-func TestVoiceMutatorsUnimplemented(t *testing.T) {
+func TestVoiceMutatorsDispatchToRuntime(t *testing.T) {
 	t.Setenv("HERMES_HOME", t.TempDir())
-	for _, cmd := range []string{"/voice", "/voice on", "/voice off", "/voice tts"} {
-		got := Dispatch(cmd, &Env{CLI: true}).Output
-		if !strings.Contains(got, "is not implemented yet in hermes-agent-go.") {
-			t.Fatalf("%s → %q", cmd, got)
+	var calls []string
+	env := &Env{CLI: true, SlashCommand: func(command, args string) Result {
+		calls = append(calls, command+" "+args)
+		return Result{Output: "runtime " + args}
+	}}
+	for _, cmd := range []string{"/voice on", "/voice off", "/voice tts"} {
+		got := Dispatch(cmd, env)
+		if got.Output != "runtime "+strings.TrimPrefix(cmd, "/voice ") {
+			t.Fatalf("%s → %q", cmd, got.Output)
 		}
+	}
+	if len(calls) != 3 {
+		t.Fatalf("runtime calls: %#v", calls)
+	}
+	env.VoiceMode = true
+	if got := Dispatch("/voice", env).Output; got != "runtime off" {
+		t.Fatalf("bare voice toggle: %q", got)
 	}
 }
 

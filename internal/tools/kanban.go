@@ -46,7 +46,7 @@ func (c *boardCall) ok(fields map[string]any) string {
 
 func kanbanTool(name string, args map[string]any, env Env) string {
 	schema, err := RegistryFunction(name)
-	if err != nil || !nameIn(name, env.ValidNames) {
+	if err != nil || !inScope(env, name) {
 		return InvalidNameResult(name, env.ValidNames)
 	}
 	params, _ := schema["parameters"].(map[string]any)

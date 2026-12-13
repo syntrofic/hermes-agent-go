@@ -376,7 +376,15 @@ func ConvertMessages(msgs []chatcompletions.Message, includeIDs bool) (contents 
 		if role == "tool" || role == "function" {
 			m := map[string]any{"role": role, "content": msg.Content, "name": msg.Name, "tool_call_id": msg.ToolCallID}
 			part := translateToolResult(m, names, includeIDs)
-			out = append(out, map[string]any{"role": "user", "parts": []any{part}})
+			if len(msg.Images) > 0 {
+				parts := []any{part}
+				for _, img := range msg.Images {
+					parts = append(parts, map[string]any{"inlineData": map[string]any{"mimeType": img.MIME, "data": img.Base64}})
+				}
+				out = append(out, map[string]any{"role": "user", "parts": parts})
+			} else {
+				out = append(out, map[string]any{"role": "user", "parts": []any{part}})
+			}
 			continue
 		}
 		var parts []any

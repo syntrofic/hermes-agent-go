@@ -19,6 +19,11 @@ func init() {
 		if r := RejectExtra(rid, "client.capabilities", params, "server_requests", "desktop_local", "client"); r != nil {
 			return r
 		}
+		if c.transport != nil {
+			serverReqMu.Lock()
+			c.transport.serverRequests = truthy(params["server_requests"])
+			serverReqMu.Unlock()
+		}
 		// desktop_local / client identity are ignored when the transport has no
 		// auth_identity / client_identity (official hasattr guards).
 		return okResp(rid, clientCapabilitiesResult{

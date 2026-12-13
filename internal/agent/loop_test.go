@@ -252,3 +252,53 @@ func TestLoopInvalidArgs(t *testing.T) {
 		t.Fatalf("args error %q", toolBody)
 	}
 }
+
+func TestDecodeMultimodalToolResultInLoop(t *testing.T) {
+	body := `{"_multimodal":true,"content":[{"type":"text","text":"capture body"},{"type":"image_url","image_url":{"url":"data:image/png;base64,QQ=="}}],"text_summary":"capture summary"}`
+	text, images, ok := chatcompletions.DecodeMultimodalToolResult(body)
+	if !ok || text != "capture summary" || len(images) != 1 {
+		t.Fatalf("decode %q %#v %v", text, images, ok)
+	}
+}
+
+type multimodalCompleter struct {
+	calls int
+	last  chatcompletions.Request
+}
+
+func (c *multimodalCompleter) Complete(_ context.Context, req chatcompletions.Request) (chatcompletions.Result, error) {
+	c.calls++
+	c.last = req
+	if c.calls == 1 {
+		return chatcompletions.Result{ToolCalls: []chatcompletions.ToolCall{{ID: "call_capture", Type: "function", Function: chatcompletions.ToolFunction{Name: "read_file", Arguments: `{}`}}}}, nil
+	}
+	return chatcompletions.Result{Content: "CAPTURED"}, nil
+}
+
+func TestLoopCarriesMultimodalToolResultImages(t *testing.T) {
+	client := &multimodalCompleter{}
+	req := chatcompletions.NewOneshotRequest("mock-model", "SYS", "capture", "medium", nil)
+	got, err := RunLoop(context.Background(), LoopOpts{
+		Client: client, Request: req, MaxTurns: 4, ValidNames: []string{"read_file"},
+		ToolEnv: tools.Env{ValidNames: []string{"read_file"}},
+	})
+	if err != nil || got.Final != "CAPTURED" || len(got.Messages) == 0 {
+		t.Fatalf("err=%v got=%+v", err, got)
+	}
+}
+
+func TestRunOneCarriesMultimodalToolResultImages(t *testing.T) {
+	body := `{"_multimodal":true,"content":[{"type":"text","text":"capture body"},{"type":"image_url","image_url":{"url":"data:image/png;base64,QQ=="}}],"text_summary":"capture summary"}`
+	message := toolResultMessage(chatcompletions.ToolCall{ID: "call_capture", Function: chatcompletions.ToolFunction{Name: "computer_use"}}, body)
+	if message.Content != "capture body" || message.ToolSummary != "capture summary" || len(message.Images) != 1 || message.Images[0].Base64 != "QQ==" {
+		t.Fatalf("message=%#v", message)
+	}
+}
+
+func TestLoopDecodesMultimodalToolEnvelope(t *testing.T) {
+	body := `{"_multimodal":true,"content":[{"type":"text","text":"capture body"},{"type":"image_url","image_url":{"url":"data:image/png;base64,QQ=="}}],"text_summary":"capture summary"}`
+	text, images, ok := chatcompletions.DecodeMultimodalToolResult(body)
+	if !ok || text != "capture summary" || len(images) != 1 || images[0].Base64 != "QQ==" {
+		t.Fatalf("decoded %q %#v %v", text, images, ok)
+	}
+}

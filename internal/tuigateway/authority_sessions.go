@@ -6,7 +6,10 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/syntrofic/hermes-agent-go/internal/approvals"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
+	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	"github.com/syntrofic/hermes-agent-go/internal/vault"
 )
 
 func (a *Authority) sessionOwner() store.GatewayOwner {
@@ -28,8 +31,14 @@ func (c Conn) ownerAllows(method string, p map[string]any) bool {
 		if p["operation"] == "import" {
 			capability = "session:create"
 		}
+	case "config.set", "shell.exec":
+		capability = "session:control"
+	case "clarify.lock":
+		capability = "session:respond"
 	case "prompt.resolve_unknown", "session.interrupt", "prompt.cancel":
 		capability = "session:control"
+	case "approval.respond":
+		capability = "session:respond"
 	case "prompt.submit", "image.attach_bytes":
 		capability = "session:submit"
 	}
@@ -171,7 +180,11 @@ func (c Conn) ownerEdit(method string, id any, p map[string]any) any {
 				delete(liveByKey, key)
 			}
 			state := previous.live.ToolState
+			profile := previous.live.ProfileHome
 			liveMu.Unlock()
+			approvals.ReleaseSession(profile, key)
+			tools.ReleaseComputerUse(profile, key)
+			vault.ReleaseProfileSession(profile, key)
 			if state != nil {
 				state.ReleaseProcesses()
 			}

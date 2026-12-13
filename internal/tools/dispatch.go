@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -19,6 +20,9 @@ const MaxIterationsSummaryRequest = "You've reached the maximum number of tool-c
 
 // Env is the execution context for a tool call (cwd / home, available names).
 type Env struct {
+	// Context belongs to the owning turn. Long-running desktop actions must
+	// stop when the session is interrupted or closed.
+	Context context.Context
 	// NonDispatcher prevents scheduled work inheriting a parent worker identity.
 	NonDispatcher         bool
 	Cwd, Home, HermesHome string
@@ -39,7 +43,7 @@ type Env struct {
 	SubagentRunner SubagentRunner
 	// DelegateDepth is the parent's nesting depth (0 at top level).
 	DelegateDepth int
-	// MaxSpawnDepth caps nesting; 0 → default 2 (official default).
+	// MaxSpawnDepth caps nesting; 0 reads the selected profile's default.
 	MaxSpawnDepth int
 	// Plugin dispatches plugin__<plugin>__<tool> via tool_call (optional).
 	Plugin PluginCaller
@@ -47,10 +51,61 @@ type Env struct {
 	Connectors ConnectorCaller
 	// Vision is the current session’s auxiliary image model.
 	Vision VisionAnalyzer
+	// VisionNative returns a multimodal tool result for the main model. The
+	// tool has already validated and bounded the image bytes.
+	VisionNative func(prompt, mime, encoded string) (string, error)
+	// VisionRepeatCap bounds native embeds per source in this session. Zero
+	// leaves the delegated-child default in effect.
+	VisionRepeatCap *int
 	// Clarify presents interactive questions (CLI/TUI/gateway).
 	Clarify ClarifyCallback
 	// Desktop bridges desktop_ui pane/terminal tools.
 	Desktop DesktopUI
+	// VaultPrompt carries masked credential prompts over the active surface.
+	VaultPrompt func(method string, params map[string]any) (map[string]any, bool)
+	// VaultApproval asks the user to confirm a payment-card fill.
+	VaultApproval func(title, description string) (bool, bool)
+	// ComputerApproval returns the user's canonical choice and whether a
+	// human answered. Pattern has the form cua:<action>:<background|foreground>.
+	ComputerApproval func(pattern, title, description string) (choice string, answered bool)
+	// Approval presents dangerous commands and protected writes to the human.
+	Approval func(pattern, title, description string) (choice string, answered bool)
+	// ConnectionCallback draws a connection card and returns its answer. A nil
+	// callback selects the official no-card URL path.
+	ConnectionCallback func(map[string]any) map[string]any
+	// SetupBeatCallback draws an onboarding card. SetupBeatEndTurn ends the turn
+	// when the user sent a new message instead of answering the card.
+	SetupBeatCallback func(map[string]any) map[string]any
+	SetupBeatEndTurn  func()
+	// CardSurface distinguishes desktop chats from CLI, messaging and cron.
+	CardSurface bool
+	// SessionKey is the gateway's stable session key (compaction-safe).
+	SessionKey string
+	// ToolCallID identifies the model call that opened a card.
+	ToolCallID string
+	// CatalogBackend and MCPBackend let the host install into another profile
+	// and register tools without rebinding process-wide environment variables.
+	CatalogBackend CatalogBackend
+	MCPBackend     MCPBackend
+	// OnboardingRun is the profile-scoped onboarding record. The host owns its
+	// persistence; SessionState supplies a process-local default.
+	OnboardingRun *OnboardingRunStore
+	// VaultPageBackend is an optional plugin-owned browser page. Secret
+	// expressions travel only through this transport, never through argv.
+	VaultPageBackend VaultPageBackend
+	VaultPageForTask func(taskID string) VaultPageBackend
+	// VaultAdmit and VaultCheck fence operations sharing the Bot Desktop.
+	VaultAdmit func() error
+	VaultCheck func() error
+	// VaultDesktop is the optional lease fence used by local browser vault
+	// operations. Production resolves the profile's Bot Desktop on disk.
+	VaultDesktop vaultDesktopFence
+	// VaultDisableDesktopFence keeps plugin and in-app preview pages outside
+	// the Bot Desktop browser fence. VaultCheck still applies to them.
+	VaultDisableDesktopFence bool
+	VaultUnlockOwner         string
+	// Assembly preserves the complete pre-deferral scope for bridge calls.
+	Assembly *Assembly
 	// ProjectWorkspace belongs to this turn. A scoped empty workspace has
 	// no active project, even when the profile has a global selection.
 	ProjectWorkspace *string
@@ -79,6 +134,12 @@ type MCPCaller interface {
 	CallMCP(name string, args map[string]any) (result string, handled bool)
 }
 
+// MCPMultimodalCaller is the optional image-preserving MCP dispatch path.
+// Callers that only implement MCPCaller keep the existing text behavior.
+type MCPMultimodalCaller interface {
+	CallMCPMultimodal(name string, args map[string]any) (result string, handled bool, multimodal bool)
+}
+
 // NotImplementedResult is the tool-result body for a known but unported tool.
 func NotImplementedResult(name string) string {
 	return fmt.Sprintf("Error: tool %q is not implemented yet in hermes-agent-go.", name)
@@ -102,6 +163,12 @@ func sortedCopy(in []string) []string {
 	out := append([]string(nil), in...)
 	sort.Strings(out)
 	return out
+}
+
+// inScope covers both tools listed directly to the model and tools kept in
+// the progressive-disclosure catalog for invocation through tool_call.
+func inScope(env Env, name string) bool {
+	return nameIn(name, env.ValidNames) || env.Assembly != nil && nameIn(name, env.Assembly.Deferred)
 }
 
 func foldToolName(name string) string {
@@ -217,12 +284,12 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return perr
 	}
 	checkpointBefore(name, args, env)
-	if strings.HasPrefix(name, "kanban_") && nameIn(name, env.ValidNames) {
+	if strings.HasPrefix(name, "kanban_") && inScope(env, name) {
 		return kanbanTool(name, args, env)
 	}
 	switch name {
 	case "desktop_project":
-		if !nameIn(name, env.ValidNames) {
+		if !inScope(env, name) {
 			return InvalidNameResult(name, env.ValidNames)
 		}
 		return DesktopProject(args, env)
@@ -264,6 +331,24 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return ExecuteCode(args, env)
 	case "browser_exec":
 		return BrowserExec(args, env)
+	case "browser_cdp":
+		return BrowserCDP(args, env)
+	case "browser_dialog":
+		return BrowserDialog(args, env)
+	case "browser_vault":
+		return BrowserVault(args, env)
+	case "computer_use":
+		return ComputerUse(args, env)
+	case "discord":
+		return Discord(args, env)
+	case "discord_admin":
+		return DiscordAdmin(args, env)
+	case "manage_connections":
+		return ManageConnections(args, env)
+	case "manage_catalog":
+		return ManageCatalog(args, env)
+	case "setup_beat":
+		return SetupBeat(args, env)
 	case "vision_analyze":
 		return VisionAnalyze(args, env)
 	case "session_search":
@@ -278,6 +363,18 @@ func Dispatch(name, rawArgs string, env Env) string {
 		return VideoGenerate(args, env)
 	case "set_theme":
 		return SetTheme(args, env)
+	case "desktop_preview":
+		return DesktopPreview(args, env)
+	case "drive_preview":
+		return DrivePreview(args, env)
+	case "annotate_preview":
+		return AnnotatePreview(args, env)
+	case "gui_tour":
+		return GUITour(args, env)
+	case "show_tip":
+		return ShowTip(args, env)
+	case "react_to_message":
+		return ReactToMessage(args, env)
 	case "cronjob_manage":
 		return CronjobManage(args, env)
 	case "delegate_task":

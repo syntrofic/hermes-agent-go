@@ -9,15 +9,15 @@ Counting rule: every checkbox line below is one unit (one CLI leaf, one partial 
 
 | Group | Open | Done | Total |
 |---|---:|---:|---:|
-| G0 | 17 | 60 | 77 |
+| G0 | 5 | 72 | 77 |
 | G1 | 31 | 203 | 234 |
 | G2 | 0 | 114 | 114 |
 | G3 | 1 | 82 | 83 |
 | G6 | 0 | 15 | 15 |
 | G4 | 278 | 147 | 425 |
-| G5 | 39 | 63 | 102 |
-| G7 | 213 | 158 | 371 |
-| **All** | **579** | **842** | **1421** |
+| G5 | 34 | 68 | 102 |
+| G7 | 202 | 169 | 371 |
+| **All** | **551** | **870** | **1421** |
 
 CLI leaves with a registered Go handler (incl. pre-D286 ones not listed here): **444**. CLI leaves that still exit 70: **1**.
 
@@ -45,27 +45,27 @@ An open item may be absent, partial, or awaiting verification. A check records a
 - [x] **Toolset resolution `_get_platform_tools` (needed by tools list/enable/disable, memory status)** — official: `hermes_cli/tools_config.py, tools/toolsets.py`; Go: done (D294, `internal/toolsets`; tables dumped by scripts/dump_toolsets.py; bundled a2a plugin toolset only, xAI OAuth probe not ported); verify: `tests/hermes_cli/test_tools_config*.py`
 - [x] **Non-loopback serve bind** — official: `hermes_cli/serve*.py`; Go: done (D-01-017, `ShouldRequireAuth` + Listen refuses non-loopback without auth providers; default host 127.0.0.1; tests bind loopback only); verify: `tests/hermes_cli/test_serve*.py`
 
-### Official registry tools (16 left of 60)
+### Official registry tools (4 left of 60)
 Official: `tools/*.py`. Verify: `tests/tools/`.
 
-- [ ] tool `annotate_preview`
-- [ ] tool `browser_cdp`
+- [x] tool `annotate_preview` — TestAnnotatePreviewWireActions, TestDesktopToolDispatchThroughRealBridge
+- [x] tool `browser_cdp` — TestBrowserCDPPrivateGuardTargets, TestBrowserCDPSuccessRedactionAndBinary, TestBrowserCDPProtocolErrorAndTimeout, TestBrowserCDPRejectsUnsafeLiterals (mock CDP WebSocket)
 - [ ] tool `browser_dialog`
-- [ ] tool `browser_exec`
-- [ ] tool `browser_vault`
+- [x] tool `browser_exec` — TestBrowserExecOfficialErrorsAndPolicy, TestBrowserExecHookAfterPolicy, TestHarnessCurrentTargetUnixSocket, TestHarnessCurrentTargetWindowsPort, TestBrowserManageProfileScopedLiveEndpoint, TestBrowserSlashNormalizesAndUsesGateway (live endpoint wiring, policy and harness IPC)
+- [x] tool `browser_vault` — TestBrowserVaultPreviewFillPinsTargetAndRedacts, TestBrowserVaultWrongOriginNeverResolvesSecret, TestBrowserVaultHumanTakeoverStopsSecretWrite, TestVaultFillDrivenTargetIsolatesSameOriginTabs, TestVaultPreviewFillResultProjection
 - [x] tool `clarify`
 - [x] tool `close_terminal`
-- [ ] tool `computer_use`
+- [x] tool `computer_use` — TestComputerUseMatchOfficial, TestComputerUseToolReturnsNativeScreenshotEnvelope, TestRealStdioDriverLifecycleAndMutationDoesNotReplay, TestToolApprovalScopesAndUnsafeBlocks, TestDesktopComputerApprovalContractAndChoices, TestComputerApprovalUsesInteractiveEditor (offline driver and CLI fixtures)
 - [x] tool `cronjob_manage` — TestCronjobManageEditRunAndCancel, TestCronjobManageCreateListRemove
 - [x] tool `delegate_task`
-- [ ] tool `desktop_preview`
+- [x] tool `desktop_preview` — TestDesktopPreviewActionsAndValidation, TestAuthorityDesktopToolCallReachesRenderer
 - [x] tool `desktop_project` — TestDesktopProjectMatchOfficial (19 steps, session-scoped workspace callback)
-- [ ] tool `discord`
-- [ ] tool `discord_admin`
-- [ ] tool `drive_preview`
+- [x] tool `discord` — TestDiscordActionsMatchUpstreamRequestsAndResults, TestDiscordValidationAndDispatch, TestDiscordDynamicSchema, TestDiscordAllowlistAndRuntimeEnforcement, TestDiscordCapabilityDetectionAndFiltering (mock Discord HTTP)
+- [x] tool `discord_admin` — TestDiscordActionsMatchUpstreamRequestsAndResults, TestDiscordValidationAndDispatch, TestDiscordDynamicSchema, TestDiscordAllowlistAndRuntimeEnforcement, TestDiscordCapabilityDetectionAndFiltering (mock Discord HTTP)
+- [x] tool `drive_preview` — TestDrivePreviewOfficialValidationAndPayload, TestDesktopToolDispatchThroughRealBridge
 - [x] tool `execute_code`
 - [x] tool `focus_pane`
-- [ ] tool `gui_tour`
+- [x] tool `gui_tour` — TestGUITourOfficialValidationAndPayload, TestOneshotDesktopToolSelectionAndBridge
 - [x] tool `image_generate`
 - [x] tool `kanban_attach` — TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
 - [x] tool `kanban_attach_url` — TestKanbanToolsMatchOfficial (v0.23.6), TestBoardOwnershipAndIsolation
@@ -87,7 +87,7 @@ Official: `tools/*.py`. Verify: `tests/tools/`.
 - [x] tool `memory`
 - [x] tool `patch`
 - [x] tool `process_manage` — TestProcessPipeStdinAndWait, TestProcessHandoffOwnership, TestProcessCheckpointRecovery, TestProcessOutputConcurrentReads
-- [ ] tool `react_to_message`
+- [x] tool `react_to_message` — TestReactToMessageRequiresDesktopSessionAndPersists, TestDesktopReactionNotesReachOnlyOneTurn
 - [x] tool `read_file`
 - [x] tool `read_terminal`
 - [x] tool `read_window_below`
@@ -95,7 +95,7 @@ Official: `tools/*.py`. Verify: `tests/tools/`.
 - [x] tool `session_search`
 - [x] tool `set_theme`
 - [ ] tool `setup_beat`
-- [ ] tool `show_tip`
+- [x] tool `show_tip` — TestShowTipPayloadAndFailures, TestOneshotDesktopToolSelectionAndBridge
 - [x] tool `skill_manage` — TestSkillManageIdentifierAndPathGuards, TestSkillManageCreateFrontmatterAndCRUD
 - [x] tool `skill_view` — TestPluginSkillsOfficial, TestPluginSkillsBoundaries
 - [x] tool `skills_list`
@@ -1278,9 +1278,9 @@ These entries have separate contracts in the upstream OpenRPC specification. A l
 
 ### Full TUI (1 left of 1)
 
-- [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). Classic chat now has a multi-turn Go REPL and PTY tests. The original Ink client builds separately. Owner RPCs and interactive flows remain under test.
+- [ ] Full TUI (official `ui-tui/` Ink app ≈93k lines plus `cli.py` prompt_toolkit REPL). The pinned official Ink client builds and the Go gateway launch path exists. Classic chat has a Go runtime. Screen-for-screen PTY parity and remaining owner RPCs are still unproven.
 
-### Slash commands (28 left of 90)
+### Slash commands (23 left of 90)
 Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_cli/test_slash*.py`, `tests/hermes_cli/test_cli*.py`. Go: `internal/slash/dispatch.go`.
 
 - [ ] slash `/start` — gateway only
@@ -1297,7 +1297,7 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [x] slash `/title` — CLI behavior in `internal/slash`; see partials below
 - [ ] slash `/handoff`
 - [x] slash `/branch` — TestBranchConversation, TestChatBranchAndRewind (named and automatic titles, copied tools and provider sidecars, independent child history)
-- [ ] slash `/worktree`
+- [x] slash `/worktree` — TestSlashRuntimeWorktreeCreateAndSwitch (new and switch; list/prune and exit cleanup remain pending)
 - [x] slash `/compress` — CLI behavior in `internal/slash`; see partials below
 - [x] slash `/rollback` — TestSlashRollbackListsDiffsAndRestores, TestSlashRollbackDisabledMessage (list, diff, single-file restore and opt-in)
 - [x] slash `/backup` — CLI behavior in `internal/slash`; see partials below
@@ -1338,7 +1338,7 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [x] slash `/reasoning` — CLI behavior in `internal/slash`; see partials below
 - [x] slash `/fast` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
 - [x] slash `/skin` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
-- [x] slash `/voice` — CLI behavior in `internal/slash`; see partials below
+- [x] slash `/voice` — TestSlashRuntimeVoiceStateAndRequirements (state and prerequisites; REPL recording and playback remain pending)
 - [x] slash `/wake` — D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
 - [x] slash `/busy` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
 - [x] slash `/autoprune` — D-09-003: testdata/golden/oracle/slash_batch1.json (TestOracleSlashBatch1)
@@ -1355,7 +1355,7 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/blueprint`
 - [x] slash `/curator` — TestCuratorSlashRoutes (native CLI registry, isolated profile)
 - [x] slash `/kanban` — D-09-009: testdata/golden/oracle/slash_batch3.json (TestOracleSlashBatch3; bare help + boards list/create/switch/show/rm + task list; other verbs still missing Go backends)
-- [ ] slash `/reload`
+- [x] slash `/reload` — TestSlashRuntimePluginsAndReload (bare .env reload; MCP and skills branches remain pending)
 - [ ] slash `/browser`
 - [x] slash `/plugins` — CLI behavior in `internal/slash`; see partials below
 - [x] slash `/help` — CLI behavior in `internal/slash`; see partials below
@@ -1363,12 +1363,12 @@ Official: `hermes_cli/commands.py`, `cli_commands_*.py`. Verify: `tests/hermes_c
 - [ ] slash `/restart` — gateway only
 - [x] slash `/usage` — CLI behavior in `internal/slash`; see partials below
 - [ ] slash `/login`
-- [ ] slash `/billing`
+- [x] slash `/billing` — TestSlashRuntimeBillingAndPlatformsReadOnly (current Nous login state only)
 - [x] slash `/insights` — CLI behavior in `internal/slash`; see partials below
-- [ ] slash `/platforms`
+- [x] slash `/platforms` — TestSlashRuntimeBillingAndPlatformsReadOnly (list and mutation refusal only)
 - [x] slash `/copy` — CLI behavior in `internal/slash`; see partials below
 - [ ] slash `/paste`
-- [ ] slash `/image`
+- [x] slash `/image` — TestSlashAttachmentsPreserveMIMEAndConsumeOnce, TestSlashImagePNGAndJPEGFixtures (MIME-preserving one-shot image queue)
 - [ ] slash `/update`
 - [x] slash `/version` — CLI behavior in `internal/slash`; see partials below
 - [x] slash `/debug` — CLI behavior in `internal/slash`; see partials below
@@ -1392,8 +1392,8 @@ Go: the slash handler is registered and typography matches; the named branch sti
 
 ### Other G5 surfaces (1 left of 2)
 
-- [x] Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`. — D-09-005: /skin slash + set_theme desktop-only tool_error (TestOracleSlashBatch2, TestSetThemeDesktopOnly); desktop renderer callback still absent
-- [ ] Browser tools with a live backend (`browser_exec` is mock-only; `browser_cdp`, `browser_dialog`, `browser_vault` missing). Official: `tools/browser_*.py`, `browser/`.
+- [x] Theme switching at runtime (`set_theme` tool, `/skin`; `hermes skin` is done, D293). Official: `hermes_cli/skin*.py`. — TestOracleSlashBatch2, TestSetThemeValidationAndRendererResult, TestAuthorityDesktopToolCallReachesRenderer (/skin plus desktop theme.apply/theme.pick; full-TUI screen parity remains open)
+- [ ] Browser tools with a live backend (live CDP and profile-scoped browser.manage are implemented; browser_dialog still lacks direct behavior coverage). Official: `tools/browser_*.py`, `browser/`.
 
 ## G7 — Dashboard HTTP and WebSocket routes
 
@@ -1828,20 +1828,20 @@ Go: the slash handler is registered and typography matches; the named branch sti
 - [ ] http `PUT /api/curator/paused`
 - [x] http `PUT /api/learning/node` — TestLearningEndpoints (named profile, stale ID)
 
-### `web_routers/tools.py` (12 left of 12)
+### `web_routers/tools.py` (1 left of 12)
 
-- [ ] http `GET /api/tools/computer-use/status`
-- [ ] http `GET /api/tools/terminal/backends`
-- [ ] http `GET /api/tools/toolsets`
-- [ ] http `GET /api/tools/toolsets/{name}/config`
-- [ ] http `GET /api/tools/toolsets/{name}/models`
+- [x] http `GET /api/tools/computer-use/status` — TestDashboardToolsMatchOfficial, TestDashboardComputerUseRejectsUnsupportedBackend (pinned fixture; unsupported backends fail closed)
+- [x] http `GET /api/tools/terminal/backends` — TestDashboardToolsMatchOfficial, TestDashboardToolsTerminalReadiness (five backends and Docker readiness)
+- [x] http `GET /api/tools/toolsets` — TestDashboardToolsMatchOfficial (pinned v0.23.6 response)
+- [x] http `GET /api/tools/toolsets/{name}/config` — TestDashboardToolsMatchOfficial, TestDashboardToolsNousReadinessUsesProfileAccount (profile-scoped provider panels)
+- [x] http `GET /api/tools/toolsets/{name}/models` — TestDashboardToolsMatchOfficial (pinned provider model catalogs)
 - [ ] http `POST /api/tools/computer-use/permissions/grant`
-- [ ] http `POST /api/tools/toolsets/{name}/post-setup`
-- [ ] http `PUT /api/tools/terminal/backend`
-- [ ] http `PUT /api/tools/toolsets/{name}`
-- [ ] http `PUT /api/tools/toolsets/{name}/env`
-- [ ] http `PUT /api/tools/toolsets/{name}/model`
-- [ ] http `PUT /api/tools/toolsets/{name}/provider`
+- [x] http `POST /api/tools/toolsets/{name}/post-setup` — TestDashboardToolsMatchOfficial, TestDashboardToolsActionsAndProfileScope (unknown-key rejection and profile-scoped spawn)
+- [x] http `PUT /api/tools/terminal/backend` — TestDashboardToolsMatchOfficial (persisted backend selection)
+- [x] http `PUT /api/tools/toolsets/{name}` — TestDashboardToolsMatchOfficial, TestDashboardToolsActionsAndProfileScope (toggle and profile scope)
+- [x] http `PUT /api/tools/toolsets/{name}/env` — TestDashboardToolsMatchOfficial, TestDashboardToolsActionsAndProfileScope (atomic multi-key profile credential write)
+- [x] http `PUT /api/tools/toolsets/{name}/model` — TestDashboardToolsMatchOfficial (persisted model selection)
+- [x] http `PUT /api/tools/toolsets/{name}/provider` — TestDashboardToolsMatchOfficial (persisted provider selection)
 
 ### `web_routers/transfer.py` (3 left of 3)
 

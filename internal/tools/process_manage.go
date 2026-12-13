@@ -402,8 +402,14 @@ func (p *bgProc) stdin(action, data string, env Env) map[string]any {
 		}
 		for _, part := range strings.Split(strings.ReplaceAll(line, "\r", "\n"), "\n") {
 			v := detectCommand(part)
-			if v.Hardline || (v.Dangerous && !env.YoloEnabled()) {
+			if v.Hardline {
 				return map[string]any{"status": "blocked", "error": "Command denied: " + v.Desc + "."}
+			}
+			if v.Dangerous && !approvalBypassed(env) && !approvedForSession(env, v.Desc) {
+				choice, answered := requestApproval(env, v.Desc, "Command flagged as dangerous ("+v.Desc+")", part)
+				if !approvalGranted(choice, answered) {
+					return map[string]any{"status": "blocked", "error": "Command denied: " + v.Desc + "."}
+				}
 			}
 		}
 		_, err = io.WriteString(pr.Stdin, data)

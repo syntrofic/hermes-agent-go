@@ -49,4 +49,10 @@ func TestImageMessages(t *testing.T) {
 	if raw, err := json.Marshal(messages[0]); err != nil || string(raw) != `{"role":"assistant","content":"compare"}` {
 		t.Fatalf("unexpected assistant media: %s, %v", raw, err)
 	}
+	messages[0].Role = "tool"
+	messages[0].ToolCallID = "call_1"
+	raw, err := json.Marshal(messages[0])
+	if err != nil || !json.Valid(raw) {
+		t.Fatalf("tool media: %s, %v", raw, err)
+	}
 }

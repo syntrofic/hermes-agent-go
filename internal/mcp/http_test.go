@@ -49,6 +49,20 @@ func scriptedStreamable(t *testing.T) *httpxtest.Server {
 		case "tools/call":
 			args, _ := req.Params["arguments"].(map[string]any)
 			text, _ := args["text"].(string)
+			if text == "raw" {
+				json.NewEncoder(w).Encode(map[string]any{
+					"jsonrpc": "2.0", "id": req.ID,
+					"result": map[string]any{
+						"content": []map[string]any{
+							{"type": "text", "text": "capture"},
+							{"type": "image", "data": "QQ==", "mimeType": "image/png"},
+						},
+						"structuredContent": map[string]any{"mode": "som"},
+						"isError":           true,
+					},
+				})
+				return
+			}
 			json.NewEncoder(w).Encode(map[string]any{
 				"jsonrpc": "2.0", "id": req.ID,
 				"result": map[string]any{"content": []map[string]any{{"type": "text", "text": "http:" + text}}},
@@ -59,6 +73,30 @@ func scriptedStreamable(t *testing.T) *httpxtest.Server {
 		}
 	}))
 	return s
+}
+
+func TestConnectHTTPCallToolRaw(t *testing.T) {
+	s := scriptedStreamable(t)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	sess, err := ConnectHTTP(ctx, Server{Name: "capture", HasURL: true, URL: s.URL + "/mcp"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sess.Close()
+	got, err := sess.CallToolRaw(ctx, "echo", map[string]any{"text": "raw"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Content) != 2 || got.Content[1].Type != "image" || got.Content[1].Data != "QQ==" || got.Content[1].MIME != "image/png" {
+		t.Fatalf("content %#v", got.Content)
+	}
+	if got.StructuredContent["mode"] != "som" || !got.IsError {
+		t.Fatalf("result %#v", got)
+	}
+	if _, err := sess.CallTool(ctx, "echo", map[string]any{"text": "raw"}); err == nil || err.Error() != "capture" {
+		t.Fatalf("rendered error %v", err)
+	}
 }
 
 func TestConnectHTTPStreamableEcho(t *testing.T) {

@@ -240,6 +240,13 @@ func TestConnectStdioEchoFixture(t *testing.T) {
 	if err != nil || !strings.Contains(got, "stdio-fixture") {
 		t.Fatalf("call: %v %s", err, got)
 	}
+	raw, err := sess.CallToolRaw(ctx, "capture", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(raw.Content) != 2 || raw.Content[1].Data != "QQ==" || raw.Content[1].MIME != "image/png" || raw.StructuredContent["mode"] != "som" || !raw.IsError {
+		t.Fatalf("raw: %#v", raw)
+	}
 }
 
 func TestConnectFailClosed(t *testing.T) {

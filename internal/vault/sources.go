@@ -4,8 +4,10 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
+	"github.com/syntrofic/hermes-agent-go/internal/dotenv"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
@@ -30,15 +32,20 @@ type SourceRow struct {
 
 // Sources is vault.sources result rows (local + external managers).
 func Sources() []SourceRow {
+	return SourcesFor("")
+}
+
+// SourcesFor reads one profile's manager configuration and unlock state.
+func SourcesFor(profile string) []SourceRow {
 	rows := []SourceRow{{
 		Name: "local", DisplayName: "Hermes vault",
 		Enabled: true, NeedsUnlock: false, Unlocked: true, Installed: true,
 	}}
-	cfg := vaultCfgSection()
+	cfg := vaultCfgSectionFor(profile)
 	for _, m := range externalManagers {
 		installed := IsInstalled(m.Name, cfg)
 		enabled := installed && !optedOut(cfg, m.Name)
-		unlocked := enabled && IsUnlocked(m.Name)
+		unlocked := enabled && NewLoginBackend(profile, m.Name).IsUnlocked()
 		rows = append(rows, SourceRow{
 			Name: m.Name, DisplayName: m.Display,
 			Enabled: enabled, NeedsUnlock: true, Unlocked: unlocked, Installed: installed,
@@ -87,8 +94,53 @@ func optedOut(cfg map[string]any, name string) bool {
 
 // IsEnabled is official is_enabled.
 func IsEnabled(name string) bool {
-	cfg := vaultCfgSection()
+	return IsProfileEnabled("", name)
+}
+
+// IsProfileEnabled is is_enabled under one profile's own config.
+func IsProfileEnabled(profile, name string) bool {
+	cfg := vaultCfgSectionFor(profile)
 	return IsInstalled(name, cfg) && !optedOut(cfg, name)
+}
+
+func IsProfileInstalled(profile, name string) bool {
+	return IsInstalled(name, vaultCfgSectionFor(profile))
+}
+
+func vaultCfgSectionFor(profile string) map[string]any {
+	if profile == "" {
+		user, err := config.LoadUser(home.ConfigPath())
+		if err != nil || user == nil {
+			return map[string]any{}
+		}
+		return pyValStringMap(user.M["vault"])
+	}
+	path := filepath.Join(ProfileHome(profile), "config.yaml")
+	user, err := config.LoadUser(path)
+	if err != nil || user == nil {
+		return map[string]any{}
+	}
+	return pyValStringMap(user.M["vault"])
+}
+
+func pyValStringMap(value any) map[string]any {
+	m, ok := value.(*pyval.Map)
+	if !ok || m == nil {
+		return map[string]any{}
+	}
+	out := map[string]any{}
+	for key, value := range m.M {
+		if nested, ok := value.(*pyval.Map); ok && nested != nil {
+			inner := map[string]any{}
+			for nestedKey, nestedValue := range nested.M {
+				inner[nestedKey] = nestedValue
+			}
+			out[key] = inner
+		} else {
+			out[key] = value
+		}
+	}
+	return out
 }
 
 func vaultCfgSection() map[string]any {
@@ -96,36 +148,89 @@ func vaultCfgSection() map[string]any {
 	if err != nil || user == nil {
 		return map[string]any{}
 	}
-	v, ok := user.M["vault"]
-	if !ok {
-		return map[string]any{}
-	}
-	m, ok := v.(*pyval.Map)
-	if !ok || m == nil {
-		return map[string]any{}
-	}
-	out := map[string]any{}
-	for k, val := range m.M {
-		if nested, ok := val.(*pyval.Map); ok && nested != nil {
-			inner := map[string]any{}
-			for ik, iv := range nested.M {
-				inner[ik] = iv
-			}
-			out[k] = inner
-		} else {
-			out[k] = val
-		}
-	}
-	return out
+	return pyValStringMap(user.M["vault"])
 }
 
-// SetSourceEnabled writes vault.<name>.enabled (official vault.source.set).
-func SetSourceEnabled(name string, enabled bool) error {
-	path := home.ConfigPath()
+// ProfileHome is the canonical profile directory used by vault state.
+func ProfileHome(profile string) string {
+	if profile == "" {
+		return DirParent()
+	}
+	if abs, err := filepath.Abs(profile); err == nil {
+		profile = abs
+	}
+	return filepath.Clean(profile)
+}
+
+func DirParent() string {
+	return filepath.Dir(Dir())
+}
+
+func SetSourceEnabledFor(profile, name string, enabled bool) error {
+	path := filepath.Join(ProfileHome(profile), "config.yaml")
 	if enabled {
 		return config.WriteConfigKeys(path, config.KV{Key: "vault." + name + ".enabled", Delete: true})
 	}
 	return config.WriteConfigKeys(path, config.KV{Key: "vault." + name + ".enabled", Value: false})
+}
+
+func SetSourceEnabled(name string, enabled bool) error {
+	return SetSourceEnabledFor("", name, enabled)
+}
+
+func managerSection(profile, name string) map[string]any {
+	section, _ := vaultCfgSectionFor(profile)[name].(map[string]any)
+	if section == nil {
+		return map[string]any{}
+	}
+	return section
+}
+
+func managerString(profile, name, key string) string {
+	value, _ := managerSection(profile, name)[key].(string)
+	return strings.TrimSpace(value)
+}
+
+func managerBinary(profile, name string) string {
+	path := managerString(profile, name, "binary_path")
+	if path != "" {
+		return path
+	}
+	if name == "onepassword" {
+		path, _ = exec.LookPath("op")
+		return path
+	}
+	path, _ = exec.LookPath("bw")
+	return path
+}
+
+// ProfileSecret resolves a credential from the selected profile's .env and
+// then the launch environment. It never reads the active process .env first.
+func ProfileSecret(profile, name string) string {
+	path := filepath.Join(ProfileHome(profile), ".env")
+	raw, err := os.ReadFile(path)
+	if err == nil {
+		if value := strings.TrimSpace(dotenv.Parse(dotenv.DecodeBytes(raw))[name]); value != "" {
+			return value
+		}
+	}
+	return strings.TrimSpace(os.Getenv(name))
+}
+
+func SourcesForTest(profile string) []SourceRow {
+	return SourcesFor(profile)
+}
+
+func LockFor(profile, name string) {
+	LockProfile(profile, name)
+}
+
+func ReleaseSessionFor(profile, sessionID string) {
+	ReleaseProfileSession(profile, sessionID)
+}
+
+func LockAll() {
+	LockEveryProfile()
 }
 
 // Dir is <HERMES_HOME>/vault.

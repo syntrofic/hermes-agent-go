@@ -2,11 +2,8 @@
 package nous
 
 import (
-	"os"
-	"os/exec"
 	"strings"
 
-	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/toolsets"
 )
@@ -100,9 +97,9 @@ func norm(v any, def string) string {
 	return s
 }
 
-func anyEnv(names ...string) bool {
+func envAny(env map[string]string, names ...string) bool {
 	for _, n := range names {
-		if v, ok := config.GetEnvValue(n); ok && strings.TrimSpace(v) != "" {
+		if strings.TrimSpace(env[n]) != "" {
 			return true
 		}
 	}
@@ -110,12 +107,12 @@ func anyEnv(names ...string) bool {
 }
 
 func usesGateway(sec *pyval.Map) bool {
-	v, _ := sec.Get("use_gateway")
-	switch x := v.(type) {
-	case bool:
-		return x
-	case string:
-		return strings.EqualFold(strings.TrimSpace(x), "1") || strings.EqualFold(x, "true") || strings.EqualFold(x, "yes") || strings.EqualFold(x, "on")
+	if value, ok := sec.M["use_gateway"].(bool); ok {
+		return value
+	}
+	switch strings.ToLower(strings.TrimSpace(pyval.Str(sec.M["use_gateway"]))) {
+	case "1", "true", "yes", "on":
+		return true
 	}
 	return false
 }
@@ -176,41 +173,6 @@ func toolsetEnabled(cfg *pyval.Map, toolsetKey string) bool {
 	return false
 }
 
-func hasBrowserHarness() bool {
-	// browser_use_cli._find_cli: browser_harness importable on the current interpreter.
-	for _, py := range []string{os.Getenv("HERMES_PYTHON"), "python3"} {
-		if py == "" {
-			continue
-		}
-		cmd := exec.Command(py, "-c", "import browser_harness")
-		if cmd.Run() == nil {
-			return true
-		}
-	}
-	return false
-}
-
-func localSTTAvailable() bool {
-	if v, ok := config.GetEnvValue("HERMES_LOCAL_STT_COMMAND"); ok && strings.TrimSpace(v) != "" {
-		return true
-	}
-	cmd := exec.Command("python3", "-c", "from speech.transcription.transcriber import _HAS_FASTER_WHISPER; import sys; sys.exit(0 if _HAS_FASTER_WHISPER else 1)")
-	return cmd.Run() == nil
-}
-
-func openaiAudioKey() bool {
-	for _, k := range []string{"VOICE_TOOLS_OPENAI_KEY", "OPENAI_API_KEY"} {
-		if v, ok := config.GetEnvValue(k); ok && strings.TrimSpace(v) != "" {
-			return true
-		}
-	}
-	return false
-}
-
-func falConfigured() bool {
-	return anyEnv("FAL_KEY", "FAL_API_KEY")
-}
-
 func state(key string, f Feature) Feature {
 	for _, e := range featureTable {
 		if e.key == key {
@@ -226,18 +188,28 @@ func state(key string, f Feature) Feature {
 	return f
 }
 
+// SubscriptionOptions isolates feature detection to one profile's account and
+// environment. A nil account represents logged-out or unknown entitlement.
+type SubscriptionOptions struct {
+	Account *AccountInfo
+	Env     map[string]string
+}
+
 // GetSubscriptionFeatures is get_nous_subscription_features.
-// AccountInfo is supplied by the caller (nil = logged out / fetch failed).
-func GetSubscriptionFeatures(cfg *pyval.Map, nousAuthPresent bool) Features {
+func GetSubscriptionFeatures(cfg *pyval.Map, opt SubscriptionOptions) Features {
 	if cfg == nil {
 		cfg = pyval.NewMap()
 	}
+	account := opt.Account
+	env := opt.Env
+	if env == nil {
+		env = map[string]string{}
+	}
+	authPresent := account != nil && account.LoggedIn
 	mv := section(cfg, "model")
 	pv, _ := mv.Get("provider")
 	providerIsNous := norm(pv, "") == "nous"
-	managedTools := nousAuthPresent // && account.tool_gateway_entitled — caller gates auth
-	// Without a usable Nous token, is_managed_tool_gateway_ready is false for every vendor.
-	gatewayReady := func(string) bool { return false }
+	managedTools := account.Entitled()
 
 	enabled := map[string]bool{
 		"web": toolsetEnabled(cfg, "web"), "image_gen": toolsetEnabled(cfg, "image_gen"),
@@ -254,34 +226,29 @@ func GetSubscriptionFeatures(cfg *pyval.Map, nousAuthPresent bool) Features {
 		sel := selectedProvider(section(cfg, e.spec.section), e.spec.field)
 		selected[e.key] = sel
 		useGW[e.key] = sel == "nous"
-		managed[e.key] = managedTools && gatewayReady(e.spec.gateway) && accountEntitled(nousAuthPresent) &&
+		managed[e.key] = managedTools && account.EntitledFor(e.spec.coverage) &&
 			(sel == "" || useGW[e.key])
 	}
-	directFirecrawl := anyEnv("FIRECRAWL_API_KEY", "FIRECRAWL_API_URL") && !useGW["web"]
-	falOK := falConfigured()
+	directFirecrawl := envAny(env, "FIRECRAWL_API_KEY", "FIRECRAWL_API_URL") && !useGW["web"]
+	falOK := envAny(env, "FAL_KEY", "FAL_API_KEY")
 
 	out := Features{
-		Subscribed: providerIsNous || nousAuthPresent, NousAuthPresent: nousAuthPresent, ProviderIsNous: providerIsNous,
+		Subscribed: providerIsNous || authPresent, NousAuthPresent: authPresent, ProviderIsNous: providerIsNous,
 	}
 	out.Items = append(out.Items,
-		webFeature(section(cfg, "web"), enabled["web"], managed["web"], useGW["web"], directFirecrawl),
+		webFeature(section(cfg, "web"), enabled["web"], managed["web"], useGW["web"], directFirecrawl, env),
 		falFeature("image_gen", enabled["image_gen"], falOK && !useGW["image_gen"], managed["image_gen"], selected["image_gen"]),
 		falFeature("video_gen", enabled["video_gen"], falOK && !useGW["video_gen"], managed["video_gen"], selected["video_gen"]),
 	)
-	tts, stt := audioFeatures(section(cfg, "tts"), section(cfg, "stt"), enabled["tts"], managed, selected, useGW)
+	tts, stt := audioFeatures(section(cfg, "tts"), section(cfg, "stt"), enabled["tts"], managed, selected, useGW, env)
 	out.Items = append(out.Items, tts, stt,
-		browserFeature(section(cfg, "browser"), enabled["browser"], managed["browser"], useGW["browser"], directFirecrawl),
-		modalFeature(section(cfg, "terminal"), enabled["terminal"], managed["modal"], managedTools && nousAuthPresent),
+		browserFeature(section(cfg, "browser"), enabled["browser"], managed["browser"], useGW["browser"], directFirecrawl, env),
+		modalFeature(section(cfg, "terminal"), enabled["terminal"], managed["modal"], managedTools, env),
 	)
 	return out
 }
 
-func accountEntitled(nousAuthPresent bool) bool {
-	// Without account_info.tool_gateway_entitled we cannot claim entitlement.
-	return false
-}
-
-func webFeature(web *pyval.Map, toolEnabled, managed, webGW, directFirecrawl bool) Feature {
+func webFeature(web *pyval.Map, toolEnabled, managed, webGW, directFirecrawl bool, env map[string]string) Feature {
 	backend := norm(mustGet(web, "backend"), "")
 	search := norm(mustGet(web, "search_backend"), "")
 	extract := norm(mustGet(web, "extract_backend"), "")
@@ -289,10 +256,10 @@ func webFeature(web *pyval.Map, toolEnabled, managed, webGW, directFirecrawl boo
 		backend = "firecrawl"
 	}
 	direct := map[string]bool{
-		"exa": anyEnv("EXA_API_KEY") && !webGW, "firecrawl": directFirecrawl,
-		"parallel":   anyEnv("PARALLEL_API_KEY") && !webGW,
-		"tavily":     (anyEnv("TAVILY_API_KEY") || backend == "tavily" || search == "tavily" || extract == "tavily") && !webGW,
-		"perplexity": anyEnv("PERPLEXITY_API_KEY") && !webGW, "searxng": anyEnv("SEARXNG_URL"),
+		"exa": envAny(env, "EXA_API_KEY") && !webGW, "firecrawl": directFirecrawl,
+		"parallel":   envAny(env, "PARALLEL_API_KEY") && !webGW,
+		"tavily":     (envAny(env, "TAVILY_API_KEY") || backend == "tavily" || search == "tavily" || extract == "tavily") && !webGW,
+		"perplexity": envAny(env, "PERPLEXITY_API_KEY") && !webGW, "searxng": envAny(env, "SEARXNG_URL"),
 	}
 	webManaged := managed && ((backend == "firecrawl" && !directFirecrawl) || search == "nous" || extract == "nous")
 	active := webManaged || direct[backend] || direct[search] || ((extract == "tavily" || extract == "perplexity") && direct[extract])
@@ -348,15 +315,15 @@ func audioProvider(cfg *pyval.Map, def string, gw bool) string {
 	return p
 }
 
-func audioFeatures(ttsCfg, sttCfg *pyval.Map, ttsTool bool, managed map[string]bool, selected map[string]string, useGW map[string]bool) (Feature, Feature) {
+func audioFeatures(ttsCfg, sttCfg *pyval.Map, ttsTool bool, managed map[string]bool, selected map[string]string, useGW map[string]bool, env map[string]string) (Feature, Feature) {
 	ttsGW, sttGW := useGW["tts"], useGW["stt"]
 	ttsCur := audioProvider(ttsCfg, "edge", ttsGW)
 	sttCur := audioProvider(sttCfg, "local", sttGW)
-	audioKey := openaiAudioKey()
+	audioKey := envAny(env, "VOICE_TOOLS_OPENAI_KEY", "OPENAI_API_KEY")
 	directOTTS, directOSTT := audioKey && !ttsGW, audioKey && !sttGW
 	ttsAvail := map[string]bool{
 		"edge": true, "neutts": true, "openai": managed["tts"] || directOTTS,
-		"elevenlabs": anyEnv("ELEVENLABS_API_KEY") && !ttsGW, "mistral": anyEnv("MISTRAL_API_KEY"),
+		"elevenlabs": envAny(env, "ELEVENLABS_API_KEY") && !ttsGW, "mistral": envAny(env, "MISTRAL_API_KEY"),
 	}[ttsCur]
 	tts := state("tts", Feature{
 		Available: ttsAvail, Active: ttsTool && ttsAvail,
@@ -365,8 +332,8 @@ func audioFeatures(ttsCfg, sttCfg *pyval.Map, ttsTool bool, managed map[string]b
 		ExplicitConfigured: selected["tts"] != "" && selected["tts"] != "edge",
 	})
 	sttAvail := map[string]bool{
-		"local": localSTTAvailable() && !sttGW, "openai": managed["stt"] || directOSTT,
-		"groq": anyEnv("GROQ_API_KEY") && !sttGW, "mistral": anyEnv("MISTRAL_API_KEY") && !sttGW,
+		"local": envAny(env, "HERMES_LOCAL_STT_COMMAND") && !sttGW, "openai": managed["stt"] || directOSTT,
+		"groq": envAny(env, "GROQ_API_KEY") && !sttGW, "mistral": envAny(env, "MISTRAL_API_KEY") && !sttGW,
 	}[sttCur]
 	stt := state("stt", Feature{
 		Available: sttAvail, Active: sttAvail, ToolsetEnabled: true,
@@ -376,7 +343,7 @@ func audioFeatures(ttsCfg, sttCfg *pyval.Map, ttsTool bool, managed map[string]b
 	return tts, stt
 }
 
-func browserFeature(browser *pyval.Map, toolEnabled, managed, browserGW, directFirecrawl bool) Feature {
+func browserFeature(browser *pyval.Map, toolEnabled, managed, browserGW, directFirecrawl bool, env map[string]string) Feature {
 	_, explicit := browser.Get("cloud_provider")
 	provider := "local"
 	if explicit {
@@ -385,9 +352,9 @@ func browserFeature(browser *pyval.Map, toolEnabled, managed, browserGW, directF
 	if provider == "nous" || browserGW {
 		provider = "browser-use"
 	}
-	directBB := anyEnv("BROWSERBASE_API_KEY") && anyEnv("BROWSERBASE_PROJECT_ID") && !browserGW
-	directBU := anyEnv("BROWSER_USE_API_KEY") && !browserGW
-	localAvail := hasBrowserHarness()
+	directBB := envAny(env, "BROWSERBASE_API_KEY") && envAny(env, "BROWSERBASE_PROJECT_ID") && !browserGW
+	directBU := envAny(env, "BROWSER_USE_API_KEY") && !browserGW
+	localAvail := envAny(env, "HERMES_BROWSER_HARNESS")
 	localRunnable := localBrowserRunnable(browser)
 	buManaged := toolEnabled && localAvail && managed && !directBU
 	var current string
@@ -421,9 +388,6 @@ func browserFeature(browser *pyval.Map, toolEnabled, managed, browserGW, directF
 }
 
 func localBrowserRunnable(browser *pyval.Map) bool {
-	if !hasBrowserHarness() {
-		return false
-	}
 	eng := norm(mustGet(browser, "engine"), "auto")
 	if eng == "lightpanda" {
 		return true
@@ -434,10 +398,10 @@ func localBrowserRunnable(browser *pyval.Map) bool {
 	return false
 }
 
-func modalFeature(terminal *pyval.Map, toolEnabled, managed, managedToolsFlag bool) Feature {
+func modalFeature(terminal *pyval.Map, toolEnabled, managed, managedToolsFlag bool, env map[string]string) Feature {
 	backend := norm(mustGet(terminal, "backend"), "local")
 	mode := coerceModalMode(mustGet(terminal, "modal_mode"))
-	directModal := hasDirectModal()
+	directModal := envAny(env, "MODAL_TOKEN_ID") && envAny(env, "MODAL_TOKEN_SECRET")
 	selected := resolveModalSelected(mode, directModal, managed, managedToolsFlag)
 	isModal := backend == "modal"
 	var available, active, managedNow, directOverride bool
@@ -466,10 +430,6 @@ func coerceModalMode(v any) string {
 		return m
 	}
 	return "auto"
-}
-
-func hasDirectModal() bool {
-	return anyEnv("MODAL_TOKEN_ID") && anyEnv("MODAL_TOKEN_SECRET")
 }
 
 func resolveModalSelected(mode string, hasDirect, managedReady, managedEnabled bool) string {

@@ -31,6 +31,37 @@ var wallpaper []byte
 var geometryPattern = regexp.MustCompile(`^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$`)
 var displayPattern = regexp.MustCompile(`^:[2-8][0-9]$`)
 
+// PublishedEnv is the verified Bot Desktop environment. Callers use its
+// DISPLAY, Xauthority and XDG values for browser processes on this host.
+func (d Desktop) PublishedEnv() map[string]string {
+	pid, _ := d.process()
+	if pid == 0 {
+		return map[string]string{}
+	}
+	raw, err := d.read("env")
+	if err != nil || raw == "" {
+		return map[string]string{}
+	}
+	out := map[string]string{}
+	for _, line := range strings.Split(raw, "\n") {
+		key, value, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
+		key, value = strings.TrimSpace(key), strings.TrimSpace(value)
+		switch key {
+		case "DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME":
+			if value != "" {
+				out[key] = value
+			}
+		}
+	}
+	if _, display := out["DISPLAY"]; !display {
+		return map[string]string{}
+	}
+	return out
+}
+
 // Never signal an unverified numeric PID, a recycled PID, or a launcher belonging
 // to a different user/profile. Store the Linux process's start ticks and boot ID.
 func (d Desktop) identity(pid int) string {
@@ -213,6 +244,10 @@ func (d Desktop) Start(ctx context.Context) error {
 		"HERMES_BD_SOCKET": d.file("rfb.sock"), "HERMES_BD_XAUTH": d.file("Xauthority"),
 		"HERMES_BD_ENV_FILE": d.file("env"), "HERMES_BD_CONFIG_HOME": d.file("xdg"),
 		"HERMES_BD_GEOMETRY": o.geometry, "HERMES_BD_WALLPAPER": d.file("wallpaper.png"),
+	}
+	if executable, execLine := DockBrowser(d.Home); executable != "" {
+		env["HERMES_BD_BROWSER_EXEC"] = executable
+		env["HERMES_BD_BROWSER_EXEC_LINE"] = execLine
 	}
 	if err := d.write("launcher.log", nil); err != nil {
 		return err

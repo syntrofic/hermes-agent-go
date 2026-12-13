@@ -1,11 +1,14 @@
 package redact
 
 import (
+	"encoding/json"
 	"os"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 )
 
 // Options are redact_sensitive_text's keyword flags.
@@ -32,6 +35,7 @@ var (
 	regMu        sync.RWMutex
 	vaultValues  []string
 	sourceValues []string
+	profileVault sync.Map
 )
 
 const (
@@ -53,6 +57,104 @@ func SetSecretSourceValues(vals []string) {
 	regMu.Lock()
 	sourceValues = longestFirst(vals)
 	regMu.Unlock()
+}
+
+// RegisterProfileVaultValue registers the exact bytes of a server-side vault
+// value for one Hermes profile. Values stay in memory and oldest entries are
+// evicted after 64 registrations, matching the upstream privacy boundary.
+func RegisterProfileVaultValue(profile, value string) {
+	if profile == "" || value == "" {
+		return
+	}
+	regMu.Lock()
+	defer regMu.Unlock()
+	raw, _ := profileVault.LoadOrStore(profile, &[]string{})
+	values := raw.(*[]string)
+	normalized := strings.ReplaceAll(strings.ReplaceAll(value, "\r", ""), "\n", "")
+	next := make([]string, 0, len(*values)+2)
+	appendValue := func(v string) {
+		if v == "" {
+			return
+		}
+		for i, old := range next {
+			if old == v {
+				next = append(next[:i], next[i+1:]...)
+				break
+			}
+		}
+		next = append(next, v)
+	}
+	for _, v := range append(*values, value, normalized) {
+		appendValue(v)
+	}
+	if len(next) > 64 {
+		next = next[len(next)-64:]
+	}
+	*values = next
+}
+
+// ClearProfileVaultValues drops the memory-only registry for a profile.
+func ClearProfileVaultValues(profile string) {
+	regMu.Lock()
+	profileVault.Delete(profile)
+	regMu.Unlock()
+}
+
+// RedactProfileVaultValues performs only exact-value scrubbing. Preview and
+// browser output crosses this boundary before generic credential redaction.
+func RedactProfileVaultValues(profile, text string) string {
+	if text == "" {
+		return text
+	}
+	regMu.RLock()
+	raw, ok := profileVault.Load(profile)
+	var values []string
+	if ok {
+		values = append([]string(nil), (*raw.(*[]string))...)
+	}
+	regMu.RUnlock()
+	return scrubExact(text, longestFirst(values), redactedVaultValue)
+}
+
+// RedactPreviewJSON applies profile-scoped exact vault redaction to every
+// string in a JSON result. The depth marker is the upstream fail-closed value.
+func RedactPreviewJSON(profile, raw string) string {
+	if strings.TrimSpace(raw) == "" {
+		return raw
+	}
+	if !json.Valid([]byte(raw)) {
+		return RedactProfileVaultValues(profile, raw)
+	}
+	value, err := pyval.FromJSON([]byte(raw))
+	if err != nil {
+		return RedactProfileVaultValues(profile, raw)
+	}
+	value = redactProfileValue(profile, value, 0)
+	return pyval.JSONDumps(value)
+}
+
+func redactProfileValue(profile string, value any, depth int) any {
+	if depth >= 320 {
+		return "[redacted: nesting limit]"
+	}
+	switch v := value.(type) {
+	case *pyval.Map:
+		out := pyval.NewMap()
+		for _, key := range v.Keys {
+			out.Set(RedactProfileVaultValues(profile, key), redactProfileValue(profile, v.M[key], depth+1))
+		}
+		return out
+	case string:
+		return RedactProfileVaultValues(profile, v)
+	case []any:
+		out := make([]any, len(v))
+		for i := range v {
+			out[i] = redactProfileValue(profile, v[i], depth+1)
+		}
+		return out
+	default:
+		return value
+	}
 }
 
 func scrubExact(text string, vals []string, marker string) string {

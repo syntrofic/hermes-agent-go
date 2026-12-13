@@ -3,7 +3,6 @@ package tools
 import "testing"
 
 func TestSetThemeDesktopOnly(t *testing.T) {
-	SetThemeCallback = nil
 	got := SetTheme(map[string]any{"mode": "dark"}, Env{})
 	want := officialJSON(map[string]any{"error": setThemeDesktopOnly})
 	if got != want {

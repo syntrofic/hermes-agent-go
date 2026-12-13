@@ -2,46 +2,45 @@ package tuigateway
 
 import (
 	"strings"
-	"sync"
-)
 
-// Official methods_session.py delegation.status / pause + subagent.steer guards.
-// Spawn pause is process-global (agent.subagents.registry).
-
-var (
-	spawnPauseMu sync.Mutex
-	spawnPaused  bool
-)
-
-const (
-	defaultMaxSpawnDepth         = 1
-	defaultMaxConcurrentChildren = 10
+	"github.com/syntrofic/hermes-agent-go/internal/delegation"
 )
 
 func init() {
 	Register("delegation.status", func(c Conn, rid any, params map[string]any) any {
-		spawnPauseMu.Lock()
-		paused := spawnPaused
-		spawnPauseMu.Unlock()
+		if bad := RejectExtra(rid, "delegation.status", params, "profile"); bad != nil {
+			return bad
+		}
+		home := delegationHome(c, params)
+		if home == "" {
+			return Err(rid, 4064, "profile not found")
+		}
+		limits := delegation.Config(home)
 		return OK(rid, map[string]any{
-			"active":                   []any{},
-			"paused":                   paused,
-			"max_spawn_depth":          defaultMaxSpawnDepth,
-			"max_concurrent_children":  defaultMaxConcurrentChildren,
+			"active":                  []any{},
+			"paused":                  delegation.IsPaused(home),
+			"max_spawn_depth":         limits.MaxSpawnDepth,
+			"max_concurrent_children": limits.MaxConcurrentChildren,
 		})
 	})
 
 	Register("delegation.pause", func(c Conn, rid any, params map[string]any) any {
-		paused := true
-		if v, ok := params["paused"]; ok {
-			if b, ok := v.(bool); ok {
-				paused = b
-			}
+		if bad := RejectExtra(rid, "delegation.pause", params, "profile", "paused"); bad != nil {
+			return bad
 		}
-		spawnPauseMu.Lock()
-		spawnPaused = paused
-		spawnPauseMu.Unlock()
-		return OK(rid, map[string]any{"paused": paused})
+		paused := true
+		if value, present := params["paused"]; present {
+			boolean, ok := value.(bool)
+			if !ok {
+				return InvalidParams(rid, "delegation.pause", "paused", "Input should be a valid boolean")
+			}
+			paused = boolean
+		}
+		home := delegationHome(c, params)
+		if home == "" {
+			return Err(rid, 4064, "profile not found")
+		}
+		return OK(rid, map[string]any{"paused": delegation.SetPaused(home, paused)})
 	})
 
 	Register("subagent.steer", func(c Conn, rid any, params map[string]any) any {
@@ -56,4 +55,21 @@ func init() {
 		// Live queue needs a live session; missing → 4001.
 		return Err(rid, 4001, "session not found")
 	})
+}
+
+func delegationHome(c Conn, params map[string]any) string {
+	profile := strings.TrimSpace(strOrEmpty(params["profile"]))
+	if c.Authority != nil {
+		if profile != "" && profile != "default" && profile != c.Authority.Profile {
+			return ""
+		}
+		return c.Authority.Profile
+	}
+	if profile == "" {
+		return hermesHomeDir()
+	}
+	if dir, ok := projectHome(profile); ok {
+		return dir
+	}
+	return ""
 }

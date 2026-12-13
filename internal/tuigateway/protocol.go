@@ -13,6 +13,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/syntrofic/hermes-agent-go/internal/mcpadmin"
+	"github.com/syntrofic/hermes-agent-go/internal/vault"
 )
 
 // ServerRequests is official contracts.SERVER_REQUESTS, sorted the way
@@ -155,19 +156,21 @@ func (c Conn) Serve(r io.Reader, w io.Writer) error {
 // One write lock per connection ensures the RPC receipt is flushed before
 // streaming events from its turn. Only legacy turns are tied to a transport.
 type transport struct {
-	mcpPool  mcpadmin.Pool
-	mcpFlows mcpadmin.Flows
-	ctx      context.Context
-	write    func(any) error
-	order    sync.Mutex
-	workers  sync.WaitGroup
-	viewerMu sync.Mutex
-	viewers  map[string]struct{}
+	mcpPool        mcpadmin.Pool
+	mcpFlows       mcpadmin.Flows
+	ctx            context.Context
+	write          func(any) error
+	peer           *ownerPeer
+	order          sync.Mutex
+	workers        sync.WaitGroup
+	viewerMu       sync.Mutex
+	viewers        map[string]struct{}
+	serverRequests bool
 }
 
 func (c *Conn) bindTransport(parent context.Context, write func(any) error) func() {
 	ctx, cancel := context.WithCancel(parent)
-	t := &transport{ctx: ctx, write: write}
+	t := &transport{ctx: ctx, write: write, viewers: map[string]struct{}{}}
 	c.transport = t
 	c.peer = &ownerPeer{send: func(v any) error {
 		t.order.Lock()
@@ -181,8 +184,18 @@ func (c *Conn) bindTransport(parent context.Context, write func(any) error) func
 		}
 		return err
 	}}
+	t.peer = c.peer
 	unwatchChanges := watchGatewayChanges(*c)
 	return func() {
+		forgetServerTransport(t)
+		liveMu.Lock()
+		for _, session := range liveByRuntime {
+			delete(session.transports, t)
+			if session.desktopTransport == t {
+				session.desktopTransport = nil
+			}
+		}
+		liveMu.Unlock()
 		cancel()
 		unwatchChanges()
 		t.mcpFlows.Close()
@@ -226,6 +239,50 @@ func (c Conn) ReadyNotification() readyFrame {
 	}
 }
 
+// vaultPreviewNeedsWorker reports whether one admitted request must run off
+// the socket reader. These handlers can wait on renderer scripts or manager
+// CLIs, and the same socket may need to carry their request.answer frames.
+func vaultPreviewNeedsWorker(raw any) bool {
+	request, ok := raw.(map[string]any)
+	if !ok {
+		return false
+	}
+	method, _ := request["method"].(string)
+	if method != "vault.preview.fill" && method != "vault.list" {
+		return false
+	}
+	params, _ := request["params"].(map[string]any)
+	if method == "vault.preview.fill" {
+		return strOrEmpty(params["handle"]) != "" && strOrEmpty(params["target"]) != ""
+	}
+	if strOrEmpty(params["profile"]) == "" && strOrEmpty(params["session_id"]) == "" {
+		return false
+	}
+	profile, err := gatewayVaultProfile(Conn{}, params)
+	return err == nil && len(vault.EnabledLoginBackends(profile)) > 0
+}
+
+func (c Conn) previewAsync(raw any) any {
+	t := c.transport
+	t.workers.Add(1)
+	go func() {
+		defer t.workers.Done()
+		// The worker owns admission and must not schedule another worker for
+		// the same renderer request.
+		response := c.handleRequestInternal(raw, nil, false)
+		if response == nil {
+			return
+		}
+		t.order.Lock()
+		err := t.write(response)
+		t.order.Unlock()
+		if err != nil && t.ctx.Err() == nil {
+			return
+		}
+	}()
+	return nil
+}
+
 // SessionAuthority reports whether this connection advertises a session authority.
 func (c Conn) SessionAuthority() bool { return c.Authority != nil }
 
@@ -267,11 +324,34 @@ func (c Conn) HandleRequest(raw any) any { return c.handleRequest(raw, nil) }
 // handleRequest dispatches raw; ord is the wire-ordered params (nil: derive
 // from raw with sorted keys).
 func (c Conn) handleRequest(raw any, ord *ordered) any {
+	return c.handleRequestInternal(raw, ord, true)
+}
+
+// handleRequestInternal can suppress asynchronous handoff for a request that
+// is already running on the transport worker.
+func (c Conn) handleRequestInternal(raw any, ord *ordered, allowAsync bool) any {
 	obj, ok := raw.(map[string]any)
 	if !ok {
 		return errResp(nil, -32600, "invalid request: expected an object")
 	}
 	if isResponseFrame(obj) {
+		if id, ok := obj["id"].(string); ok {
+			var rpcErr *rpcError
+			if rawErr, ok := obj["error"].(map[string]any); ok {
+				code := 0
+				switch value := rawErr["code"].(type) {
+				case json.Number:
+					if parsed, err := value.Int64(); err == nil {
+						code = int(parsed)
+					}
+				case float64:
+					code = int(value)
+				}
+				rpcErr = &rpcError{Code: code, Message: strOrEmpty(rawErr["message"]), Data: rawErr["data"]}
+			}
+			result, _ := obj["result"].(map[string]any)
+			ResolveResponseFrame(id, result, rpcErr, c.transport)
+		}
 		return nil
 	}
 	rid := obj["id"]
@@ -288,6 +368,9 @@ func (c Conn) handleRequest(raw any, ord *ordered) any {
 		if resp, ok := c.ownerRequest(method, rid, params); ok {
 			return resp
 		}
+	}
+	if allowAsync && c.transport != nil && vaultPreviewNeedsWorker(raw) {
+		return c.previewAsync(raw)
 	}
 	h, ok := Lookup(method)
 	if !ok {

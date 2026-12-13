@@ -81,11 +81,19 @@ func Terminal(args map[string]any, env Env) string {
 			"blocked")
 	}
 	if verdict.Dangerous && !env.YoloEnabled() {
-		return terminalBlocked(
-			"Command denied: "+verdict.Desc+". "+
-				"requires approval but no interactive user or gateway is present to approve it. "+
-				"Use the approval prompt to allow it, or rephrase the command.",
-			"blocked")
+		if !approvalBypassed(env) && !approvedForSession(env, verdict.Desc) {
+			choice, answered := requestApproval(env, verdict.Desc, "Command flagged as dangerous ("+verdict.Desc+")", command)
+			if !approvalGranted(choice, answered) {
+				if answered {
+					return terminalBlocked("Command denied by user: "+verdict.Desc+". The user has NOT consented to this command.", "blocked")
+				}
+				return terminalBlocked(
+					"Command denied: "+verdict.Desc+". "+
+						"requires approval but no interactive user or gateway is present to approve it. "+
+						"Use the approval prompt to allow it, or rephrase the command.",
+					"blocked")
+			}
+		}
 	}
 	state := env.state()
 	state.mu.Lock()

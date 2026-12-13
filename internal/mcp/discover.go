@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -96,12 +97,16 @@ func Discover(ctx context.Context, opts DiscoverOpts) *Result {
 	}
 	servers := opts.Servers
 	if servers == nil {
-		user, err := config.LoadUser(home.ConfigPath())
+		configPath := home.ConfigPath()
+		user, err := config.LoadUser(configPath)
 		if err != nil {
 			out.Failed = append(out.Failed, Fail{Name: "config", Reason: "failed to load config.yaml"})
 			return out
 		}
 		servers = ServersFromUserConfig(user)
+		for i := range servers {
+			servers[i].ProfileHome = filepath.Dir(configPath)
+		}
 	}
 	getenv := opts.Getenv
 	if getenv == nil {
@@ -195,7 +200,10 @@ func (r *Runtime) View(allowNames []string) *Runtime {
 	defer r.mu.Unlock()
 	for name, s := range r.sessions {
 		if s != nil && (!filtered || allow[name]) {
-			view.Add(&Session{Name: name, Tools: s.Tools, call: s.call})
+			view.Add(&Session{
+				Name: name, Tools: s.Tools, ProfileHome: s.ProfileHome,
+				call: s.call, callRaw: s.callRaw,
+			})
 		}
 	}
 	return view

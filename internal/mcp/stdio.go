@@ -20,6 +20,8 @@ import (
 var stdioInheritEnv = []string{
 	"PATH", "HOME", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "TMPDIR", "TMP", "TEMP",
 	"USER", "LOGNAME", "XDG_RUNTIME_DIR", "SYSTEMROOT", "COMSPEC",
+	"DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS",
+	"XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME",
 }
 
 func stdioChildEnv(cfgEnv map[string]string) []string {
@@ -89,12 +91,16 @@ func connectStdio(ctx context.Context, s Server) (*Session, error) {
 	}
 	c := &stdioConn{proc: p, stdin: p.Stdin, stdout: bufio.NewReader(p.Stdout)}
 	sess := &Session{
-		Name: s.Name,
+		Name:        s.Name,
+		ProfileHome: s.ProfileHome,
 		list: func(ctx context.Context) ([]Tool, error) {
 			return c.listTools(ctx)
 		},
 		call: func(ctx context.Context, name string, args map[string]any) (string, error) {
 			return c.callTool(ctx, name, args)
+		},
+		callRaw: func(ctx context.Context, name string, args map[string]any) (CallToolRawResult, error) {
+			return c.callToolRaw(ctx, name, args)
 		},
 		close: func() error { return c.Close() },
 	}
@@ -144,14 +150,46 @@ func (c *stdioConn) listTools(ctx context.Context) ([]Tool, error) {
 }
 
 func (c *stdioConn) callTool(ctx context.Context, name string, args map[string]any) (string, error) {
+	result, err := c.callToolRaw(ctx, name, args)
+	if err != nil {
+		return "", err
+	}
+	return renderRawCallResult(result)
+}
+
+func (c *stdioConn) callToolRaw(ctx context.Context, name string, args map[string]any) (CallToolRawResult, error) {
+	var zero CallToolRawResult
 	if args == nil {
 		args = map[string]any{}
 	}
 	raw, err := c.rpc(ctx, "tools/call", map[string]any{"name": name, "arguments": args})
 	if err != nil {
-		return "", err
+		return zero, err
 	}
-	return renderCallResult(raw)
+	var result CallToolRawResult
+	if err := json.Unmarshal(raw, &result); err != nil {
+		var text string
+		if json.Unmarshal(raw, &text) == nil {
+			result.Content = []ContentPart{{Type: "text", Text: text}}
+			return result, nil
+		}
+		return zero, err
+	}
+	return result, nil
+}
+
+func renderRawCallResult(result CallToolRawResult) (string, error) {
+	var texts []string
+	for _, part := range result.Content {
+		if part.Type == "" || part.Type == "text" {
+			texts = append(texts, part.Text)
+		}
+	}
+	text := strings.Join(texts, "\n")
+	if result.IsError {
+		return "", fmt.Errorf("%s", firstNonEmpty(text, "MCP tool returned an error"))
+	}
+	return text, nil
 }
 
 func renderCallResult(raw json.RawMessage) (string, error) {

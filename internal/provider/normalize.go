@@ -3,6 +3,7 @@ package provider
 import (
 	_ "embed"
 	"encoding/json"
+	"slices"
 	"strings"
 	"sync"
 )
@@ -24,4 +25,18 @@ func NormalizeProvider(name string) string {
 		return v
 	}
 	return key
+}
+
+// AliasesFor returns the static aliases that normalize to name.
+func AliasesFor(name string) []string {
+	aliasOnce.Do(func() { _ = json.Unmarshal(officialAliasesJSON, &aliasMap) })
+	canonical := NormalizeProvider(name)
+	out := []string{}
+	for alias, target := range aliasMap {
+		if target == canonical {
+			out = append(out, alias)
+		}
+	}
+	slices.Sort(out)
+	return out
 }

@@ -1,7 +1,6 @@
 package tools
 
 import (
-	"fmt"
 	"strings"
 )
 
@@ -15,6 +14,14 @@ type DesktopUI interface {
 	ReadTerminal(startLine, count *int) string
 	FocusPane(pane string) string
 	ReadWindowBelow(startLine, count *int) string
+	DesktopPreview(action string, args map[string]any) string
+	DrivePreview(payload map[string]any) string
+	AnnotatePreview(payload map[string]any) string
+	GUITour(payload map[string]any) string
+	ShowTip(payload map[string]any) error
+	SetTheme(payload map[string]any) map[string]any
+	ReactToMessage(payload map[string]any) error
+	DesktopEnabled(setting string, fallback bool) bool
 }
 
 // CloseTerminal hides a desktop terminal tab without killing the process.
@@ -90,21 +97,5 @@ func optionalLineWindow(args map[string]any) (start, count *int, errMsg string) 
 }
 
 func asIntAny(v any) (int, bool) {
-	switch t := v.(type) {
-	case int:
-		return t, true
-	case int64:
-		return int(t), true
-	case float64:
-		if t == float64(int(t)) {
-			return int(t), true
-		}
-		return 0, false
-	case string:
-		var n int
-		_, err := fmt.Sscanf(strings.TrimSpace(t), "%d", &n)
-		return n, err == nil
-	default:
-		return 0, false
-	}
+	return PythonInt(v)
 }

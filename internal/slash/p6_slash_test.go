@@ -279,7 +279,7 @@ func TestCompressTitleModelMemorySkills(t *testing.T) {
 		t.Fatalf("refresh typography: %q", got)
 	}
 	got = Dispatch("/model other", env).Output
-	if !strings.Contains(got, "is not implemented yet") {
+	if !strings.Contains(got, "is not available in this execution context") {
 		t.Fatalf("switch must not fake success: %q", got)
 	}
 
@@ -305,7 +305,7 @@ func TestToolsAndToolsets(t *testing.T) {
 	if !strings.Contains(got, toolsHeader) || !strings.Contains(got, "  read_file\n") || !strings.Contains(got, "Total: 2 tools") {
 		t.Fatalf("tools typography: %q", got)
 	}
-	if !strings.Contains(Dispatch("/tools disable web_search", env).Output, "is not implemented yet") {
+	if !strings.Contains(Dispatch("/tools disable web_search", env).Output, "is not available in this execution context") {
 		t.Fatalf("tools disable must not silently change policy")
 	}
 	got = Dispatch("/toolsets", env).Output
@@ -331,7 +331,7 @@ func TestUnimplementedRegistered(t *testing.T) {
 			t.Fatalf("%s should stay in dispatch: %+v", name, got)
 		}
 		canon := Resolve(name).Name
-		if !strings.Contains(got.Output, "Error: /"+canon+" is not implemented yet in hermes-agent-go.") {
+		if !strings.Contains(got.Output, "Error: /"+canon+" is not available in this execution context.") {
 			t.Fatalf("%s typography: %q", name, got.Output)
 		}
 	}

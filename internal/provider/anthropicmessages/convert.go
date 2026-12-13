@@ -209,8 +209,17 @@ func convertAssistant(m chatcompletions.Message) wireMessage {
 }
 
 func appendToolResult(result *[]wireMessage, m chatcompletions.Message) {
-	content := m.Content
-	if content == "" {
+	var content any = m.Content
+	if len(m.Images) > 0 {
+		blocks := []any{}
+		if m.Content != "" {
+			blocks = append(blocks, textBlock(m.Content))
+		}
+		for _, img := range m.Images {
+			blocks = append(blocks, map[string]any{"type": "image", "source": map[string]any{"type": "base64", "media_type": img.MIME, "data": img.Base64}})
+		}
+		content = blocks
+	} else if content == "" {
 		content = "(no output)"
 	}
 	tr := map[string]any{

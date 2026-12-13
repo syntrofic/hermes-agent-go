@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/delegation"
 	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
@@ -32,7 +33,12 @@ func MakeSubagentRunner(client Completer, parent tools.Env, model string, toolNa
 		childEnv.DelegateDepth = parent.DelegateDepth + 1
 		childEnv.ValidNames = toolNames
 		childEnv.SubagentRunner = nil // re-bind below if nesting allowed
-		if parent.MaxSpawnDepth <= 0 || childEnv.DelegateDepth < parent.MaxSpawnDepth {
+		childEnv.MaxSpawnDepth = parent.MaxSpawnDepth
+		if childEnv.MaxSpawnDepth <= 0 {
+			limits := delegation.Config(childEnv.HermesHome)
+			childEnv.MaxSpawnDepth = limits.MaxSpawnDepth
+		}
+		if childEnv.DelegateDepth < childEnv.MaxSpawnDepth {
 			// allow nested spawn with same client
 			childEnv.SubagentRunner = MakeSubagentRunner(client, childEnv, model, toolNames)
 		}

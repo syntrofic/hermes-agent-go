@@ -32,6 +32,7 @@ type Message struct {
 	SessionID         string
 	Role              string
 	Content           string
+	APIContent        string
 	Timestamp         float64
 	ToolCallID        string
 	ToolName          string
@@ -181,9 +182,9 @@ func (db *DB) AppendMessage(m Message) (Message, error) {
 		m.Timestamp = float64(time.Now().UnixNano()) / 1e9
 	}
 	res, err := db.SQL.Exec(`
-INSERT INTO messages (session_id, role, content, timestamp, active, tool_call_id, tool_name, tool_calls)
-VALUES (?, ?, ?, ?, 1, nullif(?, ''), nullif(?, ''), nullif(?, ''))`,
-		m.SessionID, m.Role, m.Content, m.Timestamp, m.ToolCallID, m.ToolName, m.ToolCalls)
+INSERT INTO messages (session_id, role, content, api_content, timestamp, active, tool_call_id, tool_name, tool_calls)
+VALUES (?, ?, ?, nullif(?, ''), ?, 1, nullif(?, ''), nullif(?, ''), nullif(?, ''))`,
+		m.SessionID, m.Role, m.Content, m.APIContent, m.Timestamp, m.ToolCallID, m.ToolName, m.ToolCalls)
 	if err != nil {
 		return m, fmt.Errorf("append message: %w", err)
 	}
@@ -198,7 +199,7 @@ VALUES (?, ?, ?, ?, 1, nullif(?, ''), nullif(?, ''), nullif(?, ''))`,
 // ListMessages returns active messages for a session in timestamp/id order.
 func (db *DB) ListMessages(sessionID string) ([]Message, error) {
 	rows, err := db.SQL.Query(`
-SELECT id, session_id, role, content, timestamp, tool_call_id, tool_name, tool_calls
+SELECT id, session_id, role, content, COALESCE(api_content, ''), timestamp, tool_call_id, tool_name, tool_calls
 FROM messages WHERE session_id = ? AND COALESCE(active, 1) = 1
 ORDER BY timestamp, id`, sessionID)
 	if err != nil {
@@ -208,11 +209,12 @@ ORDER BY timestamp, id`, sessionID)
 	var out []Message
 	for rows.Next() {
 		var m Message
-		var content, tcid, tname, tcalls *string
-		if err := rows.Scan(&m.ID, &m.SessionID, &m.Role, &content, &m.Timestamp, &tcid, &tname, &tcalls); err != nil {
+		var content, apiContent, tcid, tname, tcalls *string
+		if err := rows.Scan(&m.ID, &m.SessionID, &m.Role, &content, &apiContent, &m.Timestamp, &tcid, &tname, &tcalls); err != nil {
 			return nil, err
 		}
 		m.Content = deref(content)
+		m.APIContent = deref(apiContent)
 		m.ToolCallID = deref(tcid)
 		m.ToolName = deref(tname)
 		m.ToolCalls = deref(tcalls)

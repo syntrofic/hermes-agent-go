@@ -47,11 +47,11 @@ func TestOneshotPluginsSlashBindsDiscoverAll(t *testing.T) {
 		t.Fatalf("%q", so)
 	}
 
-	code, so, se = run("-z", "/plugins update")
-	if code != 0 {
-		// unimplemented leftover returns text on stdout with exit 0 typically
+	code, so, se = run("-z", "/plugins auto-update off")
+	if code != 0 || se != "" {
+		t.Fatalf("auto-update off exit=%d out=%q err=%q", code, so, se)
 	}
-	if !strings.Contains(so, "Error: /plugins update is not implemented yet in hermes-agent-go.") {
-		t.Fatalf("update leftover: exit=%d out=%q err=%q", code, so, se)
+	if !strings.Contains(so, "Plugin auto-update: off") {
+		t.Fatalf("auto-update mutation: %q", so)
 	}
 }

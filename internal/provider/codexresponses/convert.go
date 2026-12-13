@@ -162,10 +162,21 @@ func ConvertInput(msgs []chatcompletions.Message) (instructions string, input []
 			if id == "" {
 				continue
 			}
+			var output any = msg.Content
+			if len(msg.Images) > 0 {
+				parts := []any{}
+				if msg.Content != "" {
+					parts = append(parts, map[string]any{"type": "input_text", "text": msg.Content})
+				}
+				for _, img := range msg.Images {
+					parts = append(parts, map[string]any{"type": "input_image", "image_url": img.DataURL()})
+				}
+				output = parts
+			}
 			input = append(input, map[string]any{
 				"type":    "function_call_output",
 				"call_id": id,
-				"output":  msg.Content,
+				"output":  output,
 			})
 		}
 	}

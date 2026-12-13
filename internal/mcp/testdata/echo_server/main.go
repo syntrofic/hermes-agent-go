@@ -50,6 +50,17 @@ func main() {
 			params, _ := req["params"].(map[string]any)
 			name, _ := params["name"].(string)
 			args, _ := params["arguments"].(map[string]any)
+			if name == "capture" {
+				write(enc, id, map[string]any{
+					"content": []map[string]any{
+						{"type": "text", "text": "captured"},
+						{"type": "image", "data": "QQ==", "mimeType": "image/png"},
+					},
+					"structuredContent": map[string]any{"mode": "som"},
+					"isError":           true,
+				})
+				continue
+			}
 			if name != "echo" {
 				writeErr(enc, id, "Unknown tool: "+name)
 				continue

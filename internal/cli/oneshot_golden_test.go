@@ -10,9 +10,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/prompt"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
+	"github.com/syntrofic/hermes-agent-go/internal/toolsets"
 )
 
 func setMockEndpoint(t *testing.T, url string) {
@@ -110,12 +112,19 @@ func TestOneshotCLIAgainstMock(t *testing.T) {
 	if !strings.Contains(sys, "## Skills") {
 		t.Error("skills index missing from system prompt")
 	}
-	if len(req.Tools) != 18 {
-		t.Errorf("tools %d", len(req.Tools))
+	cfg, _ := config.Load(filepath.Join(home, "config.yaml"))
+	if cfg == nil {
+		t.Fatal("missing config")
 	}
-	wantTools, err := tools.OpenAITools(tools.DefaultOneshotNames)
+	names, _ := toolsets.NewView(cfg).SelectToolNames(cfg, "cli", nil, cfg.M)
+	names = orderCLIOneshotTools(names)
+	assembly := tools.AssembleToolNames(names, cfg)
+	wantTools, err := tools.OpenAITools(assembly.Names)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if len(req.Tools) != len(wantTools) {
+		t.Errorf("tools %d want %d", len(req.Tools), len(wantTools))
 	}
 	for i := range wantTools {
 		gb, _ := json.Marshal(req.Tools[i])
@@ -151,6 +160,27 @@ func TestOneshotCLIAgainstMock(t *testing.T) {
 	if len(msgs) != 2 || msgs[0].Role != "user" || msgs[0].Content != "say hi" || msgs[1].Role != "assistant" || msgs[1].Content != "MOCK_REPLY" {
 		t.Fatalf("messages %+v", msgs)
 	}
+}
+
+func orderCLIOneshotTools(names []string) []string {
+	set := map[string]bool{}
+	for _, name := range names {
+		set[name] = true
+	}
+	out := make([]string, 0, len(names))
+	for _, name := range tools.DefaultOneshotNames {
+		if set[name] {
+			out = append(out, name)
+			delete(set, name)
+		}
+	}
+	for _, name := range names {
+		if set[name] {
+			out = append(out, name)
+			delete(set, name)
+		}
+	}
+	return out
 }
 
 func TestChatQueryOneshotNonTTY(t *testing.T) {

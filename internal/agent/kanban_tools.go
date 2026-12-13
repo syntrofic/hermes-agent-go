@@ -7,9 +7,7 @@ import (
 
 	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
-	"github.com/syntrofic/hermes-agent-go/internal/mcp"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
-	"github.com/syntrofic/hermes-agent-go/internal/tools"
 	"github.com/syntrofic/hermes-agent-go/internal/toolsets"
 )
 
@@ -17,72 +15,75 @@ import (
 // a dispatcher-owned run. The scheduled and delegated paths supply their own
 // narrower lists and never use this helper.
 func oneshotToolNames(request string) []string {
-	names := mcp.ParseToolsets(request)
-	explicitBoard := nameIn("kanban", names)
-	explicit := explicitBoard || nameIn("project", names)
-	worker := strings.TrimSpace(os.Getenv("HERMES_KANBAN_TASK")) != ""
-	if os.Getenv("HERMES_DELEGATED_CHILD_CONTEXT") != "" {
-		return tools.DefaultOneshotNames
+	return oneshotToolNamesWithDesktop(request, false)
+}
+
+func oneshotToolNamesWithDesktop(request string, desktop bool) []string {
+	var requested []string
+	if request != "" {
+		requested = toolsets.ParseConfigStringList(request)
 	}
 	cfg, _ := config.Load(home.ConfigPath())
 	if cfg == nil {
 		cfg = pyval.NewMap()
 	}
-	view := toolsets.NewView(cfg)
-	enabled := explicitBoard || worker
-	project := nameIn("project", names)
-	if len(names) == 0 {
-		listed, _ := toolsets.ParsePlatformToolsetsValue(cfg.M["toolsets"])
-		platform := view.PlatformTools(cfg, "cli", false)
-		enabled = enabled || nameIn("kanban", listed) || platform["kanban"]
-		project = nameIn("project", listed) || platform["project"]
+	source := "cli"
+	if desktop {
+		source = "desktop"
 	}
-	if agent, ok := cfg.M["agent"].(*pyval.Map); ok {
-		disabled, _ := toolsets.ParsePlatformToolsetsValue(agent.M["disabled_toolsets"])
-		if nameIn("project", disabled) {
-			project = false
-		}
-		if nameIn("kanban", disabled) {
-			enabled = false
-		}
+	names, _ := toolsets.NewView(cfg).SelectToolNames(cfg, source, requested, cfg.M)
+	return applyKanbanWorkerSelection(names, cfg)
+}
+
+func agentToolNames(opts OneshotOpts, cfg *pyval.Map) ([]string, []string) {
+	source := opts.Source
+	if source == "" {
+		source = "cli"
 	}
-	if !enabled && !explicit && !project {
-		return tools.DefaultOneshotNames
+	names, _ := toolsets.NewView(cfg).SelectToolNames(cfg, source, opts.SelectedToolsets, cfg.M)
+	return applyKanbanWorkerSelection(names, cfg), nil
+}
+
+func viewSelection(cfg *pyval.Map, source string, requested []string) []string {
+	if source == "" {
+		source = "cli"
 	}
-	set := toolsets.Set{}
-	if !explicit {
-		for _, n := range tools.DefaultOneshotNames {
-			set[n] = true
-		}
-	} else {
-		for _, ts := range names {
-			if ts == "kanban" || ts == "project" {
+	_, selection := toolsets.NewView(cfg).SelectToolNames(cfg, source, requested, cfg.M)
+	return selection
+}
+
+func applyKanbanWorkerSelection(names []string, cfg *pyval.Map) []string {
+	if os.Getenv("HERMES_DELEGATED_CHILD_CONTEXT") != "" {
+		return names
+	}
+	worker := strings.TrimSpace(os.Getenv("HERMES_KANBAN_TASK")) != ""
+	if worker {
+		set := map[string]bool{}
+		for _, name := range names {
+			if name == "kanban_list" || name == "kanban_unblock" {
 				continue
 			}
-			for n := range view.Resolve(ts) {
-				set[n] = true
-			}
+			set[name] = true
 		}
-	}
-	if enabled {
-		for n := range view.Resolve("kanban") {
-			if worker && (n == "kanban_list" || n == "kanban_unblock") {
+		for name := range toolsets.NewView(cfg).Resolve("kanban") {
+			if name == "kanban_list" || name == "kanban_unblock" {
 				continue
 			}
-			set[n] = true
+			set[name] = true
 		}
-	}
-	if project {
-		set["desktop_project"] = true
-	} else {
-		delete(set, "desktop_project")
-	}
-	result := []string{}
-	for _, n := range tools.Names() {
-		if set[n] {
-			result = append(result, n)
+		if agent, ok := cfg.M["agent"].(*pyval.Map); ok {
+			toolsets.NewView(cfg).ApplySelection(set, toolsets.ParseConfigStringList(agent.M["disabled_toolsets"]), true)
 		}
+		out := make([]string, 0, len(set))
+		for name := range set {
+			out = append(out, name)
+		}
+		sort.Strings(out)
+		return out
 	}
-	sort.Strings(result)
-	return result
+	return names
+}
+
+func desktopToolEnabled(config map[string]any, name string) bool {
+	return toolsets.DesktopToolEnabled(config, name)
 }

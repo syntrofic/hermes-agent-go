@@ -12,10 +12,10 @@ type Image struct {
 func (i Image) DataURL() string { return "data:" + i.MIME + ";base64," + i.Base64 }
 
 // MarshalJSON keeps text-only message representation unchanged, including
-// assistant/tool metadata, and emits structured user content for images.
+// assistant/tool metadata, and emits structured user or tool content for images.
 func (m Message) MarshalJSON() ([]byte, error) {
 	type plain Message
-	if len(m.Images) == 0 || m.Role != "user" {
+	if len(m.Images) == 0 || (m.Role != "user" && m.Role != "tool") {
 		return json.Marshal(plain(m))
 	}
 	parts := make([]any, 0, len(m.Images)+1)

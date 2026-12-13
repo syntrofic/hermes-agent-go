@@ -15,6 +15,7 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/estop"
 	"github.com/syntrofic/hermes-agent-go/internal/gitprobe"
 	"github.com/syntrofic/hermes-agent-go/internal/home"
+	"github.com/syntrofic/hermes-agent-go/internal/provider/chatcompletions"
 	"github.com/syntrofic/hermes-agent-go/internal/slash"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
@@ -30,6 +31,11 @@ type chatLoop struct {
 	editor    *chatEditor
 	persisted bool
 	crumb     string
+	modelNext *turnRuntime
+}
+
+type turnRuntime struct {
+	model, provider, baseURL, reasoning string
 }
 
 func runScriptableChat(c *Ctx) int { return runChatLoop(c, "", nil, false) }
@@ -37,10 +43,22 @@ func runScriptableChat(c *Ctx) int { return runChatLoop(c, "", nil, false) }
 func runChatLoop(c *Ctx, initial string, resume *store.Session, finite bool) int {
 	l := chatLoop{c: c, env: buildSlashEnv(c), state: tools.NewFiniteSessionState()}
 	defer func() { l.state.ReleaseProcesses() }()
+	defer func() { tools.ReleaseComputerUse(home.Dir(), l.env.SessionID) }()
 	env := l.env
 	env.CheckpointManager = checkpoints.New(home.Dir(), env.WorkingDir, nsBool(l.c.Args, "checkpoints"))
 	env.MintSessionID = func() string { return agent.NewSessionID(time.Now()) }
 	env.SessionID = env.MintSessionID()
+	env.ResetSession = func() error {
+		_, err := l.command("/new")
+		return err
+	}
+	env.SetWorkingDirectory = func(dir string) { l.state.TermCWD = dir }
+	env.SetModelRuntime = func(route slash.ModelRuntime, once bool) {
+		if once {
+			l.modelNext = &turnRuntime{model: route.Model, provider: route.Provider, baseURL: route.BaseURL, reasoning: route.Reasoning}
+		}
+	}
+	bindSlashAttachments(c, env)
 	if !finite {
 		l.crumb = terminalSessionPath(c)
 	}
@@ -155,6 +173,7 @@ func (l *chatLoop) command(line string) (bool, error) {
 		return false, nil
 	}
 	if env.SessionID != before {
+		tools.ReleaseComputerUse(home.Dir(), before)
 		l.state.ReleaseProcesses()
 		l.state = tools.NewFiniteSessionState()
 		_, l.persisted = env.Histories[env.SessionID]
@@ -219,7 +238,17 @@ func (l *chatLoop) turn(line string) int {
 		}
 	}
 	opts := turnOptions(l.c, line, l.env.SessionID)
+	if l.modelNext != nil {
+		opts.Model, opts.Provider, opts.BaseURL, opts.Reasoning = l.modelNext.model, l.modelNext.provider, l.modelNext.baseURL, l.modelNext.reasoning
+		l.modelNext = nil
+	}
+	if l.env.ConsumeImages != nil {
+		for _, image := range l.env.ConsumeImages() {
+			opts.Images = append(opts.Images, chatcompletions.Image{Base64: image.Base64, MIME: image.MIME})
+		}
+	}
 	opts.ChatState = l.state
+	opts.Yolo = l.env.YOLO
 	if l.edit != nil {
 		db, turn, err := l.beginEdit()
 		if err != nil {
@@ -235,6 +264,11 @@ func (l *chatLoop) turn(line string) int {
 		ctx, stop = signal.NotifyContext(ctx, os.Interrupt)
 		defer stop()
 		opts.Clarify = l.editor.clarify
+		prompts := &vaultPrompts{c: l.c, edit: l.editor}
+		opts.VaultPrompt = prompts.prompt
+		opts.VaultApproval = prompts.approve
+		opts.ComputerApproval = prompts.approveComputerUse
+		opts.Approval = prompts.approveCommand
 	}
 	code := agent.RunOneshot(ctx, l.c.Stdout, l.c.Stderr, opts)
 	if code == 0 {

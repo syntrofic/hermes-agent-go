@@ -158,6 +158,12 @@ func (s *Store) ListItems() ([]map[string]any, error) {
 	return out, err
 }
 
+// ListItemsForTest is a metadata-only test helper with the same store read path.
+func (s *Store) ListItemsForTest() []map[string]any {
+	items, _ := s.ListItems()
+	return items
+}
+
 func (s *Store) RemoveItem(id string) (bool, error) {
 	found := false
 	err := s.locked(func() error {

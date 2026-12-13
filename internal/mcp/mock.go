@@ -24,6 +24,28 @@ func ConnectMock(name string, tools []Tool, call MockCall) *Session {
 			}
 			return call(ctx, toolName, args)
 		},
+		callRaw: func(ctx context.Context, toolName string, args map[string]any) (CallToolRawResult, error) {
+			if call == nil {
+				return CallToolRawResult{}, fmt.Errorf("mock MCP tool %q has no handler", toolName)
+			}
+			text, err := call(ctx, toolName, args)
+			if err != nil {
+				return CallToolRawResult{}, err
+			}
+			var fields map[string]json.RawMessage
+			if json.Unmarshal([]byte(text), &fields) == nil {
+				_, content := fields["content"]
+				_, structured := fields["structuredContent"]
+				_, isError := fields["isError"]
+				if content || structured || isError {
+					var result CallToolRawResult
+					if err := json.Unmarshal([]byte(text), &result); err == nil {
+						return result, nil
+					}
+				}
+			}
+			return CallToolRawResult{Content: []ContentPart{{Type: "text", Text: text}}}, nil
+		},
 		close: func() error { return nil },
 	}
 }

@@ -186,7 +186,17 @@ func ToolCall(args map[string]any, env Env) string {
 		return env.Connectors.CallConnectors(calls)
 	}
 	name := entries[0].Name
+	listed := listedToolSet(session)
+	if env.Assembly != nil && !containsString(env.Assembly.Visible, name) &&
+		!containsString(env.Assembly.Deferred, name) && hermesCoreTools[name] {
+		return toolCallError(notDeferrableError(name, session))
+	}
 	if env.MCP != nil && strings.HasPrefix(name, "mcp__") {
+		if multimodal, ok := env.MCP.(MCPMultimodalCaller); ok {
+			if result, handled, _ := multimodal.CallMCPMultimodal(name, entries[0].Args); handled {
+				return result
+			}
+		}
 		if result, ok := env.MCP.CallMCP(name, entries[0].Args); ok {
 			return result
 		}
@@ -201,7 +211,6 @@ func ToolCall(args map[string]any, env Env) string {
 	if allowedDeferred(env, name) {
 		return callDeferred(name, entries[0].Args, env)
 	}
-	listed := listedToolSet(session)
 	if hermesCoreTools[name] || listed[name] || !isDeferrableName(name, listed) {
 		return toolCallError(notDeferrableError(name, session))
 	}

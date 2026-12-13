@@ -62,6 +62,25 @@ func (mockDesktop) ReadWindowBelow(start, count *int) string {
 	return officialJSON(map[string]any{"text": "TESTONLY-below"})
 }
 
+func (mockDesktop) DesktopPreview(action string, args map[string]any) string {
+	return officialJSON(map[string]any{"success": true, "action": action})
+}
+func (mockDesktop) DrivePreview(payload map[string]any) string {
+	return officialJSON(map[string]any{"success": true})
+}
+func (mockDesktop) AnnotatePreview(payload map[string]any) string {
+	return officialJSON(map[string]any{"success": true})
+}
+func (mockDesktop) GUITour(payload map[string]any) string {
+	return officialJSON(map[string]any{"success": true})
+}
+func (mockDesktop) ShowTip(payload map[string]any) error { return nil }
+func (mockDesktop) SetTheme(payload map[string]any) map[string]any {
+	return map[string]any{"success": true}
+}
+func (mockDesktop) ReactToMessage(payload map[string]any) error { return nil }
+func (mockDesktop) DesktopEnabled(string, bool) bool            { return true }
+
 func TestDesktopUITools(t *testing.T) {
 	env := Env{}
 	if !strings.Contains(asMap(t, CloseTerminal(map[string]any{"process_id": "p1"}, env))["error"].(string), "desktop app") {

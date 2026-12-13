@@ -8,10 +8,11 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/syntrofic/hermes-agent-go/internal/delegation"
 )
 
 const (
-	delegateMaxChildren   = 10
 	delegateMaxTaskImages = 8
 	delegateMinBatchGoal  = 10
 	delegateNoTasks       = "No tasks provided. Pass tasks=[{goal: '...', context: '...'}, " +
@@ -78,7 +79,7 @@ func recoverTasks(raw any) ([]any, string) {
 	return nil, ""
 }
 
-func normalizeTaskList(args map[string]any) ([]map[string]any, string) {
+func normalizeTaskList(args map[string]any, maxChildren int) ([]map[string]any, string) {
 	rawTasks := args["tasks"]
 	list, err := recoverTasks(rawTasks)
 	if err != "" {
@@ -89,9 +90,9 @@ func normalizeTaskList(args map[string]any) ([]map[string]any, string) {
 	}
 	var tasks []map[string]any
 	if list != nil {
-		if len(list) > delegateMaxChildren {
+		if len(list) > maxChildren {
 			return nil, "Too many tasks: " + commaInt(len(list)) + " provided, but max_concurrent_children is " +
-				commaInt(delegateMaxChildren) + ". Either reduce the task count, split into multiple delegate_task calls, or increase " +
+				commaInt(maxChildren) + ". Either reduce the task count, split into multiple delegate_task calls, or increase " +
 				"delegation.max_concurrent_children in config.yaml."
 		}
 		for i, item := range list {
@@ -198,8 +199,7 @@ func validateTaskImagePolicy(task map[string]any, i int) string {
 }
 
 const (
-	delegateDefaultMaxIter  = 40
-	delegateDefaultMaxDepth = 2
+	delegateDefaultMaxIter = 40
 )
 
 // DelegateTask validates spawn arguments and runs children via env.SubagentRunner
@@ -218,22 +218,43 @@ func DelegateTask(args map[string]any, env Env) string {
 		return delegateErr("Unknown action '" + argString(args, "action", "") + "'. Use spawn (default), list, steer, stop, or continue.")
 	}
 
-	tasks, err := normalizeTaskList(args)
-	if err != "" {
-		return delegateErr(err)
+	// Upstream validates the request before checking the live runner and
+	// profile limits. Keep malformed calls deterministic even outside a turn.
+	if action == "spawn" {
+		tasks, taskErr := normalizeTaskList(args, delegation.DefaultMaxChildren)
+		if taskErr != "" {
+			return delegateErr(taskErr)
+		}
+		_ = tasks
 	}
-	maxDepth := env.MaxSpawnDepth
-	if maxDepth <= 0 {
-		maxDepth = delegateDefaultMaxDepth
+	profile := env.HermesHome
+	if profile == "" {
+		profile = env.Home
 	}
-	if env.DelegateDepth >= maxDepth {
+	limits := delegation.Config(profile)
+	if env.MaxSpawnDepth > 0 {
+		limits.MaxSpawnDepth = env.MaxSpawnDepth
+	}
+	if delegation.IsPaused(profile) {
+		return delegateErr("Delegation spawning is paused. Clear the pause via the TUI (`p` in /agents) or the `delegation.pause` RPC before retrying.")
+	}
+	if env.DelegateDepth >= limits.MaxSpawnDepth {
 		return delegateErr(fmt.Sprintf(
 			"Delegation depth limit reached (depth=%d, max_spawn_depth=%d). Raise delegation.max_spawn_depth in config.yaml if deeper nesting is required (no hard ceiling, but each level multiplies API cost).",
-			env.DelegateDepth, maxDepth))
+			env.DelegateDepth, limits.MaxSpawnDepth))
+	}
+	tasks, taskErr := normalizeTaskList(args, limits.MaxConcurrentChildren)
+	if taskErr != "" {
+		return delegateErr(taskErr)
 	}
 	if env.SubagentRunner == nil {
 		return delegateErr("delegate_task requires a parent agent context.")
 	}
+	release, acquireErr := delegation.Acquire(profile, env.DelegateDepth, len(tasks))
+	if acquireErr != nil {
+		return delegateErr(acquireErr.Error())
+	}
+	defer release()
 	if argBool(args, "background", false) {
 		// Oneshot/CLI joins children; true background dispatch needs the session registry.
 		return delegateErr("Background delegation is not available in this session; children must be joined in the tool call.")
@@ -254,7 +275,7 @@ func DelegateTask(args map[string]any, env Env) string {
 				ctxStr = c
 			}
 			start := time.Now()
-			res := env.SubagentRunner(context.Background(), SubagentTask{
+			res := env.SubagentRunner(delegateContext(env.Context), SubagentTask{
 				Index: i, Goal: goal, Context: ctxStr, MaxIterations: maxIter,
 			})
 			if res.DurationSeconds <= 0 {
@@ -291,6 +312,13 @@ func DelegateTask(args map[string]any, env Env) string {
 		"total_duration_seconds": time.Since(overallStart).Seconds(),
 	}
 	return officialJSON(out)
+}
+
+func delegateContext(ctx context.Context) context.Context {
+	if ctx != nil {
+		return ctx
+	}
+	return context.Background()
 }
 
 func firstNonEmptyStr(vals ...string) string {

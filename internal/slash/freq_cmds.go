@@ -548,8 +548,10 @@ func cmdSteer(args, _ string, env *Env) Result {
 		return textResult("  " + steerUsage)
 	}
 	if env.AgentRunning && env.HasAgent {
-		// Injecting into a live tool loop is not ported.
-		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "steer"))
+		if env.SlashCommand == nil {
+			return textResult("Error: /steer is not available in this execution context.")
+		}
+		return env.SlashCommand("steer", payload)
 	}
 	env.Queue = append(env.Queue, payload)
 	return textResult("  " + strings.ReplaceAll(steerNoAgent, "{preview}", preview80(payload)))
@@ -631,8 +633,18 @@ func cmdApprovals(args, _ string, env *Env) Result {
 	if requested != "manual" && requested != "smart" && requested != "off" {
 		return textResult("  " + approvalsUsage)
 	}
-	// Never persist a mode change here. "off" would loosen the official approval gate.
-	return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "approvals"))
+	if env.SetApprovalMode == nil {
+		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "approvals"))
+	}
+	effective, err := env.SetApprovalMode(requested)
+	if err != nil {
+		return textResult("  Failed to save approval mode: " + err.Error())
+	}
+	if effective != requested {
+		return textResult("  Approval mode remains " + effective + "; the requested value did not become effective.")
+	}
+	env.ApprovalMode = effective
+	return textResult("  " + strings.ReplaceAll(approvalsShow, "{mode}", effective))
 }
 
 func cmdBg(args, _ string, _ *Env) Result {

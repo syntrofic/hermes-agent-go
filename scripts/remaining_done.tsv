@@ -191,7 +191,36 @@ slash /fast	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashB
 slash /skin	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
 slash /wake	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2)
 slash /pet	D-09-005: testdata/golden/oracle/slash_batch2.json (TestOracleSlashBatch2; SSRF fail-closed, no public dial)
-theme switching at runtime	D-09-005: /skin slash + set_theme desktop-only tool_error (TestOracleSlashBatch2, TestSetThemeDesktopOnly); desktop renderer callback still absent
+theme switching at runtime	TestOracleSlashBatch2, TestSetThemeValidationAndRendererResult, TestAuthorityDesktopToolCallReachesRenderer (/skin plus desktop theme.apply/theme.pick; full-TUI screen parity remains open)
+tool annotate_preview	TestAnnotatePreviewWireActions, TestDesktopToolDispatchThroughRealBridge
+tool desktop_preview	TestDesktopPreviewActionsAndValidation, TestAuthorityDesktopToolCallReachesRenderer
+tool drive_preview	TestDrivePreviewOfficialValidationAndPayload, TestDesktopToolDispatchThroughRealBridge
+tool gui_tour	TestGUITourOfficialValidationAndPayload, TestOneshotDesktopToolSelectionAndBridge
+tool react_to_message	TestReactToMessageRequiresDesktopSessionAndPersists, TestDesktopReactionNotesReachOnlyOneTurn
+tool show_tip	TestShowTipPayloadAndFailures, TestOneshotDesktopToolSelectionAndBridge
+tool browser_cdp	TestBrowserCDPPrivateGuardTargets, TestBrowserCDPSuccessRedactionAndBinary, TestBrowserCDPProtocolErrorAndTimeout, TestBrowserCDPRejectsUnsafeLiterals (mock CDP WebSocket)
+tool browser_exec	TestBrowserExecOfficialErrorsAndPolicy, TestBrowserExecHookAfterPolicy, TestHarnessCurrentTargetUnixSocket, TestHarnessCurrentTargetWindowsPort, TestBrowserManageProfileScopedLiveEndpoint, TestBrowserSlashNormalizesAndUsesGateway (live endpoint wiring, policy and harness IPC)
+tool browser_vault	TestBrowserVaultPreviewFillPinsTargetAndRedacts, TestBrowserVaultWrongOriginNeverResolvesSecret, TestBrowserVaultHumanTakeoverStopsSecretWrite, TestVaultFillDrivenTargetIsolatesSameOriginTabs, TestVaultPreviewFillResultProjection
+tool computer_use	TestComputerUseMatchOfficial, TestComputerUseToolReturnsNativeScreenshotEnvelope, TestRealStdioDriverLifecycleAndMutationDoesNotReplay, TestToolApprovalScopesAndUnsafeBlocks, TestDesktopComputerApprovalContractAndChoices, TestComputerApprovalUsesInteractiveEditor (offline driver and CLI fixtures)
+tool discord	TestDiscordActionsMatchUpstreamRequestsAndResults, TestDiscordValidationAndDispatch, TestDiscordDynamicSchema, TestDiscordAllowlistAndRuntimeEnforcement, TestDiscordCapabilityDetectionAndFiltering (mock Discord HTTP)
+tool discord_admin	TestDiscordActionsMatchUpstreamRequestsAndResults, TestDiscordValidationAndDispatch, TestDiscordDynamicSchema, TestDiscordAllowlistAndRuntimeEnforcement, TestDiscordCapabilityDetectionAndFiltering (mock Discord HTTP)
+http GET /api/tools/computer-use/status	TestDashboardToolsMatchOfficial, TestDashboardComputerUseRejectsUnsupportedBackend (pinned fixture; unsupported backends fail closed)
+http GET /api/tools/terminal/backends	TestDashboardToolsMatchOfficial, TestDashboardToolsTerminalReadiness (five backends and Docker readiness)
+http GET /api/tools/toolsets	TestDashboardToolsMatchOfficial (pinned v0.23.6 response)
+http GET /api/tools/toolsets/{name}/config	TestDashboardToolsMatchOfficial, TestDashboardToolsNousReadinessUsesProfileAccount (profile-scoped provider panels)
+http GET /api/tools/toolsets/{name}/models	TestDashboardToolsMatchOfficial (pinned provider model catalogs)
+http POST /api/tools/toolsets/{name}/post-setup	TestDashboardToolsMatchOfficial, TestDashboardToolsActionsAndProfileScope (unknown-key rejection and profile-scoped spawn)
+http PUT /api/tools/terminal/backend	TestDashboardToolsMatchOfficial (persisted backend selection)
+http PUT /api/tools/toolsets/{name}	TestDashboardToolsMatchOfficial, TestDashboardToolsActionsAndProfileScope (toggle and profile scope)
+http PUT /api/tools/toolsets/{name}/env	TestDashboardToolsMatchOfficial, TestDashboardToolsActionsAndProfileScope (atomic multi-key profile credential write)
+http PUT /api/tools/toolsets/{name}/model	TestDashboardToolsMatchOfficial (persisted model selection)
+http PUT /api/tools/toolsets/{name}/provider	TestDashboardToolsMatchOfficial (persisted provider selection)
+slash /worktree	TestSlashRuntimeWorktreeCreateAndSwitch (new and switch; list/prune and exit cleanup remain pending)
+slash /reload	TestSlashRuntimePluginsAndReload (bare .env reload; MCP and skills branches remain pending)
+slash /platforms	TestSlashRuntimeBillingAndPlatformsReadOnly (list and mutation refusal only)
+slash /billing	TestSlashRuntimeBillingAndPlatformsReadOnly (current Nous login state only)
+slash /voice	TestSlashRuntimeVoiceStateAndRequirements (state and prerequisites; REPL recording and playback remain pending)
+slash /image	TestSlashAttachmentsPreserveMIMEAndConsumeOnce, TestSlashImagePNGAndJPEGFixtures (MIME-preserving one-shot image queue)
 acp --setup-browser	D-07-005: official typography + isolated EnsureChromium (TestACPSetupBrowser*, TestEnsureChromium*); private-venv recording under par/07/tmp
 pets	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial)
 pets doctor	D-05-001: testdata/golden/oracle/pets.json (TestPetsMatchOfficial); TestPetsQuotedFalseDisablesAndToggleEnables

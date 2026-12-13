@@ -13,6 +13,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/syntrofic/hermes-agent-go/internal/connectors"
 	"github.com/syntrofic/hermes-agent-go/internal/store"
 	"github.com/syntrofic/hermes-agent-go/internal/tools"
 )
@@ -34,6 +35,7 @@ type liveSession struct {
 	Title                         string
 	CWD                           string
 	ProfileHome                   string
+	desktopTransport              *transport
 	CreatedAt                     float64
 	History                       []any
 	Model                         string
@@ -47,6 +49,11 @@ type liveSession struct {
 	branchTime                    time.Time
 	Cols                          int
 	ToolState                     *tools.SessionState // allocated lazily under liveMu
+	transports                    map[*transport]struct{}
+	previewBridge                 string
+	previewRetryAt                time.Time
+	previewReprobe                bool
+	tourBridge                    string
 }
 
 var (
@@ -91,6 +98,7 @@ func init() {
 		liveMu.Lock()
 		liveByRuntime[sid] = sess
 		liveByKey[key] = sess
+		attachSessionTransportLocked(sess, c.transport)
 		liveMu.Unlock()
 		return OK(rid, map[string]any{
 			"session_id":        sid,
@@ -112,6 +120,7 @@ func init() {
 			if live.authoritative {
 				return Err(rid, 4007, "session not found")
 			}
+			attachSessionTransportLocked(live, c.transport)
 			return OK(rid, resumeLivePayload(live, target))
 		}
 		live, err := materializeSession(target, params)
@@ -120,6 +129,7 @@ func init() {
 		}
 		liveMu.Lock()
 		defer liveMu.Unlock()
+		attachSessionTransportLocked(live, c.transport)
 		if live.authoritative {
 			return Err(rid, 4007, "session not found")
 		}
@@ -139,6 +149,25 @@ func findLive(needle string) *liveSession {
 		return s
 	}
 	return liveByKey[needle]
+}
+
+func attachSessionTransport(session *liveSession, client *transport) {
+	liveMu.Lock()
+	defer liveMu.Unlock()
+	attachSessionTransportLocked(session, client)
+}
+
+func attachSessionTransportLocked(session *liveSession, client *transport) {
+	if session == nil || client == nil {
+		return
+	}
+	if session.transports == nil {
+		session.transports = map[*transport]struct{}{}
+	}
+	session.transports[client] = struct{}{}
+	if session.Source == "desktop" {
+		session.desktopTransport = client
+	}
 }
 
 func mintRuntimeID() string {
@@ -210,7 +239,7 @@ func lazyCreateInfo(cwd, model string) map[string]any {
 }
 
 func resumeLivePayload(live *liveSession, target string) map[string]any {
-	return map[string]any{
+	payload := map[string]any{
 		"session_id":        live.RuntimeID,
 		"stored_session_id": live.SessionKey,
 		"message_count":     len(live.History),
@@ -223,6 +252,22 @@ func resumeLivePayload(live *liveSession, target string) map[string]any {
 			"profile_name":     "default",
 		},
 	}
+	if open := OpenServerRequests(live.RuntimeID); len(open) > 0 {
+		payload["open_requests"] = open
+	}
+	if pending := approvalsForSession(live); len(pending) > 0 {
+		open, _ := payload["open_requests"].([]any)
+		for _, card := range pending {
+			open = append(open, map[string]any{
+				"id": card.RequestID, "method": "approval", "params": approvalRequestParams(card),
+			})
+		}
+		payload["open_requests"] = open
+	}
+	if operation := connectors.Current(live.ProfileHome, live.SessionKey); operation != nil {
+		payload["pending_connection"] = connectorUIPayload(operation.RequestPayload())
+	}
+	return payload
 }
 
 func resumeMintedPayload(live *liveSession, target string) map[string]any {

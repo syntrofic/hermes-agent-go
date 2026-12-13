@@ -66,8 +66,8 @@ func TestSlashQueueApprovalsAndTogglesStdin(t *testing.T) {
 	if !strings.Contains(so, "Approval mode: smart (persistent profile setting).") {
 		t.Fatalf("missing approvals show: %q", so)
 	}
-	if !strings.Contains(so, "Error: /approvals is not implemented yet") {
-		t.Fatalf("/approvals off must stay not-implemented: %q", so)
+	if !strings.Contains(so, "Approval mode: off (persistent profile setting).") {
+		t.Fatalf("/approvals off did not persist: %q", so)
 	}
 	if !strings.Contains(so, "Message timestamps: OFF") {
 		t.Fatalf("missing timestamps status: %q", so)

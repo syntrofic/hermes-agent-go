@@ -17,6 +17,9 @@ func cronManage(c Conn, id any, p map[string]any) any {
 	if c.OwnerCapabilities != nil && !c.OwnerCapabilities["cron:manage"] {
 		return refused(id, "permission_denied", "")
 	}
+	if bad := RejectExtra(id, "cron.manage", p, "profile", "action", "name", "schedule", "prompt", "deliver", "repeat", "include_disabled", "continuity"); bad != nil {
+		return bad
+	}
 	profile := StrParam(p, "profile", "")
 	dir, ok := projectHome(profile)
 	if c.Authority != nil {

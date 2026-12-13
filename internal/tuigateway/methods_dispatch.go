@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/checkpoints"
+	"github.com/syntrofic/hermes-agent-go/internal/config"
 	"github.com/syntrofic/hermes-agent-go/internal/proc"
 	"github.com/syntrofic/hermes-agent-go/internal/pyval"
 	"github.com/syntrofic/hermes-agent-go/internal/redact"
@@ -183,6 +183,8 @@ func dispatchCommand(viaSlash bool) Handler {
 		}
 		if viaSlash {
 			switch name {
+			case "browser":
+				return browserSlash(c, id, s, arg, true)
 			case "clear":
 				return commandOutput(id, "Screen clear is terminal-only; desktop/TUI chat left unchanged.", true)
 			case "models":

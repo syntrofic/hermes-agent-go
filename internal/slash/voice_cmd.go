@@ -8,21 +8,26 @@ import (
 	"github.com/syntrofic/hermes-agent-go/internal/voice"
 )
 
-// cmdVoice is official /voice: status is read-only; on/off/tts stay not-implemented
-// (no mic, no TTS API, no config writes).
+// cmdVoice exposes session voice state. The runtime callback owns microphone
+// and speech-output checks; the slash layer never probes devices itself.
 func cmdVoice(args string, raw string, env *Env) Result {
 	_ = raw
 	parts := strings.Fields(args)
 	if len(parts) == 0 {
-		// Official bare /voice toggles on/off — mutates session; keep unimplemented.
-		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "voice"))
+		if env.VoiceMode {
+			return cmdVoice("off", raw, env)
+		}
+		return cmdVoice("on", raw, env)
 	}
 	sub := strings.ToLower(parts[0])
 	switch sub {
 	case "status":
 		return voiceStatus(env)
 	case "on", "off", "tts":
-		return textResult(strings.ReplaceAll(unimplementedFmt, "{name}", "voice "+sub))
+		if env.SlashCommand == nil {
+			return textResult("Error: /voice is not available in this execution context.")
+		}
+		return env.SlashCommand("voice", sub)
 	default:
 		return textResult(voice.FormatUsage(sub))
 	}

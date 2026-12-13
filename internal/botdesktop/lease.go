@@ -158,6 +158,25 @@ func (d Desktop) Lease() Lease {
 	return l
 }
 
+// HumanHasControl is the browser/input refusal. Force is only valid for an
+// explicit desktop stop and is never a way around this fence.
+var HumanHasControl = errors.New("A human has taken over this desktop (they may be entering a credential). Screen actions and captures are refused until they hand control back. Tell the user what you need in your reply.")
+
+// AssertAgentMayAct returns the current lease after refusing human control.
+func (d Desktop) AssertAgentMayAct() (Lease, error) {
+	lease := d.Lease()
+	if lease.Holder == Human {
+		return lease, HumanHasControl
+	}
+	return lease, nil
+}
+
+// SharesBrowser reports whether a local browser shares this profile's
+// human-visible desktop. A human lease still fences after the screen stops.
+func (d Desktop) SharesBrowser() bool {
+	return d.PublishedDisplay() != "" || d.Lease().Holder == Human
+}
+
 // Transition validates ownership and writes the replacement under the same
 // private lock. A stale viewer can never evict a newer holder on disconnect.
 func (d Desktop) Transition(viewer, reason string, take, force bool) (Lease, bool, error) {

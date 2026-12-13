@@ -1,6 +1,7 @@
 package vault
 
 import (
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"net/netip"
@@ -37,7 +38,7 @@ func NormalizeOrigin(value string) (string, error) {
 		if err != nil || ip.Zone() != "" {
 			return "", errors.New("invalid IPv6 origin")
 		}
-		host = "[" + ip.String() + "]"
+		host = "[" + serializedIPv6(ip) + "]"
 	}
 	if raw := u.Port(); raw != "" {
 		port, err := strconv.ParseUint(raw, 10, 16)
@@ -49,6 +50,35 @@ func NormalizeOrigin(value string) (string, error) {
 		}
 	}
 	return strings.ToLower(u.Scheme) + "://" + host, nil
+}
+
+// serializedIPv6 follows the browser URL serializer. netip.String prints
+// IPv4-mapped addresses with a dotted tail, while location.origin uses hex.
+func serializedIPv6(ip netip.Addr) string {
+	bytes := ip.As16()
+	groups := make([]int, 8)
+	for i := range groups {
+		groups[i] = int(binary.BigEndian.Uint16(bytes[i*2 : i*2+2]))
+	}
+	start, length := -1, 1
+	for i := 0; i < len(groups); {
+		j := i
+		for j < len(groups) && groups[j] == 0 {
+			j++
+		}
+		if j-i > length {
+			start, length = i, j-i
+		}
+		i = max(j, i+1)
+	}
+	parts := make([]string, len(groups))
+	for i, group := range groups {
+		parts[i] = strconv.FormatInt(int64(group), 16)
+	}
+	if start < 0 {
+		return strings.Join(parts, ":")
+	}
+	return strings.Join(parts[:start], ":") + "::" + strings.Join(parts[start+length:], ":")
 }
 
 var base32Seed = regexp.MustCompile(`^[A-Z2-7]+$`)

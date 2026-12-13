@@ -65,7 +65,7 @@ func filepathBase(path string) string {
 func cmdRollback(args, _ string, env *Env) Result {
 	cwd := env.WorkingDir
 	if env.CheckpointManager == nil || !env.CheckpointManager.Enabled {
-		return textResult(rollbackText(env.HermesHome, "cli.commands.rollback.not_enabled"))
+		return textResult(rollbackText(env.hermesHome(), "cli.commands.rollback.not_enabled"))
 	}
 	words, err := proc.ShlexSplit(args)
 	if err != nil {
@@ -86,20 +86,20 @@ func cmdRollback(args, _ string, env *Env) Result {
 		if len(rows) == 0 {
 			rows = env.CheckpointManager.ListAll()
 			if len(rows) > 0 {
-				return textResult(rollbackText(env.HermesHome, "cli.commands.rollback.none_here_showing_all", "cwd", env.WorkingDir) + "\n" + checkpointListText(env.HermesHome, "all directories", rows))
+				return textResult(rollbackText(env.hermesHome(), "cli.commands.rollback.none_here_showing_all", "cwd", env.WorkingDir) + "\n" + checkpointListText(env.hermesHome(), "all directories", rows))
 			}
 		}
-		return textResult(checkpointListText(env.HermesHome, env.WorkingDir, rows))
+		return textResult(checkpointListText(env.hermesHome(), env.WorkingDir, rows))
 	}
 	if cwd == "" {
 		cwd, _ = os.Getwd()
 	}
 	isDiff := strings.EqualFold(words[0], "diff")
 	if isDiff && len(words) < 2 {
-		return textResult(rollbackText(env.HermesHome, "cli.commands.rollback.usage_diff"))
+		return textResult(rollbackText(env.hermesHome(), "cli.commands.rollback.usage_diff"))
 	}
 	if len(words) > 2 || isDiff && len(words) != 2 {
-		return textResult(rollbackText(env.HermesHome, "cli.commands.rollback.usage_diff"))
+		return textResult(rollbackText(env.hermesHome(), "cli.commands.rollback.usage_diff"))
 	}
 	target := words[0]
 	file := ""
@@ -114,7 +114,7 @@ func cmdRollback(args, _ string, env *Env) Result {
 			return textResult("  ❌ " + err.Error())
 		}
 		if d.Stat == "" && d.Text == "" {
-			return textResult(rollbackText(env.HermesHome, "cli.commands.rollback.no_changes_since"))
+			return textResult(rollbackText(env.hermesHome(), "cli.commands.rollback.no_changes_since"))
 		}
 		var b strings.Builder
 		b.WriteString(d.Stat)
@@ -123,7 +123,7 @@ func cmdRollback(args, _ string, env *Env) Result {
 			b.WriteString("\n")
 			b.WriteString(strings.Join(lines[:min(80, len(lines))], "\n"))
 			if len(lines) > 80 {
-				fmt.Fprintf(&b, "\n  %s", rollbackText(env.HermesHome, "cli.commands.rollback.more_lines", "count", len(lines)-80))
+				fmt.Fprintf(&b, "\n  %s", rollbackText(env.hermesHome(), "cli.commands.rollback.more_lines", "count", len(lines)-80))
 			}
 		}
 		return Result{Output: b.String() + "\n"}
@@ -134,19 +134,19 @@ func cmdRollback(args, _ string, env *Env) Result {
 	}
 	var b strings.Builder
 	if file != "" {
-		fmt.Fprintf(&b, "  %s\n", rollbackText(env.HermesHome, "cli.commands.rollback.restored_file", "file", file, "hash", result.RestoredTo, "reason", result.Reason))
+		fmt.Fprintf(&b, "  %s\n", rollbackText(env.hermesHome(), "cli.commands.rollback.restored_file", "file", file, "hash", result.RestoredTo, "reason", result.Reason))
 	} else {
-		fmt.Fprintf(&b, "  %s\n", rollbackText(env.HermesHome, "cli.commands.rollback.restored_all", "hash", result.RestoredTo, "reason", result.Reason))
+		fmt.Fprintf(&b, "  %s\n", rollbackText(env.hermesHome(), "cli.commands.rollback.restored_all", "hash", result.RestoredTo, "reason", result.Reason))
 	}
 	if len(result.SkippedUserEdits) > 0 {
-		fmt.Fprintf(&b, "  %s\n", rollbackText(env.HermesHome, "gateway.rollback.kept_user_edits", "files", strings.Join(result.SkippedUserEdits, ", ")))
+		fmt.Fprintf(&b, "  %s\n", rollbackText(env.hermesHome(), "gateway.rollback.kept_user_edits", "files", strings.Join(result.SkippedUserEdits, ", ")))
 	}
 	if len(result.SkippedOversize) > 0 {
-		fmt.Fprintf(&b, "  %s\n", rollbackText(env.HermesHome, "gateway.rollback.kept_oversize", "files", strings.Join(result.SkippedOversize, ", ")))
+		fmt.Fprintf(&b, "  %s\n", rollbackText(env.hermesHome(), "gateway.rollback.kept_oversize", "files", strings.Join(result.SkippedOversize, ", ")))
 	}
 	if len(result.FailedDeletes) > 0 {
-		fmt.Fprintf(&b, "  %s\n", rollbackText(env.HermesHome, "gateway.rollback.failed_deletes", "files", strings.Join(result.FailedDeletes, ", ")))
+		fmt.Fprintf(&b, "  %s\n", rollbackText(env.hermesHome(), "gateway.rollback.failed_deletes", "files", strings.Join(result.FailedDeletes, ", ")))
 	}
-	fmt.Fprintf(&b, "  %s\n", rollbackText(env.HermesHome, "cli.commands.rollback.snapshot_saved"))
+	fmt.Fprintf(&b, "  %s\n", rollbackText(env.hermesHome(), "cli.commands.rollback.snapshot_saved"))
 	return Result{Output: b.String()}
 }
